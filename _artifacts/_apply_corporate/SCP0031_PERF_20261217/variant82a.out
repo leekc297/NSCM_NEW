@@ -1,0 +1,46 @@
+proc 5.40s
+proc RC1 fetch 10.25s rows 4618
+GT_SCP0031_FNL 1694124
+   exec(첫 묶음) 10.75s 나머지 받기 0.32s
+#1 ORIG 11.07s rows 4618 ord aae19166d3 set 0cd823101c
+     ASH (346, 'SORT GROUP BY PIVOT', 'CPU', 3)
+     ASH (370, 'VIEW ', 'CPU', 2)
+     ASH (708, 'WINDOW SORT PUSHED RANK', 'CPU', 1)
+     ASH (None, ' ', 'CPU', 1)
+     ASH (346, 'SORT GROUP BY PIVOT', 'direct path write temp', 1)
+     ASH (348, 'HASH JOIN ', 'CPU', 1)
+     ASH (352, 'HASH UNIQUE', 'CPU', 1)
+     ASH (376, 'WINDOW SORT', 'CPU', 1)
+   exec(첫 묶음) 9.83s 나머지 받기 0.34s
+#1 V1H  10.17s rows 4618 ord aae19166d3 set 0cd823101c
+     ASH (70, 'INDEX RANGE SCAN', 'CPU', 1)
+     ASH (380, 'TABLE ACCESS FULL', 'CPU', 1)
+     ASH (343, 'HASH JOIN ', 'CPU', 1)
+     ASH (375, 'TABLE ACCESS FULL', 'CPU', 1)
+     ASH (None, ' ', 'CPU', 1)
+     ASH (356, 'HASH GROUP BY', 'CPU', 1)
+     ASH (346, 'SORT GROUP BY PIVOT', 'CPU', 1)
+     ASH (355, 'TABLE ACCESS FULL', 'CPU', 1)
+     ASH (347, 'HASH JOIN ', 'CPU', 1)
+     ASH (357, 'FILTER ', 'CPU', 1)
+   exec(첫 묶음) 10.11s 나머지 받기 0.33s
+#2 ORIG 10.44s rows 4618 ord aae19166d3 set 0cd823101c
+     ASH (346, 'SORT GROUP BY PIVOT', 'CPU', 3)
+     ASH (348, 'HASH JOIN ', 'CPU', 2)
+     ASH (666, 'TABLE ACCESS FULL', 'CPU', 1)
+     ASH (378, 'HASH UNIQUE', 'CPU', 1)
+     ASH (353, 'TABLE ACCESS FULL', 'CPU', 1)
+     ASH (346, 'SORT GROUP BY PIVOT', 'direct path write temp', 1)
+     ASH (373, 'FAST DUAL ', 'CPU', 1)
+     ASH (0, 'SELECT STATEMENT ', 'CPU', 1)
+   exec(첫 묶음) 9.13s 나머지 받기 0.35s
+#2 V1H  9.48s rows 4618 ord aae19166d3 set 0cd823101c
+     ASH (347, 'HASH JOIN ', 'CPU', 2)
+     ASH (638, 'TABLE ACCESS FULL', 'CPU', 1)
+     ASH (380, 'TABLE ACCESS FULL', 'CPU', 1)
+     ASH (368, 'HASH JOIN RIGHT OUTER', 'CPU', 1)
+     ASH (351, 'HASH UNIQUE', 'CPU', 1)
+     ASH (356, 'HASH GROUP BY', 'CPU', 1)
+     ASH (346, 'SORT GROUP BY PIVOT', 'direct path write temp', 1)
+     ASH (346, 'SORT GROUP BY PIVOT', 'CPU', 1)
+     ASH (93, 'INDEX RANGE SCAN', 'CPU', 1)

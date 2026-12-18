@@ -17,7 +17,8 @@ const pops = strip(fs.readFileSync(path.join(dir, 'vm-popup.js'), 'utf8'));
 chk('상단 입력창은 vm-popup 의 vscodePick, vscodeInput 안에서만, inputMode vscode 일 때만', /function useVscode\(\) \{ try \{ return require\('\.\/vm-settings'\)\.get\('inputMode'\) === 'vscode'/.test(pops) && /if \(useVscode\(\)\) return vscodePick\(list, o\);/.test(pops) && /if \(useVscode\(\)\) return vscodeInput\(o\);/.test(pops) && cut('vm-popup.js', pops) !== pops);
 chk(`상단 입력창(showQuickPick, showInputBox, createQuickPick, createInputBox) 호출 0곳 (${files.length}개 파일)`, bad.length === 0, bad.join(', '));
 const use = files.reduce((n, f) => n + (fs.readFileSync(path.join(dir, f), 'utf8').match(/require\('\.\/vm-popup'\)\.show(QuickPick|InputBox)\(/g) || []).length, 0);
-chk('VM 입력 팝업으로 바꾼 곳 26곳(extension 10, workbench 12 + 화면 ID 확정 1, prompt-panel 2, id-input askId 1)', use >= 26, String(use));
+// prompt-panel 의 입력을 runQuick 으로 넘기면 workbench 쪽 호출로 셈
+chk('VM 입력 팝업으로 바꾼 곳 25곳(extension 10, workbench 14, id-input askId 1. prompt-panel git-merge 브랜치 입력은 2026-12-17 workbench 로 옮김)', use >= 25, String(use));
 
 // 2. 팝업을 띄울 VM 창: VMU, VMA, VMO(workbench), VMW(jobs) 에 CSS·JS 넣고 등록
 const wb = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8'), jobs = fs.readFileSync(path.join(dir, 'jobs.js'), 'utf8');

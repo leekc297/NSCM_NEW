@@ -1,0 +1,123 @@
+{
+  "id": "20261216194816_SELF",
+  "at": "2026-12-16T19:48:16+09:00",
+  "ms": 1797418096688,
+  "source": "self",
+  "status": "applied",
+  "sig": "readme_refs_patches.md 묶음 표 파일 수 diff 절 수 맞추기 판정 기준 이동 행만 rn",
+  "title": "README_refs_patches.md 묶음 표 파일 수를 diff 절 수에 맞추고 판정 기준에 이동 행만 diff 를 만든다는 문구 넣기",
+  "evidence": "README_refs_patches.md:14-19 묶음 표 파일 수 vibemanager 17, harness 344, e2e 13, docs 13, packs 20, tools_other 57. 각 diff 의 '^diff --git' 줄 수(2026-12-16 Grep) 21, 347, 18, 10, 20, 49. README:31 은 '상위 폴더에 이동 파일이 있으면 이동으로 봄' 만 적음. 생성기는 diff 절을 move_list 구분 '이동' 행만 만듦(Doc/vm_multi_project/p9/patches/_gen/gen_patches.py:19-20, 56-64). 상위 폴더 판정은 index '파일 이동(판정)' 칸 값에만 쓰임(gen_patches.py:42-54). 앞 반영 실패 원인 = 기대값 40(index 파일 수)을 diff 줄 수 49 로 잘못 적음 (반영 실패한 20261213194615_SELF 를 고친 안 · 원인 반영 편집은 맞았고 안의 검증 기대값이 틀림. 실패 항목 v2 기대 '57 과 40' 의 40 은 index.csv 파일 수이고 tools_other.diff 의 'diff --git' 줄은 49임(repair_20261213194615_SELF.json result.verify_items n=2, 2026-12-16 19:40:43 실행). 반영 뒤 README 49 = diff 49 였지만 기대값 40 과 달라 실패 판정, 편집은 되돌려짐(README_refs_patches.md:19 지금 57). 반영 전 게이트 통과(19:39:36, 시험 342/342), 게이트 실패 없음)",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/README_refs_patches.md"
+  ],
+  "before_after": "묶음 표 파일 수 칸: 17, 344, 13, 13, 20, 57 → 반영 시점 각 diff 의 'diff --git' 줄 수(지금 21, 347, 18, 10, 20, 49). 판정 기준 31줄: 상위 폴더 판정 문구만 있음 → diff 절은 move_list 구분 '이동' 행만 만들고, 구분 제외는 그대로, 목록 없음과 남김은 수동이라는 문구 추가. 상위 폴더 판정은 index '파일 이동(판정)' 칸 근거로만 남김",
+  "verify": "python 으로 README 묶음 표 6행의 파일 수와 각 diff 의 '^diff --git' 줄 수 비교. 반영 전(2026-12-16 측정) README 17/344/13/13/20/57 대 diff 21/347/18/10/20/49, 불일치 5묶음 → 반영 뒤 기대 불일치 0묶음(README 값 = 반영 시점 diff 줄 수). python tools/Docs/doc_style.py Doc/vm_multi_project/p9/patches/README_refs_patches.md 위반 0 유지(반영 전 미측정)",
+  "rollback": "README_refs_patches.md 를 반영 전 백업(.bak_<yyyymmdd>_self)으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16 19:48:16",
+      "by": "VMO",
+      "what": "추가 항목 1건 포함됨(반영 실패한 20261213194615_SELF 에서): 개선안 20261213194615_SELF 기대값 정정 기록(40 → 49)"
+    },
+    {
+      "at": "2026-12-16T19:58:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T20:01:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 342/342개 파일 통과(PASS 10139, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1958"
+    },
+    {
+      "at": "2026-12-16T20:01:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T20:02:26+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T20:02:26+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-16 20:02:09 측정. p9_cnt.py 출력 반영 전 'mismatch 5' → 반영 뒤 'mismatch 0'. doc_style.py 반영 전 '위반 0'(문장 33) → 반영 뒤 '위반 0'(문장 35) · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-16T20-01-40_20261216194816SELF_claude_orch.log",
+      "sec": 42,
+      "costUsd": 0.5847433999999999,
+      "files": [
+        "Doc/vm_multi_project/p9/patches/README_refs_patches.md",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orbit_ask.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209131027_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "repairOf": "20261213194615_SELF",
+  "repairRoot": "20261213194615_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797418718360,
+  "autoFp": "2a713184b7",
+  "applyStartMs": 1797418900184,
+  "aiEndMs": 1797418942748,
+  "verifyJudge": {
+    "at": "2026-12-16T20:02:26+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1958",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797418946260,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python %TEMP%/p9_cnt.py 로 README 묶음 표 6행과 각 diff 의 '^diff --git' 줄 수 비교. 반영 뒤 vibemanager 21/21, harness 347/347, e2e 18/18, docs 10/10, packs 20/20, tools_other 49/49"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 README 17/344/13/13/20/57 대 diff 21/347/18/10/20/49, mismatch 5 → 반영 뒤 mismatch 0"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Docs/doc_style.py Doc/vm_multi_project/p9/patches/README_refs_patches.md: 반영 전 '문장 33 | 위반 0' → 반영 뒤 '문장 35 | 위반 0'"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/patches/README_refs_patches.md"
+    ],
+    "verify_result": "2026-12-16 20:02:09 측정. p9_cnt.py 출력 반영 전 'mismatch 5' → 반영 뒤 'mismatch 0'. doc_style.py 반영 전 '위반 0'(문장 33) → 반영 뒤 '위반 0'(문장 35)",
+    "obsolete": null,
+    "note": "묶음 표 파일 수 6칸을 diff --git 줄 수로 고침. 판정 기준에 diff 절은 move_list '이동' 행만 만든다는 문구와 상위 폴더 판정은 index 칸 근거로만 쓴다는 문구, 파일 수 기준 줄을 넣음. 근거 gen_patches.py:19-20, 42-64. 전체 시험은 지시대로 실행하지 않음."
+  },
+  "snap": "prop_20261216194816_SELF",
+  "earlyClosed": "2026-12-16T20:02:26+09:00"
+}

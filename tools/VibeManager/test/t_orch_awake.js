@@ -33,7 +33,7 @@ if (process.platform === 'win32') {
   const t0 = Date.now(); while (Date.now() - t0 < 8000 && !alive(pid)) { /* 기다림 */ }
   chk('11 도우미 살아 있음', alive(pid), pid);
   // 실제 요청이 걸렸는지 = 도우미가 SetThreadExecutionState 를 부른 뒤 AWAKE_ON 을 내는 같은 글을 따로 돌려 반환값(이전 상태) 확인
-  const probe = aw.helperScript(999999).split('; ').slice(0, 3).concat(["Write-Output ('AWAKE_ON ' + [Vimaestro.Power]::SetThreadExecutionState($f))"]).join('; ');
+  const probe = aw.helperScript(999999).split('; ').slice(0, 3).concat(["Write-Output ('AWAKE_ON ' + [VibeManager.Power]::SetThreadExecutionState($f))"]).join('; ');
   let out = ''; try { out = cp.execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', probe], { encoding: 'utf8', windowsHide: true, timeout: 60000 }); } catch (e) { out = String(e.stdout || e.message); }
   chk('12 SetThreadExecutionState 호출 성공(반환값 0 아님)', /AWAKE_ON [1-9]\d*/.test(out), out.trim().slice(0, 200));
   st = { id: 'B1', phase: 'run', paused: true }; const r2 = aw.sync(); chk('13 멈춤 sync = 해제', r2.on === false && r2.pid === 0);

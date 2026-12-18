@@ -3,7 +3,7 @@
   "at": "2026-12-14T11:07:21+09:00",
   "ms": 1797214041140,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "작업 터미널이 noexit 로 남을 때 실행 중 키가 풀리지 않는지 확인하고 해제 경로 보완",
   "title": "작업 터미널이 -NoExit 로 남을 때 실행 중 키가 풀리지 않는지 확인하고 해제 경로 보완",
   "evidence": ".vscode/settings.json:21 에 -NoExit, 44 줄에 shellIntegration false. extension.js runShell 주석에 '종료를 못 잡아 exit undefined 경고, 실행 중 고착'이라고 적혀 있음. 키 해제는 onDidEndTaskProcess 1곳뿐이고, 이번 반영 뒤에는 남은 키가 VMU 창 실행도 막음. 실제 창에서 터미널이 남는지는 미확인",
@@ -41,7 +41,67 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T03:01:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T03:01:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10398, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 03:01:00), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self0301"
+    },
+    {
+      "at": "2026-12-17T03:02:15+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17 03:04:06",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-17T03:04:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(12.4초), 문장 규칙 위반 0 · 13.7초(검사별 ms 구문 1314, 시험 12386, 문장 규칙 180, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17 03:04:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261217030422_SELF"
+    },
+    {
+      "at": "2026-12-17T03:04:22+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v1 VMU 창을 닫고 작업 1건을 실행해 끝난 뒤 같은 작업을 VMU 창에서 시작 · 반영 전 미측정. (VMU 창을 닫은 실제 VS Code 창에서 작업을 끝까지 실행해야 하고, 반영본은 VMO 가 설치 폴더로 ) / v2 기대값 = 터미널을 닫지 않아도 시작됨 (항목 1과 같은 사유(창 다시 로드, 실제 작업 터미널 필요). 코드: ShellExecution 생성 0건)"
+    },
+    {
+      "at": "2026-12-17T03:04:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 2건. 2026-12-17 03:03. node --check extension.js → CHECK_OK. node test/t_wb_load.js . → PASS·LOAD_OK 31 → 33줄, FAIL 0(새 PASS 2건: '작업 터미널 실행 4종 = ProcessExecution, -NoExit 없음, cwd/env 전달', 'runShell 에 ShellExecution 없음, taskExecOf 사용'). t_reload_block_ask, t_wb_vmu_twin, t_vm_settings_env, t_model_list →  · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/extension.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T03-02-15_20261214110721SELF_claude_orch.log",
+      "sec": 105,
+      "costUsd": 0.9901376000000001,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_wb_load.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T03:10:02+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10415, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261210171308_SELF",
@@ -71,5 +131,93 @@
     "tools/VibeManager/test/t_wb_vmu_twin.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797444078902,
+  "autoFp": "0f22f45c36",
+  "applyStartMs": 1797444135530,
+  "aiEndMs": 1797444240452,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "VMU 창을 닫고 작업 1건을 실행해 끝난 뒤 같은 작업을 VMU 창에서 시작 · 반영 전 미측정.",
+      "why": "VMU 창을 닫은 실제 VS Code 창에서 작업을 끝까지 실행해야 하고, 반영본은 VMO 가 설치 폴더로 복사하고 창을 다시 로드한 뒤 적용됨. 대신 t_wb_load.js 에 ProcessExecution 4종 생성 시험을 넣어 PASS 확인",
+      "status": "open",
+      "at": "2026-12-17T03:04:07+09:00"
+    },
+    {
+      "n": 2,
+      "text": "기대값 = 터미널을 닫지 않아도 시작됨",
+      "why": "항목 1과 같은 사유(창 다시 로드, 실제 작업 터미널 필요). 코드: ShellExecution 생성 0건, 인자에 -NoExit 없음(PASS '작업 터미널 실행 4종 = ProcessExecution, -NoExit 없음, cwd/env 전달')",
+      "status": "open",
+      "at": "2026-12-17T03:04:07+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-17T03:04:07+09:00",
+    "verified": true,
+    "text": "실행 못 함 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(12.4초), 문장 규칙 위반 0 · 13.7초(검사별 ms 구문 1314, 시험 12386, 문장 규칙 180, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261217_self0301",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js"
+  ],
+  "appliedMs": 1797444260891,
+  "synced": [
+    "extension.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "VMU 창을 닫은 실제 VS Code 창에서 작업을 끝까지 실행해야 하고, 반영본은 VMO 가 설치 폴더로 복사하고 창을 다시 로드한 뒤 적용됨. 대신 t_wb_load.js 에 ProcessExecution 4종 생성 시험을 넣어 PASS 확인"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "항목 1과 같은 사유(창 다시 로드, 실제 작업 터미널 필요). 코드: ShellExecution 생성 0건, 인자에 -NoExit 없음(PASS '작업 터미널 실행 4종 = ProcessExecution, -NoExit 없음, cwd/env 전달')"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/extension.js",
+      "tools/VibeManager/test/t_wb_load.js"
+    ],
+    "verify_result": "2026-12-17 03:03. node --check extension.js → CHECK_OK. node test/t_wb_load.js . → PASS·LOAD_OK 31 → 33줄, FAIL 0(새 PASS 2건: '작업 터미널 실행 4종 = ProcessExecution, -NoExit 없음, cwd/env 전달', 'runShell 에 ShellExecution 없음, taskExecOf 사용'). t_reload_block_ask, t_wb_vmu_twin, t_vm_settings_env, t_model_list → FAIL 0줄씩. python tools/Docs/doc_style.py extension.js --quiet → '문장 316 | 위반 0'(반영 전 0 → 반영 뒤 0). extension.js 안 ProcessExecution 개수 0 → 1",
+    "obsolete": null,
+    "note": "runShell 의 vscode.ShellExecution 4종(node, python, cmd, powershell)을 taskExecOf → vscode.ProcessExecution 으로 바꿈. cmd 는 ComSpec 경로를 씀. 셸 없이 프로세스를 바로 띄워 .vscode/settings.json:21 의 -NoExit 프로파일이 붙지 않고 onDidEndTaskProcess 가 와서 extRunEnd 가 키를 풂. 시험용으로 _extRun.execOf 를 내보냄. 편집 뒤 hook 이 'taskExecOf' 를 정의 안 된 이름으로 알렸으나 함수는 extension.js:276 에 선언돼 있고 node --check 와 시험 로드가 통과함. 대기 안 7건 중 이 반영으로 해결된 안 없음.",
+    "also_resolved": [],
+    "followups": [
+      {
+        "title": "작업 끝 알림의 종료 코드 없음 경고 문구에서 -NoExit 원인 설명 정리",
+        "evidence": "tools/VibeManager/extension.js:298 근처 onTaskEnd 경고가 '터미널 프로파일 -NoExit/shellIntegration off' 를 원인으로 적음. 이 반영 뒤 작업 실행은 ProcessExecution 이라 그 원인이 맞지 않음",
+        "targets": [
+          "tools/VibeManager/extension.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "경고 문구의 원인 설명을 '터미널이 종료 코드를 돌려주지 않았습니다' 까지만 남기고 -NoExit 언급을 뺌",
+        "verify": "grep -c 'NoExit/shellIntegration' tools/VibeManager/extension.js: 지금 1 → 기대 0. node test/t_wb_load.js . FAIL 0",
+        "rollback": "extension.js 해당 줄 되돌리기",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261214110721_SELF",
+  "earlyClosed": "2026-12-17T03:04:21+09:00",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

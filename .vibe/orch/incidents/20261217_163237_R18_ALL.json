@@ -1,0 +1,27 @@
+{
+  "id": "20261217_163237_R18_ALL",
+  "at": "2026-12-17T16:32:37+09:00",
+  "ms": 1797492757939,
+  "rule": "R18",
+  "ruleName": "PC 메모리 부족",
+  "title": "부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함)",
+  "screen": "",
+  "sig": "R18|orphan",
+  "count": 1,
+  "repeat": null,
+  "detail": "node.exe 47620(22MB, 12-17 16:18~) \"C:\\Program Files\\nodejs\\node.exe\" C:\\Projects\\NSCM\\.vibe\\logs\\batch_projcfg_watch.js ",
+  "evidence": {
+    "pids": [
+      47620
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-17T16:32:37+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

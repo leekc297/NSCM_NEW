@@ -199,15 +199,17 @@ export const ExchangeRateReport = ({ tabId, title }: PageProps<MENU_ID>) => {
         toggleOpenSearchArea={setOpenSearchArea}
       />
       {openSearchArea && <ExchangeRateReportForm onSearch={handleSearch} />}
-      {/* grid-1 제목 줄 — Exchange Rate Type · Version 과 Biz Plan Exchange Rate 버튼(설계서 [레이아웃] B8).
-          Biz Plan 버튼은 bizPlan / SEARCH 권한이 있을 때만 보인다(설계서 [개요] L18). */}
+      {/* 화면 버튼 줄 — Biz Plan Exchange Rate 버튼과 공통 버튼만 둔다(설계서 [레이아웃] B8).
+          Biz Plan 버튼은 bizPlan / SEARCH 권한이 있을 때만 보인다(설계서 [개요] L18).
+          2026-12-17 요청: 메인 조회조건과 그리드 조회조건이 섞여 보여, grid-1 제목 · 건수 · Exchange Rate Type ·
+          Version 을 이 줄 아래 grid-1 제목 줄로 내리고 grid-2 와 같이 조회조건을 오른쪽에 둔다.
+          Sort · Filter 대상은 그대로 grid-1 이고, 건수는 grid-1 제목 줄에서 보인다. */}
       <SubTitle
         menuId={MENU_ID}
         grid={baseGridRef as never}
         gridFilter={baseFilterRef}
         dataCount={baseTable.rows.length}
-        title={t(LBL.BASE, '_Base Exchange Rate')}
-        depth='h4'
+        hideTotalCases
         useHotkey
         hotkeyConfig={hotkeyConfig}
         searchParam={searchParams as unknown as Record<keyof object, string>}
@@ -222,11 +224,15 @@ export const ExchangeRateReport = ({ tabId, title }: PageProps<MENU_ID>) => {
               ]
             : []
         }
-      >
-        {rateBar(SHEETS.BASE)}
-      </SubTitle>
+      />
       <ResultArea.Group>
-        <ResultArea>
+        <ResultArea
+          title={t(LBL.BASE, '_Base Exchange Rate')}
+          count={baseTable.rows.length}
+          gridRef={baseGridRef as never}
+          gridFilterRef={baseFilterRef}
+          rightButtons={rateBar(SHEETS.BASE)}
+        >
           <RateGrid
             gridRef={baseGridRef}
             gridFilterRef={baseFilterRef}

@@ -1,0 +1,164 @@
+{
+ "proposal": {
+  "id": "20261217195325_INC",
+  "title": "BATCH JOB 앞 차례를 다시 세운 마지막 안이 다음 묶음으로 미뤄지면 그 앞 차례와 뒤 차례 안을 이번 묶음에서 끝(다음 BATCH JOB 으로 미룸)으로 셈",
+  "evidence": "orch-batch.js:809-810 rDepth > rMax 면 목록에 넣지 않음. 172147 사슬 3단계, batch.json order 에 없고 deferred 에 있음. 133424, 125530 waitNote '앞 차례 대기: 20261213133422_SELF(다시 세운 20261217172147_SELF)'. orch-batch.js:182-191 depDone, depBlock 과 orch-selfcheck.js:2232-2242 depWait 는 목록 밖 마지막 안도 기다림. ended(:248-257)에 해당 사유 없음. endedN 387/394, 마지막 끝 19:08:48, 사건 19:40:22",
+  "targets": [
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/test/t_orch_batch_repaircap.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_batch_cfg_once.js",
+   "tools/VibeManager/test/t_batch_close_release.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_slow.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_batch_urgent_turns.js",
+   "tools/VibeManager/test/t_batch_view_reads.js",
+   "tools/VibeManager/test/t_consult_batch.js",
+   "tools/VibeManager/test/t_followup_dup.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_gate_verdict.js",
+   "tools/VibeManager/test/t_improve_link.js",
+   "tools/VibeManager/test/t_orch_batch.js",
+   "tools/VibeManager/test/t_orch_batch_aiend.js",
+   "tools/VibeManager/test/t_orch_batch_closeidle.js",
+   "tools/VibeManager/test/t_orch_batch_gateid.js",
+   "tools/VibeManager/test/t_orch_batch_park.js",
+   "tools/VibeManager/test/t_orch_batch_proj.js",
+   "tools/VibeManager/test/t_orch_batch_retry.js",
+   "tools/VibeManager/test/t_orch_batch_rolepark.js",
+   "tools/VibeManager/test/t_orch_batch_stuck.js",
+   "tools/VibeManager/test/t_orch_consult.js",
+   "tools/VibeManager/test/t_orch_hotreload.js",
+   "tools/VibeManager/test/t_orch_improve_prior.js",
+   "tools/VibeManager/test/t_orch_ladder_applyfail_gate.js",
+   "tools/VibeManager/test/t_orch_ladder_l4pending.js",
+   "tools/VibeManager/test/t_orch_proptarget.js",
+   "tools/VibeManager/test/t_orch_propwait.js",
+   "tools/VibeManager/test/t_orch_roles.js",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_orch_wave.js",
+   "tools/VibeManager/test/t_preflight_batch_deps.js",
+   "tools/VibeManager/test/t_project_roundtrip.js",
+   "tools/VibeManager/test/t_project_switch.js",
+   "tools/VibeManager/test/t_repair_blocked.js",
+   "tools/VibeManager/test/t_repair_blocker.js",
+   "tools/VibeManager/test/t_trim_done_fix.js",
+   "tools/VibeManager/test/t_wave_early_close.js",
+   "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "전: 다시 세운 마지막 안이 목록 밖이면 그 앞 차례 안(184번, superseded)과 뒤 차례 안(185번, 186번 pending)이 끝나지 않아 묶음이 batchStuckHours 12시간 동안 멈춤. 후: ended() 에 두 줄을 더함. (1) 대체된 안인데 propState.lastOf 마지막 안이 st.order 에 없으면 '다시 세운 안 다음 BATCH JOB(<id>)'. (2) pending 인데 depBlock 의 last(없으면 id)가 st.order 에 없으면 '앞 차례 다음 BATCH JOB(<id>)'. 반영 순서는 바꾸지 않고 뒤 차례 안은 이번 묶음에서 반영하지 않음. 마무리 때 batchWait 없는 pending 이라 다음 묶음 취합에 들어감",
+  "verify": "node tools/VibeManager/test/t_orch_batch_repaircap.js 에 재현 시험 추가: 사슬 3단계 안 A' 가 목록 밖이고 B 의 deps = [A] 일 때 ended(A) 와 ended(B) 가 빈 글이 아니고, A' 를 목록에 넣으면 B 가 '' 로 돌아오는지 확인. 이어서 node tools/VibeManager/test/run_all.js 실행. 지금 값 = B20261216_051801 endedN 387/394(19:49 조회). 이 변경만으로 184, 185, 186 3건이 끝으로 바뀌는 것이 기대값이고, 나머지 4건은 반영 전 미측정",
+  "sig": "batch job 앞 차례를 다시 세운 마지막 안이 다음 묶음으로 미뤄지면 그 앞 차례와 뒤 차례 안을 이번 묶음에서 끝 다음 batch job 으로 미룸 으로 셈"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "node tools/VibeManager/test/t_orch_batch_repaircap.js → PASS 'A2 목록 밖: 앞 차례 A 끝(다시 세운 안 다음 BATCH JOB(A2))', PASS 'A2 목록 밖: 뒤 차례 B 끝(앞 차례 다음 BATCH JOB(A2))', PASS 'A2 목록 안: A, B 다시 기다림(|)', ALL PASS 10 (20:03)"
+   },
+   {
+    "n": 3,
+    "result": "pass",
+    "note": "실제 batch.json, proposals 로 _ended 직접 호출(vmo_end_probe2.js): 반영 전 endedN 387/394(미끝 104,184,185,186,353,370,384) → 반영 뒤 391/394(미끝 104,353,370). 20:03:31"
+   },
+   {
+    "n": 4,
+    "result": "pass",
+    "expect": "184, 185, 186, 384 4건이 끝으로 바뀜, endedN 387 → 391. 104, 353, 370 은 그대로",
+    "note": "기대값 바로잡음 인정 안 됨. 184 '다시 세운 안 다음 BATCH JOB(20261217172147_SELF)', 185, 186 '앞 차례 다음 BATCH JOB(20261217172147_SELF)', 384 '다시 세운 안 다음 BATCH JOB(20261217172147_SELF)'. 104, 353, 370 은 마지막 안 20261216160909_SELF 가 목록 안 rejected 라 이번 변경과 무관"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/test/t_orch_batch_repaircap.js"
+  ],
+  "verify_result": "node --check orch-batch.js → CHECK_OK. t_orch_batch_repaircap.js → ALL PASS 10. 실제 묶음 endedN 387/394 → 391/394, shownN 390 → 392. run_all.js --only 42개 → 'ALL OK  파일 42/42  PASS 2511  FAIL 0  재실행 0  삭제 0  동시 8  동시실패 단독통과 0  76.8s'(20:05). doc_style.py orch-batch.js --quiet → '문장 225 | 위반 2 | 수식어 1 번역투 1'(반영 전 2 → 반영 뒤 2). 전체 run_all.js 는 게이트가 돌림(미실행).",
+  "obsolete": null,
+  "note": "새 판정은 목록 안 항목에만 적용함. ended() 를 목록 밖 요청 안에도 부르는 orch-batch.js:596 에서 판정이 바뀌지 않게 하기 위함. 대기 안 10건은 이번 변경으로 해결된 것을 확인하지 못해 also_resolved 에 적지 않음.",
+  "followups": [
+   {
+    "title": "대체된 안의 마지막 안이 목록 안에서 반려되면 ended() 가 끝으로 세지 않아 BATCH JOB 이 닫히지 않음",
+    "evidence": "B20261216_051801 104 20261213195723_SELF, 353 20261216090916_SELF, 370 20261216134905_SELF → 마지막 안 20261216160909_SELF rejected(목록 안). shownEnded 는 끝, ended 는 ''. closeIfDone(orch-batch.js:744 부근)은 ended 로 판정",
+    "targets": [
+     "tools/VibeManager/orch-batch.js",
+     "tools/VibeManager/test/t_orch_batch_repaircap.js"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "전: superseded 이고 supersededBy 있는 안은 마지막 안이 rejected 여도 ended '' 이고 endedN 391/394 에서 멈춤. 후: ended() 에서 lastOf 마지막 안 status 가 rejected 면 '다시 세운 안 반려(<id>)' 를 돌려줌",
+    "verify": "C:/Users/LG/AppData/Local/Temp/vmo_end_probe2.js 실행. 지금 endedN 391/394. 기대 394/394",
+    "rollback": "ended() 에 더한 줄을 지움",
+    "impact": "fix"
+   },
+   {
+    "title": "카드 표시용 판정(shownEnded)이 목록 밖 마지막 안을 따라가 판정해 184, 384 가 카드에서는 끝나지 않은 항목으로 남음",
+    "evidence": "orch-batch.js:262 shownEnded 는 ended(lastOf(p)) 를 부름. 마지막 안 20261217172147_SELF 는 목록 밖 pending 이라 ''. 반영 뒤 shownN 392, endedN 391",
+    "targets": [
+     "tools/VibeManager/orch-batch.js"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "전: 목록 밖 마지막 안으로 판정함. 후: 마지막 안이 목록 밖이면 원래 목록 항목 p 로 ended 를 부름",
+    "verify": "vmo_end_probe2.js shownN. 지금 392. 기대 394(위 반려 건 반영 뒤)",
+    "rollback": "shownEnded 변경을 되돌림",
+    "impact": "fix"
+   },
+   {
+    "title": "기대값 정정: 184, 185, 186 3건 → 384 를 더한 4건",
+    "evidence": "384 20261216224924_SELF 도 superseded 이고 마지막 안 20261217172147_SELF 가 목록 밖(deferred)임",
+    "targets": [],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "기대 3건 → 측정 4건(endedN 387 → 391)",
+    "verify": "vmo_end_probe2.js 출력",
+    "rollback": "해당 없음",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "20:01:15 VMO 자동(게이트 통과 조건): 승인",
+  "20:01:15 VMO: 자동 반영 안 대상에 시험 41개 더함: tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_batch_cfg_once.js, tools/VibeManager/test/t_batch_close_release.js, tools/VibeManager/test/t_batch_dep_stall.js, tools/VibeManager/test/t_batch_slow.js, tools/VibeManager/test/t_batch_start_fast.js",
+  "20:01:26 VMO: 반영 전 게이트:구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10832, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:00:56), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self2001",
+  "20:01:38 VMO: 반영 시작",
+  "20:05:43 VMO: 반영 중 나온 추가 항목 3건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "20:05:44 VMO: 반영 실패. 검증 실패: 실행한 항목 실패 1건(v4). node --check orch-batch.js → CHECK_OK. t_orch_batch_repaircap.js → ALL PASS 10. 실제 묶음 endedN 387/394 → 391/394, shownN 390 → 392. run_all.js --only 42개 → 'ALL OK  파일 42/42  PASS 2511  FAIL 0  재실행 0  삭 · 대상 파일 43개 복원(orch-batch.js 사본으로 복원(새 문자열이 비어 위치를 정할 수 없음). 덮기 전 파일 tools/VibeManager/orch-batch.js.bak_prerestore_20261217_200544 / t_orch_batch_repaircap.js AI 편집 1건만 되돌림(반영 전과 같음)) · 대상 밖 변경 Doc/_doc_style/orch-batch.js.style.csv 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261217195325_INC",
+ "heldFollowups": [
+  {
+   "title": "대체된 안의 마지막 안이 목록 안에서 반려되면 ended() 가 끝으로 세지 않아 BATCH JOB 이 닫히지 않음",
+   "evidence": "B20261216_051801 104 20261213195723_SELF, 353 20261216090916_SELF, 370 20261216134905_SELF → 마지막 안 20261216160909_SELF rejected(목록 안). shownEnded 는 끝, ended 는 ''. closeIfDone(orch-batch.js:744 부근)은 ended 로 판정",
+   "targets": [
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_orch_batch_repaircap.js"
+   ]
+  },
+  {
+   "title": "카드 표시용 판정(shownEnded)이 목록 밖 마지막 안을 따라가 판정해 184, 384 가 카드에서는 끝나지 않은 항목으로 남음",
+   "evidence": "orch-batch.js:262 shownEnded 는 ended(lastOf(p)) 를 부름. 마지막 안 20261217172147_SELF 는 목록 밖 pending 이라 ''. 반영 뒤 shownN 392, endedN 391",
+   "targets": [
+    "tools/VibeManager/orch-batch.js"
+   ]
+  },
+  {
+   "title": "기대값 정정: 184, 185, 186 3건 → 384 를 더한 4건",
+   "evidence": "384 20261216224924_SELF 도 superseded 이고 마지막 안 20261217172147_SELF 가 목록 밖(deferred)임",
+   "targets": []
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": [],
+ "relExpect": true,
+ "restart": false
+}

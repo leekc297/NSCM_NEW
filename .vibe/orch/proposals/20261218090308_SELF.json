@@ -1,0 +1,32 @@
+{
+  "id": "20261218090308_SELF",
+  "at": "2026-12-18T09:03:08+09:00",
+  "ms": 1797552188256,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn 수동 절 원본 orch dict.js.diff test__t_orbit_ask.js.diff 를 지금 소스 기준 절로 바꾸기",
+  "title": "P9 수동 절 원본 orch-dict.js.diff, test__t_orbit_ask.js.diff 를 지금 소스 기준 절로 바꾸기",
+  "evidence": "gen_patches.py:5 '수동 절을 생성 절 뒤에 붙이고 같은 파일은 수동 절 우선'. 이번 반영은 vibemanager.diff 만 고쳤고 manual/vibemanager/orch-dict.js.diff, test__t_orbit_ask.js.diff 는 옛 문맥(@@ -13, @@ -21, @@ -39, @@ -51) 그대로임. gen_patches.py 를 다시 돌리면 rc 1 로 돌아감",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/manual/vibemanager/orch-dict.js.diff",
+    "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_orbit_ask.js.diff"
+  ],
+  "before_after": "수동 절 2개의 문맥 = 12-16 판 → 지금 vibemanager.diff 의 같은 파일 절과 같음",
+  "verify": "gen_patches.py 다시 실행 뒤 check_vmd.py 로 apply --check. 반영 전 미측정. 이 안만으로 기대 rc 0",
+  "rollback": "수동 절 2개를 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216090245_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797553679475,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

@@ -64,7 +64,134 @@ BACKUP_NAME = re.compile(r'(ASIS|BACKUP|BEFORE|_BASE|PRE_|_OLD\b|ROLLBACK)', re.
 NOT_BACKUP = re.compile(r'(TOBE|_NEW|PATCHED|AFTER|APPLY|FIXED|_CLOUD_)', re.I)
 
 
+# R597(2026-12-15 SSP0026): 클라우드 원문 덤프 대조
+#   회신 형식 = 머리 '-- PACKAGE BODY VALID LAST_DDL=2026-11-25 09:24:53 LINES=6389 CHARS=346046' + 'n|본문' 줄
+#   저장 = _cloud_state/<ID>/cloud_src/<NAME>__<TYPE>.sql (첫 줄 머리, 다음 줄부터 원문 LF)
+DUMP_HEAD = re.compile(r'^--\s*(PACKAGE BODY|PACKAGE|PROCEDURE|FUNCTION|TRIGGER|TYPE BODY|TYPE)\s+(\S+)\s+'
+                       r'LAST_DDL=(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)\s+LINES=(\d+)\s+CHARS=(\d+)\s*$', re.I)
+DUMP_LINE = re.compile(r'^(\d+)\|(.*)$')
+NO_DUMP = '클라우드 원문 미대조'
+
+
+def cloud_src_path(state_root, ID, name, typ):
+    return os.path.join(state_root, ID, 'cloud_src', f"{name}__{typ.replace(' ', '_')}.sql")
+
+
+def _obj_name(first_line, typ):
+    m = re.match(r'\s*' + _type_re(typ) + r'\s+(?:"?\w+"?\.)?"?(\w+)"?', first_line or '', re.I)
+    return m.group(1).upper() if m else None
+
+
+def parse_cloud_dump(text):
+    """덤프 회신 텍스트 → [{name, typ, status, last_ddl, lines, chars, src, got_lines, got_chars, ok, why}]"""
+    out, cur = [], None
+    for raw in norm(text).split('\n'):
+        h = DUMP_HEAD.match(raw.strip())
+        if h:
+            cur = {'typ': ' '.join(h.group(1).upper().split()), 'status': h.group(2).upper(), 'last_ddl': h.group(3),
+                   'lines': int(h.group(4)), 'chars': int(h.group(5)), 'body': {}}
+            out.append(cur)
+            continue
+        m = DUMP_LINE.match(raw)
+        if cur is not None and m:
+            cur['body'][int(m.group(1))] = m.group(2).rstrip('\r')
+    res = []
+    for d in out:
+        body = d.pop('body')
+        ln = [body[k] for k in sorted(body)]
+        d['src'] = '\n'.join(ln) + '\n' if ln else ''
+        d['name'] = _obj_name(ln[0] if ln else '', d['typ'])
+        d['got_lines'] = len(ln)
+        d['got_chars'] = len(d['src'])
+        miss = [k for k in range(1, d['lines'] + 1) if k not in body]
+        if d['got_lines'] != d['lines'] or miss:
+            d['ok'], d['why'] = False, f"줄 수 불일치(받은 {d['got_lines']} / 머리 {d['lines']}, 빠진 줄 {len(miss)})"
+        else:
+            # USER_SOURCE 마지막 줄에 줄바꿈이 없으면 머리 CHARS = 받은 글자 - 1 · 그 밖의 차이(CRLF, 줄 끝 공백 잘림)는 경고만
+            # (덤프 기준본이 클라우드와 다르면 클라우드 가드 -20011/-20012 가 원문 무변경으로 멈춤)
+            d['ok'], d['why'] = True, ''
+            if d['got_chars'] not in (d['chars'], d['chars'] + 1):
+                d['why'] = f"글자 수 차이(받은 {d['got_chars']} / 머리 {d['chars']})"
+        res.append(d)
+    return res
+
+
+def import_cloud_dump(state_root, ID, text):
+    """덤프 회신을 객체별 cloud_src 파일로 저장 → [(경로, 객체 dict)]"""
+    saved = []
+    for d in parse_cloud_dump(text):
+        if not d['name']:
+            continue
+        p = cloud_src_path(state_root, ID, d['name'], d['typ'])
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        head = f"-- {d['typ']} {d['status']} LAST_DDL={d['last_ddl']} LINES={d['lines']} CHARS={d['chars']}\n"
+        with open(p, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(head + ''.join(f"{i}|{t}\n" for i, t in enumerate(d['src'].split('\n')[:-1], 1)))
+        saved.append((p, d))
+    return saved
+
+
+def load_cloud_src(state_root, ID, name, typ):
+    """저장된 클라우드 원문 덤프 → 객체 dict(ok, src, last_ddl …) · 없으면 None"""
+    p = cloud_src_path(state_root, ID, name, typ)
+    if not os.path.isfile(p):
+        return None
+    ds = [d for d in parse_cloud_dump(open(p, encoding='utf-8').read())
+          if d['typ'] == typ.upper() and (d['name'] or '') == name.upper()]
+    if not ds:
+        return {'ok': False, 'why': f'덤프 파일에 {typ} {name} 없음', 'path': p}
+    ds[0]['path'] = p
+    return ds[0]
+
+
+def dump_query(names):
+    """클라우드 원문 덤프 쿼리(SQL*Plus) · names = [(NAME, TYPE)] · 출력이 parse_cloud_dump 형식"""
+    cond = ' OR '.join(f"(OBJECT_NAME = '{n}' AND OBJECT_TYPE = '{t}')" for n, t in names)
+    return f"""-- 클라우드 원문 덤프(R597) · 회신 전체를 붙여 주면 patchgen import-dump 가 cloud_src 로 저장함
+SET SERVEROUTPUT ON SIZE UNLIMITED FORMAT WRAPPED
+SET LINESIZE 32767 TRIMSPOOL ON TRIMOUT ON FEEDBACK OFF HEADING OFF
+DECLARE
+    v_n NUMBER; v_c NUMBER;
+BEGIN
+    FOR o IN (SELECT OBJECT_NAME, OBJECT_TYPE, STATUS, TO_CHAR(LAST_DDL_TIME, 'YYYY-MM-DD HH24:MI:SS') LD
+                FROM USER_OBJECTS WHERE {cond} ORDER BY OBJECT_NAME, OBJECT_TYPE) LOOP
+        SELECT COUNT(*), NVL(SUM(LENGTH(TEXT)), 0) INTO v_n, v_c FROM USER_SOURCE WHERE NAME = o.OBJECT_NAME AND TYPE = o.OBJECT_TYPE;
+        DBMS_OUTPUT.PUT_LINE('-- ' || o.OBJECT_TYPE || ' ' || o.STATUS || ' LAST_DDL=' || o.LD || ' LINES=' || v_n || ' CHARS=' || v_c);
+        FOR r IN (SELECT LINE, TEXT FROM USER_SOURCE WHERE NAME = o.OBJECT_NAME AND TYPE = o.OBJECT_TYPE ORDER BY LINE) LOOP
+            DBMS_OUTPUT.PUT_LINE(r.LINE || '|' || RTRIM(r.TEXT, CHR(10) || CHR(13)));
+        END LOOP;
+    END LOOP;
+END;
+/
+"""
+
+
 def find_base(root, state_root, ID, name, typ, cur_src, last_ddl=None):
+    """(기준본 원문, 출처 설명) · R597: 후보 기준본을 클라우드 원문 덤프와 대조해 다르면 덤프를 기준본으로 씀.
+    덤프가 없으면 종전 후보를 쓰고 설명 끝에 '클라우드 원문 미대조'를 붙임(호출 쪽이 덤프 쿼리를 먼저 냄)."""
+    base, label = _find_base_local(root, state_root, ID, name, typ, cur_src, last_ddl)
+    d = load_cloud_src(state_root, ID, name, typ)
+    if d is None:
+        return base, f'{label} · {NO_DUMP}'
+    if not d['ok']:
+        return base, f"{label} · {NO_DUMP}(덤프 {d['why']})"
+    cur_n = norm(cur_src).rstrip()
+    dump_n = d['src'].rstrip()
+    rel = os.path.relpath(d['path'], root)
+    tag = f"LAST_DDL={d['last_ddl']} LINES={d['lines']} CHARS={d['chars']}" + (f" · {d['why']}" if d['why'] else '')
+    if dump_n == cur_n:
+        return None, f'클라우드 원문 덤프와 사내 원문이 같음(변경 없음) · {tag}'
+    if base is not None:
+        b_n = norm(base).rstrip()
+        if b_n == dump_n:
+            return base, f'{label} · 클라우드 원문 덤프 일치({tag})'
+        bl, dl = len(b_n.split('\n')), len(dump_n.split('\n'))
+        return d['src'], (f'클라우드 원문 덤프 {rel}({tag}) · 종전 후보와 다름'
+                          f'(줄 {bl}/{dl}, 글자 {len(b_n)}/{len(dump_n)}: {label})')
+    return d['src'], f'클라우드 원문 덤프 {rel}({tag})'
+
+
+def _find_base_local(root, state_root, ID, name, typ, cur_src, last_ddl=None):
     """(기준본 원문, 출처 설명) — 없으면 (None, 사유)
     사내 적용 백업 후보 = 파일명에 ASIS/BACKUP/BEFORE/PRE_ 등 '적용 전' 표지가 있고 TOBE/NEW/PATCHED/AFTER 가 없는 것,
     그리고 객체 LAST_DDL(+5분) 이전에 만든 것만 — 적용하지 않은 변경안(.TOBE)을 기준본으로 잡지 않는다."""
@@ -260,3 +387,58 @@ BEGIN
 END;
 /
 """]
+
+
+def _selftest():
+    import tempfile
+    cur = "PACKAGE BODY PKG_T\nIS\n  a NUMBER := 1;\n  b NUMBER := 2;\n  c NUMBER := 30;\nEND;\n"
+    cloud = "PACKAGE BODY PKG_T\nIS\n  a NUMBER := 1;\n  b NUMBER := 9;\n  c NUMBER := 3;\nEND;\n"
+    local = "PACKAGE BODY PKG_T\nIS\n  a NUMBER := 1;\n  b NUMBER := 2;\n  c NUMBER := 3;\nEND;\n"
+    body = cloud.split('\n')[:-1]
+    dump = (f"-- PACKAGE BODY VALID LAST_DDL=2026-11-25 09:24:53 LINES={len(body)} CHARS={len(cloud) - 1}\n"
+            + ''.join(f"{i}|{t}\n" for i, t in enumerate(body, 1)))
+    ok = 0
+    with tempfile.TemporaryDirectory() as root:
+        st = os.path.join(root, '_cloud_state')
+        os.makedirs(os.path.join(st, 'X', 'applied_src'))
+        with open(os.path.join(st, 'X', 'applied_src', 'PKG_T__PACKAGE_BODY.sql'), 'w', encoding='utf-8') as f:
+            f.write(local)
+        b, lb = find_base(root, st, 'X', 'PKG_T', 'PACKAGE BODY', cur)
+        assert b == local and NO_DUMP in lb, lb; ok += 1
+        sv = import_cloud_dump(st, 'X', "앞 글\n" + dump + "SQL> 끝\n")
+        assert len(sv) == 1 and sv[0][1]['ok'] and sv[0][1]['why'] == '', sv; ok += 1
+        b, lb = find_base(root, st, 'X', 'PKG_T', 'PACKAGE BODY', cur)
+        assert b == cloud and '종전 후보와 다름' in lb, lb; ok += 1
+        h, why = make_hunks(b, cur)
+        t = norm(cloud)
+        for o, n, _ in h:
+            assert t.count(o) == 1; t = t.replace(o, n, 1)
+        assert t == norm(cur), why; ok += 1
+        import_cloud_dump(st, 'X', dump.replace('LINES=6', 'LINES=7'))
+        b, lb = find_base(root, st, 'X', 'PKG_T', 'PACKAGE BODY', cur)
+        assert b == local and '줄 수 불일치' in lb, lb; ok += 1
+        import_cloud_dump(st, 'X', dump.replace(cloud.split('\n')[3], cur.split('\n')[3]).replace(cloud.split('\n')[4], cur.split('\n')[4]))
+        b, lb = find_base(root, st, 'X', 'PKG_T', 'PACKAGE BODY', cur)
+        assert b is None and '같음' in lb, lb; ok += 1
+        q = dump_query([('PKG_T', 'PACKAGE BODY')])
+        assert "OBJECT_NAME = 'PKG_T' AND OBJECT_TYPE = 'PACKAGE BODY'" in q and "' LINES='" in q; ok += 1
+    print(f'selftest OK {ok}/7')
+
+
+if __name__ == '__main__':
+    import sys
+    a = sys.argv[1:]
+    if a[:1] == ['--selftest']:
+        _selftest()
+    elif a[:1] == ['dump-sql'] and len(a) >= 3:
+        # python patchgen.py dump-sql NAME "PACKAGE BODY" [NAME TYPE ...]
+        print(dump_query([(a[i].upper(), a[i + 1].upper()) for i in range(1, len(a) - 1, 2)]))
+    elif a[:1] == ['import-dump'] and len(a) == 3:
+        # python patchgen.py import-dump <화면ID> <덤프 회신 파일>
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        st = os.path.join(root, '_artifacts', '_deploy_packages', '_cloud_state')   # cloud_pkg.STATE_ROOT 와 같음
+        for p, d in import_cloud_dump(st, a[1], open(a[2], encoding='utf-8', errors='replace').read()):
+            print(f"{'OK  ' if d['ok'] else 'FAIL'} {d['typ']} {d['name']} LINES={d['lines']} 받은 {d['got_lines']} {d['why']} → {p}")
+    else:
+        print('사용법: patchgen.py --selftest | dump-sql NAME TYPE [...] | import-dump <ID> <덤프 파일>')
+        sys.exit(2)

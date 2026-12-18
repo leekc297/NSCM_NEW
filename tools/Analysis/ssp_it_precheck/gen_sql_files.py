@@ -98,7 +98,9 @@ def item_files(out_dir):
 
 
 # 2026-12-16 VMO 20261216005311_SELF(R596): 결과·진행 기록 SPOOL 은 클라우드 작업 폴더 아래 고정 폴더(드라이브 포함 절대 경로)
-SPOOL_DIR = 'C:\\TRANFILE\\RECEIVE\\SSP_VQ\\'
+# 2026-12-18 VMO 20261216055312_SELF: SQL*Plus 는 SPOOL 폴더를 만들지 않음(SP2-0606). 클라우드 PC 에 있는 작업 폴더 바로 아래로 둠
+#   파일 이름 앞머리 SSP_VQ_<시험일>_ 로 구분함. HOST mkdir 에 기대지 않음
+SPOOL_DIR = 'C:\\TRANFILE\\RECEIVE\\'
 
 
 def batch_file(sel):
@@ -111,7 +113,7 @@ def batch_file(sel):
     L = [BAR, f'-- SSP 통합테스트 시나리오(e2e) 사전점검 단계 검증쿼리 일괄 실행 · Oracle(TO-BE) · {len(sel)}개',
          f'-- 시험일(PLAN_DATE) = {T}',
          f'-- 실행 : SQL*Plus 에서 이 파일을 @ 로 실행(NLS_LANG = KOREAN_KOREA.AL32UTF8). 쿼리 본문은 같은 폴더의 {sub} 폴더에 있어 두 개를 같이 둠. DBeaver 는 검증쿼리 파일을 씀',
-         f'-- 결과 : 쿼리마다 {pre}VQ-번호.log 1개. 실행 전 {SPOOL_DIR.rstrip(chr(92))} 폴더가 있어야 함(없으면 만든 뒤 실행)',
+         f'-- 결과 : 쿼리마다 {pre}VQ-번호.log 1개. 결과 폴더 = 클라우드 PC 작업 폴더 {SPOOL_DIR.rstrip(chr(92))}',
          f'-- 다시 실행 : 끝난 쿼리는 건너뜀(결과 파일 그대로 둠). 쿼리가 끝날 때마다 {done} 에 1줄을 덧붙여 기록함',
          f'--   중간에 멈춘 쿼리부터 다시 실행됨. 전부 처음부터 실행할 때는 {done} 를 지움. 한 쿼리만 다시 실행할 때는 {done} 에서 그 번호 줄을 지움',
          '-- 쿼리가 오류여도 다음 쿼리로 진행하고 오류 문구는 그 쿼리의 결과 파일에 남음(오류로 끝난 쿼리도 끝난 쿼리로 기록). 조회만 수행(변경 문장 없음)',

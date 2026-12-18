@@ -33,7 +33,7 @@ const RESUME_NOTE = '창 다시 로드로 중단됨. 파일 상태를 확인하�
 const GATE_MOCK = process.env.REPAIR_LOOP_GATE_MOCK || ''; // --selftest 전용: 게이트를 가짜 스크립트로 대체
 const run = (cmd, args, opts = {}) => { const r = spawnSync(cmd, args, Object.assign({ encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, shell: process.platform === 'win32', timeout: 45 * 60 * 1000, env: HENV }, opts)); return { code: r.status, out: (r.stdout || '') + (r.stderr || '') + (r.error ? '\n' + r.error.message : ''), err: r.error }; };
 const now = () => new Date().toISOString().slice(0, 19).replace('T', ' ');
-// Claude CLI — VIMAESTRO 가 고른 최신 CLI(CLAUDE_BIN) 우선. PATH 의 claude 가 오래되면(예: 2.1.123) 최신 모델 요청이 400
+// Claude CLI — VibeManager 가 고른 최신 CLI(CLAUDE_BIN) 우선. PATH 의 claude 가 오래되면(예: 2.1.123) 최신 모델 요청이 400
 // "does not support this model; 2.1.251+ required" 로 중지되던 문제(2026-10-19) 대응. CLAUDE_MODEL 이 있으면 --model 전달.
 const CLAUDE = (() => { const b = (process.env.CLAUDE_BIN || '').trim(); return b ? (/\s/.test(b) ? `"${b}"` : b) : 'claude'; })();
 // 2026-11-20 출력 형식 text → stream-json(--verbose 필수). 출력은 Doc/gen/<ID>/_repair_claude[_pkg].jsonl 파일로 받아 강제 종료 때도 세션 ID(init 이벤트)가 남는다.
@@ -58,7 +58,7 @@ function claudeCall(input, sess, streamFile) {
   finally { fs.closeSync(fd); }
   const txt = fs.existsSync(streamFile) ? fs.readFileSync(streamFile, 'utf8') : ''; const p = parseStream(txt);
   let out = (p.result != null ? p.result : txt.slice(-4000)) + (r.stderr ? '\n' + r.stderr : '') + (r.error ? '\n' + r.error.message : '');
-  if (/claude_code_version_too_old|does not support this model/.test(out)) out = `[Claude CLI 버전 부족] ${CLAUDE} — 'claude update' 또는 VS Code Claude Code 확장 업데이트 후 VIMAESTRO 로 다시 실행하세요.\n` + out;
+  if (/claude_code_version_too_old|does not support this model/.test(out)) out = `[Claude CLI 버전 부족] ${CLAUDE} — 'claude update' 또는 VS Code Claude Code 확장 업데이트 후 VibeManager 로 다시 실행하세요.\n` + out;
   return { code: r.status, out, sid: p.sid || sess.resumeId || sess.newId, init: p.init };
 }
 // sess = { newId } 새 세션 | { resumeId, onNew(id) } 끊긴 세션 이어받기(실패하면 새 세션 + RESUME_NOTE + 원래 지시)

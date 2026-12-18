@@ -16,7 +16,7 @@
     "file": "",
     "result": ".vibe/orch/selfcheck/result.json"
   },
-  "status": "acting",
+  "status": "resolved",
   "notice": false,
   "actions": [
     {
@@ -38,6 +38,12 @@
       "turns": 7,
       "costUsd": 0.6149852,
       "files": []
+    },
+    {
+      "at": "2026-12-16T23:49:24+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
     }
   ],
   "waitWhy": "",

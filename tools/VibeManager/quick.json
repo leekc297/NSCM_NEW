@@ -1,5 +1,5 @@
 {
-  "$comment": "VIMAESTRO 워크벤치·사이드바 전체 메뉴 항목. kind: terminal(명령 실행) | task(steps.json 작업 id) | claude(프롬프트를 Claude 세션에 전송) | open(파일). ${id} = 패널의 화면ID 입력값, ${root} = 프로젝트 루트. kinds = 항목이 메뉴에 보이는 프로젝트 종류 배열(vibe/project.json kind 값), 없으면 전 종류",
+  "$comment": "VibeManager 워크벤치·사이드바 전체 메뉴 항목. kind: terminal(명령 실행) | task(steps.json 작업 id) | claude(프롬프트를 Claude 세션에 전송) | open(파일). ${id} = 패널의 화면ID 입력값, ${root} = 프로젝트 루트. kinds = 항목이 메뉴에 보이는 프로젝트 종류 배열(vibe/project.json kind 값), 없으면 전 종류",
   "stepTemplates": {
     "unverifiedLoop": {
       "desc": "미검증 해소 묶음: 미검증 해소(분류, 자동 재측정, 검사엔진 보완, 최대 2회) → 해소 게이트(열린 행 0 확인) → CheckList 재검증 1회(게이트 통과 때만). 체인이 { \"use\": \"unverifiedLoop\" } 로 부름(2026-11-26 개선안 20261126164547_SELF)",
@@ -1182,7 +1182,7 @@
           "sub": "분석·문서",
           "sub_en": "Analysis & Docs",
           "sub_icon": "🔭",
-          "hint": "VM(VIMAESTRO) 소개 자료. 문서 작성자 = MARISOFT(고정). 대상(경영진 보고, 개발자와 운영 교육, 사내 공유)을 고르면 대상마다 1개. 출력 형식을 여러 개 고름(PowerPoint, Google Slides 가져오기용 PPTX, PDF, HTML). 양식 없이 비즈니스 제안서 디자인. 수치 = 실행 때 측정값(facts.json)만. 미래 로드맵(4GL, X-Platform → 고른 TO-BE) 포함. 결과 = Doc/VMIntro/<대상>/VM_소개_<대상>_<일자>.*",
+          "hint": "VM(VibeManager) 소개 자료. 문서 작성자 = MARISOFT(고정). 대상(경영진 보고, 개발자와 운영 교육, 사내 공유)을 고르면 대상마다 1개. 출력 형식을 여러 개 고름(PowerPoint, Google Slides 가져오기용 PPTX, PDF, HTML). 양식 없이 비즈니스 제안서 디자인. 수치 = 실행 때 측정값(facts.json)만. 미래 로드맵(4GL, X-Platform → 고른 TO-BE) 포함. 결과 = Doc/VMIntro/<대상>/VM_소개_<대상>_<일자>.*",
           "jobInputs": [
             {
               "name": "date",
@@ -2755,31 +2755,31 @@
       "title": "Module",
       "items": [
         {
-          "label": "🎼 VMO - VimaestroOrchestra",
+          "label": "🎼 VMO - VibeManagerOrchestra",
           "kind": "command",
           "command": "vibeManager.openOrchestra",
-          "label_en": "🎼 VMO - VimaestroOrchestra",
+          "label_en": "🎼 VMO - VibeManagerOrchestra",
           "hint": "기능, 감시. 서버, Source Download, VM Source Backup, BE/FE Log, 상황판, 사건, 개선안, 에이전트"
         },
         {
-          "label": "🗂️ VMW - VimaestroWork",
+          "label": "🗂️ VMW - VibeManagerWork",
           "kind": "command",
           "command": "vibeManager.openJobs",
-          "label_en": "🗂️ VMW - VimaestroWork",
+          "label_en": "🗂️ VMW - VibeManagerWork",
           "hint": "업무 작업, 화면 여러 개 일괄. 업무 1개(문서 생성, CheckList 등)를 골라 화면 여러 개에 순차 실행. 이어서 실행, 실패분만 다시"
         },
         {
-          "label": "🧰 VMU - VimaestroUI",
+          "label": "🧰 VMU - VibeManagerUI",
           "kind": "command",
           "command": "vibeManager.openWorkbench",
-          "label_en": "🧰 VMU - VimaestroUI",
+          "label_en": "🧰 VMU - VibeManagerUI",
           "hint": "화면 ID 1개를 두고 AI Agent, 체인을 돌리는 창"
         },
         {
-          "label": "🧭 VMA - VimaestroAgent",
+          "label": "🧭 VMA - VibeManagerAgent",
           "kind": "command",
           "command": "vibeManager.openWorkbenchFree",
-          "label_en": "🧭 VMA - VimaestroAgent",
+          "label_en": "🧭 VMA - VibeManagerAgent",
           "hint": "화면 ID 없이 BATCH JOB, VM, VMO, 도구 작업을 AI Agent 로 진행. 창 이름 VMA - 간단명칭"
         }
       ],
@@ -2879,11 +2879,11 @@
           "kind": "terminal",
           "name": "NSCM BE",
           "cwd": "${root}\\nscm-be",
-          "cmd": ".\\gradlew.bat bootRun -I ..\\tools\\CommonSync\\be_sso.init.gradle --args=\"--spring.profiles.active=local\"",
+          "cmd": "set JAVA_TOOL_OPTIONS=-Xmx1g&& .\\gradlew.bat bootRun --no-daemon -Dorg.gradle.jvmargs=-Xmx1g -I ..\\tools\\CommonSync\\be_sso.init.gradle --args=\"--spring.profiles.active=local\"",
           "port": 8080,
           "ready": "Started ScpApplication in ([\\d.]+) seconds",
           "readyTimeoutSec": 300,
-          "hint": "8080 · gradlew.bat bootRun (local 프로파일) · 완료 = 'Started ScpApplication' · 약 80초. 이 PC 는 NoDefaultCurrentDirectoryInExePath 라 .\\gradlew.bat 로 경로 명시. -I be_sso.init.gradle = 로컬 build.gradle 에서 주석 처리된 SSO jar 6개 연결(2026-11-14 SsoService 컴파일 오류 대응)",
+          "hint": "8080 · gradlew.bat bootRun (local 프로파일) · 완료 = 'Started ScpApplication' · 약 80초. 이 PC 는 NoDefaultCurrentDirectoryInExePath 라 .\\gradlew.bat 로 경로 명시. -I be_sso.init.gradle = 로컬 build.gradle 에서 주석 처리된 SSO jar 6개 연결(2026-11-14 SsoService 컴파일 오류 대응). JAVA_TOOL_OPTIONS=-Xmx1g = Gradle, bootRun JVM 최대 힙 1GB, --no-daemon = BE 종료 때 Gradle 도 종료(R599, 2026-12-18)",
           "label_en": "☕ BE Start",
           "sub": "To-Be",
           "sub_en": "To-Be",

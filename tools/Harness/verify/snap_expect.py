@@ -77,7 +77,12 @@ def prsl_cols(mid, sheet, user, div):
 def main():
     if len(sys.argv) < 2:
         print(__doc__); return 2
-    mid = sys.argv[1].upper()
+    a = sys.argv[1]   # 옵션 이름 검사(R281): '-' 인자를 화면 ID 로 써서 Doc/verify/--HELP 폴더를 만들지 않음
+    if a in ('-h', '--help'):
+        print(__doc__); return 0
+    if a.startswith('-'):
+        print(f'모르는 옵션 {a}'); print(__doc__); return 2
+    mid = a.upper()
     od = P('Doc', 'verify', mid, 'snap', 'expected'); os.makedirs(od, exist_ok=True)
     for f in os.listdir(od):
         try: os.remove(os.path.join(od, f))

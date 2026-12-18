@@ -1,0 +1,32 @@
+(node:68224) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS ① 둘 다 반영 완료 
+PASS ① 먼저 끝난 a = 늦은 b 의 AI 편집이 끝나기 전에 반영 완료(묶음 게이트 대기 없음) 
+PASS ① a 기록 = 먼저 종료 점검 문구, 묶음 끝 게이트 통과 확인 
+PASS ① 바탕화면 알림 = 반영 완료(먼저 종료, 묶음 끝 판정 전)(2026-12-05 사용자 지시) 
+PASS ① 설치 폴더 a.js 복사됨 
+PASS ① 묶음 게이트 = 반영 전 1회 + 묶음 끝 1회 
+PASS ② 먼저 종료한 a 도 대기로 되돌림, 1건씩 다시, 실패로 세지 않음 
+PASS ② 되돌릴 때 바탕화면 알림(반영 실패 종류, 바로 보임)(2026-12-05 사용자 지시) 
+PASS ② b 도 대기 
+PASS ② 저장소와 설치 폴더 a.js 되돌림 
+PASS ③ 그 안 시험 실패 = 먼저 종료 안 함(사유 기록), 묶음 게이트로 판정 
+PASS ④ 끄면 a 는 b 의 AI 편집이 끝난 뒤 반영 
+PASS ⑤ 진행 수(active)에서 먼저 종료한 안 뺌, held 로 대상 파일 잡아 둠 
+PASS ⑤ 먼저 종료 뒤 빈 자리에 다음 차례(autoApplyNext join) 
+PASS ⑥ 뒤 차례 안이 고칠 시험 실패 = 먼저 종료한 a 되돌리지 않음, 기록에 이유 
+PASS ⑥ 고칠 안 d 는 대기 그대로 
+PASS ⑦ 되돌림 3번째 = 1건씩(묶음에서 뺌) 
+PASS ⑧ a.js 만 읽는 시험 실패 = a 안은 대기로 되돌림, 근거 파일과 다시 실행 결과 기록 
+PASS ⑧ 같은 묶음의 b 안은 반영 완료 유지(저장소, 설치 폴더), 게이트 = 반영 전, 묶음 끝, 다시 실행 1회씩 
+PASS ⑧ 먼저 종료하지 않은 안이 관련된 시험도 실패 = 고르지 않고 전부 되돌림 
+PASS ⑨ 고른 안을 되돌린 뒤 게이트가 다시 어긋나면 b 안도 되돌림 
+PASS ⑩ 실패 문장의 FAIL 줄 수가 FAIL 건수보다 적으면 전부 되돌림, 다시 실행 안 함 
+PASS ⑪ 실패 줄의 팩 이름 = 그 팩 폴더를 고친 안만 고름 
+PASS ⑪ 시험이 아닌 항목, 관련 안을 못 찾은 실패 = 고르지 않음 
+PASS ⑫ 시험, 문장 규칙, 화면 게이트 실행 구간이 겹침 
+PASS ⑫ ms 5칸(syntax, tests, style, fe, eng)과 문구에 검사별 ms 
+PASS ⑫ 판정 순서 = 시험, 문장 규칙, 화면 게이트(종전 사유 문구) 
+PASS ⑫ 구문 오류 여러 파일 = 목록 순서 첫 파일 사유 
+PASS 자리를 놓음 
+ALL PASS

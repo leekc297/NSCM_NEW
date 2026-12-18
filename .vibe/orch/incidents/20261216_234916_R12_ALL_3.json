@@ -1,0 +1,97 @@
+{
+  "id": "20261216_234916_R12_ALL_3",
+  "at": "2026-12-16T23:49:16+09:00",
+  "ms": 1797432556872,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U93 AI 답변 1건이 영문 2026-12-16 17:08",
+  "screen": "",
+  "sig": "R12|S13|U93|_공통|20261216_164639_claude",
+  "count": 1,
+  "repeat": null,
+  "detail": "_공통\\20261216_164639_claude console.jsonl, 답변 2건 중 1건, 마지막 'Now the analysis md (append to the earlier cloud-reply analy' 한글 0자, 영문 78자. 기준 한글 30% 미만",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U93|_공통|20261216_164639_claude",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-16T23:59:21+09:00",
+      "by": "VMO",
+      "what": "PC 메모리 부족(커밋 85.1%(기준 85%), 측정 2026-12-16 23:56:24). 자동 조치 보류(사건 기록, 감시는 계속. 사건 탭 에이전트 단추로 직접 실행 가능)"
+    },
+    {
+      "at": "2026-12-17T01:05:52+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 66분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-17T01:28:29+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-17T03:19:48+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 111분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(2번째)"
+    },
+    {
+      "at": "2026-12-17T03:24:41+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T03:27:00+09:00",
+      "by": "VMO 에이전트",
+      "grade": "A",
+      "what": "원인 확인: console.jsonl 답변 1번(t=1797408523059, 2026-12-16 17:08:43) 'Now the analysis md ...' 영문(감지 맞음). 실행 로그 2026-12-16T16-46-39_claude_wb1.log 1행에 한국어 시스템 지시 있었음. 같은 원인의 구조 개선안 20261217012823_INC(진행 문장 예시 지시, 실행 중 첫 영문 진행 문장 정정 1번)가 2026-12-17 01:42:38 반영됨. 이 답변은 반영 전 실행. 새 개선안 없음(dupOf 20261217012823_INC). 검증 t_claude_args_lang.js 18건 PASS(03:25:53). 기다림 사유 없음"
+    },
+    {
+      "at": "2026-12-17T03:26:30+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 완료 · 원인 engine: VMA 창 실행 20261216_164639_claude 의 첫 답변(t=1797408523059, 2026-12-16 17:08:43)이 영문 진행 문장임. 실행 로그 2026-12-16T16-46-39_claude_wb1.log 1행에 한국어 시스템 지시가 있었는데도 도구 호출 전 진행 문장이 영문으로 남음. 같은 원인의 L3 개선안 20261217012823_INC(workbench.js:513 진행 문장 예시, :1707 첫 영문 진행 문장 정정 1번)가 2026-12-17 01:42:38 반영됨. 이번 답변은 반영 전 실행 · 감지기 판정 맞음(detectorVerdict real) · 같이 도는 반영이 바꾼 파일 3개: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_orch_hotreload.js, tools/VibeManager/vmo-engine.js",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T03-24-49_inc20261216234916R12ALL3_claude_orch.log",
+      "sec": 91,
+      "turns": 19,
+      "costUsd": 0.9194367999999998,
+      "files": []
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "VMA 창 실행 20261216_164639_claude 의 첫 답변(t=1797408523059, 2026-12-16 17:08:43)이 영문 진행 문장임. 실행 로그 2026-12-16T16-46-39_claude_wb1.log 1행에 한국어 시스템 지시가 있었는데도 도구 호출 전 진행 문장이 영문으로 남음. 같은 원인의 L3 개선안 20261217012823_INC(workbench.js:513 진행 문장 예시, :1707 첫 영문 진행 문장 정정 1번)가 2026-12-17 01:42:38 반영됨. 이번 답변은 반영 전 실행임",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "console.jsonl assistant 답변 2건 추출, 실행 로그 1행 시작 인자 확인, 지난 U93 사건 12건과 개선안 20261216004023_INC, 20261217012823_INC 대조",
+        "result": "답변 1건 영문(한글 0자) 확인. 시작 인자에 한국어 지시 있음. 같은 원인 개선안이 01:42:38 반영됨"
+      },
+      {
+        "grade": "A",
+        "what": "사건 파일 20261216_234916_R12_ALL_3.json actions 에 원인 확인 줄 추가",
+        "result": "actions 6건, 기다림 사유 없음"
+      }
+    ],
+    "changed_files": [
+      ".vibe/orch/incidents/20261216_234916_R12_ALL_3.json"
+    ],
+    "verify": "2026-12-17 03:25:53 node tools/VibeManager/test/t_claude_args_lang.js → PASS 18건, OK t_claude_args_lang",
+    "status": "resolved",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "dupOf": "20261217012823_INC",
+    "level": "L2",
+    "levelWhy": "반영 전 실행에서 걸린 사례 1건임. U93 재발 12건 묶음은 L3 안 20261217012823_INC 가 다루며, 반영(12-17 01:42:38) 뒤 이 서명 재발은 0건",
+    "followups": [],
+    "proposal": null
+  }
+}

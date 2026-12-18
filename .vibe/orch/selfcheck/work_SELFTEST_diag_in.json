@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16 04:40:42",
+ "at": "2026-12-18 03:10:04",
  "area": {
   "area": "SELFTEST",
   "name": "검증 도구 자가 시험 추가",
@@ -12,75 +12,16 @@
   "since": "2026-12-09 15:58",
   "kinds": ""
  },
- "scanAt": "2026-12-16 02:00:49",
+ "scanAt": "2026-12-18 02:06:00",
  "totals": {
-  "S1": 52
+  "S1": 46
  },
  "ignored": {
   "tools/Harness/verify/_tmp_new_sort.py": "facts_sortrules.py 옛 임시 사본(진입점 없음 · 원본에 --selftest 있음) (tools/Harness/verify/_tmp_new_sort.py:4)",
-  "tools/Harness/verify/facts_auth_db.py": "판정 5종 모두 사내 DB 접속(measure·column·groups·literal·reqgroup) (tools/Harness/verify/facts_auth_db.py:60)"
+  "tools/Harness/verify/facts_auth_db.py": "판정 5종 모두 사내 DB 접속(measure·column·groups·literal·reqgroup) (tools/Harness/verify/facts_auth_db.py:60)",
+  "tools/Harness/verify/run_docs_batch.py": "run_verify.py·save_residue.py 메뉴별 실행 껍데기(판정 함수 없음 · 메뉴 고르기는 main 안) (tools/Harness/verify/run_docs_batch.py:56)"
  },
  "items": [
-  {
-   "key": "S1|tools/Harness/verify/facts_popup_golden.py",
-   "what": "자가 시험 없는 검증 도구 facts_popup_golden.py 142줄 · 우선순위 2(최근 커밋 내용 변경)",
-   "kind": "S1",
-   "prio": 2,
-   "count": 1,
-   "refs": [
-    "tools/Harness/verify/facts_popup_golden.py"
-   ]
-  },
-  {
-   "key": "S1|tools/Harness/verify/facts_popup_meta.py",
-   "what": "자가 시험 없는 검증 도구 facts_popup_meta.py 78줄 · 우선순위 2(최근 커밋 내용 변경)",
-   "kind": "S1",
-   "prio": 2,
-   "count": 1,
-   "refs": [
-    "tools/Harness/verify/facts_popup_meta.py"
-   ]
-  },
-  {
-   "key": "S1|tools/Harness/verify/run_docs_batch.py",
-   "what": "자가 시험 없는 검증 도구 run_docs_batch.py 71줄 · 우선순위 2(최근 커밋 내용 변경)",
-   "kind": "S1",
-   "prio": 2,
-   "count": 1,
-   "refs": [
-    "tools/Harness/verify/run_docs_batch.py"
-   ]
-  },
-  {
-   "key": "S1|tools/Harness/verify/verify_if_stale.py",
-   "what": "자가 시험 없는 검증 도구 verify_if_stale.py 180줄 · 우선순위 2(최근 커밋 내용 변경)",
-   "kind": "S1",
-   "prio": 2,
-   "count": 1,
-   "refs": [
-    "tools/Harness/verify/verify_if_stale.py"
-   ]
-  },
-  {
-   "key": "S1|tools/Harness/verify/asis_layout.py",
-   "what": "자가 시험 없는 검증 도구 asis_layout.py 143줄 · 우선순위 3(나머지)",
-   "kind": "S1",
-   "prio": 3,
-   "count": 1,
-   "refs": [
-    "tools/Harness/verify/asis_layout.py"
-   ]
-  },
-  {
-   "key": "S1|tools/Harness/verify/asis_live.py",
-   "what": "자가 시험 없는 검증 도구 asis_live.py 158줄 · 우선순위 3(나머지)",
-   "kind": "S1",
-   "prio": 3,
-   "count": 1,
-   "refs": [
-    "tools/Harness/verify/asis_live.py"
-   ]
-  },
   {
    "key": "S1|tools/Harness/verify/asis_live_ingest.py",
    "what": "자가 시험 없는 검증 도구 asis_live_ingest.py 214줄 · 우선순위 3(나머지)",
@@ -99,6 +40,66 @@
    "count": 1,
    "refs": [
     "tools/Harness/verify/checker_regress.py"
+   ]
+  },
+  {
+   "key": "S1|tools/Harness/verify/checklist_selftest.py",
+   "what": "자가 시험 없는 검증 도구 checklist_selftest.py 130줄 · 우선순위 3(나머지)",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/checklist_selftest.py"
+   ]
+  },
+  {
+   "key": "S1|tools/Harness/verify/cleanup_marker.py",
+   "what": "자가 시험 없는 검증 도구 cleanup_marker.py 223줄 · 우선순위 3(나머지)",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/cleanup_marker.py"
+   ]
+  },
+  {
+   "key": "S1|tools/Harness/verify/db_snapshot.py",
+   "what": "자가 시험 없는 검증 도구 db_snapshot.py 66줄 · 우선순위 3(나머지)",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/db_snapshot.py"
+   ]
+  },
+  {
+   "key": "S1|tools/Harness/verify/defects_import.py",
+   "what": "자가 시험 없는 검증 도구 defects_import.py 150줄 · 우선순위 3(나머지)",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/defects_import.py"
+   ]
+  },
+  {
+   "key": "S1|tools/Harness/verify/defects_sources_merge.py",
+   "what": "자가 시험 없는 검증 도구 defects_sources_merge.py 177줄 · 우선순위 3(나머지)",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/defects_sources_merge.py"
+   ]
+  },
+  {
+   "key": "S1|tools/Harness/verify/doc_patterns.py",
+   "what": "자가 시험 없는 검증 도구 doc_patterns.py 188줄 · 우선순위 3(나머지)",
+   "kind": "S1",
+   "prio": 3,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/doc_patterns.py"
    ]
   }
  ]

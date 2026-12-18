@@ -84,7 +84,67 @@ def arg_guard(av, allow=(), takes=()):
     return None
 
 
+def selftest():
+    """2026-12-18 추가(개선안 20261218031059_SELF): SP 이름 정규화, FP 분배 풀기, 실측↔정적 대조 판정, 미측정 rc 3. 임시 폴더만 씀(DB, 네트워크, 저장소 쓰기 없음)."""
+    global ROOT
+    import tempfile, shutil, io, contextlib
+    res = []
+
+    def ck(name, ok):
+        res.append(bool(ok)); print(f"{'PASS' if ok else 'FAIL'} {name}")
+
+    ck('(1) norm_sp 스키마, 대괄호 제거', norm_sp('dbo.[UP_SCP_GET_X]') == 'UP_SCP_GET_X')
+    ck('(2) 인라인 SQL 은 SQL: 로 시작', norm_sp('SELECT a.PROGRAM_ID FROM t').startswith('SQL: SELECT'))
+    ck('(3) FP 로그 기록', norm_sp('TH_UIS_SQL_LOG') == 'FP_SQL_LOG(로그 기록)')
+    ck('(4) None 은 빈 문자열', norm_sp(None) == '')
+    ck('(5) FP 분배 = p_proc_name', live_key({'sp': 'PR_UI_GENERAL_COMMAND2', 'params': {'p_proc_name': 'pkg.PR_X'}}) == 'PR_X')
+    ck('(6) p_proc_name 없으면 분배 이름 그대로', live_key({'sp': 'PR_UI_GENERAL_COMMAND2', 'params': {}}) == 'PR_UI_GENERAL_COMMAND2')
+    ck('(7) FRAMEWORK_SP', bool(FRAMEWORK_SP.match('UP_FX_A')) and not FRAMEWORK_SP.match('UP_SCP_A'))
+    with contextlib.redirect_stdout(io.StringIO()):
+        g1, g2 = arg_guard(['--x']), arg_guard(['SCP0001'])
+    ck('(8) arg_guard 모르는 옵션 2, 화면ID None', g1 == 2 and g2 is None)
+
+    old_root, old_argv, tmp = ROOT, sys.argv, tempfile.mkdtemp(prefix='asis_live_st_')
+    try:
+        ROOT = tmp; mid = 'ZZ9999'
+        sys.argv = ['asis_live_ingest.py', mid]
+
+        def run_main():
+            with contextlib.redirect_stdout(io.StringIO()):
+                return main()
+
+        def wj(rel, obj):
+            p = os.path.join(tmp, *rel.split('/')); os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, 'w', encoding='utf-8') as f: json.dump(obj, f)
+
+        ck('(9) latest.json 없으면 rc 3', run_main() == 3)
+        rd_rel = f'Doc/asislive/{mid}/run1'
+        wj(f'Doc/asislive/{mid}/latest.json', {'run_dir': rd_rel})
+        wj(rd_rel + '/run.json', {'status': 'FAIL', 'why': 'test'})
+        ck('(10) run.json status FAIL 이면 rc 3', run_main() == 3)
+        wj(rd_rel + '/run.json', {'status': 'OK', 'started': '2026-12-18 00:00:00'})
+        wj(rd_rel + '/calls.json', {'calls': [{'phase': 'load', 'sp': 'UP_A'}, {'phase': 'find', 'sp': 'UP_B'}, {'phase': 'save', 'sp': 'UP_C'}]})
+        fs = os.path.join(tmp, 'Doc', 'asisfacts', 'screens', mid); os.makedirs(fs, exist_ok=True)
+        wr(os.path.join(fs, 'endpoints.csv'), ['variant', 'sp_or_sql', 'file', 'line', 'member'],
+           [{'variant': 'current', 'sp_or_sql': 'SP UP_A', 'file': 'a.cs', 'line': 1, 'member': 'Load'},
+            {'variant': 'current', 'sp_or_sql': 'SP UP_D', 'file': 'a.cs', 'line': 2, 'member': 'Save'}])
+        rc = run_main()
+        out = os.path.join(tmp, 'Doc', 'verify', mid, 'asis_live')
+        lc = rd(os.path.join(out, 'live_calls.csv'))
+        vs = {r['item']: r['verdict'] for r in rd(os.path.join(out, 'live_vs_static.csv')) if r.get('kind') == 'SP'}
+        ck('(11) 정상 rc 0, live_calls 2행, UP_A MATCH, UP_B LIVE_ONLY, UP_D NOT_CALLED',
+           rc == 0 and len(lc) == 2 and vs == {'UP_A': 'MATCH', 'UP_B': 'LIVE_ONLY', 'UP_D': 'NOT_CALLED'})
+    finally:
+        ROOT, sys.argv = old_root, old_argv
+        shutil.rmtree(tmp, ignore_errors=True)
+    ok = all(res)
+    print(f"{sum(res)}/{len(res)} {'ALL PASS' if ok else 'SOME FAIL'}")
+    return 0 if ok else 1
+
+
 def main():
+    if '--selftest' in sys.argv:
+        return selftest()
     rc = arg_guard(sys.argv[1:])
     if rc is not None:
         return rc

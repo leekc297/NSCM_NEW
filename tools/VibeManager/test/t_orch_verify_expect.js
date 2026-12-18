@@ -99,6 +99,58 @@ for (const [k, pr, claims] of [['가', ga, gaClaims], ['나', na, [naClaim]], ['
   chk('promptLines 끔 = 지시 없음', !off.includes('[기대값 확인]')); }
 chk('summary 에 바로잡음 건수', V.summary(run(ga, gaClaims, gaRes).j).includes('기대값 바로잡음 2건'));
 
+// 개선안 20261217175658_INC: 항목 글이 반영 직전 실측값 기준 상대 기대값을 정했으면 expect 를 바로잡음으로 보지 않음
+{ const rel = { id: '20261216073354_SELF', targets: ['tools/VibeManager/orch-batch.js'],
+    verify: "node tools/VibeManager/test/t_orch_wave.js: PASS 줄 반영 전 68(2026-12-16 반영 세션 실측, 이번 진단에서는 실행 권한 거절로 재측정 못 함) → 반영 뒤 기대 70, 새 줄 2개 = '폴더 대상과 그 안 파일 대상 같은 묶음 아님', 'waveCtx others() 폴더 대상 아래 파일 겹침 true'. 반영 전 PASS 수가 68 이 아니면 그 실측값 + 2 를 기대값으로 봄",
+    before_after: '폴더 대상과 그 안 파일 대상을 같은 묶음으로 보지 않음' };
+  const res = x => x.n === 1 ? { result: 'pass', expect: '반영 전 실측 74 + 2 = 76', note: 'node tools/VibeManager/test/t_orch_wave.js: 반영 전 PASS 74 FAIL 0 → 반영 뒤 PASS 76 FAIL 0' } : { result: 'pass', note: '반영 전 PASS 수 74(68 아님) → 기대 76, 실측 76' };
+  const { j } = run(rel, [], res);
+  chk('상대 기대값 규칙 항목 원문 + expect = verified true, relExpect 1건', j.verified === true && j.relExpect.length === 1 && j.relExpect[0].n === 1, j);
+  const { j: j2 } = run(na, [], x => x.n === naItem.n ? { result: 'pass', expect: 'kinds 키 값 None 25행' } : { result: 'pass' });
+  chk('상대 규칙 없는 항목에 expect = 종전대로 verified false', j2.verified === false && j2.relExpect.length === 0, j2); }
+
+// 개선안 20261217231132_INC: .vibe 상태 값 항목에 반영 뒤 확인 사유의 expect 가 붙은 pass = blocked(반영 뒤 확인), 절대 수 기대값 expect 는 종전대로 fail
+{ const sv = "python 측정(.vibe/orch/proposals): 재발 서명 있는 pending L3·L4 안 중 park 가 slow 로 시작하는 안 반영 전 11건 → 반영 뒤 U3 묶음 key 안(20261209073902_INC, 20261204192319_INC)은 park 없음, BATCH JOB order 앞쪽에 있음. node tools/VibeManager/test/t_batch_slow.js 에 'L3 묶음 재열림' 시험을 더해 시험 수가 늘어남. 반영 전 시험 수 미측정";
+  const sl = V.items(sv, { gated: true });
+  const sr = { verify_items: sl.map(x => x.n === 1 ? { n: 1, result: 'pass', expect: '코드 반영만으로 live 개선안 파일은 바뀌지 않음(사다리 점검이 VM 다시 로드 뒤 돌 때 풀림). live 값은 반영 뒤 확인 항목', note: 'slow 보류 L3·L4 11건 → 11건' } : { n: x.n, result: 'pass', note: 'PASS' }) };
+  const sj = V.judge(sl, sr, { gated: true, fixes: new Map() });
+  chk('20261217224657_SELF v1 .vibe 상태 값 + VM 다시 로드 expect = verified true, blocked v1, post 에 v1', sj.verified === true && sj.blocked.length === 1 && sj.blocked[0].n === 1 && sj.post.some(p => p.n === 1), sj);
+  const nv = '3) node tools/VibeManager/test/t_proc_registry.js tools/VibeManager : 반영 전 PASS 27 → 반영 뒤 기대 PASS 30, FAIL 0. 4) node tools/VibeManager/test/t_orch_afterwork.js tools/VibeManager : 반영 전 PASS 12 → 반영 뒤 기대 PASS 13, FAIL 0.';
+  const nl = V.items(nv, { gated: true });
+  const nj = V.judge(nl, { verify_items: [{ n: 1, result: 'pass', expect: '반영 전 PASS 36 → 반영 뒤 PASS 39(+3), FAIL 0', note: 'PASS 39' }, { n: 2, result: 'pass', note: 'PASS 13' }] }, { gated: true, fixes: new Map() });
+  chk('20261216224924_SELF 모양 절대 수 expect = 종전대로 verified false, fail v1', nj.verified === false && nj.fails.length === 1 && nj.fails[0].n === 1 && !nj.blocked.length, nj);
+  chk("items('VM 다시 로드 뒤 두 안 park 없음') = later", V.items('VM 다시 로드 뒤 두 안 park 없음', { gated: true })[0].when === 'later'); }
+
+// 개선안 20261218025417_INC: 편집 전 [반영 전 측정] reach false 인 fail = 기대값 바로잡음 대상(blocked), 측정 없음, 편집 뒤 측정, reach true = 종전대로 fail.
+//   fixClaims 는 n 이 숫자이고 was 또는 now 가 있는 객체만
+{ const s2 = { id: '20261217230712_SELF_2', title: 'REPORT.md 작성과 GATE_PASS', targets: ['Doc/vm_multi_project/proj_cfg/REPORT.md (신규)', 'Doc/vm_multi_project/proj_cfg/GATE_PASS (신규)'],
+    verify: "REPORT.md, GATE_PASS 있음. REPORT.md 에 '## 표', '## 시험 결과', '## 남은 NSCM 전용' 3절 있음. git status 로 SAMWON 저장소, nscm-fe, nscm-be 변경 0 줄 확인",
+    before_after: '없음 → REPORT.md = 표 링크. SAMWON 저장소, nscm-fe, nscm-be 변경 0 과 hold/RESUME_SAMWON_PB 보류 유지 확인' };
+  const preLine = (n, pre, reach) => `[반영 전 측정] ${JSON.stringify({ n, pre, reach })}`;
+  const s2Run = (preAt, reach) => {
+    const list = V.items(s2.verify, { gated: true });
+    const info = { ok: true, ops: [{ file: 'doc/vm_multi_project/proj_cfg/report.md', kind: 'write', at: 182 }], shells: [], shellAt: [],
+      texts: [{ at: preAt - 1, text: preLine(1, '파일 없음', true) }, { at: preAt - 1, text: preLine(2, '파일 없음', true) }, { at: preAt, text: preLine(3, 'nscm-fe 0줄, nscm-be 0줄, SAMWON 17줄(2026-12-02 수정분)', reach) }] };
+    const fx = V.expectFixes(s2, info, list, { changed: ['Doc/vm_multi_project/proj_cfg/REPORT.md'] });
+    const out = { verified: false, verify_items: [{ n: 1, result: 'pass', note: 'True' }, { n: 2, result: 'pass', note: '3절 True' }, { n: 3, result: 'fail', note: 'SAMWON 17줄' }] };
+    return { j: V.judge(list, out, { gated: true, fixes: fx.fixes }), fx, list };
+  };
+  const a = s2Run(150, false);
+  const fu = V.findingFollowups(a.j.findings, {}, s2);
+  chk('20261217230712_SELF_2 편집 전 reach false 측정 = verified true, blocked v3, post, 기대값 바로잡기 추가 항목',
+    a.j.verified === true && a.j.blocked.length === 1 && a.j.blocked[0].n === 3 && a.j.post.some(p => p.n === 3 && /반영 전부터 어긋남/.test(p.why)) && a.j.preMismatch.length === 1 && fu.length === 1 && /기대값 바로잡기 v3/.test(fu[0].title) && V.summary(a.j).includes('기대값 반영 전부터 어긋남 1건'), a.j);
+  const b = s2Run(190, false); const c = s2Run(150, true);
+  chk('같은 사례 측정 줄 편집 뒤(190 > 182) 또는 reach true = verified false, fails v3',
+    b.j.verified === false && b.j.fails.length === 1 && b.j.fails[0].n === 3 && !b.j.preMismatch.length && b.fx.pre.size === 0 && c.j.verified === false && c.j.fails[0].n === 3, { b: b.j.why, c: c.j.why });
+  const sv = "1) node tools/VibeManager/test/t_orch_selfapply.js tools/VibeManager : 반영 전 게이트(2026-12-16 22:35:39) 통과, PASS 건수는 반영 전 미측정. 앞 반영 뒤 22:45 = PASS 19 뒤 ENOENT exit 2 → 반영 뒤 기대 exit 0, ENOENT 없음, FAIL 0, PASS 건수는 반영 전과 같음. 2) node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeManager : 반영 전 게이트 통과, PASS 건수는 반영 전 미측정. 앞 반영 뒤 22:45 = PASS 103 뒤 ENOENT exit 2 → 반영 뒤 기대 exit 0, 'sync_log deps 에 파일과 이름' PASS, FAIL 0. 3) node tools/VibeManager/test/t_proc_registry.js tools/VibeManager : 반영 전 PASS 27 → 반영 뒤 기대 PASS 30, FAIL 0. 4) node tools/VibeManager/test/t_orch_afterwork.js tools/VibeManager : 반영 전 PASS 12 → 반영 뒤 기대 PASS 13, FAIL 0. 5) node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager : 반영 전 PASS 1136 → 반영 뒤 기대 PASS 1139(날짜 파일에만 있는 procs, mem 줄 읽기와 끝 상한 확인 3건 추가), FAIL 0. 6) node tools/Role/consultant/noop_apply.js --selftest : 반영 전 ALL PASS 3 → 반영 뒤 기대 ALL PASS 4(날짜 파일에만 있는 기록 1건).";
+  const sl = V.items(sv, { gated: true }); const sfx = V.expectFixes({ id: '20261216224924_SELF', targets: ['tools/VibeManager/proc-registry.js'], before_after: '' }, { ok: true, ops: [{ file: 'tools/vibemanager/proc-registry.js', at: 50 }], shells: [], shellAt: [], texts: [] }, sl, { changed: [] });
+  const sj = V.judge(sl, { verify_items: applyOf(sl).map(x => x.n === 3 || x.n === 5 ? { n: x.n, result: 'fail', note: x.n === 3 ? 'PASS 39' : 'PASS 1380' } : { n: x.n, result: 'pass', note: 'PASS' }) }, { gated: true, fixes: sfx.fixes });
+  chk('20261216224924_SELF 측정 없음 = 종전대로 verified false, fails v3, v5', applyOf(sl).length === 6 && sj.verified === false && sj.fails.map(f => f.n).join() === '3,5' && !sj.blocked.length, sj.why);
+  const fuText = `REPORT.md 를 만들었습니다. [기대값 확인] 은 적지 않았습니다. "followups": [${JSON.stringify({ title: '결과 확인 v3 기대값 바로잡기', evidence: 'x', targets: ['a'], newFiles: [], deletes: [], before_after: 'y', verify: 'z', rollback: 'r', impact: 'fix' })}]`;
+  const on = V.promptLines(V.items(s2.verify, { gated: true }), { expectFix: true }).join('\n');
+  chk('fixClaims 에 n 없는 followups 객체 글 = 0건, n 문자열 숫자 + now 는 1건, promptLines 에 [반영 전 측정] 지시',
+    V.fixClaims([{ at: 205, text: fuText }]).length === 0 && V.fixClaims([{ at: 1, text: fixLine({ n: '3', now: 'a' }) }]).length === 1 && on.includes('[반영 전 측정] {"n":번호,"pre":"측정값","reach":true|false}') && on.indexOf('[반영 전 측정]') < on.indexOf('[기대값 확인] 대상 파일을'), V.fixClaims([{ at: 205, text: fuText }])); }
+
 // readOps: at, shellAt, texts
 { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vexp_')); const log = path.join(tmp, 'a.log');
   const L = [

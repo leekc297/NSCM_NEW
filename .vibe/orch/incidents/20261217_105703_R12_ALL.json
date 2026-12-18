@@ -1,0 +1,124 @@
+{
+  "id": "20261217_105703_R12_ALL",
+  "at": "2026-12-17T10:57:03+09:00",
+  "ms": 1797472623546,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S5 실행 오류: webview:orchestra.error 오류 1회(새 서명)",
+  "screen": "",
+  "sig": "R12|S5|webview:orchestra.error | Uncaught ReferenceError: kitDp is not defined",
+  "count": 1,
+  "repeat": null,
+  "detail": "Uncaught ReferenceError: kitDp is not defined · ReferenceError: kitDp is not defined < at dpRun (<anonymous>:487:118) · 마지막 2026-12-17T10:18:15+09:00",
+  "evidence": {
+    "check": "S5",
+    "key": "S5|webview:orchestra.error | Uncaught ReferenceError: kitDp is not defined",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T11:14:28+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T11:17:31+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 확장 호스트 pid 5440 이 09:47 시작 때 불러 둔 옛 webview-kit.js(kitDp 없음, PARTS 에 dp 없음)를 쥔 채, 09:57:28 반영으로 바뀐 orchestra.js 를 VMO 창을 열 때 workbench.js:5869 에서 처음 불러 새 판이 올라왔다. 새 orchestra.js:1084 dpRun 이 kitDp 를 불렀지만 옛 script() 결과에 함수가 없어 10:18:15 ReferenceError 가 났다. webview-kit.js 가 orch-selfcheck.js:34 HOT_MO · 개선안 등록 20261217111730_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261217111731_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T11-14-40_inc20261217105703R12ALL_claude_orch.log",
+      "sec": 166,
+      "turns": 24,
+      "costUsd": 1.2318879999999999,
+      "files": []
+    },
+    {
+      "at": "2026-12-17T12:37:21+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S5 항목에서 사라졌지만 개선안 20261217111730_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "확장 호스트 pid 5440 이 09:47 시작 때 불러 둔 옛 webview-kit.js(kitDp 없음, PARTS 에 dp 없음)를 쥔 채, 09:57:28 반영으로 바뀐 orchestra.js 를 VMO 창을 열 때 workbench.js:5869 에서 처음 불러 새 판이 올라왔다. 새 orchestra.js:1084 dpRun 이 kitDp 를 불렀지만 옛 script() 결과에 함수가 없어 10:18:15 ReferenceError 가 났다. webview-kit.js 가 orch-selfcheck.js:34 HOT_MODULES 에 없어 hotReload(408줄)가 다시 읽지 않았다. missingLive 는 export 이름(.script)만 대조해서 script() 결과 안의 함수가 빠진 것을 잡지 못했다.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "vm_errors.jsonl 996줄, events.jsonl 16100~16180줄(pid 5440 시작, 09:57:28 selfcheck.sync orchestra.js와 webview-kit.js, vmo.tabs live false) 대조",
+        "result": "옛 kit 를 쥔 호스트에 새 orchestra.js 가 처음 올라온 순서를 확인함"
+      },
+      {
+        "grade": "A",
+        "what": "저장소판, 설치판(marisoft.vibe-manager-2.0.1) orchestra.js와 webview-kit.js 크기, kitDp 유무 비교. git HEAD 와 diff",
+        "result": "두 판 같음(289750, 14284바이트). kitDp, dp 묶음은 HEAD 이후 오늘 추가됨"
+      },
+      {
+        "grade": "A",
+        "what": "orch-selfcheck.js HOT_MODULES(34), staleHot(120), hotReload(402), missingLive(112) 소스 확인",
+        "result": "webview-kit.js 는 목록 밖이라 다시 읽지 않음. 이름 대조로는 이 경우를 못 잡음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. tools/VibeManager 는 개선안 대상이라 파일을 고치지 않음. 2026-12-17 11:2x 기준 vm_errors.jsonl 에 kitDp 오류 1건(10:18:15)만 있음",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "상태 없는 webview-kit.js 를 반영 뒤 바로 다시 읽는 목록에 넣어 옛 kit 와 새 웹뷰 코드가 섞이는 오류를 없앰",
+      "evidence": "vm_errors.jsonl:996 kitDp is not defined at dpRun(10:18:15) · events.jsonl:16130 09:57:28 selfcheck.sync orchestra.js와 webview-kit.js(pid 5440, 09:47:36 시작) · orch-selfcheck.js:34 HOT_MODULES 에 webview-kit.js 없음 · orch-selfcheck.js:408 목록 밖 파일은 다시 읽지 않음 · workbench.js:5869 require('./orchestra') 지연 로드 · webview-kit.js 는 require 없음, 최상위 값은 상수뿐(13, 130, 148~152줄)",
+      "targets": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_hotreload.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "전: HOT_MODULES 6개에 webview-kit.js 없음. kit 가 바뀌어도 창을 다시 로드하기 전까지 옛 script() 가 나가고, 늦게 불린 orchestra.js 새 판이 없는 kitDp 를 부름. 후: HOT_MODULES 에 'webview-kit.js' 를 넣음(주석에 상태 없음 근거). sync 뒤 hotReload 와 정기 staleHot 이 옛 exports 객체에 새 함수를 넣어 script(), OK_COLOR, kitDp 가 새 판으로 나감",
+      "verify": "node tools/VibeManager/test/t_orch_hotreload.js 에 시험 추가: 임시 폴더에 dp 묶음이 없는 webview-kit.js 를 require 한 뒤 dp 묶음이 있는 판으로 덮고 hotReload(['webview-kit.js']) 실행. 먼저 받아 둔 참조의 script() 에 'function kitDp' 가 있어야 함. 지금 값은 목록 밖이라 reload 로 분류되고 kitDp 없음(반영 전 미측정). 기대값은 hot 에 webview-kit.js 가 들어가고 kitDp 가 있음. 이어서 node tools/VibeManager/test/run_all.js 통과",
+      "rollback": "orch-selfcheck.js HOT_MODULES 에서 'webview-kit.js' 를 빼고 추가한 시험 블록 삭제",
+      "level": "L2",
+      "levelWhy": "같은 서명 과거 사건 0건, 오류 1회(vm_errors.jsonl 996줄). 같은 부류(상태 없는 공용 모듈이 목록 밖이라 옛 판이 남음)의 대기 안 20261217011026_VISION(orch-evkind.js)이 있지만 대상 모듈이 달라 이 안은 사례 1건을 막는 L2 로 냄",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12|S5|webview:orchestra.error | Uncaught ReferenceError: kitDp is not defined"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-selfcheck.js:hotReload",
+          "tools/VibeManager/orch-selfcheck.js:staleHot"
+        ],
+        "events": []
+      }
+    },
+    "followups": [
+      {
+        "title": "상태 없는 공용 모듈이 HOT_MODULES 밖에 있으면 자가진단이 알림(목록 한 줄씩 넣는 방식의 되풀이 차단)",
+        "evidence": "같은 부류 2건: 20261217011026_VISION(orch-evkind.js 옛 판으로 작업 재개 감지기 오류), 이번 webview-kit.js kitDp 오류(vm_errors.jsonl:996). 두 모듈 모두 require 없음, 최상위 값이 상수 또는 함수뿐인데 목록에 없었음(orch-selfcheck.js:34)",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js",
+          "tools/VibeManager/test/t_orch_hotreload.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: 상태 없는 모듈을 목록에 넣을지 사건이 난 뒤 한 건씩 판단함. 후: 자가진단 점검이 tools/VibeManager/*.js 중 다른 모듈을 require 하지 않고, 최상위 let/var 와 타이머, 구독자 등록이 없는데 HOT_MODULES 에 없는 파일을 warn 으로 목록화함",
+        "verify": "node tools/VibeManager/test/t_orch_hotreload.js 에 상태 없는 표본(목록 밖이면 warn), 상태 있는 표본(let 타이머, warn 없음) 추가. 지금 값은 반영 전 미측정. 기대값은 이번 안 반영 전 기준 webview-kit.js, orch-evkind.js 2개가 목록화됨",
+        "rollback": "추가한 점검 함수와 시험 블록 삭제",
+        "impact": "fix",
+        "level": "L3",
+        "levelWhy": "같은 원인(상태 없는 공용 모듈이 다시 읽기 목록 밖) 사례 2건: 20261217011026_VISION, 20261217_105703_R12_ALL"
+      }
+    ]
+  },
+  "proposal": "20261217111730_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217111730_INC",
+    "at": "2026-12-17T11:17:31+09:00"
+  },
+  "progressAt": "2026-12-17T11:17:31+09:00",
+  "gone": true
+}

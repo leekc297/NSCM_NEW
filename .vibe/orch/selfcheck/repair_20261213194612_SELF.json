@@ -1,0 +1,131 @@
+{
+ "proposal": {
+  "id": "20261213194612_SELF",
+  "title": "refs.csv 줄 원문을 지금 소스에 맞추고 P9 패치 다시 만들기",
+  "evidence": "2026-12-13 생성기를 임시 폴더로 실행한 결과 '줄 원문이 refs.csv 와 다름' 76행, 그중 지금 index.csv 처리 변경인 행 20건. 지금 다시 생성하면 ledger_diff.py, annotate.py, cloud_pkg.py, tools/packs 5파일의 절이 빠짐. e2e.diff 의 rowlink.u4, u5 절은 문맥 줄(4줄)이 지금 원문과 다름",
+  "targets": [
+   "Doc/vm_multi_project/p9/refs.csv",
+   "Doc/vm_multi_project/p9/patches/harness.diff",
+   "Doc/vm_multi_project/p9/patches/e2e.diff",
+   "Doc/vm_multi_project/p9/patches/docs.diff",
+   "Doc/vm_multi_project/p9/patches/packs.diff",
+   "Doc/vm_multi_project/p9/patches/tools_other.diff",
+   "Doc/vm_multi_project/p9/patches/index.csv"
+  ],
+  "before_after": "12-09 원문 기준 줄 번호와 원문 → 지금 원문 기준으로 고친 뒤 gen_patches.py 로 다시 생성. harness.diff 에 손으로 넣은 절이 있으면 patches/manual/harness 로 먼저 옮김",
+  "verify": "생성 뒤 index.csv 사유 '줄 원문이 refs.csv 와 다름' 행 수: 지금 76(임시 생성본), 기대 0. python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 의 pass: 반영 전 미측정, 기대 true",
+  "sig": "refs.csv 줄 원문을 지금 소스에 맞추고 pn 패치 다시 만들기",
+  "check": "FU",
+  "selfKey": "FU|20261209131027_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "expect": "'줄 원문이 refs.csv 와 다름' 5(가리키던 코드가 소스에서 지워진 행), verify_patches pass true",
+    "note": "1) grep -c '줄 원문이 refs.csv 와 다름' patches/index.csv: 137 → 5(1467, 1521, 1528, 1531, 1532, 모두 tools/VibeManager 에서 참조 줄이 지워짐). 바로잡은 기대 5와 맞음. 2) python -X utf8 patches/_gen/verify_patches.py(17:28): unlinked 0, index_dup 0, empty_act 0, change_rows_without_diff 0, syntax_new_errors 0, apply_check harness rc 1(나머지 5개 묶음 rc 0), change_rows_line_same 476, pass False. harness 실패 = gen_param_map.py:20, judge.py:23, llm_review.py:36 patch does not apply. 반영 전 harness.diff(.bak_20261216_self1716)도 같은 3파일 실패(임시 복사본 git apply --check rc 1). 반영 전 verify_patches 전체 pass 는 미측정."
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p9/refs.csv",
+   "Doc/vm_multi_project/p9/patches/harness.diff",
+   "Doc/vm_multi_project/p9/patches/e2e.diff",
+   "Doc/vm_multi_project/p9/patches/docs.diff",
+   "Doc/vm_multi_project/p9/patches/packs.diff",
+   "Doc/vm_multi_project/p9/patches/tools_other.diff",
+   "Doc/vm_multi_project/p9/patches/index.csv"
+  ],
+  "verify_result": "2026-12-16 17:28. 불일치 행 137 → 5. gen_patches 출력: refs 1613, index 1613, 변경 591, 그대로 782, 수동 190, 보류 50, patched_not_in_move 0, diffs harness 347, tools_other 49, e2e 20, docs 10, packs 19, vibemanager 21. 반영 전 절 대비 빠진 절 0, 새 절 5(ledger_diff.py, port_review.py, sp_dml_check.py, ops_struct.py, packs contract.js). verify_patches.py pass False, harness git apply 3파일 실패(반영 전에도 같은 실패). e2e, docs, packs, tools_other, vibemanager 는 apply rc 0.",
+  "obsolete": null,
+  "note": "17:16 반영이 창 다시 로드로 끊겨 복원된 뒤 다시 반영함. refs.csv 는 '줄' 칸만 132행 바뀜. vibemanager.diff 는 새로 만든 것과 같아 건드리지 않음(cmp 일치). harness.diff 에 손으로 넣은 절 중 다시 만들 때 빠진 절 0이라 manual/harness 로 옮길 것 없음. 작업 스크립트는 %TEMP%/p9fix(realign.py, run_gen.py, chk_harness.py)에 있음.",
+  "followups": [
+   {
+    "title": "gen_patches.py 가 CR 하나로 끝나는 줄을 줄 경계로 잘라 harness.diff 3파일 절이 git apply 에 실패",
+    "evidence": "tools/Harness/verify/judge.py 28줄이 CR 하나로 끝남(바이트 확인). gen_patches.py:587 text.splitlines(keepends=True) 가 이 CR 을 줄 경계로 봄. git apply --check 실패: gen_param_map.py:20, judge.py:23, llm_review.py:36. 반영 전 harness.diff 도 같은 실패",
+    "targets": [
+     "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+     "Doc/vm_multi_project/p9/patches/harness.diff",
+     "Doc/vm_multi_project/p9/patches/index.csv"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "lines = text.splitlines(keepends=True) → LF 기준으로 나눔(text.split('\\n') 에 '\\n' 을 붙여 keepends 로 만듦). 그 뒤 다시 생성",
+    "verify": "python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 의 apply_check.harness.rc: 지금 1, 기대 0",
+    "rollback": "gen_patches.py, harness.diff, index.csv 를 백업으로 되돌림",
+    "impact": "fix"
+   },
+   {
+    "title": "refs.csv 에서 가리키던 코드가 지워진 5행 정리",
+    "evidence": "refs 1467(t_harness_ps1_parse.js:5), 1521(t_wizard_panel.js:316), 1528(vm-project-create.js:225), 1531(vm-wizard-model.js:230), 1532(vm-wizard-panel.js:35). 원문 줄이 파일에 없음(Grep __dirname, '..' 0건)",
+    "targets": [
+     "Doc/vm_multi_project/p9/refs.csv",
+     "Doc/vm_multi_project/p9/patches/index.csv",
+     "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "사유 '줄 원문이 refs.csv 와 다름'으로 수동 처리 → 행을 '그대로(참조 줄 지워짐)'로 판정하거나 refs.csv 에서 뺌",
+    "verify": "index.csv 의 '줄 원문이 refs.csv 와 다름' 행 수: 지금 5, 기대 0",
+    "rollback": "refs.csv, index.csv, gen_patches.py 를 백업으로 되돌림",
+    "impact": "fix"
+   },
+   {
+    "title": "개선안 20261213194612_SELF 의 v1 기대값 정정(0 → 5)",
+    "evidence": "before_after 는 줄 번호와 원문을 지금 소스에 맞추는 일. 지워진 참조 5행은 맞출 줄이 없음",
+    "targets": [],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "기대 0 → 기대 5(위 5행 정리 안이 반영되면 0)",
+    "verify": "grep -c '줄 원문이 refs.csv 와 다름' Doc/vm_multi_project/p9/patches/index.csv: 지금 5",
+    "rollback": "해당 없음",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "17:16:55 VMO: 반영 전 게이트:구문 검사 115개 파일 통과, 시험 340/340개 파일 통과(PASS 10068, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1716",
+  "17:17:01 VMO: 반영 시작",
+  "17:21:03 VMO: 반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 7개(refs.csv 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 Doc/vm_multi_project/p9/refs.csv.bak_prerestore_20261216_172103 / harness.diff 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 Doc/vm_multi_project/p9/patches/harness.diff.bak_prerestore_20261216_172103 / docs.diff 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 Doc/vm_multi_project/p9/patches/docs.diff.bak_prerestore_20261216_172103 / packs.diff 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 Doc/vm_multi_project/p9/patches/packs.diff.bak_prerestore_20261216_172103 / index.csv 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 Doc/vm_multi_project/p9/patches/index.csv.bak_prerestore_20261216_172103) · 다시 대기(실패로 세지 않음)",
+  "17:22:04 VMO 자동(게이트 통과 조건): 승인",
+  "17:25:04 VMO: 반영 전 게이트:구문 검사 115개 파일 통과, 시험 340/340개 파일 통과(PASS 10072, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1722",
+  "17:25:17 VMO: 반영 시작",
+  "17:30:27 VMO: 반영 중 나온 추가 항목 3건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "17:30:27 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-16 17:28. 불일치 행 137 → 5. gen_patches 출력: refs 1613, index 1613, 변경 591, 그대로 782, 수동 190, 보류 50, patched_not_in_move 0, diffs harness 347, tools_other 49, e2e 20, docs 10, packs 19, vibemanager 21. 반영 전 절 대비 빠진 절 0, 새 절 5(ledger_diff.py, port_review.py, sp_dml_check.py · AI 편집만 되돌림(대상 파일 7개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261213194612_SELF",
+ "heldFollowups": [
+  {
+   "title": "gen_patches.py 가 CR 하나로 끝나는 줄을 줄 경계로 잘라 harness.diff 3파일 절이 git apply 에 실패",
+   "evidence": "tools/Harness/verify/judge.py 28줄이 CR 하나로 끝남(바이트 확인). gen_patches.py:587 text.splitlines(keepends=True) 가 이 CR 을 줄 경계로 봄. git apply --check 실패: gen_param_map.py:20, judge.py:23, llm_review.py:36. 반영 전 harness.diff 도 같은 실패",
+   "targets": [
+    "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+    "Doc/vm_multi_project/p9/patches/harness.diff",
+    "Doc/vm_multi_project/p9/patches/index.csv"
+   ]
+  },
+  {
+   "title": "refs.csv 에서 가리키던 코드가 지워진 5행 정리",
+   "evidence": "refs 1467(t_harness_ps1_parse.js:5), 1521(t_wizard_panel.js:316), 1528(vm-project-create.js:225), 1531(vm-wizard-model.js:230), 1532(vm-wizard-panel.js:35). 원문 줄이 파일에 없음(Grep __dirname, '..' 0건)",
+   "targets": [
+    "Doc/vm_multi_project/p9/refs.csv",
+    "Doc/vm_multi_project/p9/patches/index.csv",
+    "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py"
+   ]
+  },
+  {
+   "title": "개선안 20261213194612_SELF 의 v1 기대값 정정(0 → 5)",
+   "evidence": "before_after 는 줄 번호와 원문을 지금 소스에 맞추는 일. 지워진 참조 5행은 맞출 줄이 없음",
+   "targets": []
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": []
+}

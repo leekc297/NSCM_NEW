@@ -1,28 +1,36 @@
 {
   "id": "20261202133648_SELF_2",
-  "made": "2026-12-16 08:03:17",
+  "made": "2026-12-18 10:02:13",
   "summary": {
-    "keys": 35,
+    "keys": 37,
     "compare1_vs_p0_same_time": {
       "label": "(1) 같은 시각 p0_paths.js 종전 계산 대비",
       "same": 35,
-      "diff": 0,
-      "diff_keys": []
+      "diff": 2,
+      "diff_keys": [
+        "verifyDir",
+        "beDir"
+      ]
     },
     "compare2_vs_baseline": {
       "label": "(2) baseline.json values(12:15) 대비",
       "baseline": "Doc/vm_multi_project/p0/baseline.json",
       "same": 33,
-      "diff": 2,
+      "diff": 4,
       "diff_keys": [
         "extDir",
-        "claude"
+        "claude",
+        "verifyDir",
+        "beDir"
       ],
       "diff_env_keys": [
         "extDir",
         "claude"
       ],
-      "diff_non_env_keys": []
+      "diff_non_env_keys": [
+        "verifyDir",
+        "beDir"
+      ]
     },
     "root_source": "env:VIBE_PROJECT",
     "project_file": "C:\\Projects\\NSCM\\vibe\\project.json",
@@ -349,6 +357,18 @@
       ],
       "same": true,
       "cause": ""
+    },
+    {
+      "key": "verifyDir",
+      "after": "C:\\Projects\\NSCM\\Doc\\verify",
+      "same": false,
+      "cause": "종전 계산에 키 없음"
+    },
+    {
+      "key": "beDir",
+      "after": "C:\\Projects\\NSCM\\nscm-be",
+      "same": false,
+      "cause": "종전 계산에 키 없음"
     }
   ],
   "compare2": [
@@ -542,7 +562,7 @@
       "after": "claude",
       "same": false,
       "env_key": true,
-      "cause": "Claude CLI 자동 선택 결과가 바뀜(설치된 Claude Code 확장 2.1.333 → claude). 계산식 차이 아님. 후보 = C:\\Users\\LG\\.local\\bin\\claude.exe = ? ; C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe = ? ; C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.347-win32-x64\\resources\\native-binary\\claude.exe = ?"
+      "cause": "Claude CLI 자동 선택 결과가 바뀜(설치된 Claude Code 확장 2.1.333 → claude). 계산식 차이 아님. 후보 = C:\\Users\\LG\\.local\\bin\\claude.exe = ? ; C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe = ? ; C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.347-win32-x64\\resources\\native-binary\\claude.exe = ? ; C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.348-win32-x64\\resources\\native-binary\\claude.exe = ? ; C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.351-win32-x64\\resources\\native-binary\\claude.exe = ?"
     },
     {
       "key": "claudeModelSet",
@@ -707,6 +727,20 @@
       "same": true,
       "env_key": false,
       "cause": ""
+    },
+    {
+      "key": "verifyDir",
+      "after": "C:\\Projects\\NSCM\\Doc\\verify",
+      "same": false,
+      "env_key": false,
+      "cause": "baseline 에 키 없음"
+    },
+    {
+      "key": "beDir",
+      "after": "C:\\Projects\\NSCM\\nscm-be",
+      "same": false,
+      "env_key": false,
+      "cause": "baseline 에 키 없음"
     }
   ]
 }

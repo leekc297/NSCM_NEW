@@ -1,0 +1,48 @@
+OK   t_agent_bind_pending.js  PASS 7  11.3s
+OK   t_engine_hotreload.js  PASS 14  12.6s
+OK   t_orch_improve_prior.js  PASS 17  12.9s
+OK   t_orch_applyfail.js  PASS 34  2.6s
+OK   t_fs_retry.js  PASS 33  3.8s
+OK   t_orch_batch.js  PASS 187  1.5s
+OK   t_offthread.js  PASS 18  7s
+OK   t_end_after_running.js  PASS 12  3.1s
+OK   t_orch_ladder.js  PASS 121  1.4s
+OK   t_improve_link.js  PASS 73  19.8s
+OK   t_orch_ledger.js  PASS 41  2.2s
+OK   t_orch_usercheck_trial.js  PASS 31  1.8s
+OK   t_orch_batch_park.js  PASS 41  0.6s
+OK   t_orch_usercheck_u21_cause.js  PASS 33  0.9s
+OK   t_orch_plans.js  PASS 39  1.7s
+OK   t_orch_ladder_recur_time.js  PASS 30  0.9s
+OK   t_orch_vision.js  PASS 50  0.9s
+OK   t_task_pick.js  PASS 85  0.4s
+OK   t_orch_selfcheck_eligible.js  PASS 18  0.2s
+OK   t_orch_history_kind.js  PASS 97  0.9s
+OK   t_applyfail_cause_gone.js  PASS 21  0.9s
+OK   t_orch_userrule.js  PASS 29  0.3s
+OK   t_json_retry.js  PASS 14  0.5s
+OK   t_orch_hotreload.js  PASS 49  0.5s
+OK   t_joblist_engine.js  PASS 8  0.4s
+OK   t_usercheck_u17_u28.js  PASS 31  0.3s
+OK   t_orch_propstate.js  PASS 16  0.1s
+OK   t_job_list.js  PASS 13  0.2s
+OK   t_batch_close_release.js  PASS 21  0.3s
+OK   t_u33_consult.js  PASS 9  0.2s
+OK   t_orch_ccwork.js  PASS 8  0.1s
+OK   t_trim_done_fix.js  PASS 16  0.2s
+OK   t_wave_own_fail.js  PASS 17  26.4s
+OK   t_orch_usercheck.js  PASS 1409  51.8s
+OK   t_orch_wave.js  PASS 76  95.5s
+FAIL t_orch_selfcheck.js  PASS 124  FAIL 파일 변경 직후 tick = S3 뺀 가벼운 점검 · R12 사건 수 그대로 · S3 시각 그대로 ["S5","S6","S7","S8","S9","S10","S13","S14","S15","S16","S17  29.4s
+     | (node:99696) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+     | (Use `node --trace-deprecation ...` to show where the warning was created)
+FAIL t_orch_viewlist.js  PASS 37  1.7s
+     | <anonymous_script>:4
+     |   const dir = propDir(); if (dir !== propMemoDir) { propMemo.clear(); propMemoDir = dir; }
+     |                                      ^
+     | ReferenceError: propMemoDir is not defined
+     |     at list (eval at <anonymous> (C:\Projects\NSCM\tools\VibeManager\test\t_orch_viewlist.js:141:29), <anonymous>:4:38)
+     |     at Object.listAll (eval at <anonymous> (C:\Projects\NSCM\tools\VibeManager\test\t_orch_viewlist.js:141:29), <anonymous>:17:29)
+     |     at Object.<anonymous> (C:\Projects\NSCM\tools\VibeManager\test\t_orch_viewlist.js:142:68)
+SOME FAIL  파일 35/37  PASS 2879  FAIL 3  재실행 2  삭제 0  동시 8  동시실패 단독통과 0  110.5s
+RESULT_FILE C:\Users\LG\AppData\Local\Temp\vm_run_all_result_ea0a5417430f.json

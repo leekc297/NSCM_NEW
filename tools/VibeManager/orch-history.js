@@ -16,6 +16,9 @@ let getPaths = null; let opts = {}; let busy = false; let prog = null;
 const listeners = new Set(); // fn({type:'history', kind:'progress'|'done'|'error', ...})
 
 const P = () => getPaths();
+// 검증 폴더(개선안 20261217230659_SELF_2). paths.verifyDir, 없으면 vibe-ctx 기본값과 같은 root/Doc/verify. 문구에는 root 상대 경로
+const verifyDir = () => P().verifyDir || path.join(P().root, 'Doc/verify');
+const verifyRel = () => path.relative(P().root, verifyDir()).replace(/\\/g, '/');
 const histDir = () => path.join(P().vibeDir, 'orch', 'history');
 const vmDir = () => path.join(P().root, 'tools', 'VibeManager');
 const two = n => String(n).padStart(2, '0');
@@ -500,10 +503,10 @@ function collectMemories() {
 // ── H8: 검사기 결함 문서 · 룰 변경 이력 ──
 function collectDocs() {
   const out = []; const root = P().root;
-  const f1 = path.join(root, 'Doc', 'verify', '_checker_defects.md'); const t1 = readText(f1);
+  const f1 = path.join(verifyDir(), '_checker_defects.md'); const t1 = readText(f1);
   if (t1) { let yr = '2026'; try { yr = String(new Date(fs.statSync(f1).mtimeMs).getFullYear()); } catch { }
     t1.split(/\r?\n/).forEach((ln, i) => { const m = /^## (T\d+(?:~T\d+)?)\s*\(([^)]*)\)\s*(.*)$/.exec(ln); if (!m) return; const d = /(?:(\d{4})-)?(\d{2})-(\d{2})(?:\s+(\d{1,2}:[\dx]{2}))?/.exec(m[2]) || [];
-      out.push({ id: `DEF:${m[1]}`, kind: 'defect', date: d[2] ? `${d[1] || yr}-${d[2]}-${d[3]}` : '', time: (d[4] || '').replace(/x/g, '0'), area: 'CheckList 엔진', title: `검사기 결함 ${m[1]} ${m[3] || m[2]}`.slice(0, 200), screens: screensOf(ln), files: [], ask: [], sources: [{ src: 'Doc/verify/_checker_defects.md', line: i + 1 }] }); }); }
+      out.push({ id: `DEF:${m[1]}`, kind: 'defect', date: d[2] ? `${d[1] || yr}-${d[2]}-${d[3]}` : '', time: (d[4] || '').replace(/x/g, '0'), area: 'CheckList 엔진', title: `검사기 결함 ${m[1]} ${m[3] || m[2]}`.slice(0, 200), screens: screensOf(ln), files: [], ask: [], sources: [{ src: `${verifyRel()}/_checker_defects.md`, line: i + 1 }] }); }); }
   for (const e of lsDir(path.join(root, 'Doc', '_archive'))) { if (!/^CLAUDE_changelog_.*\.md$/.test(e.name)) continue;
     readText(path.join(root, 'Doc', '_archive', e.name)).split(/\r?\n/).forEach((ln, i) => { const m = /^(?:- |### )(\d{4}-\d{2}-\d{2})\s*(.*)$/.exec(ln); if (!m || !m[2]) return;
       out.push({ id: `RULE:${e.name}:${i + 1}`, kind: 'rule', date: m[1], time: '', area: '룰·hook', title: redact(m[2]).slice(0, 200), screens: [], files: [], ask: [], sources: [{ src: `Doc/_archive/${e.name}`, line: i + 1 }] }); }); }
@@ -600,7 +603,7 @@ function buildStats(entries, baks, mems, st) {
 const KIND_KO = { change: '변경', session: '세션', run: 'VM 실행', claude: 'Claude 호출', incident: '사건', proposal: '개선안', defect: '검사기 결함', rule: '룰 변경' };
 function renderMd(entries, st) {
   const L = []; const q = s => String(s || '').replace(/\s+/g, ' ').replace(/\|/g, '/');
-  L.push('# VIMAESTRO 작업 이력', '', `생성 ${st.at} (orch-history.js 가 만든 파일. 직접 고치지 않음)`, '');
+  L.push('# VibeManager 작업 이력', '', `생성 ${st.at} (orch-history.js 가 만든 파일. 직접 고치지 않음)`, '');
   L.push('## 건수', '', '| 구분 | 건수 |', '|---|---|');
   for (const k of Object.keys(KIND_KO)) L.push(`| ${KIND_KO[k]} | ${st.byKind[k] || 0} |`);
   L.push(`| 세션 중 VM 관련 | ${st.vmSessions} |`, `| 세션의 VM 파일 수정(Edit, Write) | ${st.vmEdits} |`, `| 변경 기록의 미확인 항목 | ${st.unverified} |`, `| 백업 파일(저장소 / 설치 폴더) | ${st.bakRepo} / ${st.bakInstalled} |`, `| 기간 | ${st.firstDate} ~ ${st.lastDate} |`, '');
@@ -750,7 +753,7 @@ async function summarize(week, force) {
   const inF = path.join(histDir(), `summary_${week}.in.json`); writeJson(inF, brief);
   const rel = path.relative(P().root, inF).replace(/\\/g, '/');
   const prompt = [
-    `VIMAESTRO(VM) 작업 이력 ${week} ~ ${to} 주간 ${items.length}건을 주제별로 정리한다. 파일을 고치지 않는다(읽기 전용).`,
+    `VibeManager(VM) 작업 이력 ${week} ~ ${to} 주간 ${items.length}건을 주제별로 정리한다. 파일을 고치지 않는다(읽기 전용).`,
     `입력 파일: ${rel} (항목 = id, kind, date, area, title, ask(사용자 지시 원문), files, unverified).`,
     '할 일: ① 같은 목적의 항목을 주제로 묶는다 ② 주제마다 무엇을 왜 바꿨는지 2~3문장 ③ 같은 지시가 되풀이된 지점과 같은 곳을 여러 번 고친 지점을 찾는다 ④ 확인이 안 끝난 항목을 모은다.',
     '근거는 입력 파일의 id 만 쓴다. 입력에 없는 사실, 추측, 평가 문구를 쓰지 않는다. 문장은 개조식(~함, ~임)으로 쓰고 수식어를 넣지 않는다.',
@@ -768,6 +771,6 @@ async function summarize(week, force) {
 
 function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 /** o = { paths: () => p, sessionDirs?: [폴더], writeMd?: false } */
-function init(o) { getPaths = o.paths; opts = o || {}; cacheEntries = null; try { const f = path.join(P().root, 'tools', 'Harness', 'rules', 'open_text_rules.json'); if (fs.existsSync(f)) loadOpenRules(f); } catch { }if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } if (opts.timer !== false) { autoTimer = setInterval(autoTick, 60000); if (autoTimer.unref) autoTimer.unref(); } return true; }
+function init(o) { getPaths = o.paths; opts = o || {}; cacheEntries = null; try { const p = P(); const rd = (p && p.rulesDir) || path.join(path.dirname(require('./vibe-ctx').harnessFileOf(p)), 'rules'); const f = path.join(rd, 'open_text_rules.json'); if (fs.existsSync(f)) loadOpenRules(f); } catch { }if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } if (opts.timer !== false) { autoTimer = setInterval(autoTick, 60000); if (autoTimer.unref) autoTimer.unref(); } return true; }
 
 module.exports = { _buildStats: buildStats, runsLogByDay,autoCfg, setAuto, autoTick, init, collect, collectHere, list, get, stats, status, weeks, summary, summarize, on, parseChangelog, applyProposalKind, fixKindOfProposal, changeKindOf, bqStemOf, applyRecords, readRecords, isUnverifiedSentence, openLine, openRules, loadOpenRules, fixKindOf, FIX_KINDS, redact, areaOf, weekOf, renderMd, KIND_KO };

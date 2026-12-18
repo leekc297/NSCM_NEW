@@ -1,6 +1,6 @@
 'use strict';
 const dfmt = require('./date-fmt'); // 2026-11-23 사용자: VM 일자 = Windows 일자 형식
-// VIMAESTRO 1.3.1 — 작업 이력: 화면(ID) 단위 작업 전/후 스냅샷(.vibe/history/<ID>/<ts>_<task>/{before,after}) + 화면별/일자별 목록 + 파일 diff
+// VibeManager 1.3.1 — 작업 이력: 화면(ID) 단위 작업 전/후 스냅샷(.vibe/history/<ID>/<ts>_<task>/{before,after}) + 화면별/일자별 목록 + 파일 diff
 //   대상(FE): 페이지 폴더(nscm-fe/features/<f>/src/pages/<dir>) 전체 · 대상(DB 객체): Doc/gen/<ID>/<ID>_PKG.sql, _registration.sql, _revert.sql
 //   before = 작업 시작 직전 · after = 작업 종료 시(없으면 열람 시점의 현재 상태와 비교)
 const vscode = require('vscode');
@@ -218,7 +218,7 @@ let panel = null;
 function open(api) {
   const render = () => { const p = api.paths(); panel.webview.html = require('./tiptheme').inject(html(list(p).filter(it => it.scope !== 'none'), panel._mode || 'date', panel._sel || '', liveOf(p))); };
   if (panel) { panel.reveal(); render(); return; }
-  panel = vscode.window.createWebviewPanel('vibeManager.history', 'Revision, VIMAESTRO ' + require('./package.json').version, vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
+  panel = vscode.window.createWebviewPanel('vibeManager.history', 'Revision, VibeManager ' + require('./package.json').version, vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
   panel.onDidDispose(() => { panel = null; });
   panel.webview.onDidReceiveMessage(async m => {
     const p = api.paths();
@@ -264,8 +264,10 @@ button{background:var(--vscode-button-background);color:var(--vscode-button-fore
 body.vscode-dark,body.vscode-high-contrast{color-scheme:dark}body.vscode-light,body.vscode-high-contrast-light{color-scheme:light}
 #l{flex:none;min-width:120px;box-sizing:border-box}#sp{flex:none;width:5px;cursor:col-resize;background:transparent}#sp:hover,#sp.drag{background:var(--vscode-focusBorder)}body.resizing{cursor:col-resize;user-select:none}
 body{padding:8px;box-sizing:border-box}#l.glass{border-right:1px solid var(--gb)}#r.glass{min-width:0;box-sizing:border-box}
+#r>*{zoom:var(--cz,1)}.cztip{position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:50;padding:2px 10px;border-radius:10px;font-size:11px;background:var(--vscode-editorWidget-background,#252526);color:var(--vscode-foreground);border:1px solid rgba(128,128,128,.35);box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}.cztip[hidden]{display:none}
 </style></head><body><div id="l" class="glass"><div class="tabs"><button class="sec${mode === 'screen' ? ' on' : ''}" data-m="screen">화면별</button><button class="sec${mode === 'date' ? ' on' : ''}" data-m="date">일자별</button><button class="sec" id="rf">새로고침</button><button class="sec" id="cl" title="왼쪽 목록을 숨깁니다">목록 접기</button> <input class="hq" id="hq" placeholder="검색(띄어쓰기로 단어를 나눔)" title="화면 ID, 작업, 일시, 메모에서 찾습니다. 대소문자 무시"> <span class="n" id="hn">${items.length}건 · .vibe/history</span></div>${left || '<div class="hint">이력 없음. 파이프라인/수선/PKG/등록 작업을 실행하면 작업 전·후 스냅샷이 쌓입니다.</div>'}</div><div id="sp" title="끌어서 왼쪽 목록 너비를 바꿉니다"></div><div id="r" class="glass"><button class="sec" id="ex" title="왼쪽 목록을 다시 보입니다">목록 펴기</button>${right}</div>
-<script>const vscode=acquireVsCodeApi();${require('./webview-kit').script(['drag'])}
+<script>const vscode=acquireVsCodeApi();${require('./webview-kit').script(['drag','zoom'])}
+kitZoom(vscode,'#r','hist'); // 2026-12-14 개선안 20261210045803_SELF(R408): 오른쪽 상세 Ctrl+휠 글자 확대, 축소
 const SEL=${JSON.stringify(sel)};
 const setCol=c=>{document.body.classList.toggle('collapsed',c);vscode.setState(Object.assign({},vscode.getState()||{},{collapsed:c}));};setCol(!!(vscode.getState()||{}).collapsed);
 document.getElementById('cl').onclick=()=>setCol(true);document.getElementById('ex').onclick=()=>setCol(false); // 2026-11-26 R178: Revision 창 왼쪽 목록(#l) 접기와 펴기, 접힘 상태는 setState 로 유지

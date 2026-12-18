@@ -112,4 +112,39 @@ chk('runId 없음, 실행 중과 칸=값을 같이 적음', JSON.stringify(rs.no
   const auto = [1, 2, 3].map(i => ({ ms: 1797000000000 + i, type: 'selfcheck.autoapply', ok: true, title: '반영 시도' }));
   chk('그 서명으로 selfcheck.autoapply 3줄 = 0건', rs.hits(s, { incidents: [], events: auto, sinceMs: 0 }).n === 0); }
 
+// 8) 개선안 20261217011611_INC: 이벤트 조건이 있는 서명의 R12|S13|U숫자 = 증상 규칙(셈 제외, symptom 표시). 표본 = 20261216020317_INC 서명, U49 사건 7건(20261216_234913_R12_ALL_2 ~ 234915)
+{ const SIG = { rules: ['R12|S13|U49'], events: [{ type: 'selfcheck', where: { stale: true, staleWhy: 'plan_state.json' } }] };
+  const T = 1797000000000; const since = T; const now = T + 100000;
+  const u49 = [0, 1, 2, 3, 4, 5, 6].map(i => ({ id: `20261216_23491${3 + (i % 3)}_R12_ALL_${i}`, rule: 'R12', sig: 'R12|S13|U49|x', ms: T + 1000 + i, detail: 'U49 다른 원인' }));
+  const other = { ms: T + 2000, type: 'selfcheck', stale: true, staleWhy: 'tools/Docs/make_docs.py', restaleNo: 1 };
+  const evFirst = { ms: T - 200000, type: 'chain.start', screen: 'X' };
+  const h0 = rs.hits(SIG, { incidents: u49, events: [evFirst, other], sinceMs: since, nowMs: now });
+  chk('U49 사건 7건 + staleWhy make_docs.py 줄 = n0, recur false, symptom rule:R12|S13|U49', h0.n === 0 && h0.recur === false && !h0.rules['R12|S13|U49'] && (h0.symptom || []).join() === 'rule:R12|S13|U49', JSON.stringify(h0));
+  const ps = [1, 2, 3].map(i => ({ ms: T + 3000 + i, type: 'selfcheck', stale: true, staleWhy: 'plan_state.json 변경' }));
+  const h1 = rs.hits(SIG, { incidents: u49, events: [evFirst, other].concat(ps), sinceMs: since, nowMs: now });
+  chk('plan_state.json 줄 효력 뒤 3건, 기준 0건 = n3, base0, recur true', h1.n === 3 && h1.base === 0 && h1.recur === true && h1.events === 3, JSON.stringify(h1));
+  const h2 = rs.hits({ rules: ['R12|S13|U49'] }, { incidents: u49, events: [], sinceMs: since, nowMs: now });
+  chk('이벤트 조건 없는 R12|S13|U49 서명 = U49 사건 7건 셈(종전), symptom 없음', h2.n === 7 && h2.rules['R12|S13|U49'] === 7 && !('symptom' in h2), JSON.stringify(h2));
+  const h3 = rs.hits({ rules: ['R12|S13|U49|x'], events: SIG.events }, { incidents: u49, events: [evFirst, other], sinceMs: since, nowMs: now });
+  chk('넷째 칸 있는 규칙(R12|S13|U49|x)은 이벤트 조건과 함께여도 셈(7건)', h3.n === 7 && !('symptom' in h3), JSON.stringify(h3));
+  const h4 = rs.hits({ rules: ['R12|S13|U49'], events: [{ type: 'incident' }] }, { incidents: u49, events: [], sinceMs: since, nowMs: now });
+  chk('넓은 이벤트 조건(incident)뿐이면 증상 처리 안 함(U49 7건 셈)', h4.n === 7 && !('symptom' in h4), JSON.stringify(h4)); }
+
+// 9) 개선안 20261217112232_INC: selfcheck.autoapply where 칸이 ok, status 뿐이면 넓은 조건. 표본 = 20261217043754_INC 서명, 효력 뒤 원인 부류 '검증' 실패 3줄, 게이트 시험 사건 0건
+{ const T = 1797100000000; const since = T; const now = T + 100000;
+  const SIG = { rules: ['R12|S13|U21|게이트 시험'], events: [{ type: 'selfcheck.autoapply', noRunId: false, running: false, where: { ok: false, status: 'apply-failed' } }] };
+  const fails = [1, 2, 3].map(i => ({ ms: T + 1000 + i, type: 'selfcheck.autoapply', ok: false, status: 'apply-failed', id: `P${i}`, cause: '검증' }));
+  const other = { id: '20261217_100000_R12_ALL', rule: 'R12', sig: 'R12|S13|U21|대상 어긋남|x|1', ms: T + 2000 };
+  const h = rs.hits(SIG, { incidents: [other], events: [{ ms: T - 200000, type: 'chain.start', screen: 'X' }].concat(fails), sinceMs: since, nowMs: now });
+  chk("'검증' 실패 3줄 + 게이트 시험 사건 0건 = n0, recur false, broad event:selfcheck.autoapply", h.n === 0 && h.recur === false && (h.broad || []).join() === 'event:selfcheck.autoapply' && !h.unmeasured, JSON.stringify(h));
+  chk('where {ok:false} 만 있어도 broad', (rs.norm({ events: [{ type: 'selfcheck.autoapply', where: { ok: false } }] }).broad || []).join() === 'event:selfcheck.autoapply');
+  chk('where 없는 selfcheck.autoapply 는 종전대로 broad 아님', !('broad' in rs.norm({ events: [{ type: 'selfcheck.autoapply' }] })));
+  const n2 = rs.norm({ events: [{ type: 'selfcheck.autoapply', where: { ok: false, status: 'apply-failed', id: 'X' } }] });
+  chk("where {ok:false,status:'apply-failed',id:'X'} 는 broad 아님", n2 && !('broad' in n2), JSON.stringify(n2));
+  const h2 = rs.hits({ events: [{ type: 'selfcheck.autoapply', where: { ok: false, status: 'apply-failed', id: 'P2' } }] }, { incidents: [], events: fails, sinceMs: since, nowMs: now });
+  chk('id 칸이 있는 조건은 그대로 셈(P2 1건)', h2.n === 1 && h2.events === 1, JSON.stringify(h2));
+  const gi = { id: '20261217_100100_R12_ALL', rule: 'R12', sig: 'R12|S13|U21|게이트 시험|y|1', ms: T + 3000 };
+  const h3 = rs.hits(SIG, { incidents: [other, gi], events: fails, sinceMs: since, nowMs: now });
+  chk('게이트 시험 사건 1건 = 규칙으로 1건 셈', h3.n === 1 && h3.rules['R12|S13|U21|게이트 시험'] === 1 && h3.events === 0, JSON.stringify(h3)); }
+
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

@@ -69,12 +69,12 @@ const initSearch: SearchCondition = {
 };
 
 // 개인화 조건 복원 역직렬화 키 — SubTitle F6 저장은 배열=콤마join·불리언=String 평문화(personalizeCondition).
-//   plan date(planStartYyyymmdd)는 conditionIncludeKeys opt-in 으로 저장/복원된다(사용자 요청 2026-10-13) —
-//   restore 가 이 값을 채우면 Form 자동선택(최신 date)이 덮지 않아 저장값대로 복원되고, planType/planSeq
-//   (날짜형 아님 → 이미 저장됨)와 함께 3단이 일관된다. 기간(from/to Yyyymmdd)은 여전히 저장 제외 —
-//   plan date 변경 시 Form effect 가 W52 로 재계산하므로 복원 불요.
+//   Plan Date/Type/Seq 는 저장·복원하지 않는다(사용자 지시 2026-12-17 — 종전 2026-10-13 plan date 저장 opt-in 폐기).
+//   과거 저장분이 DB 에 남아 있어도 NOT_RESTORED_KEYS 로 무시해 Form 자동선택(최신)이 적용되게 한다.
+//   기간(from/to Yyyymmdd)은 공용 날짜 제외 규칙으로 저장되지 않는다.
 const ARRAY_KEYS = new Set<string>(['fromSiteIds', 'toSiteIds', 'electrodeTypeIds']);
 const BOOL_KEYS = new Set<string>(['chkSum']);
+const NOT_RESTORED_KEYS = new Set<string>(['planStartYyyymmdd', 'planType', 'planSeq']);
 
 const initState: State = {
   initialized: false,
@@ -246,7 +246,7 @@ export const useShipmentPlanSemiStore = createPersistedStoreWithTab<State & Acti
         if (rows.length === 0) return;
         const patch: Record<string, unknown> = {};
         for (const { paramNm, paramCtn } of rows) {
-          if (!(paramNm in initSearch)) continue;
+          if (!(paramNm in initSearch) || NOT_RESTORED_KEYS.has(paramNm)) continue;
           const val = paramCtn ?? '';
           if (ARRAY_KEYS.has(paramNm)) patch[paramNm] = val ? val.split(',').filter(Boolean) : [];
           else if (BOOL_KEYS.has(paramNm)) patch[paramNm] = val === 'true';

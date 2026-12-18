@@ -26,6 +26,17 @@ chk('기본 이름 = VMA', F.freeName() === 'VMA' && F.FREE_NAME_DEF === 'VMA', 
   const n = wbm.createRunner(mkApi(store), {}); n.headless = false; n.inst = 1;
   chk('일반 창 키, 화면 ID 그대로', n.stateKey() === 'vibe.wb.state' && n.getState().id === 'DMF0082');
 }
+// 2-1) 개선안 20261214071620_SELF: VMA 창 2개 모델이 다르면 창마다 자기 모델(공용 저장값은 새 창의 첫 값)
+{
+  const store = {};
+  const mkF = () => { const w = wbm.createRunner(mkApi(store), {}); w.headless = false; w.free = true; return w; };
+  const A = mkF(), B = mkF();
+  A.setState(Object.assign({}, A.getState(), { model: 'opus', permissionMode: 'plan' }));
+  B.setState(Object.assign({}, B.getState(), { model: 'fable', permissionMode: 'acceptEdits' }));
+  chk('VMA 2개: A=opus, B=fable 순서로 저장 뒤 A 모델 = opus', A.getState().model === 'opus', A.getState().model);
+  chk('VMA 2개: A 권한 모드 = plan, B 모델 = fable', A.getState().permissionMode === 'plan' && B.getState().model === 'fable' && B.getState().permissionMode === 'acceptEdits', JSON.stringify([A.getState(), B.getState()]));
+  const C = mkF(); chk('새 VMA 창 첫 값 = 공용 저장값(마지막 저장 fable)', C.getState().model === 'fable', C.getState().model);
+}
 
 // 3) 창 제목: 공통 작업 창 = 이름(2개면 #k), 일반 창 번호에서 뺌
 {
@@ -110,7 +121,8 @@ chk('VMU HTML: Log 탭 단추, Revision 하위 탭 보임(종전)', /data-t="log
 // 6) 소스: 메시지 처리, 열기 분기
 {
   const src = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
-  chk('지시 앞 문맥 = [화면 ID 없음 · 이름] (웹뷰 bareQ 가 머리를 뗌)', /if \(wb\.free\) return `\[화면 ID 없음 · \$\{freeName\(\)\}\]/.test(src));
+  // 20261217201746_SELF: 머리말 문장을 freeHead 로 나눔(구분 표지 ' — 참고 후: ' 값은 그대로)
+  chk('지시 앞 문맥 = [화면 ID 없음 · 이름] (웹뷰 bareQ 가 머리를 뗌)', /const freeHead = \(\) => `\[화면 ID 없음 · \$\{freeName\(\)\}\]/.test(src) && /if \(wb\.free\) return `\$\{freeHead\(\)\} · [^\n]*— 참고 후: \$\{text\}`/.test(src));
   chk('pickId, newScreen 거절', (src.match(/if \(wb\.free\) \{ wb\.post\(\{ type: 'chat', role: 'meta', text: `\$\{freeName\(\)\} 창은 화면 ID 를 쓰지 않습니다/g) || []).length === 2);
   chk('화면 ID 메뉴 = 일반 창으로 넘김', /if \(wb\.free && item && item\.needsId\) \{\s*const nw = open\(api, \{\}\)/.test(src));
   chk('열기: 같은 종류 창만 재사용', /\[lastWB, \.\.\.panels\]\.find\(w => w && w\.panel && panels\.has\(w\) && !!w\.free === free\)/.test(src));

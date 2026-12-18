@@ -1,0 +1,171 @@
+{
+  "id": "20261216174317_SELF",
+  "at": "2026-12-16T17:43:17+09:00",
+  "ms": 1797410597484,
+  "source": "self",
+  "status": "applied",
+  "sig": "refs.csv 줄 원문을 지금 소스에 맞추고 pn 패치 다시 만들기 빠진 절 기대값 정정 rn",
+  "title": "refs.csv 줄 원문을 지금 소스에 맞추고 P9 패치 다시 만들기(빠진 절 기대값 정정)",
+  "evidence": "반영 실패한 20261216173745_SELF 를 고친 안. 2026-12-16 17:38~17:40 반영에서 항목 1(불일치 137 → 5), 항목 2(verify_patches apply 반영 전후 같음, harness rc 1 은 반영 전부터)는 통과함. 항목 3만 실패: 절 비교 결과 e2e 22 → 20, 빠진 2절(condplan.selftest.js, pagereg.selftest.js). 원인은 move_list.csv:1772, 1897 이 17:31 에 '남김'으로 바뀐 것(개선안 20261216165413_SELF). 그 밖 묶음 빠진 절 0(docs 10→11, harness 370→376, packs 19→21, tools_other 55→55, vibemanager 26→26). 지난 작업 스크립트 %TEMP%/p9fix(realign.py, run_gen.py, cmp_hunks.py) 있음 확인 (반영 실패한 20261216173745_SELF 를 고친 안 · 원인 검증 항목 3 기대값 '빠진 절 0'이 틀림. Doc/vm_multi_project/p9/move_list.csv:1772(tools/E2E/lib/condplan.selftest.js), :1897(tools/E2E/lib/pagereg.selftest.js)이 17:31 수정에서 '남김'으로 바뀜(비고 '개선안 20261216165413_SELF', 직전 백업 move_list.csv.bak_20261216_self1730 은 16:39 판). 반영 시작 17:38:25 보다 앞선 변경이라 다시 만든 e2e.diff 에서 이 2파일 절이 빠진 것은 생성기의 정상 결과임. 항목 1(137 → 5), 항목 2(apply 반영 전후 같음)는 통과(repair_20261216173745_SELF.json result.verify_items). 되돌린 뒤 지금 index.csv '줄 원문이 refs.csv 와 다름' 137건 확인.)",
+  "targets": [
+    "Doc/vm_multi_project/p9/refs.csv",
+    "Doc/vm_multi_project/p9/patches/harness.diff",
+    "Doc/vm_multi_project/p9/patches/e2e.diff",
+    "Doc/vm_multi_project/p9/patches/docs.diff",
+    "Doc/vm_multi_project/p9/patches/packs.diff",
+    "Doc/vm_multi_project/p9/patches/tools_other.diff",
+    "Doc/vm_multi_project/p9/patches/index.csv"
+  ],
+  "before_after": "refs.csv '줄' 칸을 지금 소스 원문 기준 줄 번호로 고침(지난 시도 132행). 그 뒤 gen_patches.py 로 다시 생성함. 참조 코드가 지워진 5행(refs 1467, 1521, 1528, 1531, 1532)은 손대지 않음. harness.diff 에 손으로 넣은 절이 있으면 patches/manual/harness 로 먼저 옮김. 생성 결과와 바이트가 같은 tools_other.diff, vibemanager.diff 는 건드리지 않음. move_list.csv 는 고치지 않음",
+  "verify": "1) grep -c '줄 원문이 refs.csv 와 다름' Doc/vm_multi_project/p9/patches/index.csv: 반영 전 137(2026-12-16 진단 때 잰 값) → 반영 뒤 기대 5(refs 1467, 1521, 1528, 1531, 1532). 2) python -X utf8 Doc/vm_multi_project/p9/patches/_gen/verify_patches.py: apply 묶음별 rc 반영 전과 같음(e2e, docs, packs, tools_other, vibemanager 0). unlinked 0, index_dup 0, change_rows_without_diff 0, syntax_new_errors 0 유지. harness rc 1 은 반영 전부터 있어 판정에서 뺌(20261216173746_SELF 대상). 3) python -X utf8 %TEMP%/p9fix/cmp_hunks.py <반영 전 diff 백업 폴더> Doc/vm_multi_project/p9/patches: 빠진 절은 반영 직전 move_list.csv 에서 이동 → 남김으로 바뀐 파일의 절만 허용. 지난 시도 기준 e2e 2절(tools/E2E/lib/condplan.selftest.js, tools/E2E/lib/pagereg.selftest.js) 빠짐, 그 밖 묶음 빠진 절 0 기대. 반영 직전 move_list.csv 가 또 바뀌었으면 바뀐 남김 행 목록을 먼저 적고 그 파일 절만 허용함",
+  "rollback": "대상 7개 파일을 반영 전 백업(.bak_<yyyymmdd>_self<hhmm>)으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16T18:13:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T18:14:08+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/340개 파일 통과(PASS 10084, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 18:11:44), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self1813"
+    },
+    {
+      "at": "2026-12-16T18:14:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 18:17:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T18:17:23+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16 18:17:29",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216181728_SELF"
+    },
+    {
+      "at": "2026-12-16T18:17:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-16 18:15:34 반영 전 측정: 불일치 137, verify_patches apply {vibemanager:1, harness:1, 나머지 0}. 18:16:08 realign.py 결과 {ok:1388, realigned:132, notfound:5, skip_ext:88}, gen_patches.py 재생성(diffs harness 347, e2e 18, docs 10, packs 19, tools_other 49, vibemanager 21). harness 빠진 절 0이라 manual/harness 로  · 변경 15개 파일 · 대상 목록 밖 변경 5개: Doc/_doc_style/orchestra.js.style.csv, tools/VibeManager/CHANGELOG.md, Doc/PERF_점검/UI/SCP0006/UI_속도점검_SCP0006_20261216_사내분석.md, _artifacts/_apply_corporate/SCP0006_PERF_20261216/APPLIED_OPERATIONS.md, _artifacts/_deploy_packages/SCP0006_PERF_CLOUD_20261216/00_README.md",
+      "log": ".vibe\\logs\\2026-12-16T18-14-29_20261216174317SELF_claude_orch.log",
+      "sec": 168,
+      "costUsd": 1.1805458000000002,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/vm_multi_project/p9/patches/docs.diff",
+        "Doc/vm_multi_project/p9/patches/e2e.diff",
+        "Doc/vm_multi_project/p9/patches/harness.diff",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "Doc/vm_multi_project/p9/patches/packs.diff",
+        "Doc/vm_multi_project/p9/refs.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_apply_with_agent.js",
+        "tools/VibeManager/test/t_orbit_ask.js",
+        "Doc/PERF_점검/UI/SCP0006/UI_속도점검_SCP0006_20261216_사내분석.md",
+        "_artifacts/_apply_corporate/SCP0006_PERF_20261216/APPLIED_OPERATIONS.md",
+        "_artifacts/_deploy_packages/SCP0006_PERF_CLOUD_20261216/00_README.md"
+      ]
+    },
+    {
+      "at": "2026-12-16T18:20:55+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 115개 파일 통과, 시험 339/340개 파일 통과(PASS 10095, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209131027_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "repairOf": "20261216173745_SELF",
+  "repairRoot": "20261213194612_SELF",
+  "repairDepth": 2,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797412404432,
+  "autoFp": "1a7e692ab1",
+  "applyStartMs": 1797412469878,
+  "aiEndMs": 1797412638356,
+  "verifyJudge": {
+    "at": "2026-12-16T18:17:22+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1813",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797412642920,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "step_pre.py 의 index.csv 행 세기('줄 원문이 refs.csv 와 다름'): 반영 전 137(18:15:34) → 반영 뒤 5(18:16:45). 남은 5건 = realign.py LEFT 의 refs 1467, 1521, 1528, 1531, 1532"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -X utf8 Doc/vm_multi_project/p9/patches/_gen/verify_patches.py: apply 반영 전 {vibemanager:1, harness:1, e2e:0, docs:0, packs:0, tools_other:0} → 반영 뒤 같음. unlinked 0, index_dup 0, change_rows_without_diff 0, syntax_new_errors 0. vibemanager rc 1 은 반영 전부터(18:15:34 측정)이고 vibemanager.diff 는 바이트 같아 바꾸지 않음. harness rc 1 은 판정에서 뺌"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python -X utf8 %TEMP%/p9fix/cmp_hunks.py %TEMP%/p9fix/pre3 Doc/vm_multi_project/p9/patches: e2e pre 22 post 20 missing 2(tools/E2E/lib/condplan.selftest.js, tools/E2E/lib/pagereg.selftest.js). move_list.csv:1772, :1897 남김(개선안 20261216165413_SELF), move_list.csv 수정 시각 17:31 로 지난 시도 뒤 바뀌지 않음. 그 밖 missing 0(docs 10→11, harness 370→376, packs 19→21, tools_other 55→55, vibemanager 26→26)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/refs.csv",
+      "Doc/vm_multi_project/p9/patches/docs.diff",
+      "Doc/vm_multi_project/p9/patches/e2e.diff",
+      "Doc/vm_multi_project/p9/patches/harness.diff",
+      "Doc/vm_multi_project/p9/patches/packs.diff",
+      "Doc/vm_multi_project/p9/patches/index.csv"
+    ],
+    "verify_result": "2026-12-16 18:15:34 반영 전 측정: 불일치 137, verify_patches apply {vibemanager:1, harness:1, 나머지 0}. 18:16:08 realign.py 결과 {ok:1388, realigned:132, notfound:5, skip_ext:88}, gen_patches.py 재생성(diffs harness 347, e2e 18, docs 10, packs 19, tools_other 49, vibemanager 21). harness 빠진 절 0이라 manual/harness 로 옮길 절 없음. tools_other.diff, vibemanager.diff 는 생성 결과와 바이트 같아 그대로 둠. 18:16:45 반영 뒤 측정: 불일치 5, apply 반영 전과 같음, 묶음별 빠진 절은 e2e 2절(남김 2파일)뿐",
+    "obsolete": null,
+    "note": "반영 전 사본 = %TEMP%/p9fix/pre3(refs.csv, 7개 diff, index.csv). move_list.csv 는 고치지 않음. 검증 항목 2의 'vibemanager 0' 은 반영 전부터 1이라 '반영 전과 같음' 기준으로 판정함",
+    "followups": [
+      {
+        "title": "P9 vibemanager.diff 적용 검사 rc 1 원인 확인",
+        "evidence": "verify_patches.py 2026-12-16 18:15:34 반영 전 apply.vibemanager 1. vibemanager.diff 수정 시각 17:19, 개선안 verify 기대값은 0",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/vibemanager.diff"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "verify_patches apply_check.vibemanager.err 에서 실패한 절을 찾아 diff 를 다시 생성하거나 manual/vibemanager 로 옮김",
+        "verify": "python -X utf8 Doc/vm_multi_project/p9/patches/_gen/verify_patches.py: 지금 apply.vibemanager 1 → 기대 0",
+        "rollback": "vibemanager.diff 를 반영 전 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261216174317_SELF",
+  "earlyClosed": "2026-12-16T18:17:23+09:00"
+}

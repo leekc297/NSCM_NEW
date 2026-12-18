@@ -15,7 +15,16 @@ const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: t
 const selfDir = () => path.join(P().vibeDir, 'orch', 'selfcheck');
 const outFile = () => path.join(selfDir(), 'checker_scan.json');
 const metaFile = () => path.join(selfDir(), 'checker_diag.json');
-const SCRIPT = 'tools/Harness/verify/checker_defect_scan.py';
+// 개선안 20261217230708_SELF: 검사 스크립트 = 프로젝트 팩 값(orch-dict pack.checkerScan, 없으면 NSCM 값). 루트 기준 상대 경로 또는 절대 경로
+const scanScript = () => { const d = require('./orch-dict'); return d.pack.checkerScan(getPaths ? P().root : undefined); };
+// 개선안 20261218011815_SELF: 지시 문구 속 하네스 폴더, 규칙 폴더 = paths().harnessDir, rulesDir 를 루트 기준 상대 경로로. 초기화 전이거나 값이 없으면 검사 스크립트 경로의 두 단계 위
+function dirWords() {
+  const p = getPaths ? P() : null; const root = (p && p.root) || '';
+  const r = f => (root && path.isAbsolute(f) ? path.relative(root, f) : f).replace(/\\/g, '/');
+  const h = (p && p.harnessDir) ? r(p.harnessDir) : path.posix.dirname(path.posix.dirname(String(scanScript()).replace(/\\/g, '/')));
+  const rules = (p && p.rulesDir) ? r(p.rulesDir) : `${h}/rules`;
+  return { h, rules, scan: r(String(scanScript())) };
+}
 // 2026-11-27 사용자 지시('사람이 진행한 데스크톱·VS Code 보완을 VMO 가 자발적으로 도출해서 보완'): 작업 영역 탐지기(잠금 사실 해석 LOCKFACTS 등)와
 //   사람 세션 작업 이어받기는 orch-sessionwork.js 가 맡고, 이 모듈의 check()·maybeDiagnose() 가 같이 부른다(S16 항목 S16|A|… · S16|W|…).
 let sessWork = null; try { sessWork = require('./orch-sessionwork'); } catch (e) { errlog.note('orch-checkerscan', 'require orch-sessionwork', e); }
@@ -28,7 +37,7 @@ function runScan(timeoutSec, script, outPath) {
   return new Promise(resolve => {
     let out = ''; let done = false;
     const fin = code => { if (done) return; done = true; clearTimeout(t); resolve({ code, out }); };
-    let ch; try { ch = spawn('python', [path.join(P().root, script || SCRIPT), '--if-changed', '--out', outPath || outFile()], { cwd: P().root, windowsHide: true }); } catch (e) { resolve({ code: -1, out: String(e.message || e) }); return; }
+    let ch; try { ch = spawn('python', [path.resolve(P().root, script || scanScript()),'--if-changed', '--out', outPath || outFile()], { cwd: P().root, windowsHide: true }); } catch (e) { resolve({ code: -1, out: String(e.message || e) }); return; }
     ch.stdout.on('data', d => { out += d; }); ch.stderr.on('data', d => { out += d; });
     ch.on('error', e => fin(-1, out += String(e.message || e))); ch.on('close', c => fin(c));
     const t = setTimeout(() => { try { ch.kill(); } catch { } fin(-2); }, (timeoutSec || 600) * 1000);
@@ -60,7 +69,7 @@ function rerunItem(j) {
   const ro = (j && j.rerun_order) || []; const rows = ro.reduce((a, x) => a + (x.rows || 0), 0);
   if (!rows) return null;
   const top = ro.slice(0, 8).map(x => `${x.screen} ${x.rows}행(${x.kind}, 측정 ${x.measured_at || '미확인'}) ${Object.entries(x.defects || {}).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => `${k} ${n}`).join(', ')}`);
-  return { level: 'warn', key: 'S16|RERUN', rows, what: `검사기 보완 뒤 재측정 대기 ${rows}행/${ro.length}화면`, detail: top.join(' | ') + (ro.length > 8 ? ` | 그 밖 ${ro.length - 8}화면(python ${SCRIPT} --rerun-list)` : '') };
+  return { level: 'warn', key: 'S16|RERUN', rows, what: `검사기 보완 뒤 재측정 대기 ${rows}행/${ro.length}화면`, detail: top.join(' | ') + (ro.length > 8 ? ` | 그 밖 ${ro.length - 8}화면(python ${scanScript()} --rerun-list)` : '') };
 }
 
 async function check() {
@@ -98,17 +107,18 @@ function lowerSeen(j, seen) {
 }
 
 function diagPrompt(rel) {
+  const w = dirWords();
   return [
     '.claude/agents/vm-orchestra.md 의 지킬 것을 따른다. 이번 일은 VMO 자가진단 S16 검사기 판정 결함 진단이다. 파일을 고치지 않는다(읽기만).',
     'VMO 목적(2026-11-26 사용자 지시): VM 의 파싱 → 분석 → 개발 → 보완 → 시험 → CheckList 가 제대로 돌도록 필요한 것을 스스로 찾아 보완하고, 없는 기능은 추가한다.',
-    `입력 파일 ${rel} 을 읽는다. items = 전 화면 원장(Doc/verify/<ID>/verify_ledger.csv) 판정 근거에서 tools/Harness/verify/checker_defect_scan.py 가 찾은 검사기 결함 후보(K1 한 글자 칸 이름, K2 같은 문구 반복, K3 재지 못한 행의 해당없음, K4 결과와 증거 어긋남, K5 칸 값 없음, K6 표시 칸인데 현재 그리드에 없음 해당없음, K7 증거에 터미널 색 코드 글자, K8 해소 원장 닫힘과 검증 원장 판정 불일치, K9 상세 시트 진입 사실(sheet_nav.json) 없음) 와 미검증 상위 묶음이다.`,
-    '할 일: 항목마다 예시 원장 행을 열고, 그 증거 문장을 만든 소스(Doc/e2e/specs/*.spec.ts, tools/E2E/lib/*.ts, tools/Harness/verify/*.py 의 put/result 대입)를 Grep 으로 찾아 원인을 확인한다. 검사기 결함이면 고치는 개선안을 올린다(최대 3건). 원장이 지난 측정분이라 이미 고쳐진 결함이면(소스에 수정이 있음) 올리지 않고 summary 에 적는다.',
+    `입력 파일 ${rel} 을 읽는다. items = 전 화면 원장(Doc/verify/<ID>/verify_ledger.csv) 판정 근거에서 ${w.scan} 가 찾은 검사기 결함 후보(K1 한 글자 칸 이름, K2 같은 문구 반복, K3 재지 못한 행의 해당없음, K4 결과와 증거 어긋남, K5 칸 값 없음, K6 표시 칸인데 현재 그리드에 없음 해당없음, K7 증거에 터미널 색 코드 글자, K8 해소 원장 닫힘과 검증 원장 판정 불일치, K9 상세 시트 진입 사실(sheet_nav.json) 없음) 와 미검증 상위 묶음이다.`,
+    `할 일: 항목마다 예시 원장 행을 열고, 그 증거 문장을 만든 소스(Doc/e2e/specs/*.spec.ts, tools/E2E/lib/*.ts, ${w.h}/verify/*.py 의 put/result 대입)를 Grep 으로 찾아 원인을 확인한다. 검사기 결함이면 고치는 개선안을 올린다(최대 3건). 원장이 지난 측정분이라 이미 고쳐진 결함이면(소스에 수정이 있음) 올리지 않고 summary 에 적는다.`,
     '규칙',
-    '- 재지 못한 행은 미검증(ERROR)이다(2026-11-11 결정). 해당없음(NA)은 원문·메타 근거가 있을 때만. 예외: tools/Harness/rules/checker_scan_ignore.csv 의 사용자 결정(결함 유형 행 직접 일치 없음 = 해당없음 유지)은 바꾸지 않는다.',
+    `- 재지 못한 행은 미검증(ERROR)이다(2026-11-11 결정). 해당없음(NA)은 원문·메타 근거가 있을 때만. 예외: ${w.rules}/checker_scan_ignore.csv 의 사용자 결정(결함 유형 행 직접 일치 없음 = 해당없음 유지)은 바꾸지 않는다.`,
     '- 원장 파일(verify_ledger.csv)·CheckList 결과물을 직접 고치는 안은 올리지 않는다. 검사기(판정 코드)를 고친다. 다음 CheckList 실행부터 반영된다.',
     '- 개선안마다 근거(입력 항목 key, 원장 화면·행 번호, 소스 파일:줄)를 적는다. 소스에서 확인하지 못한 것은 올리지 않는다.',
-    '- targets 는 저장소 기준 경로(tools/Harness/verify/…, Doc/e2e/specs/…, tools/E2E/lib/…). impact = fix(검사기 결함 수정) 또는 core(판정 기준 자체를 바꿈).',
-    "- verify 에 'python tools/Harness/verify/engine_selfcheck.py PASS' 와 고친 파이썬 파일의 '--selftest ALL PASS'(있으면), spec 을 고쳤으면 'npx playwright test <spec> --list 로드 정상'(tools/E2E 에서 VERIFY_ID=<화면>)을 넣는다. 원장 변화 확인은 '다음 CheckList 실행 뒤 checker_defect_scan.py 로 해당 탐지 행 수 감소 확인' 으로 적는다.",
+    `- targets 는 저장소 기준 경로(${w.h}/verify/…, Doc/e2e/specs/…, tools/E2E/lib/…). impact = fix(검사기 결함 수정) 또는 core(판정 기준 자체를 바꿈).`,
+    `- verify 에 'python ${w.h}/verify/engine_selfcheck.py PASS' 와 고친 파이썬 파일의 '--selftest ALL PASS'(있으면), spec 을 고쳤으면 'npx playwright test <spec> --list 로드 정상'(tools/E2E 에서 VERIFY_ID=<화면>)을 넣는다. 원장 변화 확인은 '다음 CheckList 실행 뒤 checker_defect_scan.py 로 해당 탐지 행 수 감소 확인' 으로 적는다.`,
     `- ${require('./orch-improve').VERIFY_RULE}`,
     `- ${require('./orch-proptarget').FIELDS_RULE}`,
     '- 결과는 마지막에 JSON 블록 하나: {"summary": "…", "proposals": [{"key": "S16|…", "title": "…", "evidence": "…", "targets": ["…"], "newFiles": [], "deletes": [], "before_after": "…", "verify": "…", "rollback": "…", "impact": "fix"}]}',

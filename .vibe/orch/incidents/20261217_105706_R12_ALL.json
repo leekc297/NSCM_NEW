@@ -1,0 +1,149 @@
+{
+  "id": "20261217_105706_R12_ALL",
+  "at": "2026-12-17T10:57:06+09:00",
+  "ms": 1797472626303,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U62 확장 멈춤 15초 동안 보낸 프롬프트가 CONSOLE 에 안 보임 2026-12-17 09:51",
+  "screen": "",
+  "sig": "R12|S13|U62|1797468706000",
+  "count": 1,
+  "repeat": null,
+  "detail": "멈춤 2026-12-17 09:51~2026-12-17 09:52 · 멈춤 뒤 CONSOLE 기록 1건 · 첫 기록 2026-12-17 09:51 _공통\\20261217_095043_claude '[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB('",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U62|1797468706000",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T11:24:29+09:00",
+      "by": "VMO",
+      "what": "PC 메모리 부족(커밋 88.6%(기준 85%), 측정 2026-12-17 11:22:54). 자동 조치 보류(사건 기록, 감시는 계속. 사건 탭 에이전트 단추로 직접 실행 가능)"
+    },
+    {
+      "at": "2026-12-17T12:37:25+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 72분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-17T12:41:46+09:00",
+      "by": "VMO",
+      "what": "PC 메모리 부족(커밋 85%(기준 85%), 측정 2026-12-17 12:40:45). 자동 조치 보류(사건 기록, 감시는 계속. 사건 탭 에이전트 단추로 직접 실행 가능)"
+    },
+    {
+      "at": "2026-12-17T17:53:54+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 311분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(2번째)"
+    },
+    {
+      "at": "2026-12-17T18:06:19+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T18:20:00+09:00",
+      "by": "VMO 에이전트",
+      "grade": "A",
+      "what": "원인 확인: 09:50:43 자동 압축(/compact)이 사용자 글 표시를 압축 끝(09:51:48)까지 미룸(workbench.js:1601~1605, 1622). 확장 멈춤 09:51:46~52:01 은 표시를 막지 않음(history.js:194 t = 확장이 Console 로 보낸 시각). 개선안(proposal) 제출, 담당 = VMO 자가 반영"
+    },
+    {
+      "at": "2026-12-17T18:09:59+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 09:50:43 VMA#1 자동 압축(events.jsonl 16118줄 claude.autocompact ctx 361052 lim 360000)이 사용자 글 표시를 압축 끝까지 미룸. workbench.js:1601~1605 askClaudeCore 가 /compact 를 먼저 돌리고 1622줄에서야 chat user 를 올림. CONSOLE 기록은 09:51:48.664(입력 받은 뒤 64.8초)임. 감지기 extHostBlock(orch-usercheck.js:2642, 2659)은 console.jsonl user 줄 시각 · 감지기 판정 맞음(detectorVerdict real) · 개선안 등록 20261217180958_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T18-06-42_inc20261217105706R12ALL_claude_orch.log",
+      "sec": 190,
+      "turns": 25,
+      "costUsd": 1.2414138,
+      "files": []
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "09:50:43 VMA#1 자동 압축(events.jsonl 16118줄 claude.autocompact ctx 361052 lim 360000)이 사용자 글 표시를 압축 끝까지 미룸. workbench.js:1601~1605 askClaudeCore 가 /compact 를 먼저 돌리고 1622줄에서야 chat user 를 올림. CONSOLE 기록은 09:51:48.664(입력 받은 뒤 64.8초)임. 감지기 extHostBlock(orch-usercheck.js:2642, 2659)은 console.jsonl user 줄 시각 t 를 '보낸 시각'으로 봤으나 t 는 확장이 Console 로 보낸 시각임(history.js:194 recAdd Date.now). 확장 멈춤 09:51:46~09:52:01(host_block.jsonl 27748줄)은 원인이 아님",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "host_block.jsonl, console.jsonl, 2026-12-17T09-50-43_claude_wb1.log, meta.json(source autocompact), events.jsonl claude.autocompact 대조",
+        "result": "입력 09:50:43 받음, 압축 끝 09:51:45, CONSOLE 표시 09:51:48.664. 멈춤 구간 안 09:51:56 에 'VMO 감시 tick' 작업이 돎(host_block 27748줄 tasks)"
+      },
+      {
+        "grade": "A",
+        "what": "사건 파일 .vibe/orch/incidents/20261217_105706_R12_ALL.json 에 조치 결과와 기다리는 사유 기록",
+        "result": "actions 6건째 추가, waitWhy '개선안 반영 대기(VMO 자가 반영)'"
+      }
+    ],
+    "changed_files": [
+      ".vibe/orch/incidents/20261217_105706_R12_ALL.json"
+    ],
+    "verify": "미실행. 코드를 바꾸지 않았음. 반영 뒤 VMO 게이트(test/run_all.js, t_orch_usercheck.js, t_webview_syntax.js)가 확인함",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "proposal": {
+      "title": "VMA 자동 압축 중 보낸 프롬프트를 바로 CONSOLE 에 표시하고 U62 감지기를 '입력 받은 시각과 CONSOLE 표시 시각의 차이'로 판정",
+      "level": "L2",
+      "levelWhy": "U62 첫 감지(ladder.json L2|usercheck-first|U62, 같은 서명 과거 사건 0건). 재현 1건: 자동 압축 2026-12-17 09:50:43 → 표시 09:51:48(64.8초)",
+      "evidence": "events.jsonl 16118줄 claude.autocompact(09:50:43.892) · console.jsonl 7줄 chat user t=1797468708664(09:51:48.664) · workbench.js:1601~1605(/compact 먼저, next 에서 표시) · workbench.js:1622(chat user post) · history.js:194(t = 확장 Date.now) · orch-usercheck.js:2642~2662 extHostBlock(멈춤 구간 안의 user 줄 = 실패)",
+      "targets": [
+        "tools/VibeManager/workbench.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "전: 자동 압축 중에는 meta '맥락 N 토큰 … 먼저 압축합니다'만 나오고 사용자 글은 압축이 끝난 뒤(이번 64.8초) 나옴. 감지기는 확장 멈춤 구간 안에 CONSOLE 기록이 있으면 실패로 봄. 후: askClaudeCore 의 자동 압축 분기에서 /compact 전에 chat user(첨부 접두 포함 full)를 먼저 post 하고, next 호출 hmeta 에 userShown:true 를 넘겨 1622줄은 userShown 이면 다시 post 하지 않음. 감지기 extHostBlock 은 claude.autocompact 이벤트 시각(입력 받은 시각)과 다음 user 줄 t 의 차이가 lagSec(기본 10초) 이상이면 실패. 멈춤 구간만으로는 실패로 보지 않고 멈춤은 detail 근거로만 적음",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 표본 2건 추가: (1) autocompact 09:50:43.892 + user 줄 09:51:48.664 = fail (2) autocompact 직후 1초 안 user 줄 = pass. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager, node tools/VibeManager/test/run_all.js. 지금 값: 압축 중 표시 지연 64.8초(1건). 기대값: 0~1초. 반영 전 시험 미측정",
+      "rollback": "workbench.js, orch-usercheck.js, t_orch_usercheck.js 를 반영 전 백업으로 되돌림",
+      "plain": "VMA 가 대화를 자동으로 압축하는 1분가량 동안에도 방금 보낸 글이 바로 화면에 보임. 잘못되면 같은 글이 화면에 두 번 보임. 되돌리면 압축이 끝난 뒤에 글이 보이던 종전 방식으로 돌아감",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U62"
+        ],
+        "funcs": [
+          "tools/VibeManager/workbench.js:askClaudeCore",
+          "tools/VibeManager/orch-usercheck.js:extHostBlock"
+        ],
+        "events": [
+          {
+            "type": "claude.autocompact",
+            "where": {
+              "win": "vma"
+            }
+          }
+        ]
+      },
+      "doneProbe": [
+        {
+          "file": "tools/VibeManager/workbench.js",
+          "has": "userShown: true"
+        },
+        {
+          "file": "tools/VibeManager/orch-usercheck.js",
+          "has": "claude.autocompact"
+        },
+        {
+          "file": "tools/VibeManager/test/t_orch_usercheck.js",
+          "has": "U62 자동 압축 표시 지연"
+        }
+      ]
+    },
+    "followups": []
+  },
+  "proposal": "20261217180958_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217180958_INC",
+    "at": "2026-12-17T18:09:58+09:00"
+  },
+  "progressAt": "2026-12-17T18:09:58+09:00"
+}

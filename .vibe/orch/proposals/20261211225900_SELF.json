@@ -3,7 +3,7 @@
   "at": "2026-12-11T22:59:00+09:00",
   "ms": 1796997540416,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn|newdet|batchitemrerun",
   "title": "사용자 지적 감지기 추가 U81 batchItemRerun: BATCH JOB 이 끝난 항목을 다시 반복 수행함",
   "evidence": "사용자 지적(2026-12-05T15:58:44+09:00) \"지금 batch job 이 다시 반복 수행되고 있네요\"",
@@ -42,7 +42,67 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T01:21:05+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T01:21:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10302, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 01:16:49), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self0121"
+    },
+    {
+      "at": "2026-12-17T01:22:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17 01:24:41",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-17T01:24:59+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(16.2초), 문장 규칙 위반 0 · 17초(검사별 ms 구문 868, 시험 16179, 문장 규칙 202, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-usercheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17 01:25:00",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261217012500_SELF"
+    },
+    {
+      "at": "2026-12-17T01:25:00+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-17 01:3x 실행. 반영 전 측정 못 함: 편집 전 t_orch_usercheck.js 실행 명령 2번을 실행 도구가 거부함('A variable in this command can't be checked', 'script block'). 반영 뒤: node --check orch-usercheck.js, t_orch_usercheck.js → SYNTAX_OK. t_orch_usercheck.js → ALL PASS, 실패 줄 0, U81 시험 8건 PASS. 반영 전 → 반영 뒤 = 미측정 → ALL PASS. · 변경 9개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-17T01-22-06_20261211225900SELF_claude_orch.log",
+      "sec": 148,
+      "costUsd": 1.2714822,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-recursig.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_improve_link.js",
+        "tools/VibeManager/test/t_orch_recursig.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    },
+    {
+      "at": "2026-12-17T01:32:44+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10321, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
+    }
+  ],
   "self": true,
   "check": "S13",
   "selfKey": "S13|U81",
@@ -71,5 +131,73 @@
     "tools/VibeManager/test/t_usercheck_u17_u28.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797438059908,
+  "autoFp": "3bebbbbcda",
+  "applyStartMs": 1797438126094,
+  "aiEndMs": 1797438274340,
+  "verifyJudge": {
+    "at": "2026-12-17T01:24:41+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(16.2초), 문장 규칙 위반 0 · 17초(검사별 ms 구문 868, 시험 16179, 문장 규칙 202, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261217_self0121",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-usercheck.js"
+  ],
+  "appliedMs": 1797438299046,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 출력 끝 'ALL PASS', '^FAIL' 0건. 새 표본 8건 PASS: 'U81 끝난 항목이 사유 없이 다시 반영 = 실패 1', 'U81 같은 항목 다시 수행 여러 번 = 1건', 'U81 실패 뒤 다시 반영 = 0', 'U81 다른 항목 = 0', 'U81 retryLog 사유 있음 = 0', 'U81 개선안 history 되돌림 사유 = 0', 'U81 끝이 BATCH JOB 시작 전 = 0', '원장 U81 batchItemRerun active + 감지기 함수 있음'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-17 01:3x 실행. 반영 전 측정 못 함: 편집 전 t_orch_usercheck.js 실행 명령 2번을 실행 도구가 거부함('A variable in this command can't be checked', 'script block'). 반영 뒤: node --check orch-usercheck.js, t_orch_usercheck.js → SYNTAX_OK. t_orch_usercheck.js → ALL PASS, 실패 줄 0, U81 시험 8건 PASS. 반영 전 → 반영 뒤 = 미측정 → ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet → 'orch-usercheck.js | 문장 562 | 위반 0 | | 제외 1'(반영 전 0 → 반영 뒤 0).",
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [
+      {
+        "title": "U81 감지기를 실제 events.jsonl 에 돌려 거짓 실패를 확인",
+        "evidence": "events.jsonl 최근 3만 줄에서 selfcheck.autoapply applied 뒤 같은 id 기록이 다시 나온 개선안 25건(예 20261214163428_SELF applied,applied,applied; 20261213190951_SELF applied,pending). 이 중 BATCH JOB 구간 안이면서 사유 기록이 없는 건수는 미측정",
+        "targets": [
+          "tools/VibeManager/orch-usercheck.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "사유를 판정하는 정규식 WHY(되돌|재진단|재시도|다시 반영|다시 시작)가 실제 개선안 history 문구와 맞는지 대조함. 정상적인 재반영 문구가 빠져 있으면 WHY 에 추가함",
+        "verify": "node -e 로 DETECTORS.batchItemRerun 을 실제 자료에 돌려 실패 건수와 사유를 셈. 반영 전 미측정",
+        "rollback": "WHY 정규식을 이번 반영 값으로 되돌림",
+        "impact": "fix"
+      }
+    ],
+    "note": "앞선 반영 59건 뒤에도 orch-usercheck.js 에 batchItemRerun 이 없었고 user_checks.json U81 은 pending-detector 였음(편집 전 grep 0건). batch_history.jsonl 에 항목 칸이 없어(칸: id, topic, at, end, n, done, ended, left, deferred, title, gate, released, lateMarked, leftSteps) 항목 시작과 끝은 events.jsonl 의 selfcheck.autoapply, apply.cut 으로 봄. batch_history.jsonl 은 지난 BATCH JOB 의 at ~ end 구간으로만 씀. 같은 대상 파일의 대기 안 9건은 앞선 반영으로 해결된 근거를 확인하지 못해 also_resolved 에 넣지 않음. 전체 시험 run_all.js 는 지시대로 실행하지 않음."
+  },
+  "snap": "prop_20261211225900_SELF",
+  "earlyClosed": "2026-12-17T01:24:59+09:00",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

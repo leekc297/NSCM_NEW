@@ -162,4 +162,9 @@ def main(mid):
 if __name__ == '__main__':
     if len(sys.argv) < 2:
         print(__doc__); sys.exit(2)
-    sys.exit(selftest() if sys.argv[1] == '--selftest' else main(sys.argv[1].upper()))
+    a = sys.argv[1]   # 옵션 이름 검사(R281): '-' 인자를 화면 ID 로 써서 Doc/verify/--HELP/titleset.csv 를 쓰지 않음
+    if a in ('-h', '--help'):
+        print(__doc__); sys.exit(0)
+    if a.startswith('-') and a != '--selftest':
+        print(f'모르는 옵션 {a}'); print(__doc__); sys.exit(2)
+    sys.exit(selftest() if a == '--selftest' else main(a.upper()))

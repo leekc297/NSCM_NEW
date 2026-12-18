@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { firstReasonWithoutChangeRow, type GridRowData } from './shipmentChangeRequestDerive';
+import {
+  firstReasonWithoutChangeRow,
+  normalizeShipmentDate,
+  type GridRowData,
+} from './shipmentChangeRequestDerive';
 
 // C8 — 변경 없이 Change_Reason 만 입력된 행 차단(AS-IS SSP_Main_Validation cs:3265-3355, MSG00286 -> MSG01290).
 //   "변경" 판정은 EditTracker 원본 대비 실제로 바뀐 바인딩에 출하필드 7종이 있는지로 한다.
@@ -9,6 +13,21 @@ import { firstReasonWithoutChangeRow, type GridRowData } from './shipmentChangeR
 /** 행별 변경 바인딩 맵을 받아 changedBindingsOf 리졸버로 만든다. */
 const resolver = (changed: Map<GridRowData, string[]>) => (row: GridRowData) =>
   changed.get(row) ?? [];
+
+describe('normalizeShipmentDate (New 행 날짜 빈값 전송 수정)', () => {
+  it('FPDate 가 커밋하는 Date 객체를 YYYY-MM-DD 문자열로 정규화한다', () => {
+    expect(normalizeShipmentDate(new Date(2026, 6, 15))).toBe('2026-07-15');
+  });
+  it('문자열/YYYYMMDD 는 YYYY-MM-DD 로 통일한다', () => {
+    expect(normalizeShipmentDate('2026-07-15')).toBe('2026-07-15');
+    expect(normalizeShipmentDate('20260715')).toBe('2026-07-15');
+  });
+  it('빈값·8자리 미만은 빈 문자열', () => {
+    expect(normalizeShipmentDate(undefined)).toBe('');
+    expect(normalizeShipmentDate('')).toBe('');
+    expect(normalizeShipmentDate('202607')).toBe('');
+  });
+});
 
 describe('firstReasonWithoutChangeRow (C8)', () => {
   it('변경 없이 사유코드만 들어간 단독 수정행을 1-based 행번호로 반환한다', () => {

@@ -3,7 +3,7 @@
   "at": "2026-12-13T09:49:17+09:00",
   "ms": 1797122957804,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn|newdet|needuserrepeat",
   "title": "사용자 지적 감지기 추가 U107 needUserRepeat: 방금 조치한 것과 같거나 비슷한 건이 사람 확인 필요 알림으로 다시 올라옴",
   "evidence": "사용자 지적(2026-12-10T14:03:06+09:00) \"사람 확인 필요에 대해서 동일건이나 유사건에 대해서 방금 조치을 했는데, 지금 다시 유사항목이 사람 확인 필요로 다시 alert 이 발생합니다. 유사 사례의 경우에 alert 이 발생하지 않도록 해주세요. 그리고 \"사람 확인 필요\" 의 명칭을 변경할게요. \"확인 필요\"\"",
@@ -44,7 +44,47 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T05:49:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T05:49:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10561, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 05:49:22), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self0549"
+    },
+    {
+      "at": "2026-12-17T05:50:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T05:55:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10569, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-usercheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T05:55:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-17 05:52:23. node --check orch-usercheck.js, test/t_orch_usercheck.js 통과. user_checks.json JSON 파싱 'json ok'. t_orch_usercheck.js 반영 전 PASS 1339, ALL PASS → 반영 뒤 PASS 1347, 'ALL PASS'(출력 1381줄). python tools/Docs/doc_style.py orch-usercheck.js --quiet 반영 전 0 → 반영 뒤 '문장 636 | 위반 0'. · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T05-50-25_20261213094917SELF_claude_orch.log",
+      "sec": 141,
+      "costUsd": 1.1550784,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
+    }
+  ],
   "self": true,
   "check": "S13",
   "selfKey": "S13|U107",
@@ -75,5 +115,58 @@
     "tools/VibeManager/test/t_usercheck_u17_u28.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797454182652,
+  "autoFp": "4bdc46b69c",
+  "applyStartMs": 1797454225337,
+  "aiEndMs": 1797454366318,
+  "verifyJudge": {
+    "at": "2026-12-17T05:52:53+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10569, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261217_self0549",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-usercheck.js"
+  ],
+  "appliedMs": 1797454539596,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 반영 전 PASS 1339, ALL PASS(U107 표본 없음) → 반영 뒤 PASS 1347, ALL PASS. 새 표본 8개 PASS: 원장 U107 active + 함수 있음, 실패 표본 2개(확인한 건과 같은 제목 알림 2시간 뒤 다시 보임 = 실패 1 key S13|U107|I_B, 조치 지시 뒤 해결한 사건과 서명 같은 알림 = 실패 1), 통과 표본 5개(줄에 보이지 않음 0, 앞 확인 24시간보다 오래됨 0, 보류는 안 셈 0, 다른 건 제거 0, needSimilarHours 0 이면 판정 안 함 0)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-17 05:52:23. node --check orch-usercheck.js, test/t_orch_usercheck.js 통과. user_checks.json JSON 파싱 'json ok'. t_orch_usercheck.js 반영 전 PASS 1339, ALL PASS → 반영 뒤 PASS 1347, 'ALL PASS'(출력 1381줄). python tools/Docs/doc_style.py orch-usercheck.js --quiet 반영 전 0 → 반영 뒤 '문장 636 | 위반 0'.",
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [],
+    "note": "DETECTORS.needUserRepeat 추가(orch-usercheck.js nextPromptEcho 다음). 앞 처리 = .vibe/orch/need_handled.json 의 kind confirm, remove(orch-watch.js:87 noteHandled, 지금 원장 kind confirm, remove 2종 확인) + userAsked 이고 resolved, closed 인 사건. 알림 = need-user 사건 중 shownMs 있는 것(orch-watch markShown). 같은 건 = orch-watch simKey(없으면 같은 규칙 사본) 또는 sig 일치, 다른 사건 id. 기준 시간 = harness needSimilarHours(orch-watch.js:77 과 같은 값), 없으면 params.hours, 기본 24. targets 중 test 파일 24개는 고칠 것이 없어 손대지 않음. 다른 작업이 고치는 orch-usercheck.js, user_checks.json 은 고치기 직전 다시 읽고 U107 부분만 Edit 함. 대기 안 9건은 이번 변경으로 해결되지 않아 also_resolved 에 적지 않음. 지적 원문의 '사람 확인 필요' → '확인 필요' 이름 변경은 이 안의 before_after 밖이라 반영하지 않음(orch-watch.js:803 표시 문구에 '확인 필요' 일부 반영돼 있음)."
+  },
+  "snap": "prop_20261213094917_SELF",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

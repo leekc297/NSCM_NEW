@@ -35,7 +35,8 @@ function cmdText(c, rest) { const a = rest.find(Array.isArray); return (String(c
 function track(child, mod, kind, c, rest, modKeep) {
   if (!child || !child.pid) return child;
   const o = optsOf(rest); const keep = !!(modKeep || (o && (o.detached || o.vmKeep)));
-  const r = { pid: child.pid, ppid: process.pid, mod, kind, cmd: cmdText(c, rest), keep, ms: Date.now() };
+  const run = (o && isOpts(o.vmRun)) ? o.vmRun : {}; // 개선안 20261214122329_SELF: 옵션 vmRun = { win, job, runId }(창 종류, 작업 ID, 실행 ID)
+  const r = { pid: child.pid, ppid: process.pid, mod, kind, cmd: cmdText(c, rest), keep, ms: Date.now(), win: String(run.win || ''), job: String(run.job || ''), runId: String(run.runId || '') };
   LIVE.set(child.pid, r); write(Object.assign({ ev: 'start', at: nowLocal(r.ms) }, r));
   child.once('exit', (code, sig) => { LIVE.delete(child.pid); write({ ev: 'end', pid: child.pid, mod, at: nowLocal(), dur: Date.now() - r.ms, code, sig: sig || '', by: r.killedBy || '' }); });
   return child;
@@ -55,18 +56,29 @@ function killTree(pid, sync) {
     raw.spawn('taskkill', a, { windowsHide: true, stdio: 'ignore' }).on('error', () => { }); return true;
   } catch { return false; }
 }
-/** keep 아닌 살아 있는 프로세스를 끝냄. o.sync = 끝날 때까지 기다림(창 종료), o.why = 원장에 남길 사유, o.mod = 그 모듈 것만 */
+/** keep 아닌 살아 있는 프로세스를 끝냄. o.sync = 끝날 때까지 기다림(창 종료), o.why = 원장에 남길 사유, o.mod = 그 모듈 것만, o.job = 그 작업 ID 것만, o.runId = 그 실행 것만 */
 function killAll(o) {
   o = o || {}; const done = [];
   for (const r of [...LIVE.values()]) {
-    if (r.keep || (o.mod && r.mod !== o.mod)) continue;
+    if (r.keep || (o.mod && r.mod !== o.mod) || (o.job && r.job !== String(o.job)) || (o.runId && r.runId !== String(o.runId))) continue;
     r.killedBy = o.why || 'killAll'; const ok = killTree(r.pid, !!o.sync);
-    write({ ev: 'kill', pid: r.pid, mod: r.mod, at: nowLocal(), why: r.killedBy, ok }); done.push(r.pid);
+    write({ ev: 'kill', pid: r.pid, mod: r.mod, at: nowLocal(), why: r.killedBy, ok, job: r.job, runId: r.runId }); done.push(r.pid);
     if (o.sync) LIVE.delete(r.pid);
   }
   return done;
 }
 const live = () => [...LIVE.values()].map(r => Object.assign({}, r));
+/** 개선안 20261213222255_SELF: VM 이 띄우지 않은 자손(AI Agent 가 띄운 python, node, 외부 프로그램)을 원장에 start 줄로 남김.
+ *   ds = [{ pid, ppid, name, cmd, ms }] (ms = 프로세스 시작 시각, 못 읽으면 0 → 지금 시각). o = { mod, why, runId, screen, root }
+ *   끝 기록은 남기지 않음(VM 이 끝을 받지 못함). U74 stopChildLeak 이 ppid 사슬로 창 실행에 붙이고 PID 시작 시각으로 살아 있음을 가림. 돌려줌 = 남긴 줄 수 */
+function noteDesc(ds, o) {
+  o = o || {}; let n = 0; const now = Date.now();
+  for (const d of ds || []) {
+    if (!d || !(Number(d.pid) > 0)) continue; const ms = Number(d.ms) > 0 ? Number(d.ms) : now;
+    write({ ev: 'start', pid: Number(d.pid), ppid: Number(d.ppid) || Number(o.root) || 0, mod: String(o.mod || 'desc'), kind: 'desc', cmd: String((d.name ? d.name + ' ' : '') + (d.cmd || '')).replace(/\s+/g, ' ').slice(0, 300), keep: false, at: nowLocal(ms), ms, why: String(o.why || ''), runId: String(o.runId || ''), screen: String(o.screen || ''), root: Number(o.root) || 0 }); n++;
+  }
+  return n;
+}
 
 /** 개선안 20261210040501_SELF: 원장 1개의 읽을 파일 목록(전체 경로). 순서 = <이름>.1.jsonl(크기 회전), <이름>.jsonl(원 파일), <이름>_<yyyymmdd>.jsonl(날짜순).
  *   날짜 파일은 그 날이 sinceMs 뒤에 끝나는 것만. sinceMs 없음 = 전부. 부르는 곳 = history, orch-improve.js activationText, orch-history.js recordsText */
@@ -90,4 +102,4 @@ function history(sinceMs) {
   return m;
 }
 
-module.exports = { init, cp, killAll, killTree, live, history, ledgerFile, ledgerFiles, raw };
+module.exports = { init, cp, killAll, killTree, live, noteDesc, history, ledgerFile, ledgerFiles, raw };

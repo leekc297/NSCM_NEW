@@ -75,6 +75,8 @@ for root, dirs, files in os.walk(fe):
     for f in files:
         if not re.search(r'\.tsx?$', f) or f.endswith('.d.ts'): continue
         p = os.path.join(root, f)
+        # 2026-12-18 VMO 20261216055610_SELF: fe.js isTestFile 과 같게 시험 파일(.test./.spec., __tests__ 경로) 제외
+        if re.search(r'\.(test|spec)\.tsx?$', f) or re.search(r'[\\/]__tests__[\\/]', p): continue
         txt = open(p, encoding='utf-8-sig', errors='replace').read()
         code, comments = strip(txt)
         for c in comments:

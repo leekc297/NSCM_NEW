@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-17T14:12:47+09:00",
+  "end": "2026-12-17T14:17:09+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "실행 시 아래 오류 발생 합니다. \n\n\nSession이(가) 변경되었습니다.\n\n경과 시간: 00:00:00.019\n[있음] GT_ANL_TACT_TIME_NEW\n\n\nPL/SQL 프로시저가 성공적으로 완료되었습니다.\n\n경과 시간: 00:00:00.974\n[일치] 5708줄부터: WEEK_COLUMN              )         /* [E20261217-LLHASH] M(형교환 근무 달력) 해시 조인 지정. AS-IS 는 LEFT HASH JO\n[일치] 175줄부터: WEEK_COLUMN                  )             /* [E20261217-LLHASH] M(형교환 근무 달력) 해시 조인 지정. AS-IS 는 LEFT\n[일치] 2018줄부터: /* [E20261217-PKHASH] IA 해시 조인 지정, 조건 밀어넣기 막음(2025.09.02 HASH 추가 의도). 대상 행 수를 낮게 추정하면 행마다 BOM 뷰 전체를 \n[일치] 99줄부터: BEGIN     /* [E20261217-DS2] 임시 테이블(통계 없음) 행 수 추정용. 클라우드 optimizer_dynamic_sampling 0 대비 */     EXEC\n[일치] 174줄부터:         /* [E20261217-TACTDIF] 당월 이후 행을 지우고 다시 넣던 것을 임시 표에 새로 만든 뒤 끝에서 바뀐 행만 반영함(삭제, 입력 370만 행의 색인 정\n[일치] 195줄부터:         /* 2.1 OUTSOURCING VENDOR */         INSERT           INTO GT_ANL_TACT_TIME_NEW  /* [E202612\n[일치] 273줄부터:         /* 2.2 ESS 외주 Line별 생산 Target 관련 OSP_YN로직 수정 */         INSERT           INTO GT_ANL_TACT_TI\n[일치] 354줄부터:         /* 2.3 당차월 사내 TACT TIME */         INSERT           INTO GT_ANL_TACT_TIME_NEW  /* [E20261217\n[일치] 564줄부터:         /* 2.4 차차월이후  사내 TACT TIME = SCP TACT TIME */         INSERT           INTO GT_ANL_TACT_TIME\n[일치] 639줄부터:         /* [E20261217-TACTDIF] 3-1. 이번 계산 행(당월 이후) : 원문 문장 그대로 임시 표에 반영 */         MERGE INTO GT_ANL\n[일치] 685줄부터:                    , X.LAST_UPDATED_BY  = 'EXCEPT'                    , X.LAST_UPDATE_DATE = SYSDATE\n[일치] 761줄부터:             UPDATE GT_ANL_TACT_TIME_NEW T  /* [E20261217-TACTDIF] */                SET T.ATTRIBUTE2\n[일치] 806줄부터:             UPDATE GT_ANL_TACT_TIME_NEW  /* [E20261217-TACTDIF] */                SET TACT_TIME = CA\n[일치] 822줄부터:         END IF;          /* [E20261217-TACTDIF] 이번 계산 결과(GT_ANL_TACT_TIME_NEW)를 SCP_ANL_TACT_TIME 에 \n[일치] 실제 표 쓰는 문장 5곳\n[바꿀 곳] 14곳\n[적용] PR_SCP_XLS_PSI_GLOBAL_SMALL\n[적용] PR_SCP_XLS_PSI_GLOBAL_SMALL_S\n[적용] PR_SCP_XLS_PSI_GLOBAL_SMALL_PACK_S\n\nDECLARE\n*\n오류 발생 행: 1:\nORA-04021: 객체 SCM_MGR.PR_SCP_ANL_TACT_TIME의 잠금 대기중 시간이 초과됐습니다\nORA-06512:  348행\nORA-06512:  404행\n\nhttps://docs.oracle.com/error-help/db/ora-04021/\n\n\nMore Details :\nhttps://docs.oracle.com/error-help/db/ora-04021/\nhttps://docs.oracle.com/error-help/db/ora-06512/\n경과 시간: 00:15:06.238\n",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-17T14-12-47_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

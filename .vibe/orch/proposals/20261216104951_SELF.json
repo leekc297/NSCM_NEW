@@ -25,7 +25,5 @@
   "selfKey": "FU|20261213182937_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797387332231,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "앞 차례 대기: 20261216111034_SELF"
 }

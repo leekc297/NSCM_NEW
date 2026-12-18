@@ -1,0 +1,138 @@
+{
+  "id": "20261217_190940_R12_ALL",
+  "at": "2026-12-17T19:09:40+09:00",
+  "ms": 1797502180016,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U75 새 감지기 aiReplyLanguage 판정 필요(시험 운영 7건)",
+  "screen": "",
+  "sig": "R12|S13|U75|trial",
+  "count": 1,
+  "repeat": null,
+  "detail": "표본이 사용자 지적과 같은 현상인지 원본 기록과 대조하고 결과 JSON 에 detectorVerdict 를 real 또는 false 로 적음. 지적 원문: 갑자기 영문으로 나오네요.. vm의 기본 대화 언어는 한글입니다. · 표본 1) [감지기 추가 전 일] AI 답변 영어 2건 2026-12-16 17:53: _공통\\20261216_174351_claude console.jsonl, 판정한 답변 8건 중 한글 30% 미만 2건 · 마지막 2026-12-16 17:53 한글 0% 'Rule files pass the sentence check. Last steps: memory update,  (S13|U75|20261216_174351_claude) / 2) AI 답변 영어 1건 2026-12-17 16:24: _공통\\20261217_160059_claude console.jsonl, 판정한 답변 10건 중 한글 30% 미만 1건 · 마지막 2026-12-17 16:24 한글 8% 'Inserting the 개선 내용 block into the comparison query header.' (S13|U75|20261217_160059_claude) / 3)",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U75|trial",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T19:21:13+09:00",
+      "by": "VMO",
+      "what": "같은 서명으로 2회 조치한 뒤 다시 발생. 자동 조치 중단. 권장안: 같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음"
+    },
+    {
+      "at": "2026-12-17T19:21:15+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안: 같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-17T19:21:16+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T19:28:07+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: U75 표본(20261217_184424_claude 18:47 한글 0%, 20261217_160059_claude/console.jsonl:204 한글 8%)은 VM 창 AI 답변이 영어로 나간 실제 사례임. 같은 판정 사건이 3번 올라온 원인은 VMO 엔진 프로세스(vmo-engine.js:101-111 lag)가 orch-watch 를 초기화하지 않는 것임. 엔진에서 도는 s13Scan(orch-selfcheck.js:1046)의 incidents()(orch-usercheck.js:34)가 늘 0건이라 trialJudge( · 감지기 판정 맞음(detectorVerdict real) · 다른 작업(VMA1 대화)이 바꾼 파일 2개: Doc/PERF_점검/UI/SCP0031/UI_속도점검_SCP0031_20261217_1915_클라우드분석.md, Doc/PERF_점검/UI/SCP0031/UI_속도점검_SCP0031_20261217_1935.sql · 문장 검사 보고 파일 2개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/UI_속도점검_SCP0031_20261217_1915_클라우드분석.md.style.csv · 같이 도는 반영이 바꾼 파일 2개: tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js · 허용 범위 밖 파일 변경 4개: tools/VibeManager/CHANGELOG.md, _artifacts/_apply_corporate/SCP0031_PERF_20261217/vq1935/r.sql, _artifacts/_apply_corporate/SCP0031_PERF_20261217/vq1935/run.out, _artifacts/_apply_corporate/SCP0031_PERF_20261217/vq1935/run.py · 개선안 등록 20261217192806_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T19-21-23_inc20261217190940R12ALL_claude_orch.log",
+      "sec": 392,
+      "turns": 43,
+      "costUsd": 1.8129991999999995,
+      "files": []
+    },
+    {
+      "at": "2026-12-17T19:40:24+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "rec": "같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음",
+  "autoRec": "2026-12-17T19:21:15+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U75 표본(20261217_184424_claude 18:47 한글 0%, 20261217_160059_claude/console.jsonl:204 한글 8%)은 VM 창 AI 답변이 영어로 나간 실제 사례임. 같은 판정 사건이 3번 올라온 원인은 VMO 엔진 프로세스(vmo-engine.js:101-111 lag)가 orch-watch 를 초기화하지 않는 것임. 엔진에서 도는 s13Scan(orch-selfcheck.js:1046)의 incidents()(orch-usercheck.js:34)가 늘 0건이라 trialJudge(orch-usercheck.js:3415)가 사건 agent.detectorVerdict real 2건을 읽지 못하고 trial 18개가 stage trial 에 머묾.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "사건 파일 2290개에서 key S13|U75|trial 사건 3건과 detectorVerdict 조회",
+        "result": "105706_R12_ALL_2 real, 175349_R12_ALL real, 190940 판정 전"
+      },
+      {
+        "grade": "A",
+        "what": "state.json trial 상태 조회",
+        "result": "trial 감지기 18개 stage trial, verdict 와 seen 0건, aiReplyLanguage askedAt 1797472583598(10:56)"
+      },
+      {
+        "grade": "A",
+        "what": "trialJudge 를 소스에서 떼어 실제 사건 파일과 state.json 사본으로 실행(임시 스크립트, 실행 뒤 삭제)",
+        "result": "stage done verdict real incident 20261217_175349_R12_ALL. 판정 함수 결함 없음"
+      },
+      {
+        "grade": "A",
+        "what": "node -e 로 초기화 전 orch-watch.listAll() 실행",
+        "result": "noinit listAll 0"
+      },
+      {
+        "grade": "A",
+        "what": "vmo-engine.js lag() 초기화 모듈 확인",
+        "result": "errlog, orch-events, orch-agent.setPaths, orch-history, host-lag 만 초기화. orch-watch 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-17 19:2x 재현 스크립트 출력 'last 20261217_190940_R12_ALL stage done verdict real incident 20261217_175349_R12_ALL', node -e 출력 'noinit listAll 0'. 코드 수정이 없어 코드 시험은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "level": "L3",
+    "levelWhy": "같은 서명 R12|S13|U75|trial 사건이 판정 real 을 받은 뒤 2번 다시 남(10:57, 17:53, 19:09). 공통 원인 = 엔진 프로세스 사건 목록 0건. trial 감지기 18개 전부 verdict 0건이고 x.incidents 를 쓰는 감지기 17곳이 같은 조건임",
+    "proposal": {
+      "title": "VMO 엔진 프로세스에서 orch-watch 사건 폴더 경로를 정해 S13 감지기가 사건 목록을 읽게 함(시험 운영 판정 반영)",
+      "evidence": "vmo-engine.js:101-111 lag() 에 orch-watch 초기화 없음. orch-watch.js:62-68 list() 는 incDir 빈 값이면 [] 반환(node 출력 noinit listAll 0). orch-selfcheck.js:1046 s13Scan 은 엔진에서 실행. 사건 20261217_105706_R12_ALL_2, 20261217_175349_R12_ALL 의 agent.detectorVerdict = real 인데 state.json trial.aiReplyLanguage stage trial, seen 없음. trialJudge 를 실제 자료로 돌리면 stage done",
+      "targets": [
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/vmo-engine.js",
+        "tools/VibeManager/test/t_vmo_engine.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "전: 엔진 프로세스 orch-watch incDir 빈 값, listAll() 0건, trial 감지기 판정이 반영되지 않아 24시간마다 같은 판정 사건이 남. 후: (1) orch-watch.js 에 setPaths(p) 추가. root, orchDir, incDir 만 정하고 타이머, 구독, started 는 바꾸지 않음. init 이 이미 돌았으면 아무것도 하지 않음. (2) vmo-engine.js lag() 에서 require('./orch-watch').setPaths(init.paths) 호출. (3) 시험에 엔진 경로 설정 뒤 listAll() 이 사건 폴더 파일 수를 돌려주는지, timer 가 null 인지 확인 추가",
+      "verify": "node tools/VibeManager/test/t_vmo_engine.js(지금 값 미측정) · 엔진 경로 설정 뒤 node -e 로 orch-watch listAll().length 가 .vibe/orch/incidents 파일 수(지금 2290)와 같음(지금 0) · 반영과 창 다시 로드 뒤 다음 S13 에서 state.json trial.aiReplyLanguage.stage = done, incident = 20261217_190940_R12_ALL 또는 175349(지금 trial) · 그 뒤 24시간 R12|S13|U75|trial 새 사건 0건(지금 하루 3건)",
+      "rollback": "orch-watch.js setPaths 함수와 vmo-engine.js lag() 호출 줄 삭제, 시험 추가분 삭제",
+      "impact": "fix",
+      "level": "L3",
+      "levelWhy": "같은 판정 사건 재발 2번 이상, trial 감지기 18개 공통 원인",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U75|trial"
+        ],
+        "funcs": [
+          "tools/VibeManager/vmo-engine.js:lag",
+          "tools/VibeManager/orch-watch.js:list"
+        ],
+        "events": []
+      },
+      "doneProbe": [
+        {
+          "file": "tools/VibeManager/vmo-engine.js",
+          "has": "require('./orch-watch').setPaths("
+        },
+        {
+          "file": "tools/VibeManager/orch-watch.js",
+          "has": "function setPaths("
+        }
+      ]
+    },
+    "followups": []
+  },
+  "proposal": "20261217192806_INC",
+  "shownAt": "2026-12-17T19:28:18+09:00",
+  "shownMs": 1797503298292
+}

@@ -1,8 +1,8 @@
 {
- "at": "2026-12-16 06:46:09",
- "fingerprint": "8daa7aa1f69c1ba7b9ea1420761ad3ff3ab6bb65",
+ "at": "2026-12-18 08:45:05",
+ "fingerprint": "7230710c77a6a226a306302a21153403554e43e8",
  "totals": {
-  "T6": 42
+  "T6": 27
  },
  "clusters": [
   {
@@ -328,216 +328,6 @@
    ]
   },
   {
-   "key": "T6|tools/Harness/verify/set_ai_stop_pct.py|argv",
-   "kind": "T6",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/set_ai_stop_pct.py 모르는 옵션을 막는 분기 없이 쓰기",
-   "count": 1,
-   "screens": [],
-   "area": "VERIFY",
-   "refs": [
-    "tools/Harness/verify/set_ai_stop_pct.py:132"
-   ],
-   "samples": [
-    "argv tools/Harness/verify/set_ai_stop_pct.py:132, 쓰기 tools/Harness/verify/set_ai_stop_pct.py:163"
-   ]
-  },
-  {
-   "key": "T6|tools/Harness/verify/set_auto_improve_scope.py|argv",
-   "kind": "T6",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/set_auto_improve_scope.py 모르는 옵션을 막는 분기 없이 쓰기",
-   "count": 1,
-   "screens": [],
-   "area": "VERIFY",
-   "refs": [
-    "tools/Harness/verify/set_auto_improve_scope.py:83"
-   ],
-   "samples": [
-    "argv tools/Harness/verify/set_auto_improve_scope.py:83, 쓰기 tools/Harness/verify/set_auto_improve_scope.py:106"
-   ]
-  },
-  {
-   "key": "T6|tools/Harness/verify/set_harness_flag.py|argv",
-   "kind": "T6",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/set_harness_flag.py 모르는 옵션을 막는 분기 없이 쓰기",
-   "count": 1,
-   "screens": [],
-   "area": "VERIFY",
-   "refs": [
-    "tools/Harness/verify/set_harness_flag.py:169"
-   ],
-   "samples": [
-    "argv tools/Harness/verify/set_harness_flag.py:169, 쓰기 tools/Harness/verify/set_harness_flag.py:124"
-   ]
-  },
-  {
-   "key": "T6|tools/Harness/verify/set_llm_review.py|argv",
-   "kind": "T6",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/set_llm_review.py 모르는 옵션을 막는 분기 없이 쓰기",
-   "count": 1,
-   "screens": [],
-   "area": "VERIFY",
-   "refs": [
-    "tools/Harness/verify/set_llm_review.py:70"
-   ],
-   "samples": [
-    "argv tools/Harness/verify/set_llm_review.py:70, 쓰기 tools/Harness/verify/set_llm_review.py:98"
-   ]
-  },
-  {
-   "key": "T6|tools/Harness/verify/set_role_use.py|argv",
-   "kind": "T6",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/set_role_use.py 모르는 옵션을 막는 분기 없이 쓰기",
-   "count": 1,
-   "screens": [],
-   "area": "VERIFY",
-   "refs": [
-    "tools/Harness/verify/set_role_use.py:121"
-   ],
-   "samples": [
-    "argv tools/Harness/verify/set_role_use.py:121, 쓰기 tools/Harness/verify/set_role_use.py:93"
-   ]
-  },
-  {
-   "key": "T6|tools/Harness/verify/set_scope.py|argv",
-   "kind": "T6",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/set_scope.py 모르는 옵션을 막는 분기 없이 쓰기",
-   "count": 1,
-   "screens": [],
-   "area": "VERIFY",
-   "refs": [
-    "tools/Harness/verify/set_scope.py:201"
-   ],
-   "samples": [
-    "argv tools/Harness/verify/set_scope.py:201, 쓰기 tools/Harness/verify/set_scope.py:42"
-   ]
-  },
-  {
-   "key": "T6|tools/Harness/verify/set_vmo_rerun.py|argv",
-   "kind": "T6",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/set_vmo_rerun.py 모르는 옵션을 막는 분기 없이 쓰기",
-   "count": 1,
-   "screens": [],
-   "area": "VERIFY",
-   "refs": [
-    "tools/Harness/verify/set_vmo_rerun.py:82"
-   ],
-   "samples": [
-    "argv tools/Harness/verify/set_vmo_rerun.py:82, 쓰기 tools/Harness/verify/set_vmo_rerun.py:105"
-   ]
-  },
-  {
-   "key": "T6|tools/Harness/verify/snap_expect.py|argv",
-   "kind": "T6",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/snap_expect.py 모르는 옵션을 막는 분기 없이 쓰기",
-   "count": 1,
-   "screens": [],
-   "area": "VERIFY",
-   "refs": [
-    "tools/Harness/verify/snap_expect.py:78"
-   ],
-   "samples": [
-    "argv tools/Harness/verify/snap_expect.py:78, 쓰기 tools/Harness/verify/snap_expect.py:83"
-   ]
-  },
-  {
-   "key": "T6|tools/Harness/verify/snap_parallel.py|argv",
-   "kind": "T6",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/snap_parallel.py 모르는 옵션을 막는 분기 없이 쓰기",
-   "count": 1,
-   "screens": [],
-   "area": "VERIFY",
-   "refs": [
-    "tools/Harness/verify/snap_parallel.py:24"
-   ],
-   "samples": [
-    "argv tools/Harness/verify/snap_parallel.py:24, 쓰기 tools/Harness/verify/snap_parallel.py:43"
-   ]
-  },
-  {
-   "key": "T6|tools/Harness/verify/snap_validate.py|argv",
-   "kind": "T6",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/snap_validate.py 모르는 옵션을 막는 분기 없이 쓰기",
-   "count": 1,
-   "screens": [],
-   "area": "VERIFY",
-   "refs": [
-    "tools/Harness/verify/snap_validate.py:134"
-   ],
-   "samples": [
-    "argv tools/Harness/verify/snap_validate.py:134, 쓰기 tools/Harness/verify/snap_validate.py:159"
-   ]
-  },
-  {
-   "key": "T6|tools/Harness/verify/sort_ci_check.py|argv",
-   "kind": "T6",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/sort_ci_check.py 모르는 옵션을 막는 분기 없이 쓰기",
-   "count": 1,
-   "screens": [],
-   "area": "VERIFY",
-   "refs": [
-    "tools/Harness/verify/sort_ci_check.py:603"
-   ],
-   "samples": [
-    "argv tools/Harness/verify/sort_ci_check.py:603, 쓰기 tools/Harness/verify/sort_ci_check.py:396"
-   ]
-  },
-  {
-   "key": "T6|tools/Harness/verify/static_gate.py|argv",
-   "kind": "T6",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/static_gate.py 모르는 옵션을 막는 분기 없이 쓰기",
-   "count": 1,
-   "screens": [],
-   "area": "VERIFY",
-   "refs": [
-    "tools/Harness/verify/static_gate.py:58"
-   ],
-   "samples": [
-    "argv tools/Harness/verify/static_gate.py:58, 쓰기 tools/Harness/verify/static_gate.py:42"
-   ]
-  },
-  {
-   "key": "T6|tools/Harness/verify/titleset_check.py|argv",
-   "kind": "T6",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/titleset_check.py 모르는 옵션을 막는 분기 없이 쓰기",
-   "count": 1,
-   "screens": [],
-   "area": "VERIFY",
-   "refs": [
-    "tools/Harness/verify/titleset_check.py:163"
-   ],
-   "samples": [
-    "argv tools/Harness/verify/titleset_check.py:163, 쓰기 tools/Harness/verify/titleset_check.py:155"
-   ]
-  },
-  {
-   "key": "T6|tools/Harness/verify/titleset_guard.py|argv",
-   "kind": "T6",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/titleset_guard.py 모르는 옵션을 막는 분기 없이 쓰기",
-   "count": 1,
-   "screens": [],
-   "area": "VERIFY",
-   "refs": [
-    "tools/Harness/verify/titleset_guard.py:64"
-   ],
-   "samples": [
-    "argv tools/Harness/verify/titleset_guard.py:64, 쓰기 tools/Harness/verify/titleset_guard.py:37"
-   ]
-  },
-  {
-   "key": "T6|tools/Harness/verify/xlsx_probe.py|argv",
-   "kind": "T6",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/xlsx_probe.py 모르는 옵션을 막는 분기 없이 쓰기",
-   "count": 1,
-   "screens": [],
-   "area": "VERIFY",
-   "refs": [
-    "tools/Harness/verify/xlsx_probe.py:102"
-   ],
-   "samples": [
-    "argv tools/Harness/verify/xlsx_probe.py:102, 쓰기 tools/Harness/verify/xlsx_probe.py:65"
-   ]
-  },
-  {
    "key": "T6|tools/Harness/verify/xlsx_rows.py|argv",
    "kind": "T6",
    "what": "옵션 이름 검사 없음: tools/Harness/verify/xlsx_rows.py 모르는 옵션을 막는 분기 없이 쓰기",
@@ -594,7 +384,7 @@
    ]
   }
  ],
- "cluster_count": 42,
+ "cluster_count": 27,
  "ignored": {
   "자체 시험 안 돌림(DB 접속 문구 있음)": 2,
   "결함 아님 tools/Harness/verify/facts_cellclear.py: AS-IS 화면 폴더 없음 FileNotFoundError로 끝남, 쓰기 전 막힘": 1,
@@ -606,7 +396,14 @@
   "결함 아님 tools/Harness/verify/facts_popup.py: 화면 폴더 아님(361행 isdir) None으로 끝남, 쓰기 전 막힘": 1,
   "결함 아님 tools/Harness/verify/facts_prereq.py: actions.csv 없음(63행) return으로 끝남, 쓰기 전 막힘": 1,
   "결함 아님 tools/Harness/verify/facts_sortrules.py: 화면 폴더 없음(244행) SKIP으로 끝남, 223행 쓰기는 자체 시험 _selftest_popup_owner 안": 1,
-  "결함 아님 tools/Harness/verify/feature_inventory.py: '--' 인자 제외 뒤 화면 ID 없음 rc 3, '-h'는 actions.csv 없음 rc 3으로 끝남, 쓰기 전 막힘": 1
+  "결함 아님 tools/Harness/verify/feature_inventory.py: '--' 인자 제외 뒤 화면 ID 없음 rc 3, '-h'는 actions.csv 없음 rc 3으로 끝남, 쓰기 전 막힘": 1,
+  "결함 아님 tools/Harness/verify/set_scope.py: 인자 전체를 ALIASES 와 대조(122행), 모르는 옵션은 124~125행 rc 2로 끝남, 쓰기 전 막힘": 1,
+  "결함 아님 tools/Harness/verify/snap_parallel.py: 원장 스냅샷 행 없음(30행) rc 0으로 끝남, 쓰기 전 막힘": 1,
+  "결함 아님 tools/Harness/verify/snap_validate.py: snap/results.json 없음(141행) rc 2로 끝남, 쓰기 전 막힘": 1,
+  "결함 아님 tools/Harness/verify/sort_ci_check.py: sort_check.csv 없음(440행) rc 0으로 끝남, 396행은 selftest SQL 문자열": 1,
+  "결함 아님 tools/Harness/verify/static_gate.py: 원장 없음(23행) rc 3으로 끝남, 쓰기 전 막힘": 1,
+  "결함 아님 tools/Harness/verify/titleset_guard.py: 인자 4개 미만 TypeError rc 1, act 이름 분기(59행) rc 2, 쓰기 전 막힘": 1,
+  "결함 아님 tools/Harness/verify/xlsx_probe.py: 명령 이름 dict 분기(104행) KeyError rc 1, 쓰기 전 막힘": 1
  },
  "tool": "tools/Harness/verify/toolhealth_scan.py"
 }

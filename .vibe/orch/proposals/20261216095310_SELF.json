@@ -342,7 +342,5 @@
     "tools/VibeManager/test/t_wb_vmu_twin.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "autoWaitMs": 1797384380083,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "앞 차례 대기: 20261217030422_SELF"
 }

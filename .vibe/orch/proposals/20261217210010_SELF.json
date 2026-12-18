@@ -1,0 +1,116 @@
+{
+  "id": "20261217210010_SELF",
+  "at": "2026-12-17T21:00:10+09:00",
+  "ms": 1797508810493,
+  "source": "self",
+  "status": "applied",
+  "sig": "repair_plan.py 레시피 찾기와 대상 행 거르기 자가 시험 추가",
+  "title": "repair_plan.py 레시피 찾기와 대상 행 거르기 자가 시험 추가",
+  "evidence": "입력 key S1|tools/Harness/verify/repair_plan.py(prio 2, 71줄). 판정 = recipe() 의 (규칙, 층) → (규칙, '*') 순서 찾기 repair_plan.py:29-34, action_needed=Y 거르기 :35, X-ROW 빼기 :36, 레시피 없음 세기 :38-41, 자리표시자 {mid} {row_id} {target} 치환 :49, 검증 명령 기본값 :52. fixlist 없으면 rc 3 :26-27. __main__ 은 '--all' 밖의 '-' 인자를 사용법으로 돌려 rc 2(repair_plan.py:66-68)",
+  "targets": [
+    "tools/Harness/verify/repair_plan.py",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: --selftest 를 모르는 인자로 보고 rc 2. 후: selftest() 를 더함. tempfile 폴더로 global ROOT 를 바꾸고 아래 표본을 쓴 뒤 main 을 부르고 ROOT 를 되돌림. 표본 위치: tools/Harness/rules/fix_recipes.csv, Doc/verify/ZZTEST/fixlist.csv. 레시피 2행: R1, DB_META, change '{mid} {row_id} 변경', object 'PKG_{mid}', verify_cmd 빈칸, auto Y. R2, '*', change '공통 {target}', verify_cmd 'python x.py {mid}', auto N. fixlist 5행: F1 R1 DB_META Y, F2 R2 FE Y, F3 R3 FE Y, F4 R1 DB_META N, F5 X-ROW DB_META Y. 기대: main('zztest') rc 0. repair_plan.md 첫 줄에 '조치 필요 3행', '레시피 있음 2', '레시피 없음 1'. 'ZZTEST V1 변경'(F1 row_id V1)과 'PKG_ZZTEST' 포함. F2 행에 'python x.py ZZTEST' 포함(층 '*' 레시피). F1 검증 칸 'run_verify.py ZZTEST --only R1'. '- R3: 1행' 포함. F4, F5 없음. main('zztest', True) 는 '조치 필요+판정 필요 4행'에 F4 포함, F5 없음. fixlist 없는 main('zznone') 은 rc 3. __main__ 맨 앞(bad 검사 전)에 `if '--selftest' in sys.argv: sys.exit(selftest())` 를 둠. ALL PASS rc 0 또는 SOME FAIL rc 1. 판정, 출력, 종료 코드는 그대로 둠",
+  "verify": "1) python tools/Harness/verify/repair_plan.py --selftest: 반영 전 사용법 출력 rc 2(repair_plan.py:66-68 소스 확인, 실행은 미측정) → 반영 뒤 기대 ALL PASS rc 0. python -m py_compile tools/Harness/verify/repair_plan.py rc 0. 표본 뒤집기 확인: F4 의 action_needed 를 Y 로 바꾸면 '조치 필요 4행'이 되어 SOME FAIL rc 1. 2) python tools/Harness/verify/selftest_scan.py --selftest ALL PASS, 실행 결과에서 S1|tools/Harness/verify/repair_plan.py 묶음 없어짐(S1 1 감소). 3) python tools/Harness/verify/engine_selfcheck.py SELFTEST_PY 에 repair_plan.py 실패 추가 0(반영 전 미측정)",
+  "rollback": "repair_plan.py 에서 selftest() 와 __main__ 의 --selftest 분기를 지움. _ENGINE_MASTER.md 의 해당 한 줄을 지움",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-17T21:10:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T21:11:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10834, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 21:08:45), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261217_self2110"
+    },
+    {
+      "at": "2026-12-17T21:11:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T21:18:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10834, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-17T21:18:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-17 21:11~21:14. repair_plan.py --selftest rc 2 → ALL PASS rc 0(16건), 뒤집기 SOME FAIL 3/16 rc 1, py_compile rc 0. selftest_scan --selftest ALL PASS, 묶음 48 → 47(S1|repair_plan.py 빠짐). engine_selfcheck PASS 46.4초, SELFTEST_PY 실행 117 신규 실패 0 · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-17T21-11-27_claude_orch.log",
+      "sec": 213,
+      "costUsd": 1.1390762000000003,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/repair_plan.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S1|tools/Harness/verify/repair_plan.py",
+  "kind": "fix",
+  "changeKind": "defect",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797509424456,
+  "autoFp": "4bb068057c",
+  "applyStartMs": 1797509487938,
+  "aiEndMs": 1797509701145,
+  "verifyJudge": {
+    "at": "2026-12-17T21:15:07+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10834, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261217_self2110",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797509905411,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/repair_plan.py --selftest: 반영 전 사용법 출력 Exit code 2 → 반영 뒤 PASS 16줄 + 'ALL PASS' rc 0. python -m py_compile rc 0. 뒤집기 python -c 'repair_plan._selftest(True)' → FAIL 3건(첫 줄 조치 필요 3행, 레시피 있음 2, F4 없음) 'SOME FAIL 3/16' rc 1"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/selftest_scan.py --selftest → ALL PASS. selftest_scan --out: 반영 전 '묶음 48개 · 2단계 1'(repair_plan.py 71줄 우선순위 2) → 반영 뒤 '묶음 47개 · 2단계 0', repair_plan.py 없음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py 21:13:40~21:14:27: 'SELFTEST_PY 0(신규 0) · selftest JS 49개·PY 117개 실행(DB 필요 4개 미실행)' PASS. 반영 전 미측정(직전 impl_engine 반영 기록 PY 116). def selftest(flip_f4) 꼴은 engine_selfcheck.py:259 정규식이 못 찾아 미실행으로 세었으므로 인자 없는 selftest() 와 _selftest(flip_f4) 로 나눔"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/repair_plan.py",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-17 21:11~21:14. repair_plan.py --selftest rc 2 → ALL PASS rc 0(16건), 뒤집기 SOME FAIL 3/16 rc 1, py_compile rc 0. selftest_scan --selftest ALL PASS, 묶음 48 → 47(S1|repair_plan.py 빠짐). engine_selfcheck PASS 46.4초, SELFTEST_PY 실행 117 신규 실패 0",
+    "obsolete": null,
+    "note": "before_after 의 selftest() 를 인자 없이 두고 뒤집기 확인은 _selftest(flip_f4=True) 로 분리함(engine_selfcheck.py:259 가 'def selftest\\(\\)' 만 실행 대상으로 잡기 때문). 판정, 출력, 종료 코드 변경 없음. 설치 폴더, CHANGELOG 는 건드리지 않음"
+  },
+  "snap": "prop_20261217210010_SELF"
+}

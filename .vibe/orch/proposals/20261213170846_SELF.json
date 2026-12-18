@@ -3,7 +3,7 @@
   "at": "2026-12-13T17:08:46+09:00",
   "ms": 1797149326598,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/workbench.js|대기표시를지우는목록에조작응답이아닌종류가있음앞응답이나체인이도는중에보내면진행",
   "title": "사용자 지시 R577 같은 문제: tools/VibeManager/workbench.js:3485 대기 표시를 지우는 목록에 조작 응답이 아닌 종류가 있음. 앞 응답이나 체인이 도는 중에 보내면 진행 중 실행의 out(작업 출력), busy(상태 갱신), ch",
   "evidence": "규칙 R577 \"전송, 첨부, 붙여넣기 뒤의 대기 표시는 그 조작의 응답이 올 때까지 유지하고 살아 있음 신호 같은 다른 메시지로 지우지 않음\" (원래 지시 2026-12-10 14:29 \"지금과 같이 프롬프트 입력 후 반응 없을 때 CONSLE 창에 \"VM 대기\"는 나와야 하는데, 나오지 않고 있습니다. 확인 해주세요.\") · tools/VibeManager/workbench.js:3485 const PEND_REPLY=new Set(['chat','attached','claude','out','run','busy','pq','freeBatchSent','prefill']);",
@@ -118,7 +118,58 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T10:46:46+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T10:46:58+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10683, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 10:46:19), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self1046"
+    },
+    {
+      "at": "2026-12-17T10:47:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T10:56:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10695, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T10:56:04+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-17 10:5x. 반영 전: 시험 미실행, 문장 규칙 위반 2(VMO 제공). 반영 뒤: node --check tools/VibeManager/workbench.js → CHECK_OK. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager → ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/workbench.js --quiet → '위반 2' (2 → 2). run_all.js --only 11 · 변경 15개 파일 · 대상 목록 밖 변경 11개: .claude/rules/03-analysis-docs.md, Doc/_doc_style/workbench.js.style.csv, tools/VibeManager/rules/10_RULES_KEEP.md, Doc/_doc_style/popup_book.py.style.csv, Doc/화면설계서/_popup/_fail_SCP0010.png, Doc/화면설계서/_popup/_fail_SSP0060.png",
+      "log": ".vibe\\logs\\2026-12-17T10-47-12_20261213170846SELF_claude_orch.log",
+      "sec": 351,
+      "costUsd": 1.9946526,
+      "files": [
+        ".claude/rules/03-analysis-docs.md",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/rules/10_RULES_KEEP.md",
+        "tools/VibeManager/test/t_claude_login.js",
+        "tools/VibeManager/test/t_vm_freeze_ui.js",
+        "tools/VibeManager/test/t_wb_ask_list.js",
+        "tools/VibeManager/workbench.js",
+        "Doc/_doc_style/popup_book.py.style.csv",
+        "Doc/화면설계서/_popup/_fail_SCP0010.png",
+        "Doc/화면설계서/_popup/_fail_SSP0060.png",
+        "Doc/화면설계서/_popup/_popup_capture_log.csv",
+        "Doc/화면설계서/_popup/capture/CustomDialog.json",
+        "Doc/화면설계서/_popup/capture/CustomDialog.png",
+        "tools/Docs/popup_book.py",
+        "tools/Docs/popup_capture.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T11:31:38+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T11:30:44+09:00"
+    }
+  ],
   "plain": {
     "what": "전송, 첨부, 붙여넣기 뒤의 대기 표시는 그 조작의 응답이 올 때까지 유지하고 살아 있음 신호 같은 다른 메시지로 지우지 않음 규칙을 tools/VibeManager/workbench.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -231,5 +282,59 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797472003817,
+  "autoFp": "da55e38c55",
+  "applyStartMs": 1797472032011,
+  "aiEndMs": 1797472382696,
+  "verifyJudge": {
+    "at": "2026-12-17T10:53:08+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10695, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261217_self1046",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1797472561789,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_vm_freeze_ui.js",
+      "tools/VibeManager/test/t_claude_login.js",
+      "tools/VibeManager/test/t_wb_ask_list.js"
+    ],
+    "verify_result": "2026-12-17 10:5x. 반영 전: 시험 미실행, 문장 규칙 위반 2(VMO 제공). 반영 뒤: node --check tools/VibeManager/workbench.js → CHECK_OK. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager → ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/workbench.js --quiet → '위반 2' (2 → 2). run_all.js --only 113개 1차 → 'SOME FAIL 파일 111/113 PASS 5100 FAIL 2'(t_claude_login ⑤ /login, t_wb_ask_list ① 소스 글자 대조가 바뀐 줄과 어긋남) → 두 시험 판정식 수정 뒤 run_all.js --only t_claude_login,t_wb_ask_list,t_vm_freeze_ui,t_orch_usercheck,t_webview_syntax → 'ALL OK 파일 5/5 PASS 1594 FAIL 0'. t_orch_usercheck U109 통과 표본 0건, 실패 표본 4건 PASS",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "VMO 게이트 항목이지만 지금 실행함. node --check CHECK_OK, 고친 모듈 시험 113개 = 111 OK + 수정한 2개 재실행 OK(FAIL 0), t_webview_syntax ALL PASS. 전체 run_all.js(인자 없음)는 게이트가 돌림"
+      }
+    ],
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [],
+    "note": "R577 반영. 웹뷰 pendAi 가 칩 종류별 응답을 판정함. 보내는 중 = chat user, inject 또는 pend 표시가 있는 meta, pq, claude, pendEnd. 첨부, 붙여넣기 = attached, prefill. out, busy, run 은 전송 응답 전에는 칩을 지우지 않음. 12-15 사용자 지시의 AI 응답 대기 단계(PEND.ai)에서 실행 결과(run), 안내(meta), 실행 끝은 종전대로 지움(t_vm_freeze_ui 12-15 판정 유지). 확장: /login 경로와 실행이 null 이나 오류로 끝나는 경로에 pendEnd 1건, 대기열과 추가 지시 안내 5곳에 pend: 1. t_orch_usercheck 의 PEND_REPLY 치환 표본이 맞도록 const PEND_REPLY=new Set(['chat', 머리를 유지함. 창 다시 로드 뒤 실제 칩 표시는 미확인"
+  },
+  "snap": "prop_20261213170846_SELF",
+  "effectiveMs": 1797474644382,
+  "effectiveAt": "2026-12-17T11:30:44+09:00"
 }

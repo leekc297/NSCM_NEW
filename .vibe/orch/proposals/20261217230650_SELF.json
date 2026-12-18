@@ -1,0 +1,114 @@
+{
+  "id": "20261217230650_SELF",
+  "at": "2026-12-17T23:06:50+09:00",
+  "ms": 1797516410146,
+  "source": "self",
+  "status": "applied",
+  "sig": "nscm 고정 값 전수 표 작성 파일 줄 고정 값 판정 근거",
+  "title": "NSCM 고정 값 전수 표 작성(파일:줄, 고정 값, 판정, 근거)",
+  "evidence": "Grep 2026-12-17 실행(시험, 주석 줄 제외): nscm-fe/nscm-be 비시험 줄 extension.js:26,105 · log-retention.js:42,46 · orch-agent.js:154 · orch-consult.js:49,50,56,57,115 · orch-dict.js:16 · orch-events.js:75 · orch-proptarget.js:48 · orch-roles.js:23~33,112~125,143,376~381 · orch-selfcheck.js:976,1649,1755,1936 · orch-userrule.js:102 · orch-watch.js:458,520 · selfcheck-s1.js:21 · server-service.js:214 · tabview.js:32 · vibe-ctx.js:253 · vibe-merge.js:469~484. harness.json 직접 경로 = orch-busy.js:73, orch-consult.js:105, orch-improve.js:1665, orch-state.js:263, selfcheck-s1.js:93, workbench.js:3394. GSCM 13줄, ZIOUI1 orch-roles.js:23,112. Doc/verify 30곳(항목 8~13). quick.json 20줄, steps.json 5줄(C:\\Projects\\NSCM\\nscm-fe 기본값 1830~1922)",
+  "targets": [
+    "Doc/vm_multi_project/proj_cfg/NSCM_FIXED_TABLE.md (신규)"
+  ],
+  "before_after": "표 없음 → 파일:줄, 고정 값, 판정(해석기로 바꿀 곳, NSCM 팩 전용, 문서 문구), 근거 4칸 표. 2026-12-02 p0/nscm_constants.csv(3369행, 문서 포함)와 달리 VM 코드 실행 줄만 담음",
+  "verify": "NSCM_FIXED_TABLE.md 있음, 머리 행 '| 파일:줄 | 고정 값 | 판정 | 근거 |' 있음. 6개 패턴 Grep 비시험, 비주석 줄 수와 표 행 수가 패턴별로 같음",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-17T23:08:48+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T23:12:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10846, FAIL 0)(실행 중이던 점검 결과 사용, 잰 시각 23:11:17), 정의 정합 통과 · 백업 태그 20261217_self2309"
+    },
+    {
+      "at": "2026-12-17T23:12:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T23:14:48+09:00",
+      "by": "VMO",
+      "what": "기대값 바로잡음 인정 안 함: vNaN 반영할 때 실행 항목 아님"
+    },
+    {
+      "at": "2026-12-17T23:17:46+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10846, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-17T23:17:46+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-17 23:2x. 반영 전: v1 FAIL 파일 없음, v2 표 없음 → 반영 뒤: v1 PASS, v2 PASS(패턴 6개 표 행 수 = 비시험, 비주석 줄 수 64, 78, 21, 30, 69, 8). Grep 도구 독립 집계로 파일별 분포 일치. bash grep, PowerShell 독립 집계는 권한 확인, UNC 판정으로 차단돼 미실행. VM .js 변경 없음이라 S1, S2 미실행 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-17T23-12-13_20261217230650SELF_claude_orch.log",
+      "sec": 144,
+      "costUsd": 1.0601284000000002,
+      "files": [
+        "Doc/vm_multi_project/proj_cfg/NSCM_FIXED_TABLE.md"
+      ]
+    }
+  ],
+  "work": true,
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261217_161711",
+  "kind": "fix",
+  "changeKind": "request",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797516524618,
+  "autoFp": "5d18e37b41",
+  "applyStartMs": 1797516733189,
+  "aiEndMs": 1797516877239,
+  "verifyJudge": {
+    "at": "2026-12-17T23:14:48+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10846, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261217_self2309",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797517066400,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -I %TEMP%/fixtab/verify.py Doc/vm_multi_project/proj_cfg/NSCM_FIXED_TABLE.md → 반영 전 'v1 FAIL 파일 없음' → 반영 뒤 'v1 PASS'(머리 행 '| 파일:줄 | 고정 값 | 판정 | 근거 |' 있음)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "verify.py 출력 'v2 P1 grep 64 table 64 OK, P2 78/78, P3 21/21, P4 30/30, P5 69/69, P6 8/8, v2 PASS'. 생성기와 별개인 Grep 도구 count(test 제외 파일만 합산) 파일별 분포 일치: P1 js 41 + quick.json 12 + steps.json 11 = 64, P2 js 파일별 22개 파일 일치, P3+P4 orch-roles.js 6 = 4+2 일치. 반영 전 = 파일 없음"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/proj_cfg/NSCM_FIXED_TABLE.md"
+    ],
+    "verify_result": "2026-12-17 23:2x. 반영 전: v1 FAIL 파일 없음, v2 표 없음 → 반영 뒤: v1 PASS, v2 PASS(패턴 6개 표 행 수 = 비시험, 비주석 줄 수 64, 78, 21, 30, 69, 8). Grep 도구 독립 집계로 파일별 분포 일치. bash grep, PowerShell 독립 집계는 권한 확인, UNC 판정으로 차단돼 미실행. VM .js 변경 없음이라 S1, S2 미실행",
+    "obsolete": null,
+    "note": "표 본문(47KB)은 %TEMP%/fixtab/gen.py 로 생성했고 머리 설명 1줄은 Edit 도구로 더함. 판정은 기계 규칙(값 앞뒤 30자 안 한글이면 문서 문구 127행, GSCM, ZIOUI1 은 NSCM 팩 전용, 나머지 해석기로 바꿀 곳)이고 행별 사람 검토는 없음. 6개 패턴은 개선안 evidence 의 6종(nscm-fe/be, harness.json, GSCM, ZIOUI1, Doc/verify, C:\\Projects\\NSCM)으로 정해 파일 머리에 정규식을 적음. 소스가 바뀌면 줄 번호를 다시 세야 함",
+    "followups": []
+  },
+  "snap": "prop_20261217230650_SELF"
+}

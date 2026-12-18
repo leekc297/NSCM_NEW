@@ -26,6 +26,7 @@ let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x 
 const sleep = t => new Promise(r => setTimeout(r, t));
 const waitFor = async (fn, ms = 20000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (fn()) return true; await sleep(100); } return false; };
 // 사전 진단 실행 바꿔 끼우기: 부른 지시문, 옵션을 남기고 시험이 끝을 정함
+const realRun = agent.runClaude; // 개선안 20261216213338_SELF: 단독 반영 실행이 앞 일의 child 를 덮지 않는지 볼 때 가짜 claude 로 실제 실행
 const pdCalls = []; let pdResolve = null;
 agent.runClaude = (prompt, opts) => new Promise(res => { pdCalls.push({ prompt, opts }); pdResolve = res; });
 const pdDone = j => { const f = pdResolve; pdResolve = null; f({ ok: true, code: 0, text: '```json\n' + JSON.stringify(j) + '\n```', tools: ['Read', 'Grep'], log: '.vibe/logs/x.log' }); };
@@ -54,6 +55,31 @@ const sc = require(path.join(dir, 'orch-selfcheck')); let loadGood = false; sc.l
   chk('반영 중 새 사건 = 바로 조치', starts(b.id) === 1 && watch.get(b.id).status === 'resolved', calls().join(','));
   agent.release(tok); await sleep(300);
   chk('release 뒤 같은 사건 다시 조치 없음', starts(a.id) === 1 && starts(b.id) === 1);
+  // 4) 개선안 20261216213338_SELF(원래 안 20261212131316_INC): 사건 조치나 점검이 자리를 쓰는 동안 자동 반영이 자리를 따로 잡음(side)
+  const HJ = path.join(root, 'tools/Harness/harness.json'); const hj0 = fs.readFileSync(HJ, 'utf8');
+  let endT = null; const talk = agent.withLock('대화', () => new Promise(r => { endT = r; })); await sleep(50); loadGood = true;
+  chk('대화 중 = null', agent.reserve('prop_S6') === null); endT(); await talk;
+  let endFront = null; const front = agent.withLock('20261212_130000_R12_ALL', () => new Promise(r => { endFront = r; })); await sleep(50);
+  loadGood = true; const s1 = agent.reserve('prop_S1'); chk('사건 조치 중 + 부하 기준 안 = reserve 가 표를 줌', !!s1 && s1.side === true && agent.status().current === '20261212_130000_R12_ALL', agent.status().current);
+  chk('따로 잡은 자리 = 같은 id withLock 바로 실행, current 그대로', (await agent.withLock('prop_S1', async () => agent.status().current)) === '20261212_130000_R12_ALL' && agent.sideHeld('prop_S1'));
+  chk('이미 held = 다른 반영 거절', agent.reserve('prop_S2') === null && /AI 자리 사용 중/.test(agent.sideWhy('prop_S2')));
+  agent.release(s1); chk('반영이 먼저 끝나도 앞 일의 current 유지', agent.status().current === '20261212_130000_R12_ALL' && agent.status().busy === true);
+  loadGood = false; chk('부하 초과 = null', agent.reserve('prop_S3') === null && agent.sideWhy('prop_S3') === 'AI 자리 사용 중(20261212_130000_R12_ALL)');
+  loadGood = true; fs.writeFileSync(HJ, JSON.stringify(Object.assign(JSON.parse(hj0), { orch: Object.assign(JSON.parse(hj0).orch, { applyWithAgent: false }) }))); agent.status();
+  chk('applyWithAgent false = null', agent.reserve('prop_S4') === null); fs.writeFileSync(HJ, hj0); agent.status();
+  const s5 = agent.reserve('prop_S5'); chk('표 다시 받음', !!s5);
+  loadGood = false; endFront(); await front; await sleep(200);
+  const c = DMF(9); agent.kick(); await sleep(600);
+  chk('앞 일이 먼저 끝나도 held 유지, 새 사건이 주 자리를 잡지 않음', agent.status().busy === true && agent.status().current !== c.id && starts(c.id) === 0, agent.status().current);
+  agent.release(s5); await sleep(100);
+  // 5) 단독 반영 실행(wave = 안 id) 뒤 앞 일의 childPid 불변
+  loadGood = true; await waitFor(() => { if (pdResolve) pdFail(); return watch.get(c.id).status === 'resolved'; }, 30000); await waitFor(() => !agent.status().busy && !agent.queueList().length, 20000); await sleep(200);
+  let endF2 = () => { }; const f2 = agent.withLock('20261212_140000_R12_ALL', async () => { const rr = realRun('front', { label: '앞 일' }); await new Promise(r => { endF2 = r; }); return rr; });
+  await waitFor(() => agent._slot().childPid > 0, 5000); const pid0 = agent._slot().childPid;
+  loadGood = true; const s7 = agent.reserve('prop_S7');
+  await realRun('side', { label: '개선안 반영 S7', wave: agent.sideHeld('prop_S7') ? 'S7' : '' });
+  chk('단독 반영 실행 뒤 앞 일의 childPid 그대로', !!s7 && pid0 > 0 && agent._slot().childPid === pid0 && agent._slot().heldSide === true, JSON.stringify({ pid0, now: agent._slot() }));
+  agent.release(s7); endF2(); await f2;
   agent.dispose(); try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

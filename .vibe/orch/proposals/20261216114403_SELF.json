@@ -3,7 +3,7 @@
   "at": "2026-12-16T11:44:03+09:00",
   "ms": 1797389043182,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn 재발 판정 fail n 구문 오류 사건 종전 판정 시험 rn",
   "title": "S8 재발 판정: 실패 항목 키가 없는 FAIL 0 구문 오류 사건은 종전 판정(null)으로 넘기는지 시험 1건 추가",
   "evidence": "orch-selfcheck.js:716 failKeys 는 'FAIL 0' 처럼 숫자만 있는 줄을 건너뜀. orch-selfcheck.js:725 는 근거 키가 0개면 null 을 돌려줌. t_orch_selfcheck.js:381-398 에는 시험 ①~④(실제 사건 쌍 diff, flaky none/same, t_proc_registry.js same)만 있고 FAIL 0 구문 오류 시험은 없음. 이전 반영(20261213080806_INC v1, 12-16 11:37)에서 이 시험 1건으로 PASS 109 → 110 을 확인함. 기대값이 틀려 되돌려짐 (반영 실패한 20261213080806_INC 를 고친 안 · 원인 검증 기대값 오류와 범위 과다. 핵심 변경(failKeys, sameCauseAfter)은 20261216021337_SELF 가 orch-selfcheck.js:716-732 와 t_orch_selfcheck.js:381-398(시험 ①~④)에 이미 반영함. 반영 세션은 남은 시험 1건(FAIL 0 구문 오류 사건 = 종전 판정 null)만 넣어 12-16 11:37~11:40에 PASS 109 → 110, FAIL 0 을 확인함. 안의 v1 기대값 'PASS 74 → 77, 새 시험 3건'과 맞지 않아 VMO 가 '기대값 바로잡음 인정 안 됨'으로 실패 처리하고 대상 파일 94개를 되돌림(history 11:39:03). 대상 94개 중 실제로 고칠 파일은 t_orch_selfcheck.js 1개임)",
@@ -23,6 +23,45 @@
       "at": "2026-12-16 11:44:03",
       "by": "VMO",
       "what": "추가 항목 1건 포함됨(반영 실패한 20261213080806_INC 에서): 개선안 20261213080806_INC 의 v1 기대값(PASS 77, 새 시험 3건)이 반영 시점 기준과 다름"
+    },
+    {
+      "at": "2026-12-16T19:00:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T19:00:58+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 341/341개 파일 통과(PASS 10107, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:00:20), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1900"
+    },
+    {
+      "at": "2026-12-16T19:01:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T19:02:38+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(12.4초) · 12.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T19:02:38+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 19:02:06 node --check tools/VibeManager/test/t_orch_selfcheck.js 통과. node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeManager: 반영 전 PASS 123 FAIL 0 'ALL PASS' → 반영 뒤 PASS 124 FAIL 0 'ALL PASS', 'PASS 12-16 ⑤ FAIL 0 구문 오류 사건 2건 = 실패 항목 키 없음, 종전 판정(null)'. 전체 시험 run_all.js 는 묶음 지시에 · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-16T19-01-10_20261216114403SELF_claude_orch.log",
+      "sec": 72,
+      "costUsd": 0.6010217999999999,
+      "files": [
+        "tools/VibeManager/test/t_orch_batch_yield.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    },
+    {
+      "at": "2026-12-16T19:09:28+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 115개 파일 통과, 시험 341/341개 파일 통과(PASS 10113, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
     }
   ],
   "self": true,
@@ -32,5 +71,49 @@
   "changeKind": "defect",
   "repairOf": "20261213080806_INC",
   "repairRoot": "20261213080806_INC",
-  "repairDepth": 1
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797415236970,
+  "autoFp": "45f834d0d9",
+  "applyStartMs": 1797415270137,
+  "aiEndMs": 1797415342018,
+  "verifyJudge": {
+    "at": "2026-12-16T19:02:25+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(12.4초) · 12.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1900",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797415358409,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeManager · 반영 전 PASS 123, FAIL 0, ALL PASS → 반영 뒤 PASS 124, FAIL 0, ALL PASS · 새 줄 'PASS 12-16 ⑤ FAIL 0 구문 오류 사건 2건 = 실패 항목 키 없음, 종전 판정(null)' 출력됨. 안에 적힌 반영 전 109 는 12-16 11:37 값이고 그 뒤 시험이 더해져 지금 123. 기대(1건 증가, FAIL 0 유지)와 일치"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_orch_selfcheck.js"
+    ],
+    "verify_result": "2026-12-16 19:02:06 node --check tools/VibeManager/test/t_orch_selfcheck.js 통과. node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeManager: 반영 전 PASS 123 FAIL 0 'ALL PASS' → 반영 뒤 PASS 124 FAIL 0 'ALL PASS', 'PASS 12-16 ⑤ FAIL 0 구문 오류 사건 2건 = 실패 항목 키 없음, 종전 판정(null)'. 전체 시험 run_all.js 는 묶음 지시에 따라 미실행(VMO 게이트가 실행)",
+    "obsolete": null,
+    "note": "④ 시험 뒤 같은 블록 안(t_orch_selfcheck.js:458-461)에 ⑤ 추가. orch-selfcheck.js 는 고치지 않음. 근거 orch-selfcheck.js:775 failKeys 가 'FAIL 0' 건수 줄을 건너뜀, :784 키 0개면 null 반환. followups 없음"
+  },
+  "snap": "prop_20261216114403_SELF",
+  "earlyClosed": "2026-12-16T19:02:38+09:00"
 }

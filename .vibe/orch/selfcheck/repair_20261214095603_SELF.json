@@ -1,0 +1,203 @@
+{
+ "proposal": {
+  "id": "20261214095603_SELF",
+  "title": "사용자 지시 R590 같은 문제: tools/VibeManager/orchestra.js:985 BATCH JOB 카드의 완료 수와 '그 밖 끝'에 보류, SKIP 건이 섞임. p.done 은 orch-batch.js:464 의 fin(ended 가 있는 행",
+  "evidence": "규칙 R590 \"여러 항목을 차례로 도는 작업의 카드, 목록은 완료 수(n/N)와 함께 보류, SKIP 건수를 나눠 보이고 보류 항목을 완료 건수에 섞지 않음\" (원래 지시 2026-12-11 14:31 \"VMO 창 BATCH JOB 카드에 보류 건수를 표시하도록 추가해 주세요.\") · tools/VibeManager/orchestra.js:985 h+='<div class=\"bj-cnt\"><b>'+p.done+'/'+p.total+'</b> ('+p.pct+'%) · '+(KO?'반영 ':'applied ')+p.applied+' · '+(KO?'그 밖 끝 ':'other ')+p.other",
+  "targets": [
+   "tools/VibeManager/orchestra.js",
+   "tools/VibeManager/test/t_ai_gate.js",
+   "tools/VibeManager/test/t_batch_slow.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_claude_usage.js",
+   "tools/VibeManager/test/t_dblscroll_orbit.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_gate_background.js",
+   "tools/VibeManager/test/t_load_rings.js",
+   "tools/VibeManager/test/t_longsess.js",
+   "tools/VibeManager/test/t_longsess_hold.js",
+   "tools/VibeManager/test/t_need_act.js",
+   "tools/VibeManager/test/t_orbit_ask.js",
+   "tools/VibeManager/test/t_orbit_board_cover.js",
+   "tools/VibeManager/test/t_orbit_runidle.js",
+   "tools/VibeManager/test/t_orch_batch.js",
+   "tools/VibeManager/test/t_orch_batch_aiend.js",
+   "tools/VibeManager/test/t_orch_batch_closeidle.js",
+   "tools/VibeManager/test/t_orch_batch_stuck.js",
+   "tools/VibeManager/test/t_orch_bjrun.js",
+   "tools/VibeManager/test/t_orch_ccwork.js",
+   "tools/VibeManager/test/t_orch_errlog.js",
+   "tools/VibeManager/test/t_orch_history.js",
+   "tools/VibeManager/test/t_orch_history_kind.js",
+   "tools/VibeManager/test/t_orch_inc_time.js",
+   "tools/VibeManager/test/t_orch_ladder_card.js",
+   "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+   "tools/VibeManager/test/t_orch_orbit.js",
+   "tools/VibeManager/test/t_orch_plans.js",
+   "tools/VibeManager/test/t_orch_selfcheck_hidden.js",
+   "tools/VibeManager/test/t_orch_unv.js",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_orch_userrule.js",
+   "tools/VibeManager/test/t_orch_viewlist.js",
+   "tools/VibeManager/test/t_orch_vision.js",
+   "tools/VibeManager/test/t_vision_history.js",
+   "tools/VibeManager/test/t_vma_vmo_label.js",
+   "tools/VibeManager/test/t_vma_win_label.js",
+   "tools/VibeManager/test/t_webview_kit.js",
+   "tools/VibeManager/test/t_webview_syntax.js",
+   "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "표시용 완료 수 = p.done-(p.held?p.held.n:0), 그 밖 끝 = p.other-(p.held?p.held.n:0) 로 계산하는 함수 1개를 두고 977, 985, 1001, 1321, 1322, 1332줄 글에 씀. 977, 1001, 1321, 1322, 1332줄에는 held.n 이 있을 때 '보류 n(SKIP n)'을 붙임. 막대 너비와 % 도 같은 완료 수로 맞춤. orch-batch.js 의 prog.done, bjIdle(972줄), data-bjdone, bjShownReport(1391줄)는 종전 값을 유지해 카드 숨김과 U37 비교가 바뀌지 않게 함",
+  "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "sig": "userrule|rn|tools/vibemanager/orchestra.js|batchjob카드의완료수와그밖끝에보류skip건이섞임pdone은orchb",
+  "check": "S13",
+  "selfKey": "S13|R590|tools/VibeManager/orchestra.js"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "changed_files": [
+   "tools/VibeManager/orchestra.js",
+   "tools/VibeManager/test/t_orch_batch.js"
+  ],
+  "verify_result": "2026-12-17 00:39 기준(반영 전 → 반영 뒤). node --check orchestra.js: CHECK_OK → CHECK_OK. node test/t_webview_syntax.js .: ALL PASS → ALL PASS. python tools/Docs/doc_style.py orchestra.js --quiet: '문장 86 | 위반 0' → '문장 86 | 위반 0'. node test/t_orch_batch.js .: 반영 전 미측정 → ALL PASS, 새 줄 'PASS R590 카드 표시: 끝 6건 중 보류 3건이면 완료 3/10 30%, 그 밖 끝 1, \" · 보류 3(SKIP 1)\"', 'PASS R590 카드 표시: 보류 없으면 완료 수 그대로, 보류 글 없음', 'PASS R590 카드 숨김, U37 보고는 종전 p.done'. node --check test/t_orch_batch.js: CHECK_OK. bjShow 단독 계산: {done:3,other:1,pct:30,ht:' · 보류 3(SKIP 1)'} BJSHOW PASS. run_all.js 는 지시대로 실행하지 않음(VMO 게이트가 실행).",
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "blocked",
+    "note": "VMO 게이트가 판정하는 항목. node --check orchestra.js 통과, t_webview_syntax.js ALL PASS 는 직접 확인함. run_all.js 는 같은 묶음 다른 안의 편집이 섞여 이번 지시로 실행하지 않음"
+   }
+  ],
+  "obsolete": null,
+  "also_resolved": [],
+  "followups": [],
+  "note": "bjShow(p) 를 orchestra.js:1006 에 추가함. 표시 완료 수 = p.done-held.n, 그 밖 끝 = p.other-held.n, % = 표시 완료 수/전체. 쓰는 곳: 1011 bjN, 1018 막대, 1019 bj-cnt, 1035 전체 목록 제목, 1368 bjBusy, 1369 aRunChip, 1379 실행 카드 막대와 '이 요청 안' 줄. 보류 있으면 ' · 보류 n(SKIP n)' 을 붙임. 1019줄은 종전 bj-held 칸이 있어 글을 더 붙이지 않음. bjIdle(1004), data-bjdone(1379), bjShownReport 는 종전 p.done 을 유지함. 제안서 줄 번호(977, 985, 1001, 1321, 1322, 1332)는 앞선 반영으로 밀려 지금 위치로 맞춤. orch-batch.js 는 동시 반영 안의 대상이라 읽지도 고치지도 않음. R592, R595 와 겹치는 곳 없음."
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 116개 파일 통과, 시험 341/343개 파일 통과(PASS 10272, FAIL 6), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 2개 파일 1.9초(다시 실패 2)",
+  "newBad": [
+   "S2 t_orch_batch_aiend.js 실패: exit 1 · PASS 5 · FAIL 0 · Node.js v24.22.2",
+   "S2 t_orch_bjrun.js 실패: exit 1 · PASS 88 · FAIL 6 · FAIL R312 AI 없는 점검 구간 = 완료 수, 지금 항목 bjShow is not defined / FAIL R312 칩 = BATCH JOB 16/39  / FAIL R312 대기 구간 = 대기 사유 bjShow is not defined / FAIL R312 멈춤 bjShow is not defined / FAIL R312 VMW 체인은 VMW 수에만 bjShow is not defined"
+  ],
+  "pre": []
+ },
+ "history": [
+  "00:45:28 VMO: AI 편집 결과 보관(다시 반영 때 대상 파일 41개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)",
+  "00:45:28 VMO: 병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_orch_bjrun.js 실패: exit 1 · PASS 88 · FAIL 6 · FAIL R312 AI 없는 점검 구간 = 완료 수, 지금 항목 bjShow is not defined / FAIL R312 칩 = BATCH JOB 16/39  / FAIL R312 대기 구간 = 대기 사유 bjShow is not defined / FAIL R312 멈춤 bjShow is not defined / FAIL R312 VMW 체인은 VMW 수에만 bjShow  · AI 편집만 되돌림(대상 파일 41개) · 1건씩 다시(실패로 세지 않음)",
+  "00:46:31 VMO 자동(게이트 통과 조건): 승인",
+  "00:49:33 VMO: 반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10296, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self0046",
+  "00:49:53 VMO: 반영 시작",
+  "00:49:54 VMO: AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T15:45:28.066Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 41개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎",
+  "00:52:49 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_orch_batch_aiend.js, t_orch_bjrun.js 1.9초 · 다시 실패 2건",
+  "00:52:53 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 2건: S2 t_orch_batch_aiend.js 실패: exit 1 · PASS 5 · FAIL 0 · Node.js v24.22.2 / S2 t_orch_bjrun.js 실패: exit 1 · PASS 88 · FAIL 6 · FAIL R312 AI 없는 점검 구간 = 완료 수, 지금 항목 bjShow is not defined / FAIL R312 칩 = BATCH JOB 16/39  / FAIL R312 대기 구간 = 대기 사유 bjShow is not defined / FAIL R312 멈춤 bjShow is not defined / FAIL R312 VMW 체인은 VMW 수에만 bjShow is not defined · 구문 검사 116개 파일 통과, 시험 341/343개 파일 통과(PASS 10272, FAIL 6), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 2개 파일 1.9초(다시 실패 2) · 대상 파일 41개 복원(orchestra.js AI 편집 9건만 되돌림(반영 전과 같음) / t_orch_batch.js AI 편집 1건만 되돌림(반영 전과 같음) / t_orch_batch_aiend.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/test/t_orch_batch_aiend.js.bak_prerestore_20261217_005252)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261214095603_SELF",
+ "heldFollowups": [],
+ "followups": [],
+ "openFixes": [],
+ "blockers": [
+  {
+   "id": "20261205141942_INC",
+   "title": "대기 개선안 20261204030244_SELF, 20261204030245_SELF 가 35시간 넘게 반영 차례에 들어가지 않는 이유 확인",
+   "status": "pending"
+  },
+  {
+   "id": "20261209073902_INC",
+   "title": "보류(park)를 개선안 상태 판정에 넣어 반영 줄, U3, BATCH JOB 끝 판정이 같은 기준으로 보류 안을 뺌",
+   "status": "pending"
+  },
+  {
+   "id": "20261210001143_SELF",
+   "title": "대기·보류 사유 공용 기록(orch-waitreg.js)을 두고 생산 모듈은 적기만, 감지기 U3, U32, U43 은 읽기만 함",
+   "status": "pending"
+  },
+  {
+   "id": "20261210203111_INC",
+   "title": "U45 감지기가 반영 쪽 부하·메모리 동시 건수 상한(waveCap)을 상한으로 쓰고, 단독 반영 기록에 상한 사유를 남김",
+   "status": "pending"
+  },
+  {
+   "id": "20261211040252_SELF",
+   "title": "orch-busy 호출부를 비동기 함수로 바꿔 확장 메인 스레드 세션 기록 스캔 없앰(R415)",
+   "status": "pending"
+  },
+  {
+   "id": "20261211154921_INC",
+   "title": "자가진단 S8 이 재발 서명 hits 결과의 재발 판정(recur)과 넓은 조건을 써서 판정하고, 조건 없는 claude.end 이벤트 조건을 넓은 조건으로 거름",
+   "status": "pending"
+  },
+  {
+   "id": "20261211160456_SELF",
+   "title": "반영 차례 판단을 orch-selfcheck.js 에서 떼어 새 모듈 orch-applyq.js 로 옮기고, BATCH JOB 기준(끝 상태, 재시도 상한, 동시 건수 시작값, 선후)은 orch-batch.js 와 orch-propstate.js 함수만 부르게 함",
+   "status": "pending"
+  },
+  {
+   "id": "20261211172335_INC",
+   "title": "확장 호스트(VM 확장 pid 32432)가 15~20분 간격으로 300초 안팎 멈춤. VMA 입력 닫기, 대기열, 사용자 입력이 그만큼 늦어짐",
+   "status": "pending"
+  },
+  {
+   "id": "20261211224116_SELF",
+   "title": "창을 끄면서 엔진이 멈췄을 때 자가진단 점검을 창 안에서 다시 돌리지 않고 건너뜀",
+   "status": "pending"
+  },
+  {
+   "id": "20261212143510_SELF",
+   "title": "BATCH JOB 카드에 깨어 있기 도우미 상태와 1시간 멈춤 횟수 상시 표시",
+   "status": "pending"
+  },
+  {
+   "id": "20261212184305_SELF",
+   "title": "이중 진자 그림과 운동 계산을 webview-kit.js 공용 함수로 옮겨 workbench.js, orchestra.js 복사본 제거",
+   "status": "pending"
+  },
+  {
+   "id": "20261212203205_SELF",
+   "title": "권장 글 고르기와 Tab, → 입력 함수를 webview-kit.js 로 옮겨 VMA, VMU, VMO 가 같이 쓰기",
+   "status": "pending"
+  },
+  {
+   "id": "20261213133424_SELF",
+   "title": "selfcheck/history, gate_blocked, batch_history 원장의 읽는 쪽을 날짜 파일 묶음으로 바꾼 뒤 쓰는 쪽을 날짜 파일로 나누기",
+   "status": "pending"
+  },
+  {
+   "id": "20261213170858_SELF",
+   "title": "사용자 지시 R587 같은 문제: tools/VibeManager/orch-batch.js:380 BATCH JOB 항목 소요가 시작부터 끝까지 1개 값뿐이라 AI 실행, 게이트, 대기, PC 절전 구간을 나눠 볼 수 없음. orch-improve.js:400",
+   "status": "pending"
+  },
+  {
+   "id": "20261213213047_SELF",
+   "title": "U37 완료 수 비교를 카드와 같은 셈(shownN)으로 맞추고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침",
+   "status": "pending"
+  },
+  {
+   "id": "20261213214132_SELF",
+   "title": "완료로 기록된 요청에서 넘긴 추가 항목이 다음 BATCH JOB 에 남아 있으면 요청 진척에 함께 표시",
+   "status": "pending"
+  },
+  {
+   "id": "20261214012208_SELF",
+   "title": "VMO 웹뷰가 그린 긴 대화 안내 건수를 보고해 U86 판정을 송신에서 표시까지 넓힘",
+   "status": "pending"
+  },
+  {
+   "id": "20261214035619_SELF",
+   "title": "자가진단 카드 표시 상태를 웹뷰가 보고하고 U95 가 읽게 함",
+   "status": "pending"
+  },
+  {
+   "id": "20261214075705_SELF",
+   "title": "기본 추천 글과 BATCH JOB 대기 항목에서 사용자 제외 주제(R464)를 빼고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침",
+   "status": "pending"
+  },
+  {
+   "id": "20261214081532_SELF",
+   "title": "VMU, VMA Console, 로그 칸, 파일 탭, VMO 로그, 이력 창에서 webview-kit kitZoom 을 부르고(R408), 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침",
+   "status": "pending"
+  }
+ ]
+}

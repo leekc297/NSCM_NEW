@@ -1,0 +1,29 @@
+{
+  "id": "20261216185040_SELF",
+  "at": "2026-12-16T18:50:40+09:00",
+  "ms": 1797414640735,
+  "source": "self",
+  "status": "pending",
+  "sig": "refs.csv index.csv 에 fail_cause.js n행 harness.json 경로 행 추가",
+  "title": "refs.csv, index.csv 에 fail_cause.js 34행(harness.json 경로) 행 추가",
+  "evidence": "Doc/vm_multi_project/p9/refs.csv:1406, patches/index.csv:1406 에 fail_cause.js 30행만 있음. 이번 반영으로 tools_other.diff 에 34행 절이 들어감",
+  "targets": [
+    "Doc/vm_multi_project/p9/refs.csv",
+    "Doc/vm_multi_project/p9/patches/index.csv"
+  ],
+  "before_after": "fail_cause.js 34행 행 없음 → 처리 '변경', diff 파일 tools_other.diff 행 1개 추가",
+  "verify": "python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 의 unlinked, change_rows_without_diff 지금 [] → 기대 [] 유지, refs_rows +1. 반영 전 미측정",
+  "rollback": "두 CSV 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213214250_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "waitNote": "앞 차례 대기: 20261216183928_SELF"
+}

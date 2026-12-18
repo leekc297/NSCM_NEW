@@ -16,7 +16,7 @@ chk('결과 파일 없음 = 실패(AI 로 진행)', vq.verdict(0, '', 'a').state
 // 실행(가짜 자식 프로세스)
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vq-')); const W = (r, s) => { const f = path.join(root, r); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 W('tools/Analysis/verify_query/verify_query.py', '');
-const p = { root, vibeDir: path.join(root, '.vibe'), python: 'python' };
+const p = { root, vibeDir: path.join(root, '.vibe'), verifyDir: path.join(root, 'Doc', 'verify'), python: 'python' };
 const mk = () => { const posts = []; return { posts, inst: 1, procs: new Map(), post: m => posts.push(m), updateBusy() { } }; };
 const fake = (code, md, delay = 5) => (cmd, args) => { const c = new EventEmitter(); c.stdout = new EventEmitter(); c.stderr = new EventEmitter(); c.pid = 999999; c.args = args; setTimeout(() => { if (md) fs.writeFileSync(args[args.indexOf('--out') + 1], md); c.emit('close', code); }, delay); fake.last = args; return c; };
 (async () => {

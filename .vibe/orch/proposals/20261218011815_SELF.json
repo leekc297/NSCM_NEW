@@ -1,0 +1,145 @@
+{
+  "id": "20261218011815_SELF",
+  "at": "2026-12-18T01:18:15+09:00",
+  "ms": 1797524295452,
+  "source": "self",
+  "status": "applied",
+  "sig": "검사기 세션 작업 진단의 ai 지시 문구 속 tools/harness 경로를 하네스 폴더 값으로 채움",
+  "title": "검사기, 세션 작업 진단의 AI 지시 문구 속 tools/Harness 경로를 하네스 폴더 값으로 채움",
+  "evidence": "반영 뒤 grep 결과 orch-checkerscan.js:105,106,108,111,112 와 orch-sessionwork.js:118,121,125 의 AI 지시 문구에 'tools/Harness/verify/…', 'tools/Harness/rules/…' 글자가 남음. 실행 경로는 이번 안으로 바뀌었고 문구만 고정 글자임",
+  "targets": [
+    "tools/VibeManager/orch-checkerscan.js",
+    "tools/VibeManager/orch-sessionwork.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_sessionwork.js"
+  ],
+  "before_after": "전: 지시 문구에 'tools/Harness' 고정 글자. 후: 호출 때 rel(harnessDir), rel(rulesDir) 값으로 채움. NSCM 에서는 글자 같음",
+  "verify": "grep -nE 'tools/Harness' 두 파일의 문구 줄(주석 제외): 지금 8 → 기대 0. python tools/Docs/doc_style.py 위반 수 늘지 않음",
+  "rollback": ".bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T08:05:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:06:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 352/352개 파일 통과(PASS 10967, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:47:29), 정의 정합 통과 · 백업 태그 20261218_self0806"
+    },
+    {
+      "at": "2026-12-18T08:08:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T08:11:22+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 13개 파일 통과, 시험 9개 통과(26초), 문장 규칙 위반 0 · 26.3초(검사별 ms 구문 246, 시험 26036, 문장 규칙 87, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-checkerscan.js, orch-sessionwork.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-18T08:11:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-18 08:1x 실행. ① grep -nE 'tools/Harness' 두 파일: 문구 줄 8 → 0, 주석 4줄만 남음. ② python tools/Docs/doc_style.py 두 파일 --quiet: 'orch-checkerscan.js | 문장 22 | 위반 0', 'orch-sessionwork.js | 문장 34 | 위반 0'. 중간 편집에서 sessionwork 가운뎃점 나열 1건이 새로 잡혀 쉼표로 고친 뒤 0. ③ node --check 두 파일 통과. ④ node tools/VibeManager/t · 변경 6개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_engine_selfcheck.json, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T08-08-04_20261218011815SELF_claude_orch.log",
+      "sec": 153,
+      "costUsd": 1.2794474,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/rules/toolhealth_t6_ok.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-checkerscan.js",
+        "tools/VibeManager/orch-sessionwork.js",
+        "tools/VibeManager/user_rules.json"
+      ]
+    },
+    {
+      "at": "2026-12-18T08:14:38+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-18T08:13:32+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261217230708_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_sessionwork.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797548730232,
+  "autoFp": "2b9bb43975",
+  "applyStartMs": 1797548884042,
+  "aiEndMs": 1797549037516,
+  "verifyJudge": {
+    "at": "2026-12-18T08:10:55+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 13개 파일 통과, 시험 9개 통과(26초), 문장 규칙 위반 0 · 26.3초(검사별 ms 구문 246, 시험 26036, 문장 규칙 87, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0806",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-checkerscan.js",
+    "orch-sessionwork.js"
+  ],
+  "appliedMs": 1797549082662,
+  "synced": [
+    "orch-checkerscan.js",
+    "orch-sessionwork.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -nE 'tools/Harness' 두 파일: 반영 전 문구 줄 8줄(checkerscan 105,106,108,111,112, sessionwork 123,126,130) → 반영 뒤 주석 줄 4줄(checkerscan 3,5, sessionwork 3,5)만 남아 문구 줄 0. doc_style.py --quiet: orch-checkerscan.js 위반 0 → 0, orch-sessionwork.js 위반 0 → 0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-checkerscan.js",
+      "tools/VibeManager/orch-sessionwork.js"
+    ],
+    "verify_result": "2026-12-18 08:1x 실행. ① grep -nE 'tools/Harness' 두 파일: 문구 줄 8 → 0, 주석 4줄만 남음. ② python tools/Docs/doc_style.py 두 파일 --quiet: 'orch-checkerscan.js | 문장 22 | 위반 0', 'orch-sessionwork.js | 문장 34 | 위반 0'. 중간 편집에서 sessionwork 가운뎃점 나열 1건이 새로 잡혀 쉼표로 고친 뒤 0. ③ node --check 두 파일 통과. ④ node tools/VibeManager/test/run_all.js tools/VibeManager --only t_checkerscan,…,t_orch_sessionwork: 'ALL OK  파일 9/9  PASS 346  FAIL 0  재실행 0'. ⑤ 다른 경로 시험(harnessDir=hx, rulesDir=hx/rl): checkerscan 문구에 hx/verify/engine_selfcheck.py, hx/rl/checker_scan_ignore.csv. sessionwork 문구에 hx/verify/session_work_scan.py, hx/prompts/vmo_work_lockfacts.md, tools/Harness 글자 없음. 초기화 전 diagPrompt 문구는 종전 글자와 같음(tools/Harness/verify/checker_defect_scan.py 등 5곳)",
+    "obsolete": null,
+    "note": "앞선 반영 20261218022118_SELF 는 sessionwork 의 tail() 안 {ASIS}, {FEBE} 만 바꿨고, 이번 안의 123,126,130줄 문구는 그대로였음(sessionwork.js:111-115). checkerscan 에 dirWords() 를 추가함: paths().harnessDir, rulesDir 를 루트 기준 상대 경로로 쓰고, 초기화 전이거나 값이 없으면 pack.checkerScan 경로의 두 단계 위를 씀. 그래서 소스에 고정 글자가 없음. 검사기 진단 문구의 검사 스크립트 경로는 실제로 실행하는 pack.checkerScan 값(프로젝트 tools.checkerScan, 없으면 NSCM 값)을 씀. 그래서 harnessDir 가 다른 프로젝트라도 project.json 에 checkerScan 이 없으면 그 1곳은 tools/Harness/verify/checker_defect_scan.py 로 나오며, 실행 경로와 같음. sessionwork 127줄 ② 괄호 안 나열의 가운뎃점을 쉼표로 바꿈(문장 규칙 위반 0 유지). 다른 문구 변경 없음.",
+    "followups": []
+  },
+  "snap": "prop_20261218011815_SELF",
+  "earlyClosed": "2026-12-18T08:11:22+09:00",
+  "effectiveMs": 1797549212341,
+  "effectiveAt": "2026-12-18T08:13:32+09:00"
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-13T21:42:50+09:00",
   "ms": 1797165770448,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "fail_cause.js 가 분리 배치에서 프로젝트 harness.json 을 읽게 하는 pn 패치 추가",
   "title": "fail_cause.js 가 분리 배치에서 프로젝트 harness.json 을 읽게 하는 P9 패치 추가",
   "evidence": "tools/Role/pm/fail_cause.js:34 가 root/tools/Harness/harness.json 을 읽음. 분리 배치의 harness.json 위치는 project.json paths.harness 또는 vibe/harness.json(tools/VibeManager/vibe-ctx.js projHarnessFile). 파일이 없으면 readJson 이 {} 를 돌려주어 orch.roles 쓰기 범위 덮어쓰기가 빠짐. refs.csv 에는 이 파일의 30행만 있고 34행은 없음",
@@ -18,11 +18,112 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T18:46:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T18:46:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 341/341개 파일 통과(PASS 10107, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:46:01), 정의 정합 통과 · 백업 태그 20261216_self1846"
+    },
+    {
+      "at": "2026-12-16T18:46:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 18:48:11",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T18:50:39+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 115개 파일 통과, 시험 341/341개 파일 통과(PASS 10107, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16 18:50:40",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216185040_SELF"
+    },
+    {
+      "at": "2026-12-16T18:50:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(18:4x) grep 0, verify_patches.py tools_other rc 0, checked 49 → 반영 뒤(2026-12-16 18:47:52) grep 1, tools_other rc 0, checked 50, syntax_new_errors []. verify_patches.py 종료 코드 1(pass False)은 반영 전후 같음. 원인 = vibemanager rc 1, harness rc 1, change_rows_line_same 다수로 이번 안 대상 밖 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-16T18-46-30_20261213214250SELF_claude_orch.log",
+      "sec": 98,
+      "costUsd": 0.8809176,
+      "files": [
+        "Doc/vm_multi_project/p9/patches/tools_other.diff"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261212105655_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "waitNote": "앞 차례 대기: 20261213194612_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797414380068,
+  "autoFp": "45f834d0d9",
+  "applyStartMs": 1797414390500,
+  "aiEndMs": 1797414488499,
+  "verifyJudge": {
+    "at": "2026-12-16T18:48:11+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 115개 파일 통과, 시험 341/341개 파일 통과(PASS 10107, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261216_self1846",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797414639871,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c 'diff --git a/tools/Role/pm/fail_cause.js' tools_other.diff 0 → 1. python verify_patches.py apply_check.tools_other rc 0(checked 49) → rc 0(checked 50), diff_files.tools_other 49 → 50, syntax_new_errors [] → [], diff_dup_files 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/patches/tools_other.diff"
+    ],
+    "verify_result": "반영 전(18:4x) grep 0, verify_patches.py tools_other rc 0, checked 49 → 반영 뒤(2026-12-16 18:47:52) grep 1, tools_other rc 0, checked 50, syntax_new_errors []. verify_patches.py 종료 코드 1(pass False)은 반영 전후 같음. 원인 = vibemanager rc 1, harness rc 1, change_rows_line_same 다수로 이번 안 대상 밖",
+    "obsolete": null,
+    "note": "fail_cause.js:34 원문과 일치 확인(assert) 뒤 @@ -31,7 +31,7 @@ 절을 tools_other.diff 끝에 덧붙임. 새 줄 = readJson(require(path.join(__dirname,'..','..','VibeManager','vibe-ctx.js')).harnessFileOf(root), {}) || {}. vibe-ctx.js:469-474, 483 의 harnessFileOf(문자열 root)는 legacy 배치면 종전 경로, 분리 배치면 paths.harness 또는 vibe/harness.json 을 돌려줌. 대상 파일은 원문 줄 보존을 위해 python 으로 파일 끝에 덧붙임(Edit 대신). 앞선 반영 3건(20261213192206_SELF, 20261213192202_SELF, 20261216174317_SELF) 뒤 반영 전 grep 값 0 = 이 절 없었음. refs.csv, index.csv 에 34행 행 추가는 이 안 targets 밖이라 하지 않음",
+    "followups": [
+      {
+        "title": "refs.csv, index.csv 에 fail_cause.js 34행(harness.json 경로) 행 추가",
+        "evidence": "Doc/vm_multi_project/p9/refs.csv:1406, patches/index.csv:1406 에 fail_cause.js 30행만 있음. 이번 반영으로 tools_other.diff 에 34행 절이 들어감",
+        "targets": [
+          "Doc/vm_multi_project/p9/refs.csv",
+          "Doc/vm_multi_project/p9/patches/index.csv"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "fail_cause.js 34행 행 없음 → 처리 '변경', diff 파일 tools_other.diff 행 1개 추가",
+        "verify": "python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 의 unlinked, change_rows_without_diff 지금 [] → 기대 [] 유지, refs_rows +1. 반영 전 미측정",
+        "rollback": "두 CSV 를 반영 전 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261213214250_SELF"
 }

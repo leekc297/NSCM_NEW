@@ -1,0 +1,178 @@
+{
+  "id": "20261217231132_INC",
+  "at": "2026-12-17T23:11:32+09:00",
+  "ms": 1797516692993,
+  "source": "incident",
+  "status": "applied",
+  "sig": "반영 뒤에만 바뀌는 vm 상태 값 검증 항목을 반영 뒤 확인으로 분류하고 그런 항목에 expect 붙은 통과가 오면 실패 대신 실행 못 함으로 받음",
+  "title": "반영 뒤에만 바뀌는 VM 상태 값 검증 항목을 반영 뒤 확인으로 분류하고, 그런 항목에 expect 붙은 통과가 오면 실패 대신 실행 못 함으로 받음",
+  "evidence": "20261217224657_SELF verifyJudge '실행한 항목 실패 1건(v1)'(23:06:03). v1 expect 원문 '사다리 점검이 VM 다시 로드 뒤 돌 때 풀림 ... live 값은 반영 뒤 확인 항목'. orch-verify.js:16 LATER 는 (창|VS ?Code) 다시 로드만 잡음. orch-verify.js:162 는 인정된 바로잡음이 없는 expect 를 fail 로 바꿈. 같은 판정 재현 결과 verified false",
+  "targets": [
+    "tools/VibeManager/orch-verify.js",
+    "tools/VibeManager/test/t_orch_verify_expect.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_verify.js"
+  ],
+  "before_after": "전: 'VM 다시 로드 뒤' 항목이 apply 로 분류됨. .vibe 상태 값 항목에 expect 붙은 pass 가 오면 fail 이 되어 대상 66개 파일을 복원함. 후: LATER 3번째 규칙에 VM 을 더함. judge 는 인정된 바로잡음이 없고, 항목 글이 .vibe/ 경로를 재며, expect 가 LATER 규칙에 걸리면 그 항목을 blocked(post 반영 뒤 확인)로 받음. promptLines 126행 뒤에 'VM 이 돌아야 바뀌는 .vibe 상태 값은 expect 로 바꾸지 않고 blocked 로 낸다' 1줄 추가",
+  "verify": "1) node -e 로 judge 재현. 20261217224657_SELF 결과 반영 전 verified false '실행한 항목 실패 1건(v1)' → 반영 뒤 verified true, blocked 1건(v1), post 에 v1. 2) 20261216224924_SELF 재현은 반영 전 false(v3, v5) → 반영 뒤에도 false(v3, v5). 이 안은 절대 수 기대값 실패를 바꾸지 않음. 3) items('VM 다시 로드 뒤 두 안 park 없음') 반영 전 apply → 반영 뒤 later. 4) node tools/VibeManager/test/t_orch_verify_expect.js 에 위 3건 시험 추가, 반영 전 PASS 수 미측정 → 반영 뒤 반영 전 수 + 3, FAIL 0",
+  "rollback": "orch-verify.js, t_orch_verify_expect.js 를 반영 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "U21 검증 부류 2건 중 원인이 같은 사례는 1건(20261217224657_SELF)임. 다른 1건(20261216224924_SELF)은 대기 L2 안 20261217160307_SELF 와 원인이 같아 그 안에 붙어 있음. 같은 원인 반영 실패 2건 조건이 성립하지 않아 L3 로 올리지 않음",
+  "incident": "20261217_230719_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T02:46:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T02:46:55+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 3개 더함: tools/VibeManager/test/t_orch_hotreload.js, tools/VibeManager/test/t_orch_plans.js, tools/VibeManager/test/t_orch_verify.js"
+    },
+    {
+      "at": "2026-12-18T02:47:12+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10913, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 02:39:00), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0247"
+    },
+    {
+      "at": "2026-12-18T02:47:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T02:53:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10916, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-verify.js"
+    },
+    {
+      "at": "2026-12-18T02:53:20+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-18 02:49:59. node --check orch-verify.js → SYNTAX_OK. 재현 v1 false(실패 v1) → true(blocked v1, post v1), v2 false(v3, v5) → false(v3, v5), v3 apply → later. t_orch_verify_expect.js PASS 31 → 34, FAIL 0. node tools/VibeManager/test/run_all.js tools/VibeManager --only t_orch_hotreload,t_orch_plan · 변경 4개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/user_checks.json, tools/VibeManager/user_rules.json",
+      "log": ".vibe\\logs\\2026-12-18T02-47-19_20261217231132INC_claude_orch.log",
+      "sec": 178,
+      "costUsd": 0.9201578000000001,
+      "files": [
+        "tools/VibeManager/orch-verify.js",
+        "tools/VibeManager/test/t_orch_verify_expect.js",
+        "tools/VibeManager/user_checks.json",
+        "tools/VibeManager/user_rules.json"
+      ]
+    }
+  ],
+  "doneProbe": [
+    {
+      "file": "tools/VibeManager/orch-verify.js",
+      "has": "[/(?:창|VS ?Code|VM)\\s*(?:창\\s*)?다시\\s*로드\\s*(?:뒤|후|하면)/, '창 다시 로드 뒤 확인'],"
+    },
+    {
+      "file": "tools/VibeManager/test/t_orch_verify_expect.js",
+      "has": "VM 다시 로드 뒤 .vibe 상태 값 = blocked"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U21|검증"
+    ],
+    "funcs": [
+      {
+        "file": "orch-verify.js",
+        "fn": "judge"
+      },
+      {
+        "file": "orch-verify.js",
+        "fn": "classify"
+      }
+    ],
+    "events": [
+      {
+        "type": "selfcheck.autoapply",
+        "noRunId": false,
+        "running": false,
+        "where": {
+          "ok": false,
+          "status": "apply-failed"
+        }
+      }
+    ],
+    "broad": [
+      "event:selfcheck.autoapply"
+    ]
+  },
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797529612670,
+  "autoFp": "6cf55b3b9d",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_verify.js"
+  ],
+  "applyStartMs": 1797529639250,
+  "aiEndMs": 1797529817457,
+  "verifyJudge": {
+    "at": "2026-12-18T02:50:23+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10916, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261218_self0247",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-verify.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797530000779,
+  "synced": [
+    "orch-verify.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%/vexp_repro.js (items(verify,{gated:true}) + judge(저장된 result 사본, fixes 빈 Map)). 반영 전 02:49:20 '20261217224657_SELF verified false | why 실행한 항목 실패 1건(v1)' → 반영 뒤 02:49:59 'verified true | blocked v1 | post v1'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 재현. 반영 전 '20261216224924_SELF verified false | why 실행한 항목 실패 2건(v3, v5)' → 반영 뒤 같은 출력 'verified false | why 실행한 항목 실패 2건(v3, v5)', blocked 없음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "V.items('VM 다시 로드 뒤 두 안 park 없음',{gated:true}) 반영 전 [\"apply\"] → 반영 뒤 [\"later\"]"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_verify_expect.js tools/VibeManager 반영 전 'PASS 31 · FAIL 0' → 반영 뒤 'PASS 34 · FAIL 0'(+3, 시험 3건 추가)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-verify.js",
+      "tools/VibeManager/test/t_orch_verify_expect.js"
+    ],
+    "verify_result": "2026-12-18 02:49:59. node --check orch-verify.js → SYNTAX_OK. 재현 v1 false(실패 v1) → true(blocked v1, post v1), v2 false(v3, v5) → false(v3, v5), v3 apply → later. t_orch_verify_expect.js PASS 31 → 34, FAIL 0. node tools/VibeManager/test/run_all.js tools/VibeManager --only t_orch_hotreload,t_orch_plans,t_orch_verify,t_orch_verify_expect → 'ALL OK  파일 4/4  PASS 187  FAIL 0  재실행 0'. python tools/Docs/doc_style.py tools/VibeManager/orch-verify.js --quiet → 'orch-verify.js | 문장 53 | 위반 0'(반영 전 0)",
+    "obsolete": null,
+    "followups": [],
+    "note": "LATER 3번째 규칙에 VM 추가(orch-verify.js:17). judge 의 바로잡음 인정 안 됨 분기 앞에 .vibe/ 상태 값 + expect LATER 조건이면 blocked 처리(orch-verify.js:164~165). promptLines 128행 뒤 1줄 추가. 시험 3건 추가(t_orch_verify_expect.js:112~122). t_orch_hotreload, t_orch_plans, t_orch_verify 는 고치지 않음(통과). 백업, 설치 폴더, CHANGELOG 는 건드리지 않음."
+  },
+  "snap": "prop_20261217231132_INC"
+}

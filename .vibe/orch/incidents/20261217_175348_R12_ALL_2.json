@@ -1,0 +1,67 @@
+{
+  "id": "20261217_175348_R12_ALL_2",
+  "at": "2026-12-17T17:53:48+09:00",
+  "ms": 1797497628417,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U93 AI 답변 1건이 영문 2026-12-17 17:00",
+  "screen": "",
+  "sig": "R12|S13|U93|_공통|20261217_165901_claude",
+  "count": 1,
+  "repeat": null,
+  "detail": "_공통\\20261217_165901_claude console.jsonl, 답변 6건 중 1건, 마지막 'Now edits: ai-gate (no change needed), orch-agent aiLimit + ' 한글 0자, 영문 71자. 기준 한글 30% 미만",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U93|_공통|20261217_165901_claude",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T18:02:48+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T18:05:01+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 완료 · 원인 engine: 2026-12-17 17:00 VMA 세션(_공통/20261217_165901_claude)의 도구 호출 사이 진행 문장 1줄이 영문으로 나감(console.jsonl 답변 1797494402845, 한글 0자 영문 71자). 실행 로그 첫 줄 --append-system-prompt 에 한국어 지시가 있었고, run-rule.js NOTE 에 진행 문장 구는 17:58 개선안 20261217124144_INC 반영으로 추가됨(CHANGELOG.md:1~6, run-rule.js:13). 이번 표본은 반영 전 실행임 · 감지기 판정 맞음(detectorVerdict real)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T18-02-58_inc20261217175348R12ALL2_claude_orch.log",
+      "sec": 79,
+      "turns": 14,
+      "costUsd": 0.7911118000000001,
+      "files": []
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "2026-12-17 17:00 VMA 세션(_공통/20261217_165901_claude)의 도구 호출 사이 진행 문장 1줄이 영문으로 나감(console.jsonl 답변 1797494402845, 한글 0자 영문 71자). 실행 로그 첫 줄 --append-system-prompt 에 한국어 지시가 있었고, run-rule.js NOTE 에 진행 문장 구는 17:58 개선안 20261217124144_INC 반영으로 추가됨(CHANGELOG.md:1~6, run-rule.js:13). 이번 표본은 반영 전 실행임",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "console.jsonl 답변 6건과 실행 로그 머리글, run-rule.js, CHANGELOG.md, events.jsonl U93 45줄, open_proposals.md 대조",
+        "result": "영문 답변 1건이 실제로 있음. 같은 원인 안 20261217124144_INC 가 17:58 반영됨"
+      },
+      {
+        "grade": "A",
+        "what": "17:58 뒤 바뀐 .vibe/history console.jsonl 의 영문 답변 근사 집계(python)",
+        "result": "대상 파일 0개. 반영 뒤 재발 미측정"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-17 18:05 python 근사 집계(17:58 뒤 console.jsonl, 한글 30% 미만, 40자 이상) 출력 없음 = 대상 파일 0개. node 로 DETECTORS.answerLangKo 직접 호출은 getPaths 초기화가 없어 실패(orch-usercheck.js:20). 효과 확인 = 반영 뒤 24시간 U93 사건 0건(미측정)",
+    "status": "resolved",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "level": "L2",
+    "levelWhy": "영문 답변 1건. 같은 원인(진행 문장 구 없음) 안이 17:58 반영됐고 이번 표본(17:00)은 반영 전이라 '해결 뒤 다시 걸림' 조건 아님. 반영 뒤 표본 0건",
+    "dupOf": "20261217124144_INC",
+    "proposal": null,
+    "followups": []
+  }
+}

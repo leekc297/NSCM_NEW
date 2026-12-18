@@ -1,3 +1,4 @@
+// vm-hot: plain
 // orch-ladder.js — VMO 진단 사다리(2026-11-20 플랜 K2·K3): L1 사소 → L2 결함 → L3 구조 → L4 개념 재정립
 //   사용자 지시: "VM 솔루션에 대하여 자가진단을 사소한 것부터 목적 달성을 위하여 필요 시 개념재정립 까지를 스스로 할 수 있도록"
 //   L1·L2 는 기존 자가진단(S1~S14)·사건(R1~R15)·자가 복구·에이전트가 맡는다. 이 모듈은 아래 단계 조치로 풀리지 않은 것을 묶어 윗단계로 올린다.
@@ -10,7 +11,7 @@ const dfmt = require('./date-fmt'); // 2026-11-23 사용자: VM 일자 = Windows
 const fs = require('fs'); const path = require('path'); const propState = require('./orch-propstate');
 let errlog = { note() { return null; } }; try { errlog = require('./orch-errlog'); } catch { /* 오류 기록 모듈 없음 */ }
 let orchEv = null; try { orchEv = require('./orch-events'); } catch { orchEv = null; }
-const DEF = { ladderEnabled: true, l3RepeatMin: 2, l3FileEditsMin: 4, l3FileTop: 3, l3FalseMin: 2, l3ApplyFailMin: 2, structWatchDays: 3, l4MisalignRuns: 3, l4UserAxisMin: 3, ladderMaxPerDay: 0, ladderDayGapHours: 24 }; // ladderMaxPerDay 0 = 하루 진단 수 상한 없음(R140)
+const DEF = { ladderEnabled: true, l3RepeatMin: 2, l3FileEditsMin: 4, l3FileTop: 3, l3FalseMin: 2, l3ApplyFailMin: 2, structWatchDays: 3, l4MisalignRuns: 3, l4UserAxisMin: 3, ladderMaxPerDay: 0, ladderDayGapHours: 24, ladderL4PendingSkip: true, ladderL4PendingMaxDays: 7 }; // ladderMaxPerDay 0 = 하루 진단 수 상한 없음(R140)
 const READ_TOOLS = 'Skill,Read,Glob,Grep,Bash(dir *),Bash(ls *),Bash(type *),Bash(cat *),Bash(git status*),Bash(git diff*),Bash(git log*)';
 const DAY = 86400000;
 let getPaths = null; let D = {};
@@ -22,7 +23,7 @@ const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').
 const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); const fr = require('./fs-retry'); (fr.writeFileAtomic || fr.writeFileSyncRetry)(f, JSON.stringify(v, null, 1), 'utf8'); return true; } catch (e) { errlog.note('orch-ladder', 'writeJson', e); return false; } }; // 2026-11-26 개선안 20261126164445_VISION: 쓰기와 바꾸기 일시 실패 재시도(fs-retry.js)
 /** events.jsonl 끝 maxBytes 를 읽어 JSON 줄 목록(개선안 20261124000457_VISION: L4-2 효력 뒤 CheckList 실측) */
 function readEventsTail(maxBytes) { const f = path.join(orchDir(), 'events.jsonl'); const out = []; try { const st = fs.statSync(f); const n = Math.min(st.size, maxBytes); const fd = fs.openSync(f, 'r'); const buf = Buffer.alloc(n); try { fs.readSync(fd, buf, 0, n, st.size - n); } finally { fs.closeSync(fd); } const lines = buf.toString('utf8').split(/\r?\n/); if (n < st.size) lines.shift(); for (const ln of lines) { if (!ln.trim()) continue; try { out.push(JSON.parse(ln)); } catch { /* 깨진 줄 */ } } } catch { /* 기록 없음 */ } return out; }
-const mod = n => { if (D[n]) return D[n]; try { return require(`./${n}`); } catch (e) { errlog.note('orch-ladder', `require ${n}`, e); return null; } };
+const mod = n => { if (D[n]) return D[n]; try { return require('./mod-load').load('orch-ladder', n); } catch (e) { errlog.note('orch-ladder', `require ${n}`, e); return null; } }; // 옛 판 의존 확인(개선안 20261218040529_SELF)
 function cfg() { const h = require('./vibe-ctx').readHarnessOf(P()); return Object.assign({}, DEF, (h && h.orch) || {}); }
 function init(o) { if (o.paths) getPaths = o.paths; for (const k of ['improve', 'agent', 'ledger', 'history', 'selfcheck', 'worklist']) if (o[k]) D[k] = o[k]; }
 const ready = () => !!getPaths;
@@ -39,8 +40,12 @@ function proposalKind(p) { if (!p) return 'fix'; if (p.kind === 'detector' || p.
 function byFileOf() { try { const h = D.history || mod('orch-history'); const st = h && h.stats ? h.stats() : null; return (st && st.byFile) || {}; } catch { return {}; } }
 /** eff 일자 다음 날부터의 변경 기록 수(일 단위). 개선안 20261122000646_SELF_2: 결함 절 일자별 건수(kindDays.defect)가 있으면 그것만 셈 */
 function editsAfterOf(v, eff) { if (!v || !v.days) return 0; const d0 = nowLocal(eff).slice(0, 10); const dd = (v.kindDays && v.kindDays.defect) || v.days; return Object.entries(dd).reduce((n, [d, k]) => (d > d0 ? n + (Number(k) || 0) : n), 0); }
-/** 창 로드 시각 목록(activations.jsonl, kind 없는 줄, 오름차순) */
-function readActs() { const acts = []; try { for (const ln of fs.readFileSync(path.join(orchDir(), 'activations.jsonl'), 'utf8').split('\n')) { if (!ln.trim()) continue; let a; try { a = JSON.parse(ln); } catch { continue; } if (a && !a.kind && Number(a.ms) > 0) acts.push(Number(a.ms)); } } catch { /* 로드 기록 없음 */ } return acts.sort((a, b) => a - b); }
+/** 창 로드 시각 목록(activations.jsonl 과 날짜 파일 activations_<yyyymmdd>.jsonl, kind 없는 줄, 오름차순). 개선안 20261213140145_SELF */
+function readActs() {
+  const acts = [];
+  for (const f of require('./proc-registry').ledgerFiles(orchDir(), 'activations')) { let s = ''; try { s = fs.readFileSync(f, 'utf8'); } catch { continue; } for (const ln of s.split('\n')) { if (!ln.trim()) continue; let a; try { a = JSON.parse(ln); } catch { continue; } if (a && !a.kind && Number(a.ms) > 0) acts.push(Number(a.ms)); } }
+  return acts.sort((a, b) => a - b);
+}
 const appliedMsOfP = p => Number(p.appliedMs) || Date.parse(String(((p.history || []).filter(h => /반영 완료/.test(h.what || '')).pop() || {}).at || '').replace(' ', 'T')) || 0;
 /** 개선안 효력 시각. orch-improve.effectiveMsOf 가 있으면 그것, 없으면 반영 시각(needsReload 면 반영 뒤 첫 창 로드, 없으면 null) */
 const effMsOfP = (imp, p, acts) => { if (imp && typeof imp.effectiveMsOf === 'function') return imp.effectiveMsOf(p, acts); const a = appliedMsOfP(p); if (!p.needsReload) return a; const r = acts.find(m => m > a); return r || null; };
@@ -86,6 +91,13 @@ function runDroppedOf(last, imp) {
   const ids = (Array.isArray(last.proposals) && last.proposals.length ? last.proposals : [last.proposal]).filter(Boolean); if (!ids.length) return false;
   const byId = id => (imp.get ? imp.get(id) : (imp.list ? imp.list() : []).find(p => p && p.id === id)) || null;
   return ids.every(id => { const p = byId(id); if (!p) return false; if (/^(rejected|cancel)$/.test(String(p.status || ''))) return true; if (p.status !== 'superseded') return false; const q = propState.lastOf(p, byId); return !(q && q !== p && q.status === 'applied'); });
+}
+
+/** 개선안 20261205140212_VISION: 같은 묶음 key 의 반영 전 L4 안(등록 순). 실패(apply-failed), 원장 진행(planned), 등록 뒤 days 일 지난 안은 뺌 = 새 L4 진단 허용 */
+function pendingL4Of(key, runs, imp, now, days) {
+  if (!imp || typeof imp.list !== 'function') return []; const ids = new Set((runs || []).flatMap(r => [r.proposal, ...(r.proposals || [])]).filter(Boolean));
+  const msOf = p => Number(p.ms) || Date.parse(String(p.at || '').replace(' ', 'T')) || 0;
+  return (imp.list() || []).filter(p => p && p.level === 'L4' && /^(pending|approved|applying)$/.test(String(p.status || '')) && (keyOfProposal(p) === key || ids.has(p.id)) && now - msOf(p) < days * DAY).sort((a, b) => msOf(a) - msOf(b));
 }
 
 /** 묶음 후보. 반환 [{ key, level, kind, title, evidence: [...], why }] */
@@ -188,6 +200,8 @@ function scan() {
     const sameItem = p => (uid === 'U21' && c.u21ByCause !== false) || (!p.selfKey && runIds.has(p.id)) || sameItemKey(p.selfKey, it.key);
     const fixedAll = effective.filter(p => !isDet(p)); const fixed = fixedAll.filter(sameItem); const dets = effective.filter(isDet);
     const ev0 = { src: 'S13', what: it.what, detail: it.detail, ms: ims, key: it.key };
+    //   개선안 20261205140212_VISION: U21 원인 서명 1건(key S13|U21|sig|…) = 그 시험, 그 끊김을 고치는 L2 사건. 구조 재발(L3, L4)로 세지 않음. 끄기 = orch.u21BySig false
+    if (uid === 'U21' && c.u21BySig !== false && /^S13\|U21\|sig\|/.test(String(it.key || ''))) { out.push({ key: 'L2|usercheck|U21', level: 'L2', kind: 'usercheck', title: '사용자 지적 U21 같은 원인 서명 1건', evidence: [ev0], why: `원인 서명 1건(${it.key}) · 구조 재발로 세지 않음` }); continue; }
     if (!fixed.length && fixedAll.length) { out.push({ key: `L2|usercheck|${uid}`, level: 'L2', kind: 'usercheck', title: `사용자 지적 ${uid} 다른 항목이 고친 뒤 걸림`, evidence: [ev0].concat(fixedAll.slice(0, 3).map(p => ({ src: 'applied', what: `${p.id} ${String(p.title).slice(0, 60)} selfKey ${p.selfKey || ''} 효력 ${hmL(effMsOf(p))}`, proposal: p.id }))), why: `같은 항목 반영 안 없음(항목 ${it.key}, 반영 안 ${fixedAll.length}건 selfKey ${fixedAll.slice(0, 3).map(p => p.selfKey).join(', ')}) · 재발로 세지 않음` }); continue; }
     if (fixed.length) out.push({ key: `L3|usercheck|${uid}`, level: 'L3', kind: 'usercheck', title: `사용자 지적 ${uid} 이 고친 뒤 다시 걸림`, evidence: [ev0].concat(fixed.slice(0, 3).map(p => ({ src: 'applied', what: `${p.id} ${String(p.title).slice(0, 60)} 효력 ${hmL(effMsOf(p))}`, proposal: p.id }))), why: `반영 완료 ${fixed.length}건 효력(${hmL(effMsOf(fixed[0]))}) 뒤 ${hmL(ims)} 재발${dets.length ? ` · 감지기 개선안 ${dets.length}건 제외` : ''}` });
     else if (dets.length) out.push({ key: `L2|usercheck-first|${uid}`, level: 'L2', kind: 'usercheck-first', title: `사용자 지적 ${uid} 첫 감지(동작 수정 없음)`, evidence: [ev0].concat(dets.slice(0, 3).map(p => ({ src: 'detector', what: `${p.id} ${String(p.title).slice(0, 60)} 효력 ${hmL(effMsOf(p))}`, proposal: p.id }))), why: `감지기 개선안 ${dets.length}건 효력(${hmL(effMsOf(dets[0]))}) 뒤 ${hmL(ims)} 첫 감지 · 동작 수정 개선안 반영 없음` }); }
@@ -334,6 +348,11 @@ function update(cands) {
     delete b.statusLabel; delete b.goneAt; delete b.goneFiles; delete b.waitAt;
     // 개선안 20261124000457_VISION: 효력 뒤 근거 미달 묶음 = status wait · '실측 대기'/'효력 대기' 표시 · 진단 대상(fresh) 아님
     if (cd.wait) { b.status = 'wait'; b.statusLabel = cd.waitLabel || '실측 대기'; b.waitAt = nowLocal(now); continue; }
+    //   개선안 20261205140212_VISION: 같은 key 의 반영 전 L4 안이 있으면 새 근거 수와 상관없이 다시 진단하지 않고 그 안을 BATCH JOB 맨 앞으로 올림(orch-batch.js l4First). 끄기 = orch.ladderL4PendingSkip false
+    if (cd.level === 'L4' && c.ladderL4PendingSkip !== false) { const imp4 = D.improve || mod('orch-improve'); const l4 = pendingL4Of(cd.key, b.runs, imp4, now, Number(c.ladderL4PendingMaxDays) || 7);
+      if (l4.length) { b.status = 'wait'; b.statusLabel = `앞선 L4 안 먼저 반영(${l4.map(p => p.id).join(', ')})`; b.waitAt = nowLocal(now); b.l4First = { id: l4[0].id, at: b.l4First && b.l4First.id === l4[0].id ? b.l4First.at : nowLocal(now) };
+        try { const bt = D.batch || mod('orch-batch'); if (bt && bt.l4First) bt.l4First(l4[0].id, imp4); } catch (e) { errlog.note('orch-ladder', 'l4First', e); } continue; } }
+    delete b.l4First;
     const last = (b.runs || []).slice(-1)[0];
     //   개선안 20261209043907_SELF: 묶음 종류와 상관없이 앞 진단(runs 마지막 줄) 개선안 중 반영 전 안이 있으면 대기. 앞 진단 뒤 새 근거가 그 종류 기준 수 이상이면 종전대로 진행
     //   개선안 20261205140427_SELF: 사용자 지적 재발 묶음(usercheck)은 앞 진단 안 중 반영 전 안(apply-failed 제외)이 있으면 새 근거 수와 상관없이 대기(항목 시각이 점검 시각으로 채워져 늘 새 근거로 셈).
@@ -366,7 +385,9 @@ function update(cands) {
   writeJson(ledgerFile(), lad); return { ladder: lad, fresh };
 }
 
-const OUT_FMT = '{ "summary": "3문장 이내", "causes": [ { "cause": "", "evidence": "파일:줄, 사건, 장부 줄", "refuted": "반증 시도와 결과" } ], "proposals": [ { "title": "", "impact": "core|fix", "level": "L3|L4", "levelWhy": "", "evidence": "", "targets": [""], "newFiles": [], "deletes": [], "before_after": "", "verify": "", "rollback": "", "sig": "", "recurSig": { "rules": ["R14"], "funcs": ["workbench.js:endRun"], "events": [{ "type": "selfcheck", "where": { "stale": true, "restaleNo": 2 } }] }, "plain": { "what": "", "risk": "", "undo": "" }, "dupOf": "" } ] }';
+// 개선안 20261217121958_SELF: orch-agent.js DONE_PROBE_NOTE 와 같은 문구. 자가진단, 사다리, 큰 그림 점검, 컨설팅 지시문이 이 상수를 같이 씀
+const DONE_PROBE_NOTE = '[반영 확인 줄] proposal, followups 에 doneProbe [{ "file": "저장소 기준 경로", "has": "반영 뒤 그 파일에 있어야 할 줄 글(한 줄, 고친 코드 원문)" }] 를 적는다. 바꾸는 파일마다 1개 이상. 줄 글은 반영 전 소스에 없는 글로 고른다.';
+const OUT_FMT = '{ "summary": "3문장 이내", "causes": [ { "cause": "", "evidence": "파일:줄, 사건, 장부 줄", "refuted": "반증 시도와 결과" } ], "proposals": [ { "title": "", "impact": "core|fix", "level": "L3|L4", "levelWhy": "", "evidence": "", "targets": [""], "newFiles": [], "deletes": [], "before_after": "", "verify": "", "rollback": "", "sig": "", "recurSig": { "rules": ["R14"], "funcs": ["workbench.js:endRun"], "events": [{ "type": "selfcheck", "where": { "stale": true, "restaleNo": 2 } }] }, "doneProbe": [{ "file": "", "has": "" }], "plain": { "what": "", "risk": "", "undo": "" }, "dupOf": "" } ] }';
 // 개선안 20261210130032_SELF: 진단 입력에 넣는 끝나지 않은 같은 대상 안. 같은 원인이 문구만 달라 다시 등록되던 것(20261205141154_SELF, 20261205141707_SELF, 20261210002410_SELF)을 dupOf 로 잇게 함
 const OPEN_ST = /^(pending|approved|applying|planned|apply-failed)$/;
 const SAME_MAX = 30;
@@ -397,7 +418,7 @@ function structPrompt(b) {
     '개선안마다 recurSig(재발 서명)를 적는다. rules = 이 원인이 다시 나면 올라올 사건 규칙, funcs = 고치는 함수 "파일:함수", events = 다시 나면 남을 이벤트 조건. 효력 뒤 재발은 이 서명으로만 센다. rules 또는 events 를 1개 이상 적는다(funcs 만 있으면 재발 미측정). S 점검 결함이면 rules 에 "R12|<점검 항목 키 앞부분>"(예 R12|S1|undef)을 쓸 수 있다. R12 는 사건 sig 앞부분(예 R12|S13|U3|stuckProp)까지 적는다. "R12" 만 적으면 효력 뒤 R12 사건 전부를 재발로 센다. 적을 수 없으면 recurSig.note 에 이유를 적는다.',
     require('./orch-recursig').EVENT_NOTE, // 개선안 20261212181926_INC: 이벤트 조건의 칸=값 형식
     '근거는 소스 파일:줄, .vibe/orch/events.jsonl, .vibe/orch/incidents, .vibe/orch/interventions.jsonl, tools/VibeManager/CHANGELOG.md 에서 이번에 읽은 것만 쓴다. 못 확인했으면 미확인.',
-    require('./orch-improve').IMPACT_RULE, require('./orch-improve').VERIFY_RULE, require('./orch-proptarget').FIELDS_RULE,
+    require('./orch-improve').IMPACT_RULE, require('./orch-improve').VERIFY_RULE, require('./orch-proptarget').FIELDS_RULE, DONE_PROBE_NOTE,
     '아래 끝나지 않은 안 목록에 원인과 대상이 같은 안이 있으면 새 안 대신 그 항목의 "dupOf" 에 그 id 를 적는다(title, evidence, targets 는 그대로 채움). 일부만 같으면 dupOf 를 쓰지 않는다.',
     '마지막 출력은 JSON 코드 블록 1개다.', '```json', OUT_FMT, '```', '', '[묶음]', JSON.stringify(b, null, 1), ...sameOpenLines(b)].join('\n');
 }
@@ -407,7 +428,7 @@ function conceptPrompt(b) {
     'Skill 도구로 vmo-concept-review 를 불러 그 순서(목적 다시 읽기 → 지금 개념 → 어긋난 근거 → 대안 개념 2개 이상 → 권장안 → 전환 → 반증)를 따른다. 단계 판정 근거는 vmo-diagnosis-ladder 를 따른다.',
     '결과는 두 가지다. ① 개념 재정립 문서(마크다운, vmo-concept-review 의 결과 문서 형식)를 JSON 의 "doc" 에 문자열로. ② 개선안 1건(impact core, level L4, 제목 "개념 재정립: …").',
     "문서 전환 절의 단계는 한 줄에 한 단계씩 '- 단계 N: 내용. 확인 = 확인 방법' 형식으로 적는다(VMO 원장이 이 줄을 읽어 단계마다 하위 안을 만든다). 관찰 단계는 '- 단계 N(관찰): …' 로 적는다.",
-    require('./orch-proptarget').FIELDS_RULE, '마지막 출력은 JSON 코드 블록 1개다.', '```json', '{ "summary": "3문장 이내", "doc": "# 개념 재정립: …", "proposal": ' + OUT_FMT.replace(', "dupOf": ""', '').replace(/^.*"proposals": \[ /, '').replace(/ \] \}$/, '') + ' }', '```', '', '[묶음]', JSON.stringify(b, null, 1), '', '[목적 문서]', docs].join('\n');
+    require('./orch-proptarget').FIELDS_RULE, DONE_PROBE_NOTE, '마지막 출력은 JSON 코드 블록 1개다.', '```json', '{ "summary": "3문장 이내", "doc": "# 개념 재정립: …", "proposal": ' + OUT_FMT.replace(', "dupOf": ""', '').replace(/^.*"proposals": \[ /, '').replace(/ \] \}$/, '') + ' }', '```', '', '[묶음]', JSON.stringify(b, null, 1), '', '[목적 문서]', docs].join('\n');
 }
 
 /** 묶음 1건 진단(AI 1회 · 읽기 전용). 반환 { ok, proposals:[id], doc } */
@@ -505,8 +526,7 @@ const purposeFile = () => path.join(orchDir(), 'purpose_ledger.json');
 function purposeLedger(o) {
   if (!ready() || cfg().purposeLedger === false) return {};
   const raw = readJson((o && o.file) || purposeFile(), null); if (!raw || !raw.purposes) return {};
-  const acts = []; try { for (const ln of fs.readFileSync(path.join(orchDir(), 'activations.jsonl'), 'utf8').split('\n')) { if (!ln.trim()) continue; let a; try { a = JSON.parse(ln); } catch { continue; } if (a && !a.kind && Number(a.ms) > 0) acts.push(Number(a.ms)); } } catch { /* 창 로드 기록 없음 */ }
-  acts.sort((a, b) => a - b);
+  const acts = readActs(); // 개선안 20261213140145_SELF: 날짜 파일까지 읽음
   const ps = readJson((o && o.planFile) || path.join(path.dirname(require('./vibe-ctx').harnessFileOf(P())), 'plan_state.json'), {});
   const out = {};
   for (const [key, v] of Object.entries(raw.purposes)) {
@@ -689,5 +709,5 @@ function planDue(planId, n) {
 }
 function planSummary() { if (!ready()) return []; return Object.values(readPlans().plans).sort((a, b) => (b.ms || 0) - (a.ms || 0)).slice(0, 6).map(p => ({ id: p.id, title: p.title, status: p.status, steps: (p.steps || []).length, done: (p.steps || []).filter(s => /^(applied|done)$/.test(s.status)).length, cur: ((p.steps || []).find(s => !/^(applied|done)$/.test(s.status)) || {}).n || null, curStatus: ((p.steps || []).find(s => !/^(applied|done)$/.test(s.status)) || {}).status || '', absorbed: p.absorbed || [] })); }
 
-module.exports = { axisDetQuiet, purposeLedger, improveRef: () => D.improve || null, init, ready, scan, update, tick, pendingRunIdsOf, diagnose, summary, readLadder, structPrompt, conceptPrompt, DEF, normPurpose, purposeKey, proposalKind, mentionsUid, userQuotes, runIdsOf, fixedPropsOf,
+module.exports = { DONE_PROBE_NOTE, axisDetQuiet, purposeLedger, improveRef: () => D.improve || null, init, ready, scan, update, tick, pendingRunIdsOf, pendingL4Of, diagnose, summary, readLadder, structPrompt, conceptPrompt, DEF, normPurpose, purposeKey, proposalKind, mentionsUid, userQuotes, runIdsOf, fixedPropsOf,
   PLAN_DEF, readPlans, planFromProposal, planProgress, planSteps, planAction, planDue, planSummary, parseSteps, openPlanFor, overlap };

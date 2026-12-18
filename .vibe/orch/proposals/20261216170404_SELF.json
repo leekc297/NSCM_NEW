@@ -3,7 +3,7 @@
   "at": "2026-12-16T17:04:04+09:00",
   "ms": 1797408244914,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "vn 기대값을 절대값 대신 반영 시점 k 기준으로 적도록 안 작성 규칙 보완",
   "title": "v2 기대값을 절대값 대신 반영 시점 K 기준으로 적도록 안 작성 규칙 보완",
   "evidence": "안 기대값 1569행, 수동 97, K 12. 반영 시점 측정은 1613행, 수동 289, K 60(k.py 출력 2026-12-16). 안 작성 뒤 index.csv 가 다시 만들어짐",
@@ -113,7 +113,68 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-18T08:40:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:42:10+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:38:47), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0841"
+    },
+    {
+      "at": "2026-12-18T08:43:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T08:51:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 98개 파일 통과, 시험 95개 통과(203.1초), 문장 규칙 위반 0 · 207.5초(검사별 ms 구문 4461, 시험 203082, 문장 규칙 223, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-18T08:51:57+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-18 08:45 node --check orch-selfcheck.js → SYNTAX_OK. 규칙 포함 반영 전 diag false repair false → 반영 뒤 diag true repair true. python tools/Docs/doc_style.py tools/VibeManager/orch-selfcheck.js --quiet → 'orch-selfcheck.js | 문장 533 | 위반 0'(반영 전 0). 08:47 run_all.js --only 102개 → 'ALL OK  파일 102/102   · 변경 20개 파일 · 대상 목록 밖 변경 5개: Doc/_doc_style/orchestra.js.style.csv, tools/Harness/README.md, tools/VibeManager/CHANGELOG.md, _artifacts/_gate_reports/COMBO_CALLSITE_PARITY_X_20261218_0843.md, _artifacts/_gate_reports/X_20261218_0843.md",
+      "log": ".vibe\\logs\\2026-12-18T08-43-17_20261216170404SELF_claude_orch.log",
+      "sec": 243,
+      "costUsd": 1.1280534,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "_artifacts/_diagnostics/ui_gate_runner.py",
+        "tools/Analysis/ssp_flow.py",
+        "tools/CloudPkg/cloud_pkg.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/ui_design.py",
+        "tools/Harness/README.md",
+        "tools/TobeFacts/verify/crosscheck.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_job_runner.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_sugg_reply.js",
+        "_artifacts/_gate_reports/COMBO_CALLSITE_PARITY_X_20261218_0843.md",
+        "_artifacts/_gate_reports/X_20261218_0843.md",
+        "tools/Docs/popup_book.py",
+        "tools/Harness/verify/test_ui_gate_page_arg.py"
+      ]
+    },
+    {
+      "at": "2026-12-18T09:07:47+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-18T09:10:23+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-18T09:09:01+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261216160909_SELF",
@@ -216,7 +277,57 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797409451395,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797550824596,
+  "autoFp": "ded1f47446",
+  "applyStartMs": 1797550997435,
+  "aiEndMs": 1797551240498,
+  "verifyJudge": {
+    "at": "2026-12-18T08:48:27+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 98개 파일 통과, 시험 95개 통과(203.1초), 문장 규칙 위반 0 · 207.5초(검사별 ms 구문 4461, 시험 203082, 문장 규칙 223, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0841",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1797551517563,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e 로 diagPrompt, repairPrompt 에 GEN_VERIFY_RULE 포함 여부 확인: 반영 전 'diag false repair false' → 반영 뒤 'diag true repair true'. t_orch_improve.js 새 시험 포함 PASS 155"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_orch_improve.js"
+    ],
+    "verify_result": "2026-12-18 08:45 node --check orch-selfcheck.js → SYNTAX_OK. 규칙 포함 반영 전 diag false repair false → 반영 뒤 diag true repair true. python tools/Docs/doc_style.py tools/VibeManager/orch-selfcheck.js --quiet → 'orch-selfcheck.js | 문장 533 | 위반 0'(반영 전 0). 08:47 run_all.js --only 102개 → 'ALL OK  파일 102/102  PASS 4573  FAIL 0  재실행 0 ... 96s', 't_orch_improve.js PASS 155'",
+    "obsolete": null,
+    "note": "orch-selfcheck.js:1721 GEN_VERIFY_RULE 상수 추가(생성물 index.csv 등 verify 는 반영 직전 N → N-K 상대값). diagPrompt 규칙 목록(VERIFY_RULE 다음 줄)과 repairPrompt(VERIFY_RULE 다음 줄, relExpect 와 상관없이)에 넣음. module.exports 에 GEN_VERIFY_RULE 추가. 대기 안 10건은 원인, 대상이 달라 also_resolved 없음. 전체 시험은 묶음 게이트가 돌림.",
+    "followups": []
+  },
+  "snap": "prop_20261216170404_SELF",
+  "earlyClosed": "2026-12-18T08:51:57+09:00",
+  "effectiveMs": 1797552541116,
+  "effectiveAt": "2026-12-18T09:09:01+09:00"
 }

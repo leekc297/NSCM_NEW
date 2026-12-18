@@ -46,11 +46,7 @@ export const useDataGridUtils = <T extends WijmoRowItem = WijmoRowItem>() => {
     //   선택하면(ranges.length > 1) 각 선택이 1x1 range 들이라, 여기서 전부 건너뛰면 집계가 0이 되어
     //   요약이 안 뜬다(AS-IS 는 Ctrl 선택에도 Count/Sum/Avg 가 떴다). 다중 range 일 땐 1x1 도 집계한다.
     const isSingleSelection = ranges.length === 1;
-    if (
-      isSingleSelection &&
-      range.topRow === range.bottomRow &&
-      range.leftCol === range.rightCol
-    )
+    if (isSingleSelection && range.topRow === range.bottomRow && range.leftCol === range.rightCol)
       return;
 
     for (let row = range.topRow; row <= range.bottomRow; row++) {
@@ -193,8 +189,7 @@ export const useDataGridUtils = <T extends WijmoRowItem = WijmoRowItem>() => {
     // 팝업(돋보기/OpenInNew) 아이콘은 FPModal 과 FPTextModal 둘 다에 붙인다.
     //   FPTextModal 은 키인 + 모달 동시 허용 셀이라 FPModal 과 동일한 오픈 아이콘을 보여야 한다.
     const isModalCtrl =
-      cellCtrlType === CELL_CONTROL_TYPE.MODAL ||
-      cellCtrlType === CELL_CONTROL_TYPE.TEXT_MODAL;
+      cellCtrlType === CELL_CONTROL_TYPE.MODAL || cellCtrlType === CELL_CONTROL_TYPE.TEXT_MODAL;
 
     toggleClass(formatItemEventArgs.cell, 'is-popup', isModalCtrl && isEditableCell);
   };
@@ -288,6 +283,9 @@ export const useDataGridUtils = <T extends WijmoRowItem = WijmoRowItem>() => {
   const formatTextTypeColumns = (grid: FlexGrid<T>, event: FormatItemEventArgs) => {
     if (event.panel.cellType !== CellType.Cell) return;
     if (grid.columns[event.col]?.dataType !== DataType.String) return;
+    // 편집 중인 셀은 건너뛴다 — textContent 대입이 편집기 <input> 을 지워, 숫자 원본 셀(SPL2010 반영값 등)을
+    //   더블클릭하면 콤마만 빠진 글자('6000')만 남고 입력이 안 됐다(한 번 더 클릭해야 편집, 2026-12-17).
+    if (grid.editRange?.contains(event.row, event.col)) return;
     const value = grid.getCellData(event.row, event.col, false);
     if (isNumber(value)) event.cell.textContent = value.toString();
   };
@@ -307,7 +305,8 @@ export const useDataGridUtils = <T extends WijmoRowItem = WijmoRowItem>() => {
     const value = grid.getCellData(event.row, event.col, false);
     if (value !== '/') return;
     event.cell.childNodes.forEach(node => {
-      if (node.nodeType === Node.TEXT_NODE && node.textContent?.trim() === '/') node.textContent = '';
+      if (node.nodeType === Node.TEXT_NODE && node.textContent?.trim() === '/')
+        node.textContent = '';
     });
   };
 
@@ -823,8 +822,7 @@ export const useDataGridUtils = <T extends WijmoRowItem = WijmoRowItem>() => {
           //   저장값은 renderWidth(다음 레이아웃 패스에서야 갱신될 수 있음) 대신 autoSizeColumn 이
           //   방금 동기로 세팅한 숫자 column.width 를 쓴다 — 복원(1911)도 column.width 기준이라
           //   width↔width 로 일치한다. ("늘었다가 다시 줄어듦" = renderWidth 가 옛 값일 때의 증상)
-          const fittedWidth =
-            typeof column.width === 'number' ? column.width : column.renderWidth;
+          const fittedWidth = typeof column.width === 'number' ? column.width : column.renderWidth;
           userColumnWidthsRef.current.set(column.binding, fittedWidth);
         });
       } finally {

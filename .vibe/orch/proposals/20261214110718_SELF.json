@@ -3,7 +3,7 @@
   "at": "2026-12-14T11:07:18+09:00",
   "ms": 1797214038585,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "vmu 창에서 agent 전 화면 배치 sn.batch 를 시작하면 자기 실행 중 키에 막힘",
   "title": "VMU 창에서 Agent 전 화면 배치(S3.batch)를 시작하면 자기 실행 중 키에 막힘",
   "evidence": "코드 읽기로 확인, 실행은 안 함. workbench.js:2213 runTaskStreaming 이 'S3.batch|화면ID' 키를 넣은 채 2236 줄에서 api.runTaskById 를 부름. extension.js agentBatch 가 runShell → workbench.runShell(5546 줄 부근)로 돌아오고 collectInputs 가 preset id 를 유지해 같은 키가 됨. 이번 반영 전부터 있던 동작",
@@ -119,7 +119,63 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T08:34:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T08:34:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작 전에 VMO 가 다시 시작됨(창 다시 로드). 다시 대기"
+    },
+    {
+      "at": "2026-12-17T08:35:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T08:36:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10640, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:34:07), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self0836"
+    },
+    {
+      "at": "2026-12-17T08:36:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17 08:39:29",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-17T08:39:32+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 검증 실패: 실행한 항목 실패 1건(v1). 2026-12-17 08:39. node --check tools/VibeManager/workbench.js → CHECK_OK. t_wb_load.js PASS 35 → 36(FAIL 0). run_all.js --only 113개 → 'ALL OK  파일 113/113  PASS 5049  FAIL 0  재실행 0 ... 76.3s'. doc_styl · 대상 파일 102개 복원(workbench.js AI 편집 1건만 되돌림(반영 전과 같음) / t_wb_load.js AI 편집 1건만 되돌림(반영 전과 같음)) · 대상 밖 변경 Doc/_doc_style/workbench.js.style.csv 는 AI 가 고치지 않아 그대로 남음",
+      "kind": "fail",
+      "cause": "검증",
+      "log": ".vibe\\logs\\2026-12-17T08-36-37_20261214110718SELF_claude_orch.log",
+      "sec": 168,
+      "costUsd": 0.9082513999999999,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/test/t_wb_load.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T08:40:40+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261217084040_SELF 로 다시 올림(자동 반영). 원인 안의 verify 가 't_wb_load.js PASS 24 → 24' 고정 숫자였음(repair_20261214110718_SELF.json proposal.verify). 반영 때 실측은 반영 전 PASS 35 → 반영 뒤 PASS 36, FAIL 0(result.verify_items[0], 2026-12-17 08:39). 안을 쓴 뒤 다른 작업이 t_wb_load.js 에 R319, P6, R595, R573 시험을 더해 기준 수가 바뀜. 반영 세션이 고쳐 적은 기대값은 인정되지 않아 v1 실패(history 08:39:32). 코드 변경과 run_all.js 113개 파일(PASS 5049, FAIL 0)은 통과함. 지금 workbench.js:2355~2361 runTaskStreaming 은 되돌려진 상태라 inFlow, rerun 이 아니면 키부터 잡고, t_wb_load.js 에 S3.batch 시험 없음(Grep 0건)"
+    },
+    {
+      "at": "2026-12-17 08:40:40",
+      "by": "VMO",
+      "what": "보관한 추가 항목 1건은 고친 안 20261217084040_SELF 에 포함됨(등록 안 함): 개선안 20261214110718_SELF verify 기대값 바로잡음(PASS 24 → 36)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261210171308_SELF",
@@ -227,5 +283,64 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1797464145362,
+  "autoFp": "137685cb57",
+  "applyStartMs": 1797464197466,
+  "aiEndMs": 1797464365116,
+  "verifyJudge": {
+    "at": "2026-12-17T08:39:31+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "expect": "PASS 36",
+        "note": "기대값 바로잡음 인정 안 됨. node tools/VibeManager/test/t_wb_load.js tools/VibeManager: 반영 전 PASS 35, FAIL 0 → 반영 뒤 PASS 36, FAIL 0. 새 줄 'PASS S3.batch runTaskStreaming → runShell 경로 = 키 안 잡음(이미 실행 중 알림 없음), node 작업 = 키 잡음, 끝나면 목록 빔'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_wb_load.js"
+    ],
+    "verify_result": "2026-12-17 08:39. node --check tools/VibeManager/workbench.js → CHECK_OK. t_wb_load.js PASS 35 → 36(FAIL 0). run_all.js --only 113개 → 'ALL OK  파일 113/113  PASS 5049  FAIL 0  재실행 0 ... 76.3s'. doc_style.py workbench.js --quiet → '위반 2'(반영 전 2, 늘지 않음)",
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [
+      {
+        "title": "개선안 20261214110718_SELF verify 기대값 바로잡음(PASS 24 → 36)",
+        "evidence": "반영 전 t_wb_load.js 실측 PASS 35. 개선안 작성 뒤 R319, P6, R595, R573 시험이 이 파일에 더해짐",
+        "targets": [],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "기대값 문구만 다름. 코드 변경 없음",
+        "verify": "node tools/VibeManager/test/t_wb_load.js tools/VibeManager · 지금 PASS 36",
+        "rollback": "없음",
+        "impact": "fix"
+      }
+    ],
+    "note": "workbench.js:2357~2359 runTaskStreaming 에서 api.findTask 로 작업 종류를 보고 node, python, powershell, cmd, claude 밖(agentBatch 등 확장으로 넘기는 작업)이면 키를 잡지 않고 _runTaskStreaming → api.runTaskById 로 넘김. runShell(workbench.js:5763) 이 같은 키로 1번만 검사함. 대기 안 10건은 이 변경과 대상 줄, 원인이 달라 also_resolved 에 넣지 않음. red 확인(옛 코드에서 새 시험 실패)은 다른 작업이 함께 고치는 파일을 되돌려야 해서 실행하지 않음"
+  },
+  "restored": true,
+  "repair": {
+    "at": "2026-12-17T08:40:39+09:00",
+    "decision": "revise",
+    "cause": "안의 verify 가 't_wb_load.js PASS 24 → 24' 고정 숫자였음(repair_20261214110718_SELF.json proposal.verify). 반영 때 실측은 반영 전 PASS 35 → 반영 뒤 PASS 36, FAIL 0(result.verify_items[0], 2026-12-17 08:39). 안을 쓴 뒤 다른 작업이 t_wb_load.js 에 R319, P6, R595, R573 시험을 더해 기준 수가 바뀜. 반영 세션이 고쳐 적은 기대값은 인정되지 않아 v1 실패(history 08:39:32). 코드 변경과 run_all.js 113개 파일(PASS 5049, FAIL 0)은 통과함. 지금 workbench.js:2355~2361 runTaskStreaming 은 되돌려진 상태라 inFlow, rerun 이 아니면 키부터 잡고, t_wb_load.js 에 S3.batch 시험 없음(Grep 0건)",
+    "reason": "고침 내용에는 문제가 없고 검증 기대값만 고정 숫자라 실패함. 기대값을 반영 직전 값 기준으로 바꾸고 대상 파일을 실제로 고친 2개로 줄여 다시 냄",
+    "log": ".vibe\\logs\\2026-12-17T08-39-44_claude_orch.log",
+    "costUsd": 0.599576,
+    "sec": 55
+  },
+  "supersededBy": "20261217084040_SELF"
 }

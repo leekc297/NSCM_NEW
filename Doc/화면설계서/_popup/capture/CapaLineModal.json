@@ -1,0 +1,43 @@
+{
+ "name": "CapaLineModal",
+ "screen": "SCP0104",
+ "trigger": "그리드 첫 행 더블클릭",
+ "components": [
+  "CapaLineModal"
+ ],
+ "title": "CAPA Line Search",
+ "labels": [
+  "Div",
+  "Operation group",
+  "Site",
+  "Plant",
+  "Building",
+  "Line",
+  "​"
+ ],
+ "buttons": [
+  "Search",
+  "Close",
+  "OK"
+ ],
+ "grids": [
+  [
+   "V",
+   "Div",
+   "Site",
+   "Site Name",
+   "Company",
+   "Company Name",
+   "Plant",
+   "Plant Name",
+   "Building",
+   "Building Name",
+   "Line",
+   "Line Name",
+   "Last Updated By",
+   "Last Update Date"
+  ]
+ ],
+ "text": "CAPA Line SearchDiv​Operation group​Site​Plant​Building​Line​Search총80건 VDivSiteSite NameCompanyCompany NamePlantPlant NameBuildingBuilding NameLineLine NameLast Updated ByLast Update Date​81A001LGES KoreaHQ00LG Energy SolutionHQ07HQ OC1 Auto ProdE5OC4_EE5DP1Elec Pilot #1-01PR_SCP_MST_CAPA_LINE2026-",
+ "at": "2026-12-17T02:07:05.451Z"
+}

@@ -1,0 +1,99 @@
+{
+  "id": "20261217110356_VISION",
+  "at": "2026-12-17T11:03:56+09:00",
+  "ms": 1797473036916,
+  "source": "vision",
+  "status": "superseded",
+  "sig": "ln|struct|edits|orch usercheck.js|declare vs infer",
+  "title": "개념 재정립: 사용자 지적 감지기를 원시 기록 추론에서 생산 모듈 선언 대조로 바꾸고 재발을 감지기와 원인 부류로 셈",
+  "evidence": "orch-usercheck.js:261 DETECTORS 감지기 90개, :3422~3439 check, :86~129 elapsed와 notePauseMiss(usesElapsed 로만 대상 판정), :2316~2325 U101 selfTestFail(24시간 실패 횟수, 경과 시간 무관). events.jsonl:8936 pauseMiss U101 pausedMs 2051139. CHANGELOG.md:3199~3204 20261214231121_SELF 반영 기록. open_proposals.md 줄 16, 114, 135, 145, 153(U32 hold, U43 park 되풀이), 152(20261210001143_SELF 대기 사유 공용 기록 미반영), 309, 310(slotLedger 다른 창 pid), 318, 333(재상신 lastMs), 191, 192, 290(날짜 파일 읽기). tools/VibeManager/orch-waitreg*.js 없음(Glob 0건). orch-ladder.js:131~133, :311~317 파일 단위 edits 집계. · 진단 사다리 묶음 L4|struct|edits|orch-usercheck.js · 문서 .vibe/orch/vision/concept_20261217_L4_struct_edits_orch-usercheck.js.md",
+  "targets": [
+    "tools/VibeManager/orch-expect.js",
+    "tools/VibeManager/test/t_orch_expect.js",
+    "tools/VibeManager/orch-consult.js",
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_ladder.js"
+  ],
+  "before_after": "전: 감지기 90개가 events.jsonl 과 원장 파일에서 대기, 보류, 멈춤을 각자 추론하고 사다리는 orch-usercheck.js 파일의 결함 절 수와 pauseMiss 로 재발을 셈. 후: 생산 모듈이 대기 사유와 기한을 orch-expect 원장에 적고 감지기는 선언과 결과만 대조하며, 경과 시간, 다른 창 pid, 재상신 막기, 날짜 파일 읽기는 공용 함수 1벌을 쓰고, 재발은 감지기 id 와 원인 부류로 셈.",
+  "verify": "단계마다: node tools/VibeManager/test/run_all.js 새 실패 0. t_orch_expect.js 통과. t_orch_usercheck.js 에 U32 consult.hold, U43 park, U45 waveCap, slotLedger 다른 창 pid, U101 pauseMiss 표본을 넣고 거짓 fail 0, 실제 정체 표본 fail 유지. 지금 값(반영 전): 효력 뒤 pauseMiss 1건(U101), orch-usercheck.js 대상 대기 안 37건. 기대값: U101 표본 pauseMiss 0건. 효력 뒤 7일 대기 추론, 다른 창, 재상신, 원장 읽기 부류 개선안 수는 반영 전 미측정(부류 집계를 단계 5 에서 만듦).",
+  "rollback": "단계별 VMO 개선안 탭 되돌리기 또는 .bak 사본. 감지기는 user_checks.json kind 를 infer 로 돌리면 종전 함수가 돎. 종전 함수 본문은 관찰 단계가 끝날 때까지 남김. orch-expect.js 를 지워도 생산 모듈은 쓰기 실패만 기록하고 동작은 그대로임(단계 2 는 판정을 바꾸지 않음).",
+  "impact": "core",
+  "level": "L4",
+  "levelWhy": "구조 개선안 20261214231121_SELF(효력 2026-12-15 04:00) 뒤 서명 재발 1건(events.jsonl:8936 usercheck.pauseMiss U101), 기준선 미확인. orch-usercheck.js 7일 결함 수정 32건(기준 4). open_proposals.md 의 orch-usercheck.js 대상 대기 안 37건 중 대기 추론, 다른 창 pid, 재상신, 원장 읽기 4부류가 같은 원인(생산 모듈 상태를 감지기가 추론)으로 되풀이됨. 공통 원인을 없애는 L3 안 20261210001143_",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-17T11:03:59+09:00",
+      "by": "VMO",
+      "what": "L4 단계 원장 20261212212940_VISION 단계 7 으로 흡수(같은 축 원장 열림). 이 안은 따로 반영하지 않음"
+    }
+  ],
+  "newFiles": [
+    "tools/VibeManager/orch-expect.js",
+    "tools/VibeManager/test/t_orch_expect.js"
+  ],
+  "plain": {
+    "what": "VMO 가 사용자 지적이 다시 생겼는지 볼 때, 각 기능이 '지금 기다리는 중이고 언제까지 끝난다'를 직접 적고 VMO 는 그 약속이 지켜졌는지만 봅니다. 기다리는 중인 일을 멈춤으로 잘못 알리는 경우가 줄어듭니다.",
+    "risk": "어떤 기능이 기다림을 적지 않으면 지금처럼 멈춤으로 잘못 알릴 수 있습니다. 전환 도중 실제 멈춤을 놓치지 않도록 시험에 실제 멈춤 사례를 같이 넣습니다.",
+    "undo": "VMO 개선안 탭의 되돌리기를 누르거나, 지적 항목을 종전 방식으로 표시하면 예전 판정 방식이 그대로 돕니다."
+  },
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-usercheck.js",
+        "fn": "notePauseMiss"
+      },
+      {
+        "file": "orch-usercheck.js",
+        "fn": "slotLedger"
+      },
+      {
+        "file": "orch-usercheck.js",
+        "fn": "check"
+      }
+    ],
+    "events": [
+      {
+        "type": "usercheck.pauseMiss",
+        "noRunId": false,
+        "running": false,
+        "where": {
+          "timeBased": true
+        }
+      },
+      {
+        "type": "selfcheck",
+        "noRunId": false,
+        "running": false,
+        "where": {
+          "key": "S13|U32"
+        }
+      },
+      {
+        "type": "selfcheck",
+        "noRunId": false,
+        "running": false,
+        "where": {
+          "key": "S13|U43"
+        }
+      }
+    ],
+    "broad": [
+      "rule:R12"
+    ]
+  },
+  "kind": "fix",
+  "changeKind": "defect",
+  "supersededBy": "20261212212940_VISION",
+  "absorbedInto": "20261212212940_VISION"
+}

@@ -20,8 +20,8 @@ const kid = ['-e', "setTimeout(()=>console.log('PRI '+require('os').getPriority(
   chk('5 보통 점검 프로세스 = 부모와 같은 우선순위(낮추지 않음)', pr(hi) === me, hi.out + ' 부모 ' + me);
   const st = sc.status(); chk('6 점검 없을 때 status gateRun false, runWhy 빈값', st.gateRun === false && st.runWhy === '');
   const S = fs.readFileSync(path.join(dir, 'orch-selfcheck.js'), 'utf8'), O = fs.readFileSync(path.join(dir, 'orchestra.js'), 'utf8'), WB = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
-  chk('7 run 이 게이트 회차에 low 전달, 진행과 끝 알림에 gate', /runCheck\(id, \{ low: bg(, undef: id === 'S1' && isGateWhy\(why\))?(, \.\.\.\(id === 'S2' && fpWatch \? \{ watch: fpWatch \} : \{\}\))? \}\)/.test(S) && /say\('progress', \{ id, name: NAMES\[id\], gate: bg \}\)/.test(S) && /say\('done', \{ summary: res\.summary, gate: gateBg\(why\) \}\)/.test(S));
-  chk('8 엔진 호출에도 low 전달', /\[id, \{ low: !!\(o && o\.low\)(, undef: !!\(o && o\.undef\))?(, \.\.\.\(o && o\.watch \? \{ watch: o\.watch \} : \{\}\))? \}\]/.test(S));
+  chk('7 run 이 게이트 회차에 low 전달, 진행과 끝 알림에 gate', /runCheck\(id, \{ low: bg(, undef: id === 'S1' && isGateWhy\(why\))?(, \.\.\.\(id === 'S2' && fpWatch \? \{ watch: fpWatch \} : \{\}\))?(, \.\.\.\(id === 'S2' && fz \? \{ freeze: \{ dir: fz\.dir, root: fz\.root \} \} : \{\}\))? \}\)/.test(S) && /say\('progress', \{ id, name: NAMES\[id\], gate: bg \}\)/.test(S) && /say\('done', \{ summary: res\.summary, gate: gateBg\(why\) \}\)/.test(S));
+  chk('8 엔진 호출에도 low 전달', /\[id, \{ low: !!\(o && o\.low\)(, undef: !!\(o && o\.undef\))?(, \.\.\.\(o && o\.watch \? \{ watch: o\.watch \} : \{\}\))?(, \.\.\.\(o && o\.freeze \? \{ freeze: o\.freeze \} : \{\}\))? \}\]/.test(S));
   chk('8b 게이트 전용 호출(실패 시험만 다시, 문장 규칙, 엔진 자기점검, 화면 게이트) 4곳 낮은 우선순위', (S.match(/low: gateBg\('개선안 반영 게이트'\)/g) || []).length === 4 && /\(lowPri \|\| \(o && o\.low\)\) && child\.pid/.test(S));
   chk('9 화면: 게이트 중 자가진단 카드 안 띄움, 메타 문구', /rtAlive\(rtS,now\)&&!scSt\.gateRun\) card\('self'/.test(O) && /반영 게이트 백그라운드 점검 중/.test(O));
   chk('10 창: 게이트 끝은 자가진단 탭 새 결과 표시 안 함', /fresh: !m\.gate && m\.kind === 'done'/.test(WB));

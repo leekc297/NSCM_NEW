@@ -20,6 +20,39 @@ export interface SaveResult {
   message?: string;
 }
 
+// 커서 이름·칸 이름은 서버가 대소문자를 바꿔 내려줄 수 있어 대소문자 구분 없이 찾는다(정본 safety-stock 동형).
+const pickIgnoreCase = (obj: unknown, ...keys: string[]): unknown => {
+  if (!obj || typeof obj !== 'object') return undefined;
+  const entries = Object.entries(obj as Record<string, unknown>);
+  for (const key of keys) {
+    const hit = entries.find(([k]) => k.toUpperCase() === key.toUpperCase());
+    if (hit) return hit[1];
+  }
+  return undefined;
+};
+
+const firstRow = (cursor: unknown): unknown => (Array.isArray(cursor) ? cursor[0] : undefined);
+
+// 저장 프로그램의 업무 거부 판정 — 이 SAVE SP 는 날짜 중복(ORA-20010 등)을 자체 CATCH·ROLLBACK 하고
+//   응답 envelope 는 code:"0"/message:"success" 그대로 둔 채 결과 커서에만 실패를 담는다
+//   (O_RESULT_CURSOR RESULT_CODE≠'0' 또는 O_RC1 RESULT_CODE='F'). envelope code 만 보면 거부가
+//   성공 토스트로 오표시되고 실제로는 저장이 안 된다(2026-12-15 실측: ORA-20010 날짜 중복).
+//   정본 safety-stock/constraint-of-shipment-qty saveRequest 와 동형.
+const rejectedMessage = (result: unknown): string | undefined => {
+  const head = firstRow(pickIgnoreCase(result, 'O_RESULT_CURSOR'));
+  const headCode = safeString(pickIgnoreCase(head, 'RESULT_CODE')).trim();
+  const rc1 = firstRow(pickIgnoreCase(result, 'O_RC1'));
+  const rc1Code = safeString(pickIgnoreCase(rc1, 'RESULT_CODE')).trim();
+  if ((headCode === '' || headCode === '0') && (rc1Code === '' || rc1Code === 'S')) {
+    return undefined;
+  }
+  const message =
+    safeString(pickIgnoreCase(head, 'RESULT_MESSAGE')).trim() ||
+    safeString(pickIgnoreCase(rc1, 'RESULT_CNT')).trim();
+  // 사용자 정의 오류 머리(ORA-20xxx: )는 떼어 업무 문구만 보인다.
+  return message.replace(/^ORA-20\d{3}:\s*/, '').trim() || 'Error';
+};
+
 /**
  * 변경(I/M/D)된 행들을 SAVE SP 의 19개 CLOB IN 파라미터(^-delim)로 조립해 call-proc 호출.
  *   - activeFlag = row.CRUD_TYPE('I'/'M'/'D'). 루프수 기준 파라미터.
@@ -96,11 +129,16 @@ export const submitDemandExceptionSave = async <T extends WijmoRowItem>(
       `/${MENU_ID}/${SHEETS.MAIN}/SAVE/call-proc`,
       payload
     );
-    // false-success 차단 — 인터셉터가 500 도 resolve 하고, SP 실패는 result.code != 0 로만 온다.
+    // false-success 1차 차단 — 인터셉터가 500 도 resolve 하고, SP 가 예외를 re-raise 하면 envelope code != 0.
     if (res.status >= 400 || Number(res.data?.code)) {
       const reason = (res.data as { message?: string })?.message?.trim();
       return { ok: false, message: reason };
     }
+    // false-success 2차 차단 — SP 가 예외를 자체 CATCH·ROLLBACK 하면 envelope code 는 0 이라 결과 커서
+    //   RESULT_CODE 로만 거부가 드러난다(날짜 중복 ORA-20010 등). 이게 없으면 거부가 성공 토스트로
+    //   오표시되고 저장은 안 된다(2026-12-15 사용자 신고). 정본 safety-stock 동형.
+    const rejected = rejectedMessage((res.data as { result?: unknown })?.result);
+    if (rejected) return { ok: false, message: rejected };
     return { ok: true };
   } catch (e) {
     return { ok: false, message: e instanceof Error ? e.message : undefined };

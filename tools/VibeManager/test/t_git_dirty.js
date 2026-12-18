@@ -12,7 +12,7 @@ put('a.js', 'a2'); git('mv', 'old.js', 'new.js'); put('sp ace/b c.txt', 'x'); pu
 const N = 1203; for (let i = 0; i < N; i++) put(`many/f${i}.txt`, String(i)); // 500개씩 나눔이 3번 쉼
 let calls = 0; const p = { root, vibeDir, extDir: path.join(root, 'ext'), claude: 'none', claudeModel: '' };
 const ev = require(path.join(dir, 'orch-events')); const agent = require(path.join(dir, 'orch-agent'));
-ev.init(vibeDir); agent.init({ paths: () => { calls++; return p; }, serverSvc: null, loadQuick: () => [] });
+ev.init(vibeDir); agent.init({ paths: () => { calls++; return p; }, serverSvc: null, loadQuick: () => [], needAutoMs: 0, restoreDelayMs: 600000 });
 (async () => {
   calls = 0; const s = agent.gitDirty(); const cS = calls;
   calls = 0; const a = await agent.gitDirtyAsync(); const cA = calls;

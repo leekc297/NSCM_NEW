@@ -1,0 +1,54 @@
+== A 첫 실행
+[V6] SSP usage dashboard maker. The page and this bat must both be V6.
+[1] SQL output folder : C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t4a\src
+[2] saved data : DB ZIOUI1, 20261110 - 20261210, saved 2026-12-18 09:30:00
+[3] data put in the page (348363 bytes). Either file can be copied to another PC and opened alone.
+    C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t4a\SSP_사용현황_DASHBOARD.html
+    C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t4a\SSP_USAGE_ZIOUI1_20261110_20261210_20261218093000.html
+[4] saved results in history : 1
+  blocks (1, 340873)
+  DASHBOARD 만 복사 | sets ['ZIOUI1 20261110 ~ 20261210 (저장 12-18 09:30)'] | tiles ['65명', '17 / 20개', '764건'] | 각 2026-12-18 09:30:00, 이 HTML 에 들어 있는 자료 | warn:  | err []
+== B CSV 없음, history 있음 (DASHBOARD 를 배포본으로 되돌림)
+[V6] SSP usage dashboard maker. The page and this bat must both be V6.
+[1] SQL output folder : C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t4a\src
+    folder is ready, no CSV yet. Run the SQL with F5, then run this bat again.
+[2] no new CSV. The newest saved result in history goes in the page : ZIOUI1_20261110_20261210_20261218093000
+[3] data put in the page (348363 bytes). Either file can be copied to another PC and opened alone.
+    C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t4a\SSP_사용현황_DASHBOARD.html
+    C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t4a\SSP_USAGE_ZIOUI1_20261110_20261210_20261218093000.html
+[4] saved results in history : 1
+  blocks (1, 340873)
+  DASHBOARD 만 복사 | sets ['ZIOUI1 20261110 ~ 20261210 (저장 12-18 09:30)'] | tiles ['65명', '17 / 20개', '764건'] | 각 2026-12-18 09:30:00, 이 HTML 에 들어 있는 자료 | warn:  | err []
+== C DASHBOARD 읽기 전용
+[V6] SSP usage dashboard maker. The page and this bat must both be V6.
+[1] SQL output folder : C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t4c\src
+[2] saved data : DB ZIOUI1, 20261110 - 20261210, saved 2026-12-18 09:30:00
+[3] data put in the page (348363 bytes). Either file can be copied to another PC and opened alone.
+    C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t4c\SSP_사용현황_DASHBOARD.html
+    C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t4c\SSP_USAGE_ZIOUI1_20261110_20261210_20261218093000.html
+[4] saved results in history : 1
+  blocks DASH (1, 340873) ONE (1, 340873)
+  SSP_USAGE 파일만 복사 | sets ['ZIOUI1 20261110 ~ 20261210 (저장 12-18 09:30)'] | tiles ['65명', '17 / 20개', '764건'] | 각 2026-12-18 09:30:00, 이 HTML 에 들어 있는 자료 | warn:  | err []
+== D CSV, history 모두 없음
+[V6] SSP usage dashboard maker. The page and this bat must both be V6.
+[1] SQL output folder : C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t4d\src
+    folder is ready, no CSV yet. Run the SQL with F5, then run this bat again.
+[STOP] no CSV and no saved result in history. Run the SQL with F5 first. The data was not put in the page.
+[4] saved results in history : 0
+[END] the page has no new data inside. Send the lines above to the person in charge.
+  blocks (0, 31492)
+  DASHBOARD 만 복사 | sets [] | tiles [] |  | warn: 이 HTML 파일 안에 데이터가 없음(화면 판 V6). 대시보드_만들기.bat 실행 창에 "[3] data put in the page" 줄이  | err []
+== E certutil 없음
+[V6] SSP usage dashboard maker. The page and this bat must both be V6.
+[1] SQL output folder : C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t4e\src
+[2] saved data : DB ZIOUI1, 20261110 - 20261210, saved 2026-12-18 09:30:00
+    certutil is not available. The CSV text is put in the page as it is.
+[3] data put in the page (262681 bytes). Either file can be copied to another PC and opened alone.
+    C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t4e\SSP_사용현황_DASHBOARD.html
+    C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t4e\SSP_USAGE_ZIOUI1_20261110_20261210_20261218093000.html
+[4] saved results in history : 1
+  blocks (1, 256155)
+  DASHBOARD 만 복사 | sets ['ZIOUI1 20261110 ~ 20261210 (저장 12-18 09:30)'] | tiles ['65명', '17 / 20개', '764건'] | 각 2026-12-18 09:30:00, 이 HTML 에 들어 있는 자료 | warn:  | err []
+== F 붙여넣기만 한 HTML(history, 내장 없음)
+  warn: 오늘(2026-12-18) 자료 없음. 이 자료는 2026-12-10 까지 저장됨. 결과 저장 SQL 을 종료일 TODAY 로 실행한 뒤 bat 을 다시 실행
+지금 보는 자료는 이 HTML 파일 안에 없음. 다른 P

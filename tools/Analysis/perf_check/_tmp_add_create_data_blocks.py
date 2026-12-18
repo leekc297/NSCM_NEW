@@ -1,0 +1,483 @@
+# -*- coding: utf-8 -*-
+"""2026-12-17 PR_SCP_ANL_CREATE_DATA 61분 회차 점검 블록 C1~C7 을 perf_check.py batch 결과에 덧붙임
+  사용 : python _tmp_add_create_data_blocks.py <쿼리 파일 이름(확장자 없음)>
+  CREATE_DATA 자체 로그 = START, TXN, END 3줄. 61분이 어느 하위 프로시저에서 쓰였는지는 회차 시간 안 로그와 AWR 로 봄"""
+import sys, os, io, json
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+D = os.path.join(ROOT, 'Doc', 'PERF_점검', 'BATCH', 'SCP')
+LINE = '-- ' + '=' * 110
+TGT = 'PR_SCP_ANL_CREATE_DATA'
+# 사내 ZIOUI1 원문(2026-12-17 10:34 조회, 935줄)에서 부르는 하위 프로시저 17개(주석 처리된 호출 제외)
+CHILD = ['PR_SCP_ANL_PSI_PRODUCTION', 'PR_SCP_ANL_PSI_PRODUCTION_AMEND', 'PR_SCP_ANL_PROBLEM_REPORT_DEMAND',
+         'PR_SCP_ANL_PROBLEM_REPORT_PEGGING', 'PR_SCP_ANL_PSI_GLOBAL', 'PR_SCP_ANL_PSI_GLOBAL_SMALL',
+         'PR_SCP_ANL_PSI_GLOBAL_ESS', 'PR_SCP_ANL_TACT_TIME', 'PR_SCP_ANL_WORKING_TIME', 'PR_SCP_ANL_PSI_ELECTRODE',
+         'PR_SCP_ANL_UI_EE_SEARCH_DATA_CREATE', 'PR_SCP_XLS_CREATE_DATA', 'PR_SCP_ANL_PLAN_N',
+         'PR_SCP_ANL_CAPA_BALANCE_40', 'PR_SCP_ANL_CAPA_BALANCE_8182', 'PR_SCP_ANL_CAPA_BALANCE_EE',
+         'PR_SCP_ANL_SUPPLY_PSI_BY_MODEL_82']
+CHILD_IN = ',\n       '.join("'%s'" % c for c in CHILD)
+
+RUN = """WITH PRM AS (SELECT 14 AS P_DAYS, CAST(NULL AS VARCHAR2(19)) AS P_RUN_START FROM DUAL)   /* 회차 고르기. NULL 을 [C1] 의 START_DATE 로 바꾸면(예 '2026-12-16 10:16:31') 그 회차, NULL 이면 기간 안 끝난 회차 중 가장 오래 걸린 회차 */
+, LG AS (
+SELECT L.EVENT_DATE
+     , L.LOG_TYPE
+     , LEAD(L.EVENT_DATE) OVER (ORDER BY L.EVENT_DATE, DECODE(L.LOG_TYPE, 'START', 1, 'TXN', 2, 'ERROR', 3, 'END', 4)) AS NEXT_DATE
+     , LEAD(L.LOG_TYPE)   OVER (ORDER BY L.EVENT_DATE, DECODE(L.LOG_TYPE, 'START', 1, 'TXN', 2, 'ERROR', 3, 'END', 4)) AS NEXT_TYPE
+  FROM SCM_SYS_LOG_BATCH L
+     , PRM
+ WHERE L.PROGRAM_NAME = '%(t)s'
+   AND L.LOG_TYPE IN ('START', 'END', 'ERROR')
+   AND L.EVENT_DATE >= TRUNC(SYSDATE) - PRM.P_DAYS
+)
+, RUN AS (
+SELECT /*+ MATERIALIZE */ R.RUN_START
+     , R.RUN_END
+     , R.END_TYPE
+  FROM (
+        SELECT LG.EVENT_DATE AS RUN_START
+             , NVL(LG.NEXT_DATE, SYSDATE) AS RUN_END
+             , LG.NEXT_TYPE AS END_TYPE
+          FROM LG
+             , PRM
+         WHERE LG.LOG_TYPE = 'START'
+           AND (PRM.P_RUN_START IS NULL OR LG.EVENT_DATE = TO_DATE(PRM.P_RUN_START, 'YYYY-MM-DD HH24:MI:SS'))
+         ORDER BY CASE WHEN LG.NEXT_TYPE IN ('END', 'ERROR') THEN 0 ELSE 1 END
+                , NVL(LG.NEXT_DATE, SYSDATE) - LG.EVENT_DATE DESC
+       ) R
+ WHERE ROWNUM = 1
+)""" % {'t': TGT}
+
+# AWR / V$ ASH 공통 : 세션 고르기 = 최상위 호출 객체가 CREATE_DATA 또는 CREATE_DATA 를 부르는 객체, 또는 지금 도는 PL/SQL 이 CREATE_DATA, 하위 프로시저
+OBJ = """, ENT AS (
+SELECT /*+ MATERIALIZE */ O.OBJECT_ID
+  FROM ALL_OBJECTS O
+ WHERE O.OWNER = 'SCM_MGR'
+   AND O.OBJECT_TYPE IN ('PROCEDURE', 'FUNCTION', 'PACKAGE')
+   AND (O.OBJECT_NAME = '%(t)s'
+        OR O.OBJECT_NAME IN (SELECT D.NAME
+                               FROM ALL_DEPENDENCIES D
+                              WHERE D.OWNER = 'SCM_MGR'
+                                AND D.REFERENCED_OWNER = 'SCM_MGR'
+                                AND D.REFERENCED_NAME = '%(t)s'))
+)
+, CHD AS (
+SELECT /*+ MATERIALIZE */ O.OBJECT_ID
+  FROM ALL_OBJECTS O
+ WHERE O.OWNER = 'SCM_MGR'
+   AND O.OBJECT_TYPE IN ('PROCEDURE', 'FUNCTION', 'PACKAGE')
+   AND O.OBJECT_NAME IN ('%(t)s',
+       %(c)s)
+)""" % {'t': TGT, 'c': CHILD_IN}
+
+C_GROUP = """CASE WHEN W.PROGRAM_NAME = '%(t)s' THEN '0.CREATE_DATA'
+            WHEN W.PROGRAM_NAME IN (%(c)s) THEN '1.하위'
+            WHEN W.PROGRAM_NAME LIKE 'PR_SCP_XLS%%' THEN '2.XLS_CREATE_DATA 하위'
+            ELSE '9.다른 작업(같은 시간대)' END""" % {'t': TGT, 'c': CHILD_IN.replace('\n       ', ' ')}
+
+BLOCKS = []
+
+BLOCKS.append(('C1', '[C1] CREATE_DATA 회차 목록(소요 긴 순)',
+ ['확인 : 61분 회차의 START_DATE, END_MESSAGE(사업부, 계획 ID). 아래 [C2] ~ [C7] 은 PRM.P_RUN_START 를 비우면 끝난 회차 중 가장 긴 회차를 봄',
+  'END_TYPE 이 비어 있으면 끝나지 않은 회차. 같은 시각에 회차가 겹치면(사업부 동시 실행) 소요는 다음 로그까지로 계산됨'],
+ """WITH PRM AS (SELECT 14 AS P_DAYS FROM DUAL)   /* 조회 일수. 이 줄의 값만 바꿔 실행 */
+, LG AS (
+SELECT L.EVENT_DATE
+     , L.LOG_TYPE
+     , LEAD(L.EVENT_DATE)  OVER (ORDER BY L.EVENT_DATE, DECODE(L.LOG_TYPE, 'START', 1, 'TXN', 2, 'ERROR', 3, 'END', 4)) AS NEXT_DATE
+     , LEAD(L.LOG_TYPE)    OVER (ORDER BY L.EVENT_DATE, DECODE(L.LOG_TYPE, 'START', 1, 'TXN', 2, 'ERROR', 3, 'END', 4)) AS NEXT_TYPE
+     , LEAD(L.LOG_MESSAGE) OVER (ORDER BY L.EVENT_DATE, DECODE(L.LOG_TYPE, 'START', 1, 'TXN', 2, 'ERROR', 3, 'END', 4)) AS NEXT_MESSAGE
+     , LEAD(L.DESCRIPTION) OVER (ORDER BY L.EVENT_DATE, DECODE(L.LOG_TYPE, 'START', 1, 'TXN', 2, 'ERROR', 3, 'END', 4)) AS NEXT_DESC
+  FROM SCM_SYS_LOG_BATCH L
+     , PRM
+ WHERE L.PROGRAM_NAME = '%(t)s'
+   AND L.LOG_TYPE IN ('START', 'END', 'ERROR')
+   AND L.EVENT_DATE >= TRUNC(SYSDATE) - PRM.P_DAYS
+)
+SELECT TO_CHAR(LG.EVENT_DATE, 'YYYY-MM-DD HH24:MI:SS') AS START_DATE
+     , CASE WHEN LG.NEXT_TYPE IN ('END', 'ERROR') THEN TO_CHAR(LG.NEXT_DATE, 'YYYY-MM-DD HH24:MI:SS') END AS END_DATE
+     , CASE WHEN LG.NEXT_TYPE IN ('END', 'ERROR') THEN LG.NEXT_TYPE END AS END_TYPE
+     , ROUND((NVL(LG.NEXT_DATE, SYSDATE) - LG.EVENT_DATE) * 1440, 1) AS ELAPSED_MIN
+     , SUBSTR(LG.NEXT_MESSAGE, 1, 200) AS END_MESSAGE
+     , SUBSTR(LG.NEXT_DESC, 1, 200) AS END_DESC
+  FROM LG
+ WHERE LG.LOG_TYPE = 'START'
+ ORDER BY NVL(LG.NEXT_DATE, SYSDATE) - LG.EVENT_DATE DESC
+ FETCH FIRST 50 ROWS ONLY""" % {'t': TGT}))
+
+BLOCKS.append(('C2', '[C2] 고른 회차 안 프로그램별 소요(하위 프로시저 구간)',
+ ['확인 : CALL_SEC_SUM(호출마다 첫 로그 → END 또는 ERROR 합) 이 큰 프로그램이 61분을 쓴 곳. PCT_OF_RUN = 회차 소요 대비 %',
+  'GRP 1.하위 = CREATE_DATA 가 직접 부르는 17개, 2.XLS_CREATE_DATA 하위, 9.다른 작업 = 같은 시간대에 돈 다른 배치(세션 구분 없음)',
+  'OPEN_CNT 1 이상 = 회차 안에서 END, ERROR 없이 끝난 호출(회차 밖에서 끝남 또는 로그 없음)'],
+ RUN + """
+, W AS (
+SELECT /*+ MATERIALIZE */ L.PROGRAM_NAME
+     , L.LOG_TYPE
+     , L.EVENT_DATE
+     , L.LOG_MESSAGE
+     , NVL(SUM(CASE WHEN L.LOG_TYPE IN ('END', 'ERROR') THEN 1 ELSE 0 END)
+               OVER (PARTITION BY L.PROGRAM_NAME ORDER BY L.EVENT_DATE, DECODE(L.LOG_TYPE, 'START', 1, 'TXN', 2, 'ERROR', 3, 'END', 4)
+                     ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING), 0) AS SEG   /* 호출 구간 번호 = 앞선 END, ERROR 수 */
+  FROM SCM_SYS_LOG_BATCH L
+     , RUN
+ WHERE L.EVENT_DATE BETWEEN RUN.RUN_START AND RUN.RUN_END
+)
+, CALLS AS (
+SELECT W.PROGRAM_NAME
+     , W.SEG
+     , MIN(W.EVENT_DATE) AS CALL_START
+     , MAX(CASE WHEN W.LOG_TYPE IN ('END', 'ERROR') THEN W.EVENT_DATE END) AS CALL_END
+     , SUM(CASE WHEN W.LOG_TYPE = 'ERROR' THEN 1 ELSE 0 END) AS ERR_CNT
+     , COUNT(*) AS LOG_CNT
+     , MAX(W.LOG_MESSAGE) KEEP (DENSE_RANK LAST ORDER BY W.EVENT_DATE) AS LAST_MESSAGE
+  FROM W
+ GROUP BY W.PROGRAM_NAME
+        , W.SEG
+)
+SELECT TO_CHAR(MAX(RUN.RUN_START), 'YYYY-MM-DD HH24:MI:SS') AS RUN_START
+     , ROUND((MAX(RUN.RUN_END) - MAX(RUN.RUN_START)) * 86400) AS RUN_SEC
+     , %(g)s AS GRP
+     , W.PROGRAM_NAME
+     , TO_CHAR(MIN(W.CALL_START), 'HH24:MI:SS') AS FIRST_LOG
+     , TO_CHAR(MAX(NVL(W.CALL_END, W.CALL_START)), 'HH24:MI:SS') AS LAST_LOG
+     , ROUND(SUM(W.CALL_END - W.CALL_START) * 86400) AS CALL_SEC_SUM
+     , ROUND(SUM(W.CALL_END - W.CALL_START) / NULLIF(MAX(RUN.RUN_END) - MAX(RUN.RUN_START), 0) * 100, 1) AS PCT_OF_RUN
+     , SUM(CASE WHEN W.CALL_END IS NOT NULL THEN 1 ELSE 0 END) AS CALL_CNT
+     , SUM(CASE WHEN W.CALL_END IS NULL THEN 1 ELSE 0 END) AS OPEN_CNT
+     , SUM(W.ERR_CNT) AS ERR_CNT
+     , SUM(W.LOG_CNT) AS LOG_CNT
+     , SUBSTR(MAX(W.LAST_MESSAGE) KEEP (DENSE_RANK LAST ORDER BY W.SEG), 1, 200) AS LAST_MESSAGE
+  FROM CALLS W
+     , RUN
+ GROUP BY W.PROGRAM_NAME
+ ORDER BY CALL_SEC_SUM DESC NULLS LAST
+        , MIN(W.CALL_START)""" % {'g': C_GROUP}))
+
+BLOCKS.append(('C3', '[C3] 고른 회차 안 로그 줄 흐름과 다음 줄까지 간격',
+ ['확인 : GAP_SEC 가 큰 줄 다음 구간에서 시간이 쓰임. GAP_RANK 1 ~ 10 을 먼저 봄. 같은 시간대 다른 배치 로그도 섞여 나옴(GRP 로 구분)',
+  'EVENT_DATE 는 초 단위. 2,000줄까지'],
+ RUN + """
+, W AS (
+SELECT L.PROGRAM_NAME
+     , L.LOG_TYPE
+     , L.LOG_COUNT
+     , L.EVENT_DATE
+     , L.LOG_MESSAGE
+     , L.DESCRIPTION
+     , ROUND((LEAD(L.EVENT_DATE) OVER (ORDER BY L.EVENT_DATE, DECODE(L.LOG_TYPE, 'START', 1, 'TXN', 2, 'ERROR', 3, 'END', 4)) - L.EVENT_DATE) * 86400) AS GAP_SEC
+  FROM SCM_SYS_LOG_BATCH L
+     , RUN
+ WHERE L.EVENT_DATE BETWEEN RUN.RUN_START AND RUN.RUN_END
+)
+SELECT TO_CHAR(W.EVENT_DATE, 'YYYY-MM-DD HH24:MI:SS') AS EVENT_DATE
+     , %(g)s AS GRP
+     , W.PROGRAM_NAME
+     , W.LOG_TYPE
+     , W.LOG_COUNT
+     , W.GAP_SEC
+     , DENSE_RANK() OVER (ORDER BY W.GAP_SEC DESC NULLS LAST) AS GAP_RANK
+     , SUBSTR(W.LOG_MESSAGE, 1, 200) AS LOG_MESSAGE
+     , SUBSTR(W.DESCRIPTION, 1, 200) AS DESCRIPTION
+  FROM W
+ ORDER BY W.EVENT_DATE
+        , DECODE(W.LOG_TYPE, 'START', 1, 'TXN', 2, 'ERROR', 3, 'END', 4)
+ FETCH FIRST 2000 ROWS ONLY""" % {'g': C_GROUP}))
+
+AWR_BASE = RUN + "\n" + OBJ + """
+, SNAP AS (
+SELECT /*+ MATERIALIZE */ S.DBID
+     , MIN(S.SNAP_ID) AS FROM_SNAP
+     , MAX(S.SNAP_ID) AS TO_SNAP
+  FROM DBA_HIST_SNAPSHOT S
+     , RUN
+ WHERE S.END_INTERVAL_TIME   >= CAST(RUN.RUN_START AS TIMESTAMP)
+   AND S.BEGIN_INTERVAL_TIME <= CAST(RUN.RUN_END AS TIMESTAMP)
+ GROUP BY S.DBID
+)
+, AH AS (
+SELECT /*+ MATERIALIZE */ A.DBID
+     , A.INSTANCE_NUMBER
+     , A.SESSION_ID
+     , A.SESSION_SERIAL#
+     , A.SAMPLE_TIME
+     , A.SQL_ID
+     , A.SQL_PLAN_HASH_VALUE
+     , A.EVENT
+     , A.WAIT_CLASS
+     , A.PLSQL_ENTRY_OBJECT_ID
+     , A.PLSQL_OBJECT_ID
+     , A.MODULE
+     , A.PROGRAM
+  FROM DBA_HIST_ACTIVE_SESS_HISTORY A
+     , SNAP
+     , RUN
+ WHERE A.DBID = SNAP.DBID
+   AND A.SNAP_ID BETWEEN SNAP.FROM_SNAP AND SNAP.TO_SNAP
+   AND A.SAMPLE_TIME BETWEEN CAST(RUN.RUN_START AS TIMESTAMP) AND CAST(RUN.RUN_END AS TIMESTAMP)
+)
+, SES AS (
+SELECT /*+ MATERIALIZE */ DISTINCT AH.INSTANCE_NUMBER
+     , AH.SESSION_ID
+     , AH.SESSION_SERIAL#
+  FROM AH
+ WHERE AH.PLSQL_ENTRY_OBJECT_ID IN (SELECT ENT.OBJECT_ID FROM ENT)
+    OR AH.PLSQL_OBJECT_ID       IN (SELECT CHD.OBJECT_ID FROM CHD)
+)
+, SA AS (
+SELECT /*+ MATERIALIZE */ AH.*
+  FROM AH
+  JOIN SES
+    ON SES.INSTANCE_NUMBER = AH.INSTANCE_NUMBER
+   AND SES.SESSION_ID      = AH.SESSION_ID
+   AND SES.SESSION_SERIAL# = AH.SESSION_SERIAL#
+)"""
+
+BLOCKS.append(('C4', '[C4] 고른 회차 세션(AWR ASH, DBA_HIST 권한 + Diagnostics Pack)',
+ ['확인 : CREATE_DATA 를 돌린 세션. 0행이면 AWR 보관 기간(기본 8일)이 지났거나 권한 없음. ORA-00942 면 DBA 에 실행 요청',
+  'EST_SEC = 표본 수 × 10초(AWR 표본 간격). ENTRY_OBJECT = 최상위 호출 객체'],
+ AWR_BASE + """
+, SG AS (
+SELECT SA.INSTANCE_NUMBER
+     , SA.SESSION_ID
+     , SA.SESSION_SERIAL#
+     , STATS_MODE(SA.PLSQL_ENTRY_OBJECT_ID) AS ENTRY_OBJ_ID
+     , MAX(SA.MODULE) AS MODULE
+     , MAX(SA.PROGRAM) AS PROGRAM
+     , COUNT(*) AS SAMPLE_CNT
+     , MIN(SA.SAMPLE_TIME) AS FIRST_SAMPLE
+     , MAX(SA.SAMPLE_TIME) AS LAST_SAMPLE
+  FROM SA
+ GROUP BY SA.INSTANCE_NUMBER
+        , SA.SESSION_ID
+        , SA.SESSION_SERIAL#
+)
+SELECT TO_CHAR(RUN.RUN_START, 'YYYY-MM-DD HH24:MI:SS') AS RUN_START
+     , SG.INSTANCE_NUMBER
+     , SG.SESSION_ID
+     , SG.SESSION_SERIAL#
+     , (SELECT MAX(O.OBJECT_NAME) FROM ALL_OBJECTS O WHERE O.OBJECT_ID = SG.ENTRY_OBJ_ID) AS ENTRY_OBJECT
+     , SG.MODULE
+     , SG.PROGRAM
+     , SG.SAMPLE_CNT
+     , SG.SAMPLE_CNT * 10 AS EST_SEC
+     , TO_CHAR(SG.FIRST_SAMPLE, 'HH24:MI:SS') AS FIRST_SAMPLE
+     , TO_CHAR(SG.LAST_SAMPLE, 'HH24:MI:SS') AS LAST_SAMPLE
+  FROM SG
+     , RUN
+ ORDER BY SG.SAMPLE_CNT DESC"""))
+
+BLOCKS.append(('C5', '[C5] 고른 회차 SQL 별 소요와 대기(AWR ASH)',
+ ['확인 : EST_SEC 큰 SQL 이 시간을 쓴 문장. SRC_OBJECT, SRC_LINE 은 공유 풀(GV$SQL)에 남아 있을 때만 나옴. 비면 SQL_TEXT 로 프로시저를 찾음',
+  'SQL_ID 가 빈 행 = PL/SQL 자체 처리(PLSQL_OBJECT). TOP_EVENT 가 ON CPU 외 값이면 그 대기가 원인. 상위 50개'],
+ AWR_BASE + """
+, AGG AS (
+SELECT /*+ MATERIALIZE */ SA.SQL_ID
+     , COUNT(*) AS SAMPLE_CNT
+     , SUM(CASE WHEN SA.EVENT IS NULL THEN 1 ELSE 0 END) AS CPU_CNT
+     , STATS_MODE(NVL(SA.EVENT, 'ON CPU')) AS TOP_EVENT
+     , STATS_MODE(SA.SQL_PLAN_HASH_VALUE) AS PLAN_HASH
+     , STATS_MODE(SA.PLSQL_OBJECT_ID) AS PLSQL_OBJ_ID
+     , MIN(SA.SAMPLE_TIME) AS FIRST_SAMPLE
+     , MAX(SA.SAMPLE_TIME) AS LAST_SAMPLE
+     , MAX(SA.DBID) AS DBID
+  FROM SA
+ GROUP BY SA.SQL_ID
+)
+, TOP50 AS (
+SELECT /*+ MATERIALIZE */ AGG.*
+     , ROUND(AGG.SAMPLE_CNT / NULLIF(SUM(AGG.SAMPLE_CNT) OVER (), 0) * 100, 1) AS PCT
+  FROM AGG
+ ORDER BY AGG.SAMPLE_CNT DESC
+ FETCH FIRST 50 ROWS ONLY
+)
+, SRC AS (
+SELECT /*+ MATERIALIZE */ Q.SQL_ID
+     , MAX(O.OBJECT_NAME) AS SRC_OBJECT
+     , MAX(Q.PROGRAM_LINE#) AS SRC_LINE
+  FROM GV$SQL Q
+  JOIN ALL_OBJECTS O
+    ON O.OBJECT_ID = Q.PROGRAM_ID
+ WHERE Q.SQL_ID IN (SELECT TOP50.SQL_ID FROM TOP50)
+   AND Q.PROGRAM_ID > 0
+ GROUP BY Q.SQL_ID
+)
+, TXT AS (
+SELECT /*+ MATERIALIZE */ T.SQL_ID
+     , MAX(DBMS_LOB.SUBSTR(T.SQL_TEXT, 200, 1)) AS SQL_TEXT
+  FROM DBA_HIST_SQLTEXT T
+ WHERE T.SQL_ID IN (SELECT TOP50.SQL_ID FROM TOP50)
+ GROUP BY T.SQL_ID
+)
+SELECT AGG.SQL_ID
+     , AGG.SAMPLE_CNT
+     , AGG.SAMPLE_CNT * 10 AS EST_SEC
+     , AGG.PCT
+     , AGG.CPU_CNT
+     , AGG.TOP_EVENT
+     , AGG.PLAN_HASH
+     , SRC.SRC_OBJECT
+     , SRC.SRC_LINE
+     , (SELECT MAX(O.OBJECT_NAME) FROM ALL_OBJECTS O WHERE O.OBJECT_ID = AGG.PLSQL_OBJ_ID) AS PLSQL_OBJECT
+     , TO_CHAR(AGG.FIRST_SAMPLE, 'HH24:MI:SS') AS FIRST_SAMPLE
+     , TO_CHAR(AGG.LAST_SAMPLE, 'HH24:MI:SS') AS LAST_SAMPLE
+     , TXT.SQL_TEXT
+  FROM TOP50 AGG
+  LEFT JOIN SRC
+    ON SRC.SQL_ID = AGG.SQL_ID
+  LEFT JOIN TXT
+    ON TXT.SQL_ID = AGG.SQL_ID
+ ORDER BY AGG.SAMPLE_CNT DESC"""))
+
+BLOCKS.append(('C6', '[C6] 고른 회차 SQL 별 소요와 대기(V$ ASH, AWR 권한이 없을 때)',
+ ['확인 : [C5] 가 ORA-00942 이거나 0행일 때 봄. EST_SEC = 표본 수 × 1초. V$ ASH 는 메모리 보관이라 회차가 오래되면 0행',
+  '세션 고르기, 열 뜻은 [C5] 와 같음'],
+ RUN + "\n" + OBJ + """
+, AH AS (
+SELECT /*+ MATERIALIZE */ A.INST_ID
+     , A.SESSION_ID
+     , A.SESSION_SERIAL#
+     , A.SAMPLE_TIME
+     , A.SQL_ID
+     , A.SQL_PLAN_HASH_VALUE
+     , A.EVENT
+     , A.PLSQL_ENTRY_OBJECT_ID
+     , A.PLSQL_OBJECT_ID
+  FROM GV$ACTIVE_SESSION_HISTORY A
+     , RUN
+ WHERE A.SAMPLE_TIME BETWEEN CAST(RUN.RUN_START AS TIMESTAMP) AND CAST(RUN.RUN_END AS TIMESTAMP)
+)
+, SES AS (
+SELECT /*+ MATERIALIZE */ DISTINCT AH.INST_ID
+     , AH.SESSION_ID
+     , AH.SESSION_SERIAL#
+  FROM AH
+ WHERE AH.PLSQL_ENTRY_OBJECT_ID IN (SELECT ENT.OBJECT_ID FROM ENT)
+    OR AH.PLSQL_OBJECT_ID       IN (SELECT CHD.OBJECT_ID FROM CHD)
+)
+, AGG AS (
+SELECT /*+ MATERIALIZE */ AH.SQL_ID
+     , COUNT(*) AS SAMPLE_CNT
+     , SUM(CASE WHEN AH.EVENT IS NULL THEN 1 ELSE 0 END) AS CPU_CNT
+     , STATS_MODE(NVL(AH.EVENT, 'ON CPU')) AS TOP_EVENT
+     , STATS_MODE(AH.SQL_PLAN_HASH_VALUE) AS PLAN_HASH
+     , STATS_MODE(AH.PLSQL_OBJECT_ID) AS PLSQL_OBJ_ID
+     , MIN(AH.SAMPLE_TIME) AS FIRST_SAMPLE
+     , MAX(AH.SAMPLE_TIME) AS LAST_SAMPLE
+  FROM AH
+  JOIN SES
+    ON SES.INST_ID         = AH.INST_ID
+   AND SES.SESSION_ID      = AH.SESSION_ID
+   AND SES.SESSION_SERIAL# = AH.SESSION_SERIAL#
+ GROUP BY AH.SQL_ID
+)
+, SQ AS (
+SELECT /*+ MATERIALIZE */ Q.SQL_ID
+     , MAX(O.OBJECT_NAME) AS SRC_OBJECT
+     , MAX(Q.PROGRAM_LINE#) AS SRC_LINE
+     , MAX(SUBSTR(Q.SQL_TEXT, 1, 200)) AS SQL_TEXT
+  FROM GV$SQL Q
+  LEFT JOIN ALL_OBJECTS O
+    ON O.OBJECT_ID = Q.PROGRAM_ID
+ WHERE Q.SQL_ID IN (SELECT AGG.SQL_ID FROM AGG)
+ GROUP BY Q.SQL_ID
+)
+SELECT AGG.SQL_ID
+     , AGG.SAMPLE_CNT
+     , AGG.SAMPLE_CNT AS EST_SEC
+     , ROUND(AGG.SAMPLE_CNT / NULLIF(SUM(AGG.SAMPLE_CNT) OVER (), 0) * 100, 1) AS PCT
+     , AGG.CPU_CNT
+     , AGG.TOP_EVENT
+     , AGG.PLAN_HASH
+     , SQ.SRC_OBJECT
+     , SQ.SRC_LINE
+     , (SELECT MAX(O.OBJECT_NAME) FROM ALL_OBJECTS O WHERE O.OBJECT_ID = AGG.PLSQL_OBJ_ID) AS PLSQL_OBJECT
+     , TO_CHAR(AGG.FIRST_SAMPLE, 'HH24:MI:SS') AS FIRST_SAMPLE
+     , TO_CHAR(AGG.LAST_SAMPLE, 'HH24:MI:SS') AS LAST_SAMPLE
+     , SQ.SQL_TEXT
+  FROM AGG
+  LEFT JOIN SQ
+    ON SQ.SQL_ID = AGG.SQL_ID
+ ORDER BY AGG.SAMPLE_CNT DESC
+ FETCH FIRST 50 ROWS ONLY"""))
+
+BLOCKS.append(('C7', '[C7] 고른 회차 시간대 SQL 실행 통계(AWR SQLSTAT)',
+ ['확인 : [C5] 상위 30개 SQL 의 스냅샷 구간 누적. ELAPSED_SEC / EXECUTIONS 로 1회 소요, BUFFER_GETS, ROWS_PROCESSED 로 처리량을 봄',
+  '스냅샷 구간(보통 1시간) 전체 값이라 같은 시간대 다른 세션 실행이 더해져 있음. PLAN_HASH 가 2개 이상이면 실행 계획이 바뀐 것'],
+ AWR_BASE + """
+, TOPSQL AS (
+SELECT /*+ MATERIALIZE */ X.SQL_ID
+  FROM (
+        SELECT SA.SQL_ID
+             , COUNT(*) AS SAMPLE_CNT
+          FROM SA
+         WHERE SA.SQL_ID IS NOT NULL
+         GROUP BY SA.SQL_ID
+         ORDER BY COUNT(*) DESC
+       ) X
+ WHERE ROWNUM <= 30
+)
+SELECT S.SQL_ID
+     , S.PLAN_HASH_VALUE
+     , SUM(S.EXECUTIONS_DELTA) AS EXECUTIONS
+     , ROUND(SUM(S.ELAPSED_TIME_DELTA) / 1000000, 1) AS ELAPSED_SEC
+     , ROUND(SUM(S.ELAPSED_TIME_DELTA) / NULLIF(SUM(S.EXECUTIONS_DELTA), 0) / 1000000, 2) AS SEC_PER_EXEC
+     , ROUND(SUM(S.CPU_TIME_DELTA) / 1000000, 1) AS CPU_SEC
+     , ROUND(SUM(S.IOWAIT_DELTA) / 1000000, 1) AS IOWAIT_SEC
+     , ROUND(SUM(S.CLWAIT_DELTA) / 1000000, 1) AS CLWAIT_SEC
+     , ROUND(SUM(S.CCWAIT_DELTA) / 1000000, 1) AS CCWAIT_SEC
+     , SUM(S.BUFFER_GETS_DELTA) AS BUFFER_GETS
+     , SUM(S.DISK_READS_DELTA) AS DISK_READS
+     , SUM(S.ROWS_PROCESSED_DELTA) AS ROWS_PROCESSED
+     , MIN(S.SNAP_ID) AS FROM_SNAP
+     , MAX(S.SNAP_ID) AS TO_SNAP
+  FROM DBA_HIST_SQLSTAT S
+  JOIN SNAP
+    ON SNAP.DBID = S.DBID
+   AND S.SNAP_ID BETWEEN SNAP.FROM_SNAP AND SNAP.TO_SNAP
+ WHERE S.SQL_ID IN (SELECT TOPSQL.SQL_ID FROM TOPSQL)
+ GROUP BY S.SQL_ID
+        , S.PLAN_HASH_VALUE
+ ORDER BY ELAPSED_SEC DESC NULLS LAST"""))
+
+
+def block_text(key, title, notes):
+    return '\n'.join([LINE, '-- ' + title] + ['-- ' + n for n in notes] + [LINE])
+
+
+def main(base):
+    sqlf = os.path.join(D, base + '.sql')
+    batf = os.path.join(D, base + '_일괄.sql')
+    stf = os.path.join(D, '_statements.json')
+    s = io.open(sqlf, encoding='utf-8').read()
+    b = io.open(batf, encoding='utf-8').read()
+    meta = json.load(io.open(stf, encoding='utf-8'))
+    if any(st['key'] == 'C1' for st in meta['statements']) or '[C1]' in s:
+        print('[SKIP] 이미 C 블록 있음'); return 0
+    add_sql, add_bat = [], []
+    for key, title, notes, sql in BLOCKS:
+        hdr = block_text(key, title, notes)
+        add_sql.append('\n' + hdr + '\n' + sql + ';\n')
+        add_bat.append('PROMPT\nPROMPT ===== %s\n%s\n%s;\nPROMPT\nPROMPT ===== END [%s]\n' % (title, hdr, sql, key))
+        meta['statements'].append({'key': key, 'sql': sql, 'plsql': False})
+    head_note = ('-- [C1] ~ [C7] 추가(2026-12-17) : CREATE_DATA 자체 로그는 START, TXN, END 3줄이라 회차 안 하위 프로시저 로그(C2, C3)와 '
+                 'AWR(C4, C5, C7), V$ ASH(C6)로 61분이 쓰인 곳을 봄. [C4] [C5] [C7] 은 DBA_HIST 권한 + Diagnostics Pack 필요\n')
+    s = s.rstrip('\n') + '\n' + ''.join(add_sql)
+    # 머리 블록 끝 줄 앞에 안내 1줄
+    first_end = s.find(LINE, len(LINE))
+    s = s[:first_end] + head_note + s[first_end:]
+    tail = "\nSELECT TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS') AS END_DT FROM DUAL;"
+    i = b.rfind(tail)
+    if i < 0:
+        print('[FAIL] 일괄 파일 끝 표시 없음'); return 1
+    b = b[:i] + '\n' + ''.join(add_bat) + b[i:]
+    first_end = b.find(LINE, len(LINE))
+    b = b[:first_end] + head_note + b[first_end:]
+    io.open(sqlf, 'w', encoding='utf-8', newline='\n').write(s)
+    io.open(batf, 'w', encoding='utf-8', newline='\n').write(b)
+    json.dump(meta, io.open(stf, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('[OK] 블록 %d개 추가 · %s · %s' % (len(BLOCKS), sqlf, batf))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.exit(main(sys.argv[1]))

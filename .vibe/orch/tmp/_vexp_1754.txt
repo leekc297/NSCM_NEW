@@ -1,0 +1,30 @@
+PASS 가 원문에서 기대 mine 0 항목 2개
+PASS 가 편집 앞 글 = verified true, expectFixed 2건
+PASS 나 None 0 → 25 = verified true
+PASS 다 124 → 123 = verified true
+PASS 라 바로잡은 글 = verified true
+PASS 마 편집 뒤 글 = verified false
+PASS 바 quote 없음 = verified false
+PASS 사 측정이 바로잡은 값과 다름(fail) = verified false
+PASS 사 expect 가 now 와 다름 = verified false
+PASS 아 가 글 없음 = verified false 유지
+PASS 아 가 글 없이 expect 만 적은 pass = verified false
+PASS 아 나 글 없음 = verified false 유지
+PASS 아 나 글 없이 expect 만 적은 pass = verified false
+PASS 아 다 글 없음 = verified false 유지
+PASS 아 다 글 없이 expect 만 적은 pass = verified false
+PASS 아 라 글 없음 = verified false 유지
+PASS 아 라 글 없이 expect 만 적은 pass = verified false
+PASS 자 셸 변경, 쓴 줄 못 찾음 = verified false
+PASS 자 셸 쓰기 줄을 찾으면 인정 = verified true
+PASS 차 expectFix false = verified false
+PASS 게이트 없는 안 = 바로잡음 적용 안 함
+PASS was 가 항목 글에 없음 = verified false
+PASS now 가 was 와 같음 = verified false
+PASS promptLines 켬 = [기대값 확인] 지시
+PASS promptLines 끔 = 지시 없음
+PASS summary 에 바로잡음 건수
+PASS readOps ops.at = 실행 기록 줄 번호
+PASS readOps shellAt, 종전 shells 유지
+PASS readOps texts
+PASS 29 · FAIL 0

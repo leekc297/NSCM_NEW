@@ -11,7 +11,7 @@
 산출: ssp_screen_inventory.csv · ssp_screen_sp_table.csv · ssp_crosscheck.csv · SSP_DATA_FLOW.md · SSP_DATA_FLOW_DETAIL.md · SSP_PROCESS_FLOW.md · SSP_FLOW.html · README.md
 한계(명시): SP 본문이 modules 에 없는 SP(동적 SQL·외부 DB·함수)는 ①의 참조 테이블만 사용 · 동적 SQL 문자열 안의 테이블은 정규식이 잡는 범위까지
 """
-import argparse, csv, io, json, os, re, sys, time, collections, html
+import argparse, csv, glob, io, json, os, re, sys, time, collections, html
 
 # 2026-11-23 실측: 산출 md 를 다른 프로세스(편집기 · 색인)가 잠깐 잡고 있으면 쓰기 열기가 OSError 22 로 실패한다(13:33 · 13:37 2회).
 #   쓰기 열기만 1초 간격으로 20번까지 다시 시도한다. 읽기 · 다른 오류는 그대로 둔다.
@@ -176,6 +176,72 @@ def mm_id(s):
     return re.sub(r'[^A-Za-z0-9_]', '_', s)
 
 
+# ── 엔진(SP 패키지) 취합(2026-12-18, 사용자 지시 R607 '운영 문서 입력 자료 취합은 모듈마다 UI 화면, BATCH JOB, 엔진 흐름을 모두 포함')
+# scp_flow.py ENGINES, batch_chain_<엔진> 읽기와 같은 방식. 진입 SP 이름은 코드에 적지 않고 batch_chain 산출 파일에서 찾음(추측 금지)
+# 2026-12-18 사내 ZIOUI1 조회: SCM_MGR ALL_OBJECTS PROCEDURE/PACKAGE 중 이름 '%SSP%ENG%' 0건 → 진입 SP 가 생기면 batch_chain.py <진입> 실행 뒤 이 생성기를 다시 돌림
+CHAIN_DIR = os.path.join(ROOT, 'Doc', 'VMO_ROLES', 'dbeng')
+DB_SYNONYMS = os.path.join(ROOT, 'Doc', 'asisfacts', 'db', 'db_synonyms.csv')
+ENG_ENTRY_RX = re.compile(r'^batch_chain_((?:PR|PKG)_SSP_\w*ENG\w*?)_(\d{8})\.csv$', re.I)
+ENG_OBJ_RX = re.compile(r'\bSSP_ENG_\w+', re.I)
+ENG_STEP_COLS = ['engine', 'seq', 'step', 'depth', 'caller', 'callee', 'line', 'in_branch', 'branch', 'in_loop', 'prev_log_message', 'state']
+
+
+def ssp_engines():
+    """batch_chain_<PR|PKG_SSP_..ENG..>_<일자>.csv 중 진입마다 가장 최근 파일 → {진입: 상대 경로}"""
+    found = {}
+    for p in sorted(glob.glob(os.path.join(CHAIN_DIR, 'batch_chain_*_2*.csv'))):
+        m = ENG_ENTRY_RX.match(os.path.basename(p))
+        if m: found[m.group(1).upper()] = p
+    return collections.OrderedDict(sorted(found.items()))
+
+
+def engine_flow(out_dir):
+    """SSP_ENGINE_FLOW.md, ssp_engine_steps.csv 생성. 화면 연결은 같은 실행에서 쓴 ssp_screen_sp_table.csv 를 읽음. 돌려줌 = 수치 dict"""
+    engines = ssp_engines()
+    steps = []
+    for en, p in engines.items():
+        for r in rd(p):
+            steps.append([en, r.get('순번'), r.get('단계'), r.get('깊이'), r.get('호출자'), r.get('호출 SP'), r.get('원문 줄'), r.get('분기 안'), r.get('분기 조건'), r.get('반복 안'), r.get('직전 LOG_MESSAGE'), r.get('상태')])
+    with io.open(os.path.join(out_dir, 'ssp_engine_steps.csv'), 'w', encoding='utf-8-sig', newline='') as f:
+        w = csv.writer(f); w.writerow(ENG_STEP_COLS); w.writerows(steps)
+    # AS-IS 엔진 객체(카탈로그) + 시노님 대상 + 그 객체를 쓰는 AS-IS 원문(주석 제외)
+    objs = collections.OrderedDict((r['name'].upper(), (r.get('type_desc') or r.get('type') or '').strip()) for r in rd(DB_OBJECTS) if ENG_OBJ_RX.fullmatch((r.get('name') or '').strip()))
+    syn = {r['name'].upper(): r['base_object_name'] for r in rd(DB_SYNONYMS) if (r.get('name') or '').upper() in objs}
+    users = collections.defaultdict(set)
+    for p in glob.glob(os.path.join(MODULES, '*.sql')):
+        try: b = io.open(p, encoding='utf-8', errors='ignore').read()
+        except OSError: continue
+        if 'SSP_ENG_' not in b.upper(): continue
+        me = re.sub(r'^dbo\.|\.sql$', '', os.path.basename(p), flags=re.I).upper()
+        for m in ENG_OBJ_RX.finditer(strip_comments(b)):
+            t = m.group(0).upper()
+            if t in objs and t != me: users[t].add(me)
+    # 화면 연결: 엔진 객체 또는 엔진 객체를 쓰는 뷰, SP 를 읽는 SSP 화면
+    via = set(objs) | {u for s in users.values() for u in s}
+    scr = collections.defaultdict(set)
+    for r in rd(os.path.join(out_dir, 'ssp_screen_sp_table.csv')):
+        t = (r.get('table') or '').upper(); sp = (r.get('sp') or '').upper()
+        if t in via: scr[t].add(r['screen_id'])
+        if sp in via: scr[sp].add(r['screen_id'])
+    L = [f'# SSP 엔진(SP 패키지) 흐름 · {time.strftime("%Y-%m-%d %H:%M")} 생성 · 생성기 tools/Analysis/ssp_flow.py', '',
+         '- 원천: Doc/VMO_ROLES/dbeng/batch_chain_<진입>_<일자>.csv(tools/Role/dbeng/batch_chain.py 산출), Doc/asisfacts/db/db_objects.csv, db_synonyms.csv, modules/*.sql',
+         '- 진입 SP 이름은 batch_chain 산출 파일에서만 읽음. 2026-12-18 사내 ZIOUI1 SCM_MGR 조회(PROCEDURE, PACKAGE 이름 %SSP%ENG%) 0건', '',
+         f'## 1. 엔진 진입 SP {len(engines)}건', '']
+    if engines:
+        L += ['| 진입 SP | 체인 파일 | 펼친 행 |', '|---|---|---|']
+        L += [f'| {en} | {os.path.relpath(p, ROOT).replace(chr(92), "/")} | {sum(1 for s in steps if s[0] == en)} |' for en, p in engines.items()]
+    else:
+        L += ['- 체인 파일 없음. TO-BE 엔진 진입 SP 미확인. 진입 SP 가 정해지면 `python tools/Role/dbeng/batch_chain.py <진입> --grep "PR_SSP_|PKG_SSP"` 실행 뒤 다시 생성함']
+    L += ['', f'## 2. AS-IS 엔진 객체 {len(objs)}건', '', '| 객체 | 종류 | 시노님 대상 | 쓰는 AS-IS 원문 | 읽는 SSP 화면 |', '|---|---|---|---|---|']
+    for t, ty in objs.items():
+        scrs = set(scr.get(t, set()))
+        for u in users.get(t, ()): scrs |= scr.get(u, set())
+        L.append(f'| {t} | {ty} | {syn.get(t, "")} | {", ".join(sorted(users.get(t, ()))) or "없음"} | {", ".join(sorted(scrs)) or "없음"} |')
+    L += ['', '- 시노님 대상이 [ENG_SCP] DB 인 객체는 AS-IS 엔진 DB 결과 표임. 엔진 실행 SP 는 AS-IS 카탈로그(db_objects.csv)에 없음', '- 단계 전체 = ssp_engine_steps.csv']
+    io.open(os.path.join(out_dir, 'SSP_ENGINE_FLOW.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(L) + '\n')
+    return {'engines': len(engines), 'steps': len(steps), 'objects': len(objs), 'users': sum(len(v) for v in users.values())}
+
+
 def main(out_dir):
     import openpyxl
     os.makedirs(out_dir, exist_ok=True)
@@ -285,6 +351,7 @@ def main(out_dir):
                 for t, rw in tabs: w.writerow([s['id'], s['name'], sp, src, 'Y' if e['body'] else 'N', t, rw, classify(t), 'body' if rw != 'R?' else 'matrix'])
     with io.open(os.path.join(out_dir, 'ssp_crosscheck.csv'), 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.DictWriter(f, list(cross[0].keys())); w.writeheader(); w.writerows(cross)
+    eng_stat = engine_flow(out_dir)  # 엔진 취합(R607) · ssp_screen_sp_table.csv 를 쓴 뒤에 부름
 
     # ── 집계: 테이블별 writer/reader 화면(메인 화면 기준 · 팝업은 부모로 귀속)
     def owner(sid):
@@ -706,7 +773,8 @@ def main(out_dir):
          '## 화면 구성(2026-11-23 인식성 보완)', f'- `SSP_FLOW.html` = 왼쪽 목차(묶음 {len(nav_groups)} · 항목 {sum(len(g_["items"]) for g_ in nav_groups)}) + 절 단위 본문. 묶음 순서 = 전체 지도, 업무 순서, 계획 산출, 배치, 화면과 데이터, 근거와 대조. 목차 대응표 `tools/Analysis/ssp_shell.py` NAV, 화면 동작 `ssp_flow_shell.js`',
          '- 새 그림(`tools/Analysis/ssp_svg.py`, baoyu-diagram skill 규칙 SVG): SSP 전체 지도, PI 프로세스 맵(슬라이드 배치), 운영 잡 하루 시간표. 격자 표: 단계 × 엔터티, 외부 ↔ SSP 데이터, 배치 그룹 ↔ 엔터티 ↔ 화면 2종, 외부 인터페이스, 쓰는 화면 × 읽는 화면. 기존 자동 배치 그래프는 각 절의 「그래프로 보기」 안에 있음',
          f'- `diagrams/` = 단독 SVG 3종 + 편집용 .drawio, PNG(이번 생성 {len(dg_done)}개: {", ".join(dg_done) or "없음"}' + (f' · 건너뜀 {"; ".join(dg_skip)}' if dg_skip else '') + '). .drawio 는 drawio skill 변환 스크립트, PNG 는 baoyu-diagram skill main.ts 로 만듦', '',
-         '## 파일', '- `SSP_FLOW.html` 뷰어(브라우저로 열기 · Mermaid · 배치 탭 포함) · `SSP_DATA_FLOW.md` · `SSP_DATA_FLOW_DETAIL.md` · `SSP_PROCESS_FLOW.md` · `ssp_screen_inventory.csv` · `ssp_screen_sp_table.csv` · `ssp_crosscheck.csv`', '- 배치(`tools/Analysis/ssp_batch_flow.py` · 원천 `Doc/asisfacts/db/batch/*.csv` = `asis_batch_facts.py` 가 AS-IS msdb·SSP_INT_SYSTEMEXE 에서 추출): `SSP_BATCH_ANALYSIS.md` · `SSP_BATCH_FLOW.md` · `ssp_batch_inventory.csv` · `ssp_batch_sp_table.csv`']
+         '## 파일', '- `SSP_FLOW.html` 뷰어(브라우저로 열기 · Mermaid · 배치 탭 포함) · `SSP_DATA_FLOW.md` · `SSP_DATA_FLOW_DETAIL.md` · `SSP_PROCESS_FLOW.md` · `ssp_screen_inventory.csv` · `ssp_screen_sp_table.csv` · `ssp_crosscheck.csv`', '- 배치(`tools/Analysis/ssp_batch_flow.py` · 원천 `Doc/asisfacts/db/batch/*.csv` = `asis_batch_facts.py` 가 AS-IS msdb·SSP_INT_SYSTEMEXE 에서 추출): `SSP_BATCH_ANALYSIS.md` · `SSP_BATCH_FLOW.md` · `ssp_batch_inventory.csv` · `ssp_batch_sp_table.csv`',
+         f'- 엔진(2026-12-18 R607): `SSP_ENGINE_FLOW.md` · `ssp_engine_steps.csv` · 진입 SP {eng_stat["engines"]}건(batch_chain 산출 파일 기준) · 펼친 행 {eng_stat["steps"]} · AS-IS 엔진 객체 {eng_stat["objects"]}건 · 객체를 쓰는 AS-IS 원문 연결 {eng_stat["users"]}건']
     io.open(os.path.join(out_dir, 'README.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(R) + '\n')
     print(f'[ssp_flow] 비객체 제외 {len(nonobj)}종 · 화면 {len(screens)}(메인 {len(screens) - n_pop} · 팝업 전용 {n_pop}) · TO-BE {len(tobe)} · SP {len(sp_info)}(본문 없음 {len(missing)}) · 테이블 {len(tabdom)} · 의존 간선 {len(dep)} · 사이클 {len(cyc)} → {os.path.relpath(out_dir, ROOT)}')
     return 0

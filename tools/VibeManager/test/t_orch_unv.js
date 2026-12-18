@@ -25,7 +25,12 @@ chk('VMO 실행 카드에 건수 칩 함수', /function aUnv\(u\)/.test(html) &&
     const dn = f({ round: 3, go: false, total: 20, actionable: 0, human: 0, decide: 2, aggregate: 18, at: 'T', added: { prev: 22, delta: 0 } });
     chk('줄었으면 늘어남 없음', dn.includes('결정 2건 · 집계 18건</span>') && !dn.includes('늘어남'), dn);
     const en = fe({ round: 1, go: true, total: 5, actionable: 1, human: 0, decide: 3, aggregate: 1, at: 'T' });
-    chk('영문 = decide, aggregate', en.includes('unverified 5 · actionable 1 · decide 3 · aggregate 1</span>'), en); } }
+    chk('영문 = decide, aggregate', en.includes('unverified 5 · actionable 1 · decide 3 · aggregate 1</span>'), en);
+    // 개선안 20261214045538_SELF: 해소 원장 회차 = 열린 행, 닫힘, 전체
+    const wk = f({ round: 1, go: true, total: 12, actionable: 12, human: 0, at: 'T', wl: { open: 12, closed: 146, total: 158 } });
+    chk('wl 사건 → 카드 문구에 닫힘, 전체', wk.includes('>해소 원장 열린 행 12건(닫힘 146/전체 158)</span>') && !wk.includes('미검증'), wk);
+    const we = fe({ round: 1, go: true, total: 12, actionable: 12, human: 0, at: 'T', wl: { open: 12, closed: 146, total: 158 } });
+    chk('wl 영문 문구', we.includes('>worklist open 12 (closed 146/total 158)</span>'), we); } }
 const wb = require('fs').readFileSync(path.join(dir, 'workbench.js'), 'utf8');
 chk('workbench 가 이번 측정 분류 결과(fresh)만 사건으로', /if \(fresh && jo && jo\.after[^\n]*evt\(p, 'chain\.unv'/.test(wb));
 // 개선안 20261201065648_REVIEW_3: 사건 at 은 기록 시각, 측정 시각은 unvAt
@@ -33,6 +38,18 @@ s.apply(Object.assign({ type: 'chain.unv', ms: m + 3, round: 3, go: false, total
 c = s.snapshot().chains.find(x => x.runId === 'RUNV1'); chk('unvAt 있는 사건 = unv.at 은 unvAt', c.unv.at === '2026-12-04 09:58:01', c.unv.at);
 s.apply(Object.assign({ type: 'chain.unv', ms: m + 4, round: 4, go: false, total: 19, actionable: 0, human: 0, at: '2026-11-25 02:47:03' }, b));
 c = s.snapshot().chains.find(x => x.runId === 'RUNV1'); chk('unvAt 없는 옛 사건 = unv.at 은 at', c.unv.at === '2026-11-25 02:47:03', c.unv.at);
+s.apply(Object.assign({ type: 'chain.unv', ms: m + 5, round: 2, go: true, total: 103, actionable: 13, human: 0, decide: 7, aggregate: 40, added: { prev: 41, delta: 62, rows: 62, byReason: { '새 규칙': 50, '재측정': 12 } }, at: '2026-12-17 00:20:00' }, b));
+c = s.snapshot().chains.find(x => x.runId === 'RUNV1'); chk('스냅샷 unv = 결정 7, 집계 40, 늘어남 62 보존', c.unv.decide === 7 && c.unv.aggregate === 40 && c.unv.added && c.unv.added.delta === 62, JSON.stringify(c.unv));
+s.apply(Object.assign({ type: 'chain.unv', ms: m + 6, round: 3, go: false, total: 20, actionable: 0, human: 0, decide: '2', at: '2026-12-17 00:21:00' }, b));
+c = s.snapshot().chains.find(x => x.runId === 'RUNV1'); chk('숫자 아닌 결정, 없는 늘어남 = 남기지 않음', !('decide' in c.unv) && !('aggregate' in c.unv) && c.unv.added === null, JSON.stringify(c.unv));
+// 개선안 20261214045538_SELF: 해소 원장 회차 사건(wl) → 스냅샷 wl · 다음 사건에 wl 없으면 지워짐
+s.apply(Object.assign({ type: 'chain.unv', ms: m + 7, round: 1, go: true, total: 12, actionable: 12, human: 0, wl: { open: 12, closed: 146, total: 158 }, at: '2026-12-17 00:30:00' }, b));
+c = s.snapshot().chains.find(x => x.runId === 'RUNV1'); chk('wl 사건 → 스냅샷 wl', c.unv.wl && c.unv.wl.open === 12 && c.unv.wl.closed === 146 && c.unv.wl.total === 158, JSON.stringify(c.unv));
+s.apply(Object.assign({ type: 'chain.unv', ms: m + 8, round: 2, go: false, total: 20, actionable: 0, human: 0, at: '2026-12-17 00:31:00' }, b));
+c = s.snapshot().chains.find(x => x.runId === 'RUNV1');
+{ const fb2 = html.match(/function aUnv\(u\)\{[\s\S]*?<\/span>'; \}/), fa2 = html.match(/function aUnvAdd\(a\)\{[\s\S]*?\n(?=function aUnv\(u\))/);
+  const txt = (fa2 && fb2) ? new Function('KO', 'esc', fa2[0] + fb2[0] + '; return aUnv;')(true, x => String(x))(c.unv) : '';
+  chk('wl 없는 다음 사건 = wl 지워짐, 종전 문구', !('wl' in c.unv) && txt.includes('>미검증 20건 · 처리 대상 0건</span>'), JSON.stringify(c.unv) + ' ' + txt); }
 const oe = require(path.join(dir, 'orch-events')).emit('x', { at: '옛값', ms: 1, src: 'py', pid: 7 });
 chk('emit 의 at, ms 는 data 가 덮어쓰지 못함', /T/.test(oe.at) && oe.at.includes('+09:00') && oe.ms !== 1 && oe.src === 'py' && oe.pid === 7, JSON.stringify(oe));
 chk('workbench 가 측정 시각을 unvAt 로 넘김', /evt\(p, 'chain\.unv'[^\n]*unvAt: jo\.at/.test(wb) && !/evt\(p, 'chain\.unv'[^\n]*[{ ,]at: jo\.at/.test(wb));

@@ -21,7 +21,7 @@ const ready = () => typeof getPaths === 'function';
 const nowLocal = ms => (orchEv ? orchEv.nowLocal(ms) : new Date(ms || Date.now()).toISOString());
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } };
 const stateFile = () => path.join(P().vibeDir, 'orch', 'longrun', 'state.json');
-const factsDir = () => path.join(P().root, 'Doc', 'asisfacts');
+const factsDir = () => P().outDir || path.join(P().root, 'Doc/asisfacts'); // 2026-12-18 개선안 20261217230704_SELF: AS-IS 사실 폴더 = 프로젝트 outDir, 없으면 NSCM 종전 폴더
 const cfg = () => { const h = require('./vibe-ctx').readHarnessOf(P()); return Object.assign({}, DEF, (h && h.orch) || {}); };
 const enabled = () => cfg().longRunEnabled !== false;
 const mtime = f => { try { return fs.statSync(f).mtimeMs; } catch { return 0; } };

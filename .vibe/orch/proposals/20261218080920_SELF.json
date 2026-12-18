@@ -1,0 +1,31 @@
+{
+  "id": "20261218080920_SELF",
+  "at": "2026-12-18T08:09:20+09:00",
+  "ms": 1797548960101,
+  "source": "self",
+  "status": "pending",
+  "sig": "python 해석기 vibe_ctx.py 의 non legacy tobedir 기본값을 js 와 같게 paths.fe 없음 빈 값",
+  "title": "Python 해석기 vibe_ctx.py 의 non-legacy tobeDir 기본값을 JS 와 같게(paths.fe 없음 = 빈 값)",
+  "evidence": "tools/Harness/vibe_ctx.py:523 'tobeDir': absp(val('tobeDir', 'fe', 'nscm-fe')). JS vibe-ctx.js:253 은 이번 반영으로 non-legacy paths.fe 없음 = 빈 값",
+  "targets": [
+    "tools/Harness/vibe_ctx.py"
+  ],
+  "before_after": "전: non-legacy paths.fe 없음 = <root>/nscm-fe. 후: 빈 값. legacy 는 nscm-fe 그대로",
+  "verify": "python -c 로 paths.fe 없는 tools-outside project.json 임시 폴더를 resolve 해 tobeDir 확인. 반영 전 미측정. 기대 = 빈 값",
+  "rollback": "vibe_ctx.py 523줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261217235625_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797550481374,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

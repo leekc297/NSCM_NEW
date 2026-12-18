@@ -85,6 +85,30 @@ const waitFor = async (fn, ms = 10000) => { const end = Date.now() + ms; for (;;
     const memSrc = fs.readFileSync(mp, 'utf8');
     chk('mem_state.json 쓰기 = writeFileAtomic, 임시 파일 0개', /writeFileAtomic\(path\.join\(orch, 'mem_state\.json'\)/.test(memSrc) && !/fs\.writeFileSync\(path\.join\(orch, 'mem_state\.json'\)/.test(memSrc) && left.length === 0 && fs.existsSync(path.join(r2, '.vibe', 'orch', 'mem_state.json')), left);
     try { fs.rmSync(r2, { recursive: true, force: true }); } catch { } }
+  // 6-2) 개선안 20261213222255_SELF: 중지 때 AI Agent 자손을 원장 start 줄로 남김(noteDesc). ppid, 시작 ms, runId 유지 · pid 없는 줄은 뺌 · 시작 ms 0 = 지금 시각
+  { const n0 = Date.now(); const st = n0 - 30000;
+    const n = reg.noteDesc([{ pid: 70001, ppid: 70000, name: 'cmd.exe', cmd: '/c python x.py', ms: st }, { pid: 70002, ppid: 70001, name: 'pb190.exe', cmd: 'samwon.pbw', ms: st + 1000 }, { pid: 0, name: 'x' }, { pid: 70003, name: 'node.exe', cmd: 'a.js', ms: 0 }], { mod: 'workbench.stopAll', why: 'stop', root: 70000, runId: 'R9', screen: 'SCP0001' });
+    const rows = ledger().filter(r => r.kind === 'desc');
+    chk('noteDesc = 유효 PID 3줄', n === 3 && rows.length === 3, rows);
+    const r2 = rows.find(r => r.pid === 70002); chk('noteDesc 줄 = start, ppid, 시작 ms, runId, keep false', !!r2 && r2.ev === 'start' && r2.ppid === 70001 && r2.ms === st + 1000 && r2.runId === 'R9' && r2.keep === false && /pb190\.exe samwon\.pbw/.test(r2.cmd), r2);
+    const r3 = rows.find(r => r.pid === 70003); chk('noteDesc ppid 없음 = root, 시작 ms 0 = 지금 시각', !!r3 && r3.ppid === 70000 && r3.ms >= n0, r3);
+    chk('history 에 자손 줄', reg.history(0).has(70002));
+    const wsrc = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
+    chk('workbench stopAll 이 자손 조회 결과를 noteDesc 로 넘김, 조회에 부모 PID, 시작 시각 포함', /by: 'stopAll'[^\n]*record: all => require\('\.\/proc-registry'\)\.noteDesc\(all/.test(wsrc) && /Select-Object ProcessId,ParentProcessId,Name,CommandLine,CreationDate/.test(wsrc) && /ToUnixTimeMilliseconds/.test(wsrc));
+    const m = /const descParseAll = ([\s\S]*?);\nconst descParse = /.exec(wsrc); let pa = null; try { pa = m && eval(m[1]); } catch (e) { pa = null; } // eslint-disable-line no-eval
+    const got = pa ? pa('101|cmd.exe|100|1797000000000|cmd /c a|b\r\n102|pb190.exe|101|1797000001000|pb190 x\r\n103|node.exe|node old.js') : [];
+    chk('descParseAll = 새 줄(부모 PID, 시작 ms), 예전 줄 둘 다 읽음, 명령 안 | 유지', got.length === 3 && got[0].ppid === 100 && got[0].ms === 1797000000000 && got[0].cmd === 'cmd /c a|b' && got[1].ppid === 101 && got[2].ppid === 0 && got[2].cmd === 'node old.js', got); }
+  // 6-3) 개선안 20261214122329_SELF: track 기록에 창, 작업 ID, runId(옵션 vmRun) · killAll({ job }) = 그 작업 것만 끝냄
+  { const c3 = reg.cp('t_job'); const sp = j => c3.spawn(process.execPath, ['-e', 'setTimeout(()=>{},60000)'], { windowsHide: true, stdio: 'ignore', vmRun: { win: 'vmu', job: j, runId: `R_${j}` } });
+    const a = sp('J1'); const b = sp('J2');
+    await waitFor(() => ledger().some(r => r.ev === 'start' && r.pid === b.pid));
+    const ra = ledger().find(r => r.ev === 'start' && r.pid === a.pid) || {};
+    chk('track 기록 = win, job, runId', ra.win === 'vmu' && ra.job === 'J1' && ra.runId === 'R_J1', ra);
+    chk('live 에 job 칸', reg.live().some(r => r.pid === a.pid && r.job === 'J1'));
+    const killed = reg.killAll({ job: 'J1', why: '작업 중지 시험' });
+    await waitFor(() => !alive(a.pid));
+    chk('killAll({ job }) = 그 작업 것만 끝냄', killed.includes(a.pid) && !killed.includes(b.pid) && !alive(a.pid) && alive(b.pid), { killed, a: a.pid, b: b.pid });
+    try { b.kill(); } catch { } }
   // 7) hold 가 aiLimit 를 멈춤
   mem._setHold({ stop: true, why: 'PC 메모리 부족(시험)' });
   const ag = require(path.join(dir, 'orch-agent.js')); let L = null; try { L = ag.aiLimit(); } catch (e) { L = { err: e.message }; }

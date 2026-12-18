@@ -1,0 +1,134 @@
+{
+  "id": "20261217_223914_R12_ALL",
+  "at": "2026-12-17T22:39:14+09:00",
+  "ms": 1797514754229,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U3 AI 자리가 45분 비었는데 할 일 2건 시작 안 함",
+  "screen": "",
+  "sig": "R12|S13|U3|slotIdle",
+  "count": 2,
+  "repeat": null,
+  "detail": "AI 자리 마지막 사용 끝 2026-12-17 21:53 · 기준 2주기 20분 · 지금 시작할 수 있는 일: 반영 2건(20261213133424_SELF, 20261213125530_SELF), 사건 0건 · 24시간 AI 실행: 기타 AI 일 26번(끝 24, 끊김 2), 개선안 반영 157번(결과 136, 끊김 21), 사건 에이전트 50번(끝 48, 끊김 2), 진단 7번(끝 6, 끊김 1) · 끊긴 반영 21건 · 창 다시 로드 92번",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U3|slotIdle",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T22:39:18+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T22:41:06+09:00",
+      "what": "같은 문제를 다루는 개선안 20261204192319_INC 에 붙임"
+    },
+    {
+      "at": "2026-12-17T22:41:07+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U3 가 읽는 반영 줄 applyQueue(orch-selfcheck.js:2254-2267)에 앞 차례 검사(depWait)가 없어, 반영 루프가 건너뛴 20261213133424_SELF, 20261213125530_SELF 를 시작할 수 있는 일로 셈(orch-usercheck.js:402, 159). 반영 루프는 orch-selfcheck.js:2313 depWait 로 두 안을 건너뛰고 waitNote '앞 차례 대기: 20261213133422_SELF(다시 세운 20261217172147_SELF)' 를 남김. 앞 차례 · 감지기 판정 오판(detectorVerdict false) · 같은 개선안이 이미 있음 20261204192319_INC(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T22-39-27_claude_orch.log",
+      "sec": 95,
+      "turns": 20,
+      "costUsd": 1.1868239999999999,
+      "files": []
+    },
+    {
+      "at": "2026-12-17T23:07:20+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261204192319_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-18T05:30:54+09:00",
+      "by": "VMO",
+      "what": "S13 항목 다시 나옴. 개선안 20261204192319_INC 처리 전이라 새 사건 없이 횟수만 올림",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-18T05:40:55+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261204192319_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "handler": {
+    "by": "selfdiag",
+    "ref": "20261217231842_SELF",
+    "at": "2026-12-17T23:18:43+09:00"
+  },
+  "progressAt": "2026-12-17T23:18:43+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U3 가 읽는 반영 줄 applyQueue(orch-selfcheck.js:2254-2267)에 앞 차례 검사(depWait)가 없어, 반영 루프가 건너뛴 20261213133424_SELF, 20261213125530_SELF 를 시작할 수 있는 일로 셈(orch-usercheck.js:402, 159). 반영 루프는 orch-selfcheck.js:2313 depWait 로 두 안을 건너뛰고 waitNote '앞 차례 대기: 20261213133422_SELF(다시 세운 20261217172147_SELF)' 를 남김. 앞 차례 20261217172147_SELF 는 BATCH JOB B20261216_051801 목록 밖에 있고, pending 상태로 마무리 뒤 일괄 진행 대기임.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 21:39~22:39 의 ai.slot, reload, 반영 이벤트 조회",
+        "result": "21:53:30 sessionwork 자리 반납, 22:10:56 창 다시 로드(pid 73840 → 64140), 그 뒤 selfcheck.autoapply 0건, ai.slot take 는 22:39:18 이 사건 1건"
+      },
+      {
+        "grade": "A",
+        "what": "batch.json deps, order 와 개선안 4건(133424, 125530, 133422, 172147) 상태 조회",
+        "result": "두 안 deps = 20261213133422_SELF(superseded → 20261216224924_SELF → 20261217172147_SELF), 172147 은 order 에 없음, pending, batchWait"
+      },
+      {
+        "grade": "A",
+        "what": "orch-usercheck.js slotJudge, readyApply 계산과 orch-selfcheck.js applyQueue, autoApplyNext depWait 대조",
+        "result": "depWait 는 autoApplyNext(2313) 한 곳에서만 부름. applyQueue 는 depWait 를 보지 않음"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 에서 같은 원인 안 확인",
+        "result": "20261204192319_INC(반영 루프와 U3 진입 조건 함수 통일, 대상 orch-selfcheck.js, orch-batch.js, orch-usercheck.js)가 같은 원인. 12-12 23:22 부터 slow-dep 보류(앞 차례 20261209073902_INC)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 코드 수정 없음. 진단 근거는 2026-12-17 22:40:36 기준 events.jsonl, batch.json, proposals/*.json 조회와 소스 읽기",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "false",
+    "proposal": {
+      "title": "U3 반영 줄(applyQueue)이 앞 차례 대기 안을 시작할 수 있는 일로 셈(20261204192319_INC 와 같음)",
+      "dupOf": "20261204192319_INC",
+      "level": "L3",
+      "levelWhy": "같은 감지기(S13 U3)가 같은 원인(applyQueue 에 반영 루프의 진입 조건 depWait 없음)으로 3번 오판. 12-04 사건 20261204_113608_R12_ALL, 20261204_150322_R12_ALL(20261204192319_INC 근거)과 이번 20261217_223914_R12_ALL. 고치는 안 20261204192319_INC 는 12-12 23:22 부터 slow-dep 보류",
+      "evidence": "orch-selfcheck.js:2313 depWait 는 autoApplyNext 에만 있음. orch-selfcheck.js:2254-2267 applyQueue 는 park, blockedBy, batchWait 만 봄. orch-usercheck.js:402 readyApply = q.ready. 20261213133424_SELF, 20261213125530_SELF waitNote '앞 차례 대기: 20261213133422_SELF(다시 세운 20261217172147_SELF)'. 22:10:56 다시 로드 뒤 반영 시도 0건",
+      "targets": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-usercheck.js"
+      ],
+      "before_after": "20261204192319_INC 의 전, 후와 같음. 반영 루프와 applyQueue 가 진입 조건 함수 하나(entryWhy)를 같이 쓰고, 앞 차례 대기 안은 ready 에 넣지 않음",
+      "verify": "20261204192319_INC 의 verify 를 따름. 이번 사례 재현값: applyQueue([20261213133424_SELF, 20261213125530_SELF]) ready 2건, 기대 0건",
+      "rollback": "20261204192319_INC 의 rollback 을 따름",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U3|slotIdle"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-selfcheck.js:applyQueue",
+          "tools/VibeManager/orch-selfcheck.js:depWait"
+        ],
+        "events": []
+      },
+      "doneProbe": [
+        {
+          "file": "tools/VibeManager/orch-selfcheck.js",
+          "has": "function entryWhy("
+        }
+      ]
+    },
+    "followups": []
+  },
+  "proposal": "20261204192319_INC",
+  "gone": true,
+  "lastAt": "2026-12-17T20:30:54.271Z",
+  "lastMs": 1797539454271
+}

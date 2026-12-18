@@ -3,7 +3,7 @@
   "at": "2026-12-12T18:30:10+09:00",
   "ms": 1797067810575,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "추천 프롬프트 요청 sugg ask 에 결론의 산출물 링크 경로를 같이 보냄 rn 화면 쪽",
   "title": "추천 프롬프트 요청(sugg:ask)에 결론의 산출물 링크 경로를 같이 보냄(R479 화면 쪽)",
   "evidence": "tools/VibeManager/workbench.js:3469 remainLines 가 textContent 만 뽑고 3478 이 그 줄을 result 로 보냄. 링크 경로는 a.mdl 의 data-href 에만 있음(3671). next-prompt.js artifacts() 는 [이름](경로) 글에서 .sql, .md 를 찾으므로 화면에서 온 결론으로는 0건임",
@@ -118,7 +118,47 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T12:37:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T12:37:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10725, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:36:25), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self1237"
+    },
+    {
+      "at": "2026-12-17T12:38:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T12:46:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10730, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T12:46:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-17 12:4x 실행. node --check tools/VibeManager/workbench.js 통과. t_next_prompt_echo.js PASS 20 ALL PASS → PASS 25 ALL PASS. t_webview_syntax.js ALL PASS(153) → PASS 153. 고친 모듈 시험 113개 1차 'SOME FAIL 파일 112/113 PASS 5128 FAIL 1'(t_wb_vma_style.js ⑯ R448 시험이 옛 result 식 글자를 찾음) → 시험을 suggResult 식 기준 · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T12-38-04_20261212183010SELF_claude_orch.log",
+      "sec": 329,
+      "costUsd": 1.4518677999999998,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/test/t_next_prompt_echo.js",
+        "tools/VibeManager/test/t_wb_vma_style.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T12:51:06+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T12:49:55+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261211220344_SELF",
@@ -224,5 +264,73 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797478649646,
+  "autoFp": "f0655d0693",
+  "applyStartMs": 1797478684884,
+  "aiEndMs": 1797479013492,
+  "verifyJudge": {
+    "at": "2026-12-17T12:43:38+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10730, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261217_self1237",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1797479182746,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_next_prompt_echo.js tools/VibeManager 에 시험 5건 추가: 'sugg:ask result = 본문 뒤 .sql, .md 링크 줄(중복, 다른 확장자 뺌, 5개까지)', '링크 줄 형식 = next-prompt artifacts 가 찾는 [이름](경로)', '긴 본문 = 본문을 먼저 줄이고 링크 줄은 남김, 3500자 이하', '링크 없는 결론 = 종전 값', 'sugg:ask 가 suggResult 로 result 를 만듦'. 출력 PASS 25, ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 측정: t_next_prompt_echo.js PASS 20 ALL PASS, 해당 시험 없음. workbench.js 3705 줄 sugg:ask result = (L.length?L.join('\\n'):(f?f.textContent:'')).slice(-3500), data-href 0건"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 뒤 t_next_prompt_echo.js 새 시험 5건 PASS, ALL PASS(PASS 25)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 반영 전 ALL PASS(153) → 반영 뒤 run_all 안에서 'OK t_webview_syntax.js PASS 153'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_next_prompt_echo.js",
+      "tools/VibeManager/test/t_wb_vma_style.js"
+    ],
+    "verify_result": "2026-12-17 12:4x 실행. node --check tools/VibeManager/workbench.js 통과. t_next_prompt_echo.js PASS 20 ALL PASS → PASS 25 ALL PASS. t_webview_syntax.js ALL PASS(153) → PASS 153. 고친 모듈 시험 113개 1차 'SOME FAIL 파일 112/113 PASS 5128 FAIL 1'(t_wb_vma_style.js ⑯ R448 시험이 옛 result 식 글자를 찾음) → 시험을 suggResult 식 기준으로 고친 뒤 'ALL OK 파일 113/113 PASS 5129 FAIL 0 74.9s'. python tools/Docs/doc_style.py tools/VibeManager/workbench.js --quiet = '위반 2'(반영 전 2 → 반영 뒤 2)",
+    "obsolete": null,
+    "note": "workbench.js 3705 suggLinks(결론 노드 a.mdl[data-href] 중 .sql, .md, 경로 중복 없이 5개, '[이름](경로)'), 3706 suggResult(본문 + 링크 줄, 링크 줄 먼저 확보 후 본문을 잘라 3500자 이하), 3708 sugg:ask result:suggResult(f,L). remainItems, replyWait 가 쓰는 L 은 그대로. VMA, VMU 공통 코드. R448 동작(결론 줄 0건이면 f.textContent)은 suggResult 안에 유지. 사용자 지시 R595, R598, R600 과 충돌 없음. 대기 안 10건은 대상 코드가 달라 also_resolved 없음. 설치 폴더와 CHANGELOG.md 는 건드리지 않음.",
+    "also_resolved": [],
+    "followups": []
+  },
+  "snap": "prop_20261212183010_SELF",
+  "effectiveMs": 1797479395126,
+  "effectiveAt": "2026-12-17T12:49:55+09:00"
 }

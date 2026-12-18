@@ -182,7 +182,7 @@ def scan(root=ROOT, days=14):
             key = g['key'] if g else 'G1|' + '+'.join(w['toks'][:8])
         else:
             key = f'{w["kind"]}|{w["key"]}'
-        why = next((r for rx, r in igs if rx.search(key) or rx.search(w['title'])), None)
+        why = next((r for rx, r in igs if rx.search(key) or rx.search(w['title']) or rx.search(w.get('req') or '')), None)
         if why is not None:
             ign[f'제외 {why}'[:80]] += 1; continue
         g = groups.setdefault(key, {'kind': w['kind'], 'key': key, 'toks': w['toks'] or [], 'title': w['title'], 'runs': [], 'screens': [], 'tools': collections.Counter(), 'made': [], 'refs': [], 'logs': []})
@@ -291,6 +291,8 @@ def selftest():
     chk('짧은 작업 제외', not any('안녕' in c['key'] for c in r['clusters']))
     r = run(ig=[{'pattern': '검증 ?쿼리', 'reason': '다른 세션 작업'}]); chk('제외 목록', not any('검증' in c['key'] for c in r['clusters']) and any('다른 세션' in x for x in r['ignored']))
     r = run(ig=[{'pattern': '검증 ?쿼리', 'reason': 'x', 'until': '2020-01-01'}]); chk('기한 지난 제외는 쓰지 않음', any('검증' in c['key'] for c in r['clusters']))
+    prompt(40, '가' * 95 + ' [검증 쿼리 자동 회신 결과 Doc/verify/_vq/last/X.md] 이 파일을 먼저 읽는다', 300, 's5')
+    r = run(ig=[{'pattern': '검증 ?쿼리', 'reason': '다른 세션 작업'}]); chk('90자 뒤 회신 표시 제외', not any('가가가' in c['key'] for c in r['clusters']), [c['key'] for c in r['clusters'] if c['kind'] == 'G1'])
     ch(500); ch(130, stoppedBy='사용자'); ch(60)
     r = run(); c = next((c for c in r['clusters'] if c['kind'] == 'G2'), None); chk('업무 AI 단계(중지, 짧은 것 제외)', c and c['runs'] == 1 and c['sec_avg'] == 500)
     ch(400); r = run(); c1 = next(c for c in r['clusters'] if c['kind'] == 'G2'); chk('실행 2회 = count 1(다시 진단하지 않음)', c1['count'] == 1 and c1['runs'] == 2)

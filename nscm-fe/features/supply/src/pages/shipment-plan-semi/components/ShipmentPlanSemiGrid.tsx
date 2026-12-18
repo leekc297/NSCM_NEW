@@ -55,7 +55,8 @@ const dayOfWeekOf = (yyyymmdd: string): number =>
   new Date(Number(yyyymmdd.slice(0, 4)), Number(yyyymmdd.slice(4, 6)) - 1, Number(yyyymmdd.slice(6, 8))).getDay();
 
 // 헤더 Bold 대상(AS-IS .cs:385-386 — To Site·Trans Mode 컬럼 헤더만 Bold).
-const BOLD_HEADER_BINDINGS = new Set(['T0_SITE_DESCRIPTION', 'transport_mode']);
+// 대문자로 맞춰 비교한다 — Trans Mode binding 이 정의('transport_mode')와 실 그리드에서 대소문자가 다르다.
+const BOLD_HEADER_BINDINGS = new Set(['T0_SITE_DESCRIPTION', 'TRANSPORT_MODE']);
 
 // Fix 하이라이트 행 단위 매칭 키 — AS-IS Set_FixCellColor(.cs:1193)는 key_idx+TO_SITE+bod_id 로 행을
 //   특정한 뒤 그 행의 해당 일자 셀만 칠한다. 날짜만 매칭하면 같은 날짜의 다른 행까지 전부 녹색이 된다.
@@ -381,6 +382,9 @@ export const ShipmentPlanSemiGrid = ({
       e.cancel = !row || !isMainCellEditable(binding, row, editCtxRef.current);
     };
     g.beginningEdit.addHandler(beginningEditHandler);
+    // 붙여넣기도 같은 판정 — 공통 setEditableColumns 가 pastingCell 에서도 isEditableCell(동적 컬럼 false)로
+    //   cancel 하므로, beginningEdit 만 덮으면 직접 입력은 되고 붙여넣기는 막힌다.
+    g.pastingCell.addHandler(beginningEditHandler);
 
     // Weekly 셀(W_) 입력 시 Dept Day 요일 자동분배(design 03 §3.3 R-DeptDist, 이 화면 고유) +
     //   저장 값 검증(cellEditEnded) — 음수/상한 초과(design 03 §4.3 MSG00084/MSG00317).
@@ -441,7 +445,7 @@ export const ShipmentPlanSemiGrid = ({
       if (e.panel?.cellType === CellType.ColumnHeader) {
         // 공통 CSS(.wj-colheaders .wj-header { font-weight:400 !important })가 인라인 bold 를 덮으므로
         //   inline !important 로 올려야 실제 적용된다(AS-IS .cs:385-386 To Site·Trans Mode 헤더만 Bold).
-        if (BOLD_HEADER_BINDINGS.has(binding)) e.cell.style.setProperty('font-weight', 'bold', 'important');
+        if (BOLD_HEADER_BINDINGS.has(binding.toUpperCase())) e.cell.style.setProperty('font-weight', 'bold', 'important');
         // 주말 요일 헤더 글자색 — Daily 의 D_ 리프(요일) 행만(토=파랑/일=빨강).
         if (binding.startsWith('D_') && e.row === e.panel.rows.length - 1) {
           const dow = dayOfWeekOf(binding.slice(2));
@@ -494,11 +498,15 @@ export const ShipmentPlanSemiGrid = ({
     //   AS-IS 는 싱글클릭이나 사용자 지시(2026-12-09)로 더블클릭으로 변경 — 의도적 차이.
     //   Plan 편집가능 + Bucket != Monthly(_isInsert) + 수정되지 않은 행(AS-IS 행 action I/M/D/A 제외)일 때만.
     //   잠긴 Plan Type(FN/TE)은 부모가 본다.
+    //   주의: dblclick 이벤트를 쓰지 않는다 — 두 열은 좌측 고정열이라 첫 클릭 때 wijmo 가 고정열 셀(frozen-clone)을
+    //   다시 그려 브라우저가 dblclick 을 보내지 않는다(2026-12-16 실측: click.detail=2 는 오는데 dblclick 0건).
+    //   그래서 click 의 클릭 횟수(detail === 2)로 더블클릭을 판정한다.
     const clickHandler = (ev: MouseEvent) => {
+      if (ev.detail !== 2) return;
       const ht = g.hitTest(ev);
-      if (ht.cellType !== CellType.Cell) return;
       const binding = g.columns[ht.col]?.binding ?? '';
       const row = g.rows[ht.row]?.dataItem as Record<string, unknown> | undefined;
+      if (ht.cellType !== CellType.Cell) return;
       if (!row || !onBodCellClickRef.current) return;
       const ctx = editCtxRef.current;
       if (!ctx.planEditable || ctx.bucketType === BUCKET_TYPE.MONTHLY) return;
@@ -506,12 +514,13 @@ export const ShipmentPlanSemiGrid = ({
       if (!canOpenBodPopup(row, binding)) return;
       onBodCellClickRef.current(row);
     };
-    g.hostElement.addEventListener('dblclick', clickHandler);
+    g.hostElement.addEventListener('click', clickHandler);
 
     return () => {
       try {
-        g.hostElement?.removeEventListener('dblclick', clickHandler);
+        g.hostElement?.removeEventListener('click', clickHandler);
         g.beginningEdit?.removeHandler(beginningEditHandler);
+        g.pastingCell?.removeHandler(beginningEditHandler);
         g.cellEditEnded?.removeHandler(cellEditEndedHandler);
         g.pastedCell?.removeHandler(cellEditEndedHandler);
         g.formatItem?.removeHandler(formatItemHandler as never);

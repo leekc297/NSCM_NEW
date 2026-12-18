@@ -13,8 +13,8 @@ const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-')); const vibeDir = path.join(root, '.vibe');
 const W = (rel, s) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); return f; };
 W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_FE', llmReview: false }));
-// 작업: 화면 ID 가 fail.txt 에 있으면 실패(exit 6), 아니면 산출물 생성. slow.txt 에 있으면 1.5초 걸림
-const docJs = W('tools/t/doc.js', "const fs=require('fs'),path=require('path');const id=process.argv[2];const has=f=>{try{return fs.readFileSync(path.join(process.cwd(),f),'utf8').split(/\\s+/).includes(id)}catch{return false}};fs.appendFileSync(path.join(process.cwd(),'order.txt'),id+'\\n');if(has('fail.txt')){console.log('[FAIL] 분석 자료 없음: '+id);process.exit(6);}const go=()=>{const d=path.join(process.cwd(),'out');fs.mkdirSync(d,{recursive:true});fs.writeFileSync(path.join(d,id+'.xlsx'),'doc');console.log('[INFO] 설계서 생성 '+id);};if(has('slow.txt'))setTimeout(go,1500);else go();");
+// 작업: 화면 ID 가 fail.txt 에 있으면 실패(exit 6), 아니면 산출물 생성. slow.txt 에 있으면 1.5초, slow2.txt 에 있으면 5초 걸림(R589 시간 상한 시험용)
+const docJs = W('tools/t/doc.js', "const fs=require('fs'),path=require('path');const id=process.argv[2];const has=f=>{try{return fs.readFileSync(path.join(process.cwd(),f),'utf8').split(/\\s+/).includes(id)}catch{return false}};fs.appendFileSync(path.join(process.cwd(),'order.txt'),id+'\\n');if(has('fail.txt')){console.log('[FAIL] 분석 자료 없음: '+id);process.exit(6);}const go=()=>{const d=path.join(process.cwd(),'out');fs.mkdirSync(d,{recursive:true});fs.writeFileSync(path.join(d,id+'.xlsx'),'doc');console.log('[INFO] 설계서 생성 '+id);};if(has('slow2.txt'))setTimeout(go,5000);else if(has('slow.txt'))setTimeout(go,1500);else go();");
 const chain = { label: '📝 문서 생성 시험', kind: 'chain', chainId: 'docs', batch: true, steps: [{ task: 'T.doc', title: '1. 설계서', verify: { type: 'fileExists', fresh: true, file: '${root}/out/${id}.xlsx' } }, { task: 'T.doc', title: '2. 재수행', askUser: '다시?', askYes: '실행' }] };
 W('.vibe/quick.json', JSON.stringify({ groups: [{ title: 'g', items: [chain, { label: '서버', kind: 'terminal', batch: true }, { label: '배치 아님', kind: 'chain', steps: [{ task: 'T.doc' }] }] }] }));
 const tasks = { 'T.doc': { id: 'T.doc', title: '설계서 만들기', kind: 'node', script: docJs, args: ['${input:id}'], cwd: root } };
@@ -157,6 +157,10 @@ const reload = () => { for (const k of Object.keys(require.cache)) if (/job-runn
     const h2 = m ? vm.runInContext('clLine(S,J)', Object.assign(ctx, { J: { itemLabel: '📘 사용자 매뉴얼' } })) : 'x';
     chk('VMW 카드: CheckList 아닌 업무 = 표시 없음', h2 === ''); }
   // R311(개선안 20261201212257_SELF): 입장 대기, 다른 곳에서 실행 중 시작 시각 waitAt 기록, 유지, 지우기
+  // 개선안 20261217135729_SELF: workbench.js 의 jrm.start 호출마다 시작 주체(by) 인자를 넘김
+  { const wbs = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8'); const calls = wbs.match(/jrm\.start\([^)]*\)/g) || [];
+    const noBy = calls.filter(c => !/^jrm\.start\([^,()]+,\s*\S/.test(c));
+    chk('workbench.js jrm.start 호출 ' + calls.length + '곳 모두 주체 인자 있음', calls.length > 0 && noBy.length === 0, noBy.join(' | ')); }
   { const s = { id: 'TST0009', status: 'wait', summary: '' };
     jr.setWait(s, 'admit', '부하 기준 초과'); const w1 = s.waitAt;
     chk('waitAt 기록: wait → admit 때 시각을 남김', s.status === 'admit' && s.summary === '부하 기준 초과' && !!w1, JSON.stringify(s));
@@ -188,22 +192,34 @@ const reload = () => { for (const k of Object.keys(require.cache)) if (/job-runn
   { const waitEnd = async (id, ms = 40000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { const j = jr2.get(id); if (!/^(running|pausing)$/.test(j.status)) { await sleep(150); return jr2.get(id); } await sleep(100); } return jr2.get(id); };
     const h0 = JSON.parse(R('tools/Harness/harness.json'));
     chk('R589 기본 상한 = 보류 30분, SKIP 120분', jr2.loadCfg().holdMin === 30 && jr2.loadCfg().skipMin === 120, JSON.stringify({ h: jr2.loadCfg().holdMin, s: jr2.loadCfg().skipMin }));
-    W('tools/Harness/harness.json', JSON.stringify(Object.assign({}, h0, { orch: { jobPollMs: 200, jobItemHoldMin: 0.01, jobItemSkipMin: 0 } })));
-    W('fail.txt', ''); W('slow.txt', 'TST0081'); fs.writeFileSync(path.join(root, 'order.txt'), '');
+    W('tools/Harness/harness.json', JSON.stringify(Object.assign({}, h0, { orch: { jobPollMs: 200, jobItemHoldMin: 0.05, jobItemSkipMin: 0 } })));
+    W('fail.txt', ''); W('slow.txt', ''); W('slow2.txt', 'TST0081 TST0083'); fs.writeFileSync(path.join(root, 'order.txt'), '');
     const js = jr2.create({ itemLabel: chain.label, screens: ['TST0081', 'TST0082'], onFail: 'stop', autoAnswer: true }); jr2.start(js.id); const rs = await waitEnd(js.id);
     const s81 = rs.screens.find(s => s.id === 'TST0081'); const s82 = rs.screens.find(s => s.id === 'TST0082');
     chk('R589 상한 넘은 화면 = 보류(실패 아님), 다음 화면 계속 진행', s81.status === 'hold' && s81.slow && s81.slow.kind === 'hold' && s82.status === 'done' && rs.status === 'done', st(rs) + ' ' + JSON.stringify(s81.slow));
-    chk('R589 요약 = 시간 초과 보류, 걸린 시간', /^시간 초과 보류: 이번 실행 \d+초, 누계 \d+초\(기준 0\.01분\)/.test(s81.summary), s81.summary);
+    chk('R589 요약 = 시간 초과 보류, 걸린 시간', /^시간 초과 보류: 이번 실행 \d+초, 누계 \d+초\(기준 0\.05분\)/.test(s81.summary), s81.summary);
     const sm = jr2.summaryOf(rs).counts; chk('R589 보류를 완료, 사람 확인으로 세지 않음(slowhold)', sm.slowhold === 1 && !sm.hold && sm.done === 1, JSON.stringify(sm));
     const md = R(`.vibe/jobs/${js.id}/SUMMARY.md`); chk('R589 SUMMARY.md 시간 초과 보류 목록 + 결과 열', /## 시간 초과 보류 목록\n- TST0081: 보류, 이번 실행 \d+초/.test(md) && /\| TST0081 \| 시간 초과 보류 \|/.test(md), md.slice(0, 400));
     const ev = R('.vibe/orch/events.jsonl').trim().split('\n').map(l => JSON.parse(l)); chk('R589 job.item.slow 사건 기록', ev.some(e => e.kind === 'job.item.slow' || e.type === 'job.item.slow' || JSON.stringify(e).includes('job.item.slow')));
     W('tools/Harness/harness.json', JSON.stringify(Object.assign({}, h0, { orch: { jobPollMs: 200, jobItemHoldMin: 0, jobItemSkipMin: 0 } })));
     const rr = jr2.resumeFailed('TST0081', { job: js.id, by: '사용자' }); const rs2 = await waitEnd(js.id); const t81 = rs2.screens.find(s => s.id === 'TST0081');
     chk('R589 이어서 실행으로 보류 화면을 품(상한 0 = 끔)', rr && rr.job === js.id && rr.slow === 'hold' && t81.status === 'done' && !t81.slow && t81.slowSec > 0, JSON.stringify(rr) + ' ' + st(rs2));
-    W('tools/Harness/harness.json', JSON.stringify(Object.assign({}, h0, { orch: { jobPollMs: 200, jobItemHoldMin: 0, jobItemSkipMin: 0.01 } })));
-    W('slow.txt', 'TST0083'); const jk = jr2.create({ itemLabel: chain.label, screens: ['TST0083'], onFail: 'continue', autoAnswer: true }); jr2.start(jk.id); const rk = await waitEnd(jk.id); const s83 = rk.screens[0];
+    W('tools/Harness/harness.json', JSON.stringify(Object.assign({}, h0, { orch: { jobPollMs: 200, jobItemHoldMin: 0, jobItemSkipMin: 0.05 } })));
+    W('slow.txt', ''); const jk = jr2.create({ itemLabel: chain.label, screens: ['TST0083'], onFail: 'continue', autoAnswer: true }); jr2.start(jk.id); const rk = await waitEnd(jk.id); const s83 = rk.screens[0];
     chk('R589 누계가 SKIP 기준을 넘으면 SKIP', s83.status === 'skip' && s83.slow && s83.slow.kind === 'skip' && /^시간 초과 SKIP/.test(s83.summary) && jr2.summaryOf(rk).counts.slowskip === 1, st(rk) + ' ' + s83.summary);
-    W('slow.txt', ''); W('tools/Harness/harness.json', JSON.stringify(h0)); }
+    W('slow.txt', ''); W('slow2.txt', ''); W('tools/Harness/harness.json', JSON.stringify(h0)); }
+  // 개선안 20261217064624_SELF: 작업 2개 중 1개 중지 = proc-registry killAll 을 그 작업 ID 로만 부름, 다른 작업은 끝까지
+  { const pr = require(path.join(dir, 'proc-registry')); const kaOrig = pr.killAll; const calls = []; pr.killAll = o => { calls.push(o); return []; };
+    try {
+      W('slow.txt', 'TST0091 TST0092'); fs.writeFileSync(path.join(root, 'order.txt'), '');
+      const ja = jr2.create({ itemLabel: chain.label, screens: ['TST0091'], onFail: 'continue', autoAnswer: true }); const jb2 = jr2.create({ itemLabel: chain.label, screens: ['TST0092'], onFail: 'continue', autoAnswer: true });
+      jr2.start(ja.id, '사용자', '시험'); jr2.start(jb2.id, '사용자', '시험'); await sleep(500);
+      chk('작업 2개 중 1개 중지 요청', jr2.stop(ja.id) === true);
+      const wait2 = async id => { const t0 = Date.now(); while (Date.now() - t0 < 40000) { const j = jr2.get(id); if (!/^(running|pausing)$/.test(j.status)) return j; await sleep(100); } return jr2.get(id); }; // waitEnd 는 옛 모듈 jr 로 읽어 실행 중 작업을 중단으로 봄(job-runner.js:194)
+      const ra = await wait2(ja.id); const rb = await wait2(jb2.id);
+      chk('중지 = killAll({ job: 중지한 작업 ID, why: job.stop }) 1번, 다른 작업 ID 로는 부르지 않음', calls.length === 1 && calls[0].job === ja.id && calls[0].why === 'job.stop' && !calls.some(c => c.job === jb2.id || !c.job), JSON.stringify(calls));
+      chk('중지한 작업만 stopped, 다른 작업 완료', ra.status === 'stopped' && rb.status === 'done' && rb.screens[0].status === 'done', st(ra) + ' ' + ra.status + ' / ' + st(rb) + ' ' + rb.status);
+    } finally { pr.killAll = kaOrig; W('slow.txt', ''); } }
   await sleep(600); try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error('ERROR', e); process.exit(2); });

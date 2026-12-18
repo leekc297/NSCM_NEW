@@ -1,0 +1,221 @@
+
+세션이 변경되었습니다.
+
+VQ|HEAD|SCP0031|PERF_1915|ZIOUI1|SYSTEM|인스턴스 1|SID 866|2026-12-17 19:12:10
+VQ|A1|PACKAGE|VALID|LAST_DDL 2026-11-17 17:17:12
+VQ|A1|PACKAGE BODY|VALID|LAST_DDL 2026-12-17 17:19:54
+VQ|A1|이번 변경 표시 줄|4줄|4줄 = 반영됨
+VQ|A1|인스턴스 1|temp_undo_enabled|TRUE|바뀜 FALSE
+VQ|A1|이 세션|temp_undo_enabled|TRUE
+VQ|A1|화면 세션|인스턴스 1|SID 881|로그온 12-17 19:08:24|INACTIVE|JDBC Thin Client
+VQ|A1|화면 세션|인스턴스 1|SID 498|로그온 12-17 19:08:15|INACTIVE|JDBC Thin Client
+VQ|A1|화면 세션|인스턴스 1|SID 518|로그온 12-17 19:07:32|INACTIVE|JDBC Thin Client
+VQ|A1|화면 세션|인스턴스 1|SID 363|로그온 12-17 19:03:47|INACTIVE|JDBC Thin Client
+VQ|A1|화면 세션|인스턴스 1|SID 632|로그온 12-17 18:53:30|INACTIVE|JDBC Thin Client
+VQ|A1|화면 세션|인스턴스 1|SID 294|로그온 12-17 18:50:40|INACTIVE|JDBC Thin Client
+VQ|A1|화면 세션|인스턴스 1|SID 260|로그온 12-17 18:47:38|INACTIVE|JDBC Thin Client
+VQ|A1|화면 세션|인스턴스 1|SID 743|로그온 12-17 18:47:05|INACTIVE|JDBC Thin Client
+VQ|A1|화면 세션|인스턴스 1|SID 834|로그온 12-17 18:46:19|INACTIVE|JDBC Thin Client
+VQ|A1|화면 세션|인스턴스 1|SID 876|로그온 12-17 18:45:50|INACTIVE|JDBC Thin Client
+VQ|A1|화면 세션|인스턴스 1|SID 37|로그온 12-17 18:45:12|INACTIVE|JDBC Thin Client
+VQ|A2|시작 12-16 13:46:11|화면 실행 7.8초|DB 활동 표본 0개|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY',
+VQ|A2|시작 12-16 13:44:25|화면 실행 8.2초|DB 활동 표본 0개|jaeuk.shin|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'jaeuk.shin', 'DAILY', '
+VQ|A2|시작 12-16 13:29:46|화면 실행 27.5초|DB 활동 표본 0개|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY',
+VQ|A2|시작 12-13 14:54:04|화면 실행 24.8초|DB 활동 표본 0개|jaehun_cho|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'jaehun_cho', 'DAILY', '
+VQ|A2|시작 12-04 13:43:43|화면 실행 7.6초|DB 활동 표본 0개|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY',
+VQ|A2|시작 12-04 12:16:12|화면 실행 7.9초|DB 활동 표본 0개|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY',
+VQ|A2|시작 12-04 12:00:01|화면 실행 8.8초|DB 활동 표본 0개|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY',
+VQ|A2|시작 12-04 11:50:00|화면 실행 8.2초|DB 활동 표본 0개|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY',
+VQ|A2|시작 12-04 11:41:59|화면 실행 25.0초|DB 활동 표본 0개|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY',
+VQ|A2|시작 12-04 11:29:14|화면 실행 19.2초|DB 활동 표본 0개|gsong|( '20261116', '20271114', '82', '', '', '', '', '20261116', 'FN', '1', 'SCP0031', 'Global PSI', 'gsong', 'DAILY', 'Y', '
+VQ|A2|시작 12-04 11:26:01|화면 실행 20.7초|DB 활동 표본 0개|gsong|( '20261116', '20271114', '82', '', '', '', '', '20261116', 'FN', '1', 'SCP0031', 'Global PSI', 'gsong', 'DAILY', 'Y', '
+VQ|A2|시작 12-04 11:15:10|화면 실행 29.6초|DB 활동 표본 0개|gsong|( '20261116', '20271114', '82', '', '', '', '', '20261116', 'FN', '1', 'SCP0031', 'Global PSI', 'gsong', 'DAILY', 'Y', '
+VQ|A4|10분 단위|18:40|IO 표본 162|CPU 표본 245|활동 세션 평균 .7
+VQ|A4|10분 단위|18:50|IO 표본 244|CPU 표본 173|활동 세션 평균 .7
+VQ|A4|10분 단위|19:00|IO 표본 139|CPU 표본 112|활동 세션 평균 .5
+VQ|A4|10분 단위|19:10|IO 표본 0|CPU 표본 4|활동 세션 평균 0
+VQ|A4|IO 상위 문장|fdwugk1a46tam|C:\Users\myeong\AppData\Local\Microsoft\WindowsApps\PythonSoftwa|SCM_MGR|표본 325
+VQ|A4|IO 상위 문장|9mr4kvvurq8wv|C:\Users\myeong\AppData\Local\Microsoft\WindowsApps\PythonSoftwa|SCM_MGR|표본 117
+VQ|A4|IO 상위 문장|65hbjx5hscwph|C:\Users\myeong\AppData\Local\Microsoft\WindowsApps\PythonSoftwa|SCM_MGR|표본 12
+VQ|A4|IO 상위 문장|fmyk0ch0qhy7h|C:\Users\myeong\AppData\Local\Microsoft\WindowsApps\PythonSoftwa|SCM_MGR|표본 12
+VQ|A4|IO 상위 문장|61znfd8fvgha6|SYS_AUTO_STS_MODULE|SYS|표본 12
+VQ|A4|IO 상위 문장|0ncxyuh5jx0va|C:\Program?Files\Python313\python.exe|SCM_MGR|표본 8
+VQ|A4|IO 상위 문장|9f65mwmg0205t|C:\Program?Files\Python313\python.exe|SCM_MGR|표본 7
+VQ|A4|IO 상위 문장|937hj8ddraa53|C:\Users\myeong\AppData\Local\Microsoft\WindowsApps\PythonSoftwa|SCM_MGR|표본 5
+VQ|B0|조건|20261116~20271114|사업부 81|계획 20261116 FN 차수 3|DAILY|Y
+VQ|B1P|프로시저 단계|1.91초|19:12:13
+VQ|B1P|줄 229|8xzr2c2jufqf6 #5|PHV 1590143078|실행 1|시간 0.17초|CPU 0.17|IO대기 0.00|버퍼 12883|디스크 0|행 191|INSERT INTO GT_SCP0031_RANK ( CELL_ITEM_
+VQ|B1P|줄 394|306618b224drz #5|PHV 1118090906|실행 1|시간 1.34초|CPU 1.34|IO대기 0.00|버퍼 116922|디스크 0|행 615524|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|B1P|줄 1133|2s2unkb9kzz79 #8|PHV 3035047121|실행 1|시간 0.11초|CPU 0.11|IO대기 0.00|버퍼 26852|디스크 0|행 2184|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|B1P|줄 1805|gqv3h2q0nqdh6 #6|PHV 1456606088|실행 1|시간 0.26초|CPU 0.26|IO대기 0.00|버퍼 13324|디스크 0|행 0|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|B1P|0.05초 넘는 문장 합계|1.89초
+VQ|B1P|시간 구성|DB CPU|2.58초
+VQ|B1P|시간 구성|DB time|2.59초
+VQ|B1P|시간 구성|PL/SQL execution elapsed time|0.00초
+VQ|B1P|시간 구성|hard parse elapsed time|0.00초
+VQ|B1P|시간 구성|parse time elapsed|0.00초
+VQ|B1P|시간 구성|sql execute elapsed time|2.55초
+VQ|B1P|세션 통계|cell flash cache read hits|0
+VQ|B1P|세션 통계|parse count (hard)|5
+VQ|B1P|세션 통계|physical read total IO requests|11
+VQ|B1P|세션 통계|physical reads|11
+VQ|B1P|세션 통계|physical reads cache|11
+VQ|B1P|세션 통계|physical reads direct|0
+VQ|B1P|세션 통계|physical reads direct temporary tablespace|0
+VQ|B1P|세션 통계|redo size|280
+VQ|B1P|세션 통계|session logical reads|172410
+VQ|B1P|세션 통계|sorts (disk)|0
+VQ|B1P|세션 통계|undo change vector size|3281800
+VQ|B1P|세션 통계|workarea executions - multipass|0
+VQ|B1P|세션 통계|workarea executions - onepass|0
+VQ|B1F|결과 받기 단계|3.93초|1697행|합계 5.84초|19:12:18
+VQ|B1F|줄 1805|gqv3h2q0nqdh6 #6|PHV 1456606088|실행 0|시간 3.92초|CPU 3.91|IO대기 0.00|버퍼 186604|디스크 0|행 1697|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|B1F|0.05초 넘는 문장 합계|3.92초
+VQ|B1F|시간 구성|DB CPU|3.00초
+VQ|B1F|시간 구성|DB time|3.00초
+VQ|B1F|시간 구성|PL/SQL execution elapsed time|0.00초
+VQ|B1F|시간 구성|hard parse elapsed time|0.00초
+VQ|B1F|시간 구성|parse time elapsed|0.00초
+VQ|B1F|시간 구성|sql execute elapsed time|3.00초
+VQ|B1F|세션 통계|cell flash cache read hits|0
+VQ|B1F|세션 통계|parse count (hard)|0
+VQ|B1F|세션 통계|physical read total IO requests|0
+VQ|B1F|세션 통계|physical reads|0
+VQ|B1F|세션 통계|physical reads cache|0
+VQ|B1F|세션 통계|physical reads direct|0
+VQ|B1F|세션 통계|physical reads direct temporary tablespace|0
+VQ|B1F|세션 통계|redo size|0
+VQ|B1F|세션 통계|session logical reads|186604
+VQ|B1F|세션 통계|sorts (disk)|0
+VQ|B1F|세션 통계|undo change vector size|0
+VQ|B1F|세션 통계|workarea executions - multipass|0
+VQ|B1F|세션 통계|workarea executions - onepass|0
+VQ|B2P|프로시저 단계|2.23초|19:12:21
+VQ|B2P|줄 144|84bts8qp36pyy #0|PHV 2792184695|실행 1|시간 0.34초|CPU 0.34|IO대기 0.00|버퍼 67185|디스크 0|행 617708|DELETE GT_SCP0031_FNL
+VQ|B2P|줄 229|8xzr2c2jufqf6 #5|PHV 1590143078|실행 1|시간 0.17초|CPU 0.17|IO대기 0.00|버퍼 12868|디스크 0|행 191|INSERT INTO GT_SCP0031_RANK ( CELL_ITEM_
+VQ|B2P|줄 394|306618b224drz #5|PHV 1118090906|실행 1|시간 1.29초|CPU 1.29|IO대기 0.00|버퍼 110563|디스크 0|행 615524|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|B2P|줄 1133|2s2unkb9kzz79 #8|PHV 3035047121|실행 1|시간 0.14초|CPU 0.14|IO대기 0.00|버퍼 27534|디스크 0|행 2184|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|B2P|줄 1805|gqv3h2q0nqdh6 #6|PHV 1456606088|실행 1|시간 0.27초|CPU 0.27|IO대기 0.00|버퍼 13665|디스크 0|행 0|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|B2P|0.05초 넘는 문장 합계|2.21초
+VQ|B2P|시간 구성|DB CPU|3.00초
+VQ|B2P|시간 구성|DB time|3.00초
+VQ|B2P|시간 구성|PL/SQL execution elapsed time|0.00초
+VQ|B2P|시간 구성|hard parse elapsed time|0.00초
+VQ|B2P|시간 구성|parse time elapsed|0.00초
+VQ|B2P|시간 구성|sql execute elapsed time|3.00초
+VQ|B2P|세션 통계|cell flash cache read hits|0
+VQ|B2P|세션 통계|parse count (hard)|0
+VQ|B2P|세션 통계|physical read total IO requests|0
+VQ|B2P|세션 통계|physical reads|0
+VQ|B2P|세션 통계|physical reads cache|0
+VQ|B2P|세션 통계|physical reads direct|0
+VQ|B2P|세션 통계|physical reads direct temporary tablespace|0
+VQ|B2P|세션 통계|redo size|0
+VQ|B2P|세션 통계|session logical reads|233982
+VQ|B2P|세션 통계|sorts (disk)|0
+VQ|B2P|세션 통계|undo change vector size|103916468
+VQ|B2P|세션 통계|workarea executions - multipass|0
+VQ|B2P|세션 통계|workarea executions - onepass|0
+VQ|B2F|결과 받기 단계|3.90초|1697행|합계 6.13초|19:12:26
+VQ|B2F|줄 1805|gqv3h2q0nqdh6 #6|PHV 1456606088|실행 0|시간 3.89초|CPU 3.88|IO대기 0.00|버퍼 187627|디스크 0|행 1697|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|B2F|0.05초 넘는 문장 합계|3.89초
+VQ|B2F|시간 구성|DB CPU|3.00초
+VQ|B2F|시간 구성|DB time|3.00초
+VQ|B2F|시간 구성|PL/SQL execution elapsed time|0.00초
+VQ|B2F|시간 구성|hard parse elapsed time|0.00초
+VQ|B2F|시간 구성|parse time elapsed|0.00초
+VQ|B2F|시간 구성|sql execute elapsed time|3.00초
+VQ|B2F|세션 통계|cell flash cache read hits|0
+VQ|B2F|세션 통계|parse count (hard)|0
+VQ|B2F|세션 통계|physical read total IO requests|0
+VQ|B2F|세션 통계|physical reads|0
+VQ|B2F|세션 통계|physical reads cache|0
+VQ|B2F|세션 통계|physical reads direct|0
+VQ|B2F|세션 통계|physical reads direct temporary tablespace|0
+VQ|B2F|세션 통계|redo size|0
+VQ|B2F|세션 통계|session logical reads|187627
+VQ|B2F|세션 통계|sorts (disk)|0
+VQ|B2F|세션 통계|undo change vector size|0
+VQ|B2F|세션 통계|workarea executions - multipass|0
+VQ|B2F|세션 통계|workarea executions - onepass|0
+VQ|C0P|프로시저 단계|4.58초|19:12:32
+VQ|C0P|줄 144|84bts8qp36pyy #1|PHV 2792184695|실행 1|시간 1.37초|CPU 1.36|IO대기 0.00|버퍼 698686|디스크 0|행 617708|DELETE GT_SCP0031_FNL
+VQ|C0P|줄 229|8xzr2c2jufqf6 #6|PHV 1590143078|실행 1|시간 0.26초|CPU 0.26|IO대기 0.00|버퍼 12866|디스크 0|행 191|INSERT INTO GT_SCP0031_RANK ( CELL_ITEM_
+VQ|C0P|줄 394|306618b224drz #6|PHV 1118090906|실행 1|시간 2.00초|CPU 2.00|IO대기 0.00|버퍼 112367|디스크 0|행 615524|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|C0P|줄 1133|2s2unkb9kzz79 #9|PHV 3035047121|실행 1|시간 0.17초|CPU 0.17|IO대기 0.00|버퍼 28234|디스크 0|행 2184|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|C0P|줄 1805|gqv3h2q0nqdh6 #14|PHV 3458422854|실행 1|시간 0.77초|CPU 0.76|IO대기 0.00|버퍼 14890|디스크 0|행 0|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|C0P|0.05초 넘는 문장 합계|4.56초
+VQ|C0P|시간 구성|DB CPU|3.00초
+VQ|C0P|시간 구성|DB time|3.00초
+VQ|C0P|시간 구성|PL/SQL execution elapsed time|0.00초
+VQ|C0P|시간 구성|hard parse elapsed time|0.47초
+VQ|C0P|시간 구성|parse time elapsed|0.47초
+VQ|C0P|시간 구성|sql execute elapsed time|3.00초
+VQ|C0P|세션 통계|cell flash cache read hits|0
+VQ|C0P|세션 통계|parse count (hard)|9
+VQ|C0P|세션 통계|physical read total IO requests|0
+VQ|C0P|세션 통계|physical reads|0
+VQ|C0P|세션 통계|physical reads cache|0
+VQ|C0P|세션 통계|physical reads direct|0
+VQ|C0P|세션 통계|physical reads direct temporary tablespace|0
+VQ|C0P|세션 통계|redo size|0
+VQ|C0P|세션 통계|session logical reads|869489
+VQ|C0P|세션 통계|sorts (disk)|0
+VQ|C0P|세션 통계|undo change vector size|209743316
+VQ|C0P|세션 통계|workarea executions - multipass|0
+VQ|C0P|세션 통계|workarea executions - onepass|0
+VQ|C0F|결과 받기 단계|4.26초|1697행|합계 8.84초|19:12:37
+VQ|C0F|줄 1805|gqv3h2q0nqdh6 #14|PHV 1456606088|실행 0|시간 4.24초|CPU 4.24|IO대기 0.00|버퍼 188674|디스크 0|행 1697|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|C0F|0.05초 넘는 문장 합계|4.24초
+VQ|C0F|시간 구성|DB CPU|6.00초
+VQ|C0F|시간 구성|DB time|6.01초
+VQ|C0F|시간 구성|PL/SQL execution elapsed time|0.00초
+VQ|C0F|시간 구성|hard parse elapsed time|0.00초
+VQ|C0F|시간 구성|parse time elapsed|0.00초
+VQ|C0F|시간 구성|sql execute elapsed time|6.01초
+VQ|C0F|세션 통계|cell flash cache read hits|0
+VQ|C0F|세션 통계|parse count (hard)|0
+VQ|C0F|세션 통계|physical read total IO requests|0
+VQ|C0F|세션 통계|physical reads|0
+VQ|C0F|세션 통계|physical reads cache|0
+VQ|C0F|세션 통계|physical reads direct|0
+VQ|C0F|세션 통계|physical reads direct temporary tablespace|0
+VQ|C0F|세션 통계|redo size|0
+VQ|C0F|세션 통계|session logical reads|188674
+VQ|C0F|세션 통계|sorts (disk)|0
+VQ|C0F|세션 통계|undo change vector size|0
+VQ|C0F|세션 통계|workarea executions - multipass|0
+VQ|C0F|세션 통계|workarea executions - onepass|0
+VQ|C1|결과 문장|gqv3h2q0nqdh6 #14
+VQ|C1|줄 0|위 |SELECT STATEMENT |-|시작 1|추정 |실제 1697|누적 4.55초|버퍼 202688|디스크 0|임시 0MB
+VQ|C1|줄 332|위 0|TEMP TABLE TRANSFORMATION |-|시작 1|추정 |실제 1697|누적 4.55초|버퍼 202688|디스크 0|임시 0MB
+VQ|C1|줄 338|위 332|SORT ORDER BY|-|시작 1|추정 1|실제 1697|누적 4.24초|버퍼 188674|디스크 0|임시 0MB
+VQ|C1|줄 339|위 338|NESTED LOOPS OUTER|-|시작 1|추정 1|실제 1697|누적 4.17초|버퍼 167566|디스크 0|임시 0MB
+VQ|C1|줄 340|위 339|HASH JOIN OUTER|-|시작 1|추정 1|실제 1697|누적 4.17초|버퍼 165566|디스크 0|임시 0MB
+VQ|C1|줄 341|위 340|HASH JOIN OUTER|-|시작 1|추정 1|실제 1697|누적 3.97초|버퍼 160957|디스크 0|임시 0MB
+VQ|C1|줄 342|위 341|JOIN FILTER CREATE|:BF0000|시작 1|추정 1|실제 1697|누적 3.31초|버퍼 54850|디스크 0|임시 0MB
+VQ|C1|줄 343|위 342|HASH JOIN OUTER|-|시작 1|추정 1|실제 1697|누적 3.31초|버퍼 54850|디스크 0|임시 0MB
+VQ|C1|줄 344|위 343|JOIN FILTER CREATE|:BF0001|시작 1|추정 1|실제 1697|누적 3.26초|버퍼 50241|디스크 0|임시 0MB
+VQ|C1|줄 345|위 344|NESTED LOOPS OUTER|-|시작 1|추정 1|실제 1697|누적 3.26초|버퍼 50241|디스크 0|임시 0MB
+VQ|C1|줄 346|위 345|NESTED LOOPS OUTER|-|시작 1|추정 1|실제 1697|누적 3.26초|버퍼 48007|디스크 0|임시 0MB
+VQ|C1|줄 347|위 346|HASH JOIN OUTER|-|시작 1|추정 1|실제 1697|누적 3.26초|버퍼 42089|디스크 0|임시 0MB
+VQ|C1|줄 348|위 347|NESTED LOOPS OUTER|-|시작 1|추정 1|실제 1697|누적 3.24초|버퍼 42086|디스크 0|임시 0MB
+VQ|C1|줄 349|위 348|STATISTICS COLLECTOR |-|시작 1|추정 |실제 1697|누적 3.24초|버퍼 42086|디스크 0|임시 0MB
+VQ|C1|줄 350|위 349|HASH JOIN |-|시작 1|추정 1|실제 1697|누적 3.24초|버퍼 42086|디스크 0|임시 0MB
+VQ|C1|줄 351|위 350|VIEW |-|시작 1|추정 1|실제 1697|누적 3.23초|버퍼 42086|디스크 0|임시 0MB
+VQ|C1|줄 352|위 351|TRANSPOSE |-|시작 1|추정 |실제 1697|누적 3.23초|버퍼 42086|디스크 0|임시 0MB
+VQ|C1|줄 353|위 352|SORT GROUP BY PIVOT|-|시작 1|추정 1|실제 743286|누적 3.16초|버퍼 42086|디스크 0|임시 0MB
+VQ|C1|줄 354|위 353|HASH JOIN |-|시작 1|추정 1|실제 743286|누적 2.04초|버퍼 42086|디스크 0|임시 0MB
+VQ|C1|줄 357|위 354|VIEW |-|시작 1|추정 4498544|실제 743286|누적 1.29초|버퍼 42086|디스크 0|임시 0MB
+VQ|C1|줄 358|위 357|UNION-ALL |-|시작 1|추정 4498544|실제 743286|누적 1.22초|버퍼 42086|디스크 0|임시 0MB
+VQ|C1|줄 392|위 341|VIEW |SCM_MST_FINAL_ITEM_V|시작 1|추정 20293|실제 273|누적 .64초|버퍼 106107|디스크 0|임시 0MB
+VQ|C1|줄 393|위 392|HASH UNIQUE|-|시작 1|추정 20293|실제 273|누적 .64초|버퍼 106107|디스크 0|임시 0MB
+VQ|C1|줄 394|위 393|JOIN FILTER USE|:BF0000|시작 1|추정 20293|실제 278|누적 .64초|버퍼 106107|디스크 0|임시 0MB
+VQ|C1|줄 395|위 394|UNION-ALL |-|시작 1|추정 20293|실제 26831|누적 .64초|버퍼 106107|디스크 0|임시 0MB
+VQ|C1|줄 360|위 358|HASH GROUP BY|-|시작 1|추정 2258579|실제 103517|누적 .5초|버퍼 14036|디스크 0|임시 0MB
+VQ|C1|줄 556|위 395|FILTER |-|시작 1|추정 |실제 17076|누적 .46초|버퍼 82324|디스크 0|임시 0MB
+VQ|C1|줄 557|위 556|VIEW |SCM_MST_FINAL_ITEM_ORIGIN_DIV_V|시작 1|추정 2917|실제 17076|누적 .46초|버퍼 82324|디스크 0|임시 0MB
+VQ|C1|줄 558|위 557|HASH UNIQUE|-|시작 1|추정 2917|실제 17076|누적 .46초|버퍼 82324|디스크 0|임시 0MB
+VQ|C1|줄 559|위 558|UNION-ALL |-|시작 1|추정 2917|실제 23618|누적 .45초|버퍼 82324|디스크 0|임시 0MB
+VQ|D1|GT_SCP0031_FNL|617708행
+VQ|END|2026-12-17 19:12:41

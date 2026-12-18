@@ -28,6 +28,11 @@
       "at": "2026-12-12 23:22:20",
       "by": "VMO",
       "what": "앞 차례 20261209073902_INC 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    },
+    {
+      "at": "2026-12-17T22:41:06+09:00",
+      "by": "VMO",
+      "what": "이 안과 같다고 적은 안(출처 incident). 새 안 대신 이 안에 붙임: U3 반영 줄(applyQueue)이 앞 차례 대기 안을 시작할 수 있는 일로 셈(20261204192319_INC 와 같음) · 근거 orch-selfcheck.js:2313 depWait 는 autoApplyNext 에만 있음. orch-selfcheck.js:2254-2267 applyQueue 는 park, blockedBy, batchWait 만 봄. orch-usercheck.js:402 readyApply = q.ready. 20261213133424_SELF, 20261213125530_SELF waitNote '앞 차례 대기: 20261213133422_SELF(다시 세운 20261217172147_SELF)'. 22:10:56 다시 로드 뒤 반영  · 사건 20261217_223914_R12_ALL"
     }
   ],
   "recurSig": {

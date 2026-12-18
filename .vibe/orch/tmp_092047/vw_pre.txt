@@ -1,0 +1,15 @@
+PASS ① 실행 사건 2곳에 win 
+PASS ① 체인 사건(chain.*, step.*)에 win 
+PASS ② 상황에 win 전달(AI Agent, 명령), 없으면 빈 값 {"c1":{"screen":"","wb":1,"win":"vma","title":"","label":"VMA 시험","source":"prompt","pid":990001,"sec":0,"t0":1797466248833},"c2":{"screen":"SSP0046","wb":2,"win":"","title":"","label":"VMU 시험","source":"prompt","pid":990002,"sec":0,"t0":1797466248833},"p1":{"label":"VMA 명령","screen":"","wb":1,"win":"vma","title":"","pid":990003,"sec":0,"t0":1797466248833,"log":"","dead":true}}
+PASS ③ VMO 표기 = VMA, VMU#n, VMO 
+PASS ③ 표기 부르는 곳 전부 win 함께 넘김 
+PASS ④ 시작 사건 title, 제목 바뀜(vma.title) = 같은 창 항목만 갱신해 상황에 넘김 {"screen":"","wb":5,"win":"vma","title":"VMA - 마지막 세션 프롬프트 조회","label":"제목 시험","source":"prompt","pid":990005,"sec":0,"t0":1797466248833}
+PASS ④ workbench 시작 사건 2곳에 title, 제목 정할 때 vma.title 사건 
+PASS ④ VMO 카드 = VMA 는 굵은 첫 줄에 VMA - 제목, 옆에 프롬프트 요약(AI Agent, 명령) 
+PASS ⑤ 실행 중 표 화면 칸 = VMA - 제목(접두어 겹침 없음), 제목 없음, 화면 ID 우선, VMU 는 빈 값 ["VMA - 세션 조회","VMA - 세션 조회","VMA - 제목 없음","VMA - 제목 없음","SSP0046","","VMA - untitled"]
+PASS ⑤ AI Agent 행, 프로세스 행 2곳에서 씀 
+PASS ⑥ 상황 chains 에 win 전달(VMA 체인 vma, win 없는 체인 빈 값) {"k1":"vma","k2":""}
+PASS ⑦ 상황 chains[].win, title = 넣은 값 {"win":"vma","title":"VMA - 체인 제목"}
+PASS ⑦ vma.title = 같은 창 체인 제목만 갱신 {"k4":"VMA - 바뀐 제목","k5":""}
+PASS ⑦ workbench 체인 사건에 title, VMO 체인 카드와 표에 VMA 제목 
+ALL PASS

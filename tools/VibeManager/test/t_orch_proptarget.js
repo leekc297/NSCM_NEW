@@ -28,11 +28,19 @@ try {
   chk('② newFiles 없이 오타 경로 = retarget', r2.ok === false && r2.kind === 'retarget' && /대상 파일 없음/.test(r2.why), r2);
   chk('② 다른 파일만 newFiles 에 있음 = retarget', pf({ targets: [V + 'orch-agnet.js'], newFiles: [V + 'zz.js'] }).kind === 'retarget');
 
+  const L4X = '.vibe/logs/z.log';
   // ③ 20261126223020_SELF_2 (deletes 칸 없는 옛 안)
   const T3 = ['nscm-be/logs/nscm.20261114.log.bak_20261123_self1121', 'nscm-be/logs/nscm.20261114.log.bak_20261123_self1129', 'nscm-be/logs/nscm.20261115.log.bak_20261123_self1121', 'nscm-be/logs/nscm.20261115.log.bak_20261123_self1129', '.vibe/orch/snap/prop_20261122230716_SELF_2'];
   const P3 = { title: 'BE 로그 백업 사본 4개 삭제(nscm-be/logs *.log.bak_20261123_self*, 54.9GB)와 스냅샷 사본 폴더 삭제', targets: T3 };
   chk('③ 20261126223020_SELF_2 제목, 대상 5개 = deleteNoCopy 5개', sc.deleteNoCopy(P3).length === 5 && im.isDeleteProposal(P3) === true, sc.deleteNoCopy(P3).length);
-  chk('③ deletes: [] = 칸 없음과 같음(종전 판정 5개)', sc.deleteNoCopy(Object.assign({ deletes: [] }, P3)).length === 5);
+  chk('③ deletes: [] = 지우는 안 아님(개선안 20261218041956_INC, 사본 생략 0개)', sc.deleteNoCopy(Object.assign({ deletes: [] }, P3)).length === 0 && pt.isDelete(Object.assign({ deletes: [] }, P3)) === false);
+  // 개선안 20261218041956_INC: 제목의 부정 문구('인덱스 삭제 금지')는 지우는 안 근거가 아님. 실제 안 20261217065010_SELF 제목 재현
+  const T10 = { title: '사용자 지시 R602 같은 문제: tools/VibeManager/run-rule.js:18 모든 AI 호출 앞 문구에 속도 개선 순서(구간별 실측 먼저, 로컬 먼저 → 클라우드, 2회 미감소면 멈춤, 인덱스 삭제 금지)가 없음.', targets: [V + 'run-rule.js', V + 'test/t_longsess.js'] };
+  chk('⑧ 20261217065010_SELF 제목 + run-rule.js 대상 = 지우는 안 아님', pt.isDelete(T10) === false, pt.isDelete(T10));
+  chk('⑧ deletes: [] + 제목 x.js 파일 삭제 = 아님', pt.isDelete({ title: 'x.js 파일 삭제', targets: [V + 'x.js'], deletes: [] }) === false);
+  chk('⑧ deletes 칸 없음 + 제목 x.js 파일 삭제 = 지우는 안(종전 유지)', pt.isDelete({ title: 'x.js 파일 삭제', targets: [V + 'x.js'] }) === true);
+  chk('⑧ fields({deletes: []}) 결과에 deletes 칸 있음, 칸 없는 입력은 칸 없음', JSON.stringify(pt.fields({ targets: [V + 'a.js'], deletes: [] }, root)) === '{"deletes":[]}' && !('deletes' in pt.fields({ targets: [V + 'a.js'] }, root)), pt.fields({ targets: [V + 'a.js'], deletes: [] }, root));
+  chk('⑧ deletesAll: 빈 deletes 칸 = 거짓, 부정 문구 제목(로그 파일 삭제 금지) = 거짓', pt.deletesAll({ title: '로그 파일 삭제', targets: [L4X], deletes: [] }) === false && pt.deletesAll({ title: '로그 파일 삭제 금지 표시', targets: [L4X] }) === false && pt.deletesAll({ title: '로그 파일 삭제', targets: [L4X] }) === true);
   chk('③ 삭제 낱말 없는 제목 + deletes 5개 = deleteNoCopy 5개', sc.deleteNoCopy({ title: '사본 정리', targets: T3, deletes: T3 }).length === 5);
 
   // ④
@@ -63,7 +71,7 @@ try {
   chk('⑦ 저장소 밖 새 파일 newFiles 칸 = 없음 아님', pt.missing({ targets: [abN], newFiles: [abN] }, root).length === 0, pt.missing({ targets: [abN], newFiles: [abN] }, root));
   chk('⑦ 저장소 밖 표시 없는 없는 파일 = 없음, 있는 파일 = 통과', pt.missing({ targets: [abN] }, root).length === 1 && pt.missing({ targets: [abE] }, root).length === 0, pt.missing({ targets: [abN, abE] }, root));
   const b5 = im.add({ title: '칸 없는 안', evidence: 'x', targets: [V + 'a.js'], newFiles: [], deletes: [], sig: 'ptgt-none' }, 'review'); const q5 = im.get(b5.id);
-  chk('⑤ 빈 배열 = 칸을 두지 않음', !('deletes' in q5) && !('newFiles' in q5));
+  chk('⑤ 빈 배열: newFiles 는 칸을 두지 않음, deletes 는 빈 칸 저장(개선안 20261218041956_INC)', Array.isArray(q5.deletes) && q5.deletes.length === 0 && !('newFiles' in q5), q5);
 
   // ⑥
   const S6 = '.claude/settings.json(hook 등록, 승인)'; const e6 = sc.autoEligible({ impact: 'fix', title: 'hook', targets: [S6] });
@@ -78,6 +86,9 @@ try {
   const src = n => fs.readFileSync(path.join(dir, `${n}.js`), 'utf8'); const cnt = n => src(n).split('"newFiles": [], "deletes": []').length - 1; const FORMS = { 'orch-improve': 1, 'orch-selfcheck': 2, 'orch-checkerscan': 1, 'orch-consult': 1, 'orch-ladder': 1, 'orch-sessionwork': 1, 'orch-vision': 1 };
   chk('결과 JSON 양식 8곳에 newFiles, deletes 와 뜻 1줄', Object.entries(FORMS).every(([n, k]) => cnt(n) === k && /FIELDS_RULE/.test(src(n))), Object.keys(FORMS).map(n => cnt(n)));
   chk('진단 지시문에 칸 뜻', sc.repairPrompt('x').includes(pt.FIELDS_RULE));
+  // 개선안 20261218042811_SELF: 뜻 1줄에 지우는 안은 deletes 에 경로 필수 문구, 판정은 그대로(빈 배열 = 지우는 안 아님)
+  chk('⑨ 뜻 1줄에 지우는 안 deletes 경로 필수 문구', /지우는 안은 deletes 에 지울 경로를 적어야 삭제로 판정함/.test(pt.FIELDS_RULE), pt.FIELDS_RULE);
+  chk('⑨ 문구대로 deletes:[] + 삭제 제목 = 지우는 안 아님', pt.isDelete({ title: '로그 파일 삭제', targets: ['.vibe/logs/a.log'], deletes: [] }) === false);
 } catch (e) { chk('예외 없음', false, e && e.stack); }
 try { sc.dispose(); } catch { /* 없음 */ } try { im.dispose(); } catch { /* 없음 */ }
 try { fs.rmSync(root, { recursive: true, force: true }); } catch { /* 없음 */ }

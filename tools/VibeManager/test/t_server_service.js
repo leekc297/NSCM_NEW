@@ -53,7 +53,7 @@ const load = () => { for (const k of Object.keys(require.cache)) if (/server-ser
   { // 2026-12-12 개선안 20261204105007_SELF: BE, FE 포트 = 팩 계약 값. 팩 포트가 다른 루트 → 그 포트, 포트 값이 없는 루트로 바꾸면 기본값 8080, 5173
     const bp = await freePort(); let fp = await freePort(); while (fp === bp) fp = await freePort();
     const mk = (name, b, f) => { const r2 = path.join(root, name); for (const [ax, dirName, v] of [['tobeBe', 'tobe-be', b], ['tobeFe', 'tobe-fe', f]]) { const d = path.join(r2, 'tools', 'packs', dirName, 'tpack'); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'contract.js'), `module.exports={${ax}:{port(){return ${v};}}};`); }
-      fs.writeFileSync(path.join(r2, 'project.json'), JSON.stringify({ packs: { tobeBe: 'tpack', tobeFe: 'tpack' } })); return { root: r2, vibeDir: path.join(r2, '.vibe') }; };
+      fs.mkdirSync(path.join(r2, 'vibe'), { recursive: true }); fs.writeFileSync(path.join(r2, 'vibe', 'project.json'), JSON.stringify({ packs: { tobeBe: 'tpack', tobeFe: 'tpack' } })); return { root: r2, vibeDir: path.join(r2, '.vibe') }; };
     const list = () => svc.stateList().filter(x => x.label === 'BE' || x.label === 'FE').map(x => `${x.label} ${x.port}`).join(', ');
     svc.init(p); await svc.pollOnce(); const old = svc.pollOnce(); svc.dispose(false);   // 예전 포트 측정이 진행 중일 때 프로젝트를 바꿈
     svc.init(mk('prjA', bp, fp)); await old; await svc.pollOnce();

@@ -23,12 +23,7 @@ import {
 } from '../production-plan-line.constants';
 import type { MainRow } from '../production-plan-line.types';
 import { buildFixedColumns, buildPivotColumns } from '../utils/productionPlanLineColumns';
-import {
-  distributeWeeklyToDaily,
-  isoWeek,
-  sumValues,
-  toNum,
-} from '../utils/productionPlanLineDerive';
+import { toNum } from '../utils/productionPlanLineDerive';
 import {
   type DrilldownState,
   EMPTY_DRILLDOWN,
@@ -43,6 +38,11 @@ import {
   pivotKind,
   type VisibilityContext,
 } from '../utils/productionPlanLineEditLock';
+import {
+  buildRowPivotIndex,
+  type PivotRow,
+  recomputePivotCell,
+} from '../utils/productionPlanLinePivotAgg';
 
 interface Props {
   rows: MainRow[];
@@ -114,24 +114,9 @@ class ProductionPlanLineMergeManager extends CustomMergeManager {
   }
 }
 
-// 같은 주(ISO)의 하위 D_ 키 (design 03 §3 #8 — W_ → D_ 분배 대상).
-//   W_ tag 는 BASIS_YYYYMM + ISO_WEEK(design 03 §2.1). **그 달(BASIS_YYYYMM) + ISO주차**로 D_ 를 매칭한다.
-//   주의: partial week(월 경계 주)는 DB 가 달별로 W_YYYYMM+WW 를 쪼개 주므로(예: W44=W_20261044(10월분)·
-//   W_20261144(11월분)), 연도만 보면 양쪽 달 일자가 섞여 그 달 포션 합계가 틀린다 → 월(slice(0,6))까지 매칭.
-const dailyKeysOfWeek = (rowKeys: string[], weekBinding: string): string[] => {
-  const tag = pivotTag(weekBinding);
-  const ym = tag.slice(0, 6); // BASIS_YYYYMM — partial week 는 그 달 포션만
-  const weekNum = Number(tag.slice(6)) || Number(tag.slice(4, 6));
-  return rowKeys.filter(k => {
-    if (pivotKind(k) !== 'D') return false;
-    const d = pivotTag(k);
-    return d.slice(0, 6) === ym && isoWeek(d) === weekNum;
-  });
-};
-
-// 같은 월의 하위 D_ 키 (design 03 §2.4 CalculateSum M_ 재집계).
-const dailyKeysOfMonth = (rowKeys: string[], ym: string): string[] =>
-  rowKeys.filter(k => pivotKind(k) === 'D' && pivotTag(k).slice(0, 6) === ym);
+// 일↔주↔월 재집계 색인·산식은 productionPlanLinePivotAgg(buildRowPivotIndex / recomputePivotCell)로
+//   분리했다 — 셀마다 rowKeys 재스캔하던 비용을 행당 색인 1회로 줄여 대량 붙여넣기를 수용한다
+//   (결과는 기존 per-cell 로직과 동일 — productionPlanLinePivotAgg.test.ts 등가성 검증).
 
 // AS-IS GSCM.SCP.Analysis.UIL SCP0013 spdMain — 27 고정 + D_/W_/M_ 동적 pivot(3단 헤더).
 //   설계: design 03. 편집은 PROD_PLAN_AMEND 행의 bucket 편집 kind 셀만(productionPlanLineEditLock).
@@ -291,75 +276,76 @@ export const ProductionPlanLineGrid = ({
     g.pastingCell.addHandler(beginningEditHandler);
 
     // pivot Auto-Sync (design 03 §3 #7~#9) — D_ 편집 시 상위 W_·M_ 재집계. W_ 편집 시 하위 D_ 를 균등분배
-    //   하고 M_ 를 재집계한다(TO-BE 상시 chkAll='Y' → AS-IS CalculateDailyQty 분배 — 아래 kind==='W' 주석).
+    //   하고 M_ 를 재집계한다(TO-BE 상시 chkAll='Y' → AS-IS CalculateDailyQty 분배). 산식·색인은
+    //   productionPlanLinePivotAgg(recomputePivotCell) 로 분리했다(결과 동일, 등가성 테스트로 검증).
     //   LINE_TOTAL% measure 는 평균이라 재분배 제외(단순 표시).
-    const cellEditEndedHandler = (sender: FlexGridType, e: { row: number; col: number }) => {
-      const binding = sender.columns[e.col]?.binding ?? '';
-      const row = sender.rows[e.row]?.dataItem as Record<string, unknown> | undefined;
-      if (!row) return;
-      const kind = pivotKind(binding);
-      if (kind === null || kind === 'B') return;
-      if (s(row.MEASURE).startsWith(LINE_TOTAL_MEASURE_PREFIX)) return; // % measure 는 재분배 안 함
-
+    const makeSetCell = (row: PivotRow) => {
       const tracker = editTrackerRef.current;
-      const setCell = (key: string, value: number) => {
+      return (key: string, value: number) => {
         const prev = row[key];
         tracker?.storeChange(row as never, key, prev as never, value as never);
         row[key] = value;
       };
-      const rowKeys = Object.keys(row);
+    };
+    const shouldRecompute = (row: PivotRow, binding: string): boolean => {
+      const kind = pivotKind(binding);
+      if (kind === null || kind === 'B') return false;
+      if (s(row.MEASURE).startsWith(LINE_TOTAL_MEASURE_PREFIX)) return false; // % measure 는 재분배 안 함
+      return true;
+    };
 
-      if (kind === 'W') {
-        // AS-IS: 주SUM(W_) 편집 시 하위 일(D_) 를 균등분배한다(CalculateDailyQty cs:1558~1650).
-        //   게이트 `bucket==Daily || chkAll`(SpdMain_Changed cs:3818~3826) — TO-BE 는 조회가 상시
-        //   chkAll='Y'(전체보기 고정, store L220~223)라 항상 분배한다(사용자 확정 2026-11-19 "AS-IS ALL
-        //   체크 상태와 동일"). 분배식: W/일수 균등, 나머지 마지막 날 가산(distributeWeeklyToDaily =
-        //   AS-IS nWeek/nDayCnt + nDivDayMod). 음수면 분배하지 않고 W_ 를 현재 일합계로 원복(cs:1627~1634).
-        //   분배된 D_ 변경으로 저장 시 SP 가 DAILY 로 판정해 그 값을 저장 → AS-IS 클라 분배 저장과 동일.
-        //   정정 경위: 2026-11-18 에 저 게이트를 "정상 Weekly 에선 분배 안 함"으로 오독해 분배를 제거했으나,
-        //   TO-BE 상시 chkAll='Y' 라 게이트 항상 참 → 분배가 맞다(테스터 재확인).
-        const weekTotal = toNum(row[binding]) ?? 0; // AS-IS Int64.Parse 실패 시 nWeek=0 (cs:1573~1581)
-        // 날짜(yyyymmdd) 오름차순 정렬 — AS-IS 는 D_ 를 컬럼(=날짜) 순으로 돌며 **마지막 날(그 주 최종일=일요일)**
-        //   에 나머지를 가산한다(cs:1621~1650). rowKeys(객체 키) 순서는 시간순 보장이 없어(예: 나머지가 금요일에
-        //   붙던 결함, 테스터 2026-11-19) 반드시 날짜로 정렬해 마지막 원소를 그 주 최종일로 맞춘다.
-        const dayKeys = dailyKeysOfWeek(rowKeys, binding).sort((a, b) =>
-          pivotTag(a) < pivotTag(b) ? -1 : pivotTag(a) > pivotTag(b) ? 1 : 0
-        );
-        if (dayKeys.length > 0) {
-          if (weekTotal < 0) {
-            // 음수 입력 → 분배하지 않고 W_ 를 현재 일합계로 되돌린다(AS-IS SetValue(nRow,nCol,nDaySum)).
-            setCell(binding, sumValues(dayKeys.map(k => row[k])));
-          } else {
-            const dist = distributeWeeklyToDaily(weekTotal, dayKeys.length);
-            dayKeys.forEach((k, i) => setCell(k, dist[i]));
-          }
-        }
-        const ym = pivotTag(binding).slice(0, 6);
-        const monthKey = rowKeys.find(k => pivotKind(k) === 'M' && pivotTag(k).slice(0, 6) === ym);
-        if (monthKey) {
-          const weekKeysOfMonth = rowKeys.filter(
-            k => pivotKind(k) === 'W' && pivotTag(k).slice(0, 6) === ym
-          );
-          setCell(monthKey, sumValues(weekKeysOfMonth.map(k => row[k])));
-        }
-      } else if (kind === 'D') {
-        // 상위 W_·M_ 재집계 (design 03 §2.4 CalculateSum).
-        const dTag = pivotTag(binding);
-        const ym = dTag.slice(0, 6);
-        const weekNum = isoWeek(dTag);
-        // partial week: 편집한 D_ 와 **같은 달(ym)** 의 W_ 컬럼만 잡는다(연도만 보면 월경계 주에서 다른 달 W_ 를
-        //   먼저 잡아 엉뚱한 달 주SUM 을 갱신한다). ym = dTag.slice(0,6).
-        const weekKey = rowKeys.find(
-          k => pivotKind(k) === 'W' && pivotTag(k).slice(0, 6) === ym && (Number(pivotTag(k).slice(6)) || Number(pivotTag(k).slice(4, 6))) === weekNum
-        );
-        if (weekKey) setCell(weekKey, sumValues(dailyKeysOfWeek(rowKeys, weekKey).map(k => row[k])));
-        const monthKey = rowKeys.find(k => pivotKind(k) === 'M' && pivotTag(k).slice(0, 6) === ym);
-        if (monthKey) setCell(monthKey, sumValues(dailyKeysOfMonth(rowKeys, ym).map(k => row[k])));
-      }
+    // 단일 셀 편집(타이핑 후 확정) — 그 행 색인 1회 빌드 후 재집계.
+    const cellEditEndedHandler = (sender: FlexGridType, e: { row: number; col: number }) => {
+      const binding = sender.columns[e.col]?.binding ?? '';
+      const row = sender.rows[e.row]?.dataItem as PivotRow | undefined;
+      if (!row || !shouldRecompute(row, binding)) return;
+      recomputePivotCell(row, binding, buildRowPivotIndex(row), makeSetCell(row));
       sender.invalidate();
     };
     g.cellEditEnded.addHandler(cellEditEndedHandler);
-    g.pastedCell.addHandler(cellEditEndedHandler);
+
+    // 대량 붙여넣기 — 셀마다 재집계하면 "셀 수 × 컬럼 수" 로 초선형이라 15만 셀에서 수십 초 블로킹(무반응).
+    //   그래서 붙여넣기 중에는 셀을 '수집'만 하고(raw 값·순서 보존), 전체 종료(grid.pasted) 시 **행마다 색인
+    //   1회**로 수집 셀을 원래 순서대로 재생한다. 셀마다 'raw 재설정 → 재집계' 를 같은 순서로 재생하므로
+    //   결과는 셀마다 재집계와 완전히 동일하다(wijmo 가 셀값 set → pastedCell 을 반복하던 흐름과 등가).
+    const pasteBuffer: { row: PivotRow; binding: string; raw: unknown }[] = [];
+    const pasteCollector = (sender: FlexGridType, e: { row: number; col: number }) => {
+      const binding = sender.columns[e.col]?.binding ?? '';
+      const row = sender.rows[e.row]?.dataItem as PivotRow | undefined;
+      if (!row || !binding) return;
+      pasteBuffer.push({ row, binding, raw: row[binding] }); // raw = 공용 핸들러(0 채움·음수 클램프) 적용 후 값
+    };
+    const pasteFlush = (sender: FlexGridType) => {
+      if (pasteBuffer.length === 0) return;
+      const byRow = new Map<PivotRow, { binding: string; raw: unknown }[]>();
+      for (const { row, binding, raw } of pasteBuffer) {
+        const arr = byRow.get(row);
+        if (arr) arr.push({ binding, raw });
+        else byRow.set(row, [{ binding, raw }]);
+      }
+      pasteBuffer.length = 0;
+      const tracker = editTrackerRef.current;
+      // deferUpdate 로 감싸 EditTracker.storeChange 가 셀마다 부르는 grid.invalidate() 를 1회로 coalesce.
+      sender.deferUpdate(() => {
+        for (const [row, cells] of byRow) {
+          if (s(row.MEASURE).startsWith(LINE_TOTAL_MEASURE_PREFIX)) continue; // % measure 행 재집계 제외
+          const index = buildRowPivotIndex(row); // 행당 1회
+          const setCell = makeSetCell(row);
+          for (const { binding, raw } of cells) {
+            // wijmo 가 셀마다 '셀값 set → pastedCell(EditTracker 기록)' 하던 흐름을 같은 순서로 재현한다.
+            //   EditTracker 는 '붙여넣기 직전 셀값'을 원본 후보로 포착하므로(cellChanging), 여기서도 raw 대입
+            //   **직전** 값(prev)을 넘긴다 — 앞선 파생 재집계로 엔트리가 삭제됐어도(파생값===원본일 때만 삭제)
+            //   그 prev(=원본)로 재기록돼 dirty 판정이 현재와 동일해진다(raw===원본 해제 / 다르면 M 유지).
+            const prev = row[binding];
+            row[binding] = raw; // 파생셀에 덮인 자기 raw 값 복원 → 순서 보존
+            tracker?.storeChange(row as never, binding, prev as never, raw as never);
+            if (shouldRecompute(row, binding)) recomputePivotCell(row, binding, index, setCell);
+          }
+        }
+      });
+    };
+    g.pastedCell.addHandler(pasteCollector);
+    g.pasted.addHandler(pasteFlush);
 
     // 주말 헤더 색(design 03 §2.2 — 토 Blue / 일 Red) + LINE_TOTAL% measure 행 소수 2자리(design 03 §1 #6/#7).
     const formatHandler = (_sender: FlexGridType, ev: FormatItemEventArgs) => {
@@ -476,7 +462,8 @@ export const ProductionPlanLineGrid = ({
         g.beginningEdit?.removeHandler(beginningEditHandler);
         g.pastingCell?.removeHandler(beginningEditHandler);
         g.cellEditEnded?.removeHandler(cellEditEndedHandler);
-        g.pastedCell?.removeHandler(cellEditEndedHandler);
+        g.pastedCell?.removeHandler(pasteCollector);
+        g.pasted?.removeHandler(pasteFlush);
         g.formatItem?.removeHandler(formatHandler);
         g.hostElement?.removeEventListener('dblclick', dblClickHandler);
       } catch {

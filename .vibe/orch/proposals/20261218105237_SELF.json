@@ -1,0 +1,37 @@
+{
+  "id": "20261218105237_SELF",
+  "at": "2026-12-18T10:52:37+09:00",
+  "ms": 1797558757391,
+  "source": "self",
+  "status": "pending",
+  "sig": "role 탭 시간 초과 보류 블록 그림 시험 추가",
+  "title": "Role 탭 시간 초과 보류 블록 그림 시험 추가",
+  "evidence": "tools/VibeManager/orchestra.js roleToHold 추가(개선안 20261216122404_SELF), 그리는 결과를 보는 시험 없음",
+  "targets": [
+    "tools/VibeManager/test/t_orch_roles.js"
+  ],
+  "before_after": "timeoutHold 1건인 역할 자료로 roleToHold 결과에 '시간 초과 보류 1건'과 data-rx=\"retry\" 가 있는지 확인하는 항목 추가",
+  "verify": "node tools/VibeManager/test/t_orch_roles.js · 반영 전 미측정 · 기대 = 새 항목 PASS",
+  "rollback": "추가한 시험 항목 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "doneProbe": [
+    {
+      "file": "tools/VibeManager/test/t_orch_roles.js",
+      "has": "roleToHold"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216122404_SELF",
+  "kind": "detector",
+  "changeKind": "propagate",
+  "autoWaitMs": 1797560316364,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

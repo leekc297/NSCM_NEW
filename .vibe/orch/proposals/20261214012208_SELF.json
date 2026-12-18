@@ -3,7 +3,7 @@
   "at": "2026-12-14T01:22:08+09:00",
   "ms": 1797178928935,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "vmo 웹뷰가 그린 긴 대화 안내 건수를 보고해 un 판정을 송신에서 표시까지 넓힘",
   "title": "VMO 웹뷰가 그린 긴 대화 안내 건수를 보고해 U86 판정을 송신에서 표시까지 넓힘",
   "evidence": "orchestra.js paintLong 은 bLong 칸을 그리고 보고를 보내지 않음. U86 은 noteWv out longSess(송신)까지만 봄. PULSE 모드는 bLong 대신 jvAsk 팝업으로 보임(orchestra.js:708 주석)",
@@ -76,7 +76,104 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T03:32:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T03:32:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10435, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 03:29:42), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self0332"
+    },
+    {
+      "at": "2026-12-17T03:33:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T03:36:57+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 시험 실패: S2 t_orbit_ask.js 실패: exit 1 · PASS 34 · FAIL 1 · FAIL paintLong, paintNeed 끝과 빈 목록 때 jvAsk 부름  / SOME FAIL. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-17T03:39:45+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orbit_ask.js 1.3초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-17T03:39:47+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 59개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-17T03:39:47+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_orbit_ask.js 실패: exit 1 · PASS 34 · FAIL 1 · FAIL paintLong, paintNeed 끝과 빈 목록 때 jvAsk 부름  / SOME FAIL · AI 편집만 되돌림(대상 파일 59개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-17T03-33-38_20261214012208SELF_claude_orch.log",
+      "sec": 174,
+      "costUsd": 1.348235,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_model_list.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T03:48:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T03:48:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10451, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 03:48:09), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self0348"
+    },
+    {
+      "at": "2026-12-17T03:49:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T03:49:13+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 쓰지 않음: 대상 파일이 보관 뒤 바뀜(tools/VibeManager/test/t_need_act.js)"
+    },
+    {
+      "at": "2026-12-17T03:55:29+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orbit_ask.js 1.4초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-17T03:55:35+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_orbit_ask.js 실패: exit 1 · PASS 48 · FAIL 1 · FAIL paintLong, paintNeed 끝과 빈 목록 때 jvAsk 부름  / SOME FAIL · 구문 검사 116개 파일 통과, 시험 342/343개 파일 통과(PASS 10459, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 1.4초(다시 실패 1) · 대상 파일 59개 복원(orchestra.js AI 편집 2건만 되돌림(반영 전과 같음) / orch-usercheck.js AI 편집 6건만 되돌림(반영 전과 같음) / t_orch_usercheck.js AI 편집 1건만 되돌림(반영 전과 같음)) · 대상 밖 변경 Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv 는 AI 가 고치지 않아 그대로 남음",
+      "kind": "fail",
+      "cause": "게이트 시험",
+      "log": ".vibe\\logs\\2026-12-17T03-49-13_claude_orch.log",
+      "sec": 196,
+      "costUsd": 1.5565084000000002,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T03:57:20+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261217035720_SELF 로 다시 올림(자동 반영). 원인 반영 세션이 orchestra.js paintLong 끝 두 곳(빈 목록 분기, 그린 뒤)에서 jvAsk(); 바로 뒤에 longShownReport(); 를 넣었음(result.note). tools/VibeManager/test/t_orbit_ask.js:18 은 orchestra.js 원문에서 'if(!longSes.length){ b.hidden=true; b.innerHTML=''; jvAsk(); return; }' 와 '},5000); }; }); jvAsk(); }' 를 정규식으로 찾으므로 새 호출이 끼어 FAIL 1 이 남. 03:48:40 반영 전 게이트는 시험 343/343 파일 통과(FAIL 0)이고, 반영 뒤 03:55:29 t_orbit_ask.js 다시 실행도 실패해 이 안의 편집이 원인임. 안의 targets 에 t_orbit_ask.js 가 있었지만 반영 세션은 orchestra.js, orch-usercheck.js, t_orch_usercheck.js 3개만 고침. targets 59개 가운데 나머지 시험 파일 대부분은 이 변경과 관계없음"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261212032011_SELF",
@@ -140,5 +237,66 @@
     "tools/VibeManager/test/t_webview_syntax.js",
     "tools/VibeManager/test/t_webview_theme_sel.js"
   ],
-  "waitNote": "앞 차례 대기: 20261214012206_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797446906327,
+  "autoFp": "76aac7604c",
+  "applyStartMs": 1797446953242,
+  "aiEndMs": 1797447149831,
+  "verifyJudge": {
+    "at": "2026-12-17T03:52:35+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "noWave": true,
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager. 반영 전 ALL PASS(PASS 줄 수 미측정. 개선안의 886은 이번에 잰 값 아님) → 반영 뒤 ALL PASS, PASS 1253줄. 새 표본 'U86 표시 실패 표본: 받은 2건이 10분 동안 bLong, 팝업 둘 다 안 보임 = 실패 1' 등 10개 PASS, 생산자 검사 longSessNoticeShown → tab long PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "grep -c \"tab:'long'\" tools/VibeManager/orchestra.js. 반영 전 0 → 반영 뒤 1"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-17 03:5x. node --check orchestra.js, orch-usercheck.js, t_orch_usercheck.js 통과(SYNTAX_OK). t_orch_usercheck.js: 반영 전 ALL PASS → 반영 뒤 ALL PASS, PASS 1253줄. tab long 송출 줄: 0 → 1. t_webview_syntax.js ALL PASS. doc_style.py: orchestra.js 위반 0, orch-usercheck.js 위반 0(반영 전 0, 0). run_all.js 전체 시험은 VMO 게이트가 돌리므로 실행하지 않음",
+    "obsolete": null,
+    "note": "orchestra.js paintLong 끝 두 곳(빈 목록, 그린 뒤)에서 jvAsk() 다음에 longShownReport() 호출. 보고 내용 {type:'orch:uiStat', tab:'long', received, shown(bLong 보임), popup(jvAsk on), visible}, 같은 값은 60초에 1번. workbench.js 핸들러는 ai, batch, self 에만 visible 을 채우고 이 파일은 대상 밖이라 고치지 않음. visible 은 웹뷰가 document.visibilityState 로 채움. orch-usercheck.js: LN.disp 추가, noteUi tab long 이 가려진 창 보고를 빼고 기록, longSessNoticeShown 이 받은 건수 1건 이상인데 bLong, 팝업 둘 다 안 보인 보고 구간이 graceSec(180초) 넘으면 fail(key S13|U86|disp|시각). UI_SOURCES 에 longSessNoticeShown: 'long' 추가, wvClear 가 LN.disp 도 비움. R592(일반 모드 상단 부하 표시), R595(상태 파일 저장)와 겹치는 부분 없음. 대기 안 9건은 대상(U32, U43, U49, learn, applyQueue 등)이 이번 변경과 다르고 먼저 반영된 안으로 해결된 것을 확인하지 못해 also_resolved 에 적지 않음",
+    "also_resolved": [],
+    "followups": []
+  },
+  "restored": true,
+  "gate": {
+    "ok": false,
+    "text": "구문 검사 116개 파일 통과, 시험 342/343개 파일 통과(PASS 10459, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 1.4초(다시 실패 1)",
+    "newBad": [
+      "S2 t_orbit_ask.js 실패: exit 1 · PASS 48 · FAIL 1 · FAIL paintLong, paintNeed 끝과 빈 목록 때 jvAsk 부름  / SOME FAIL"
+    ],
+    "pre": []
+  },
+  "repair": {
+    "at": "2026-12-17T03:57:19+09:00",
+    "decision": "revise",
+    "cause": "반영 세션이 orchestra.js paintLong 끝 두 곳(빈 목록 분기, 그린 뒤)에서 jvAsk(); 바로 뒤에 longShownReport(); 를 넣었음(result.note). tools/VibeManager/test/t_orbit_ask.js:18 은 orchestra.js 원문에서 'if(!longSes.length){ b.hidden=true; b.innerHTML=''; jvAsk(); return; }' 와 '},5000); }; }); jvAsk(); }' 를 정규식으로 찾으므로 새 호출이 끼어 FAIL 1 이 남. 03:48:40 반영 전 게이트는 시험 343/343 파일 통과(FAIL 0)이고, 반영 뒤 03:55:29 t_orbit_ask.js 다시 실행도 실패해 이 안의 편집이 원인임. 안의 targets 에 t_orbit_ask.js 가 있었지만 반영 세션은 orchestra.js, orch-usercheck.js, t_orch_usercheck.js 3개만 고침. targets 59개 가운데 나머지 시험 파일 대부분은 이 변경과 관계없음",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-17T03-55-49_claude_orch.log",
+    "costUsd": 0.8427889999999997,
+    "sec": 90
+  },
+  "supersededBy": "20261217035720_SELF"
 }

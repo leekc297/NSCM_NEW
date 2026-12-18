@@ -1,0 +1,33 @@
+{
+  "id": "20261217_085608_R5_ALL",
+  "at": "2026-12-17T08:56:08+09:00",
+  "ms": 1797465368693,
+  "rule": "R5",
+  "ruleName": "진행 없음",
+  "title": "창 다시 로드로 끊긴 실행 1건(알림)",
+  "screen": "",
+  "sig": "R5|reloadcut|118496",
+  "count": 1,
+  "repeat": null,
+  "detail": "Claude 개선안 반영 VM 의 git-merge, git-fetch 를 지정한 계정과 원격 URL 로 실행하고(R10), 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 · 시작 08:51",
+  "evidence": {
+    "owner": 118496,
+    "runs": [
+      {
+        "what": "claude",
+        "screen": "",
+        "label": "개선안 반영 VM 의 git-merge, git-fetch 를 지정한 계정과 원격 URL 로 실행하고(R10), 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침",
+        "log": ""
+      }
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-17T08:56:08+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

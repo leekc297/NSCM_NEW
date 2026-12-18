@@ -1,0 +1,109 @@
+
+세션이 변경되었습니다.
+
+VQ|HEAD|SCP0031|PERF_1850|ZIOUI1|SYSTEM|인스턴스 1|2026-12-17 18:47:08
+VQ|Q1|PACKAGE|VALID|LAST_DDL 2026-11-17 17:17:12
+VQ|Q1|PACKAGE BODY|VALID|LAST_DDL 2026-12-17 17:19:54
+VQ|Q1|이번 변경 표시 줄|4줄|4줄 = 반영됨
+VQ|Q1|BODY 줄|1826줄|반영 전 1822줄, 반영 뒤 1826줄
+VQ|Q1|보관 표|없음|v1, v2 10_PATCH 가 바꾸기 전 단계에서 멈췄거나 실행 안 됨
+VQ|Q2|시작 12-16 13:46:11|BODY 컴파일 전|실행 7752ms|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-16 13:44:25|BODY 컴파일 전|실행 8193ms|jaeuk.shin|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'jaeuk.shin', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-16 13:29:46|BODY 컴파일 전|실행 27475ms|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-13 14:54:04|BODY 컴파일 전|실행 24835ms|jaehun_cho|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'jaehun_cho', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-04 13:43:43|BODY 컴파일 전|실행 7562ms|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-04 12:16:12|BODY 컴파일 전|실행 7867ms|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-04 12:00:01|BODY 컴파일 전|실행 8801ms|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-04 11:50:00|BODY 컴파일 전|실행 8219ms|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-04 11:41:59|BODY 컴파일 전|실행 25001ms|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-04 11:29:14|BODY 컴파일 전|실행 19197ms|gsong|( '20261116', '20271114', '82', '', '', '', '', '20261116', 'FN', '1', 'SCP0031', 'Global PSI', 'gsong', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|R1|인스턴스 1|DEFAULT buffer cache|현재 112.44GB|최소 112.44GB
+VQ|R1|인스턴스 1|KEEP buffer cache|현재 0GB|최소 0GB
+VQ|R1|인스턴스 1|RECYCLE buffer cache|현재 0GB|최소 0GB
+VQ|R1|인스턴스 1|shared pool|현재 14.88GB|최소 14.06GB
+VQ|R1|cpu_count|8
+VQ|R1|db_block_size|8192
+VQ|R1|db_cache_size|0
+VQ|R1|db_file_multiblock_read_count|128
+VQ|R1|db_keep_cache_size|0
+VQ|R1|memory_target|0
+VQ|R1|parallel_degree_policy|MANUAL
+VQ|R1|sga_max_size|137438953472
+VQ|R1|sga_target|0
+VQ|R1|인스턴스 수|1|1:localhost.localdomain:OPEN
+VQ|R2|PK_SCP_ANL_PSI_GLOBAL|INDEX|75.7GB|블록 9922368
+VQ|R2|SCP_ANL_PSI_GLOBAL|TABLE|129.49GB|블록 16973056
+VQ|R2|PK_SCP_ANL_PSI_GLOBAL|높이 4|잎 블록 10063359|군집도 44599564|행 681738658|2026-12-07
+VQ|R2|버퍼 적재|SCP_ANL_PSI_GLOBAL|71621블록|.55GB(8K 기준)
+VQ|R2|버퍼 적재|PK_SCP_ANL_PSI_GLOBAL|48253블록|.37GB(8K 기준)
+VQ|R2|버퍼 적재 조회 시간|6.18초
+VQ|R3|대기 종류|ON CPU|표본 715
+VQ|R3|대기 종류|db file sequential read|표본 134
+VQ|R3|대기 종류|direct path write|표본 74
+VQ|R3|대기 종류|db file scattered read|표본 49
+VQ|R3|대기 종류|direct path write temp|표본 41
+VQ|R3|대기 종류|db file parallel read|표본 18
+VQ|R3|대기 종류|direct path sync|표본 8
+VQ|R3|대기 종류|direct path read temp|표본 2
+VQ|R3|IO 상위 문장|9mr4kvvurq8wv|C:\Users\myeong\AppData\Local\Microsoft\WindowsApps\PythonSoftwa|SCM_MGR|IO 표본 42|세션 1|18:46~18:47
+VQ|R3|IO 상위 문장|61znfd8fvgha6|SYS_AUTO_STS_MODULE|SYS|IO 표본 22|세션 4|17:58~18:43
+VQ|R3|IO 상위 문장|5cuhwbbkhr81c|C:\Users\myeong\AppData\Local\Microsoft\WindowsApps\PythonSoftwa|SCM_MGR|IO 표본 22|세션 1|17:55~17:56
+VQ|R3|IO 상위 문장|fj5gd43uq57b2|C:\Users\myeong\AppData\Local\Microsoft\WindowsApps\PythonSoftwa|SCM_MGR|IO 표본 20|세션 1|17:50~17:51
+VQ|R3|IO 상위 문장|dttapa0p8a7c6|C:\Users\myeong\AppData\Local\Microsoft\WindowsApps\PythonSoftwa|SCM_MGR|IO 표본 18|세션 1|18:01~18:01
+VQ|R3|IO 상위 문장|fkng6jcs838cv|C:\Program?Files\Python313\python.exe|SCM_MGR|IO 표본 17|세션 1|18:23~18:23
+VQ|R3|IO 상위 문장|3kx08hg9zn0au|C:\Users\myeong\AppData\Local\Microsoft\WindowsApps\PythonSoftwa|SCM_MGR|IO 표본 12|세션 1|17:55~17:55
+VQ|R3|IO 상위 문장|0qz6dasc5mgv9|C:\Program?Files\Python313\python.exe|SCM_MGR|IO 표본 10|세션 1|18:31~18:31
+VQ|R3|IO 상위 문장|cthw9bx39xv4d|C:\Users\myeong\AppData\Local\Microsoft\WindowsApps\PythonSoftwa|SCM_MGR|IO 표본 10|세션 1|17:59~17:59
+VQ|R3|IO 상위 문장|65hbjx5hscwph|C:\Users\myeong\AppData\Local\Microsoft\WindowsApps\PythonSoftwa|SCM_MGR|IO 표본 10|세션 1|18:44~18:45
+VQ|R3|IO 상위 문장|0ncxyuh5jx0va|C:\Program?Files\Python313\python.exe|SCM_MGR|IO 표본 9|세션 1|18:39~18:39
+VQ|R3|IO 상위 문장|49d7jc48cw0c4|C:\Program?Files\Python313\python.exe|SCM_MGR|IO 표본 8|세션 1|18:21~18:21
+VQ|R3|IO 상위 객체|.|IO 표본 131
+VQ|R3|IO 상위 객체|SCM_MGR.SCP_ANL_SHIPMENT_PLAN_FG|IO 표본 69
+VQ|R3|IO 상위 객체|SCM_MGR.IDX01_SCP_ANL_SHIPMENT_PLAN_FG|IO 표본 22
+VQ|R3|IO 상위 객체|SCM_MGR.SCP_ANL_MONTH_END_STOCK_R|IO 표본 17
+VQ|R3|IO 상위 객체|SCM_MGR.SCP_ANL_PRODUCTION_PLAN|IO 표본 16
+VQ|R3|IO 상위 객체|SCM_MGR.IX03_SCP_ANL_PRODUCTION_PLAN|IO 표본 12
+VQ|R3|IO 상위 객체|SCM_MGR.SCP_ANL_SHIPMENT_PLAN_SEMI|IO 표본 9
+VQ|R3|IO 상위 객체|FP_MGR.IDX01_NERP_SCM_AGING_STOCK_H|IO 표본 6
+VQ|R3|IO 상위 객체|SCM_MGR.SCM_COM_SQL_LOG|IO 표본 5
+VQ|R3|IO 상위 객체|SCM_MGR.PK_SCP_ANL_PRODUCTION_PLAN|IO 표본 5
+VQ|R3|10분 단위|17:40|IO 표본 0|CPU 표본 2|활동 세션 평균 0
+VQ|R3|10분 단위|17:50|IO 표본 83|CPU 표본 183|활동 세션 평균 .5
+VQ|R3|10분 단위|18:00|IO 표본 35|CPU 표본 34|활동 세션 평균 .1
+VQ|R3|10분 단위|18:10|IO 표본 19|CPU 표본 203|활동 세션 평균 .4
+VQ|R3|10분 단위|18:20|IO 표본 56|CPU 표본 54|활동 세션 평균 .2
+VQ|R3|10분 단위|18:30|IO 표본 54|CPU 표본 90|활동 세션 평균 .3
+VQ|R3|10분 단위|18:40|IO 표본 80|CPU 표본 149|활동 세션 평균 .4
+VQ|R3|지금 활동 세션|인스턴스 1|2개|IO 대기 1개
+VQ|R4|캐시 115136MB|배율 1|예상 디스크 읽기 배율 1|예상 읽기 시간 1016319
+VQ|Q5|조건|20261116~20271114|사업부 81|품목 |별칭 |From |To |계획 20261116 FN 차수 3|DAILY|Y
+VQ|Q5A|합계|프로시저 1.90초|결과 받기 3.99초|1697행|합계 5.89초|18:47:21
+VQ|Q5A|줄 394|306618b224drz #5|PHV 1118090906|실행 1|시간 1.33초|CPU 1.33|IO대기 0.00|버퍼 117020|디스크 0|행 615524|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|Q5A|줄 1805|gqv3h2q0nqdh6 #6|PHV 1456606088|실행 1|시간 4.24초|CPU 4.23|IO대기 0.00|버퍼 199928|디스크 0|행 1697|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|Q5A|세션 통계|cell flash cache read hits|0
+VQ|Q5A|세션 통계|cell physical IO bytes saved by storage index|0
+VQ|Q5A|세션 통계|cell physical IO interconnect bytes returned by smart scan|0
+VQ|Q5A|세션 통계|physical read total IO requests|0
+VQ|Q5A|세션 통계|physical read total multi block requests|0
+VQ|Q5A|세션 통계|physical reads|0
+VQ|Q5A|세션 통계|physical reads cache|0
+VQ|Q5A|세션 통계|physical reads direct|0
+VQ|Q5A|세션 통계|physical reads direct temporary tablespace|0
+VQ|Q5A|세션 통계|session logical reads|358833
+VQ|Q5B|합계|프로시저 2.25초|결과 받기 3.86초|1697행|합계 6.11초|18:47:28
+VQ|Q5B|줄 144|84bts8qp36pyy #0|PHV 2792184695|실행 1|시간 0.34초|CPU 0.34|IO대기 0.00|버퍼 67185|디스크 0|행 617708|DELETE GT_SCP0031_FNL
+VQ|Q5B|줄 394|306618b224drz #5|PHV 1118090906|실행 1|시간 1.30초|CPU 1.30|IO대기 0.00|버퍼 110566|디스크 0|행 615524|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|Q5B|줄 1805|gqv3h2q0nqdh6 #6|PHV 1456606088|실행 1|시간 4.13초|CPU 4.12|IO대기 0.00|버퍼 201292|디스크 0|행 1697|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|Q5B|세션 통계|cell flash cache read hits|0
+VQ|Q5B|세션 통계|cell physical IO bytes saved by storage index|0
+VQ|Q5B|세션 통계|cell physical IO interconnect bytes returned by smart scan|0
+VQ|Q5B|세션 통계|physical read total IO requests|0
+VQ|Q5B|세션 통계|physical read total multi block requests|0
+VQ|Q5B|세션 통계|physical reads|0
+VQ|Q5B|세션 통계|physical reads cache|0
+VQ|Q5B|세션 통계|physical reads direct|0
+VQ|Q5B|세션 통계|physical reads direct temporary tablespace|0
+VQ|Q5B|세션 통계|session logical reads|421612
+VQ|Q8|GT_SCP0031_FNL|617708행
+VQ|Q8|GT_SCP0031_RANK|191행
+VQ|END|2026-12-17 18:47:29

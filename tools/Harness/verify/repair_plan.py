@@ -60,7 +60,71 @@ def main(mid, all_rows=False):
     return 0
 
 
+def selftest():
+    return _selftest()
+
+
+def _selftest(flip_f4=False):
+    """2026-12-17 개선안 20261217210010_SELF: 임시 폴더 표본으로 레시피 찾기(규칙·층 → 규칙·'*'), action_needed 거르기, X-ROW 빼기,
+    레시피 없음 세기, 자리표시자 치환, 검증 명령 기본값, fixlist 없음 rc 3 을 확인. flip_f4=True 면 F4 를 Y 로 바꿔 실패가 나는지 확인용"""
+    import tempfile, shutil, contextlib
+    global ROOT
+    old = ROOT; tmp = tempfile.mkdtemp(prefix='repair_plan_st_'); res = []
+    def ok(name, cond):
+        res.append((name, bool(cond))); print(('PASS ' if cond else 'FAIL ') + name)
+    def wcsv(p, head, rows):
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with io.open(p, 'w', encoding='utf-8-sig', newline='') as f:
+            w = csv.writer(f); w.writerow(head); w.writerows(rows)
+    def run(*a):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = main(*a)
+        return rc
+    try:
+        ROOT = tmp
+        wcsv(os.path.join(tmp, 'tools', 'Harness', 'rules', 'fix_recipes.csv'),
+             ['rule_id', 'layer', 'change_template', 'object_pattern', 'verify_cmd', 'auto_apply'],
+             [['R1', 'DB_META', '{mid} {row_id} 변경', 'PKG_{mid}', '', 'Y'],
+              ['R2', '*', '공통 {target}', '', 'python x.py {mid}', 'N']])
+        head = ['fix_id', 'rule_id', 'layer', 'action_needed', 'row_id', 'target', 'symptom', 'object', 'apply']
+        wcsv(os.path.join(tmp, 'Doc', 'verify', 'ZZTEST', 'fixlist.csv'), head,
+             [['F1', 'R1', 'DB_META', 'Y', 'V1', 'T1', 's1', '', 'Y'],
+              ['F2', 'R2', 'FE', 'Y', 'V2', 'T2', 's2', '', 'N'],
+              ['F3', 'R3', 'FE', 'Y', 'V3', 'T3', 's3', '', 'N'],
+              ['F4', 'R1', 'DB_META', 'Y' if flip_f4 else 'N', 'V4', 'T4', 's4', '', 'Y'],
+              ['F5', 'X-ROW', 'DB_META', 'Y', 'V5', 'T5', 's5', '', 'Y']])
+        out = os.path.join(tmp, 'Doc', 'verify', 'ZZTEST', 'repair_plan.md')
+        ok('main(zztest) rc 0', run('zztest') == 0)
+        md = io.open(out, encoding='utf-8').read(); first = md.split('\n', 1)[0]
+        lines = md.split('\n')
+        f1 = next((l for l in lines if l.startswith('| F1 |')), ''); f2 = next((l for l in lines if l.startswith('| F2 |')), '')
+        ok('첫 줄 조치 필요 3행', '조치 필요 3행' in first)
+        ok('첫 줄 레시피 있음 2', '레시피 있음 2' in first)
+        ok('첫 줄 레시피 없음 1', '레시피 없음 1' in first)
+        ok('F1 변경 요지 ZZTEST V1 변경', 'ZZTEST V1 변경' in f1)
+        ok('F1 대상 객체 PKG_ZZTEST', 'PKG_ZZTEST' in f1)
+        ok('F1 검증 기본값 run_verify.py ZZTEST --only R1', 'run_verify.py ZZTEST --only R1' in f1)
+        ok("F2 층 '*' 레시피 python x.py ZZTEST", 'python x.py ZZTEST' in f2)
+        ok('레시피 없음 - R3: 1행', '- R3: 1행' in lines)
+        ok('F4 없음', not any(l.startswith('| F4 |') for l in lines))
+        ok('F5(X-ROW) 없음', not any(l.startswith('| F5 |') for l in lines))
+        ok('main(zztest, True) rc 0', run('zztest', True) == 0)
+        md2 = io.open(out, encoding='utf-8').read(); lines2 = md2.split('\n')
+        ok('--all 첫 줄 조치 필요+판정 필요 4행', '조치 필요+판정 필요 4행' in lines2[0])
+        ok('--all F4 포함', any(l.startswith('| F4 |') for l in lines2))
+        ok('--all F5 없음', not any(l.startswith('| F5 |') for l in lines2))
+        ok('fixlist 없음 rc 3', run('zznone') == 3)
+    finally:
+        ROOT = old; shutil.rmtree(tmp, ignore_errors=True)
+    bad = [n for n, c in res if not c]
+    print('ALL PASS' if not bad else f'SOME FAIL {len(bad)}/{len(res)}')
+    return 0 if not bad else 1
+
+
 if __name__ == '__main__':
+    if '--selftest' in sys.argv:
+        sys.exit(selftest())
     # 2026-12-16 개선안 20261216044348_SELF: 모르는 '-' 인자('--al', '-h' 등)면 repair_plan.md 를 쓰기 전에 사용법만 찍고 끝낸다. --help, -h 는 rc 0, 그 밖 rc 2
     a = sys.argv
     bad = [x for x in a[1:] if x.startswith('-') and x not in ('--all',)]

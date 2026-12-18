@@ -1,9 +1,9 @@
 {
- "at": "2026-12-16 06:46:00",
+ "at": "2026-12-18 07:50:17",
  "days": 3,
  "totals": {
   "D1": 2,
-  "D7": 4
+  "D7": 2
  },
  "clusters": [
   {
@@ -55,56 +55,44 @@
    "key": "D1|CHANGELOG",
    "kind": "D1",
    "what": "VM CHANGELOG 의 미확인 항목",
-   "count": 3,
+   "count": 12,
    "screens": [],
    "refs": [
-    "tools/VibeManager/CHANGELOG.md:40",
+    "tools/VibeManager/CHANGELOG.md:6",
+    "tools/VibeManager/CHANGELOG.md:20",
+    "tools/VibeManager/CHANGELOG.md:28",
+    "tools/VibeManager/CHANGELOG.md:36",
     "tools/VibeManager/CHANGELOG.md:44",
-    "tools/VibeManager/CHANGELOG.md:57"
+    "tools/VibeManager/CHANGELOG.md:52",
+    "tools/VibeManager/CHANGELOG.md:60",
+    "tools/VibeManager/CHANGELOG.md:68",
+    "tools/VibeManager/CHANGELOG.md:76",
+    "tools/VibeManager/CHANGELOG.md:80"
    ],
    "samples": [
     {
-     "ref": "tools/VibeManager/CHANGELOG.md:40",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 반영 전 사본, 되돌리기의 파일 복사를 일시 잠김 때 다시 시도하고, 사] 사용자(2026-12-16 06:25): 개선안 20261215023414_SELF 승인(VM 자가진단 S5 orch-improve.replayTake | UNKNOWN: unknown error, copyfile '<path>' -> '<path>'). 근거 = (1) .vibe/orch/vm_errors.jsonl 2026-12-14T13:32:23 orch-improve.restore "
+     "ref": "tools/VibeManager/CHANGELOG.md:6",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: U101 selfTestFail 이 시험 파일 수정 전 실패 기록을 세지] 미확인: VS Code 실화면(창 다시 로드 필요)."
+    },
+    {
+     "ref": "tools/VibeManager/CHANGELOG.md:20",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: AI 호출 앞 문구를 run-rule.noteFor(요청 글)로 바꿔 속] 미확인: VS Code 실화면(창 다시 로드 필요)."
+    },
+    {
+     "ref": "tools/VibeManager/CHANGELOG.md:28",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R622 같은 문제: tools/VibeManager/run] 미확인: VS Code 실화면(창 다시 로드 필요)."
+    },
+    {
+     "ref": "tools/VibeManager/CHANGELOG.md:36",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: S13 사건 등록에서 해결, 닫힘 사건과 같은 표본이면 감지기 종류와 상] 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: 사건 폴더 기준 해결 뒤 같은 detail 재올림 쌍: 반영 전 5쌍(12-11 이후) → 반영 뒤 효력 시점 이후 새 쌍 0."
     },
     {
      "ref": "tools/VibeManager/CHANGELOG.md:44",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 반영 전 사본, 되돌리기의 파일 복사를 일시 잠김 때 다시 시도하고, 사] 미확인: VS Code 실화면(창 다시 로드 필요)."
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R602 같은 문제: tools/VibeManager/run] 미확인: VS Code 실화면(창 다시 로드 필요)."
     },
     {
-     "ref": "tools/VibeManager/CHANGELOG.md:57",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tanstack-table-v8 화면 틀을 만들고 gen.js 허용 그리] 미확인: 반영 뒤 확인 1건: 그 안으로 flow.js --until G7 실행 시 genOk = 화면 수(반영 전 미측정)."
-    }
-   ]
-  },
-  {
-   "key": "D7|session:0af975be",
-   "kind": "D7",
-   "what": "사람 세션 미확인·남은 일 0af975be VM 기능개선",
-   "count": 4,
-   "screens": [],
-   "refs": [
-    "세션 0af975be 2026-12-14 11:33",
-    "세션 0af975be 2026-12-14 11:52",
-    "세션 0af975be 2026-12-14 11:55",
-    "세션 0af975be 2026-12-15 16:12"
-   ],
-   "samples": [
-    {
-     "ref": "세션 0af975be 2026-12-14 11:33",
-     "text": "상표 등록 여부는 미확인입니다."
-    },
-    {
-     "ref": "세션 0af975be 2026-12-14 11:52",
-     "text": "상표는 미확인입니다.** 외부 자료에 쓰기 전에 특허정보검색서비스(KIPRIS)에서 9류와 42류를 조회하세요."
-    },
-    {
-     "ref": "세션 0af975be 2026-12-14 11:55",
-     "text": "Word, PPT, Excel 파일 안과 나머지 `Doc` 하위 폴더는 미확인입니다."
-    },
-    {
-     "ref": "세션 0af975be 2026-12-15 16:12",
-     "text": "측정이 계속 돌고 있는지 멈췄는지는 미확인입니다."
+     "ref": "tools/VibeManager/CHANGELOG.md:52",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 지우는 안 판정이 제목의 '삭제 금지' 문구를 지우는 안으로 봐서 BAT] 미확인: VS Code 실화면(창 다시 로드 필요)."
     }
    ]
   },
@@ -138,49 +126,30 @@
    ]
   },
   {
-   "key": "D7|session:2ae3fef0",
+   "key": "D7|session:0af975be",
    "kind": "D7",
-   "what": "사람 세션 미확인·남은 일 2ae3fef0 VM 기능개선 -  지정 2",
+   "what": "사람 세션 미확인·남은 일 0af975be VM 기능개선",
    "count": 1,
    "screens": [],
    "refs": [
-    "세션 2ae3fef0 2026-12-14 13:23"
+    "세션 0af975be 2026-12-15 16:12"
    ],
    "samples": [
     {
-     "ref": "세션 2ae3fef0 2026-12-14 13:23",
-     "text": "실제 자동 컨설팅은 아직 돌지 않아 실행 결과는 미확인이고, 커밋하지 않았습니다."
-    }
-   ]
-  },
-  {
-   "key": "D7|session:735f591e",
-   "kind": "D7",
-   "what": "사람 세션 미확인·남은 일 735f591e VM 기능개선3",
-   "count": 1,
-   "screens": [],
-   "refs": [
-    "세션 735f591e 2026-12-14 13:19"
-   ],
-   "samples": [
-    {
-     "ref": "세션 735f591e 2026-12-14 13:19",
-     "text": "이전 판과의 대조 여부는 미확인 |"
+     "ref": "세션 0af975be 2026-12-15 16:12",
+     "text": "측정이 계속 돌고 있는지 멈췄는지는 미확인입니다."
     }
    ]
   }
  ],
- "cluster_count": 6,
+ "cluster_count": 4,
  "ignored": {
   "_ENGINE_MASTER.md:1938 · run.ps1:31 · endpoint_usage.csv def": 1,
   "_ENGINE_MASTER.md:1938 · run.ps1:31 · work_FACTS.json 12:44 ": 2,
   "_ENGINE_MASTER.md:1938 INPUT_MIXED 0 · INPUT_STALE 0(07:13)": 1,
   "_ENGINE_MASTER.md:2005·2007 L1 20 → 4 → 0, work_LOCKFACTS.js": 1,
   "B20261130_104034.md:4 진행 39/39, 80행 마무리 12-01 01:25:43(사람 결정": 1,
-  "mapping_trace.py:2591 보고서 제목 문자열(미완 코드 아님)": 1,
-  "세션 2ae3fef0 줄 126 같은 행에 11-30~12-02 보고서 4건 frontend-design 사": 1,
-  ".vibe/jobs 작업 폴더 17개에 J20261127_103949 없음(2026-12-16 04:4x 확": 1,
-  "vm_errors.jsonl 'undefined is not a function' 마지막 794행 12-14": 1
+  "mapping_trace.py:2591 보고서 제목 문자열(미완 코드 아님)": 1
  },
  "ignore_zero": [
   {
@@ -242,9 +211,27 @@
    "pattern": "같은 작업인지는 미확인",
    "reason": "domain-mes 팩 12-09 00:50 t_packs 통과, 세션 줄 10332",
    "why": "가린 건수 0"
+  },
+  {
+   "source": "^session:735f591e$",
+   "pattern": "자가진단에서 오류가 사라졌는지",
+   "reason": "vm_errors.jsonl 'undefined is not a function' 마지막 794행 12-14 12:10:15, 수정 13:21 뒤 795~815행(12-15 23:53까지) 0건",
+   "why": "가린 건수 0"
+  },
+  {
+   "source": "^session:735f591e$",
+   "pattern": "J20261127_103949 작업 정리",
+   "reason": ".vibe/jobs 작업 폴더 17개에 J20261127_103949 없음(2026-12-16 04:4x 확인)",
+   "why": "가린 건수 0"
+  },
+  {
+   "source": "^session:2ae3fef0$",
+   "pattern": "실제 컨설팅에서 스킬 사용",
+   "reason": "세션 2ae3fef0 줄 126 같은 행에 11-30~12-02 보고서 4건 frontend-design 사용 기록 있음",
+   "why": "가린 건수 0"
   }
  ],
  "errors": [],
  "tool": "tools/Harness/verify/improve_discover.py",
- "fingerprint": "5e00de85829c007813a824f83e8551972e7dfcd3"
+ "fingerprint": "0937f0ba40b621273747cf3dcee3e55772b98c6e"
 }

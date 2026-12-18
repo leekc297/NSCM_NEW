@@ -107,6 +107,25 @@ const hasLog = (id, re) => (im.get(id).history || []).some(h => re.test(h.what))
   const x1 = rc(['tools/packs/domain/scm/entities.csv', 'tools/packs/asis-lang/powerbuilder/pack.json']); const y1 = im._relatedEarly([PK], x1);
   chk('⑪ 실패 줄의 팩 이름 = 그 팩 폴더를 고친 안만 고름', !y1.why && y1.ids.size === 1 && y1.ids.has(x1.ids[0]), [y1.why, [...y1.ids]]);
   chk('⑪ 시험이 아닌 항목, 관련 안을 못 찾은 실패 = 고르지 않음', /시험 실패가 아닌 항목/.test(im._relatedEarly([PK, 'S1 a.js 구문 오류: x'], x1).why) && /찾지 못함/.test(im._relatedEarly([PK], rc(['tools/vibemanager/b.js'])).why));
+  // ⑫ 개선안 20261213163017_SELF: earlyGate 세 검사 동시 시작, 검사별 ms, 판정 순서, 구문 오류 첫 파일 사유
+  {
+    const span = {}; const wait = (k, v, d) => new Promise(r => { span[k] = { s: Date.now() }; setTimeout(() => { span[k].e = Date.now(); r(v); }, d); });
+    const fsc = o => ({ engTargets: () => [], styleTargets: r => ({ files: r.filter(f => /\.js$/.test(f)) }), fePages: () => ['P1'],
+      rerunTests: () => wait('tests', o.tests || { ok: true, sec: 0.3, keyText: [] }, 300), styleCount: f => wait('style', o.style || { ok: true, per: Object.fromEntries(f.map(x => [x, 0])) }, 300), feGate: () => wait('fe', o.fe || { ok: true, pages: ['P1'], per: { P1: 0 }, total: 0 }, 300) });
+    W('tools/VibeManager/test/t_eg.js', 'module.exports = 1;' + NL);
+    const cur = { targets: ['tools/VibeManager/a.js', 'tools/VibeManager/test/t_eg.js'] };
+    const g1 = await im._earlyGate(cur, { ai: [] }, null, fsc({}));
+    const ov = ['tests', 'style', 'fe'].every(k => ['tests', 'style', 'fe'].every(j => span[k].s < span[j].e));
+    chk('⑫ 시험, 문장 규칙, 화면 게이트 실행 구간이 겹침', g1.ok && ov, [g1, span]);
+    chk('⑫ ms 5칸(syntax, tests, style, fe, eng)과 문구에 검사별 ms', g1.ms && ['syntax', 'tests', 'style', 'fe', 'eng'].every(k => typeof g1.ms[k] === 'number') && g1.ms.tests >= 250 && g1.ms.eng === 0 && /검사별 ms 구문 \d+, 시험 \d+, 문장 규칙 \d+, 화면 게이트 \d+, 엔진 0/.test(g1.text), g1);
+    const g2 = await im._earlyGate(cur, { ai: [] }, { style: { ok: true, per: {} } }, fsc({ tests: { ok: false, keyText: ['t_eg.js 실패'] }, style: { ok: true, per: { 'tools/VibeManager/a.js': 3 } }, fe: { ok: false, why: 'x' } }));
+    const g3 = await im._earlyGate(cur, { ai: [] }, { style: { ok: true, per: {} } }, fsc({ style: { ok: true, per: { 'tools/VibeManager/a.js': 3 } }, fe: { ok: false, why: 'x' } }));
+    chk('⑫ 판정 순서 = 시험, 문장 규칙, 화면 게이트(종전 사유 문구)', !g2.ok && /^시험 실패: t_eg\.js 실패/.test(g2.why) && !g3.ok && /^문장 규칙 위반 늘어남: tools\/VibeManager\/a\.js 0 → 3/.test(g3.why), [g2.why, g3.why]);
+    W('tools/VibeManager/a.js', 'module.exports = {;' + NL); W('tools/VibeManager/b.js', 'module.exports = {;' + NL);
+    const g4 = await im._earlyGate({ targets: ['tools/VibeManager/b.js', 'tools/VibeManager/a.js', 'tools/VibeManager/c.js'] }, { ai: [] }, null, fsc({}));
+    chk('⑫ 구문 오류 여러 파일 = 목록 순서 첫 파일 사유', !g4.ok && /^구문 검사 실패 tools\/VibeManager\/b\.js: /.test(g4.why) && g4.ms.tests === 0, g4.why);
+    W('tools/VibeManager/a.js', A0); W('tools/VibeManager/b.js', A0); fs.unlinkSync(path.join(root, 'tools', 'VibeManager', 'test', 't_eg.js'));
+  }
   chk('자리를 놓음', agent.status().busy === false);
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

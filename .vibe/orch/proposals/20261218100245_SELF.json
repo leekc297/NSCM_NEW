@@ -1,0 +1,40 @@
+{
+  "id": "20261218100245_SELF",
+  "at": "2026-12-18T10:02:45+09:00",
+  "ms": 1797555765889,
+  "source": "self",
+  "status": "superseded",
+  "sig": "개선안 before_after 의 packs tobe n절 과 실제 사본 n개 파일 차이 기록",
+  "title": "개선안 before_after 의 packs tobe-* '3절'과 실제 사본 4개 파일 차이 기록",
+  "evidence": "manual/packs 의 .bak_failed_20261213205500_SELF 사본 4개(tobe-db contract, tobe-db selftest, tobe-fe selftest, tobe-grid selftest). before_after 원문 'packs tobe-* 3절'",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/manual/SOURCE.md"
+  ],
+  "before_after": "SOURCE.md 에 실제 4절로 적음. 안 원문 3절은 팩 3개를 센 값. 추가 수정 없음, 기록만",
+  "verify": "SOURCE.md 에 'tobe-db 2절, tobe-fe 1절, tobe-grid 1절' 있음(지금 있음)",
+  "rollback": "해당 없음",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T10:02:46+09:00",
+      "by": "VMO",
+      "what": "등록 때 확인: 반영 뒤 있어야 할 줄이 소스에 이미 있음(Doc/vm_multi_project/p9/patches/manual/SOURCE.md:24). 넣은 안 미확인. 대기로 두지 않음"
+    }
+  ],
+  "deletes": [],
+  "doneProbe": [
+    {
+      "file": "Doc/vm_multi_project/p9/patches/manual/SOURCE.md",
+      "has": "packs 의 tobe-db 2절, tobe-fe 1절, tobe-grid 1절은 사본 출처가 .bak_failed_20261213205500_SELF 로 따로 있음."
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261218092706_SELF",
+  "kind": "fix",
+  "changeKind": "request"
+}

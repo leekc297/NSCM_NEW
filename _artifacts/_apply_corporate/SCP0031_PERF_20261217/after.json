@@ -1,0 +1,186 @@
+[
+ {
+  "args": [
+   "20261116",
+   "20271114",
+   "81",
+   "",
+   "",
+   "",
+   "",
+   "20261116",
+   "FN",
+   "3",
+   "SCP0031",
+   "Global PSI",
+   "minyonglee1",
+   "DAILY",
+   "Y",
+   "F"
+  ],
+  "rows": 1697,
+  "hash": "5483e8cbd5c5f6704fd94e0a7b8e2781",
+  "shash": "a03b1cc61a51e227df772063ed1dcce3",
+  "res": [
+   [
+    "0",
+    "SUCCESS",
+    "0"
+   ]
+  ],
+  "proc": 2.17,
+  "fetch": 4.91,
+  "sql": [
+   {
+    "sec": 8.99,
+    "execs": 0,
+    "gets": 2093,
+    "sql_id": "1aa5yqp03cja4",
+    "phv": 1064670661,
+    "where": "-:0 CREATE INDEX VRFT17_I1_SCP_RPT_GLOBAL_PSI_MD_WW ON VRFT17_SCP_RPT_GLOBAL_PSI_MD_"
+   },
+   {
+    "sec": 5.07,
+    "execs": 1,
+    "gets": 214055,
+    "sql_id": "bqnhw1czdc04y",
+    "phv": 1900343381,
+    "where": "PKG_SCP0031:1857 SELECT CASE WHEN A.BOD_ID = '-' THEN '-' ELSE TO_CHAR(B.LT_TOTAL) END AS LT_DAY "
+   },
+   {
+    "sec": 2.15,
+    "execs": 1,
+    "gets": 164748,
+    "sql_id": "cycy622zjhv7u",
+    "phv": 0,
+    "where": "-:0 begin PKG_SCP0031.P_SCP0031_GET_GLOBAL_PSI(:1,:2,:3,:4,:5,:6,:7,:8,:9,:10,:11,:1"
+   },
+   {
+    "sec": 1.33,
+    "execs": 1,
+    "gets": 108580,
+    "sql_id": "306618b224drz",
+    "phv": 1118090906,
+    "where": "PKG_SCP0031:394 INSERT INTO GT_SCP0031_FNL ( DIVISION_ID , OPERATION_GROUP , CELL_ITEM_ID , ITEM"
+   },
+   {
+    "sec": 0.54,
+    "execs": 0,
+    "gets": 39802,
+    "sql_id": "bparm0wj4k2s3",
+    "phv": 717871065,
+    "where": "-:0 select division_id,count(*) from SCM_MODEL_COMP_TEMP_SN group by division_id ord"
+   },
+   {
+    "sec": 0.19,
+    "execs": 1,
+    "gets": 12869,
+    "sql_id": "8xzr2c2jufqf6",
+    "phv": 1590143078,
+    "where": "PKG_SCP0031:229 INSERT INTO GT_SCP0031_RANK ( CELL_ITEM_ID , ITEM_ID , RANK_NO) SELECT CELL_ITEM"
+   }
+  ],
+  "runs": [
+   [
+    2.19,
+    4.89
+   ],
+   [
+    2.17,
+    4.91
+   ]
+  ]
+ },
+ {
+  "args": [
+   "20261116",
+   "20271114",
+   "82",
+   "",
+   "",
+   "",
+   "",
+   "20261116",
+   "FN",
+   "1",
+   "SCP0031",
+   "Global PSI",
+   "gsong",
+   "DAILY",
+   "Y",
+   "F"
+  ],
+  "rows": 4618,
+  "hash": "d5d6a440b26270740aaddbf8a419c9bc",
+  "shash": "89a21003818061802bd09a16eb30dd41",
+  "res": [
+   [
+    "0",
+    "SUCCESS",
+    "0"
+   ]
+  ],
+  "proc": 5.12,
+  "fetch": 10.01,
+  "sql": [
+   {
+    "sec": 18.01,
+    "execs": 0,
+    "gets": 3317,
+    "sql_id": "1aa5yqp03cja4",
+    "phv": 1064670661,
+    "where": "-:0 CREATE INDEX VRFT17_I1_SCP_RPT_GLOBAL_PSI_MD_WW ON VRFT17_SCP_RPT_GLOBAL_PSI_MD_"
+   },
+   {
+    "sec": 9.83,
+    "execs": 1,
+    "gets": 558747,
+    "sql_id": "gjr6hyxv6k363",
+    "phv": 453384969,
+    "where": "PKG_SCP0031:1857 SELECT CASE WHEN A.BOD_ID = '-' THEN '-' ELSE TO_CHAR(B.LT_TOTAL) END AS LT_DAY "
+   },
+   {
+    "sec": 5.1,
+    "execs": 1,
+    "gets": 637306,
+    "sql_id": "cycy622zjhv7u",
+    "phv": 0,
+    "where": "-:0 begin PKG_SCP0031.P_SCP0031_GET_GLOBAL_PSI(:1,:2,:3,:4,:5,:6,:7,:8,:9,:10,:11,:1"
+   },
+   {
+    "sec": 3.16,
+    "execs": 1,
+    "gets": 294272,
+    "sql_id": "306618b224drz",
+    "phv": 1118090906,
+    "where": "PKG_SCP0031:394 INSERT INTO GT_SCP0031_FNL ( DIVISION_ID , OPERATION_GROUP , CELL_ITEM_ID , ITEM"
+   },
+   {
+    "sec": 0.55,
+    "execs": 1,
+    "gets": 34271,
+    "sql_id": "8xzr2c2jufqf6",
+    "phv": 1590143078,
+    "where": "PKG_SCP0031:229 INSERT INTO GT_SCP0031_RANK ( CELL_ITEM_ID , ITEM_ID , RANK_NO) SELECT CELL_ITEM"
+   },
+   {
+    "sec": 0.31,
+    "execs": 1,
+    "gets": 165770,
+    "sql_id": "ada184zucp060",
+    "phv": 2169447840,
+    "where": "PKG_SCP0031:486 INSERT INTO GT_SCP0031_LOADBASE ( DIVISION_ID , OPERATION_GROUP , FROM_SITE , AT"
+   }
+  ],
+  "runs": [
+   [
+    5.11,
+    9.84
+   ],
+   [
+    5.12,
+    10.01
+   ]
+  ]
+ }
+]

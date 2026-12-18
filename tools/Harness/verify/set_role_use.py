@@ -70,6 +70,11 @@ def describe(orch):
 
 
 def main(argv):
+    if '--help' in argv or '-h' in argv:  # 개선안 20261217210253_SELF 옵션 허용 목록
+        print(__doc__); return 0
+    bad = [x for x in argv if x.startswith('-') and x not in ('--selftest', '--help', '-h')]
+    if bad:
+        print(__doc__); print(f'[FAIL] 모르는 옵션: {", ".join(bad)}'); return 2
     if argv and argv[0] == '--selftest':
         return selftest()
     raw = open(PATH, 'rb').read(); bom = raw.startswith(b'\xef\xbb\xbf'); text = raw.decode('utf-8-sig')
@@ -114,7 +119,28 @@ def selftest():
     except ValueError:
         chk('모르는 키 = 오류', True)
     chk('orch 없음 = None', apply_text('{"a": 1}', ['fe']) is None)
+    _argv_guard_tests(chk, base, ('fe', '--bogus'))
     print('ALL PASS' if ok else 'SOME FAIL'); return 0 if ok else 1
+
+
+def _argv_guard_tests(chk, src, value_args):
+    """옵션 허용 목록 시험(개선안 20261217210253_SELF). 임시 harness.json 으로 PATH 를 바꿔 main 을 부름"""
+    global PATH
+    import contextlib, io, shutil, tempfile
+    d = tempfile.mkdtemp(); tmp = os.path.join(d, 'harness.json')
+    with open(tmp, 'w', encoding='utf-8', newline='') as f:
+        f.write(src)
+    old = PATH
+    try:
+        PATH = tmp
+        with contextlib.redirect_stdout(io.StringIO()):
+            r1 = main(['--bogus']); r2 = main(list(value_args)); r3 = main(['--help'])
+        chk('옵션 — --bogus 단독 rc 2', r1 == 2)
+        chk('옵션 — 값 뒤 모르는 옵션 rc 2, 임시 harness.json 그대로', r2 == 2 and open(tmp, encoding='utf-8', newline='').read() == src)
+        chk('옵션 — --help rc 0', r3 == 0)
+    finally:
+        PATH = old
+        shutil.rmtree(d, ignore_errors=True)
 
 
 if __name__ == '__main__':

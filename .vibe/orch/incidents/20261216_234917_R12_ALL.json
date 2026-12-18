@@ -1,0 +1,144 @@
+{
+  "id": "20261216_234917_R12_ALL",
+  "at": "2026-12-16T23:49:17+09:00",
+  "ms": 1797432557338,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U93 AI 답변 2건이 영문 2026-12-16 17:53",
+  "screen": "",
+  "sig": "R12|S13|U93|_공통|20261216_174351_claude",
+  "count": 1,
+  "repeat": null,
+  "detail": "_공통\\20261216_174351_claude console.jsonl, 답변 12건 중 2건, 마지막 'Rule files pass the sentence check. Last steps: memory updat' 한글 0자, 영문 77자. 기준 한글 30% 미만",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U93|_공통|20261216_174351_claude",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-16T23:59:24+09:00",
+      "by": "VMO",
+      "what": "PC 메모리 부족(커밋 85.1%(기준 85%), 측정 2026-12-16 23:56:24). 자동 조치 보류(사건 기록, 감시는 계속. 사건 탭 에이전트 단추로 직접 실행 가능)"
+    },
+    {
+      "at": "2026-12-17T01:05:52+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 66분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-17T01:25:25+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T01:40:00+09:00",
+      "by": "VMO 에이전트",
+      "grade": "A",
+      "what": "원인 확인: console.jsonl 134, 152번 줄 답변 영문(감지 맞음). 한국어 시스템 지시(개선안 20261216004023_INC, 12-16 02:36 반영)가 실행 로그 1행에 들어 있었는데도 영문 진행 문장이 남음. 반영 전 답변 435건 중 108건(24.8%), 반영 뒤 115건 중 14건(12.2%), 반영 뒤 실행 34회 중 8회 걸림. 구조 개선안(진행 문장 예시 지시 + 실행 중 첫 영문 진행 문장 감지 때 한국어 정정 한 번 넣기) 올림. 기다림 사유 = 개선안 반영 대기"
+    },
+    {
+      "at": "2026-12-17T01:28:25+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: VMA 창 실행 20261216_174351_claude 의 console.jsonl 134, 152번 줄 답변이 영문(한글 0자)임. 실행 로그 2026-12-16T17-43-51_claude_wb2.log 1행에 한국어 시스템 지시(workbench.js:508, 511 KO_SYS_PROMPT, 개선안 20261216004023_INC 12-16 02:36 반영)가 들어 있었는데도 도구 호출 전 한 줄 진행 문장이 영문으로 남음. 반영 뒤 VMA 실행 34회 중 8회, 답변 115건 중 14건(반영 전 435건 중 108건) · 감지기 판정 맞음(detectorVerdict real) · 같이 도는 반영이 바꾼 파일 1개: tools/VibeManager/test/t_orch_improve_prior.js · 개선안 등록 20261217012823_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T01-25-36_inc20261216234917R12ALL_claude_orch.log",
+      "sec": 157,
+      "turns": 26,
+      "costUsd": 1.2974030000000003,
+      "files": []
+    },
+    {
+      "at": "2026-12-17T10:57:11+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 556분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(VMO)에게 다시 넘김(2번째). need-user 계약(개선안 20261217012823_INC applied), 다음 행동 '개선안 결과 확인 뒤 사건 닫기'"
+    },
+    {
+      "at": "2026-12-17T12:37:26+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 99분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(VMO)에게 다시 넘김(3번째). need-user 계약(개선안 20261217012823_INC applied), 다음 행동 '개선안 결과 확인 뒤 사건 닫기'"
+    },
+    {
+      "at": "2026-12-17T17:53:51+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "VMA 창 실행 20261216_174351_claude 의 console.jsonl 134, 152번 줄 답변이 영문(한글 0자)임. 실행 로그 2026-12-16T17-43-51_claude_wb2.log 1행에 한국어 시스템 지시(workbench.js:508, 511 KO_SYS_PROMPT, 개선안 20261216004023_INC 12-16 02:36 반영)가 들어 있었는데도 도구 호출 전 한 줄 진행 문장이 영문으로 남음. 반영 뒤 VMA 실행 34회 중 8회, 답변 115건 중 14건(반영 전 435건 중 108건)",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "console.jsonl 답변 12건의 한글, 영문 글자 수 대조",
+        "result": "134번 줄 한글 0, 영문 41, 152번 줄 한글 0, 영문 77. 나머지 10건 한국어"
+      },
+      {
+        "grade": "A",
+        "what": "12-13 이후 _claude 실행 157회의 영문 답변 비율을 개선안 반영 시각(12-16 02:36) 전후로 측정(감지기 alText 셈법, %TEMP%/u93_rate.js)",
+        "result": "전 123회 중 32회, 답변 24.8%. 뒤 34회 중 8회, 답변 12.2%. 뒤 34회 전부 시스템 지시 있음, 영문 14건 전부 도구 호출 전 진행 문장"
+      },
+      {
+        "grade": "A",
+        "what": "영문 답변이 나온 위치(앞선 도구 호출 수) 확인",
+        "result": "7~53번째로 흩어짐. 실행이 길어질수록 영문이 는다는 가설은 맞지 않음"
+      },
+      {
+        "grade": "A",
+        "what": "사건 20261216_234917_R12_ALL 에 조치 기록 1줄 추가, waitWhy '개선안 반영 대기(진행 문장 영문 정정)'",
+        "result": "actions 4건으로 늘어남"
+      }
+    ],
+    "changed_files": [
+      ".vibe/orch/incidents/20261216_234917_R12_ALL.json"
+    ],
+    "verify": "2026-12-17 01:3x node %TEMP%/u93_rate.js 실행. 출력 pre runs 123 badRuns 32 ans 435 bad 108, post runs 34 badRuns 8 ans 115 bad 14 sysp 34. 코드 변경은 하지 않아 시험은 실행하지 않음",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "summary": "감지 맞음. 같은 원인의 열린 사건 20261216_234916_R12_ALL_2, 20261216_234916_R12_ALL_3 도 이 안으로 함께 다룸. 지금 다른 작업이 고치는 tools/VibeManager/orch-improve.js 는 이 안의 대상이 아님",
+    "proposal": {
+      "title": "VMA 실행 중 영문 진행 문장을 감지하면 한국어 정정을 1번 넣고, 시스템 지시에 진행 문장 예시를 더함",
+      "level": "L3",
+      "levelWhy": "L2 조치(20261216004023_INC 시스템 지시)를 반영한 뒤에도 같은 감지기 U93 이 실행 8회(20261216_095253, 101253, 105033, 140825, 150939, 155114, 164639, 174351)에서 다시 걸림. 같은 사용자 지적 감지기가 해결 뒤 다시 걸린 조건",
+      "impact": "fix",
+      "evidence": "workbench.js:508 --append-system-prompt, :511 KO_SYS_PROMPT. 실행 로그 2026-12-16T17-43-51_claude_wb2.log 1행에 지시 있음. 반영 뒤 영문 14건 머리글 'Now I add', 'Now append', 'Rerun the parse comparison', 'Changelog and style check' 등 전부 도구 호출 전 한 줄. 추가 지시 통로 workbench.js:1646 claudeInject, 답변 표시 workbench.js:1691",
+      "targets": [
+        "tools/VibeManager/workbench.js",
+        "tools/VibeManager/test/t_claude_args_lang.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "전: KO_SYS_PROMPT 1문장만 넘기고 실행 중 영문 진행 문장은 그대로 나옴. 후: (1) KO_SYS_PROMPT 에 '도구를 부르기 전 한 줄 진행 문장도 한국어로 쓴다. 예: Now add H26 rule rows → 이어서 H26 규칙 행을 추가합니다' 를 덧붙임. (2) workbench.js:1691 assistant text 처리에서 감지기 alText 와 같은 셈법(40자 이상, 한글 30% 미만)으로 영문 답변을 판정함. 실행마다 첫 1건에만 claudeInject 로 '방금 진행 문장이 영문이었습니다. 이후 진행 문장과 보고는 한국어로 씁니다.'를 넣고 Console 에 meta 1줄을 남김. language en 설정이면 두 가지 다 하지 않음. workbench.js 는 다른 작업이 함께 고치므로 해당 줄만 Edit",
+      "verify": "node tools/VibeManager/test/t_claude_args_lang.js(시스템 지시 예시 포함, language en 이면 빠짐, 영문 판정 함수가 134번 줄 문장을 영문으로, 한국어 답변을 한국어로 판정, 실행당 정정 1번) + node tools/VibeManager/test/run_all.js + node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager. 효과 측정은 node %TEMP%/u93_rate.js 의 cut 을 반영 시각으로 바꿔 실행. 지금 값은 반영 뒤 실행 34회 중 8회, 답변 115건 중 14건(12.2%). 기대값은 답변 비율이 12.2% 아래로 내려가고 실행당 영문 답변이 최대 1건(정정 전 1건)인 것. 반영 전 미측정",
+      "rollback": "workbench.js 의 KO_SYS_PROMPT 를 종전 1문장으로 되돌리고, 1691 부근 영문 판정과 claudeInject 호출 줄을 지움. 시험 파일의 추가 항목 삭제",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U93"
+        ],
+        "funcs": [
+          "workbench.js:claudeArgs",
+          "workbench.js:askClaudeCore"
+        ],
+        "events": []
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261217012823_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217012823_INC",
+    "at": "2026-12-17T01:28:23+09:00"
+  },
+  "progressAt": "2026-12-17T01:28:23+09:00"
+}

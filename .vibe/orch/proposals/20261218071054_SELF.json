@@ -1,0 +1,105 @@
+{
+  "id": "20261218071054_SELF",
+  "at": "2026-12-18T07:10:54+09:00",
+  "ms": 1797545454310,
+  "source": "self",
+  "status": "applied",
+  "sig": "n_rules_keep.md hn 에 속도 보완 순서 통계 샘플 설정 sql 구조 인덱스 생성 힌트 마지막 반영",
+  "title": "10_RULES_KEEP.md H24 에 속도 보완 순서(통계, 샘플 설정, SQL 구조 → 인덱스 생성, 힌트 마지막) 반영",
+  "evidence": "규칙 R622 원래 지시 2026-12-16 16:55 'INDEX 생성 과 힌트 사용은 마지막 단계에서 진행해야 합니다.' · 개선안 before_after '10_RULES_KEEP.md H24 반영은 룰 변경이라 사용자 승인 대상으로 따로 올림'",
+  "targets": [
+    "tools/VibeManager/rules/10_RULES_KEEP.md"
+  ],
+  "before_after": "H24 항목 끝에 '보완 순서 = 통계, 옵티마이저 샘플 설정, SQL 구조 보완 → 인덱스 생성, 힌트(마지막 회차)' 1줄 추가",
+  "verify": "grep -n '인덱스 생성' tools/VibeManager/rules/10_RULES_KEEP.md · 반영 전 미측정 · 기대: H24 절에 1줄 나옴",
+  "rollback": "추가한 1줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T07:34:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T07:35:18+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 352/352개 파일 통과(PASS 10965, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:22:36), 정의 정합 통과 · 백업 태그 20261218_self0735"
+    },
+    {
+      "at": "2026-12-18T07:35:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T07:39:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 117개 파일 통과, 시험 352/352개 파일 통과(PASS 10965, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18T07:39:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-18 07:3x Grep 개수 '인덱스 생성' 0건(반영 전) → 1건(반영 뒤, 189행 H24). 대기 안 20261217065009_SELF 확인: Grep 'NO_INDEX|R601|R603' 0건이라 해결되지 않아 also_resolved 에 넣지 않음 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-18T07-35-30_20261218071054SELF_claude_orch.log",
+      "sec": 33,
+      "costUsd": 0.49736640000000004,
+      "files": [
+        "tools/VibeManager/rules/10_RULES_KEEP.md"
+      ]
+    }
+  ],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261218064027_SELF",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797546894348,
+  "autoFp": "c0c3f5fdc9",
+  "applyStartMs": 1797546930375,
+  "aiEndMs": 1797546963332,
+  "verifyJudge": {
+    "at": "2026-12-18T07:36:12+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 117개 파일 통과, 시험 352/352개 파일 통과(PASS 10965, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261218_self0735",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797547145279,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "Grep '인덱스 생성' tools/VibeManager/rules/10_RULES_KEEP.md: 반영 전 0건 → 반영 뒤 1건. 일치한 줄은 189행, 패턴 '^\\| H24 \\|.*5\\) 보완 순서 = 통계' 로 H24 행 안인지 확인함"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/rules/10_RULES_KEEP.md"
+    ],
+    "verify_result": "2026-12-18 07:3x Grep 개수 '인덱스 생성' 0건(반영 전) → 1건(반영 뒤, 189행 H24). 대기 안 20261217065009_SELF 확인: Grep 'NO_INDEX|R601|R603' 0건이라 해결되지 않아 also_resolved 에 넣지 않음",
+    "obsolete": null,
+    "note": "H24 는 표의 한 행이라 셀 안에서 줄을 바꾸지 않고 본문 셀 끝에 '5) 보완 순서' 조항으로 이어 붙임. 고친 파일이 md 1개라 node --check, run_all.js 는 돌리지 않았고 반영 뒤 검사는 VMO 가 돌림. 대기 안 20261217065009_SELF(R601, R603 조항)는 이 안의 범위 밖이라 그대로 대기임",
+    "followups": []
+  },
+  "snap": "prop_20261218071054_SELF"
+}

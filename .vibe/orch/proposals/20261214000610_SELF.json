@@ -3,7 +3,7 @@
   "at": "2026-12-14T00:06:10+09:00",
   "ms": 1797174370539,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn|newdet|batchitemrepeat linkincidents acting selfkey rn",
   "title": "사용자 지적 감지기 U79, U80 batchItemRepeat(BATCH JOB 에서 완료한 작업이 되풀이됨)를 추가하고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침",
   "evidence": "level L2. levelWhy: 감지기 1건 추가와 원인이 확인된 시험 실패 1건. 사용자 지적 U79(2026-12-05 09:49) \"batch job 에서 동일 작업이 반복되고 있는 것 같은데 확인 해주세요.\", U80(2026-12-05 10:25) \"지금 BATCH JOB 이 다음 순서를 보면 5번을 완료 했는데, 다시 대기에 5번이 보입니다.\" tools/VibeManager/user_checks.json:952~970 의 두 항목은 detector batchItemRepeat, status pending-detector 이고 orch-usercheck.js 에 batchItemRepeat 가 없음(되돌려진 상태). 앞 반영(2026-12-13 23:52~23:59)의 감지기는 시험 9건을 통과했고 그때 기록으로 돌린 결과는 0건임. 앞 반영의 편집 글은 .vibe/logs/2026-12-13T23-52-52_20261211210347SELF_claude_orch.log 128, 130, 135줄에 있음. 되돌린 사유는 반영 전부터 있던 t_orch_agent.js FAIL 3 이고 원인은 orch-improve.js:190~194 linkIncidents 의 acting 조건임. 같은 고침만 담은 20261212192641_INC 는 pending 이라 이 안이 먼저 돌면 다시 막힘. 20261213233153_SELF(U75), 20261213234926_SELF(U77)에도 같은 고침이 있으나 원인 일부만 같아 dupOf 를 쓰지 않음. 게이트 비교에서 실행마다 바뀌는 값을 빼는 일은 대기 안 20261212215625_SELF 에 있어 넣지 않음. (반영 실패한 20261211210347_SELF 를 고친 안 · 원인 U79 편집과 무관한 기존 시험 실패를 게이트가 새 실패로 셈. (1) 반영 전 게이트(history 2026-12-13 23:52:45)와 반영 뒤 게이트(23:59:54)가 둘 다 시험 303/305, FAIL 5 임. PASS 만 8649 → 8658 로 늘었고, 이는 U79 시험 9건(t_orch_usercheck.js PASS 837 → 846, FAIL 0)과 같은 수임. 반영 전 어긋난 2건의 원문은 기록에서 찾지 못해 건수로 대조함. (2) t_orch_agent.js 실패 문장에 실행마다 바뀌는 개선안 번호(20261213235730_INC)가 들어감. tools/VibeManager/orch-improve.js:597 gateKey 는 건수, 줄 번호, 초 값만 빼고 개선안 번호는 빼지 않아 gateSame(:602), gateNewBad(:612)가 다른 문장으로 봄. 같은 시험이 U75(23:30, 번호 20261213232801_INC), U77(23:43, 번호 20261213234121_INC) 반영도 같은 문장으로 막음. (3) 시험 실패의 원인은 orch-improve.js:190~194 linkIncidents 임. 조치 중()",
@@ -72,6 +72,54 @@
           "tools/vibemanager/test/t_orch_improve.js"
         ]
       }
+    },
+    {
+      "at": "2026-12-17T04:30:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T04:31:36+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10472, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 04:27:20), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self0430"
+    },
+    {
+      "at": "2026-12-17T04:32:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T04:37:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 39개 파일 통과, 시험 36개 통과(83.6초), 문장 규칙 위반 0 · 84.8초(검사별 ms 구문 1129, 시험 83635, 문장 규칙 203, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-usercheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T04:37:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건. 2026-12-17 04:33~04:35. node --check orch-usercheck.js 오류 없음. t_orch_agent.js ALL PASS → ALL PASS. t_orch_usercheck.js PASS 1255, FAIL 0 → PASS 1266, FAIL 0, ALL PASS(U79/U80 새 11건 PASS). t_orch_improve.js ALL PASS → ALL PASS. t_incident_handler.js ALL PASS → ALL PASS. U79, U80 pending-detector → ac · 변경 8개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/extension.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-17T04-32-07_20261214000610SELF_claude_orch.log",
+      "sec": 243,
+      "costUsd": 1.4728670000000004,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_wb_load.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    },
+    {
+      "at": "2026-12-17T04:40:44+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
     }
   ],
   "self": true,
@@ -122,5 +170,77 @@
   "waitNote": "",
   "trimmed": [
     "20261212192641_INC"
-  ]
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797449424660,
+  "autoFp": "55caa9e251",
+  "applyStartMs": 1797449527643,
+  "aiEndMs": 1797449770309,
+  "verifyJudge": {
+    "at": "2026-12-17T04:36:16+09:00",
+    "verified": true,
+    "text": "실행 통과 5건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 39개 파일 통과, 시험 36개 통과(83.6초), 문장 규칙 위반 0 · 84.8초(검사별 ms 구문 1129, 시험 83635, 문장 규칙 203, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261217_self0430",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-usercheck.js"
+  ],
+  "appliedMs": 1797449862670,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_agent.js tools/VibeManager · 반영 전 ALL PASS(FAIL 0, 20261212192641_INC 로 이미 고쳐짐) → 반영 뒤 ALL PASS. 'PASS 자동 반영 기준 밖 개선안 = 승인 대기', 'PASS 같은 제목 2번 = 1건', 'PASS (마) 조치가 도는 중 되살리기' 확인"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager · 반영 전 PASS 1255, FAIL 0, U79 시험 0건 → 반영 뒤 PASS 1266, FAIL 0, ALL PASS. 새 11건(U79 통과 표본 4, 실패 표본 3, U79/U80 같은 key 1, 진행 중 BATCH JOB 없음 1, 원장 U79 1, 원장 U80 1) PASS"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_improve.js tools/VibeManager · 반영 전 ALL PASS → 반영 뒤 ALL PASS(PASS 136, FAIL 0). 'PASS incident 로 가리킨 사건: acting = handler 없음, open = handler.ref 가 그 안 id', 'PASS selfKey S8|X 개선안 = R12|S8|X 사건(open, acting)…' 2건 확인"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_incident_handler.js tools/VibeManager · 반영 전 ALL PASS → 반영 뒤 ALL PASS(PASS 5, FAIL 0)"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "python 으로 user_checks.json 읽음 · 반영 전 U79, U80 pending-detector → 반영 뒤 [('U79','active'),('U80','active')]"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-17 04:33~04:35. node --check orch-usercheck.js 오류 없음. t_orch_agent.js ALL PASS → ALL PASS. t_orch_usercheck.js PASS 1255, FAIL 0 → PASS 1266, FAIL 0, ALL PASS(U79/U80 새 11건 PASS). t_orch_improve.js ALL PASS → ALL PASS. t_incident_handler.js ALL PASS → ALL PASS. U79, U80 pending-detector → active. python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet: 'orch-usercheck.js | 문장 588 | 위반 0 |  | 제외 1'(반영 전 0 → 0). 전체 시험 run_all.js 는 지시대로 미실행(묶음 끝 VMO 게이트)",
+    "obsolete": null,
+    "note": "before_after (1)(2)는 20261212192641_INC 로 이미 반영돼 고치지 않음. 편집 전 t_orch_agent.js 가 ALL PASS 였음. (3) batchItemRepeat 를 orch-usercheck.js 의 U45 주석 앞에 넣었고 결과 key 는 S13|U79|<BATCH JOB id> 로 고정함. (4) U79, U80 active. (5) 앞 반영 로그 135줄의 U79 시험 9건에 U80 원장 확인 1건과 U79/U80 같은 key 확인 1건을 더함. 시험 위치는 로그의 기준 줄(want = { U41:)이 지금 { U59: 로 바뀌어 같은 블록의 그 줄 앞에 넣음. U81 batchItemRerun(orch-usercheck.js:1608~)은 사유 있는 다시 시작을 빼므로 이번 감지기와 판정이 다름. 함께 보라고 한 대기 안 9건(U3, U103, U105~U111, U75)은 이번 반영으로 해결된 것이 없어 also_resolved 를 비움. t_orch_agent.js, orch-improve.js, t_orch_improve.js 는 고치지 않음"
+  },
+  "snap": "prop_20261214000610_SELF",
+  "earlyClosed": "2026-12-17T04:37:43+09:00",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

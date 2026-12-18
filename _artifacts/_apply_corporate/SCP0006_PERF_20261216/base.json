@@ -1,0 +1,148 @@
+[
+ {
+  "args": [
+   "81",
+   "ALL",
+   "",
+   "",
+   "202612",
+   "202711",
+   "ALL",
+   null
+  ],
+  "rows": 184,
+  "hash": "983cc5cd253142c9cde603bab14e6b6f",
+  "shash": "9f51d0bd373c16b0c240451e97fab3dd",
+  "res": null,
+  "proc": 2.01,
+  "fetch": 0.04,
+  "sql": [
+   {
+    "sec": 1.99,
+    "execs": 1,
+    "gets": 142252,
+    "sql_id": "364u91bp01rxp",
+    "phv": 0,
+    "where": "-:0 begin PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_SITE(:1,:2,:3,:4,:5,:6,:7,:8,:9,:1"
+   },
+   {
+    "sec": 1.18,
+    "execs": 1,
+    "gets": 32415,
+    "sql_id": "1yq6g5z9xf1cf",
+    "phv": 2844774574,
+    "where": "PKG_SCP0006:446 INSERT INTO GT_0006_FINAL_ITEM ( DIVISION_ID , ITEM_ID , OPERATION_GROUP_ID , EL"
+   },
+   {
+    "sec": 0.15,
+    "execs": 1,
+    "gets": 16023,
+    "sql_id": "aj4har74q31fa",
+    "phv": 1995631924,
+    "where": "PKG_SCP0006:737 INSERT INTO GT_0006_PIVOT ( DIVISION_ID , DIVISION_NAME , SCM_SITE_ID , PROJECT_"
+   }
+  ],
+  "runs": [
+   [
+    43.08,
+    0.04
+   ],
+   [
+    2.01,
+    0.04
+   ]
+  ]
+ },
+ {
+  "args": [
+   "82",
+   "ALL",
+   "",
+   "",
+   "202612",
+   "202711",
+   "ALL",
+   null
+  ],
+  "rows": 258,
+  "hash": "badf6b43c214b99134e40e61ebdb7c99",
+  "shash": "b5e209302506ea83af899e952775b613",
+  "res": null,
+  "proc": 2.19,
+  "fetch": 0.03,
+  "sql": [
+   {
+    "sec": 2.17,
+    "execs": 1,
+    "gets": 164365,
+    "sql_id": "364u91bp01rxp",
+    "phv": 0,
+    "where": "-:0 begin PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_SITE(:1,:2,:3,:4,:5,:6,:7,:8,:9,:1"
+   },
+   {
+    "sec": 1.14,
+    "execs": 1,
+    "gets": 32415,
+    "sql_id": "1yq6g5z9xf1cf",
+    "phv": 2844774574,
+    "where": "PKG_SCP0006:446 INSERT INTO GT_0006_FINAL_ITEM ( DIVISION_ID , ITEM_ID , OPERATION_GROUP_ID , EL"
+   }
+  ],
+  "runs": [
+   [
+    54.65,
+    0.03
+   ],
+   [
+    2.19,
+    0.03
+   ]
+  ]
+ },
+ {
+  "args": [
+   "40",
+   "ALL",
+   "",
+   "",
+   "202612",
+   "202711",
+   "ALL",
+   null
+  ],
+  "rows": 119,
+  "hash": "d3266430d2c868979f190694cbc1ebaa",
+  "shash": "bb6ca84c624d331f0fca74d7ea745da5",
+  "res": null,
+  "proc": 1.76,
+  "fetch": 0.02,
+  "sql": [
+   {
+    "sec": 1.75,
+    "execs": 1,
+    "gets": 79469,
+    "sql_id": "364u91bp01rxp",
+    "phv": 0,
+    "where": "-:0 begin PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_SITE(:1,:2,:3,:4,:5,:6,:7,:8,:9,:1"
+   },
+   {
+    "sec": 1.11,
+    "execs": 1,
+    "gets": 32565,
+    "sql_id": "1yq6g5z9xf1cf",
+    "phv": 2844774574,
+    "where": "PKG_SCP0006:446 INSERT INTO GT_0006_FINAL_ITEM ( DIVISION_ID , ITEM_ID , OPERATION_GROUP_ID , EL"
+   }
+  ],
+  "runs": [
+   [
+    41.13,
+    0.02
+   ],
+   [
+    1.76,
+    0.02
+   ]
+  ]
+ }
+]

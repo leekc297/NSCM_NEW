@@ -7,7 +7,7 @@
 //     toYyyymm)는 SP 인자로 서버에서 거른다(Search 시점 적용, PROC_M 실측 2026-12-09). Period 빈 값 = SP 기본
 //     (AI 기준년월부터 14개월) — 처음 열 때 빈 값으로 조회하고 헤더 SP 의 월 범위를 Period 칸에 채운다.
 //   저장: P_DMF0084_SAVE_AI_MODEL_ADJ — 바뀐 칸만 JSON 배열(CLOB data)로 보낸다. 사용자는 BE 가 sesUserId 로 주입.
-//   조정 사유: SP 의 '조정 사유' 행(FCST_ADJ 아래) 월 칸을 클릭하면 AdjReasonEditModal(콤보 + 기타 Comment)로 입력하고
+//   조정 사유: SP 의 'ADJ Reason' 행(FCST_ADJ 아래) 월 칸을 클릭하면 AdjReasonEditModal(콤보 + 기타 Comment)로 입력하고
 //     Save 에서 수량과 함께 보낸다.
 import {
   AllowMerging,
@@ -112,7 +112,7 @@ const qty = (v: unknown): number | null =>
   v === null || v === undefined || v === '' ? null : Number(v);
 
 // 저장 칸 1건 — SP P_DATA JSON 배열 원소(PK 6 + 수량). END_CUSTOMER 빈 값은 SP 가 '/' 로 바꾼다.
-//   DEMAND_TYPE 없음 = FCST_ADJ(SP 기본). 조정 사유 칸은 DEMAND_TYPE '조정 사유' + ADJ_REASON.
+//   DEMAND_TYPE 없음 = FCST_ADJ(SP 기본). 조정 사유 칸은 DEMAND_TYPE 'ADJ Reason' + ADJ_REASON.
 interface AdjCell {
   DIVISION_ID: string;
   YYYYMM: string;
@@ -125,8 +125,9 @@ interface AdjCell {
   ADJ_REASON?: string;
 }
 
-// 조정 사유 행 — SP 가 Measure 값 '조정 사유' 로 내려 주고, 원본 값은 월 칸 이름 + '_REASON' 칸에 둔다.
-const REASON_TYPE = '조정 사유';
+// 조정 사유 행 — SP 가 Measure 값 'ADJ Reason' 으로 내려 주고(조회·저장 동일 리터럴, PKG_DMF0084 실측 2026-12-17),
+//   원본 값은 월 칸 이름 + '_REASON' 칸에 둔다.
+const REASON_TYPE = 'ADJ Reason';
 const REASON_SUFFIX = '_REASON';
 
 // 자동 계산 Measure — 조정 수량 입력 시 Model = 일반 + 보증, Total = Model + 조정(스펙 4번).
@@ -268,7 +269,7 @@ export const AiModelAdjModal = ({
   const periodTo = draft.to || (periodFrom ? addMonths(periodFrom, 13) : '');
 
   // 행 가공 — ROW_IDX = 원본(o_rc1) 위치(저장 시 편집값을 원본 값과 비교), GROUP_KEY = 병합 묶음 키.
-  //   조정 사유 행(DEMAND_TYPE '조정 사유')은 원본 '유형^Comment' 이 M_YYYYMM_REASON(숨김)에 오고 수량 칸
+  //   조정 사유 행(DEMAND_TYPE 'ADJ Reason')은 원본 '유형^Comment' 이 M_YYYYMM_REASON(숨김)에 오고 수량 칸
   //   M_YYYYMM 은 빈 칸이다(SP 실측 2026-12-11). 수량 칸에 표시 문구를 넣어 보이게 한다(엑셀도 이 문구).
   //   사유 목록이 늦게 와도 표시 문구가 맞도록 목록에 따라 다시 만든다(목록은 열 때 함께 와 편집 전이다).
   const sourceRows = useMemo(() => (data?.o_rc1 ?? []) as AdjRow[], [data]);
@@ -366,7 +367,7 @@ export const AiModelAdjModal = ({
   const handleSearch = () => setApplied({ ...draft });
 
   // 바뀐 칸 수집 — FCST_ADJ 행(EDIT_FLAG 'Y')의 수량 칸, 조정 사유 행의 사유 칸 중 원본과 다른 칸만.
-  //   사유 칸은 DEMAND_TYPE '조정 사유' + ADJ_REASON('유형^Comment', 빈 값 = 지움)으로 보낸다 — SP 가 같은 키
+  //   사유 칸은 DEMAND_TYPE 'ADJ Reason' + ADJ_REASON('유형^Comment', 빈 값 = 지움)으로 보낸다 — SP 가 같은 키
   //   FCST_ADJ 행의 ADJ_REASON 만 바꾸고 수량은 그대로 둔다(SP 실측 2026-12-11).
   const collectChangedCells = (): AdjCell[] => {
     const monthCols = staticColumns.filter(c => c.colNm.startsWith('M_')).map(c => c.colNm);

@@ -1,0 +1,120 @@
+{
+ "proposal": {
+  "id": "20261217230700_SELF",
+  "title": "vq-route.js, jobs.js, flow-panel.js 검증 폴더 고정",
+  "evidence": "vq-route.js:42 · jobs.js:55 · flow-panel.js:128,157",
+  "targets": [
+   "tools/VibeManager/vq-route.js",
+   "tools/VibeManager/jobs.js",
+   "tools/VibeManager/flow-panel.js",
+   "tools/VibeManager/test/t_chain_skip_post.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_dblscroll_orbit.js",
+   "tools/VibeManager/test/t_flow_panel_novscode.js",
+   "tools/VibeManager/test/t_job_autodel.js",
+   "tools/VibeManager/test/t_job_dup.js",
+   "tools/VibeManager/test/t_job_list.js",
+   "tools/VibeManager/test/t_job_par.js",
+   "tools/VibeManager/test/t_job_resume.js",
+   "tools/VibeManager/test/t_job_runner.js",
+   "tools/VibeManager/test/t_job_tidy.js",
+   "tools/VibeManager/test/t_job_unv.js",
+   "tools/VibeManager/test/t_job_verdict.js",
+   "tools/VibeManager/test/t_joblist_engine.js",
+   "tools/VibeManager/test/t_jobs_focus.js",
+   "tools/VibeManager/test/t_jobs_prog_scroll.js",
+   "tools/VibeManager/test/t_jobs_recent.js",
+   "tools/VibeManager/test/t_orch_ccwork.js",
+   "tools/VibeManager/test/t_orch_coreauto.js",
+   "tools/VibeManager/test/t_orch_hotreload.js",
+   "tools/VibeManager/test/t_orch_selfcheck_hidden.js",
+   "tools/VibeManager/test/t_orch_stopleak.js",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_orch_userrule.js",
+   "tools/VibeManager/test/t_project_roundtrip.js",
+   "tools/VibeManager/test/t_project_switch.js",
+   "tools/VibeManager/test/t_resume_failed.js",
+   "tools/VibeManager/test/t_self_realrun.js",
+   "tools/VibeManager/test/t_task_pick_edge.js",
+   "tools/VibeManager/test/t_tiptheme.js",
+   "tools/VibeManager/test/t_uidesign_job.js",
+   "tools/VibeManager/test/t_usercheck_u17_u28.js",
+   "tools/VibeManager/test/t_vm_popup.js",
+   "tools/VibeManager/test/t_vm_settings_env.js",
+   "tools/VibeManager/test/t_vma_restore.js",
+   "tools/VibeManager/test/t_vq_batchperf.js",
+   "tools/VibeManager/test/t_vq_route.js",
+   "tools/VibeManager/test/t_webview_kit.js",
+   "tools/VibeManager/test/t_webview_syntax.js",
+   "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "전: p.root+'Doc/verify'. 후: p.verifyDir",
+  "verify": "Grep \"'Doc', 'verify'\" 3개 파일: 반영 전 4 → 반영 뒤 0",
+  "sig": "vq route.js jobs.js flow panel.js 검증 폴더 고정",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261217_161711"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "expect": "반영 전 3 → 반영 뒤 0",
+    "note": "기대값 바로잡음 인정 안 됨. grep -o \"'Doc', 'verify'\" 3개 파일: 반영 전 3(jobs.js:55, flow-panel.js:128, 157 · vq-route.js:42 는 이미 p.verifyDir) → 반영 뒤 grep -c 출력 vq-route.js:0, jobs.js:0, flow-panel.js:0"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/jobs.js",
+   "tools/VibeManager/flow-panel.js",
+   "tools/VibeManager/vq-route.js",
+   "tools/VibeManager/test/t_vq_route.js",
+   "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "verify_result": "00:16:26 반영 전 grep -o 건수 3 → 00:16:47 반영 뒤 grep -c 0/0/0. node --check jobs.js, flow-panel.js, vq-route.js = SYNTAX_OK. doc_style.py --quiet: vq-route.js 위반 0, jobs.js 위반 0, flow-panel.js 위반 0(반영 전 0 그대로). 00:18:13 run_all.js --only 40개: 'ALL OK  파일 40/40  PASS 2578  FAIL 0  재실행 0  삭제 0  동시 8  동시실패 단독통과 0  72.1s'. 전체 시험(run_all.js 인자 없음)은 묶음 지시로 미실행, VMO 게이트가 실행.",
+  "obsolete": null,
+  "note": "jobs.js:55 chk 경로, flow-panel.js:128 vd, flow-panel.js:157 fe_gate.json 경로를 p.verifyDir 기준으로 바꿈. vq-route.js:42 는 반영 전부터 p.verifyDir 사용이라 고치지 않음. 대기 안 20261216092312_SELF, 20261217102817_SELF 는 이번 변경과 다른 줄, 다른 원인이라 also_resolved 에 넣지 않음.",
+  "also_resolved": [],
+  "followups": [
+   {
+    "title": "개선안 20261217230700_SELF 검증 기대값 바로잡음(반영 전 4 → 3)",
+    "evidence": "반영 전 grep -o \"'Doc', 'verify'\" vq-route.js jobs.js flow-panel.js 출력 3건. vq-route.js:42 는 이미 path.join(p.verifyDir, '_vq', ...) 사용",
+    "targets": [],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "전: verify 기대 '반영 전 4'. 후: '반영 전 3'(vq-route.js 는 앞선 반영에서 이미 바뀜)",
+    "verify": "grep -c \"'Doc', 'verify'\" tools/VibeManager/vq-route.js tools/VibeManager/jobs.js tools/VibeManager/flow-panel.js = 0/0/0(지금 잰 값)",
+    "rollback": "기록만 하므로 되돌릴 것 없음",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "00:04:34 VMO: 반영 전 게이트:구문 검사 116개 파일 통과, 시험 348/348개 파일 통과(PASS 10853, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0001",
+  "00:05:10 VMO: 반영 시작",
+  "00:08:27 VMO: 반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 40개(vq-route.js 복원 실패: UNKNOWN: unknown error, copyfile 'C:\\Projects\\NSCM\\.vibe\\orch\\snap\\prop_20261217230700_SELF\\files\\tools\\VibeManager\\vq-route.js' -> 'C:\\Projects\\NSCM\\tools\\VibeManager\\vq-route.js' / jobs.js 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 tools/VibeManager/jobs.js.bak_prerestore_20261218_000823 / flow-panel.js 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 tools/VibeManager/flow-panel.js.bak_prerestore_20261218_000823 / t_vq_route.js 복원 실패: UNKNOWN: unknown error, copyfile 'C:\\Projects\\NSCM\\.vibe\\orch\\snap\\prop_20261217230700_SELF\\files\\tools\\VibeManager\\test\\t_vq_route.js' -> 'C:\\Projects\\NSCM\\tools\\VibeMana) · 다시 대기(실패로 세지 않음)",
+  "00:10:56 VMO 자동(게이트 통과 조건): 승인",
+  "00:15:50 VMO: 반영 전 게이트:구문 검사 116개 파일 통과, 시험 347/348개 파일 통과(PASS 10852, FAIL 1)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261218_self0011",
+  "00:16:13 VMO: 반영 시작",
+  "00:18:47 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "00:18:48 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 00:16:26 반영 전 grep -o 건수 3 → 00:16:47 반영 뒤 grep -c 0/0/0. node --check jobs.js, flow-panel.js, vq-route.js = SYNTAX_OK. doc_style.py --quiet: vq-route.js 위반 0, jobs.js 위반 0, flow-panel.js 위반 0(반영 전 0 그대로). 00:18:13 run_all.js --only 40개: 'ALL OK  파일 40/40  PASS 2578  FAIL 0   · AI 편집만 되돌림(대상 파일 43개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261217230700_SELF",
+ "heldFollowups": [
+  {
+   "title": "개선안 20261217230700_SELF 검증 기대값 바로잡음(반영 전 4 → 3)",
+   "evidence": "반영 전 grep -o \"'Doc', 'verify'\" vq-route.js jobs.js flow-panel.js 출력 3건. vq-route.js:42 는 이미 path.join(p.verifyDir, '_vq', ...) 사용",
+   "targets": []
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": [],
+ "relExpect": true,
+ "restart": false
+}

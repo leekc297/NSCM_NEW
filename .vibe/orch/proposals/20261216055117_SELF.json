@@ -3,7 +3,7 @@
   "at": "2026-12-16T05:51:17+09:00",
   "ms": 1797367877524,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "gen_ssp_usage_save.py 결과 파일 이름을 배포본 vn 이름과 머리 문구에 맞춤",
   "title": "gen_ssp_usage_save.py 결과 파일 이름을 배포본 V4 이름과 머리 문구에 맞춤",
   "evidence": "tools/DbConn/_scratch/gen_ssp_usage_save.py:70 p='.../SSP_사용현황_결과저장_ORACLE.sql' 이지만 Doc/SSP_USAGE 에는 SSP_사용현황_결과저장_ORACLE_V4.sql 만 있음. V4 머리 3~5행(압축 풀 위치, html 붙여넣기 안내)과 23행 PROMPT [V4] 줄이 생성기에 없음",
@@ -18,13 +18,112 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-18T08:52:03+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:53:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:38:47), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0853"
+    },
+    {
+      "at": "2026-12-18T08:56:02+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T08:59:11+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18T08:59:11+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-18 08:56:56 python -m py_compile tools/DbConn/_scratch/gen_ssp_usage_save.py → compile_ok. 임시 경로 생성 결과와 Doc/SSP_USAGE/SSP_사용현황_결과저장_ORACLE_V4.sql 비교: 반영 전 다른 줄 9(머리 3곳, PROMPT [V4] 1줄, 끝 PROMPT 2줄) → 반영 뒤 0, 바이트 일치 True · 변경 21개 파일 · 대상 목록 밖 변경 5개: Doc/_doc_inputs/SCP/README.md, Doc/_doc_inputs/SCP/inputs_coverage.csv, Doc/_doc_inputs/SSP/README.md, Doc/_doc_inputs/SSP/inputs_coverage.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T08-56-02_20261216055117SELF_claude_orch.log",
+      "sec": 82,
+      "costUsd": 0.7377663999999999,
+      "files": [
+        "Doc/_doc_inputs/SCP/README.md",
+        "Doc/_doc_inputs/SCP/inputs_coverage.csv",
+        "Doc/_doc_inputs/SSP/README.md",
+        "Doc/_doc_inputs/SSP/inputs_coverage.csv",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/01_PREPARE.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/02_RUN_1_SKIP.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/03_RUN_2_ERROR.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/04_RUN_3_ALERT.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_09.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_11.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_16.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_22.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_MON.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_MON01.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/06_EVIDENCE_1_SKIP.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/06_EVIDENCE_2_ERROR.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/06_EVIDENCE_3_ALERT.sql",
+        "tools/DbConn/_scratch/gen_ssp_usage_save.py",
+        "tools/Docs/doc_inputs.py",
+        "tools/Docs/ops_tobe.py",
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-18T09:07:47+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261216005307_SELF",
   "kind": "fix",
   "changeKind": "propagate",
-  "autoWaitMs": 1797370119088,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797551522727,
+  "autoFp": "db532fabb5",
+  "applyStartMs": 1797551762537,
+  "aiEndMs": 1797551844542,
+  "verifyJudge": {
+    "at": "2026-12-18T08:59:11+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0853",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797551951689,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -X utf8 %TEMP%/run_gen_v4.py %TEMP%/gen_v4_post.sql (생성기 p 를 임시 경로로 바꿔 실행 뒤 V4 와 difflib 비교). 반영 전 gen_lines 338, v4_lines 342, diff_changed_lines 9 → 반영 뒤 gen_lines 342, v4_lines 342, diff_changed_lines 0, 바이트 20220/20220 same True, default_path Doc/SSP_USAGE/SSP_사용현황_결과저장_ORACLE_V4.sql"
+      }
+    ],
+    "changed_files": [
+      "tools/DbConn/_scratch/gen_ssp_usage_save.py"
+    ],
+    "verify_result": "2026-12-18 08:56:56 python -m py_compile tools/DbConn/_scratch/gen_ssp_usage_save.py → compile_ok. 임시 경로 생성 결과와 Doc/SSP_USAGE/SSP_사용현황_결과저장_ORACLE_V4.sql 비교: 반영 전 다른 줄 9(머리 3곳, PROMPT [V4] 1줄, 끝 PROMPT 2줄) → 반영 뒤 0, 바이트 일치 True",
+    "obsolete": null,
+    "note": "VER='V4' 변수 하나로 파일 이름과 PROMPT 판 표시를 같이 바꿈. 끝 PROMPT 2줄도 V4 와 다르던 판 표시 줄이라 함께 맞춤. 배포본 V4 는 덮어쓰지 않았고 생성 결과는 %TEMP% 에만 씀. 이 생성기 전용 시험 파일 없음"
+  },
+  "snap": "prop_20261216055117_SELF",
+  "earlyClosed": "2026-12-18T08:59:11+09:00"
 }

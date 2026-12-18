@@ -3,7 +3,7 @@
   "at": "2026-12-16T05:52:07+09:00",
   "ms": 1797367927107,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "ssp 배치 시험 클라우드 실행 파일 run n개 다시 생성",
   "title": "SSP 배치 시험 클라우드 실행 파일(RUN 13개) 다시 생성",
   "evidence": "05:49 python tools/Analysis/ssp_batch_vt/gen_run.py 실행 결과 SPOOL 13줄 말고도 P_BEGIN 원문 줄 번호, 길이 값 112줄이 HEAD 와 다름(예 CUTOFF-01 536, 29305 → 541, 29727). 이번 안 범위 밖이라 HEAD 로 되돌림",
@@ -18,13 +18,142 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-18T08:50:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:53:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:38:47), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0853"
+    },
+    {
+      "at": "2026-12-18T08:55:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T08:57:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18T08:57:40+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 sqlplus /nolog 로 SPOOL C:\\TRANFILE\\RECEIVE\\SSP_VT_EVIDENCE_1_SKIP.html 을 열어 SP2-0556 없음 확인(반영 전 미측정) (sqlplus -S /nolog @vt_spool_chk.sql 실행이 'This command requir)"
+    },
+    {
+      "at": "2026-12-18T08:57:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 실행 못 함 1건. 2026-12-18 09:0x. v1: 반영 전 SPOOL 13줄 모두 상대 경로(SSP_VT_*.log/html), 0/13 → 반영 뒤 13/13 C:\\TRANFILE\\RECEIVE\\ 시작. git diff --stat 13 files changed, 72 insertions(+), 72 deletions(-). 바뀐 내용은 SPOOL 줄과 P_BEGIN 원문 줄 번호, 길이 값임(예 CUTOFF-01 536,29305 → 541,29727). v2: sqlplus 실행이 권한 승인 대상이라 막힘(blocked) · 변경 20개 파일 · 대상 목록 밖 변경 5개: Doc/_doc_inputs/SCP/README.md, Doc/_doc_inputs/SCP/inputs_coverage.csv, Doc/_doc_inputs/SSP/README.md, Doc/_doc_inputs/SSP/inputs_coverage.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T08-55-14_20261216055207SELF_claude_orch.log",
+      "sec": 70,
+      "costUsd": 0.7374345999999999,
+      "files": [
+        "Doc/_doc_inputs/SCP/README.md",
+        "Doc/_doc_inputs/SCP/inputs_coverage.csv",
+        "Doc/_doc_inputs/SSP/README.md",
+        "Doc/_doc_inputs/SSP/inputs_coverage.csv",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/01_PREPARE.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/02_RUN_1_SKIP.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/03_RUN_2_ERROR.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/04_RUN_3_ALERT.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_09.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_11.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_16.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_22.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_MON.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_MON01.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/06_EVIDENCE_1_SKIP.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/06_EVIDENCE_2_ERROR.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/06_EVIDENCE_3_ALERT.sql",
+        "tools/Docs/doc_inputs.py",
+        "tools/Docs/ops_tobe.py",
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-18T09:07:47+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261216005312_SELF",
   "kind": "fix",
   "changeKind": "propagate",
-  "autoWaitMs": 1797370119088,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797551459103,
+  "autoFp": "db532fabb5",
+  "applyStartMs": 1797551713991,
+  "aiEndMs": 1797551783758,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "sqlplus /nolog 로 SPOOL C:\\TRANFILE\\RECEIVE\\SSP_VT_EVIDENCE_1_SKIP.html 을 열어 SP2-0556 없음 확인(반영 전 미측정)",
+      "why": "sqlplus -S /nolog @vt_spool_chk.sql 실행이 'This command requires approval' 로 권한 차단됨. sqlplus 위치 C:\\oracle\\instantclient_23_26\\sqlplus, 로컬 C:\\TRANFILE\\RECEIVE\\ 폴더 있음. 임시 SQL 은 지움. 반영 전후 모두 미측정",
+      "status": "open",
+      "at": "2026-12-18T08:57:40+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-18T08:57:40+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0853",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797551860129,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Analysis/ssp_batch_vt/gen_run.py 실행, 출력 '{1: 173, 2: 123, 3: 14, ...} 339 339'. grep -h '^SPOOL [^O]' RUN/*.sql 결과 13줄이고 13줄 모두 'SPOOL C:\\TRANFILE\\RECEIVE\\' 로 시작함(반영 전 0/13 → 반영 뒤 13/13)"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "sqlplus -S /nolog @vt_spool_chk.sql 실행이 'This command requires approval' 로 권한 차단됨. sqlplus 위치 C:\\oracle\\instantclient_23_26\\sqlplus, 로컬 C:\\TRANFILE\\RECEIVE\\ 폴더 있음. 임시 SQL 은 지움. 반영 전후 모두 미측정"
+      }
+    ],
+    "changed_files": [
+      "Doc/verify/_common/SSP_BATCH_VT/RUN/01_PREPARE.sql",
+      "Doc/verify/_common/SSP_BATCH_VT/RUN/02_RUN_1_SKIP.sql",
+      "Doc/verify/_common/SSP_BATCH_VT/RUN/03_RUN_2_ERROR.sql",
+      "Doc/verify/_common/SSP_BATCH_VT/RUN/04_RUN_3_ALERT.sql",
+      "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_09.sql",
+      "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_11.sql",
+      "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_16.sql",
+      "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_22.sql",
+      "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_MON.sql",
+      "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_MON01.sql",
+      "Doc/verify/_common/SSP_BATCH_VT/RUN/06_EVIDENCE_1_SKIP.sql",
+      "Doc/verify/_common/SSP_BATCH_VT/RUN/06_EVIDENCE_2_ERROR.sql",
+      "Doc/verify/_common/SSP_BATCH_VT/RUN/06_EVIDENCE_3_ALERT.sql"
+    ],
+    "verify_result": "2026-12-18 09:0x. v1: 반영 전 SPOOL 13줄 모두 상대 경로(SSP_VT_*.log/html), 0/13 → 반영 뒤 13/13 C:\\TRANFILE\\RECEIVE\\ 시작. git diff --stat 13 files changed, 72 insertions(+), 72 deletions(-). 바뀐 내용은 SPOOL 줄과 P_BEGIN 원문 줄 번호, 길이 값임(예 CUTOFF-01 536,29305 → 541,29727). v2: sqlplus 실행이 권한 승인 대상이라 막힘(blocked)",
+    "obsolete": null,
+    "note": "생성기 gen_run.py 는 고치지 않았고 실행만 함(SPD = 'C:\\\\TRANFILE\\\\RECEIVE\\\\', gen_run.py:40). 00_RUN_ALL, 06_EVIDENCE_LIST, 07_FINISH, README 는 생성 결과가 HEAD 와 같아 바뀌지 않음. 클라우드 PC SPOOL 열기 확인은 사용자 실행 대상임"
+  },
+  "snap": "prop_20261216055207_SELF",
+  "earlyClosed": "2026-12-18T08:57:40+09:00"
 }

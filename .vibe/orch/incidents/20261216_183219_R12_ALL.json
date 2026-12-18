@@ -1,0 +1,121 @@
+{
+  "id": "20261216_183219_R12_ALL",
+  "at": "2026-12-16T18:32:19+09:00",
+  "ms": 1797413539876,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_proc_registry.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_proc_registry.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 26 · FAIL 1 · FAIL VM js 에 child_process 직접 require 없음 [\"orch-selfcheck.js\"] / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_proc_registry.js",
+    "file": "t_proc_registry.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-16T18:32:23+09:00",
+      "by": "VMO",
+      "what": "같은 서명으로 2회 조치한 뒤 다시 발생. 자동 조치 중단. 권장안: 같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음"
+    },
+    {
+      "at": "2026-12-16T18:32:23+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안: 같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-16T18:32:23+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-16T18:34:30+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 개선안 20261212202800_SELF 가 tools/VibeManager/orch-selfcheck.js:1697 portOpen 에 require('child_process') 를 직접 넣어 test/t_proc_registry.js:16-17 검사가 실패함. 반영 게이트 orch-improve.js:1245-1254 laterFix 가 시험 파일 이름만 보고 이 실패를 20261213133422_SELF 몫으로 넘겨 되돌리지 않음(18:11:50 history). 같은 넘김이 12-05 ~ 12-16 에 140건 넘게 있었 · 같이 도는 반영이 바꾼 파일 2개: Doc/vm_multi_project/p9/patches/docs.diff, Doc/vm_multi_project/p9/patches/tools_other.diff · 개선안 등록 20261216183430_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-16T18-32-30_inc20261216183219R12ALL_claude_orch.log",
+      "sec": 113,
+      "turns": 17,
+      "costUsd": 0.9846362000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-16T18:46:02+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라졌지만 개선안 20261216183430_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-16T18:50:39+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "rec": "같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음",
+  "autoRec": "2026-12-16T18:32:23+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "개선안 20261212202800_SELF 가 tools/VibeManager/orch-selfcheck.js:1697 portOpen 에 require('child_process') 를 직접 넣어 test/t_proc_registry.js:16-17 검사가 실패함. 반영 게이트 orch-improve.js:1245-1254 laterFix 가 시험 파일 이름만 보고 이 실패를 20261213133422_SELF 몫으로 넘겨 되돌리지 않음(18:11:50 history). 같은 넘김이 12-05 ~ 12-16 에 140건 넘게 있었고 t_orch_agent.js 실패는 12-12 ~ 12-14 동안 넘어가기만 함",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "node tools/VibeManager/test/t_proc_registry.js 혼자 다시 실행(2026-12-16 18:33:48)",
+        "result": "FAIL VM js 에 child_process 직접 require 없음 [\"orch-selfcheck.js\"] / SOME FAIL 재현"
+      },
+      {
+        "grade": "A",
+        "what": "proposals/*.json history 에서 '뒤 차례 안이 고칠 대상' 줄을 셈",
+        "result": "12-05 ~ 12-16 140건 넘음, 넘겨받은 안 6개, 시험 파일 7개"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. C 등급이라 수정하지 않음. 지금 잰 값: t_proc_registry.js FAIL 1(18:33:48)",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "반영 게이트가 반영 중인 안 자신의 파일을 가리키는 시험 실패를 뒤 차례 안에 넘기지 않게 함 + orch-selfcheck.js portOpen 원장 경유",
+      "level": "L3",
+      "levelWhy": "laterFix 넘김 12-05 ~ 12-16 140건 넘음. t_orch_agent.js 는 12-12 19:11 ~ 12-14 05:09 동안 130건 넘게 넘어감. 이번 t_proc_registry.js 실패는 넘긴 안이 직접 만든 실패(실패 문구에 그 안의 대상 orch-selfcheck.js 가 나옴)",
+      "evidence": "orch-improve.js:1249-1251 laterFix 는 시험 파일 이름이 같은지만 봄. 20261212202800_SELF history 18:11:49~50 '다시 실패 1건' 뒤 '되돌리지 않음(t_proc_registry.js → 20261213133422_SELF)'. orch-selfcheck.js:15 원장 경유 cp 가 있는데 1697 에서 child_process 를 직접 require 함. proc-registry.js:46 cp() 는 raw 를 복사하므로 spawnSync 가 있음",
+      "targets": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_laterfix_own.js"
+      ],
+      "newFiles": [
+        "tools/VibeManager/test/t_laterfix_own.js"
+      ],
+      "deletes": [],
+      "before_after": "(1) orch-selfcheck.js:1697 전 = const cp = require('child_process'). 후 = 이 줄을 지우고 15줄 모듈 cp(proc-registry 경유)의 spawnSync 를 씀. (2) orch-improve.js laterFix 전 = 실패 시험 파일 이름이 뒤 차례 안 targets 에 있으면 넘김. 후 = skip 집합(지금 판정 중인 안)의 시험이 아닌 대상 파일 이름이 실패 문구에 나오면 넘기지 않고 newBad 에 남김(되돌림). 시험에서 묶음 상태를 넣을 수 있게 laterFix(newBad, skip, o) 의 o.state, o.get 을 받음. (3) t_laterfix_own.js 새로 만듦: 실제 줄 'S2 t_proc_registry.js 실패: ... FAIL VM js 에 child_process 직접 require 없음 [\"orch-selfcheck.js\"]' 를 넣고 skip 안 targets 에 orch-selfcheck.js 가 있으면 covered 0건, 없으면 종전대로 covered 1건인지 단언함. 20261213133422_SELF 도 orch-selfcheck.js 를 대상으로 가지므로 반영 직전에 다시 읽고 1697 줄만 Edit 함",
+      "verify": "node tools/VibeManager/test/t_proc_registry.js: 지금 FAIL 1(18:33:48) → 기대 FAIL 0. node tools/VibeManager/test/t_laterfix_own.js: 반영 전 파일 없음 → 기대 ALL PASS. node tools/VibeManager/test/t_orch_selfcheck.js, t_gate_verdict.js: 반영 전 미측정 → 기대 기존 PASS 유지. test/run_all.js 게이트 통과",
+      "rollback": "반영 전 백업 태그로 orch-improve.js, orch-selfcheck.js 를 되돌리고 t_laterfix_own.js 를 지움",
+      "recurSig": {
+        "rules": [
+          "R12|S2|t_proc_registry.js"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-improve.js:laterFix",
+          "tools/VibeManager/orch-selfcheck.js:portOpen"
+        ],
+        "events": []
+      },
+      "impact": "fix",
+      "followups": []
+    }
+  },
+  "proposal": "20261216183430_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261216183430_INC",
+    "at": "2026-12-16T18:34:30+09:00"
+  },
+  "progressAt": "2026-12-16T18:34:30+09:00",
+  "gone": true
+}

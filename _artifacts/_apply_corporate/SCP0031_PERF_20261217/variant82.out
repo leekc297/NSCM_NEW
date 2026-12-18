@@ -1,0 +1,9 @@
+proc 5.52s
+proc RC1 fetch 10.35s rows 4618
+GT_SCP0031_FNL 1694124
+#1 ORIG 11.11s rows 4618 ord aae19166d3 set 0cd823101c
+#1 V1   34.45s rows 4618 ord aae19166d3 set 0cd823101c
+#1 V2   64.65s rows 4618 ord aae19166d3 set 0cd823101c
+#2 ORIG 10.68s rows 4618 ord aae19166d3 set 0cd823101c
+#2 V1   32.06s rows 4618 ord aae19166d3 set 0cd823101c
+#2 V2   28.01s rows 4618 ord aae19166d3 set 0cd823101c

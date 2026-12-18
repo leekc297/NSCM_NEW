@@ -42,7 +42,8 @@ function u21(props, s2, now) {
   uc.init({ paths: () => e, vmDir: path.join(e.root, 'vm'), mods: { 'orch-watch': { list: () => [] }, 'orch-improve': { list: () => props, meta: () => null }, 'orch-state': { snapshot: () => ({ chains: [] }) }, 'orch-selfcheck': { autoEligible: () => ({ ok: false }), preflight: () => ({ ok: true }) }, 'orch-history': { redact: s => s } }, events: () => [], sessionDirs: [] });
   return at(now || NOW, () => uc.check()).items.filter(i => i.uid === 'U21');
 }
-const gate = r => r.filter(i => /^S13\|U21\|게이트 시험\|/.test(i.key)); const N14 = Date.parse('2026-12-14T09:00:00+09:00'); const js = JSON.stringify;
+// 개선안 20261213071018_SELF: 원인 서명 묶음 key S13|U21|sig|게이트 시험|… 도 게이트 시험
+const gate = r => r.filter(i => /^S13\|U21\|(?:sig\|)?게이트 시험\|/.test(i.key)); const N14 = Date.parse('2026-12-14T09:00:00+09:00'); const js = JSON.stringify;
 
 // ① 실제 묶음
 { const a = lad(ucProps(), S2()); chk('① 실제 실패 11건, S2 는 t_packs.js 만 실패 = 묶음 후보 0건', a.n === 0, js(a));
@@ -50,8 +51,8 @@ const gate = r => r.filter(i => /^S13\|U21\|게이트 시험\|/.test(i.key)); co
 // ② U21. 24시간 안에 들도록 기준 시각을 2026-12-14 09:00, S2 를 08:00 으로 둠
 { const s = S2({ at: '2026-12-14T08:00:00+09:00' }); const cl = ['2026-12-14T05:00:00+09:00', '2026-12-14T05:30:00+09:00'].map((t, i) => P(`T_CL${i}`, 'a.js', t, '반영 실패. Claude exit 1 (시간 초과) · 대상 파일 1개 복원'));
   const a = u21(ucProps(), s, N14); chk("② U21 '게이트 시험' fail 0건", gate(a).length === 0, js(a.map(i => [i.level, i.key])));
-  const b = u21(ucProps().concat(cl), s, N14); const x = b.find(i => /실행 끊김/.test(i.key)); chk('② 제외 건수 11 을 detail 에 적음, 실행 끊김은 종전대로 셈', gate(b).length === 0 && !!x && /원인이 없어진 공통 시험 실패 11건 제외/.test(x.detail) && /실행 끊김 2건/.test(x.what), x && x.detail);
-  const c = gate(u21(ucProps(), null, N14)); chk('② 대조: S2 결과 없음 = 게이트 시험 11건 fail', c.length === 1 && c[0].level === 'fail' && /게이트 시험 11건/.test(c[0].what), js(c.map(i => i.what))); }
+  const b = u21(ucProps().concat(cl), s, N14); const x = b.find(i => /실행 끊김/.test(i.key)); chk('② 제외 건수 11 을 detail 에 적음, 실행 끊김은 원인 서명 1건(안 2개, 2회)', gate(b).length === 0 && !!x && /원인이 없어진 공통 시험 실패 11건 제외/.test(x.detail) && /실행 끊김 같은 원인 1건\(안 2개, 2회\)/.test(x.what), x && x.detail);
+  const c = gate(u21(ucProps(), null, N14)); chk('② 대조: S2 결과 없음 = 게이트 시험 같은 원인 1건(안 11개, 11회) fail', c.length === 1 && c[0].level === 'fail' && /게이트 시험 같은 원인 1건\(안 11개, 11회\)/.test(c[0].what), js(c.map(i => i.what))); }
 // ③ 지금도 실패하는 시험
 { const s = S2({}, [FAIL('t_orch_agent.js')]); const a = lad(ucProps(), s); chk('③ S2 에 t_orch_agent.js fail = 11건 그대로', a.n === 11, js(a));
   const r = lad(ucProps(), S2({}, [{ level: 'fail', what: '시험 실행기 결과 없음', key: 'S2|runner' }])); chk('③ S2 실행기 오류(S2|runner) = 11건 그대로', r.n === 11, js(r)); }

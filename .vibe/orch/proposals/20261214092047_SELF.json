@@ -3,7 +3,7 @@
   "at": "2026-12-14T09:20:47+09:00",
   "ms": 1797207647133,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "workbench.js 응답 중 경고 vma 창 이름 rn linkincidents acting 담당 t_orch_agent rn",
   "title": "응답 중 경고 2곳의 창 이름을 VMA 창에서 VMA 로 표시하고(R431), 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침",
   "evidence": "level L2. levelWhy: R431 미반영 2곳과 원인이 확인된 기존 시험 실패 1건. 규칙 R431 = 화면 ID 없는 작업 창은 모든 현황 표시에서 VMA 로 표시하고 VMU 번호를 붙이지 않음(원래 지시 2026-12-04 01:23). 2026-12-14 되돌린 뒤 소스 확인: tools/VibeManager/workbench.js:1408, :1474 의 경고가 `VMU#${this.inst}: AI Agent 가 아직 응답 중입니다.` 로 고정돼 있음. 앞 반영(20261209074721_SELF)은 verified true, t_vma_win_label.js ALL PASS 였고 t_orch_agent.js 때문에 2026-12-14 09:13:38 에 되돌려짐. 앞 반영의 편집 2건은 .vibe/logs/2026-12-14T09-07-47_20261209074721SELF_claude_orch.log 의 Edit 기록에 있음. 시험 실패 원인은 orch-improve.js:186~197 linkIncidents 임. 조건 1줄을 바꾸면 t_orch_agent.js FAIL 3 → 0, t_orch_improve.js PASS 114 FAIL 0 이라는 값이 20261212210900_SELF 이력(2026-12-12 21:45)에 있음. 게이트 비교에서 개선안 번호를 빼는 일은 대기 안 20261212210900_SELF 에 있어 넣지 않음. 실제 창의 경고 표시는 미확인 (반영 실패한 20261209074721_SELF 를 고친 안 · 원인 이 안의 편집과 무관한 기존 시험 실패를 게이트가 새 실패로 셈. (1) 반영 전 게이트(2026-12-14 09:07:40)와 반영 뒤 게이트(09:13:38)가 둘 다 시험 304/306, FAIL 5 임. PASS 는 8887 → 8888 로 1건 늘었고, 이 안이 t_vma_win_label.js 에 더한 시험 1건과 같음. (2) t_orch_agent.js FAIL 3 의 원인은 tools/VibeManager/orch-improve.js:186~197 linkIncidents 임. :190 이 조치 중(acting) 사건도 대상으로 하고 :193 이 pr.incident 일치만으로 통과시켜 :194 가 handler 를 붙임. t_orch_agent.js:79 와 :99 는 handler 가 없어야 통과함. (3) 실패 문장에 실행마다 새로 만드는 개선안 번호(20261214091042_INC)가 들어 있음. orch-improve.js:613 gateKey 는 PASS, FAIL 건수, 줄 번호, 초만 빼고 번호는 빼지 않아 :628 gateNewBad 가 새 항목으로 셈. 반영 전 게이트의 실패 문장 원문은 이력에 없어 직접 대조는 미확인. )",
@@ -141,6 +141,81 @@
           "tools/vibemanager/test/t_orch_improve.js"
         ]
       }
+    },
+    {
+      "at": "2026-12-17T09:09:07+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T09:09:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10649, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:07:19), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self0909"
+    },
+    {
+      "at": "2026-12-17T09:09:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T09:12:02+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 112개(workbench.js 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 tools/VibeManager/workbench.js.bak_prerestore_20261217_091200 / t_vma_win_label.js 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 tools/VibeManager/test/t_vma_win_label.js.bak_prerestore_20261217_091200) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-17T09:12:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T09:15:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/344개 파일 통과(PASS 10649, FAIL 1)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261217_self0913"
+    },
+    {
+      "at": "2026-12-17T09:15:50+09:00",
+      "by": "VMO",
+      "what": "대상 시험 t_vm_popup.js 이 반영 전부터 실패: 다른 진행 중 안의 남은 편집 없음(대조한 안 1건), 원인 미확인"
+    },
+    {
+      "at": "2026-12-17T09:16:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T09:23:46+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 343/344개 파일 통과(PASS 10650, FAIL 1), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T09:23:46+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-17 09:2x 실행. node --check workbench.js → CHECK_OK. t_orch_agent.js PASS 75 ALL PASS → PASS 75 ALL PASS. t_orch_improve.js PASS 138 ALL PASS → PASS 138 ALL PASS. t_vma_win_label.js PASS 14 ALL PASS → PASS 15 ALL PASS. 고정 문구 검색 2곳 → 0곳. run_all.js --only 113개: 'SOME FAIL 파일 112/113 PASS 5057 F · 변경 15개 파일 · 대상 목록 밖 변경 13개: Doc/_doc_style/workbench.js.style.csv, Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_llm_usage.csv, Doc/verify/_vq/INDEX.csv, Doc/verify/_vq/runs.jsonl, tools/Harness/gate_baseline.tsv",
+      "log": ".vibe\\logs\\2026-12-17T09-16-06_20261214092047SELF_claude_orch.log",
+      "sec": 215,
+      "costUsd": 0.942968,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_llm_usage.csv",
+        "Doc/verify/_vq/INDEX.csv",
+        "Doc/verify/_vq/runs.jsonl",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/test/t_vma_win_label.js",
+        "tools/VibeManager/workbench.js",
+        "Doc/PERF_점검/UI/SCP0085/UI_속도점검_SCP0085_20261216_사내분석.md",
+        "Doc/PERF_점검/UI/SCP0085/UI_속도점검_SCP0085_20261217_0920.sql",
+        "Doc/_doc_style/UI_속도점검_SCP0085_20261216_사내분석.md.style.csv",
+        "_artifacts/_apply_corporate/SCP0085_PERF_20261216/vq/r.sql",
+        "_artifacts/_apply_corporate/SCP0085_PERF_20261216/vq/run.out",
+        "_artifacts/_apply_corporate/SCP0085_PERF_20261216/vq/w.sql"
+      ]
+    },
+    {
+      "at": "2026-12-17T09:26:24+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T09:25:11+09:00"
     }
   ],
   "self": true,
@@ -266,5 +341,74 @@
   "waitNote": "",
   "trimmed": [
     "20261212192641_INC"
-  ]
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797466377858,
+  "autoFp": "47818b1cb9",
+  "applyStartMs": 1797466566529,
+  "interrupted": true,
+  "aiEndMs": 1797466781347,
+  "verifyJudge": {
+    "at": "2026-12-17T09:19:46+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 343/344개 파일 통과(PASS 10650, FAIL 1), 정의 정합 통과, 문장 규칙 위반 2 → 2",
+    "preFail": [
+      {
+        "file": "t_vm_popup.js",
+        "checked": 1,
+        "causes": []
+      }
+    ]
+  },
+  "selfTag": "20261217_self0913",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1797467023270,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_agent.js tools/VibeManager: 반영 전 PASS 75, ALL PASS(20261212192641_INC 로 이미 해결) → 반영 뒤 PASS 75, ALL PASS. node tools/VibeManager/test/t_orch_improve.js tools/VibeManager: 반영 전 PASS 138, ALL PASS → 반영 뒤 PASS 138, ALL PASS. 'PASS selfKey S8|X 개선안 = R12|S8|X 사건(open, acting)…', 'PASS incident 로 가리킨 사건: acting = handler 없음, open = handler.ref 가 그 안 id' 확인. 'VMU#${this.inst}: AI Agent 가 아직 응답 중' 검색: 반영 전 2곳(workbench.js:1544, :1614) → 반영 뒤 0곳"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "t_vma_win_label.js 반영 전 PASS 14, 응답 중 경고 확인 0건 → 반영 뒤 PASS 15, ALL PASS"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "더한 확인 'PASS ⑧ 응답 중 경고 2곳 = VMA 창 VMA, 아니면 VMU#2, 고정 VMU#${this.inst} 0곳' 결과 [\"VMA: AI Agent 가 아직 응답 중입니다. …\",\"VMU#2: AI Agent 가 아직 응답 중입니다. …\"] 2곳. ⑥, ⑦ 번호는 기존 확인이 쓰고 있어 ⑧로 붙임"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_vma_win_label.js"
+    ],
+    "verify_result": "2026-12-17 09:2x 실행. node --check workbench.js → CHECK_OK. t_orch_agent.js PASS 75 ALL PASS → PASS 75 ALL PASS. t_orch_improve.js PASS 138 ALL PASS → PASS 138 ALL PASS. t_vma_win_label.js PASS 14 ALL PASS → PASS 15 ALL PASS. 고정 문구 검색 2곳 → 0곳. run_all.js --only 113개: 'SOME FAIL 파일 112/113 PASS 5057 FAIL 1', 실패 = t_vm_popup.js(반영 전부터 실패, 'FAIL VM 입력 팝업으로 바꾼 곳 26곳 … 25'), 새 실패 0. doc_style.py workbench.js --quiet: '위반 2'(반영 전 2 → 반영 뒤 2)",
+    "obsolete": null,
+    "note": "before_after (1), (2) 는 20261212192641_INC 로 반영돼 있어 고치지 않음. 실행해 PASS 를 확인함. 개선안이 적은 줄 :1408, :1474 는 지금 :1544, :1614 로 옮겨져 있어 그 2곳을 고침. 시험 번호 ⑥은 기존 확인(20261214132701_SELF)이 쓰고 있어 ⑧로 붙임. 실제 창의 경고 표시는 창 다시 로드 뒤 확인 대상이라 미확인. 같은 파일의 대기 안 10건은 이 안으로 해결되지 않아 also_resolved 에 적지 않음.",
+    "followups": []
+  },
+  "snap": "prop_20261214092047_SELF",
+  "effectiveMs": 1797467111886,
+  "effectiveAt": "2026-12-17T09:25:11+09:00"
 }

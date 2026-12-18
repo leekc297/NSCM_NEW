@@ -7,7 +7,7 @@ let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, c 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vm-rsk-')); const home = path.join(root, 'home'); const vibeDir = path.join(root, '.vibe');
 fs.mkdirSync(path.join(root, 'tools', 'Harness'), { recursive: true }); fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: {} }));
 const mk = (d, n) => { fs.mkdirSync(path.join(d, n), { recursive: true }); fs.writeFileSync(path.join(d, n, 'SKILL.md'), `---\nname: ${n}\n---\n`); };
-mk(path.join(home, '.claude', 'skills'), 'db'); mk(path.join(root, '.claude', 'skills'), 'role-dba-ix-check');
+mk(path.join(home, '.claude', 'skills'), 'db'); mk(path.join(root, 'tools', 'Role', 'dba', 'skills'), 'role-dba-ix-check'); mk(path.join(root, '.claude', 'skills'), 'role-dba-old-copy'); // 2026-12-17 역할 스킬 위치 = tools/Role/<역할>/skills(개선안 20261217071504_SELF). .claude/skills 의 role-* 는 역할 자체 스킬로 세지 않음
 fs.mkdirSync(path.join(home, '.agents'), { recursive: true }); fs.writeFileSync(path.join(home, '.agents', '.skill-lock.json'), JSON.stringify({ skills: { x: { source: 'obra/superpowers' }, y: { source: 'Someone/LockedRepo' } } }));
 const calls = [];
 const exec = async (args) => { calls.push(args.join(' ')); if (args[0] === 'find') return { code: 0, out: 'Install with npx skills add <owner/repo@skill>\n\nanthropics/skills@oracle-tuning 12.3K installs\n└ https://skills.sh/anthropics/skills/oracle-tuning\nrandom-dev/stuff@sql-magic 40 installs\n' };
@@ -17,7 +17,11 @@ const S = require(path.join(dir, 'orch-skills')); S.init({ paths: () => ({ root,
   const L = S.list('dba', ['db', 'none-skill']);
   chk('R6 목록 = 시작 스킬(설치 여부) + 역할 자체 스킬', L.find(x => x.name === 'db').installed && !L.find(x => x.name === 'none-skill').installed && L.find(x => x.name === 'role-dba-ix-check').own);
   const pn = S.promptNote('dba', ['db', 'none-skill']);
-  chk('R6 지시문 = 설치된 스킬, 설치 안 됨, role-dba-<주제> 정리 규칙', /쓸 수 있는 스킬: db, role-dba-ix-check/.test(pn) && /설치 안 됨: none-skill/.test(pn) && /tools\/Role\/dba\/skills\/role-dba-<주제>\/SKILL\.md/.test(pn) && /VM 이 \.claude\/skills\/ 로 복사/.test(pn), pn); // 2026-12-08 .claude/ 직접 쓰기 막힘 → 역할 도구 폴더에 쓰고 VM 이 복사
+  chk('R6 지시문 = 설치된 스킬, 설치 안 됨, role-dba-<주제> 정리 규칙', /쓸 수 있는 스킬: db, role-dba-ix-check/.test(pn) && /설치 안 됨: none-skill/.test(pn) && /tools\/Role\/dba\/skills\/role-dba-<주제>\/SKILL\.md/.test(pn) && !/VM 이 \.claude\/skills\/ 로 복사/.test(pn), pn); // 2026-12-17 역할 스킬은 tools/Role 에 두고 복사하지 않음(개선안 20261216042709_INC, 20261217071504_SELF)
+  chk('R6 역할 자체 스킬 = tools/Role/dba/skills 만, .claude/skills 의 role-* 는 안 셈', S.roleOwn('dba').join() === 'role-dba-ix-check' && !L.some(x => x.name === 'role-dba-old-copy'), S.roleOwn('dba').join());
+  S.noteUse('fe', ['role-dba-ix-check'], 'T0');
+  chk('R6 원장에 있는 다른 역할 role-* 도 tools/Role 에 있으면 설치된 것으로 봄', S.installed('role-dba-ix-check') && !/설치 안 됨: [^\n]*role-dba-ix-check/.test(S.promptNote('fe', [])) && !S.installed('role-dba-nothing'));
+  chk('R6 원장 이름 뒤 덧붙인 글이 있어도 tools/Role 스킬 이름으로 설치 확인', S.installed('role-dba-ix-check(SKILL.md Read)') && !S.installed('role-dba-nothing(x)'));
   chk('R6 쓴 스킬 누적', S.noteUse('dba', ['db'], 'T1') === 1 && S.noteUse('dba', ['db'], 'T2') === 1 && S.led('dba').have.db.uses === 2);
   S.noteNeed('dba', ['Oracle tuning hints'], 'T1'); S.noteNeed('dba', ['oracle  TUNING hints'], 'T1');
   chk('R6 같은 작업의 같은 부족 지식 = 1번', S.led('dba').need[0].n === 1);

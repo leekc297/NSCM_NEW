@@ -62,12 +62,41 @@ def selftest():
     chk('쓰기 — 끄기', json.loads(apply_text(out, False))['llmReview'] is False)
     chk('쓰기 — 키 없음', apply_text('{"a": 1}', True) is None)
     chk('설명 — 모델 빈 값', 'VM 워크벤치 모델' in describe({'llmReview': True, 'llmReviewKinds': ['judge'], 'llmReviewModel': ''}))
+    _argv_guard_tests(chk, src, ('ON', '--dry-run'))
     print('SELFTEST ' + ('OK' if ok else 'FAIL'))
     return 0 if ok else 1
 
 
+def _argv_guard_tests(chk, src, value_args):
+    """옵션 허용 목록 시험(개선안 20261217210253_SELF). 임시 harness.json 으로 PATH 를 바꿔 main 을 부름"""
+    global PATH
+    import contextlib, io, shutil, tempfile
+    d = tempfile.mkdtemp(); tmp = os.path.join(d, 'harness.json')
+    with open(tmp, 'w', encoding='utf-8', newline='') as f:
+        f.write(src)
+    old = (PATH, sys.argv)
+
+    def run(*av):
+        sys.argv = ['x'] + list(av)
+        with contextlib.redirect_stdout(io.StringIO()):
+            return main()
+    try:
+        PATH = tmp
+        chk('옵션 — --bogus 단독 rc 2', run('--bogus') == 2)
+        chk('옵션 — 값 뒤 모르는 옵션 rc 2, 임시 harness.json 그대로', run(*value_args) == 2 and open(tmp, encoding='utf-8', newline='').read() == src)
+        chk('옵션 — --help rc 0', run('--help') == 0)
+    finally:
+        PATH, sys.argv = old
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def main():
     a = [x for x in sys.argv[1:] if x.strip()]
+    if '--help' in a or '-h' in a:  # 개선안 20261217210253_SELF 옵션 허용 목록
+        print(__doc__); return 0
+    bad = [x for x in a if x.startswith('-') and x not in ('--selftest', '--help', '-h')]
+    if bad:
+        print(__doc__); print(f'[FAIL] 모르는 옵션: {", ".join(bad)}'); return 2
     if a and a[0] == '--selftest':
         return selftest()
     if not os.path.exists(PATH):  # 개선안 20261205161955_SELF: 신규 프로젝트에 harness.json 이 아직 없으면 조회 = 기본값(끔), 쓰기 = 종료코드 3

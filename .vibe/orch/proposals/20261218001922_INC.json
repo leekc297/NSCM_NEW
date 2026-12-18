@@ -1,0 +1,154 @@
+{
+  "id": "20261218001922_INC",
+  "at": "2026-12-18T00:19:22+09:00",
+  "ms": 1797520762080,
+  "source": "incident",
+  "status": "applied",
+  "sig": "selfcheck sn tobedirof 받은 root 와 vibe ctx 가 고른 프로젝트 root 가 다르면 fe 폴더를 쓰지 않음",
+  "title": "selfcheck-s1 tobeDirOf: 받은 root 와 vibe-ctx 가 고른 프로젝트 root 가 다르면 FE 폴더를 쓰지 않음",
+  "evidence": "selfcheck-s1.js:22 resolve({cwd: root}).tobeDir 사용. 등록되지 않은 임시 폴더 cwd 로 resolve 하면 C:\\Projects\\NSCM\\nscm-fe(00:17 node 실행). vibe-ctx.js:230 pickRoot 가 선택 프로젝트로 풂",
+  "targets": [
+    "tools/VibeManager/selfcheck-s1.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_selfcheck_hidden.js",
+    "tools/VibeManager/test/t_s1_undef.js"
+  ],
+  "before_after": "전: 임시 폴더나 다른 루트 검사에도 선택 프로젝트 FE 의 eslint 사용. 후: resolve 결과 root 가 받은 root 와 다르면 '' 를 돌려 'FE 폴더 없음' 으로 건너뜀",
+  "verify": "임시 폴더 scan undef 켬 결과 undef 문구 지금 'N건 · ms'(eslint 실행), 기대 'FE 폴더 없음(harness feRoot)'. 반영 전 미측정 항목 없음",
+  "rollback": "tobeDirOf 의 root 비교 조건을 지움",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "결함 1건, 재발 기록 없음",
+  "incident": "20261218_001530_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T08:27:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:27:56+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 3개 더함: tools/VibeManager/test/t_offthread.js, tools/VibeManager/test/t_orch_selfcheck_hidden.js, tools/VibeManager/test/t_s1_undef.js"
+    },
+    {
+      "at": "2026-12-18T08:29:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 353/353개 파일 통과(PASS 10989, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:26:22), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0828"
+    },
+    {
+      "at": "2026-12-18T08:30:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T08:32:49+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 3개 통과(46.1초), 문장 규칙 위반 0 · 46.3초(검사별 ms 구문 201, 시험 46101, 문장 규칙 120, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 selfcheck-s1.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-18T08:32:49+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-18 08:30:53 기준. node --check tools/VibeManager/selfcheck-s1.js → SYNTAX_OK. v1 임시 폴더 scan undef: 반영 전 '1건 · 627ms' → 반영 뒤 'FE 폴더 없음(harness feRoot)'. node tools/VibeManager/test/run_all.js tools/VibeManager --only t_offthread,t_orch_selfcheck_hidden,t_s1_undef → 'OK t_s1_undef.js PASS 12', ' · 변경 5개 파일",
+      "log": ".vibe\\logs\\2026-12-18T08-30-00_20261218001922INC_claude_orch.log",
+      "sec": 83,
+      "costUsd": 0.6809918,
+      "files": [
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/selfcheck-s1.js",
+        "tools/VibeManager/test/run_all.js",
+        "tools/VibeManager/webview-kit.js"
+      ]
+    },
+    {
+      "at": "2026-12-18T08:39:45+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-18T09:10:23+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-18T09:09:01+09:00"
+    }
+  ],
+  "doneProbe": [
+    {
+      "file": "tools/VibeManager/selfcheck-s1.js",
+      "has": "path.resolve(rr.root) !== path.resolve(root)"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S2|t_orch_selfcheck_stale.js"
+    ],
+    "funcs": [
+      {
+        "file": "selfcheck-s1.js",
+        "fn": "tobeDirOf"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797550071472,
+  "autoFp": "6138f59f29",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_selfcheck_hidden.js",
+    "tools/VibeManager/test/t_s1_undef.js"
+  ],
+  "applyStartMs": 1797550200516,
+  "aiEndMs": 1797550283197,
+  "verifyJudge": {
+    "at": "2026-12-18T08:31:58+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 3개 통과(46.1초), 문장 규칙 위반 0 · 46.3초(검사별 ms 구문 201, 시험 46101, 문장 규칙 120, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0828",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "selfcheck-s1.js"
+  ],
+  "appliedMs": 1797550368929,
+  "synced": [
+    "selfcheck-s1.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "임시 폴더(a.js 'x = 1;')에 require(selfcheck-s1).scan({vmDir:d, root:d, undef:true}) 실행. 반영 전 undef='1건 · 627ms', keys=['S1|undef|a.js|x'] → 반영 뒤 undef='FE 폴더 없음(harness feRoot)', keys=[] (2026-12-18 08:30:53)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/selfcheck-s1.js"
+    ],
+    "verify_result": "2026-12-18 08:30:53 기준. node --check tools/VibeManager/selfcheck-s1.js → SYNTAX_OK. v1 임시 폴더 scan undef: 반영 전 '1건 · 627ms' → 반영 뒤 'FE 폴더 없음(harness feRoot)'. node tools/VibeManager/test/run_all.js tools/VibeManager --only t_offthread,t_orch_selfcheck_hidden,t_s1_undef → 'OK t_s1_undef.js PASS 12', 'OK t_orch_selfcheck_hidden.js PASS 21', 'OK t_offthread.js PASS 18', 'ALL OK 파일 3/3 PASS 51 FAIL 0'. python tools/Docs/doc_style.py tools/VibeManager/selfcheck-s1.js --quiet → 'selfcheck-s1.js | 문장 10 | 위반 0' (반영 전 0 → 반영 뒤 0). 전체 run_all.js 는 묶음 끝 VMO 게이트가 돌리므로 미실행.",
+    "obsolete": null,
+    "note": "selfcheck-s1.js:22-24 tobeDirOf 에 sameDir(resolve().root, root) 비교를 넣음. 다르면 '' 를 돌려 undefNames 가 'FE 폴더 없음(harness feRoot)' 으로 건너뜀. feRoot 설정 경로는 그대로임. 앞선 안 20261218001919_INC 의 synBad 중복 제거 줄(selfcheck-s1.js scan 안)은 건드리지 않음. 시험 3개(t_offthread, t_orch_selfcheck_hidden, t_s1_undef)는 실제 프로젝트 root 를 쓰므로 고칠 필요가 없어 수정하지 않음.",
+    "followups": []
+  },
+  "snap": "prop_20261218001922_INC",
+  "earlyClosed": "2026-12-18T08:32:49+09:00",
+  "effectiveMs": 1797552541116,
+  "effectiveAt": "2026-12-18T09:09:01+09:00"
+}

@@ -3,7 +3,7 @@
 //   ② 같은 사본으로 orch-ladder scan → L4|struct|usercheck|U21 미생성(L3 안이 고친 부류 = 게이트 시험)
 //   ③ 게이트 시험 부류 2건 사본 → S13|U21|게이트 시험 fail
 //   ④ 20261204031256_SELF, 20261202163134_SELF 사본 preflight → 반영 시작 0건(반영할 수 없는 안)
-//   ⑤ 같은 안 2회 게이트 시험 실패 + 다른 안 2건(부류 4건, 20261202152255_INC 사본) → fail 은 부류 1건, 제목 묶음은 warn(개선안 20261211083341_INC)
+//   ⑤ 같은 안 2회 게이트 시험 실패 + 다른 안 2건(부류 4건, 20261202152255_INC 사본) → fail 은 원인 서명 1건, 제목 묶음은 warn(개선안 20261211083341_INC)
 //   ⑥ 원인 판정 = VMO 가 붙인 꼬리 글을 뺀 본문, 할 일 없던 안(바뀐 파일 0건, resolved_by) = notApplicable 변경 없음(개선안 20261210202522_INC)
 //   사용: node test/t_orch_usercheck_u21_cause.js <VibeManager 폴더>
 const Module = require('module'); const path = require('path'); const fs = require('fs'); const os = require('os');
@@ -90,7 +90,10 @@ chk('③ S13|U21|게이트 시험 fail(2건)', f3.length === 1 && /^S13\|U21\|�
   const oth = [mkP('T_G1', '다른 안 1', ['2026-12-10T20:29:00+09:00']), mkP('20261210001840_INC', '다른 안 2', ['2026-12-11T06:50:00+09:00'])];
   const pick = r => ({ f: r.items.filter(i => i.level === 'fail'), t: r.items.find(i => /^S13\|U21\|title\|/.test(i.key)) }); const show = r => JSON.stringify(r.items.map(i => [i.level, i.key]));
   const a = ucRun(mk('h'), [mkP('20261202152255_INC', T5, two), ...oth], N5); const pa = pick(a);
-  chk('⑤ fail = 부류 게이트 시험 4건 1건만', pa.f.length === 1 && /^S13\|U21\|게이트 시험\|20261210001840_INC\|/.test(pa.f[0].key) && /게이트 시험 4건/.test(pa.f[0].what), show(a));
+  // 개선안 20261205140212_VISION: 4건이 같은 t_offthread.js FAIL 줄이라 원인 서명 1건. 종전 부류 4건은 orch.u21BySig false 대조
+  chk('⑤ fail = 게이트 시험 같은 원인 서명 1건만(안 3개, 4회)', pa.f.length === 1 && /^S13\|U21\|sig\|게이트 시험\|t_offthread\.js\|/.test(pa.f[0].key) && /같은 원인 1건\(안 3개, 4회\)/.test(pa.f[0].what), show(a));
+  const a0 = ucRun(mk('h0', { u21BySig: false }), [mkP('20261202152255_INC', T5, two), ...oth], N5); const pa0 = pick(a0);
+  chk('⑤ 대조: u21BySig false, fail = 부류 게이트 시험 4건 1건만', pa0.f.length === 1 && /^S13\|U21\|게이트 시험\|20261210001840_INC\|/.test(pa0.f[0].key) && /게이트 시험 4건/.test(pa0.f[0].what), show(a0));
   chk('⑤ 제목 묶음 = warn, detail 에 부류 key', !!pa.t && pa.t.level === 'warn' && pa.f.length > 0 && pa.t.detail.includes(pa.f[0].key), pa.t && pa.t.detail);
   // 대조: 부류마다 1건이라 부류 묶음이 없음, 24시간 밖 실패가 섞임 → 제목 묶음 fail 유지
   const b = ucRun(mk('i'), [mkP('T_MIX', T5, [two[0], [two[1], '반영 실패. Claude exit 1 (시간 초과) · 대상 파일 1개 복원']])], N5); const pb = pick(b);
@@ -131,4 +134,18 @@ chk('③ S13|U21|게이트 시험 fail(2건)', f3.length === 1 && /^S13\|U21\|�
 const r5 = ucRun(mk('g', { u21ByCause: false }), props());
 chk('되돌리기 orch.u21ByCause false = 합계 판정(key count)', r5.items.some(i => /^S13\|U21\|count\|/.test(i.key)) && !r5.items.some(i => /^S13\|U21\|실행 끊김\|/.test(i.key)), JSON.stringify(r5.items.map(i => i.key)));
 for (const t of tmps) { try { fs.rmSync(t, { recursive: true, force: true }); } catch { } }
-console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+// ⑧ 개선안 20261212202800_SELF: 환경 대기 안 = 본문 로컬 포트가 열려 있으면 준비 확인 통과, 닫혀 있으면 kind cannot sub 환경 대기(실제 127.0.0.1 연결)
+(async () => {
+  const env = mk('h'); env.W('tools/VibeManager/a.js', '');
+  delete require.cache[require.resolve(path.join(dir, 'orch-selfcheck'))]; const sc = require(path.join(dir, 'orch-selfcheck'));
+  sc.init({ paths: () => ({ root: env.root, vibeDir: env.vibeDir }), vmDir: dir, timer: false, incidents: false });
+  const net = require('net'); const srv = net.createServer(); await new Promise(r => srv.listen(0, '127.0.0.1', r)); const open = srv.address().port;
+  const sp = net.createServer(); await new Promise(r => sp.listen(0, '127.0.0.1', r)); const shut = sp.address().port; await new Promise(r => sp.close(r));
+  const PE = port => ({ id: 'T_ENV_' + port, status: 'pending', title: 'AS-IS 실측 실행 기록', targets: ['tools/VibeManager/a.js'], history: [{ at: '2026-12-03T09:20:00+09:00', what: `반영 실패. 반영 안 됨: 원인 분류 env. 로컬 AS-IS 서버(IIS Express ${port}) 미기동. 사용자 할 일: 서버 기동 · 대상 파일 0개 복원` }] });
+  const pf = p => sc.preflight(p, { busyFiles: [], root: env.root });
+  const eo = pf(PE(open)), ec = pf(PE(shut)); srv.close();
+  chk('⑧ 환경 대기 + 로컬 포트 열림 = 준비 확인 통과', eo.ok === true, JSON.stringify(eo));
+  chk('⑧ 환경 대기 + 로컬 포트 닫힘 = kind cannot, sub 환경 대기', ec.ok === false && ec.kind === 'cannot' && ec.sub === '환경 대기' && new RegExp(`포트 ${shut} 닫힘`).test(ec.why), JSON.stringify(ec));
+  try { sc.dispose && sc.dispose(); } catch { }
+  console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+})().catch(e => { console.log('FAIL ⑧ 예외', e && e.stack); process.exit(1); });

@@ -1,0 +1,15 @@
+proc 5.60s
+proc RC1 fetch 8.68s rows 4618
+GT_SCP0031_FNL 1694124
+   exec(첫 묶음) 10.17s 나머지 받기 0.29s
+#1 ORIG 10.46s rows 4618 ord aae19166d3 set 0cd823101c
+   exec(첫 묶음) 9.91s 나머지 받기 0.29s
+#1 NEW  10.20s rows 4618 ord aae19166d3 set 0cd823101c
+   exec(첫 묶음) 10.06s 나머지 받기 0.30s
+#2 ORIG 10.36s rows 4618 ord aae19166d3 set 0cd823101c
+   exec(첫 묶음) 8.81s 나머지 받기 0.29s
+#2 NEW  9.10s rows 4618 ord aae19166d3 set 0cd823101c
+   exec(첫 묶음) 10.19s 나머지 받기 0.31s
+#3 ORIG 10.49s rows 4618 ord aae19166d3 set 0cd823101c
+   exec(첫 묶음) 8.74s 나머지 받기 0.30s
+#3 NEW  9.03s rows 4618 ord aae19166d3 set 0cd823101c

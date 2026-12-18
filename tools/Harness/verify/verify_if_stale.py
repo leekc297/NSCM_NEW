@@ -1,7 +1,7 @@
 """정합검증 최신 여부 확인 → 최신이 아니면 정합검증 실행 (2026-10-28)
 
 사용자 요청(10-28): 자동 보완 시 정합검증이 최신이 아니면 정합검증을 먼저 진행한 뒤 보완한다.
-  VIMAESTRO '보완' 카테고리 메뉴(🛠️·🧯·🚒·🩹·🔗) 체인 첫 단계 = 이 스크립트(S8.verifyIfStale). 보완은 그 결과의 조치 필요(fixlist.csv action_needed=Y)를 일괄 대상으로 삼는다.
+  VibeManager '보완' 카테고리 메뉴(🛠️·🧯·🚒·🩹·🔗) 체인 첫 단계 = 이 스크립트(S8.verifyIfStale). 보완은 그 결과의 조치 필요(fixlist.csv action_needed=Y)를 일괄 대상으로 삼는다.
 
 최신 = 직전 정합검증 시작 시각(Doc/verify/<ID>/prereq.json generated · 없으면 verify_ledger.csv 시각) 이후 아래가 하나도 바뀌지 않았고, 그 실행이 문서까지 끝났음(fixlist.csv 가 그보다 나중)
   · 화면 FE 폴더 소스(nscm-fe/features/*/src/pages/<화면>)
@@ -176,5 +176,154 @@ def main():
     return subprocess.call([sys.executable, os.path.join(HERE, 'run_verify.py'), mid] + (['--skip-e2e'] if '--skip-e2e' in a else []), cwd=ROOT)
 
 
+def selftest():
+    """개선안 20261217210011_SELF: 임시 폴더 표본으로 판정 함수 고정 시험. DB 는 sys.modules 가짜 모듈, FE 폴더 찾기는 빈 값으로 막음"""
+    global ROOT, page_dir
+    import csv, tempfile, types, time
+    ok, bad = [0], []
+
+    def chk(name, got, exp):
+        if got == exp:
+            ok[0] += 1
+        else:
+            bad.append(f'{name}: 기대 {exp!r} · 결과 {got!r}')
+
+    def has(name, lst, word, want=True):
+        chk(name, any(word in w for w in lst), want)
+
+    def wcsv(p, head, rows):
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, 'w', encoding='utf-8-sig', newline='') as f:
+            w = csv.writer(f); w.writerow(head); w.writerows(rows)
+
+    def touch(p, t, body=''):
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        if not os.path.exists(p):
+            with open(p, 'w', encoding='utf-8') as f:
+                f.write(body)
+        os.utime(p, (t, t))
+
+    mode = {'v': 'none'}
+
+    class _Cur:
+        def execute(self, q, b):
+            if mode['v'] == 'err_exec':
+                raise RuntimeError('ORA-00942 표본')
+        def fetchone(self):
+            if mode['v'] == 'err_fetch':
+                raise RuntimeError('fetch 표본')
+            return (None,) if mode['v'] == 'none' else (mode['dt'],)
+
+    class _Cx:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def cursor(self): return _Cur()
+
+    def _fake(name):
+        if mode['v'] == 'err_conn':
+            raise RuntimeError('접속 표본')
+        return _Cx()
+
+    root0, pd0, had, db0 = ROOT, page_dir, 'dbconn' in sys.modules, sys.modules.get('dbconn')
+    td = tempfile.mkdtemp(prefix='vis_selftest_')
+    try:
+        ROOT = td
+        page_dir = lambda m: ''
+        sys.modules['dbconn'] = types.SimpleNamespace(**{'connect': _fake})
+        chk('ts(0)', ts(0), '-')
+        # checklist_dir
+        chk('checklist_dir 기본', checklist_dir(), os.path.normpath(os.path.join(td, 'Doc', 'UI_CHECKLIST')))
+        hj = os.path.join(td, 'tools', 'Harness', 'harness.json')
+        os.makedirs(os.path.dirname(hj), exist_ok=True)
+        with open(hj, 'w', encoding='utf-8') as f:
+            json.dump({'paths': {'checklistDir': 'X/CL'}}, f)
+        chk('checklist_dir 설정', checklist_dir(), os.path.normpath(os.path.join(td, 'X', 'CL')))
+        os.remove(hj)
+        # asis_of
+        rules = os.path.join(td, 'tools', 'Harness', 'rules')
+        wcsv(os.path.join(rules, 'ui_design_split.csv'), ['id', 'asis_id'], [['ZZTEST', 'A1']])
+        wcsv(os.path.join(rules, 'map_screen.csv'), ['tobe_id', 'asis_id'], [['ZZ2', 'A2']])
+        chk('asis_of split', asis_of('ZZTEST'), 'A1')
+        chk('asis_of map', asis_of('ZZ2'), 'A2')
+        chk('asis_of 없음', asis_of('ZZ9'), 'ZZ9')
+        # file_changes
+        B = time.time() - 10000
+        vd = os.path.join(td, 'Doc', 'verify', 'ZZTEST')
+        wcsv(os.path.join(vd, 'verify_ledger.csv'), ['row_id', 'result'], [['V-1', 'PASS']])
+        os.utime(os.path.join(vd, 'verify_ledger.csv'), (B - 100, B - 100))
+        sv = os.path.join(vd, 'static_verdicts.csv')
+        touch(sv, B - 100, 'row_id\n')
+        xl = os.path.join(td, 'Doc', 'UI_CHECKLIST', 'ZZTEST_x_CheckList_v1.xlsx')
+        touch(xl, B - 100)
+        af = os.path.join(td, 'Doc', 'asisfacts', 'screens', 'A1', 'f.txt')
+        touch(af, B - 100, 'x')
+        chk('file_changes 모두 이전', file_changes('ZZTEST', B), [])
+        wcsv(os.path.join(td, 'Doc', 'verify', '_user_verdicts_direct.csv'), ['menu_id', 'row_id', 'verdict'], [['ZZTEST', 'V-1', 'FAIL']])
+        has('사용자 판정 차이', file_changes('ZZTEST', B), '사용자 판정 1건')
+        touch(sv, B + 10)
+        has('정적 판정 변경', file_changes('ZZTEST', B), '정적 판정 변경')
+        touch(xl, B + 60)
+        has('Excel 저장 +60 해당 없음', file_changes('ZZTEST', B), 'CheckList Excel 저장', False)
+        touch(xl, B + 200)
+        has('Excel 저장 +200', file_changes('ZZTEST', B), 'CheckList Excel 저장')
+        has('AS-IS 파싱 이전', file_changes('ZZTEST', B), 'AS-IS 파싱 결과 변경', False)
+        touch(af, B + 10)
+        has('AS-IS 파싱 변경', file_changes('ZZTEST', B), 'AS-IS 파싱 결과 변경')
+        # staleness(화면 ZZS = 판정 입력 파일 없음)
+        sd = os.path.join(td, 'Doc', 'verify', 'ZZS')
+        os.makedirs(sd, exist_ok=True)
+        chk('fixlist 없음', staleness('ZZS'), (False, ['CheckList 결과 없음(fixlist.csv)']))
+        fl, ev = os.path.join(sd, 'fixlist.csv'), os.path.join(sd, 'run_verify.result.json')
+        S = int(time.time()) - 5000
+        touch(fl, S + 100, 'x')
+        r = staleness('ZZS')
+        chk('봉투 없음 최신 아님', r[0], False); has('봉투 없음', r[1], '결과 봉투 없음')
+        stx = datetime.datetime.fromtimestamp(S).strftime('%Y-%m-%d %H:%M:%S')
+        with open(ev, 'w', encoding='utf-8') as f:
+            json.dump({'state': 'running', 'started': stx}, f)
+        r = staleness('ZZS')
+        chk('running 최신 아님', r[0], False); has('running', r[1], '끝나지 않음')
+        with open(ev, 'w', encoding='utf-8') as f:
+            json.dump({'state': 'completed', 'started': stx}, f)
+        mode['v'] = 'none'
+        chk('completed DB 변경 없음', staleness('ZZS'), (True, []))
+        mode['v'], mode['dt'] = 'new', datetime.datetime.fromtimestamp(S + 50)
+        r = staleness('ZZS')
+        chk('DB 변경 최신 아님', r[0], False); chk('DB 변경 4건', len(r[1]), 4); has('PKG DDL 변경', r[1], 'PKG DDL 변경')
+        mode['dt'] = datetime.datetime.fromtimestamp(S - 50)
+        chk('DB 시각 이전', staleness('ZZS'), (True, []))
+        for m in ('err_conn', 'err_exec', 'err_fetch'):
+            mode['v'] = m
+            r = staleness('ZZS')
+            chk(f'{m} 최신 아님', r[0], False); has(f'{m} 확인 실패', r[1], 'DB 변경 시각 확인 실패')
+        mode['v'] = 'none'
+        touch(fl, S - 100)
+        has('fixlist 시작 전', staleness('ZZS')[1], '문서 단계까지 끝나지 않음')
+        # running
+        chk('잠금 없음', running('ZZS'), None)
+        lk = os.path.join(td, 'Doc', 'e2e', '_run.lock')
+        os.makedirs(os.path.dirname(lk), exist_ok=True)
+        with open(lk, 'w', encoding='utf-8') as f:
+            json.dump({'args': 'verify OTHER', 'pid': 1}, f)
+        chk('다른 화면 잠금', running('ZZS'), None)
+    except Exception as ex:
+        bad.append(f'예외 {type(ex).__name__}: {ex}')
+    finally:
+        ROOT, page_dir = root0, pd0
+        if had:
+            sys.modules['dbconn'] = db0
+        else:
+            sys.modules.pop('dbconn', None)
+        import shutil
+        shutil.rmtree(td, ignore_errors=True)
+    for b in bad:
+        print('FAIL', b)
+    n = ok[0] + len(bad)
+    print(f"PASS {ok[0]}/{n} · {'ALL PASS' if not bad else 'SOME FAIL'}")
+    return 0 if not bad else 1
+
+
 if __name__ == '__main__':
+    if '--selftest' in sys.argv:
+        sys.exit(selftest())
     sys.exit(main())

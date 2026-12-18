@@ -124,12 +124,41 @@ def selftest():
     chk('SAME → 키 줄 지움(원문과 같음)', o3 == src)
     chk('orch 없음 = None', apply_text('{\n  "a": 1\n}\n', 'aiWeeklyStopPct', 90) is None)
     chk('표시 글', describe('WEEKLY', {'aiWeeklyStopPct': 90}) == 'AI 주간 한도 상한 = 90%' and describe('SESSION', {'aiWeeklyStopPct': 90}) == 'AI 5시간 한도 상한 = 주간과 같음(90%)' and describe('WEEKLY', {'aiWeeklyStopPct': 0}).endswith('상한 없음(멈추지 않음)'))
+    _argv_guard_tests(chk, o1, ('WEEKLY', '90', '--dry-run'))
     print('selftest', 'PASS' if ok else 'FAIL')
     return 0 if ok else 1
 
 
+def _argv_guard_tests(chk, src, value_args):
+    """옵션 허용 목록 시험(개선안 20261217210253_SELF). 임시 harness.json 으로 PATH 를 바꿔 main 을 부름"""
+    global PATH
+    import contextlib, io, shutil, tempfile
+    d = tempfile.mkdtemp(); tmp = os.path.join(d, 'harness.json')
+    with open(tmp, 'w', encoding='utf-8', newline='') as f:
+        f.write(src)
+    old = (PATH, sys.argv)
+
+    def run(*av):
+        sys.argv = ['x'] + list(av)
+        with contextlib.redirect_stdout(io.StringIO()):
+            return main()
+    try:
+        PATH = tmp
+        chk('옵션 — --bogus 단독 rc 2', run('--bogus') == 2)
+        chk('옵션 — 값 뒤 모르는 옵션 rc 2, 임시 harness.json 그대로', run(*value_args) == 2 and open(tmp, encoding='utf-8', newline='').read() == src)
+        chk('옵션 — --help rc 0', run('--help') == 0)
+    finally:
+        PATH, sys.argv = old
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def main():
     args = [a for a in sys.argv[1:] if a.strip()]
+    if '--help' in args or '-h' in args:  # 개선안 20261217210253_SELF 옵션 허용 목록
+        print(__doc__); return 0
+    bad = [x for x in args if x.startswith('-') and x not in ('--selftest', '--help', '-h')]
+    if bad:
+        print(__doc__); print(f'[FAIL] 모르는 옵션: {", ".join(bad)}'); return 2
     if args and args[0] == '--selftest':
         return selftest()
     which = (args[0].upper() if args else '')

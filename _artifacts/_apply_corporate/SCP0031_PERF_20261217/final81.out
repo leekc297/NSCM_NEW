@@ -1,0 +1,15 @@
+proc 2.01s
+proc RC1 fetch 4.26s rows 1697
+GT_SCP0031_FNL 617708
+   exec(첫 묶음) 5.62s 나머지 받기 0.14s
+#1 ORIG 5.76s rows 1697 ord 86fc51d23f set 1529377150
+   exec(첫 묶음) 5.00s 나머지 받기 0.12s
+#1 NEW  5.12s rows 1697 ord 86fc51d23f set 1529377150
+   exec(첫 묶음) 5.01s 나머지 받기 0.12s
+#2 ORIG 5.13s rows 1697 ord 86fc51d23f set 1529377150
+   exec(첫 묶음) 4.37s 나머지 받기 0.13s
+#2 NEW  4.49s rows 1697 ord 86fc51d23f set 1529377150
+   exec(첫 묶음) 5.07s 나머지 받기 0.13s
+#3 ORIG 5.19s rows 1697 ord 86fc51d23f set 1529377150
+   exec(첫 묶음) 4.35s 나머지 받기 0.17s
+#3 NEW  4.52s rows 1697 ord 86fc51d23f set 1529377150

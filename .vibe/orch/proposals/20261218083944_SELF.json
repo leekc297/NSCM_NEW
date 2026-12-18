@@ -1,0 +1,32 @@
+{
+  "id": "20261218083944_SELF",
+  "at": "2026-12-18T08:39:44+09:00",
+  "ms": 1797550784507,
+  "source": "self",
+  "status": "pending",
+  "sig": "_engine_master.md n 에 n개 도구 등록 기록이 있는데 toolhealth_tn_ok.csv 에는 그 행이 없음",
+  "title": "_ENGINE_MASTER.md:2060 에 6개 도구 등록 기록이 있는데 toolhealth_t6_ok.csv 에는 그 행이 없음",
+  "evidence": "Doc/verify/_ENGINE_MASTER.md:2060 '12-12 18:55 추가: ... 도구 6개 등록(i18n_lang_check, impl_engine, keyset_guard, ledger_guard, llm_call, lookup_check) 표 11 → 17행'. 2026-12-18 08:32 표 18행 중 이 6개 도구 행 0건. 대기 안 20261212033656_SELF 그대로 열림",
+  "targets": [
+    "tools/Harness/rules/toolhealth_t6_ok.csv",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: 기록은 등록, 표에는 없음. 후: 대기 안 20261212033656_SELF 를 반영하면서 현재 원문 기준 6행을 넣고, 2060행 기록 옆에 표에서 빠졌던 사실과 다시 넣은 시각을 적음",
+  "verify": "toolhealth_scan.scan(run_tests=False) 에서 6개 key T6 반영 전 미측정 → 반영 뒤 0, 결함 아님 +6",
+  "rollback": "추가한 6행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261217210254_SELF",
+  "kind": "fix",
+  "changeKind": "defect",
+  "autoWaitMs": 1797551999236,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

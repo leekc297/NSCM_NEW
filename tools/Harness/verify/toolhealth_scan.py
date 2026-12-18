@@ -45,8 +45,17 @@ def areas_of(root):
     import session_work_scan as sw
     if os.path.abspath(root) == ROOT:
         return sw.load_areas()
+    # 다른 루트 = 그 루트 vibe/project.json kind 로 kinds 열 거름(VMO 20261216080805_SELF)
+    try:
+        from vibe_ctx import load_project
+        pj = load_project(root) or {}
+        kind = str((pj.get('data') or {}).get('kind') or 'conversion').strip() or 'conversion'
+    except Exception:
+        kind = 'conversion'
     out = []
     for r in csv.DictReader(open(os.path.join(root, 'tools', 'Harness', 'rules', 'vmo_work_areas.csv'), encoding='utf-8-sig')):
+        if not sw.kinds_ok(r, kind):
+            continue
         out.append(dict(r, rx=re.compile(r['path_regex'])))
     return out
 
@@ -596,6 +605,18 @@ def selftest():
         chk('T6 결함 아님 표 형식이 틀리면 종전대로 묶고 ignored 에 표 읽기 실패', k6 == ['T6|tools/Docs/none.py|argv'] and any('표 읽기 실패' in k for k in ig))
         os.remove(os.path.join(tmp, ok_csv))
         f2 = fingerprint(tmp); w('tools/Docs/none.py', smp['allow']); chk('T6 tools/Docs 파일이 바뀌면 지문 바뀜', f2 != fingerprint(tmp))
+        # VMO 20261216080805_SELF: 다른 루트 영역 표도 그 루트 project.json kind 로 kinds 열 거름
+        gf = tempfile.mkdtemp(prefix='toolhealth_gf_')
+        try:
+            os.makedirs(os.path.join(gf, 'tools', 'Harness', 'rules')); os.makedirs(os.path.join(gf, 'vibe'))
+            open(os.path.join(gf, 'vibe', 'project.json'), 'w', encoding='utf-8').write('{"kind": "greenfield"}')
+            open(os.path.join(gf, 'tools', 'Harness', 'rules', 'vmo_work_areas.csv'), 'w', encoding='utf-8').write(
+                'area,name,path_regex,status,kinds\nASIS,a,^x/,covered,conversion\nVERIFY,v,^tools/Harness/verify/,covered,\nGF,g,^y/,covered,greenfield\n')
+            chk('다른 루트 greenfield 맥락 = AS-IS(conversion) 영역 0, 빈칸 행과 greenfield 행은 남음', [a['area'] for a in areas_of(gf)] == ['VERIFY', 'GF'])
+            os.remove(os.path.join(gf, 'vibe', 'project.json'))
+            chk('다른 루트 project.json 없음 = conversion 맥락(AS-IS 행 남고 greenfield 행 빠짐)', [a['area'] for a in areas_of(gf)] == ['ASIS', 'VERIFY'])
+        finally:
+            shutil.rmtree(gf, ignore_errors=True)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print('ALL PASS' if ok else 'SOME FAIL'); return 0 if ok else 1

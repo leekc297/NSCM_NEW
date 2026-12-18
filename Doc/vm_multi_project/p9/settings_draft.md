@@ -64,7 +64,7 @@
 | attach-context.ps1:26 | 경로 | `$root = "C:\Projects\NSCM"` | `$env:CLAUDE_PROJECT_DIR` 우선, 없으면 종전 값. 27, 28줄 `Doc\_rules_v2`, `Doc\_rules_consolidation` 은 이 값을 따름 |
 | attach-context.ps1:29 | 경로 | `$memRoot = "C:\Users\LG\.claude\projects\c--Projects-NSCM\memory"` | 프로젝트마다 다름. 프로젝트 루트에서 Claude 메모리 폴더 이름을 계산하도록 바꿈 |
 | check-rules-read.ps1:12 | 문구 | 주석 `tools/VibeManager/rules/10_RULES_KEEP.md 로 주입` | 그대로 둠 |
-| README.md:10, 16, 17, 26~29 | 문구 | 파일 구성 표의 `tools/Harness/hooks` 3 스크립트, `tools/Harness/harness.json` | 적용 뒤 표를 CORE 경로로 고침 |
+| README.md:10, 16, 17, 26~29 | 문구 | 파일 구성 표의 `tools/Harness/hooks` 3 스크립트, `tools/Harness/harness.json` | 적용 뒤 hooks 3 스크립트는 CORE 경로로, harness.json 은 프로젝트 루트 경로로 고침 |
 
 attach-context.sh 와 다른 .sh 파일에는 `tools/` 참조 줄 없음(2026-12-09 `.claude/hooks` 검색, .bak 뺌).
 

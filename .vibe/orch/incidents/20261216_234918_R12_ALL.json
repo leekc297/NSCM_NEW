@@ -1,0 +1,128 @@
+{
+  "id": "20261216_234918_R12_ALL",
+  "at": "2026-12-16T23:49:18+09:00",
+  "ms": 1797432558189,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U101 VM 시험 t_server_probe_lag.js 전체 실행에서만 실패 1번",
+  "screen": "",
+  "sig": "R12|S13|U101|t_server_probe_lag.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "최근 24시간 · 2026-12-16 19:24 자가진단 'FAIL 지연 시간 초과 = lag, 상태 유지 {\"port\":8080,\"label\":\"BE\",\"state\":\"up\",\"since\":1797416562526,\"owner\":\"ext' · 단독 실행은 통과 · 기준 1번",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U101|t_server_probe_lag.js",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-16T23:59:25+09:00",
+      "by": "VMO",
+      "what": "PC 메모리 부족(커밋 85.1%(기준 85%), 측정 2026-12-16 23:56:24). 자동 조치 보류(사건 기록, 감시는 계속. 사건 탭 에이전트 단추로 직접 실행 가능)"
+    },
+    {
+      "at": "2026-12-17T01:05:51+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 66분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-17T01:21:54+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T01:25:23+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: t_server_probe_lag.js 36줄 단계는 시험 서버가 요청을 받아 6초 멈춤을 써야(blockMs 0) 통과한다. 전체 실행 중 연결 단계에서 시험 프로세스가 3.5초 넘게 늦게 처리되면 server-service.js:156 tcpOpen 이 'lag' 를 돌려주고 :168 probe 가 HTTP 요청 없이 끝나 blockMs 가 6000 으로 남는다. 19:24 실패 줄(flaky_tests.jsonl 24줄, 상태 up, since 유지)과 임시 사본 재현(연결 단계 4초 지연 주입 → 같은 모양 FAIL)이 일치 · 감지기 판정 맞음(detectorVerdict real) · 문장 검사 보고 파일 1개: Doc/_doc_style/orch-usercheck.js.style.csv · 같이 도는 반영이 바꾼 파일 4개: tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_improve_link.js, tools/VibeManager/test/t_orch_recursig.js, tools/VibeManager/test/t_orch_usercheck.js · 허용 범위 밖 파일 변경 4개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/orch-recursig.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json · 개선안 등록 20261217012523_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T01-22-15_inc20261216234918R12ALL_claude_orch.log",
+      "sec": 182,
+      "turns": 24,
+      "costUsd": 1.1317231999999997,
+      "files": []
+    },
+    {
+      "at": "2026-12-17T01:25:26+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261217012523_INC 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-17T19:40:24+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261217012523_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "t_server_probe_lag.js 36줄 단계는 시험 서버가 요청을 받아 6초 멈춤을 써야(blockMs 0) 통과한다. 전체 실행 중 연결 단계에서 시험 프로세스가 3.5초 넘게 늦게 처리되면 server-service.js:156 tcpOpen 이 'lag' 를 돌려주고 :168 probe 가 HTTP 요청 없이 끝나 blockMs 가 6000 으로 남는다. 19:24 실패 줄(flaky_tests.jsonl 24줄, 상태 up, since 유지)과 임시 사본 재현(연결 단계 4초 지연 주입 → 같은 모양 FAIL)이 일치함. 판정 코드는 의도대로 동작함. 시험 프로세스가 실제로 멈췄는지는 미확인(같은 시각 CPU 평균 53.2%, 최고 92.7%, 표본 끊김 0건).",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "자가진단 결과, 실패 기록 flaky_tests.jsonl 24줄, server-service.js 151~209줄, 시험 원문 대조",
+        "result": "실패 조건은 blockMs 하나로 좁혀짐"
+      },
+      {
+        "grade": "A",
+        "what": "시험 단독 실행(01:23)",
+        "result": "6/6 PASS, ALL PASS"
+      },
+      {
+        "grade": "A",
+        "what": "%TEMP% 임시 사본에 연결 단계 4초 지연(connLag=4000)을 2단계 앞에 넣어 실행(01:23:48). 끝난 뒤 사본 삭제",
+        "result": "FAIL 지연 시간 초과 = lag, 상태 유지 {state:up, since 유지}. 19:24 기록과 같은 모양"
+      },
+      {
+        "grade": "A",
+        "what": "19:22:30~19:24:50 CPU 표본 139개 확인",
+        "result": "평균 53.2%, 최고 92.7%, 90% 이상 3개, 2.5초 넘는 끊김 0건"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-17 01:23 node test/t_server_probe_lag.js 단독 = ALL PASS(6/6). 01:23:48 지연 주입 사본 = SOME FAIL(2단계 FAIL, 실패 줄 모양이 19:24 기록과 같음). 개선안 반영 뒤 시험은 미실행(반영 전)",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "proposal": {
+      "title": "t_server_probe_lag.js 지연 장면이 실행되지 않은 회차는 판정하지 않고 그 단계를 다시 돌림",
+      "evidence": "flaky_tests.jsonl 24줄 2026-12-16 19:24 'FAIL 지연 시간 초과 = lag, 상태 유지 {state:up, since:1797416562526}'. t_server_probe_lag.js:36 조건 blockMs === 0. server-service.js:156 tcpOpen 지연 시 'lag', :168 probe 가 HTTP 전에 반환. 01:23:48 지연 주입 재현에서 같은 모양 FAIL",
+      "targets": [
+        "tools/VibeManager/test/t_server_probe_lag.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "전: 2단계(blockMs=6000), 4단계(listen 중 blockMs=6000)에서 요청이 서버에 닿기 전에 연결 단계 'lag' 로 끝나면 FAIL. 후: pollOnce 뒤 blockMs 가 6000 으로 남아 있으면 '지연 장면 미실행, 다시 잼' 한 줄을 찍고 상태가 바뀌지 않았는지(state, since, posts) 확인한 뒤 같은 단계를 2번까지 다시 돌림. 2번 다 미실행이면 FAIL. 판정 조건(lag 면 state, since 유지, 알림 없음)은 그대로임. FAIL 줄에 blockMs, posts 증가량, since 비교 값을 같이 찍어 다음 실패 때 어긴 조건이 보이게 함",
+      "verify": "node tools/VibeManager/test/t_server_probe_lag.js tools/VibeManager → ALL PASS(지금 6/6). 2단계 앞에 connLag=4000 을 넣은 임시 사본 → 지금 SOME FAIL, 반영 뒤 '지연 장면 미실행, 다시 잼' 1줄 뒤 ALL PASS 기대. server-service.js 를 'lag' 대신 false 를 돌려주게 바꾼 사본 → 반영 전후 둘 다 FAIL 이어야 함(판정이 약해지지 않았는지 확인). node test/run_all.js 게이트 통과",
+      "rollback": "tools/VibeManager/test/t_server_probe_lag.js 를 반영 전 백업으로 되돌림",
+      "impact": "fix",
+      "level": "L2",
+      "levelWhy": "같은 서명 과거 사건 0건, 24시간 실패 1번(flaky_tests.jsonl 24줄). U101 감지기는 24시간 3건이지만 시험 파일과 원인이 서로 다르고(t_orch_batch_yield 는 BATCH JOB 대기열 판정), 같은 원인 묶음 2건이 확인되지 않아 L3 아님",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U101|t_server_probe_lag.js"
+        ],
+        "funcs": [
+          "tools/VibeManager/test/t_server_probe_lag.js:main"
+        ],
+        "events": []
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261217012523_INC",
+  "autoRec": "2026-12-17T01:25:26+09:00",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217012523_INC",
+    "at": "2026-12-17T01:25:26+09:00"
+  },
+  "progressAt": "2026-12-17T01:25:26+09:00",
+  "gone": true
+}

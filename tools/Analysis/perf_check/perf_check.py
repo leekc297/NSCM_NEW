@@ -121,6 +121,49 @@ VERSION_NOTES = ['확인 : SAME_AS_CORP = N 이면 클라우드 원문이 사내
                  'CLOUD_LINES 가 비어 있으면 클라우드에 객체 없음']
 
 
+# 2026-12-18 개선안 20261217065014_SELF(R604): 원문 판이 다를 때(SAME_AS_CORP = N) 어느 회차 변경이 빠졌는지 보려고
+#   사내 원문의 변경 표시 [E20YYMMDD-이름] 을 모아 표시별 사내 줄 수와 클라우드 줄 수를 한 번에 비교함
+TAG_RE = re.compile(r'\[E20\d{6}-[A-Za-z0-9_]+\]')
+
+
+def tags_of_text(lines):
+    """원문 줄 목록 → {표시: 표시가 든 줄 수}. 한 줄에 같은 표시가 여러 번 있어도 1줄(클라우드 쿼리 INSTR 기준과 같음)"""
+    out = collections.OrderedDict()
+    for ln in lines:
+        for t in sorted(set(TAG_RE.findall(ln or ''))):
+            out[t] = out.get(t, 0) + 1
+    return out
+
+
+def src_tags(c, objs):
+    """[(이름, 원문 유형, 표시, 사내 줄 수, 사내 LAST_DDL_TIME)] — 사내 ZIOUI1 값"""
+    out = []
+    for n, t in objs:
+        c.execute("SELECT text FROM all_source WHERE owner = :o AND name = :n AND type = :t AND INSTR(text, '[E20') > 0 ORDER BY line", o=OWNER, n=n, t=t)
+        tg = tags_of_text([r[0] for r in c.fetchall()])
+        if not tg:
+            continue
+        c.execute("SELECT TO_CHAR(MAX(last_ddl_time), 'YYYY-MM-DD HH24:MI:SS') FROM all_objects WHERE owner = :o AND object_name = :n AND object_type = :t", o=OWNER, n=n, t=t)
+        ddl = c.fetchone()[0] or ''
+        out += [(n, t, k, v, ddl) for k, v in tg.items()]
+    return out
+
+
+def tag_sql(tags):
+    """클라우드 회차별 적용 대조 : 변경 표시마다 사내 줄 수와 클라우드 줄 수, 클라우드 LAST_DDL_TIME"""
+    corp = '\n  UNION ALL '.join("SELECT %s AS NAME, %s AS TYPE, %s AS TAG, %d AS CORP_TAG_LINES, %s AS CORP_LAST_DDL FROM DUAL" % (q(n), q(t), q(g), k, q(d)) for n, t, g, k, d in tags)
+    return ("WITH CORP AS (\n  %s\n)\n"
+            "SELECT CORP.NAME\n     , CORP.TYPE\n     , CORP.TAG\n     , CORP.CORP_TAG_LINES\n"
+            "     , (SELECT COUNT(*) FROM ALL_SOURCE S WHERE S.OWNER = '%s' AND S.NAME = CORP.NAME AND S.TYPE = CORP.TYPE AND INSTR(S.TEXT, CORP.TAG) > 0) AS CLOUD_TAG_LINES\n"
+            "     , (SELECT TO_CHAR(MAX(O.LAST_DDL_TIME), 'YYYY-MM-DD HH24:MI:SS') FROM ALL_OBJECTS O WHERE O.OWNER = '%s' AND O.OBJECT_NAME = CORP.NAME AND O.OBJECT_TYPE = CORP.TYPE) AS LAST_DDL_TIME\n"
+            "     , CORP.CORP_LAST_DDL\n"
+            "  FROM CORP\n ORDER BY CORP.NAME\n        , CORP.TYPE\n        , CORP.TAG") % (corp, OWNER, OWNER)
+
+
+TAG_NOTES = ['확인 : CLOUD_TAG_LINES 가 CORP_TAG_LINES 와 다른 표시 = 클라우드에 빠졌거나 덜 들어간 회차. 그 회차 패키지만 다시 적용',
+             '표시 = 사내 원문 주석의 [E날짜-이름]. 이름 앞 날짜 순서가 적용 회차 순서. LAST_DDL_TIME = 클라우드 마지막 컴파일, CORP_LAST_DDL = 사내 마지막 컴파일']
+
+
 def block(key, title, notes, sql, plsql=False):
     body = sql.rstrip().rstrip(';')
     end = body + ';\n/' if plsql else body + ';'
@@ -243,7 +286,7 @@ def resolve_batch(c, names):
     return objs, sorted(set(jobs)), miss, side, sorted(divs)
 
 
-def batch_statements(objs, jobs, days, side=(), divs=(), vers=()):
+def batch_statements(objs, jobs, days, side=(), divs=(), vers=(), tags=()):
     names = list(objs)
     progs = sorted({p for o in objs.values() for p in o['progs']})
     pkgs = sorted(n for n, o in objs.items() if 'PACKAGE' in o['types'])
@@ -257,6 +300,8 @@ def batch_statements(objs, jobs, days, side=(), divs=(), vers=()):
     S['L0'] = SCHEMA_SQL
     if vers:
         S['L0-1'] = version_sql(vers)
+    if tags:
+        S['L0-2'] = tag_sql(tags)
     obj_cte = ("OBJ AS (\nSELECT /*+ MATERIALIZE */ O.OBJECT_ID\n     , O.OBJECT_NAME\n  FROM ALL_OBJECTS O\n WHERE O.OWNER = '%s'\n   AND O.OBJECT_NAME IN (%s)\n"
                "   AND O.OBJECT_TYPE IN ('PROCEDURE', 'FUNCTION', 'PACKAGE', 'PACKAGE BODY')\n)" % (OWNER, inlist(names)))
     src_cond = '\n    OR '.join("(C.NAME = %s AND C.TYPE = %s)" % (q(n), q(t)) for n, t in srcs)
@@ -358,10 +403,11 @@ def gen_batch(unit):
     c.execute("SELECT TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS') FROM DUAL"); at = c.fetchone()[0]
     objs, jobs, miss, side, divs = resolve_batch(c, names)
     vers = src_versions(c, [(n, o['src']) for n, o in objs.items()]) if objs else []
+    tags = src_tags(c, [(n, o['src']) for n, o in objs.items()]) if objs else []
     t.close()
     if not objs:
         raise InputError('ZIOUI1 에 없는 이름: %s' % ', '.join(miss or names))
-    S, progs = batch_statements(objs, jobs, days, side, divs, vers)
+    S, progs = batch_statements(objs, jobs, days, side, divs, vers, tags)
     tag = re.sub(r'[^A-Z0-9_]', '_', names[0].upper())[:60] + ('_외%d' % (len(names) - 1) if len(names) > 1 else '')
     base = 'BATCH_속도점검_%s_%s' % (tag, datetime.datetime.now().strftime('%Y%m%d_%H%M'))
     head = [LINE, '-- BATCHJOB 속도 점검 쿼리 · Oracle(클라우드) · 조회만 수행',
@@ -382,6 +428,8 @@ def gen_batch(unit):
     parts = [block('L0', '현재 스키마 고정(파일 첫 쿼리)', SCHEMA_NOTES, S['L0'])]
     if 'L0-1' in S:
         parts.append(block('L0-1', '클라우드 원문 판 대조(사내 ZIOUI1 원문과 같은지)', VERSION_NOTES, S['L0-1']))
+    if 'L0-2' in S:
+        parts.append(block('L0-2', '회차별 적용 대조(변경 표시별 사내, 클라우드 줄 수)', TAG_NOTES, S['L0-2']))
     parts += [block('L1', '최근 실행 로그' + (' · 같은 JOB 에서 앞뒤로 도는 프로그램 포함' if side else ''), ['확인 : 마지막 START 뒤에 END 나 ERROR 가 있는지. ERROR 면 LOG_MESSAGE, DESCRIPTION(오류 줄)'], S['L1']),
              block('L2', '실행 회차별 소요 시간', ['확인 : 회차마다 시작, 종료, 소요 분. END_TYPE 이 비어 있으면 실행 중이거나 세션이 끊긴 회차'], S['L2']),
              block('L2-0', '대상별 소요 순위(여러 대상일 때 진행 순서)', ['확인 : PRIORITY 1 부터 진행. 순위 = 끝난 회차 평균 소요(AVG_MIN) 큰 순서, 같으면 최대 소요(MAX_MIN) 큰 순서. SRC LOG = 배치 로그 프로그램, JOB = 스케줄러 JOB',
@@ -590,6 +638,7 @@ def gen_ui(sid):
     pk, procs, tabs, skipped, mx = ui_info(c, sid, log_rows)
     progress('참조 테이블 %d개 확인' % len(tabs))
     vers = src_versions(c, [(n, ty) for n, v in pk.items() for ty, _st, _d in v])
+    tags = src_tags(c, [(n, ty) for n, v in pk.items() for ty, _st, _d in v])
     t.close()
     progress('원문 판 확인. 쿼리 파일 쓰기')
     pkl = inlist(pk)
@@ -599,6 +648,8 @@ def gen_ui(sid):
     S = collections.OrderedDict()
     S['U0-0'] = SCHEMA_SQL
     S['U0-1'] = version_sql(vers)
+    if tags:
+        S['U0-2'] = tag_sql(tags)
     S['U0'] = ("WITH %s\nSELECT MIN(L.LOG_SEQ) AS FROM_SEQ\n     , MAX(L.LOG_SEQ) AS TO_SEQ\n     , MIN(L.EXECUTE_TIME) AS FROM_TIME\n     , MAX(L.EXECUTE_TIME) AS TO_TIME\n"
                "  FROM SCM_COM_SQL_LOG L\n     , RNG\n WHERE L.LOG_SEQ > RNG.FROM_SEQ") % rng
     S['U1'] = ("WITH %s\nSELECT REGEXP_SUBSTR(DBMS_LOB.SUBSTR(L.SQL_TEXT, 200, 1), 'PKG_[A-Z0-9_]+\\.[A-Z0-9_]+', 1, 1, 'i') AS PROC_NAME\n     , COUNT(*) AS CALL_CNT\n"
@@ -669,7 +720,9 @@ def gen_ui(sid):
             '-- 실행 : DBeaver 에서 쿼리 하나씩(Ctrl+Enter). [U4-*] 블록은 출력 창(DBMS_OUTPUT)을 켜고 실행. 마지막 [U9] ROLLBACK',
             '-- 한 번에 실행은 %s_일괄.sql(SQL*Plus, SQL Developer F5. 결과 파일 저장, 오류 블록 다음 진행, [U4-M*] 제외)' % base,
             '-- 원문 기준 : 사내 ZIOUI1 %s 조회' % at,
-            '-- 순서 : [U0-0] 현재 스키마 고정 → [U0-1] 원문 판 대조(SAME_AS_CORP = N 이면 줄 번호는 클라우드 원문 기준으로 다시 봄) → [U0] ~ [U9-1]']
+            '-- 순서 : [U0-0] 현재 스키마 고정 → [U0-1] 원문 판 대조(SAME_AS_CORP = N 이면 줄 번호는 클라우드 원문 기준으로 다시 봄) → [U0-2] 변경 표시별 회차 대조 → [U0] ~ [U9-1]']
+    if not tags:
+        head.append('-- [U0-2] 생략 : 사내 원문에 변경 표시 [E날짜-이름] 없음')
     for n, v in pk.items():
         head.append('--   %s : %s' % (n, ' · '.join('%s %s %s' % x for x in v)))
     head += ['-- 화면 호출 로그 = SCM_COM_SQL_LOG(SQL_ID = com.lgcns.nscm.callProc, SQL_TEXT = 호출 원문, ELAPSED_MS). 인덱스가 LOG_SEQ 뿐이라 최근 P_LOG_ROWS 행으로 범위를 먼저 좁힘',
@@ -687,8 +740,10 @@ def gen_ui(sid):
         head.append('-- 조회 프로시저 없음(OUT REF CURSOR 가 있는 GET, SEARCH, SELECT 프로시저를 찾지 못함). [U4] 생략')
     head += [LINE, '', '']
     parts = [block('U0-0', '현재 스키마 고정(파일 첫 쿼리)', SCHEMA_NOTES, S['U0-0']),
-             block('U0-1', '클라우드 원문 판 대조(사내 ZIOUI1 원문과 같은지)', VERSION_NOTES, S['U0-1']),
-             block('U0', '로그 범위 확인', ['확인 : FROM_TIME ~ TO_TIME 이 점검할 기간을 덮는지'], S['U0']),
+             block('U0-1', '클라우드 원문 판 대조(사내 ZIOUI1 원문과 같은지)', VERSION_NOTES, S['U0-1'])]
+    if 'U0-2' in S:
+        parts.append(block('U0-2', '회차별 적용 대조(변경 표시별 사내, 클라우드 줄 수)', TAG_NOTES, S['U0-2']))
+    parts += [block('U0', '로그 범위 확인', ['확인 : FROM_TIME ~ TO_TIME 이 점검할 기간을 덮는지'], S['U0']),
              block('U1', '조회 프로시저별 소요(최근 조회 일수)', ['확인 : MAX_MS, P90_MS 가 큰 프로시저'], S['U1']),
              block('U2', '느린 호출 30건', ['확인 : 느린 호출의 조건값(SQL_TEXT), 사용자, 결과 행 수'], S['U2']),
              block('U3', '버튼별 처리 시간(SCM_COM_SYS_LOG)', ['확인 : TOTAL 과 DB 차이'], S['U3'])]
@@ -1159,6 +1214,18 @@ def selftest():
         nonlocal n_fail
         print('PASS' if cond else 'FAIL', name, '' if cond else x)
         n_fail += 0 if cond else 1
+    # 개선안 20261217065014_SELF(R604): 변경 표시 2종 표본 → 표시별 줄 수, 회차별 대조 쿼리
+    src = ['  /* [E20261209-SCP0027NICK] 별칭 */ X := 1;', '  Y := 2;   -- [E20261216-SCP0009WKUPD] 주간 저장', '  -- [E20261209-SCP0027NICK] [E20261209-SCP0027NICK] 같은 줄 2번',
+           '  -- [E2026-BAD] 표시 아님', '  /* [E20261216-SCP0009WKUPD] */']
+    tg = tags_of_text(src)
+    chk('변경 표시 취합: 2종, 줄 수(같은 줄 2번 = 1줄), 형식 아닌 글 제외', dict(tg) == {'[E20261209-SCP0027NICK]': 2, '[E20261216-SCP0009WKUPD]': 2}, dict(tg))
+    ts = tag_sql([('PKG_SCP0027', 'PACKAGE BODY', '[E20261209-SCP0027NICK]', 2, '2026-12-09 10:00:00'), ('PKG_SCP0009', 'PACKAGE BODY', '[E20261216-SCP0009WKUPD]', 4, '2026-12-16 11:45:00')])
+    chk('회차별 대조 쿼리: 표시 2종, 사내 줄 수, 클라우드 줄 수, LAST_DDL 칸',
+        "'[E20261209-SCP0027NICK]' AS TAG" in ts and "'[E20261216-SCP0009WKUPD]' AS TAG" in ts and '4 AS CORP_TAG_LINES' in ts and 'AS CLOUD_TAG_LINES' in ts
+        and 'AS LAST_DDL_TIME' in ts and 'AS CORP_LAST_DDL' in ts and "INSTR(S.TEXT, CORP.TAG) > 0" in ts and ts.count('UNION ALL') == 1, ts)
+    bs, _p = batch_statements({'PR_X': dict(progs=['PR_X'], types=['PROCEDURE'], src='PROCEDURE')}, [], 7, vers=[('PR_X', 'PROCEDURE', 10, 1)], tags=[('PR_X', 'PROCEDURE', '[E20261217-DS2]', 1, '')])
+    bn, _p = batch_statements({'PR_X': dict(progs=['PR_X'], types=['PROCEDURE'], src='PROCEDURE')}, [], 7, vers=[('PR_X', 'PROCEDURE', 10, 1)])
+    chk('배치: 표시 있으면 [L0-2] 가 [L0-1] 다음, 없으면 생략', list(bs)[:3] == ['L0', 'L0-1', 'L0-2'] and 'L0-2' not in bn, list(bs)[:4])
     d = tempfile.mkdtemp(prefix='perf_reply_')
     try:
         base = 'UI_속도점검_ZZZ0001_20261201_0900'; tag = tag_of(base)

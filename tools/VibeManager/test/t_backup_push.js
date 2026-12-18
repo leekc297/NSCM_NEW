@@ -64,4 +64,25 @@ try { fs.rmSync(root, { recursive: true, force: true }); } catch { /* 임시 */ 
   chk('④ project.json 없음 = VM_BACKUP 값, quick.json 브랜치', !t3.err && t3.url === VB.url && t3.branch === 'main', JSON.stringify(t3));
   chk('④ 브랜치 형식 오류 = 멈춤', !!vt({ credUser: 'leekc297' }, { user: 'leekc297', url: VB.url, branch: 'a b' }).err);
   fs.rmSync(tmp, { recursive: true, force: true }); }
+// ⑤ 개선안 20261211092839_SELF(R10): git-merge, git-fetch = 계정과 URL 명시, 인자 배열 실행. 로컬 임시 저장소만 씀(네트워크 없음)
+{ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vmgm-')); fs.mkdirSync(path.join(tmp, 'vibe'));
+  const pj = d => fs.writeFileSync(path.join(tmp, 'vibe', 'project.json'), JSON.stringify({ git: { download: d } }), 'utf8');
+  const rt = it => wb._gitRemoteTarget({ root: tmp }, it); const U = 'https://github.com/a/fe.git';
+  pj({ remote: 'common', url: U, credUser: 'gu1' });
+  let x = rt({ remote: 'common' }); chk('⑤ project.json git.download 의 URL, 계정 사용', !x.err && x.url === U && x.credArgs.join(' ') === '-c credential.https://github.com.username=gu1', JSON.stringify(x));
+  chk('⑤ fetch 인자 = 계정, URL, 받을 자리', wb._gitFetchArgs(x, 'main').join(' ') === `-c credential.https://github.com.username=gu1 fetch ${U} +refs/heads/main:refs/remotes/common/main`);
+  x = rt({ remote: 'common', url: 'https://github.com/b/x.git', credUser: 'gu2' }); chk('⑤ quick.json url, credUser 먼저', !x.err && x.url === 'https://github.com/b/x.git' && x.user === 'gu2', JSON.stringify(x));
+  x = rt({ remote: 'origin' }); chk('⑤ 다른 원격 이름 = 주소를 대신 쓰지 않고 멈춤', !!x.err && !x.credArgs.length, JSON.stringify(x));
+  pj({ remote: 'common', url: U }); chk('⑤ 계정 없음 = 멈춤', !!rt({ remote: 'common' }).err);
+  pj({ remote: 'common', credUser: 'gu1' }); chk('⑤ URL 없음 = 멈춤', !!rt({ remote: 'common' }).err);
+  const gx = (cwd, ...a) => cp.spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...a], { cwd, encoding: 'utf8', windowsHide: true });
+  const A = path.join(tmp, 'src'); const B = path.join(tmp, 'dst'); fs.mkdirSync(A); fs.mkdirSync(B);
+  gx(A, 'init', '-q'); gx(A, 'commit', '-q', '--allow-empty', '-m', 'c1'); gx(A, 'branch', '-M', 'main'); gx(A, 'branch', 'dev'); gx(B, 'init', '-q');
+  const f1 = gx(B, ...wb._gitFetchArgs({ url: A, remote: 'common', credArgs: ['-c', 'credential.https://github.com.username=gu1'] }, '*'));
+  const refs = gx(B, 'for-each-ref', '--format=%(refname)', 'refs/remotes').stdout.trim().split(/\r?\n/).join();
+  chk('⑤ 원격 등록 없이 URL 로 전체 브랜치 받기', f1.status === 0 && refs === 'refs/remotes/common/dev,refs/remotes/common/main', refs || f1.stderr);
+  const mb = (src.match(/else if \(item\.kind === 'git-merge'\) \{[\s\S]*?else if \(item\.kind === 'browser'\)/) || [''])[0];
+  chk('⑤ git-merge, git-fetch 실행부 = gitRemoteTarget, gitFetchArgs, shell 없음', (mb.match(/gitRemoteTarget\(p, item\)/g) || []).length === 2 && /gitFetchArgs\(gt, br\)/.test(mb) && /gitFetchArgs\(gt, '\*'\)/.test(mb) && (mb.match(/shell: false/g) || []).length === 2);
+  chk('⑤ 원격 이름만 쓴 git fetch 문자열 0건', !/git fetch \$\{item\.remote\}/.test(src));
+  fs.rmSync(tmp, { recursive: true, force: true }); }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

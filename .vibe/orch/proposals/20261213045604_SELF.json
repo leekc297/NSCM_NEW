@@ -3,7 +3,7 @@
   "at": "2026-12-13T04:56:04+09:00",
   "ms": 1797105364463,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "orbit 팝업 긴 대화 모두 나중에 esc 와 새 대화로 옮기기 도 jvaskseen 에 영구 기록되어 다시 알림 대상이 되어도 팝업이 안 뜸",
   "title": "ORBIT 팝업 긴 대화 '모두 나중에'(Esc)와 '새 대화로 옮기기'도 jvAskSeen 에 영구 기록되어 다시 알림 대상이 되어도 팝업이 안 뜸",
   "evidence": "orchestra.js jvAsk 의 all 함수가 rows 마다 sv(r.k) 를 부르고 긴 대화는 longAct(r.x,'snooze') 로 1시간 보류도 같이 보냄. go 단추는 sv(r.k) 뒤 orch:handover 를 보냄. workbench.js orch:handover 주석은 '이전 대화를 다시 쓰면 다시 알림'이라고 적음",
@@ -58,7 +58,62 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T18:13:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T18:14:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/340개 파일 통과(PASS 10084, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 18:11:44), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self1813"
+    },
+    {
+      "at": "2026-12-16T18:14:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T18:17:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 43개 파일 통과, 시험 40개 통과(20.6초), 문장 규칙 위반 0 · 35.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T18:17:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 18:3x. t_orbit_ask.js 반영 전 29 PASS(새 시험 없음), 시험 추가 뒤 반영 전 5 FAIL(SOME FAIL), 반영 뒤 33 PASS 'ALL PASS'. node --check orchestra.js 출력 없음(오류 0). t_webview_syntax.js 'orchestra(ko): 스크립트 1개 구문', '같은 이름 함수 선언 없음' PASS, ALL PASS. doc_style.py orchestra.js --quiet 'orchestra.js | 문장 86 | 위반 0' (반 · 변경 14개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/orchestra.js.style.csv, Doc/PERF_점검/UI/SCP0006/UI_속도점검_SCP0006_20261216_사내분석.md, _artifacts/_apply_corporate/SCP0006_PERF_20261216/APPLIED_OPERATIONS.md, _artifacts/_deploy_packages/SCP0006_PERF_CLOUD_20261216/00_README.md",
+      "log": ".vibe\\logs\\2026-12-16T18-14-24_20261213045604SELF_claude_orch.log",
+      "sec": 119,
+      "costUsd": 0.9018912000000001,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/vm_multi_project/p9/patches/docs.diff",
+        "Doc/vm_multi_project/p9/patches/e2e.diff",
+        "Doc/vm_multi_project/p9/patches/harness.diff",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "Doc/vm_multi_project/p9/patches/packs.diff",
+        "Doc/vm_multi_project/p9/refs.csv",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_apply_with_agent.js",
+        "tools/VibeManager/test/t_orbit_ask.js",
+        "Doc/PERF_점검/UI/SCP0006/UI_속도점검_SCP0006_20261216_사내분석.md",
+        "_artifacts/_apply_corporate/SCP0006_PERF_20261216/APPLIED_OPERATIONS.md",
+        "_artifacts/_deploy_packages/SCP0006_PERF_CLOUD_20261216/00_README.md"
+      ]
+    },
+    {
+      "at": "2026-12-16T18:20:55+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 115개 파일 통과, 시험 339/340개 파일 통과(PASS 10095, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-16T18:28:58+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T18:28:07+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261212061658_SELF",
@@ -104,5 +159,62 @@
     "tools/VibeManager/test/t_webview_syntax.js",
     "tools/VibeManager/test/t_webview_theme_sel.js"
   ],
-  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orchestra.js"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797412404430,
+  "autoFp": "1a7e692ab1",
+  "applyStartMs": 1797412464525,
+  "aiEndMs": 1797412583342,
+  "verifyJudge": {
+    "at": "2026-12-16T18:16:27+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 43개 파일 통과, 시험 40개 통과(20.6초), 문장 규칙 위반 0 · 35.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1813",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1797412627209,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orbit_ask.js tools/VibeManager 에 'Esc 뒤', 'go 뒤' 같은 세션 재알림 시험 2건(각 2검사) 추가. 반영 전 실행 = 해당 4검사 FAIL(jvAskSeen 에 L:aaaa1111-2222 남음, 팝업 안 뜸)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 뒤 실행 = 'PASS 긴 대화 esc 뒤 같은 세션이 다시 오면 팝업 다시 뜸', 'PASS 긴 대화 go 뒤 같은 세션이 다시 오면 팝업 다시 뜸' 포함 33건 PASS, ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_orbit_ask.js"
+    ],
+    "verify_result": "2026-12-16 18:3x. t_orbit_ask.js 반영 전 29 PASS(새 시험 없음), 시험 추가 뒤 반영 전 5 FAIL(SOME FAIL), 반영 뒤 33 PASS 'ALL PASS'. node --check orchestra.js 출력 없음(오류 0). t_webview_syntax.js 'orchestra(ko): 스크립트 1개 구문', '같은 이름 함수 선언 없음' PASS, ALL PASS. doc_style.py orchestra.js --quiet 'orchestra.js | 문장 86 | 위반 0' (반영 전 0 → 반영 뒤 0). run_all.js 전체 시험은 지시대로 미실행(묶음 끝 VMO 게이트)",
+    "obsolete": null,
+    "note": "orchestra.js jvAsk: 긴 대화 go 는 sv 앞에서 orch:handover 를 보내고 longSes 에서 빼고 paintLong, jvAsk 로 다시 그림. all(Esc, 모두 나중에) 은 긴 대화 행에 longAct snooze, longSes 에서 빼기만 하고 사람 확인 행만 sv. 기존 시험 55줄 기대(옮긴 긴 대화가 jvAskSeen 에 남음)를 before_after 대로 '남지 않음'으로 바꿈. R592, R595 와 대상 부분 겹침 없음. 741줄 go 분기의 긴 대화 쪽은 이제 실행되지 않지만 사람 확인 분기에 쓰여 그대로 둠",
+    "followups": []
+  },
+  "snap": "prop_20261213045604_SELF",
+  "earlyClosed": "2026-12-16T18:17:08+09:00",
+  "effectiveMs": 1797413287367,
+  "effectiveAt": "2026-12-16T18:28:07+09:00"
 }

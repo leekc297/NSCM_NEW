@@ -53,6 +53,11 @@ def main():
         flow_inv = {}
         fp = os.path.join(ROOT, 'Doc', '화면분석서', f'{mod}_FLOW', f'{mod.lower()}_screen_inventory.csv')
         for r in rcsv(fp): flow_inv[r['screen_id'].upper()] = r
+        # R607: 모듈 취합 = UI 화면, BATCH JOB, 엔진(SP 패키지) 흐름
+        flow_dir = os.path.join(ROOT, 'Doc', '화면분석서', f'{mod}_FLOW')
+        bp = os.path.join(flow_dir, f'{mod.lower()}_batch_inventory.csv'); ep = os.path.join(flow_dir, f'{mod.lower()}_engine_steps.csv')
+        batch_rows = rcsv(bp) if os.path.exists(bp) else None
+        eng_rows = rcsv(ep) if os.path.exists(ep) else None
         um_dir = os.path.join(ROOT, 'Doc', 'UserManual', mod)
         rows = []
         for g in allg:
@@ -97,17 +102,35 @@ def main():
              f'- TO-BE 화면 소스 색인 있음 {cnt(lambda r: r["tobe_index"] == "Y")}, 버튼 배선 있음 {cnt(lambda r: r["proc_meta"])}, 컬럼 메타 있음 {cnt(lambda r: r["sheet_columns"])}',
              f'- CheckList 있음 {cnt(lambda r: r["checklist"])}, 기존 화면설계서 있음 {cnt(lambda r: r["design_doc"])}, 흐름 문서({mod}_FLOW) 화면 {cnt(lambda r: r["flow_doc"] == "Y")}',
              f'- 사용자 매뉴얼 캡처 원본 있음 {cnt(lambda r: r["um_capture_src"])}, 매뉴얼 내용 파일(본문 작성 전) 있음 {cnt(lambda r: r["um_content"] == "Y")}',
-             f'- 설계서 원천 다 있음 {cnt(lambda r: r["design_ready"] == "Y")}, 빠진 것 있음 {cnt(lambda r: r["design_ready"] == "N")}', '',
+             f'- 설계서 원천 다 있음 {cnt(lambda r: r["design_ready"] == "Y")}, 빠진 것 있음 {cnt(lambda r: r["design_ready"] == "N")}',
+             f'- BATCH JOB 흐름({mod.lower()}_batch_inventory.csv) ' + (f'잡 {len(batch_rows)}' if batch_rows is not None else '없음')
+             + f', 엔진 흐름({mod.lower()}_engine_steps.csv) ' + (f'엔진 {len({(r.get("engine") or "") for r in eng_rows})}, 단계 {len(eng_rows)}' if eng_rows is not None else '없음'), '',
              '## 빠진 원천', '', '| 화면 | 이름 | 묶음 | AS-IS | 빠진 것 |', '|---|---|---|---|---|']
+        if batch_rows is None: L.append(f'| - | - | BATCH JOB | - | {mod} BATCH 흐름 없음 |')
+        if eng_rows is None: L.append(f'| - | - | 엔진 | - | {mod} 엔진 흐름 없음 |')
         for r in rows:
             if r['need']: L.append(f"| {r['screen_id']} | {r['name']} | {r['group']} | {r['asis_id'] or '없음'} | {r['need']} |")
+        L += ['', '## 배치 잡', '']
+        if batch_rows is None: L.append(f'{mod} BATCH 흐름 없음')
+        else:
+            bg = {}
+            for r in batch_rows: bg[r.get('group') or '(묶음 없음)'] = bg.get(r.get('group') or '(묶음 없음)', 0) + 1
+            L += ['| 묶음 | 잡 |', '|---|---|'] + [f'| {k} | {v} |' for k, v in bg.items()] + [f'| 합계 | {len(batch_rows)} |']
+        L += ['', '## 엔진 단계', '']
+        if eng_rows is None: L.append(f'{mod} 엔진 흐름 없음')
+        else:
+            eg = {}
+            for r in eng_rows: eg[r.get('engine') or '(엔진 없음)'] = eg.get(r.get('engine') or '(엔진 없음)', 0) + 1
+            L += ['| 엔진 | 단계 |', '|---|---|'] + [f'| {k} | {v} |' for k, v in eg.items()] + [f'| 합계 | {len(eng_rows)} |']
         L += ['', '## 화면 목록', '', '| 화면 | 이름 | 묶음 | 운영 범위 | AS-IS | 분석 md | TO-BE 색인 | 버튼 배선 | 컬럼 메타 | CheckList | 캡처 |', '|---|---|---|---|---|---|---|---|---|---|---|']
         for r in rows:
             L.append(f"| {r['screen_id']} | {r['name']} | {r['group']} | {r['ops_scope']} | {r['asis_id'] or '없음'} | {r['agent_md']} | {r['tobe_index']} | {r['proc_meta']} | {r['sheet_columns']} | {'Y' if r['checklist'] else 'N'} | {'Y' if r['um_capture_src'] else 'N'} |")
         with open(os.path.join(outd, 'README.md'), 'w', encoding='utf-8', newline='\n') as f: f.write('\n'.join(L) + '\n')
         print(json.dumps({'module': mod, 'screens': n, 'ops_scope': cnt(lambda r: r['ops_scope'] == 'Y'), 'design_ready': cnt(lambda r: r['design_ready'] == 'Y'),
                           'no_agent_md': cnt(lambda r: 'AS-IS 분석 md 없음(agent.ps1)' in r['need']), 'no_asis': cnt(lambda r: not r['asis_id']),
-                          'capture_src': cnt(lambda r: r['um_capture_src'])}, ensure_ascii=False))
+                          'capture_src': cnt(lambda r: r['um_capture_src']),
+                          'batch_jobs': len(batch_rows) if batch_rows is not None else None,
+                          'engine_steps': len(eng_rows) if eng_rows is not None else None}, ensure_ascii=False))
 
 
 if __name__ == '__main__':

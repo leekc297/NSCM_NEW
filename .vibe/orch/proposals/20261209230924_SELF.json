@@ -3,7 +3,7 @@
   "at": "2026-12-09T23:09:24+09:00",
   "ms": 1796825364282,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "vmo 감시 tick 사전 진단 대상 찾기의 엔진 이전 개념 단계 n 나머지",
   "title": "VMO 감시 tick, 사전 진단 대상 찾기의 엔진 이전(개념 단계 3 나머지)",
   "evidence": "host_block.jsonl 12-09 ext 'VMO 감시 tick' 77건, 'VMO 사전 진단 대상 찾기' 59건(23:07 집계). orch-agent.js:665 prediagTarget 이 메모리 대기열(queue, held)을 읽고 orch-watch tick 이 사건 상태를 메모리로 쥠",
@@ -107,7 +107,65 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T22:26:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T22:26:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10233, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 22:26:09), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self2226"
+    },
+    {
+      "at": "2026-12-16T22:27:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 22:32:54",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T22:32:55+09:00",
+      "by": "VMO",
+      "what": "기대값 바로잡음 인정 안 함: vNaN 반영할 때 실행 항목 아님"
+    },
+    {
+      "at": "2026-12-16T22:35:45+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10235, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-watch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16 22:35:48",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261216223546_SELF, 20261216223548_SELF"
+    },
+    {
+      "at": "2026-12-16T22:35:48+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 이 안의 변경만으로 엔진 켠 날 두 이름 0건 기대. (창을 다시 로드하고 엔진 켠 날의 host_block 기록이 쌓여야 잴 수 있음. 반영 전 12-16 ext)"
+    },
+    {
+      "at": "2026-12-16T22:35:48+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건. 반영 전 → 반영 뒤. hb_agg 12-09 tick 80, 사전 진단 60 → 같음(편집으로 기록이 바뀌지 않음, 22:28). node --check orch-watch.js, t_orch_watch.js → CHECK_OK. t_orch_watch.js → 'PASS fileFacts 진입 실패 3회, 없는 로그 0회, 수정 시각 null', 'PASS 엔진 fileFacts = 확장 값과 같음(3회)', ALL PASS. t_vmo_engine.js, t_orch_watch_gone.js → ALL PASS. run_all · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-16T22-27-00_20261209230924SELF_claude_orch.log",
+      "sec": 348,
+      "costUsd": 1.6999432,
+      "files": [
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/test/t_orch_watch.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T22:46:54+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T22:46:03+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205150557_VISION",
@@ -201,5 +259,106 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": "앞 차례 대기: 20261213033753_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797427586955,
+  "autoFp": "09f8205b45",
+  "applyStartMs": 1797427620250,
+  "aiEndMs": 1797427968572,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "이 안의 변경만으로 엔진 켠 날 두 이름 0건 기대.",
+      "why": "창을 다시 로드하고 엔진 켠 날의 host_block 기록이 쌓여야 잴 수 있음. 반영 전 12-16 ext 'VMO 감시 tick' 246건",
+      "status": "open",
+      "at": "2026-12-16T22:32:55+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-16T22:32:55+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10235, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261216_self2226",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-watch.js"
+  ],
+  "appliedMs": 1797428143494,
+  "synced": [
+    "orch-watch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%/hb_agg.js .vibe/orch/host_block.jsonl (22:27, 22:28 두 번): '2026-12-09 ext n=1062 ... VMO 감시 tick 80, ... VMO 사전 진단 대상 찾기 60'. evidence 의 77, 59건은 12-09 23:07 집계이고 그 뒤 같은 날 기록이 더해진 값. 두 이름 모두 기록이 있음을 확인"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "expect": "엔진 켠 날 '감시 tick' 이름으로 잡히는 로그 끝 읽기, 로그·추적 파일 수정 시각 읽기 0회. sweep, state.snapshot, 사건 올리기는 확장에 남아 두 이름 기록이 0건이 되지 않음",
+        "note": "창을 다시 로드하고 엔진 켠 날의 host_block 기록이 쌓여야 잴 수 있음. 반영 전 12-16 ext 'VMO 감시 tick' 246건"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 전 미측정이라고 적혀 있었으나 이번에 잼. 엔진 켠 날(12-10~12-16, '엔진 대기 자가진단' 기록 있음) 'VMO 감시 tick' 152, 95, 543, 715, 329, 37, 246건. '사전 진단 대상 찾기' 95, 39, 111, 111, 95, 24건(12-16 은 상위 6개 밖)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-watch.js",
+      "tools/VibeManager/test/t_orch_watch.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. hb_agg 12-09 tick 80, 사전 진단 60 → 같음(편집으로 기록이 바뀌지 않음, 22:28). node --check orch-watch.js, t_orch_watch.js → CHECK_OK. t_orch_watch.js → 'PASS fileFacts 진입 실패 3회, 없는 로그 0회, 수정 시각 null', 'PASS 엔진 fileFacts = 확장 값과 같음(3회)', ALL PASS. t_vmo_engine.js, t_orch_watch_gone.js → ALL PASS. run_all.js → 'ALL OK 파일 343/343 PASS 10235 FAIL 0 ... 147.7s'(22:29~22:32). doc_style → orch-watch.js 위반 0, orch-agent.js 위반 0, vmo-engine.js 위반 0(반영 전 0, 0, 0)",
+    "obsolete": null,
+    "note": "일부 반영. orch-watch tick 의 파일 읽기(openFailCount, 로그 statSync, e2eTraceMs)를 vmo-engine 호출 fileFacts 로 옮김. 엔진이 켜져 있으면 지난 응답을 쓰고 tick 끝에 askFacts 로 다시 요청하며, 응답에 없는 로그는 그 tick 에서 판정하지 않음(최대 1 tick 지연). 엔진이 꺼져 있으면 종전대로 확장에서 읽음. 반영하지 않은 부분: sweep, state.snapshot 은 확장 메모리를 읽어(orch-state.js:241-252) 엔진으로 옮길 수 없음. orch-agent prediagTarget 의 batchYield 는 incImmediate false 일 때만 돌고(orch-agent.js:767, 기본 true), liveScreen 은 orch-state 메모리 snapshot(orch-agent.js:939)이라 대상 밖인 orch-state.js 를 고쳐야 함. 그래서 orch-agent.js, vmo-engine.js 는 고치지 않았고 followups 에 올림. 대기 안 10건은 이번 변경으로 해결되지 않아 also_resolved 를 적지 않음",
+    "also_resolved": [],
+    "followups": [
+      {
+        "title": "사전 진단 대상 찾기, 사건 시작 판단의 liveScreen 을 orch-state 가벼운 조회로 바꿈",
+        "evidence": "orch-agent.js:939 liveScreen 이 화면 1개 확인에 state.snapshot() 전체를 부름. snapshot 안에서 locks() 가 Doc/e2e 폴더와 잠금 파일을 읽고(orch-state.js:174-182), load() 가 aiUsage 를 읽음(orch-state.js:238). host_block 12-10~12-16 '사전 진단 대상 찾기' 하루 24~111건",
+        "targets": [
+          "tools/VibeManager/orch-state.js",
+          "tools/VibeManager/orch-agent.js",
+          "tools/VibeManager/test/t_orch_agent_prediag.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: liveScreen = state.snapshot() 의 chains, procs 에서 화면 찾기. 후: orch-state.js 에 liveScreen(scr)(chains, procs Map 만 훑음, 파일 읽기 없음)을 두고 orch-agent.js:939 가 그것을 부름",
+        "verify": "node tools/VibeManager/test/t_orch_agent_prediag.js tools/VibeManager 통과. host_block 의 '사전 진단 대상 찾기' 건수: 반영 전 12-16 기준 미측정(상위 6개 밖), 반영 뒤 창 다시 로드한 날부터 줄어야 함",
+        "rollback": "orch-agent.js:939 를 종전 state.snapshot() 호출로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "개선안 20261209230924_SELF 기대값 바로잡음: 엔진 켠 날 두 이름 0건 → 파일 읽기만 0회",
+        "evidence": "before_after 의 변경은 계산 부분만 옮김. orch-state.js:241-252 snapshot 과 sweep 이 확장 메모리를 읽어 tick 이름 아래 남음",
+        "targets": [
+          "tools/VibeManager/orch-watch.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "기대값 전: 엔진 켠 날 'VMO 감시 tick', '사전 진단 대상 찾기' 0건. 후: 'VMO 감시 tick' 이름 아래 로그·추적 파일 읽기 0회, 기록 건수는 줄되 0건 아님",
+        "verify": "창 다시 로드 뒤 하루 지나 node %TEMP%/hb_agg.js .vibe/orch/host_block.jsonl 로 'VMO 감시 tick' 건수를 12-16 의 246건과 비교. 반영 전 미측정(엔진 켠 날 반영 뒤 자료 없음)",
+        "rollback": "해당 없음(기대값 기록)",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261209230924_SELF",
+  "effectiveMs": 1797428763383,
+  "effectiveAt": "2026-12-16T22:46:03+09:00"
 }

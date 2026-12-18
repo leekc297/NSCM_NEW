@@ -77,17 +77,6 @@ diff --git a/tools/E2E/lib/condmemo.selftest.js b/tools/E2E/lib/condmemo.selftes
  const ts = require(path.join((() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')), r = c.projectRoot(), fe = ((((c.loadProject(r) || {}).data || {}).paths) || {}).fe || 'nscm-fe'; const d = path.isAbsolute(fe) ? fe : path.join(r, fe); return require('fs').existsSync(path.join(d, 'node_modules', 'typescript')) ? d : path.join(__dirname, '..', '..', '..', 'nscm-fe'); } catch { return path.join(ROOT, 'nscm-fe'); } })(), 'node_modules', 'typescript')); // VMO 20261202234727_SELF: FE 폴더 = vibe-ctx.js projectRoot + project.json paths.fe(NSCM = 종전 nscm-fe 폴더), 모듈 읽기 실패면 종전 경로. VMO 20261205185346_SELF: 그 폴더에 typescript 없으면 도구 저장소 nscm-fe
  const load = () => { const m = { exports: {} }; new Function('module', 'exports', 'require', '__dirname', ts.transpileModule(fs.readFileSync(path.join(__dirname, 'condmemo.ts'), 'utf8'), { compilerOptions: { module: 'commonjs', target: 'es2020', esModuleInterop: true } }).outputText)(m, m.exports, require, __dirname); return m.exports; };
  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cmemo-')); const F = path.join(dir, 'a', '_cond_memo.jsonl'); process.env.COND_MEMO_FILE = F; delete process.env.CL_MUTATE; delete process.env.COND_RUN_ID;
-diff --git a/tools/E2E/lib/condplan.selftest.js b/tools/E2E/lib/condplan.selftest.js
---- a/tools/E2E/lib/condplan.selftest.js
-+++ b/tools/E2E/lib/condplan.selftest.js
-@@ -1,6 +1,6 @@
- // condplan(2026-12-02 20261202070652_SELF 조회조건 계획 먼저 적용) 자체 시험. 실패 1건이라도 있으면 exit 1
- const fs = require('fs'), path = require('path'), os = require('os');
--const ROOT = path.join(__dirname, '..', '..', '..');
-+const ROOT = require(require('path').join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot();
- const ts = require(path.join((() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')), r = c.projectRoot(), fe = ((((c.loadProject(r) || {}).data || {}).paths) || {}).fe || 'nscm-fe'; const d = path.isAbsolute(fe) ? fe : path.join(r, fe); return require('fs').existsSync(path.join(d, 'node_modules', 'typescript')) ? d : path.join(__dirname, '..', '..', '..', 'nscm-fe'); } catch { return path.join(ROOT, 'nscm-fe'); } })(), 'node_modules', 'typescript')); // VMO 20261202234727_SELF: FE 폴더 = vibe-ctx.js projectRoot + project.json paths.fe(NSCM = 종전 nscm-fe 폴더), 모듈 읽기 실패면 종전 경로. VMO 20261205185346_SELF: 그 폴더에 typescript 없으면 도구 저장소 nscm-fe
- const load = () => { const m = { exports: {} }; new Function('module', 'exports', 'require', '__dirname', ts.transpileModule(fs.readFileSync(path.join(__dirname, 'condplan.ts'), 'utf8'), { compilerOptions: { module: 'commonjs', target: 'es2020', esModuleInterop: true } }).outputText)(m, m.exports, require, __dirname); return m.exports; };
- let fail = 0; const chk = (n, v) => { console.log(v ? 'PASS' : 'FAIL', n); if (!v) fail++; };
 diff --git a/tools/E2E/lib/insertpre.selftest.js b/tools/E2E/lib/insertpre.selftest.js
 --- a/tools/E2E/lib/insertpre.selftest.js
 +++ b/tools/E2E/lib/insertpre.selftest.js
@@ -135,17 +124,6 @@ diff --git a/tools/E2E/lib/m1upload.selftest.js b/tools/E2E/lib/m1upload.selftes
  const ps = parseUploadKinds(cs, 'SCP0005');
  const st = ps.kinds.map(k => `${k.status}:${k.kind}`);
  const base = Array.from({ length: 35 }, (_, i) => `v${i}`);
-diff --git a/tools/E2E/lib/pagereg.selftest.js b/tools/E2E/lib/pagereg.selftest.js
---- a/tools/E2E/lib/pagereg.selftest.js
-+++ b/tools/E2E/lib/pagereg.selftest.js
-@@ -1,6 +1,6 @@
- // pagereg.emptyAnswered(2026-11-20 CheckList 속도 개선 B1): 조회 응답이 끝났고 전부 0행일 때만 true. 모르는 경우는 전부 false(종전대로 상한까지 대기) · 실패 1건이라도 있으면 exit 1
- const fs = require('fs'), path = require('path');
--const ROOT = path.join(__dirname, '..', '..', '..');
-+const ROOT = require(require('path').join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot();
- const ts = require(path.join((() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')), r = c.projectRoot(), fe = ((((c.loadProject(r) || {}).data || {}).paths) || {}).fe || 'nscm-fe'; const d = path.isAbsolute(fe) ? fe : path.join(r, fe); return require('fs').existsSync(path.join(d, 'node_modules', 'typescript')) ? d : path.join(__dirname, '..', '..', '..', 'nscm-fe'); } catch { return path.join(ROOT, 'nscm-fe'); } })(), 'node_modules', 'typescript')); // VMO 20261202234727_SELF: FE 폴더 = vibe-ctx.js projectRoot + project.json paths.fe(NSCM = 종전 nscm-fe 폴더), 모듈 읽기 실패면 종전 경로. VMO 20261205185346_SELF: 그 폴더에 typescript 없으면 도구 저장소 nscm-fe
- const src = fs.readFileSync(path.join(__dirname, 'pagereg.ts'), 'utf8');
- const m = { exports: {} }; new Function('module', 'exports', 'require', ts.transpileModule(src, { compilerOptions: { module: 'commonjs', target: 'es2020' } }).outputText)(m, m.exports, require);
 diff --git a/tools/E2E/lib/rowlink.selftest.js b/tools/E2E/lib/rowlink.selftest.js
 --- a/tools/E2E/lib/rowlink.selftest.js
 +++ b/tools/E2E/lib/rowlink.selftest.js

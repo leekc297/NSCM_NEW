@@ -120,5 +120,15 @@ let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x 
     const items = det ? det({ id: 'U21', params: { countMin: 2 } }, x) : []; const f = items.filter(i => i.level === 'fail');
     chk('⑥ U21: 환경 대기 2건은 빼고 나머지 2건만 셈, detail 에 제외 건수', f.length === 1 && /반영 안 됨 2건/.test(f[0].what) && /반영할 수 없는 안 환경 대기 2건 제외/.test(f[0].detail), JSON.stringify(items.map(i => [i.level, i.what, i.detail])));
     const only = det ? det({ id: 'U21', params: { countMin: 2 } }, Object.assign({}, x, { state: {}, proposals: x.proposals.slice(0, 2) })) : null; chk('⑥ U21: 환경 대기 2건뿐이면 올리지 않음', !!only && !only.some(i => i.level === 'fail'), JSON.stringify(only)); }
+  // ⑦ 개선안 20261212163027_SELF: 반영 실패 진단이 revise 로 고쳐 올린 안에 원래 안의 작업 항목(work) 표시를 넘김
+  { const r0 = agent.runClaude; let rn = 0; const wtOf = n => `Doc/VMO_ROLES/t/work_out${n}.md`;
+    agent.runClaude = async () => { rn++; return { ok: true, code: 0, ms: 5, log: '', text: '```json\n' + JSON.stringify({ decision: 'revise', cause: 'x.md:1 기대값 틀림', reason: '', proposal: { title: `작업 산출물 다시 ${rn}(고친 안)`, evidence: `e${rn}`, targets: [wtOf(rn)], before_after: `없음 -> 있음 ${rn}`, verify: '', rollback: '', sig: rn === 1 ? 'work-fix-alpha' : 'work-fix-beta' } }) + '\n```' }; };
+    const runRev = async (title, work) => { const a = im.add(Object.assign({ title, evidence: 'e', targets: [wtOf(rn + 1)], verify: '', before_after: 'b', impact: 'fix' }, work ? { work: true } : {}), 'self'); const p0 = im.get(a.id); p0.status = 'apply-failed'; im.save(p0);
+      const rr = await sc.repairFailedNext(true); const nx = rr && rr.next ? im.get(rr.next) : null; if (nx) { nx.status = 'rejected'; im.save(nx); } return { rr, src: im.get(a.id), nx }; };
+    const w1 = await runRev('작업 산출물 만들기', true);
+    chk('⑦ work true 인 실패 안을 revise = 고친 안에도 work true', !!(w1.src && w1.src.work === true && w1.rr && w1.rr.decision === 'revise' && w1.nx && w1.nx.work === true), JSON.stringify([w1.rr, w1.src && w1.src.work, w1.nx && w1.nx.work]));
+    const w2 = await runRev('일반 산출물 만들기', false);
+    chk('⑦ 대조: work 없는 실패 안을 revise = 고친 안에 work 없음', !!(w2.rr && w2.rr.decision === 'revise' && w2.nx && !w2.nx.work), JSON.stringify([w2.rr, w2.nx && w2.nx.work]));
+    agent.runClaude = r0; }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e && e.stack); process.exit(1); });

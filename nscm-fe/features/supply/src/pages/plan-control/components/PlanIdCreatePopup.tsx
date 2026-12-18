@@ -653,7 +653,7 @@ export const PlanIdCreatePopup = ({ context, onClose, onSaved }: Props) => {
   return (
     <CustomDialog
       open={open}
-      size={is82 ? 760 : 620}
+      size={is82 ? 1080 : 700}
       height={is82 ? 680 : 520}
       type='modal'
       position='basic'

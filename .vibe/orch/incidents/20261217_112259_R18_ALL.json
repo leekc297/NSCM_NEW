@@ -1,0 +1,26 @@
+{
+  "id": "20261217_112259_R18_ALL",
+  "at": "2026-12-17T11:22:59+09:00",
+  "ms": 1797474179583,
+  "rule": "R18",
+  "ruleName": "PC 메모리 부족",
+  "title": "PC 메모리 부족. 커밋 88.6%(기준 85%). VMO 자동 AI 작업 멈춤(직접 지시는 진행)",
+  "screen": "",
+  "sig": "R18|hold",
+  "count": 2,
+  "repeat": null,
+  "detail": "상위 프로그램 java.exe:12918;Code.exe:3509;msedgewebview2.exe:2442;Locker_native.exe:2352;claude.exe:1587 · 측정 2026-12-17 11:27:55",
+  "evidence": {},
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-17T11:22:59+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ],
+  "file": "C:\\Projects\\NSCM\\.vibe\\orch\\incidents\\20261217_112259_R18_ALL.json",
+  "lastAt": "2026-12-17T11:27:58+09:00",
+  "lastMs": 1797474478691
+}

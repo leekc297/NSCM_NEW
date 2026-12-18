@@ -32,6 +32,20 @@ const claudeCalls = inc => ((watch.get(inc.id) || {}).actions || []).filter(a =>
   // ③ 사람이 누른 실행(manual) = 묶지 않고 Claude 조치
   agent.enqueue(b.id, true); await wait(1500);
   chk('③ 사건 탭 직접 실행 = 대기 개선안이 있어도 Claude 조치 시작', claudeCalls(b) === 1, `호출 ${claudeCalls(b)}회`);
+  // ④ 개선안 20261213002040_INC: 2026-12-12 23:52:11~14 S3 사건 4건. 첫 사건에 대기 개선안이 있으면 나머지 3건(서명 다름, 저장소 수정 시각 22:27 같음)이 묶임
+  prop('P_S3', 'pending');
+  const s3det = (n, t) => `저장소 ${n}바이트 ${t} / 설치본 ${n + 20}바이트 2026-12-12 20:48`;
+  W(path.join(od, 'incidents', '20261212_235211_R12_ALL.json'), { id: '20261212_235211_R12_ALL', at: '2026-12-12T23:52:11+09:00', ms: Date.now() - 2000, rule: 'R12', ruleName: 'VM 자가진단', title: 'VM 자가진단 S3 설치본 차이: orch-batch.js 내용 다름', screen: '', sig: 'R12|S3|orch-batch.js', count: 1, detail: s3det(102073, '2026-12-12 22:27'), status: 'acting', proposal: 'P_S3', actions: [] });
+  const s3 = [];
+  for (const f of ['orch-propstate.js', 'orch-selfcheck.js', 'orch-usercheck.js']) s3.push(watch.raise('R12', { screen: '', sig: `R12|S3|${f}`, title: `VM 자가진단 S3 설치본 차이: ${f} 내용 다름`, detail: s3det(50000, '2026-12-12 22:27'), evidence: { check: 'S3', file: f } }));
+  await wait(2500);
+  const s3ok = s3.map(x => { const y = watch.get(x.id) || {}; return { calls: claudeCalls(x), prop: y.proposal, bound: (y.actions || []).some(a => String(a.what || '').includes('대기 개선안 P_S3 에 묶음')) }; });
+  chk('④ 같은 회차 S3 사건 3건 = P_S3 에 묶이고 Claude 호출 0회', s3ok.every(r => r.calls === 0 && r.prop === 'P_S3' && r.bound), JSON.stringify(s3ok));
+  // ⑤ 저장소 수정 시각이 다른 S3 사건 = 묶지 않고 종전대로 Claude 조치
+  const d = watch.raise('R12', { screen: '', sig: 'R12|S3|orch-watch.js', title: 'VM 자가진단 S3 설치본 차이: orch-watch.js 내용 다름', detail: s3det(60000, '2026-12-12 23:10'), evidence: { check: 'S3', file: 'orch-watch.js' } });
+  await wait(1500);
+  const d2 = watch.get(d.id) || {};
+  chk('⑤ 저장소 수정 시각 다른 S3 사건 = 묶지 않음, Claude 조치 시작 1회', d2.proposal !== 'P_S3' && claudeCalls(d) === 1, `호출 ${claudeCalls(d)}회 · proposal ${d2.proposal}`);
   try { agent.dispose(); } catch { } try { watch.dispose(); } catch { } try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

@@ -3,7 +3,7 @@
   "at": "2026-12-13T19:22:06+09:00",
   "ms": 1797157326377,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "이동하는 도구가 nscm 에 남는 파일을 읽는 자리 보완 패치",
   "title": "이동하는 도구가 NSCM 에 남는 파일을 읽는 자리 보완 패치",
   "evidence": "common_sync.py:45 STATE = HERE/state.json, common_sync.py:60 HERE/be_local_keep.txt 는 도구 폴더에서 읽는데 두 파일은 남김임. tools_other.diff 에 이 두 자리를 고치는 줄 없음. tools/Docs/ops_tobe.py:232 는 남김인 ssp_batch_flow 를 import 하고 실패하면 SB = None 으로 넘어가 배치 사실이 빠짐. pack.json 구성원 행 중 남김 파일을 가리키는 것 77행",
@@ -20,11 +20,121 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T18:29:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T18:32:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/340개 파일 통과(PASS 10101, FAIL 1)(시험 다시 잼: VM 파일 변경), 정의 정합 통과 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self1829"
+    },
+    {
+      "at": "2026-12-16T18:32:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 18:36:48",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T18:39:26+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 115개 파일 통과, 시험 339/340개 파일 통과(PASS 10101, FAIL 1), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16 18:39:28",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216183928_SELF"
+    },
+    {
+      "at": "2026-12-16T18:39:28+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 18:33:09 반영 전: v1 0, v2 76(asis-db/mssql 18, csharp-winforms 1, springboot35-mybatis 1, oracle19c 26, react18-nscm 30). 18:36:18 반영 뒤 사본 적용: v1 4, v2 0, 패치 3개 git apply rc 0, pack.json 파싱 오류 0, 사본의 common_sync.py 45행과 60행이 ROOT/tools/CommonSync 기준, ops_tobe.py 27행 sys.path.append(os.path.join(ROOT,  · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-16T18-32-36_20261213192206SELF_claude_orch.log",
+      "sec": 250,
+      "costUsd": 1.8412444,
+      "files": [
+        "Doc/vm_multi_project/p9/patches/docs.diff",
+        "Doc/vm_multi_project/p9/patches/packs.diff",
+        "Doc/vm_multi_project/p9/patches/tools_other.diff"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209121350_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "waitNote": "앞 차례 대기: 20261213194612_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797413369866,
+  "autoFp": "8f5522902c",
+  "applyStartMs": 1797413556368,
+  "aiEndMs": 1797413806563,
+  "verifyJudge": {
+    "at": "2026-12-16T18:36:49+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 115개 파일 통과, 시험 339/340개 파일 통과(PASS 10101, FAIL 1), 정의 정합 통과"
+  },
+  "selfTag": "20261216_self1829",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797413966695,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python %TEMP%/p9_v.py: tools_other.diff 에서 +,- 줄 중 state.json 또는 be_local_keep 포함 줄 반영 전 0 → 반영 뒤 4(기대 2 이상). 대상 줄 = common_sync.py STATE 줄 1쌍, be_local_keep() 의 p 줄 1쌍"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python %TEMP%/p9_apply.py 1850: tools/packs, CommonSync, Docs 를 %TEMP%/p9_apply_1850 에 복사하고 git apply(packs rc 0, 24개 적용, docs rc 0, 10개 적용, tools_other CommonSync rc 0, 2개 적용). 적용 뒤 pack.json members 중 move_list 구분 남김인 file 행: 저장소 원문 76(개선안에 적힌 77과 다름) → 사본 0. pack.json 16개 파싱 오류 0, common_sync.py 와 ops_tobe.py py_compile 통과(18:36:18)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/patches/tools_other.diff",
+      "Doc/vm_multi_project/p9/patches/docs.diff",
+      "Doc/vm_multi_project/p9/patches/packs.diff"
+    ],
+    "verify_result": "18:33:09 반영 전: v1 0, v2 76(asis-db/mssql 18, csharp-winforms 1, springboot35-mybatis 1, oracle19c 26, react18-nscm 30). 18:36:18 반영 뒤 사본 적용: v1 4, v2 0, 패치 3개 git apply rc 0, pack.json 파싱 오류 0, 사본의 common_sync.py 45행과 60행이 ROOT/tools/CommonSync 기준, ops_tobe.py 27행 sys.path.append(os.path.join(ROOT, 'tools', 'Analysis')), py_compile 통과. 중간 1차 적용에서 packs.diff 손상 1건(csharp-winforms hunk 줄 수 13/8 → 12/7로 바로잡음)과 docs.diff ops_tobe hunk 적용 실패 1건(원문 CRLF, Edit 로 넣은 2줄에 CR 없음 → 그 hunk 줄에 CR 2개 보충, 백업 .bak_20261216_self1829 는 rc 0 확인)이 있었고 둘 다 고친 뒤 위 값을 다시 잼",
+    "obsolete": null,
+    "note": "tools_other.diff: common_sync.py @@ -40,7 hunk 의 STATE 문맥 줄을 변경 줄(-HERE → +ROOT/tools/CommonSync/state.json)로 바꾸고 @@ -57,7 hunk(be_local_keep.txt 읽기 경로)를 새로 넣음. docs.diff: ops_tobe.py hunk 를 @@ -20,8 +20,9 로 넓혀 남김 파일인 tools/Analysis/ssp_batch_flow.py 를 import 하도록 프로젝트 루트 tools/Analysis 경로 1줄을 더함. 원문이 CRLF 라 새 줄에 CR 을 붙임. packs.diff: pack.json 5개의 members 에서 남김 파일 76행을 빼는 hunk 5개를 끝에 더함(csharp-winforms 는 여러 줄 객체 1개). 개선안에 적힌 반영 전 77행은 지금 저장소 원문에서 76행으로 잼. 기대값 0은 바뀌지 않음. 앞선 반영 20261216174317_SELF, 20261213192202_SELF, 20261212105655_SELF 의 바뀐 줄에는 이번 변경이 없었음(반영 전 v1 0, v2 76 확인). 다른 작업(20261213192206_SELF 반영)이 같은 파일을 대상으로 적혀 있으나 지금 이 요청이 그 안의 반영임",
+    "followups": [
+      {
+        "title": "P9 패치 원장 index.csv, refs.csv 에 이번에 더한 hunk 행 추가",
+        "evidence": "이번 반영으로 tools_other.diff(common_sync.py 45행, 60행), docs.diff(ops_tobe.py 27행 추가), packs.diff(pack.json 5개 members 76행 제외) hunk 가 늘었으나 Doc/vm_multi_project/p9/patches/index.csv 와 Doc/vm_multi_project/p9/refs.csv 에는 해당 행이 없음. 이 안의 targets 밖이라 고치지 않음",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/index.csv",
+          "Doc/vm_multi_project/p9/refs.csv"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "index.csv, refs.csv 에 이번 hunk 가 없음 → 파일, 줄, 묶음, diff 파일, 처리=변경, 사유 행을 추가",
+        "verify": "python -c 로 index.csv 에서 diff 파일이 tools_other.diff 이고 파일이 tools/CommonSync/common_sync.py 인 줄 45, 60 행 수, 그리고 packs.diff 의 pack.json 행 수를 셈. 반영 전 미측정. 기대값은 common_sync 2행, ops_tobe 1행, pack.json 5행",
+        "rollback": "index.csv, refs.csv 를 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261213192206_SELF"
 }

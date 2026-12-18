@@ -3,7 +3,7 @@
   "at": "2026-12-14T09:38:06+09:00",
   "ms": 1797208686538,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/workbench.js|git merge git fetch 계정 url 명시와 linkincidents acting 조건 rn",
   "title": "VM 의 git-merge, git-fetch 를 지정한 계정과 원격 URL 로 실행하고(R10), 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침",
   "evidence": "level L2. levelWhy: R10 미반영 2곳과 원인이 확인된 기존 시험 실패 1건. 규칙 R10 = VM 의 Git 작업은 작업 종류마다 지정한 계정과 원격 주소를 명시해 실행하고 PC 전역 git 설정에 기대지 않음(원래 지시 2026-11-05 19:15). 2026-12-14 되돌린 뒤 소스 확인: tools/VibeManager/workbench.js:5519(git-merge), :5523(git-fetch)이 `git fetch ${item.remote}` 로 원격 이름만 씀. 앞 반영(20261211092839_SELF)은 verified true, t_backup_push.js ALL PASS 였고 t_orch_agent.js 때문에 2026-12-14 09:31:08 에 되돌려짐. 앞 반영의 편집은 tools/VibeManager/workbench.js.bak_prerestore_20261214_093108 과 tools/VibeManager/test/t_backup_push.js.bak_prerestore_20261214_093108 에 있고, 지금 파일과 diff 하면 이 안의 편집만 나옴. 시험 실패 원인은 orch-improve.js:186~197 linkIncidents 임. 조건 1줄을 바꾸면 t_orch_agent.js FAIL 3 → 0, t_orch_improve.js PASS 114 FAIL 0 이라는 값이 20261212210900_SELF 이력(2026-12-12 21:45)에 있음. 게이트 비교에서 개선안 번호를 빼는 일은 대기 안 20261212210900_SELF 에 있어 넣지 않음. prompt-panel.js 의 같은 문제 2곳은 따로 등록되는 추가 항목이라 넣지 않음. 실제 원격 fetch, merge 는 미확인 (반영 실패한 20261211092839_SELF 를 고친 안 · 원인 이 안의 편집과 무관한 기존 시험 실패를 게이트가 새 실패로 셈. (1) 2026-12-14 반영 전 게이트(09:24:20 기록)와 반영 뒤 게이트(09:29)가 둘 다 시험 304/306, FAIL 5 임. PASS 는 8887 → 8896 으로 9건 늘었고, 이 안이 t_backup_push.js 에 더한 ⑤ 시험 9건과 같음. (2) t_orch_agent.js FAIL 3 의 원인은 tools/VibeManager/orch-improve.js:186~197 linkIncidents 임. :190 이 조치 중(acting) 사건도 대상으로 하고 :193 이 pr.incident 일치만으로 통과시켜 :194 가 handler 를 붙임. t_orch_agent.js:79, :99 는 handler 가 없어야 통과함. 게이트 결과의 세 번째 실패 문장에도 {by agent, ref 20261214092830_INC} 가 찍혀 있음. (3) 실패 문장에 실행마다 새로 만드는 개선안 번호(20261214092827_INC)가 들어 있음. orch-improve.js:613 gateKey 는 PASS, ",
@@ -141,6 +141,74 @@
           "tools/vibemanager/test/t_orch_improve.js"
         ]
       }
+    },
+    {
+      "at": "2026-12-17T08:50:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T08:50:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10640, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:50:16), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self0850"
+    },
+    {
+      "at": "2026-12-17T08:51:03+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T08:55:31+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 112개(workbench.js 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 tools/VibeManager/workbench.js.bak_prerestore_20261217_085529 / t_backup_push.js 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 tools/VibeManager/test/t_backup_push.js.bak_prerestore_20261217_085529) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-17T08:56:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T08:57:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10640, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:50:16), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self0857"
+    },
+    {
+      "at": "2026-12-17T08:57:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17 09:04:43",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-17T09:07:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10649, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17 09:07:29",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261217090728_SELF"
+    },
+    {
+      "at": "2026-12-17T09:07:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 반영 전(08:58~08:59): t_orch_agent ALL PASS, t_orch_improve ALL PASS, t_backup_push ALL PASS(⑤ 0건), grep 'git fetch ${item.remote}' 2건(:5732, :5736), gitRemoteTarget 0건. 반영 뒤: node --check workbench.js → CHECK_OK. t_backup_push → ⑤ 9건 PASS, ALL PASS(09:00:33). t_orch_agent ALL PASS, t_orch_improve ALL  · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T08-57-37_20261214093806SELF_claude_orch.log",
+      "sec": 422,
+      "costUsd": 1.3441900000000002,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/test/t_backup_push.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T09:08:56+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T09:07:49+09:00"
     }
   ],
   "self": true,
@@ -266,5 +334,82 @@
   "waitNote": "",
   "trimmed": [
     "20261212192641_INC"
-  ]
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797465413871,
+  "autoFp": "7c4a92bb3f",
+  "applyStartMs": 1797465457922,
+  "interrupted": true,
+  "aiEndMs": 1797465879918,
+  "verifyJudge": {
+    "at": "2026-12-17T09:04:44+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10649, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261217_self0857",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1797466044780,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "1) node test/t_orch_agent.js : 반영 전 ALL PASS(PASS 75, 08:58:39) → 반영 뒤 ALL PASS. 같은 고침이 먼저 반영돼 PASS 유지. 2) node test/t_orch_improve.js : 반영 전 ALL PASS, acting/open 과 selfKey S8|X 2건 PASS → 반영 뒤 ALL PASS. 3) 'git fetch ${item.remote}' 2건 → 0건, 'function gitRemoteTarget' 0건 → 1건(workbench.js:280). 4) t_backup_push.js ⑤ 0건 → 9건 PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node test/t_backup_push.js . : 반영 전 ⑤ 0건(ALL PASS) → 반영 뒤 ⑤ 9건 PASS, ALL PASS (09:00:33)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "같은 실행: PASS ⑤ 9줄, ALL PASS. run_all 결과 t_backup_push.js PASS 34"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_backup_push.js"
+    ],
+    "verify_result": "반영 전(08:58~08:59): t_orch_agent ALL PASS, t_orch_improve ALL PASS, t_backup_push ALL PASS(⑤ 0건), grep 'git fetch ${item.remote}' 2건(:5732, :5736), gitRemoteTarget 0건. 반영 뒤: node --check workbench.js → CHECK_OK. t_backup_push → ⑤ 9건 PASS, ALL PASS(09:00:33). t_orch_agent ALL PASS, t_orch_improve ALL PASS. grep → git fetch ${item.remote} 0건, function gitRemoteTarget 1건(:280). run_all --only 113개(09:02:19~09:04:13) → 'ALL OK  파일 113/113  PASS 5057  FAIL 0  재실행 0  삭제 0  동시 8  동시실패 단독통과 1  113.9s'. doc_style.py workbench.js --quiet → '위반 2'(기준 2, 늘지 않음)",
+    "obsolete": null,
+    "followups": [
+      {
+        "title": "git-merge, git-fetch 의 계정 인자에 Windows 자격 증명 관리자(helper=manager) 지정을 더함",
+        "evidence": "workbench.js git-upload 줄(credArgs 에 helper=manager, 2026-12-15 주석: PC 전역 github.com 도우미가 gh(leekc297)로 바뀌어 gyucheollee297 토큰을 못 받음). 이번 gitRemoteTarget credArgs 는 username 만 지정함",
+        "targets": [
+          "tools/VibeManager/workbench.js",
+          "tools/VibeManager/test/t_backup_push.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전 = credArgs ['-c','credential.https://github.com.username=<계정>']. 후 = 뒤에 '-c','credential.https://github.com.helper=manager' 를 더함. t_backup_push.js ⑤ 첫 2건의 기대 문자열도 같이 바꿈",
+        "verify": "node tools/VibeManager/test/t_backup_push.js tools/VibeManager : 지금 ALL PASS(⑤ 9건). 반영 뒤 기대 ALL PASS. 실제 원격 fetch 성공 여부는 반영 전 미측정",
+        "rollback": "두 파일을 반영 전 백업본으로 되돌림",
+        "impact": "fix"
+      }
+    ],
+    "note": "백업 사본 workbench.js.bak_prerestore_20261214_093108, t_backup_push.js.bak_prerestore_20261214_093108 과 지금 파일의 차이 부분만 Edit 로 옮김. 12-15 의 ③ 기대값(helper=manager)은 보존. 검증 1, 2 는 같은 고침이 먼저 반영돼 반영 전부터 PASS 였고 orch-improve.js, t_orch_agent.js 는 고치지 않음. 대기 안 11건은 git 실행부와 대상이 겹치지 않아 해결 여부를 재지 않았고 also_resolved 에 적지 않음. 실제 원격 fetch, merge 는 미확인."
+  },
+  "snap": "prop_20261214093806_SELF",
+  "effectiveMs": 1797466069578,
+  "effectiveAt": "2026-12-17T09:07:49+09:00"
 }

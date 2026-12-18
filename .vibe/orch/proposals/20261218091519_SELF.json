@@ -1,0 +1,31 @@
+{
+  "id": "20261218091519_SELF",
+  "at": "2026-12-18T09:15:19+09:00",
+  "ms": 1797552919192,
+  "source": "self",
+  "status": "pending",
+  "sig": "verify_patches.py 전체 pass false 원인 확인",
+  "title": "verify_patches.py 전체 pass false 원인 확인",
+  "evidence": "2026-12-18 09:14:39 실행에서 apply_check 6묶음 rc 0 인데 pass false. 반영 전 09:13:58 실행도 같음",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/_gen/verify_patches.py"
+  ],
+  "before_after": "pass false 를 만든 항목(unlinked, index_dup, empty_act, change_rows_without_diff, change_rows_line_same, syntax_new_errors, apply 중 무엇인지) 미확인 → 항목을 확인하고 원인을 정리함",
+  "verify": "python verify_patches.py 출력의 각 목록 키 값. 반영 전 미측정",
+  "rollback": "진단만 하므로 되돌릴 것 없음",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216191113_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797554674770,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

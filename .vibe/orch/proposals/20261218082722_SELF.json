@@ -1,0 +1,31 @@
+{
+  "id": "20261218082722_SELF",
+  "at": "2026-12-18T08:27:22+09:00",
+  "ms": 1797550042830,
+  "source": "self",
+  "status": "pending",
+  "sig": "gen_param_map.py 가 결함 아님 표에 있는데도 tn 묶음에 남는 원인 확인",
+  "title": "gen_param_map.py 가 결함 아님 표에 있는데도 T6 묶음에 남는 원인 확인",
+  "evidence": "toolhealth_t6_ok.csv 12행에 gen_param_map.py(579/207) 등록. 반영 전후 스캔 모두 T6 묶음에 gen_param_map.py 있음(.vibe/orch/th_pre.txt 12행, th_post.txt). 줄 번호나 원문 차이 추정, 미확인",
+  "targets": [
+    "tools/Harness/rules/toolhealth_t6_ok.csv"
+  ],
+  "before_after": "전: 표 행과 스캔 기록 줄이 맞지 않아 묶음에 남음(미확인). 후: 스캔 기록 argv, 쓰기 줄 원문으로 표 행 갱신",
+  "verify": "python tools/Harness/verify/toolhealth_scan.py 결과 gen_param_map.py T6 1건 → 기대 0건. 반영 전 1건(2026-12-18 측정)",
+  "rollback": "표 행을 종전 값으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261218031309_SELF",
+  "kind": "fix",
+  "changeKind": "defect",
+  "autoWaitMs": 1797551255910,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

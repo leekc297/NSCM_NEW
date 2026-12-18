@@ -1,0 +1,19 @@
+{
+  "id": "_공통",
+  "task": "menu_terminal",
+  "scope": "none",
+  "note": "☕ BE Start",
+  "start": "2026-12-18T10:02:53+09:00",
+  "end": "2026-12-18T10:02:53+09:00",
+  "exit": "event",
+  "sources": [],
+  "source": "menu",
+  "label": "☕ BE Start",
+  "text": "",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "",
+  "afterMode": "end",
+  "changed": []
+}

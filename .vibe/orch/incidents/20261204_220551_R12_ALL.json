@@ -16,7 +16,7 @@
     "file": "",
     "result": ".vibe/orch/selfcheck/result.json"
   },
-  "status": "acting",
+  "status": "resolved",
   "notice": false,
   "actions": [
     {
@@ -60,6 +60,12 @@
       "turns": 15,
       "costUsd": 0.8283282000000001,
       "files": []
+    },
+    {
+      "at": "2026-12-16T23:49:26+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
     }
   ],
   "rec": "앞 조치 로그(.vibe\\logs\\2026-12-04T22-34-47_claude_orch.log)에서 끊긴 곳을 확인하고 새 세션으로 1회 다시 조치. 오래 걸리는 측정은 시간 제한을 두고 결과 JSON 을 먼저 냄",

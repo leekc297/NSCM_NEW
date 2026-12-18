@@ -3,7 +3,7 @@
   "at": "2026-12-13T17:08:42+09:00",
   "ms": 1797149322755,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/workbench.js|기본추천글과남은항목추가조치추천은보낸글과대조하지않고바로보임대조는ai추천ne",
   "title": "사용자 지시 R576 같은 문제: tools/VibeManager/workbench.js:3478 기본 추천 글과 남은 항목, 추가 조치 추천은 보낸 글과 대조하지 않고 바로 보임. 대조는 AI 추천(next-prompt.js clean2)에만 있음. 기본 추",
   "evidence": "규칙 R576 \"추천 프롬프트는 같은 창에서 이미 보낸 프롬프트와 같거나 비슷한 글을 보이지 않고, 새 프롬프트를 보내면 앞 추천을 지움\" (원래 지시 2026-12-10 14:28 \"방금 입력했던 프롬프트가 추천 프롬프트로 보이고 있습니다. 보완해주세요.\") · tools/VibeManager/workbench.js:3478 if(L.length){suggSet([suggRec(L)],'','추천: ');SUGG_REC=true;",
@@ -118,7 +118,50 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T11:41:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T11:42:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10702, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:41:36), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self1142"
+    },
+    {
+      "at": "2026-12-17T11:42:22+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T11:51:15+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10705, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T11:51:15+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전(11:3x): node --check workbench.js CHECK_OK, t_webview_syntax WV_OK, doc_style 'workbench.js | 문장 845 | 위반 2'. 반영 뒤: node --check CHECK_OK. t_next_prompt_echo 'PASS 웹뷰 suggSim = next-prompt similar(표본 4건)', 'PASS 회신, 남은 항목, 추가 조치, 기본 추천 4곳이 보낸 글과 대조(suggEcho)', 'PASS 대조 기준 0.6 = ECHO_MIN', ALL P · 변경 7개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/workbench.js.style.csv, _artifacts/_diagnostics/SCP_CREATE_DATA_PERF_20261217/10_test.py, _artifacts/_diagnostics/SCP_CREATE_DATA_PERF_20261217/11_explain.py",
+      "log": ".vibe\\logs\\2026-12-17T11-42-22_20261213170842SELF_claude_orch.log",
+      "sec": 354,
+      "costUsd": 1.0515609999999997,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/test/t_next_prompt_echo.js",
+        "tools/VibeManager/test/t_sugg_reply.js",
+        "tools/VibeManager/test/t_wb_vma_style.js",
+        "tools/VibeManager/workbench.js",
+        "_artifacts/_diagnostics/SCP_CREATE_DATA_PERF_20261217/10_test.py",
+        "_artifacts/_diagnostics/SCP_CREATE_DATA_PERF_20261217/11_explain.py"
+      ]
+    },
+    {
+      "at": "2026-12-17T12:51:06+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T12:49:55+09:00"
+    }
+  ],
   "plain": {
     "what": "추천 프롬프트는 같은 창에서 이미 보낸 프롬프트와 같거나 비슷한 글을 보이지 않고, 새 프롬프트를 보내면 앞 추천을 지움 규칙을 tools/VibeManager/workbench.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -231,5 +274,59 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797475314972,
+  "autoFp": "c20b1c5340",
+  "applyStartMs": 1797475342191,
+  "aiEndMs": 1797475696096,
+  "verifyJudge": {
+    "at": "2026-12-17T11:48:23+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10705, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261217_self1142",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1797475873554,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_next_prompt_echo.js",
+      "tools/VibeManager/test/t_sugg_reply.js",
+      "tools/VibeManager/test/t_wb_vma_style.js"
+    ],
+    "verify_result": "반영 전(11:3x): node --check workbench.js CHECK_OK, t_webview_syntax WV_OK, doc_style 'workbench.js | 문장 845 | 위반 2'. 반영 뒤: node --check CHECK_OK. t_next_prompt_echo 'PASS 웹뷰 suggSim = next-prompt similar(표본 4건)', 'PASS 회신, 남은 항목, 추가 조치, 기본 추천 4곳이 보낸 글과 대조(suggEcho)', 'PASS 대조 기준 0.6 = ECHO_MIN', ALL PASS. 113개 1차 'SOME FAIL 파일 111/113 PASS 5108 FAIL 2'(t_sugg_reply ④, t_wb_vma_style ⑯ 소스 글자 대조) → 두 시험을 바뀐 줄에 맞춤 → 'ALL OK 파일 4/4 PASS 243' → 113개 재실행 11:46:19~11:47:54 'ALL OK 파일 113/113 PASS 5110 FAIL 0 동시실패 단독통과 1'(t_orch_usercheck U3, 이번 변경과 무관). t_webview_syntax PASS 153. doc_style 'workbench.js | 문장 845 | 위반 2' (2 → 2)",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "v1 은 VMO 게이트 판정 항목임. 같은 명령 부분 실행: node --check workbench.js 통과, t_webview_syntax PASS 153, run_all --only 113개 ALL OK FAIL 0. 전체 run_all 은 게이트가 돌림"
+      }
+    ],
+    "obsolete": null,
+    "note": "workbench.js:3693~3699 에 suggNorm, suggSim, suggSent, suggEcho 를 더하고 suggFromRun 의 회신, 남은 항목, 추가 조치, 기본 추천 4곳이 suggSet 전에 최근 보낸 글(.ccu 끝 5개, PH.list 끝 5개)과 대조함. 비교식은 next-prompt.js:41~46 bare, norm, similar, ECHO_MIN 0.6 과 같음. 기본 추천이 걸리면 placeholder 는 비우고 SUGG_REC=true, sugg:ask 는 그대로 보내 suggAi 가 받음. VMA, VMU 공통 코드. R600, R598, R595 와 충돌 없음. 대기 안 10건은 다른 동작이라 also_resolved 없음. 다른 작업이 고치는 파일 workbench.js 는 suggFromRun 2줄만 Edit 함",
+    "also_resolved": [],
+    "followups": []
+  },
+  "snap": "prop_20261213170842_SELF",
+  "effectiveMs": 1797479395126,
+  "effectiveAt": "2026-12-17T12:49:55+09:00"
 }

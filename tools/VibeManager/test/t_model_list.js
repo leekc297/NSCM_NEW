@@ -80,5 +80,12 @@ const get = (tk, after, done) => { calls++; pages.push([tk, after]); if (!after)
     const d = await run('acceptEdits', false), e = await run('plan', false, { planModel: 'off' }); chk('R524 Plan 아님, planModel off = 최상위 Opus, 세션 ID 없음', d.sent[0] === 'claude --model claude-opus-5-5 --permission-mode acceptEdits' && e.sent[0] === 'claude --model claude-opus-5-5 --permission-mode plan', `${d.sent[0]} | ${e.sent[0]}`);
     const h = await run('plan', true), g = await run('bypassPermissions', true); chk('R524 한 번 실행(-p) Plan = Fable, 그 밖 = Opus, 전송 1번', h.sent.length === 1 && /^claude -p --model claude-fable-5-2 --permission-mode plan "/.test(h.sent[0]) && g.sent.length === 1 && /^claude -p --model claude-opus-5-5 --permission-mode bypassPermissions "/.test(g.sent[0]), h.sent[0].slice(0, 80));
     if (cfgOld === undefined) delete process.env.CLAUDE_CONFIG_DIR; else process.env.CLAUDE_CONFIG_DIR = cfgOld; fs.rmSync(tp, { recursive: true, force: true }); }
+  { // 2026-12-17 개선안 20261214035329_SELF: extension.js pathsLegacy 의 줄 중간 // 주석이 뒤 키 5개를 가리지 않음
+    const src = fs.readFileSync(path.join(dir, 'extension.js'), 'utf8'); const s = src.indexOf('function pathsLegacy()'); const e = src.indexOf('\nfunction subst(', s);
+    const mk = new Function('cfg', 'normDrive', 'findRoot', 'path', 'ctx', 'resolveClaude', 'require', src.slice(s, e) + '; return pathsLegacy;');
+    const r = mk(() => ({ get: () => undefined }), x => x, () => tmp, path, { extensionPath: dir }, () => ({ file: 'claude' }), () => { throw new Error('no'); })();
+    const keys = ['claudeModelSet', 'planModel', 'modelList', 'claudeModel', 'permissionMode'], miss = keys.filter(k => !(k in r));
+    chk('pathsLegacy 반환값에 모델, 권한 모드 키 5개', miss.length === 0 && r.permissionMode === 'bypassPermissions', miss.join(','));
+  }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

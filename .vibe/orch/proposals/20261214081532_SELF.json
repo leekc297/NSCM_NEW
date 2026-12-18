@@ -3,7 +3,7 @@
   "at": "2026-12-14T08:15:32+09:00",
   "ms": 1797203732581,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "vmu vma console 로그 칸 파일 탭 vmo 로그 이력 창 webview kit kitzoom 호출 linkincidents acting 담당 t_orch_agent rn",
   "title": "VMU, VMA Console, 로그 칸, 파일 탭, VMO 로그, 이력 창에서 webview-kit kitZoom 을 부르고(R408), 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침",
   "evidence": "level L2. levelWhy: R408 미반영 3개 파일과 원인이 확인된 기존 시험 실패 1건. 2026-12-14 되돌린 뒤 소스 확인: workbench.js:3653~3660 CZ, czSet, czWatch 는 #chat 에만 있음 · workbench.js:3719 script(['md','sel','cl']) 에 zoom 없음 · history.js:268 script(['drag']) 에 zoom 없음 · workbench.js, orchestra.js, history.js 의 kitZoom 호출 0건. 쓸 함수는 webview-kit.js:94 kitZoom, :108 zoom 묶음임. 앞 반영은 verified true 였고 t_orch_agent.js 때문에 08:09:41 에 되돌려짐. 앞 반영의 편집 결과는 되돌리기 전 사본에 있음: tools/VibeManager/workbench.js.bak_prerestore_20261214_080940, tools/VibeManager/orchestra.js.bak_prerestore_20261214_080941, tools/VibeManager/history.js.bak_prerestore_20261214_080941, tools/VibeManager/test/t_webview_kit.js.bak_prerestore_20261214_080941, tools/VibeManager/test/t_wb_ccview.js.bak_prerestore_20261214_080941. 지금 파일과 사본의 diff 는 이 안의 편집만 나옴(2026-12-14 확인). 시험 실패 원인은 orch-improve.js:189~194 임. 조건 1줄을 바꾸면 t_orch_agent.js FAIL 3 → 0, t_orch_improve.js PASS 114 FAIL 0 이라는 값이 20261212210900_SELF 이력(2026-12-12 21:45)에 있음. 게이트 비교에서 개선안 번호를 빼는 일은 20261212210900_SELF, 20261212215625_SELF 에 있어 넣지 않음. VMW 로그 칸(jobs.js)은 따로 등록하는 추가 항목이라 넣지 않음. VS Code 실제 창 표시는 미확인 (반영 실패한 20261210045803_SELF 를 고친 안 · 원인 이 안의 편집과 무관한 기존 시험 실패를 게이트가 새 실패로 셈. (1) 반영 전 게이트(2026-12-14 08:00:28)와 반영 뒤 게이트(08:09:41)가 둘 다 시험 304/306, FAIL 5 임. PASS 는 8887 → 8895 로 8건 늘었고 이 안이 더한 시험 8건(t_webview_kit.js 6건, t_wb_ccview.js 2건)과 같음. 반영 결과는 verified true 임. (2) t_orch_agent.js FAIL 3 은 tools/VibeManager/orch-improve.js:189~194 linkIncidents 가 조치 중(acting) 사건에도 pr.incident 일치만으로 ",
@@ -168,6 +168,58 @@
           "tools/vibemanager/test/t_orch_improve.js"
         ]
       }
+    },
+    {
+      "at": "2026-12-17T10:03:22+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T10:06:18+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10666, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self1003"
+    },
+    {
+      "at": "2026-12-17T10:06:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T10:18:15+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_usercheck.js 26.5초 · 다시 실패 0건 · 한 번만 실패한 시험 1건은 흔들리는 시험으로 보고 제외(S2 t_orch_usercheck.js 실패: exit 1 · PASS 1375 · FAIL 2 · FAIL U3 ② 00:59 이후 무활동(173분) + 반영 줄 1건 = slotIdle fail 1건, stuckProp 0건(단계 3 은 propQueue warn) [[\"S13|U3|propQueue\",\"warn\",\"자동 반영 대기 1건(줄 정체 표시)"
+    },
+    {
+      "at": "2026-12-17T10:18:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 343/344개 파일 통과(PASS 10672, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 1개 파일 26.5초(다시 실패 0) · 설치 폴더 복사 3개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 history.js, orchestra.js, workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T10:18:20+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 6건. 2026-12-17 10:06~10:12. 반영 전: t_orch_agent ALL PASS, t_orch_improve ALL PASS, kitZoom 0/0/0, czWatch 1. 반영 뒤: node --check 3파일 CHECK_OK. kitZoom 3/1/1, czWatch 0. t_orch_agent ALL PASS, t_orch_improve ALL PASS, t_webview_kit ALL PASS(새 6건 PASS), t_wb_ccview ALL PASS(새 2건과 바꾼 3건 PASS), t_webview_synt · 변경 12개 파일 · 대상 목록 밖 변경 7개: Doc/_doc_style/history.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, Doc/_doc_style/workbench.js.style.csv, Doc/화면설계서/_popup/capture/MaterialByDivisionModal.json, Doc/화면설계서/_popup/capture/MaterialByDivisionModal.png, Doc/화면설계서/_popup/capture/SsoUserModal.json",
+      "log": ".vibe\\logs\\2026-12-17T10-06-28_20261214081532SELF_claude_orch.log",
+      "sec": 365,
+      "costUsd": 1.6564550000000005,
+      "files": [
+        "Doc/_doc_style/history.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/history.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_wb_ccview.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "tools/VibeManager/workbench.js",
+        "Doc/화면설계서/_popup/capture/MaterialByDivisionModal.json",
+        "Doc/화면설계서/_popup/capture/MaterialByDivisionModal.png",
+        "Doc/화면설계서/_popup/capture/SsoUserModal.json",
+        "Doc/화면설계서/_popup/capture/SsoUserModal.png"
+      ]
+    },
+    {
+      "at": "2026-12-17T11:31:38+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T11:30:44+09:00"
     }
   ],
   "self": true,
@@ -314,8 +366,92 @@
   "repairOf": "20261210045803_SELF",
   "repairRoot": "20261210045803_SELF",
   "repairDepth": 1,
-  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orchestra.js",
+  "waitNote": "",
   "trimmed": [
     "20261212192641_INC"
-  ]
+  ],
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797469401146,
+  "autoFp": "018a1417b7",
+  "applyStartMs": 1797469588895,
+  "aiEndMs": 1797469953894,
+  "verifyJudge": {
+    "at": "2026-12-17T10:12:39+09:00",
+    "verified": true,
+    "text": "실행 통과 6건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 343/344개 파일 통과(PASS 10672, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 1개 파일 26.5초(다시 실패 0)"
+  },
+  "selfTag": "20261217_self1003",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "history.js",
+    "orchestra.js",
+    "workbench.js"
+  ],
+  "appliedMs": 1797470296620,
+  "synced": [
+    "history.js",
+    "orchestra.js",
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_agent.js tools/VibeManager: 반영 전 ALL PASS → 반영 뒤 ALL PASS. (1)(2)는 20261212192641_INC 로 이미 반영돼 반영 전부터 PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_improve.js tools/VibeManager: 반영 전 ALL PASS → 반영 뒤 ALL PASS. 'PASS selfKey S8|X 개선안 = R12|S8|X 사건(open, acting)의 handler.ref 가 그 안 id', 'PASS incident 로 가리킨 사건: acting = handler 없음, open = handler.ref 가 그 안 id'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "grep -c 'kitZoom(vscode,': 0/0/0 → workbench.js:3, orchestra.js:1, history.js:1. grep -c 'function czWatch' workbench.js: 1 → 0"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_webview_kit.js tools/VibeManager: 새 6건 PASS(workbench.js, orchestra.js, history.js 의 kitZoom 호출과 배율 CSS, czWatch 정의 0건, chatZoom 1.4 → kitZoom.chat 1.4, kitZoom.chat 값 유지), ALL PASS"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_wb_ccview.js tools/VibeManager: 'PASS 로그 칸 Ctrl+휠 = 로그 칸만 110%', 'PASS 파일 탭 Ctrl+휠 = 110%', 바꾼 3건(Console 배율 CSS, 배율 안내 120%, VMU 창 같은 확대) PASS, ALL PASS"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 반영 전 ALL PASS → 반영 뒤 ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/history.js",
+      "tools/VibeManager/test/t_webview_kit.js",
+      "tools/VibeManager/test/t_wb_ccview.js"
+    ],
+    "verify_result": "2026-12-17 10:06~10:12. 반영 전: t_orch_agent ALL PASS, t_orch_improve ALL PASS, kitZoom 0/0/0, czWatch 1. 반영 뒤: node --check 3파일 CHECK_OK. kitZoom 3/1/1, czWatch 0. t_orch_agent ALL PASS, t_orch_improve ALL PASS, t_webview_kit ALL PASS(새 6건 PASS), t_wb_ccview ALL PASS(새 2건과 바꾼 3건 PASS), t_webview_syntax ALL PASS. 고친 모듈 시험: 'ALL OK  파일 138/138  PASS 6147  FAIL 0  재실행 0  삭제 0  동시 8  동시실패 단독통과 0  79.3s'. doc_style.py --quiet: 'workbench.js | 문장 844 | 위반 2', 'orchestra.js | 문장 86 | 위반 0', 'history.js | 문장 51 | 위반 0'(반영 전 2/0/0 과 같음)",
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [],
+    "note": "(1)(2)는 이미 반영돼 고치지 않음. (3)~(6)은 bak_prerestore 사본과의 차이만 Edit 로 옮김. 사본 workbench.js 에는 Console 확대 때 포인터 밑 글 위치 유지(R378, 2026-12-03 이후 추가)가 빠져 있어 zoomWatch 안에 capture 휠 처리로 남김. 바닥에 붙어 있지 않으면 확대 전 포인터 위치 비율로 scrollTop 을 맞춤. 이 코드가 $('chat') 를 불러 t_webview_kit.js 의 이관 시험 가짜 상태에 $ 를 더함. workbench.js script 목록은 앞 반영 20261214082427_SELF 의 'dp' 를 유지해 ['md','sel','cl','dp','zoom']. 대기 안 10건 중 5건은 확인 값이 반영 전과 같아 미해결(replyWait/sgReply 1/1, width:27px 1/1/0, propSnooze 0, dropAsisSteps findTask 0, orch-busy 동기 note 2). 나머지 5건(20261204193211, 20261209235052, 20261211172335, 20261212130849, 20261212130851)은 확인 명령이 전체 시험 또는 24시간 측정이라 이번에 해결 여부 미확인. VS Code 실제 창 표시 미확인."
+  },
+  "snap": "prop_20261214081532_SELF",
+  "effectiveMs": 1797474644382,
+  "effectiveAt": "2026-12-17T11:30:44+09:00"
 }

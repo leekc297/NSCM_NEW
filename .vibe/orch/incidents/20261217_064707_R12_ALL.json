@@ -1,0 +1,104 @@
+{
+  "id": "20261217_064707_R12_ALL",
+  "at": "2026-12-17T06:47:07+09:00",
+  "ms": 1797457627193,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 310초(기준 300초) 20261213043228_SELF,20261212143721_SELF,20261216074610_SELF,20261216080944_SELF,20261216081135_SELF",
+  "screen": "",
+  "sig": "R12|S13|U49|20261213043228_SELF,20261212143721_SELF,20261216074610_SELF,20261216080944_SELF,20261216081135_SELF|1797393269718",
+  "count": 1,
+  "repeat": null,
+  "detail": "2026-12-16 12:54~2026-12-16 12:59 회차 2개: 2026-12-16 12:55 S1,S2 77초(VM 파일 변경: vmo-tabs.js) · 2026-12-16 12:59 S1,S2,S4 186초 다시 잼 1 · 검사별 소요 기록 없음(selfcheck/result.json 이 뒤 점검으로 바뀜, 회차 기록에 검사별 소요 칸 없음) · 기록 events.jsonl selfcheck",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U49|20261213043228_SELF,20261212143721_SELF,20261216074610_SELF,20261216080944_SELF,20261216081135_SELF|1797393269718",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T06:51:30+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T06:55:03+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 12-16 12:54~12:59 게이트 310초는 실제 소요이고 20261216_234913_R12_ALL_3 에서 원인 확인 뒤 해결됨. orch-selfcheck.js:1361 은 raised.json 사건이 resolved 이면 통과시키고, userGone(:1348~1353)은 사용자가 지운 closed 사건만 보므로 VMO 가 해결한 같은 key, 같은 detail 항목이 :1376 에서 06:47 새 사건으로 다시 올라옴. U49 항목은 lastMs 가 없어(orch-usercheck.js:1883 ms: g.end 만  · 감지기 판정 맞음(detectorVerdict real) · 개선안 등록 20261217065502_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T06-51-43_inc20261217064707R12ALL_claude_orch.log",
+      "sec": 193,
+      "turns": 13,
+      "costUsd": 0.8442778000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-17T17:53:49+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261217065502_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "12-16 12:54~12:59 게이트 310초는 실제 소요이고 20261216_234913_R12_ALL_3 에서 원인 확인 뒤 해결됨. orch-selfcheck.js:1361 은 raised.json 사건이 resolved 이면 통과시키고, userGone(:1348~1353)은 사용자가 지운 closed 사건만 보므로 VMO 가 해결한 같은 key, 같은 detail 항목이 :1376 에서 06:47 새 사건으로 다시 올라옴. U49 항목은 lastMs 가 없어(orch-usercheck.js:1883 ms: g.end 만 있음) 대기 안 20261217043958_INC(lastMs 둘 다 있을 때만 건너뜀)가 반영돼도 다시 올라옴.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "incidents 폴더에서 같은 sig 사건 대조, detail 비교, raised.json 의 U49 key 연결 확인",
+        "result": "U49 key 2건(1797393269718, 1797400947587)이 23:49 resolved(handler agent) 뒤 06:47 같은 detail 로 다시 올라옴. raised.json 은 새 사건 id 를 가리킴"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 와 proposals/20261217043958_INC.json 대조",
+        "result": "같은 함수를 고치는 대기 안 있음. lastMs 없는 점검은 제외라 U49 는 해당 안 범위 밖"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-17 06:5x python 으로 incidents *R12_ALL*.json 의 S13 sig 집계: U49 같은 key 재올림 2건(20261217_064707_R12_ALL, _2), 원 사건 detail 과 새 사건 detail 같음(True). 코드 변경이 없어 시험은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "proposal": {
+      "title": "U49 게이트 소요 항목에 표본 시각 lastMs 를 넣어 VMO 가 해결한 같은 구간을 다시 올리지 않음",
+      "evidence": "orch-usercheck.js:1883 U49 항목은 ms: g.end 만 넣고 lastMs 없음. 사건 evidence 에도 lastMs 없음(20261217_064707_R12_ALL.json). orch-selfcheck.js:1348~1353 userGone, :1361, :1376. 20261216_234913_R12_ALL_3, 20261216_234914_R12_ALL_2 resolved 뒤 06:47 같은 key, 같은 detail 로 재올림 2건",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "전: U49 항목에 lastMs 가 없어 VMO 가 해결한 같은 구간(같은 key, 같은 회차)이 S13 점검마다 새 사건으로 올라오고 에이전트를 다시 부름. 후: gateDurationLong out.push 에 lastMs: g.end 를 더함. 대기 안 20261217043958_INC(resolved 사건도 userGone 비교, lastMs 둘 다 있을 때 항목 lastMs <= 사건 lastMs 면 건너뜀)와 함께 반영되면 같은 구간은 다시 올리지 않음. 새 회차가 묶음에 더해지면 g.end 가 커져 다시 올림",
+      "verify": "t_orch_usercheck.js U49 표본에 'fail 항목 lastMs === 마지막 회차 ms' 검사 추가. node tools/VibeManager/test/run_all.js 통과. 지금 값: U49 같은 구간 재올림 2건(12-17 06:47). 기대: 20261217043958_INC 와 함께 반영 뒤 같은 key 같은 lastMs 재올림 0건",
+      "rollback": "orch-usercheck.js gateDurationLong 의 lastMs: g.end 한 칸과 추가한 시험 줄 삭제",
+      "impact": "fix",
+      "level": "L2",
+      "levelWhy": "U49 감지기의 항목 칸 1개 누락이 원인임. 해결한 사건 재올림이라는 공통 구조는 대기 안 20261217043958_INC 가 다룸. 이 안은 U49 를 그 구조에 맞추는 1건이라 L2",
+      "dependsOn": "20261217043958_INC",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U49|20261213043228_SELF,20261212143721_SELF,20261216074610_SELF,20261216080944_SELF,20261216081135_SELF|1797393269718"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-usercheck.js:gateDurationLong",
+          "tools/VibeManager/orch-selfcheck.js:userGone"
+        ],
+        "events": []
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261217065502_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217065502_INC",
+    "at": "2026-12-17T06:55:03+09:00"
+  },
+  "progressAt": "2026-12-17T06:55:03+09:00",
+  "gone": true
+}

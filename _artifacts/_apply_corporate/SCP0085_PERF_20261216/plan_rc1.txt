@@ -1,0 +1,1101 @@
+PLAN_TABLE_OUTPUT                                                                                                                                                      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID  3477jqv36v5u3, child number 0                                                                                                                                  
+-------------------------------------                                                                                                                                  
+SELECT SA.YYYYMM , SA.DIVISION_ID , SA.COMPANY_ID , SA.PLANT_ID ,                                                                                                      
+SA.PLANT_NAME , SA.ITEM_ID , SA.ITEM_DESCRIPTION , SA.ITEM_UOM ,                                                                                                       
+SA.STORAGE_LOCATION , SA.STORAGE_DESC , SA.UNRESTRICTED_QTY ,                                                                                                          
+SA.BLOCKED_STOCK , SA.IN_TRANSIT , SA.QUANTITY , SA.AMOUNT ,                                                                                                           
+SA.CURRENCY , SA.AMOUNT_KRW , SA.UNIT_PRICE , SA.UNIT_PRICE_KRW ,                                                                                                      
+SA.QUANTITY_XLS , SA.AMOUNT_XLS , SA.CURRENCY_XLS , SA.AMOUNT_KRW_XLS ,                                                                                                
+SA.UNIT_PRICE_XLS , SA.UNIT_PRICE_KRW_XLS , SA.VALUATION_CLASS ,                                                                                                       
+SA.PURCHASE_PO , SA.SUPPLIER_CODE , SA.SUPPLIER_NAME , SA.ITEM_TYPE ,                                                                                                  
+SA.ITEM_TYPE_CODE , SA.PROCESS_GROUP , SA.MATERIAL_GROUP ,                                                                                                             
+SA.VALUATION_TYPE , SA.PROCESS_GROUP_ORG , SA.MATERIAL_GROUP_ORG ,                                                                                                     
+SA.CELL_TYPE , SA.CP_MODEL , SA.CP_PROCESS_GROUP , SA.CP_MATERIAL_GROUP                                                                                                
+, SA.FORECAST_INFO_CELL_MODEL , SA.ITEM_ID_BASE , SA.ITEM_ID_EX ,                                                                                                      
+SA.MDM_PROJECT_NICK_NAME , SA.EXTRA_SPEC , SA.ITEM_TYPE_DETAIL ,                                                                                                       
+SA.ITEM_TYPE_GR , SA.LEVEL_1_NAME , SA.LEVEL_2_NAME , SA.LEVEL_3_NAME ,                                                                                                
+SA.LEVEL_4_NAME , SA.CELL_GROUP_ASIS , SA.PACK_GROUP_ASIS , SA.FLOW_ID ,                                                                                               
+                                                                                                                                                                       
+Plan hash value: 456269280                                                                                                                                             
+                                                                                                                                                                       
+------------------------------------------------------------------------------------------------------------------------------                                         
+| Id  | Operation                                      | Name                            | E-Rows |  OMem |  1Mem | Used-Mem |                                         
+------------------------------------------------------------------------------------------------------------------------------                                         
+|   0 | SELECT STATEMENT                               |                                 |        |       |       |          |                                         
+|   1 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|   2 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|*  3 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|   4 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|   5 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|*  6 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|   7 |  TABLE ACCESS BY INDEX ROWID BATCHED           | GT_SCP0085_CF_BOM               |      1 |       |       |          |                                         
+|*  8 |   INDEX RANGE SCAN                             | IX_SCP0085_CF_BOM               |        |       |       |          |                                         
+|   9 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  10 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 11 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  12 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  13 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 14 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  15 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  16 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 17 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  18 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  19 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 20 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  21 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  22 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 23 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  24 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  25 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 26 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  27 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|* 28 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |      1 |       |       |          |                                         
+|* 29 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |      1 |       |       |          |                                         
+|  30 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|* 31 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |      1 |       |       |          |                                         
+|* 32 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |      1 |       |       |          |                                         
+|  33 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|* 34 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |      1 |       |       |          |                                         
+|* 35 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |      1 |       |       |          |                                         
+|  36 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  37 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|* 38 |    INDEX RANGE SCAN                            | IX_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|  39 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  40 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|* 41 |    INDEX RANGE SCAN                            | IX_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|* 42 |  COUNT STOPKEY                                 |                                 |        |       |       |          |                                         
+|* 43 |   TABLE ACCESS BY INDEX ROWID BATCHED          | SCM_ITEM_M                      |      1 |       |       |          |                                         
+|* 44 |    INDEX RANGE SCAN                            | PK_SCM_ITEM_M                   |      4 |       |       |          |                                         
+|  45 |  SORT ORDER BY                                 |                                 |    105K|    82M|  3129K|   73M (0)|                                         
+|* 46 |   FILTER                                       |                                 |        |       |       |          |                                         
+|* 47 |    HASH JOIN RIGHT OUTER                       |                                 |    105K|  1265K|  1265K| 1319K (0)|                                         
+|  48 |     VIEW                                       | VW_SSQ_1                        |     42 |       |       |          |                                         
+|  49 |      HASH GROUP BY                             |                                 |     42 |   683K|   683K| 1487K (0)|                                         
+|  50 |       TABLE ACCESS FULL                        | GT_SCP0085_SITE                 |     42 |       |       |          |                                         
+|* 51 |     HASH JOIN RIGHT OUTER                      |                                 |    100K|  1794K|  1595K| 2167K (0)|                                         
+|* 52 |      TABLE ACCESS FULL                         | SCP_MST_FINAL_ITEM              |  11931 |       |       |          |                                         
+|* 53 |      HASH JOIN RIGHT OUTER                     |                                 |    100K|  3871K|  1549K| 3829K (0)|                                         
+|  54 |       TABLE ACCESS FULL                        | SCP_MST_FINAL_ITEM              |  36812 |       |       |          |                                         
+|* 55 |       FILTER                                   |                                 |        |       |       |          |                                         
+|* 56 |        HASH JOIN RIGHT OUTER                   |                                 |    100K|  2059K|  1221K|    9M (0)|                                         
+|  57 |         TABLE ACCESS FULL                      | GT_SCP0085_SI                   |  10013 |       |       |          |                                         
+|* 58 |         HASH JOIN RIGHT OUTER                  |                                 |    100K|  1106K|  1106K| 1846K (0)|                                         
+|* 59 |          TABLE ACCESS FULL                     | GT_SCP0085_CELL_CF              |   1692 |       |       |          |                                         
+|* 60 |          HASH JOIN RIGHT OUTER                 |                                 |    100K|  1993K|  1595K| 2218K (0)|                                         
+|  61 |           VIEW                                 |                                 |   6057 |       |       |          |                                         
+|* 62 |            FILTER                              |                                 |        |       |       |          |                                         
+|* 63 |             TABLE ACCESS FULL                  | SCM_ITEM_M                      |   6057 |       |       |          |                                         
+|* 64 |           HASH JOIN OUTER                      |                                 |    100K|    49M|  3955K|   91M (0)|                                         
+|* 65 |            HASH JOIN RIGHT OUTER               |                                 |    100K|  1385K|  1303K| 2737K (0)|                                         
+|* 66 |             TABLE ACCESS FULL                  | GT_SCP0085_ASSY_MAP             |   6041 |       |       |          |                                         
+|* 67 |             TABLE ACCESS BY INDEX ROWID BATCHED| SCP_ANL_MONTH_END_STOCK_R       |    100K|       |       |          |                                         
+|* 68 |              INDEX RANGE SCAN                  | IDX01_SCP_ANL_MONTH_END_STOCK_R |    133K|       |       |          |                                         
+|  69 |            TABLE ACCESS FULL                   | SCM_ITEM_M                      |    801K|       |       |          |                                         
+|* 70 |    COLLECTION ITERATOR PICKLER FETCH           | STRING_SPLIT                    |      1 |       |       |          |                                         
+------------------------------------------------------------------------------------------------------------------------------                                         
+                                                                                                                                                                       
+Predicate Information (identified by operation id):                                                                                                                    
+---------------------------------------------------                                                                                                                    
+                                                                                                                                                                       
+   3 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+   6 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+   8 - access("XB"."CHILD_ITEM_ID"=:B1 AND "XB"."PLANT_ID"=:B2 AND "XB"."MODEL_ID"=:B3)                                                                                
+  11 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  14 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  17 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  20 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  23 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  26 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  28 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  29 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                  
+  31 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  32 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                  
+  34 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  35 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=:B1)                                                                                                          
+  38 - access("XA"."DIVISION_ID"=:B1 AND "XA"."PLANT_ID"=:B2 AND "XA"."ITEM_ID_ASSY"=CASE  WHEN                                                                        
+              ((SUBSTR(:B3,(-2))='-A') OR (SUBSTR(:B4,(-2))='-B') OR (SUBSTR(:B5,(-2))='-C') OR (SUBSTR(:B6,(-2))='-D') OR                                             
+              (SUBSTR(:B7,(-2))='-E') OR (SUBSTR(:B8,(-2))='-F') OR (SUBSTR(:B9,(-2))='-G') OR (SUBSTR(:B10,(-2))='-H') OR                                             
+              (SUBSTR(:B11,(-2))='-I') OR (SUBSTR(:B12,(-2))='-J') OR (SUBSTR(:B13,(-2))='-K') OR (SUBSTR(:B14,(-2))='-R')) THEN                                       
+              SUBSTR(:B15,1,LENGTH(:B16)-3) WHEN ((SUBSTR(:B17,(-3))='-GG') OR (SUBSTR(:B18,(-3))='-GK')) THEN                                                         
+              SUBSTR(:B19,1,LENGTH(:B20)-4) END )                                                                                                                      
+  41 - access("XA"."DIVISION_ID"=:B1 AND "XA"."PLANT_ID"=:B2 AND "XA"."ITEM_ID_ASSY"=:B3)                                                                              
+  42 - filter(ROWNUM=1)                                                                                                                                                
+  43 - filter("XC"."APPLIED_MODEL">' ')                                                                                                                                
+  44 - access("XC"."ITEM_ID"=:B1)                                                                                                                                      
+  46 - filter((TRIM(:B3) IS NULL OR UPPER(:B3)='ALL' OR  IS NOT NULL))                                                                                                 
+  47 - access("ITEM_2"="A"."PLANT_ID")                                                                                                                                 
+  51 - access("DIVISION_ID"="A"."DIVISION_ID" AND "ITEM_ID"="E"."TARGET_CELL")                                                                                         
+  52 - filter("GROUP_CODE1" IS NOT NULL)                                                                                                                               
+  53 - access("C"."DIVISION_ID"="A"."DIVISION_ID" AND "C"."ITEM_ID"="A"."ITEM_ID")                                                                                     
+  55 - filter((TRIM(:B7) IS NULL OR UPPER(TRIM(:B7))='ALL' OR INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B7)),' *,                                                        
+              *',',',<not feasible>)                                                                                                                                   
+  56 - access("B"."ITEM_ID"="A"."ITEM_ID")                                                                                                                             
+  58 - access("E"."ITEM_ID"="A"."ITEM_ID")                                                                                                                             
+  59 - filter("E"."RANK_NO"=1)                                                                                                                                         
+  60 - access("F"."DIVISION_ID"="A"."DIVISION_ID" AND "F"."COMPANY_ID"="A"."COMPANY_ID" AND                                                                            
+              "F"."ITEM_ID"="A"."ITEM_ID")                                                                                                                             
+  62 - filter((TRIM(:B1) IS NULL OR UPPER(:B1)='ALL' OR INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B1)),' *, *',',',<not                                                  
+              feasible>)                                                                                                                                               
+  63 - filter(("DIVISION_ID"='81' AND ("FLOW_ID" LIKE '%A7000%' OR "FLOW_ID" LIKE '%A8000%' OR "FLOW_ID" LIKE                                                          
+              '%A5000%' OR "FLOW_ID" LIKE '%E2000%')))                                                                                                                 
+  64 - access("D"."COMPANY_ID"="A"."COMPANY_ID" AND "D"."DIVISION_ID"="A"."DIVISION_ID" AND                                                                            
+              "D"."ITEM_ID"="A"."ITEM_ID" AND SUBSTR("ITEM_ID",1,12)=SUBSTR("A"."ITEM_ID",1,12))                                                                       
+  65 - access("G"."DIVISION_ID"="A"."DIVISION_ID" AND "G"."PLANT_ID"="A"."PLANT_ID" AND                                                                                
+              "G"."ITEM_ID_ASSY"="A"."ITEM_ID")                                                                                                                        
+  66 - filter("G"."RANK_NO"=1)                                                                                                                                         
+  67 - filter(((TRIM(:B1) IS NULL OR UPPER(:B1)='ALL' OR (INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B1)),' *,                                                            
+              *',',',<not feasible>)                                                                                                                                   
+  68 - access("A"."YYYYMM"=:B5)                                                                                                                                        
+  70 - filter((TRIM(VALUE(KOKBF$)) IS NOT NULL AND (UPPER(:B1) LIKE '%'||UPPER(TRIM(VALUE(KOKBF$)))||'%' OR                                                            
+              UPPER(NVL(:B2,:B3)) LIKE '%'||UPPER(TRIM(VALUE(KOKBF$)))||'%')))                                                                                         
+                                                                                                                                                                       
+Note                                                                                                                                                                   
+-----                                                                                                                                                                  
+   - dynamic statistics used: dynamic sampling (level=2)                                                                                                               
+   - Warning: basic plan statistics not available. These are only collected when:                                                                                      
+       * hint 'gather_plan_statistics' is used for the statement or                                                                                                    
+       * parameter 'statistics_level' is set to 'ALL', at session or system level                                                                                      
+                                                                                                                                                                       
+SQL_ID  3477jqv36v5u3, child number 1                                                                                                                                  
+-------------------------------------                                                                                                                                  
+SELECT SA.YYYYMM , SA.DIVISION_ID , SA.COMPANY_ID , SA.PLANT_ID ,                                                                                                      
+SA.PLANT_NAME , SA.ITEM_ID , SA.ITEM_DESCRIPTION , SA.ITEM_UOM ,                                                                                                       
+SA.STORAGE_LOCATION , SA.STORAGE_DESC , SA.UNRESTRICTED_QTY ,                                                                                                          
+SA.BLOCKED_STOCK , SA.IN_TRANSIT , SA.QUANTITY , SA.AMOUNT ,                                                                                                           
+SA.CURRENCY , SA.AMOUNT_KRW , SA.UNIT_PRICE , SA.UNIT_PRICE_KRW ,                                                                                                      
+SA.QUANTITY_XLS , SA.AMOUNT_XLS , SA.CURRENCY_XLS , SA.AMOUNT_KRW_XLS ,                                                                                                
+SA.UNIT_PRICE_XLS , SA.UNIT_PRICE_KRW_XLS , SA.VALUATION_CLASS ,                                                                                                       
+SA.PURCHASE_PO , SA.SUPPLIER_CODE , SA.SUPPLIER_NAME , SA.ITEM_TYPE ,                                                                                                  
+SA.ITEM_TYPE_CODE , SA.PROCESS_GROUP , SA.MATERIAL_GROUP ,                                                                                                             
+SA.VALUATION_TYPE , SA.PROCESS_GROUP_ORG , SA.MATERIAL_GROUP_ORG ,                                                                                                     
+SA.CELL_TYPE , SA.CP_MODEL , SA.CP_PROCESS_GROUP , SA.CP_MATERIAL_GROUP                                                                                                
+, SA.FORECAST_INFO_CELL_MODEL , SA.ITEM_ID_BASE , SA.ITEM_ID_EX ,                                                                                                      
+SA.MDM_PROJECT_NICK_NAME , SA.EXTRA_SPEC , SA.ITEM_TYPE_DETAIL ,                                                                                                       
+SA.ITEM_TYPE_GR , SA.LEVEL_1_NAME , SA.LEVEL_2_NAME , SA.LEVEL_3_NAME ,                                                                                                
+SA.LEVEL_4_NAME , SA.CELL_GROUP_ASIS , SA.PACK_GROUP_ASIS , SA.FLOW_ID ,                                                                                               
+                                                                                                                                                                       
+Plan hash value: 456269280                                                                                                                                             
+                                                                                                                                                                       
+------------------------------------------------------------------------------------------------------------------------------                                         
+| Id  | Operation                                      | Name                            | E-Rows |  OMem |  1Mem | Used-Mem |                                         
+------------------------------------------------------------------------------------------------------------------------------                                         
+|   0 | SELECT STATEMENT                               |                                 |        |       |       |          |                                         
+|   1 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|   2 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|*  3 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|   4 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|   5 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|*  6 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|   7 |  TABLE ACCESS BY INDEX ROWID BATCHED           | GT_SCP0085_CF_BOM               |      1 |       |       |          |                                         
+|*  8 |   INDEX RANGE SCAN                             | IX_SCP0085_CF_BOM               |        |       |       |          |                                         
+|   9 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  10 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 11 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  12 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  13 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 14 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  15 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  16 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 17 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  18 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  19 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 20 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  21 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  22 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 23 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  24 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  25 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 26 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  27 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|* 28 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |      1 |       |       |          |                                         
+|* 29 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |      1 |       |       |          |                                         
+|  30 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|* 31 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |      1 |       |       |          |                                         
+|* 32 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |      1 |       |       |          |                                         
+|  33 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|* 34 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |      1 |       |       |          |                                         
+|* 35 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |      1 |       |       |          |                                         
+|  36 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  37 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|* 38 |    INDEX RANGE SCAN                            | IX_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|  39 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  40 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|* 41 |    INDEX RANGE SCAN                            | IX_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|* 42 |  COUNT STOPKEY                                 |                                 |        |       |       |          |                                         
+|* 43 |   TABLE ACCESS BY INDEX ROWID BATCHED          | SCM_ITEM_M                      |      1 |       |       |          |                                         
+|* 44 |    INDEX RANGE SCAN                            | PK_SCM_ITEM_M                   |      4 |       |       |          |                                         
+|  45 |  SORT ORDER BY                                 |                                 |    105K|    82M|  3129K|   73M (0)|                                         
+|* 46 |   FILTER                                       |                                 |        |       |       |          |                                         
+|* 47 |    HASH JOIN RIGHT OUTER                       |                                 |    105K|  1265K|  1265K| 1447K (0)|                                         
+|  48 |     VIEW                                       | VW_SSQ_1                        |     42 |       |       |          |                                         
+|  49 |      HASH GROUP BY                             |                                 |     42 |   683K|   683K| 1514K (0)|                                         
+|  50 |       TABLE ACCESS FULL                        | GT_SCP0085_SITE                 |     42 |       |       |          |                                         
+|* 51 |     HASH JOIN RIGHT OUTER                      |                                 |    100K|  1794K|  1595K| 2153K (0)|                                         
+|* 52 |      TABLE ACCESS FULL                         | SCP_MST_FINAL_ITEM              |  11931 |       |       |          |                                         
+|* 53 |      HASH JOIN RIGHT OUTER                     |                                 |    100K|  3871K|  1549K| 3828K (0)|                                         
+|  54 |       TABLE ACCESS FULL                        | SCP_MST_FINAL_ITEM              |  36812 |       |       |          |                                         
+|* 55 |       FILTER                                   |                                 |        |       |       |          |                                         
+|* 56 |        HASH JOIN RIGHT OUTER                   |                                 |    100K|  2059K|  1221K|   10M (0)|                                         
+|  57 |         TABLE ACCESS FULL                      | GT_SCP0085_SI                   |  10120 |       |       |          |                                         
+|* 58 |         HASH JOIN RIGHT OUTER                  |                                 |    100K|  1106K|  1106K| 1846K (0)|                                         
+|* 59 |          TABLE ACCESS FULL                     | GT_SCP0085_CELL_CF              |   1692 |       |       |          |                                         
+|* 60 |          HASH JOIN RIGHT OUTER                 |                                 |    100K|  1993K|  1595K| 2218K (0)|                                         
+|  61 |           VIEW                                 |                                 |  14195 |       |       |          |                                         
+|* 62 |            FILTER                              |                                 |        |       |       |          |                                         
+|* 63 |             TABLE ACCESS FULL                  | SCM_ITEM_M                      |  14195 |       |       |          |                                         
+|* 64 |           HASH JOIN OUTER                      |                                 |    100K|    49M|  3955K|   91M (0)|                                         
+|* 65 |            HASH JOIN RIGHT OUTER               |                                 |    100K|  1385K|  1303K| 2737K (0)|                                         
+|* 66 |             TABLE ACCESS FULL                  | GT_SCP0085_ASSY_MAP             |   6052 |       |       |          |                                         
+|* 67 |             TABLE ACCESS BY INDEX ROWID BATCHED| SCP_ANL_MONTH_END_STOCK_R       |    100K|       |       |          |                                         
+|* 68 |              INDEX RANGE SCAN                  | IDX01_SCP_ANL_MONTH_END_STOCK_R |    133K|       |       |          |                                         
+|  69 |            TABLE ACCESS FULL                   | SCM_ITEM_M                      |    801K|       |       |          |                                         
+|* 70 |    COLLECTION ITERATOR PICKLER FETCH           | STRING_SPLIT                    |      1 |       |       |          |                                         
+------------------------------------------------------------------------------------------------------------------------------                                         
+                                                                                                                                                                       
+Predicate Information (identified by operation id):                                                                                                                    
+---------------------------------------------------                                                                                                                    
+                                                                                                                                                                       
+   3 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+   6 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+   8 - access("XB"."CHILD_ITEM_ID"=:B1 AND "XB"."PLANT_ID"=:B2 AND "XB"."MODEL_ID"=:B3)                                                                                
+  11 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  14 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  17 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  20 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  23 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  26 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  28 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  29 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                  
+  31 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  32 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                  
+  34 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  35 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=:B1)                                                                                                          
+  38 - access("XA"."DIVISION_ID"=:B1 AND "XA"."PLANT_ID"=:B2 AND "XA"."ITEM_ID_ASSY"=CASE  WHEN                                                                        
+              ((SUBSTR(:B3,(-2))='-A') OR (SUBSTR(:B4,(-2))='-B') OR (SUBSTR(:B5,(-2))='-C') OR (SUBSTR(:B6,(-2))='-D') OR                                             
+              (SUBSTR(:B7,(-2))='-E') OR (SUBSTR(:B8,(-2))='-F') OR (SUBSTR(:B9,(-2))='-G') OR (SUBSTR(:B10,(-2))='-H') OR                                             
+              (SUBSTR(:B11,(-2))='-I') OR (SUBSTR(:B12,(-2))='-J') OR (SUBSTR(:B13,(-2))='-K') OR (SUBSTR(:B14,(-2))='-R')) THEN                                       
+              SUBSTR(:B15,1,LENGTH(:B16)-3) WHEN ((SUBSTR(:B17,(-3))='-GG') OR (SUBSTR(:B18,(-3))='-GK')) THEN                                                         
+              SUBSTR(:B19,1,LENGTH(:B20)-4) END )                                                                                                                      
+  41 - access("XA"."DIVISION_ID"=:B1 AND "XA"."PLANT_ID"=:B2 AND "XA"."ITEM_ID_ASSY"=:B3)                                                                              
+  42 - filter(ROWNUM=1)                                                                                                                                                
+  43 - filter("XC"."APPLIED_MODEL">' ')                                                                                                                                
+  44 - access("XC"."ITEM_ID"=:B1)                                                                                                                                      
+  46 - filter((TRIM(:B3) IS NULL OR UPPER(:B3)='ALL' OR  IS NOT NULL))                                                                                                 
+  47 - access("ITEM_2"="A"."PLANT_ID")                                                                                                                                 
+  51 - access("DIVISION_ID"="A"."DIVISION_ID" AND "ITEM_ID"="E"."TARGET_CELL")                                                                                         
+  52 - filter("GROUP_CODE1" IS NOT NULL)                                                                                                                               
+  53 - access("C"."DIVISION_ID"="A"."DIVISION_ID" AND "C"."ITEM_ID"="A"."ITEM_ID")                                                                                     
+  55 - filter((TRIM(:B7) IS NULL OR UPPER(TRIM(:B7))='ALL' OR INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B7)),' *,                                                        
+              *',',',<not feasible>)                                                                                                                                   
+  56 - access("B"."ITEM_ID"="A"."ITEM_ID")                                                                                                                             
+  58 - access("E"."ITEM_ID"="A"."ITEM_ID")                                                                                                                             
+  59 - filter("E"."RANK_NO"=1)                                                                                                                                         
+  60 - access("F"."DIVISION_ID"="A"."DIVISION_ID" AND "F"."COMPANY_ID"="A"."COMPANY_ID" AND                                                                            
+              "F"."ITEM_ID"="A"."ITEM_ID")                                                                                                                             
+  62 - filter((TRIM(:B1) IS NULL OR UPPER(:B1)='ALL' OR INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B1)),' *, *',',',<not                                                  
+              feasible>)                                                                                                                                               
+  63 - filter(("DIVISION_ID"='81' AND ("FLOW_ID" LIKE '%A7000%' OR "FLOW_ID" LIKE '%A8000%' OR "FLOW_ID" LIKE                                                          
+              '%A5000%' OR "FLOW_ID" LIKE '%E2000%')))                                                                                                                 
+  64 - access("D"."COMPANY_ID"="A"."COMPANY_ID" AND "D"."DIVISION_ID"="A"."DIVISION_ID" AND                                                                            
+              "D"."ITEM_ID"="A"."ITEM_ID" AND SUBSTR("ITEM_ID",1,12)=SUBSTR("A"."ITEM_ID",1,12))                                                                       
+  65 - access("G"."DIVISION_ID"="A"."DIVISION_ID" AND "G"."PLANT_ID"="A"."PLANT_ID" AND                                                                                
+              "G"."ITEM_ID_ASSY"="A"."ITEM_ID")                                                                                                                        
+  66 - filter("G"."RANK_NO"=1)                                                                                                                                         
+  67 - filter(((TRIM(:B1) IS NULL OR UPPER(:B1)='ALL' OR (INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B1)),' *,                                                            
+              *',',',<not feasible>)                                                                                                                                   
+  68 - access("A"."YYYYMM"=:B5)                                                                                                                                        
+  70 - filter((TRIM(VALUE(KOKBF$)) IS NOT NULL AND (UPPER(:B1) LIKE '%'||UPPER(TRIM(VALUE(KOKBF$)))||'%' OR                                                            
+              UPPER(NVL(:B2,:B3)) LIKE '%'||UPPER(TRIM(VALUE(KOKBF$)))||'%')))                                                                                         
+                                                                                                                                                                       
+Note                                                                                                                                                                   
+-----                                                                                                                                                                  
+   - dynamic statistics used: dynamic sampling (level=2)                                                                                                               
+   - statistics feedback used for this statement                                                                                                                       
+   - Warning: basic plan statistics not available. These are only collected when:                                                                                      
+       * hint 'gather_plan_statistics' is used for the statement or                                                                                                    
+       * parameter 'statistics_level' is set to 'ALL', at session or system level                                                                                      
+                                                                                                                                                                       
+SQL_ID  3477jqv36v5u3, child number 2                                                                                                                                  
+-------------------------------------                                                                                                                                  
+SELECT SA.YYYYMM , SA.DIVISION_ID , SA.COMPANY_ID , SA.PLANT_ID ,                                                                                                      
+SA.PLANT_NAME , SA.ITEM_ID , SA.ITEM_DESCRIPTION , SA.ITEM_UOM ,                                                                                                       
+SA.STORAGE_LOCATION , SA.STORAGE_DESC , SA.UNRESTRICTED_QTY ,                                                                                                          
+SA.BLOCKED_STOCK , SA.IN_TRANSIT , SA.QUANTITY , SA.AMOUNT ,                                                                                                           
+SA.CURRENCY , SA.AMOUNT_KRW , SA.UNIT_PRICE , SA.UNIT_PRICE_KRW ,                                                                                                      
+SA.QUANTITY_XLS , SA.AMOUNT_XLS , SA.CURRENCY_XLS , SA.AMOUNT_KRW_XLS ,                                                                                                
+SA.UNIT_PRICE_XLS , SA.UNIT_PRICE_KRW_XLS , SA.VALUATION_CLASS ,                                                                                                       
+SA.PURCHASE_PO , SA.SUPPLIER_CODE , SA.SUPPLIER_NAME , SA.ITEM_TYPE ,                                                                                                  
+SA.ITEM_TYPE_CODE , SA.PROCESS_GROUP , SA.MATERIAL_GROUP ,                                                                                                             
+SA.VALUATION_TYPE , SA.PROCESS_GROUP_ORG , SA.MATERIAL_GROUP_ORG ,                                                                                                     
+SA.CELL_TYPE , SA.CP_MODEL , SA.CP_PROCESS_GROUP , SA.CP_MATERIAL_GROUP                                                                                                
+, SA.FORECAST_INFO_CELL_MODEL , SA.ITEM_ID_BASE , SA.ITEM_ID_EX ,                                                                                                      
+SA.MDM_PROJECT_NICK_NAME , SA.EXTRA_SPEC , SA.ITEM_TYPE_DETAIL ,                                                                                                       
+SA.ITEM_TYPE_GR , SA.LEVEL_1_NAME , SA.LEVEL_2_NAME , SA.LEVEL_3_NAME ,                                                                                                
+SA.LEVEL_4_NAME , SA.CELL_GROUP_ASIS , SA.PACK_GROUP_ASIS , SA.FLOW_ID ,                                                                                               
+                                                                                                                                                                       
+Plan hash value: 456269280                                                                                                                                             
+                                                                                                                                                                       
+------------------------------------------------------------------------------------------------------------------------------                                         
+| Id  | Operation                                      | Name                            | E-Rows |  OMem |  1Mem | Used-Mem |                                         
+------------------------------------------------------------------------------------------------------------------------------                                         
+|   0 | SELECT STATEMENT                               |                                 |        |       |       |          |                                         
+|   1 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|   2 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|*  3 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|   4 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|   5 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|*  6 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|   7 |  TABLE ACCESS BY INDEX ROWID BATCHED           | GT_SCP0085_CF_BOM               |      1 |       |       |          |                                         
+|*  8 |   INDEX RANGE SCAN                             | IX_SCP0085_CF_BOM               |        |       |       |          |                                         
+|   9 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  10 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 11 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  12 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  13 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 14 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  15 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  16 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 17 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  18 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  19 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 20 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  21 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  22 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 23 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  24 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  25 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 26 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  27 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|* 28 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |      1 |       |       |          |                                         
+|* 29 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |      1 |       |       |          |                                         
+|  30 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|* 31 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |      1 |       |       |          |                                         
+|* 32 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |      1 |       |       |          |                                         
+|  33 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|* 34 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |      1 |       |       |          |                                         
+|* 35 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |      1 |       |       |          |                                         
+|  36 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  37 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|* 38 |    INDEX RANGE SCAN                            | IX_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|  39 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  40 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|* 41 |    INDEX RANGE SCAN                            | IX_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|* 42 |  COUNT STOPKEY                                 |                                 |        |       |       |          |                                         
+|* 43 |   TABLE ACCESS BY INDEX ROWID BATCHED          | SCM_ITEM_M                      |      1 |       |       |          |                                         
+|* 44 |    INDEX RANGE SCAN                            | PK_SCM_ITEM_M                   |      4 |       |       |          |                                         
+|  45 |  SORT ORDER BY                                 |                                 |    105K|    82M|  3129K|   73M (0)|                                         
+|* 46 |   FILTER                                       |                                 |        |       |       |          |                                         
+|* 47 |    HASH JOIN RIGHT OUTER                       |                                 |    105K|  1265K|  1265K| 1373K (0)|                                         
+|  48 |     VIEW                                       | VW_SSQ_1                        |     42 |       |       |          |                                         
+|  49 |      HASH GROUP BY                             |                                 |     42 |   683K|   683K| 1504K (0)|                                         
+|  50 |       TABLE ACCESS FULL                        | GT_SCP0085_SITE                 |     42 |       |       |          |                                         
+|* 51 |     HASH JOIN RIGHT OUTER                      |                                 |    100K|  1794K|  1595K| 2152K (0)|                                         
+|* 52 |      TABLE ACCESS FULL                         | SCP_MST_FINAL_ITEM              |  11931 |       |       |          |                                         
+|* 53 |      HASH JOIN RIGHT OUTER                     |                                 |    100K|  3871K|  1549K| 3827K (0)|                                         
+|  54 |       TABLE ACCESS FULL                        | SCP_MST_FINAL_ITEM              |  36812 |       |       |          |                                         
+|* 55 |       FILTER                                   |                                 |        |       |       |          |                                         
+|* 56 |        HASH JOIN RIGHT OUTER                   |                                 |    100K|  2059K|  1221K|   12M (0)|                                         
+|  57 |         TABLE ACCESS FULL                      | GT_SCP0085_SI                   |  10457 |       |       |          |                                         
+|* 58 |         HASH JOIN RIGHT OUTER                  |                                 |    100K|  1106K|  1106K| 1789K (0)|                                         
+|* 59 |          TABLE ACCESS FULL                     | GT_SCP0085_CELL_CF              |   1692 |       |       |          |                                         
+|* 60 |          HASH JOIN RIGHT OUTER                 |                                 |    100K|  1993K|  1595K| 2218K (0)|                                         
+|  61 |           VIEW                                 |                                 |   6057 |       |       |          |                                         
+|* 62 |            FILTER                              |                                 |        |       |       |          |                                         
+|* 63 |             TABLE ACCESS FULL                  | SCM_ITEM_M                      |   6057 |       |       |          |                                         
+|* 64 |           HASH JOIN OUTER                      |                                 |    100K|    49M|  3955K|   91M (0)|                                         
+|* 65 |            HASH JOIN RIGHT OUTER               |                                 |    100K|  1385K|  1303K| 2247K (0)|                                         
+|* 66 |             TABLE ACCESS FULL                  | GT_SCP0085_ASSY_MAP             |   5927 |       |       |          |                                         
+|* 67 |             TABLE ACCESS BY INDEX ROWID BATCHED| SCP_ANL_MONTH_END_STOCK_R       |    100K|       |       |          |                                         
+|* 68 |              INDEX RANGE SCAN                  | IDX01_SCP_ANL_MONTH_END_STOCK_R |    133K|       |       |          |                                         
+|  69 |            TABLE ACCESS FULL                   | SCM_ITEM_M                      |    801K|       |       |          |                                         
+|* 70 |    COLLECTION ITERATOR PICKLER FETCH           | STRING_SPLIT                    |      1 |       |       |          |                                         
+------------------------------------------------------------------------------------------------------------------------------                                         
+                                                                                                                                                                       
+Predicate Information (identified by operation id):                                                                                                                    
+---------------------------------------------------                                                                                                                    
+                                                                                                                                                                       
+   3 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+   6 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+   8 - access("XB"."CHILD_ITEM_ID"=:B1 AND "XB"."PLANT_ID"=:B2 AND "XB"."MODEL_ID"=:B3)                                                                                
+  11 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  14 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  17 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  20 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  23 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  26 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  28 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  29 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                  
+  31 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  32 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                  
+  34 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  35 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=:B1)                                                                                                          
+  38 - access("XA"."DIVISION_ID"=:B1 AND "XA"."PLANT_ID"=:B2 AND "XA"."ITEM_ID_ASSY"=CASE  WHEN                                                                        
+              ((SUBSTR(:B3,(-2))='-A') OR (SUBSTR(:B4,(-2))='-B') OR (SUBSTR(:B5,(-2))='-C') OR (SUBSTR(:B6,(-2))='-D') OR                                             
+              (SUBSTR(:B7,(-2))='-E') OR (SUBSTR(:B8,(-2))='-F') OR (SUBSTR(:B9,(-2))='-G') OR (SUBSTR(:B10,(-2))='-H') OR                                             
+              (SUBSTR(:B11,(-2))='-I') OR (SUBSTR(:B12,(-2))='-J') OR (SUBSTR(:B13,(-2))='-K') OR (SUBSTR(:B14,(-2))='-R')) THEN                                       
+              SUBSTR(:B15,1,LENGTH(:B16)-3) WHEN ((SUBSTR(:B17,(-3))='-GG') OR (SUBSTR(:B18,(-3))='-GK')) THEN                                                         
+              SUBSTR(:B19,1,LENGTH(:B20)-4) END )                                                                                                                      
+  41 - access("XA"."DIVISION_ID"=:B1 AND "XA"."PLANT_ID"=:B2 AND "XA"."ITEM_ID_ASSY"=:B3)                                                                              
+  42 - filter(ROWNUM=1)                                                                                                                                                
+  43 - filter("XC"."APPLIED_MODEL">' ')                                                                                                                                
+  44 - access("XC"."ITEM_ID"=:B1)                                                                                                                                      
+  46 - filter((TRIM(:B3) IS NULL OR UPPER(:B3)='ALL' OR  IS NOT NULL))                                                                                                 
+  47 - access("ITEM_2"="A"."PLANT_ID")                                                                                                                                 
+  51 - access("DIVISION_ID"="A"."DIVISION_ID" AND "ITEM_ID"="E"."TARGET_CELL")                                                                                         
+  52 - filter("GROUP_CODE1" IS NOT NULL)                                                                                                                               
+  53 - access("C"."DIVISION_ID"="A"."DIVISION_ID" AND "C"."ITEM_ID"="A"."ITEM_ID")                                                                                     
+  55 - filter((TRIM(:B7) IS NULL OR UPPER(TRIM(:B7))='ALL' OR INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B7)),' *,                                                        
+              *',',',<not feasible>)                                                                                                                                   
+  56 - access("B"."ITEM_ID"="A"."ITEM_ID")                                                                                                                             
+  58 - access("E"."ITEM_ID"="A"."ITEM_ID")                                                                                                                             
+  59 - filter("E"."RANK_NO"=1)                                                                                                                                         
+  60 - access("F"."DIVISION_ID"="A"."DIVISION_ID" AND "F"."COMPANY_ID"="A"."COMPANY_ID" AND                                                                            
+              "F"."ITEM_ID"="A"."ITEM_ID")                                                                                                                             
+  62 - filter((TRIM(:B1) IS NULL OR UPPER(:B1)='ALL' OR INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B1)),' *, *',',',<not                                                  
+              feasible>)                                                                                                                                               
+  63 - filter(("DIVISION_ID"='81' AND ("FLOW_ID" LIKE '%A7000%' OR "FLOW_ID" LIKE '%A8000%' OR "FLOW_ID" LIKE                                                          
+              '%A5000%' OR "FLOW_ID" LIKE '%E2000%')))                                                                                                                 
+  64 - access("D"."COMPANY_ID"="A"."COMPANY_ID" AND "D"."DIVISION_ID"="A"."DIVISION_ID" AND                                                                            
+              "D"."ITEM_ID"="A"."ITEM_ID" AND SUBSTR("ITEM_ID",1,12)=SUBSTR("A"."ITEM_ID",1,12))                                                                       
+  65 - access("G"."DIVISION_ID"="A"."DIVISION_ID" AND "G"."PLANT_ID"="A"."PLANT_ID" AND                                                                                
+              "G"."ITEM_ID_ASSY"="A"."ITEM_ID")                                                                                                                        
+  66 - filter("G"."RANK_NO"=1)                                                                                                                                         
+  67 - filter(((TRIM(:B1) IS NULL OR UPPER(:B1)='ALL' OR (INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B1)),' *,                                                            
+              *',',',<not feasible>)                                                                                                                                   
+  68 - access("A"."YYYYMM"=:B5)                                                                                                                                        
+  70 - filter((TRIM(VALUE(KOKBF$)) IS NOT NULL AND (UPPER(:B1) LIKE '%'||UPPER(TRIM(VALUE(KOKBF$)))||'%' OR                                                            
+              UPPER(NVL(:B2,:B3)) LIKE '%'||UPPER(TRIM(VALUE(KOKBF$)))||'%')))                                                                                         
+                                                                                                                                                                       
+Note                                                                                                                                                                   
+-----                                                                                                                                                                  
+   - dynamic statistics used: dynamic sampling (level=2)                                                                                                               
+   - Warning: basic plan statistics not available. These are only collected when:                                                                                      
+       * hint 'gather_plan_statistics' is used for the statement or                                                                                                    
+       * parameter 'statistics_level' is set to 'ALL', at session or system level                                                                                      
+                                                                                                                                                                       
+SQL_ID  3477jqv36v5u3, child number 3                                                                                                                                  
+-------------------------------------                                                                                                                                  
+SELECT SA.YYYYMM , SA.DIVISION_ID , SA.COMPANY_ID , SA.PLANT_ID ,                                                                                                      
+SA.PLANT_NAME , SA.ITEM_ID , SA.ITEM_DESCRIPTION , SA.ITEM_UOM ,                                                                                                       
+SA.STORAGE_LOCATION , SA.STORAGE_DESC , SA.UNRESTRICTED_QTY ,                                                                                                          
+SA.BLOCKED_STOCK , SA.IN_TRANSIT , SA.QUANTITY , SA.AMOUNT ,                                                                                                           
+SA.CURRENCY , SA.AMOUNT_KRW , SA.UNIT_PRICE , SA.UNIT_PRICE_KRW ,                                                                                                      
+SA.QUANTITY_XLS , SA.AMOUNT_XLS , SA.CURRENCY_XLS , SA.AMOUNT_KRW_XLS ,                                                                                                
+SA.UNIT_PRICE_XLS , SA.UNIT_PRICE_KRW_XLS , SA.VALUATION_CLASS ,                                                                                                       
+SA.PURCHASE_PO , SA.SUPPLIER_CODE , SA.SUPPLIER_NAME , SA.ITEM_TYPE ,                                                                                                  
+SA.ITEM_TYPE_CODE , SA.PROCESS_GROUP , SA.MATERIAL_GROUP ,                                                                                                             
+SA.VALUATION_TYPE , SA.PROCESS_GROUP_ORG , SA.MATERIAL_GROUP_ORG ,                                                                                                     
+SA.CELL_TYPE , SA.CP_MODEL , SA.CP_PROCESS_GROUP , SA.CP_MATERIAL_GROUP                                                                                                
+, SA.FORECAST_INFO_CELL_MODEL , SA.ITEM_ID_BASE , SA.ITEM_ID_EX ,                                                                                                      
+SA.MDM_PROJECT_NICK_NAME , SA.EXTRA_SPEC , SA.ITEM_TYPE_DETAIL ,                                                                                                       
+SA.ITEM_TYPE_GR , SA.LEVEL_1_NAME , SA.LEVEL_2_NAME , SA.LEVEL_3_NAME ,                                                                                                
+SA.LEVEL_4_NAME , SA.CELL_GROUP_ASIS , SA.PACK_GROUP_ASIS , SA.FLOW_ID ,                                                                                               
+                                                                                                                                                                       
+Plan hash value: 456269280                                                                                                                                             
+                                                                                                                                                                       
+------------------------------------------------------------------------------------------------------------------------------                                         
+| Id  | Operation                                      | Name                            | E-Rows |  OMem |  1Mem | Used-Mem |                                         
+------------------------------------------------------------------------------------------------------------------------------                                         
+|   0 | SELECT STATEMENT                               |                                 |        |       |       |          |                                         
+|   1 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|   2 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|*  3 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|   4 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|   5 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|*  6 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|   7 |  TABLE ACCESS BY INDEX ROWID BATCHED           | GT_SCP0085_CF_BOM               |      1 |       |       |          |                                         
+|*  8 |   INDEX RANGE SCAN                             | IX_SCP0085_CF_BOM               |        |       |       |          |                                         
+|   9 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  10 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 11 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  12 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  13 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 14 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  15 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  16 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 17 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  18 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  19 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 20 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  21 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  22 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 23 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  24 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  25 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 26 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  27 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|* 28 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |      1 |       |       |          |                                         
+|* 29 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |      1 |       |       |          |                                         
+|  30 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|* 31 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |      1 |       |       |          |                                         
+|* 32 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |      1 |       |       |          |                                         
+|  33 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|* 34 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |      1 |       |       |          |                                         
+|* 35 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |      1 |       |       |          |                                         
+|  36 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  37 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|* 38 |    INDEX RANGE SCAN                            | IX_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|  39 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  40 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|* 41 |    INDEX RANGE SCAN                            | IX_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|* 42 |  COUNT STOPKEY                                 |                                 |        |       |       |          |                                         
+|* 43 |   TABLE ACCESS BY INDEX ROWID BATCHED          | SCM_ITEM_M                      |      1 |       |       |          |                                         
+|* 44 |    INDEX RANGE SCAN                            | PK_SCM_ITEM_M                   |      4 |       |       |          |                                         
+|  45 |  SORT ORDER BY                                 |                                 |    105K|    13M|  1378K|   11M (0)|                                         
+|* 46 |   FILTER                                       |                                 |        |       |       |          |                                         
+|* 47 |    HASH JOIN RIGHT OUTER                       |                                 |    105K|  1265K|  1265K| 1688K (0)|                                         
+|  48 |     VIEW                                       | VW_SSQ_1                        |     42 |       |       |          |                                         
+|  49 |      HASH GROUP BY                             |                                 |     42 |   683K|   683K| 1526K (0)|                                         
+|  50 |       TABLE ACCESS FULL                        | GT_SCP0085_SITE                 |     42 |       |       |          |                                         
+|* 51 |     HASH JOIN RIGHT OUTER                      |                                 |    100K|  1794K|  1595K| 2151K (0)|                                         
+|* 52 |      TABLE ACCESS FULL                         | SCP_MST_FINAL_ITEM              |  11931 |       |       |          |                                         
+|* 53 |      HASH JOIN RIGHT OUTER                     |                                 |    100K|  3871K|  1549K| 3829K (0)|                                         
+|  54 |       TABLE ACCESS FULL                        | SCP_MST_FINAL_ITEM              |  36812 |       |       |          |                                         
+|* 55 |       FILTER                                   |                                 |        |       |       |          |                                         
+|* 56 |        HASH JOIN RIGHT OUTER                   |                                 |    100K|  2059K|  1221K| 2090K (0)|                                         
+|  57 |         TABLE ACCESS FULL                      | GT_SCP0085_SI                   |  10589 |       |       |          |                                         
+|* 58 |         HASH JOIN RIGHT OUTER                  |                                 |    100K|  1115K|  1115K| 1387K (0)|                                         
+|* 59 |          TABLE ACCESS FULL                     | GT_SCP0085_CELL_CF              |   1692 |       |       |          |                                         
+|* 60 |          HASH JOIN RIGHT OUTER                 |                                 |    100K|  2920K|  2920K|  532K (0)|                                         
+|  61 |           VIEW                                 |                                 |  14195 |       |       |          |                                         
+|* 62 |            FILTER                              |                                 |        |       |       |          |                                         
+|* 63 |             TABLE ACCESS FULL                  | SCM_ITEM_M                      |  14195 |       |       |          |                                         
+|* 64 |           HASH JOIN OUTER                      |                                 |    100K|  8591K|  1979K|   13M (0)|                                         
+|* 65 |            HASH JOIN RIGHT OUTER               |                                 |    100K|  1385K|  1303K| 1550K (0)|                                         
+|* 66 |             TABLE ACCESS FULL                  | GT_SCP0085_ASSY_MAP             |   5927 |       |       |          |                                         
+|* 67 |             TABLE ACCESS BY INDEX ROWID BATCHED| SCP_ANL_MONTH_END_STOCK_R       |    100K|       |       |          |                                         
+|* 68 |              INDEX RANGE SCAN                  | IDX01_SCP_ANL_MONTH_END_STOCK_R |    133K|       |       |          |                                         
+|  69 |            TABLE ACCESS FULL                   | SCM_ITEM_M                      |    801K|       |       |          |                                         
+|* 70 |    COLLECTION ITERATOR PICKLER FETCH           | STRING_SPLIT                    |      1 |       |       |          |                                         
+------------------------------------------------------------------------------------------------------------------------------                                         
+                                                                                                                                                                       
+Predicate Information (identified by operation id):                                                                                                                    
+---------------------------------------------------                                                                                                                    
+                                                                                                                                                                       
+   3 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+   6 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+   8 - access("XB"."CHILD_ITEM_ID"=:B1 AND "XB"."PLANT_ID"=:B2 AND "XB"."MODEL_ID"=:B3)                                                                                
+  11 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  14 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  17 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  20 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  23 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  26 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  28 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  29 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                  
+  31 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  32 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                  
+  34 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  35 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=:B1)                                                                                                          
+  38 - access("XA"."DIVISION_ID"=:B1 AND "XA"."PLANT_ID"=:B2 AND "XA"."ITEM_ID_ASSY"=CASE  WHEN                                                                        
+              ((SUBSTR(:B3,(-2))='-A') OR (SUBSTR(:B4,(-2))='-B') OR (SUBSTR(:B5,(-2))='-C') OR (SUBSTR(:B6,(-2))='-D') OR                                             
+              (SUBSTR(:B7,(-2))='-E') OR (SUBSTR(:B8,(-2))='-F') OR (SUBSTR(:B9,(-2))='-G') OR (SUBSTR(:B10,(-2))='-H') OR                                             
+              (SUBSTR(:B11,(-2))='-I') OR (SUBSTR(:B12,(-2))='-J') OR (SUBSTR(:B13,(-2))='-K') OR (SUBSTR(:B14,(-2))='-R')) THEN                                       
+              SUBSTR(:B15,1,LENGTH(:B16)-3) WHEN ((SUBSTR(:B17,(-3))='-GG') OR (SUBSTR(:B18,(-3))='-GK')) THEN                                                         
+              SUBSTR(:B19,1,LENGTH(:B20)-4) END )                                                                                                                      
+  41 - access("XA"."DIVISION_ID"=:B1 AND "XA"."PLANT_ID"=:B2 AND "XA"."ITEM_ID_ASSY"=:B3)                                                                              
+  42 - filter(ROWNUM=1)                                                                                                                                                
+  43 - filter("XC"."APPLIED_MODEL">' ')                                                                                                                                
+  44 - access("XC"."ITEM_ID"=:B1)                                                                                                                                      
+  46 - filter((TRIM(:B3) IS NULL OR UPPER(:B3)='ALL' OR  IS NOT NULL))                                                                                                 
+  47 - access("ITEM_2"="A"."PLANT_ID")                                                                                                                                 
+  51 - access("DIVISION_ID"="A"."DIVISION_ID" AND "ITEM_ID"="E"."TARGET_CELL")                                                                                         
+  52 - filter("GROUP_CODE1" IS NOT NULL)                                                                                                                               
+  53 - access("C"."DIVISION_ID"="A"."DIVISION_ID" AND "C"."ITEM_ID"="A"."ITEM_ID")                                                                                     
+  55 - filter((TRIM(:B7) IS NULL OR UPPER(TRIM(:B7))='ALL' OR INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B7)),' *,                                                        
+              *',',',<not feasible>)                                                                                                                                   
+  56 - access("B"."ITEM_ID"="A"."ITEM_ID")                                                                                                                             
+  58 - access("E"."ITEM_ID"="A"."ITEM_ID")                                                                                                                             
+  59 - filter("E"."RANK_NO"=1)                                                                                                                                         
+  60 - access("F"."DIVISION_ID"="A"."DIVISION_ID" AND "F"."COMPANY_ID"="A"."COMPANY_ID" AND                                                                            
+              "F"."ITEM_ID"="A"."ITEM_ID")                                                                                                                             
+  62 - filter((TRIM(:B1) IS NULL OR UPPER(:B1)='ALL' OR INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B1)),' *, *',',',<not                                                  
+              feasible>)                                                                                                                                               
+  63 - filter(("DIVISION_ID"='81' AND ("FLOW_ID" LIKE '%A7000%' OR "FLOW_ID" LIKE '%A8000%' OR "FLOW_ID" LIKE                                                          
+              '%A5000%' OR "FLOW_ID" LIKE '%E2000%')))                                                                                                                 
+  64 - access("D"."COMPANY_ID"="A"."COMPANY_ID" AND "D"."DIVISION_ID"="A"."DIVISION_ID" AND                                                                            
+              "D"."ITEM_ID"="A"."ITEM_ID" AND SUBSTR("ITEM_ID",1,12)=SUBSTR("A"."ITEM_ID",1,12))                                                                       
+  65 - access("G"."DIVISION_ID"="A"."DIVISION_ID" AND "G"."PLANT_ID"="A"."PLANT_ID" AND                                                                                
+              "G"."ITEM_ID_ASSY"="A"."ITEM_ID")                                                                                                                        
+  66 - filter("G"."RANK_NO"=1)                                                                                                                                         
+  67 - filter(((TRIM(:B1) IS NULL OR UPPER(:B1)='ALL' OR (INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B1)),' *,                                                            
+              *',',',<not feasible>)                                                                                                                                   
+  68 - access("A"."YYYYMM"=:B5)                                                                                                                                        
+  70 - filter((TRIM(VALUE(KOKBF$)) IS NOT NULL AND (UPPER(:B1) LIKE '%'||UPPER(TRIM(VALUE(KOKBF$)))||'%' OR                                                            
+              UPPER(NVL(:B2,:B3)) LIKE '%'||UPPER(TRIM(VALUE(KOKBF$)))||'%')))                                                                                         
+                                                                                                                                                                       
+Note                                                                                                                                                                   
+-----                                                                                                                                                                  
+   - dynamic statistics used: dynamic sampling (level=2)                                                                                                               
+   - statistics feedback used for this statement                                                                                                                       
+   - Warning: basic plan statistics not available. These are only collected when:                                                                                      
+       * hint 'gather_plan_statistics' is used for the statement or                                                                                                    
+       * parameter 'statistics_level' is set to 'ALL', at session or system level                                                                                      
+                                                                                                                                                                       
+SQL_ID  3477jqv36v5u3, child number 4                                                                                                                                  
+-------------------------------------                                                                                                                                  
+SELECT SA.YYYYMM , SA.DIVISION_ID , SA.COMPANY_ID , SA.PLANT_ID ,                                                                                                      
+SA.PLANT_NAME , SA.ITEM_ID , SA.ITEM_DESCRIPTION , SA.ITEM_UOM ,                                                                                                       
+SA.STORAGE_LOCATION , SA.STORAGE_DESC , SA.UNRESTRICTED_QTY ,                                                                                                          
+SA.BLOCKED_STOCK , SA.IN_TRANSIT , SA.QUANTITY , SA.AMOUNT ,                                                                                                           
+SA.CURRENCY , SA.AMOUNT_KRW , SA.UNIT_PRICE , SA.UNIT_PRICE_KRW ,                                                                                                      
+SA.QUANTITY_XLS , SA.AMOUNT_XLS , SA.CURRENCY_XLS , SA.AMOUNT_KRW_XLS ,                                                                                                
+SA.UNIT_PRICE_XLS , SA.UNIT_PRICE_KRW_XLS , SA.VALUATION_CLASS ,                                                                                                       
+SA.PURCHASE_PO , SA.SUPPLIER_CODE , SA.SUPPLIER_NAME , SA.ITEM_TYPE ,                                                                                                  
+SA.ITEM_TYPE_CODE , SA.PROCESS_GROUP , SA.MATERIAL_GROUP ,                                                                                                             
+SA.VALUATION_TYPE , SA.PROCESS_GROUP_ORG , SA.MATERIAL_GROUP_ORG ,                                                                                                     
+SA.CELL_TYPE , SA.CP_MODEL , SA.CP_PROCESS_GROUP , SA.CP_MATERIAL_GROUP                                                                                                
+, SA.FORECAST_INFO_CELL_MODEL , SA.ITEM_ID_BASE , SA.ITEM_ID_EX ,                                                                                                      
+SA.MDM_PROJECT_NICK_NAME , SA.EXTRA_SPEC , SA.ITEM_TYPE_DETAIL ,                                                                                                       
+SA.ITEM_TYPE_GR , SA.LEVEL_1_NAME , SA.LEVEL_2_NAME , SA.LEVEL_3_NAME ,                                                                                                
+SA.LEVEL_4_NAME , SA.CELL_GROUP_ASIS , SA.PACK_GROUP_ASIS , SA.FLOW_ID ,                                                                                               
+                                                                                                                                                                       
+Plan hash value: 456269280                                                                                                                                             
+                                                                                                                                                                       
+------------------------------------------------------------------------------------------------------------------------------                                         
+| Id  | Operation                                      | Name                            | E-Rows |  OMem |  1Mem | Used-Mem |                                         
+------------------------------------------------------------------------------------------------------------------------------                                         
+|   0 | SELECT STATEMENT                               |                                 |        |       |       |          |                                         
+|   1 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|   2 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|*  3 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|   4 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|   5 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|*  6 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|   7 |  TABLE ACCESS BY INDEX ROWID BATCHED           | GT_SCP0085_CF_BOM               |      1 |       |       |          |                                         
+|*  8 |   INDEX RANGE SCAN                             | IX_SCP0085_CF_BOM               |        |       |       |          |                                         
+|   9 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  10 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 11 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  12 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  13 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 14 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  15 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  16 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 17 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  18 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  19 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 20 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  21 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  22 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 23 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  24 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  25 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 26 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  27 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|* 28 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |      1 |       |       |          |                                         
+|* 29 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |      1 |       |       |          |                                         
+|  30 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|* 31 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |      1 |       |       |          |                                         
+|* 32 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |      1 |       |       |          |                                         
+|  33 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|* 34 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |      1 |       |       |          |                                         
+|* 35 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |      1 |       |       |          |                                         
+|  36 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  37 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|* 38 |    INDEX RANGE SCAN                            | IX_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|  39 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  40 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|* 41 |    INDEX RANGE SCAN                            | IX_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|* 42 |  COUNT STOPKEY                                 |                                 |        |       |       |          |                                         
+|* 43 |   TABLE ACCESS BY INDEX ROWID BATCHED          | SCM_ITEM_M                      |      1 |       |       |          |                                         
+|* 44 |    INDEX RANGE SCAN                            | PK_SCM_ITEM_M                   |      4 |       |       |          |                                         
+|  45 |  SORT ORDER BY                                 |                                 |    105K|    82M|  3129K|   73M (0)|                                         
+|* 46 |   FILTER                                       |                                 |        |       |       |          |                                         
+|* 47 |    HASH JOIN RIGHT OUTER                       |                                 |    105K|  1265K|  1265K| 1372K (0)|                                         
+|  48 |     VIEW                                       | VW_SSQ_1                        |     42 |       |       |          |                                         
+|  49 |      HASH GROUP BY                             |                                 |     42 |   683K|   683K| 1548K (0)|                                         
+|  50 |       TABLE ACCESS FULL                        | GT_SCP0085_SITE                 |     42 |       |       |          |                                         
+|* 51 |     HASH JOIN RIGHT OUTER                      |                                 |    100K|  1794K|  1595K| 2201K (0)|                                         
+|* 52 |      TABLE ACCESS FULL                         | SCP_MST_FINAL_ITEM              |  11931 |       |       |          |                                         
+|* 53 |      HASH JOIN RIGHT OUTER                     |                                 |    100K|  3871K|  1549K| 3827K (0)|                                         
+|  54 |       TABLE ACCESS FULL                        | SCP_MST_FINAL_ITEM              |  36812 |       |       |          |                                         
+|* 55 |       FILTER                                   |                                 |        |       |       |          |                                         
+|* 56 |        HASH JOIN RIGHT OUTER                   |                                 |    100K|  2059K|  1221K|   10M (0)|                                         
+|  57 |         TABLE ACCESS FULL                      | GT_SCP0085_SI                   |   9810 |       |       |          |                                         
+|* 58 |         HASH JOIN RIGHT OUTER                  |                                 |    100K|  1106K|  1106K| 1846K (0)|                                         
+|* 59 |          TABLE ACCESS FULL                     | GT_SCP0085_CELL_CF              |   1692 |       |       |          |                                         
+|* 60 |          HASH JOIN RIGHT OUTER                 |                                 |    100K|  1993K|  1595K| 2218K (0)|                                         
+|  61 |           VIEW                                 |                                 |   6057 |       |       |          |                                         
+|* 62 |            FILTER                              |                                 |        |       |       |          |                                         
+|* 63 |             TABLE ACCESS FULL                  | SCM_ITEM_M                      |   6057 |       |       |          |                                         
+|* 64 |           HASH JOIN OUTER                      |                                 |    100K|    49M|  3955K|   91M (0)|                                         
+|* 65 |            HASH JOIN RIGHT OUTER               |                                 |    100K|  1385K|  1303K| 2247K (0)|                                         
+|* 66 |             TABLE ACCESS FULL                  | GT_SCP0085_ASSY_MAP             |   5822 |       |       |          |                                         
+|* 67 |             TABLE ACCESS BY INDEX ROWID BATCHED| SCP_ANL_MONTH_END_STOCK_R       |    100K|       |       |          |                                         
+|* 68 |              INDEX RANGE SCAN                  | IDX01_SCP_ANL_MONTH_END_STOCK_R |    133K|       |       |          |                                         
+|  69 |            TABLE ACCESS FULL                   | SCM_ITEM_M                      |    801K|       |       |          |                                         
+|* 70 |    COLLECTION ITERATOR PICKLER FETCH           | STRING_SPLIT                    |      1 |       |       |          |                                         
+------------------------------------------------------------------------------------------------------------------------------                                         
+                                                                                                                                                                       
+Predicate Information (identified by operation id):                                                                                                                    
+---------------------------------------------------                                                                                                                    
+                                                                                                                                                                       
+   3 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+   6 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+   8 - access("XB"."CHILD_ITEM_ID"=:B1 AND "XB"."PLANT_ID"=:B2 AND "XB"."MODEL_ID"=:B3)                                                                                
+  11 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  14 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  17 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  20 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  23 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  26 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  28 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  29 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                  
+  31 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  32 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                  
+  34 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  35 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=:B1)                                                                                                          
+  38 - access("XA"."DIVISION_ID"=:B1 AND "XA"."PLANT_ID"=:B2 AND "XA"."ITEM_ID_ASSY"=CASE  WHEN                                                                        
+              ((SUBSTR(:B3,(-2))='-A') OR (SUBSTR(:B4,(-2))='-B') OR (SUBSTR(:B5,(-2))='-C') OR (SUBSTR(:B6,(-2))='-D') OR                                             
+              (SUBSTR(:B7,(-2))='-E') OR (SUBSTR(:B8,(-2))='-F') OR (SUBSTR(:B9,(-2))='-G') OR (SUBSTR(:B10,(-2))='-H') OR                                             
+              (SUBSTR(:B11,(-2))='-I') OR (SUBSTR(:B12,(-2))='-J') OR (SUBSTR(:B13,(-2))='-K') OR (SUBSTR(:B14,(-2))='-R')) THEN                                       
+              SUBSTR(:B15,1,LENGTH(:B16)-3) WHEN ((SUBSTR(:B17,(-3))='-GG') OR (SUBSTR(:B18,(-3))='-GK')) THEN                                                         
+              SUBSTR(:B19,1,LENGTH(:B20)-4) END )                                                                                                                      
+  41 - access("XA"."DIVISION_ID"=:B1 AND "XA"."PLANT_ID"=:B2 AND "XA"."ITEM_ID_ASSY"=:B3)                                                                              
+  42 - filter(ROWNUM=1)                                                                                                                                                
+  43 - filter("XC"."APPLIED_MODEL">' ')                                                                                                                                
+  44 - access("XC"."ITEM_ID"=:B1)                                                                                                                                      
+  46 - filter((TRIM(:B3) IS NULL OR UPPER(:B3)='ALL' OR  IS NOT NULL))                                                                                                 
+  47 - access("ITEM_2"="A"."PLANT_ID")                                                                                                                                 
+  51 - access("DIVISION_ID"="A"."DIVISION_ID" AND "ITEM_ID"="E"."TARGET_CELL")                                                                                         
+  52 - filter("GROUP_CODE1" IS NOT NULL)                                                                                                                               
+  53 - access("C"."DIVISION_ID"="A"."DIVISION_ID" AND "C"."ITEM_ID"="A"."ITEM_ID")                                                                                     
+  55 - filter((TRIM(:B7) IS NULL OR UPPER(TRIM(:B7))='ALL' OR INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B7)),' *,                                                        
+              *',',',<not feasible>)                                                                                                                                   
+  56 - access("B"."ITEM_ID"="A"."ITEM_ID")                                                                                                                             
+  58 - access("E"."ITEM_ID"="A"."ITEM_ID")                                                                                                                             
+  59 - filter("E"."RANK_NO"=1)                                                                                                                                         
+  60 - access("F"."DIVISION_ID"="A"."DIVISION_ID" AND "F"."COMPANY_ID"="A"."COMPANY_ID" AND                                                                            
+              "F"."ITEM_ID"="A"."ITEM_ID")                                                                                                                             
+  62 - filter((TRIM(:B1) IS NULL OR UPPER(:B1)='ALL' OR INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B1)),' *, *',',',<not                                                  
+              feasible>)                                                                                                                                               
+  63 - filter(("DIVISION_ID"='81' AND ("FLOW_ID" LIKE '%A7000%' OR "FLOW_ID" LIKE '%A8000%' OR "FLOW_ID" LIKE                                                          
+              '%A5000%' OR "FLOW_ID" LIKE '%E2000%')))                                                                                                                 
+  64 - access("D"."COMPANY_ID"="A"."COMPANY_ID" AND "D"."DIVISION_ID"="A"."DIVISION_ID" AND                                                                            
+              "D"."ITEM_ID"="A"."ITEM_ID" AND SUBSTR("ITEM_ID",1,12)=SUBSTR("A"."ITEM_ID",1,12))                                                                       
+  65 - access("G"."DIVISION_ID"="A"."DIVISION_ID" AND "G"."PLANT_ID"="A"."PLANT_ID" AND                                                                                
+              "G"."ITEM_ID_ASSY"="A"."ITEM_ID")                                                                                                                        
+  66 - filter("G"."RANK_NO"=1)                                                                                                                                         
+  67 - filter(((TRIM(:B1) IS NULL OR UPPER(:B1)='ALL' OR (INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B1)),' *,                                                            
+              *',',',<not feasible>)                                                                                                                                   
+  68 - access("A"."YYYYMM"=:B5)                                                                                                                                        
+  70 - filter((TRIM(VALUE(KOKBF$)) IS NOT NULL AND (UPPER(:B1) LIKE '%'||UPPER(TRIM(VALUE(KOKBF$)))||'%' OR                                                            
+              UPPER(NVL(:B2,:B3)) LIKE '%'||UPPER(TRIM(VALUE(KOKBF$)))||'%')))                                                                                         
+                                                                                                                                                                       
+Note                                                                                                                                                                   
+-----                                                                                                                                                                  
+   - dynamic statistics used: dynamic sampling (level=2)                                                                                                               
+   - Warning: basic plan statistics not available. These are only collected when:                                                                                      
+       * hint 'gather_plan_statistics' is used for the statement or                                                                                                    
+       * parameter 'statistics_level' is set to 'ALL', at session or system level                                                                                      
+                                                                                                                                                                       
+SQL_ID  3477jqv36v5u3, child number 5                                                                                                                                  
+-------------------------------------                                                                                                                                  
+SELECT SA.YYYYMM , SA.DIVISION_ID , SA.COMPANY_ID , SA.PLANT_ID ,                                                                                                      
+SA.PLANT_NAME , SA.ITEM_ID , SA.ITEM_DESCRIPTION , SA.ITEM_UOM ,                                                                                                       
+SA.STORAGE_LOCATION , SA.STORAGE_DESC , SA.UNRESTRICTED_QTY ,                                                                                                          
+SA.BLOCKED_STOCK , SA.IN_TRANSIT , SA.QUANTITY , SA.AMOUNT ,                                                                                                           
+SA.CURRENCY , SA.AMOUNT_KRW , SA.UNIT_PRICE , SA.UNIT_PRICE_KRW ,                                                                                                      
+SA.QUANTITY_XLS , SA.AMOUNT_XLS , SA.CURRENCY_XLS , SA.AMOUNT_KRW_XLS ,                                                                                                
+SA.UNIT_PRICE_XLS , SA.UNIT_PRICE_KRW_XLS , SA.VALUATION_CLASS ,                                                                                                       
+SA.PURCHASE_PO , SA.SUPPLIER_CODE , SA.SUPPLIER_NAME , SA.ITEM_TYPE ,                                                                                                  
+SA.ITEM_TYPE_CODE , SA.PROCESS_GROUP , SA.MATERIAL_GROUP ,                                                                                                             
+SA.VALUATION_TYPE , SA.PROCESS_GROUP_ORG , SA.MATERIAL_GROUP_ORG ,                                                                                                     
+SA.CELL_TYPE , SA.CP_MODEL , SA.CP_PROCESS_GROUP , SA.CP_MATERIAL_GROUP                                                                                                
+, SA.FORECAST_INFO_CELL_MODEL , SA.ITEM_ID_BASE , SA.ITEM_ID_EX ,                                                                                                      
+SA.MDM_PROJECT_NICK_NAME , SA.EXTRA_SPEC , SA.ITEM_TYPE_DETAIL ,                                                                                                       
+SA.ITEM_TYPE_GR , SA.LEVEL_1_NAME , SA.LEVEL_2_NAME , SA.LEVEL_3_NAME ,                                                                                                
+SA.LEVEL_4_NAME , SA.CELL_GROUP_ASIS , SA.PACK_GROUP_ASIS , SA.FLOW_ID ,                                                                                               
+                                                                                                                                                                       
+Plan hash value: 456269280                                                                                                                                             
+                                                                                                                                                                       
+------------------------------------------------------------------------------------------------------------------------------                                         
+| Id  | Operation                                      | Name                            | E-Rows |  OMem |  1Mem | Used-Mem |                                         
+------------------------------------------------------------------------------------------------------------------------------                                         
+|   0 | SELECT STATEMENT                               |                                 |        |       |       |          |                                         
+|   1 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|   2 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|*  3 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|   4 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|   5 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|*  6 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|   7 |  TABLE ACCESS BY INDEX ROWID BATCHED           | GT_SCP0085_CF_BOM               |      1 |       |       |          |                                         
+|*  8 |   INDEX RANGE SCAN                             | IX_SCP0085_CF_BOM               |        |       |       |          |                                         
+|   9 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  10 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 11 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  12 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  13 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 14 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  15 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  16 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 17 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  18 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  19 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 20 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  21 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  22 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 23 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  24 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  25 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |     17 |       |       |          |                                         
+|* 26 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      7 |       |       |          |                                         
+|  27 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|* 28 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |      1 |       |       |          |                                         
+|* 29 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |      1 |       |       |          |                                         
+|  30 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|* 31 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |      1 |       |       |          |                                         
+|* 32 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |      1 |       |       |          |                                         
+|  33 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|* 34 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |      1 |       |       |          |                                         
+|* 35 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |      1 |       |       |          |                                         
+|  36 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  37 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|* 38 |    INDEX RANGE SCAN                            | IX_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|  39 |  SORT AGGREGATE                                |                                 |      1 |       |       |          |                                         
+|  40 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|* 41 |    INDEX RANGE SCAN                            | IX_SCP0085_ASSY_MAP             |      1 |       |       |          |                                         
+|* 42 |  COUNT STOPKEY                                 |                                 |        |       |       |          |                                         
+|* 43 |   TABLE ACCESS BY INDEX ROWID BATCHED          | SCM_ITEM_M                      |      1 |       |       |          |                                         
+|* 44 |    INDEX RANGE SCAN                            | PK_SCM_ITEM_M                   |      4 |       |       |          |                                         
+|  45 |  SORT ORDER BY                                 |                                 |    105K|    82M|  3125K|   73M (0)|                                         
+|* 46 |   FILTER                                       |                                 |        |       |       |          |                                         
+|* 47 |    HASH JOIN RIGHT OUTER                       |                                 |    105K|  1265K|  1265K| 1710K (0)|                                         
+|  48 |     VIEW                                       | VW_SSQ_1                        |     42 |       |       |          |                                         
+|  49 |      HASH GROUP BY                             |                                 |     42 |   683K|   683K| 1499K (0)|                                         
+|  50 |       TABLE ACCESS FULL                        | GT_SCP0085_SITE                 |     42 |       |       |          |                                         
+|* 51 |     HASH JOIN RIGHT OUTER                      |                                 |    100K|  1794K|  1595K| 2153K (0)|                                         
+|* 52 |      TABLE ACCESS FULL                         | SCP_MST_FINAL_ITEM              |  11931 |       |       |          |                                         
+|* 53 |      HASH JOIN RIGHT OUTER                     |                                 |    100K|  3871K|  1549K| 3829K (0)|                                         
+|  54 |       TABLE ACCESS FULL                        | SCP_MST_FINAL_ITEM              |  36812 |       |       |          |                                         
+|* 55 |       FILTER                                   |                                 |        |       |       |          |                                         
+|* 56 |        HASH JOIN RIGHT OUTER                   |                                 |    100K|  2059K|  1221K| 2089K (0)|                                         
+|  57 |         TABLE ACCESS FULL                      | GT_SCP0085_SI                   |   9810 |       |       |          |                                         
+|* 58 |         HASH JOIN RIGHT OUTER                  |                                 |    100K|  1115K|  1115K| 1410K (0)|                                         
+|* 59 |          TABLE ACCESS FULL                     | GT_SCP0085_CELL_CF              |   1692 |       |       |          |                                         
+|* 60 |          HASH JOIN RIGHT OUTER                 |                                 |    100K|  1993K|  1595K| 2219K (0)|                                         
+|  61 |           VIEW                                 |                                 |  14195 |       |       |          |                                         
+|* 62 |            FILTER                              |                                 |        |       |       |          |                                         
+|* 63 |             TABLE ACCESS FULL                  | SCM_ITEM_M                      |  14195 |       |       |          |                                         
+|* 64 |           HASH JOIN OUTER                      |                                 |    100K|    49M|  3956K|   57M (0)|                                         
+|* 65 |            HASH JOIN RIGHT OUTER               |                                 |    100K|  1385K|  1303K| 1534K (0)|                                         
+|* 66 |             TABLE ACCESS FULL                  | GT_SCP0085_ASSY_MAP             |   5822 |       |       |          |                                         
+|* 67 |             TABLE ACCESS BY INDEX ROWID BATCHED| SCP_ANL_MONTH_END_STOCK_R       |    100K|       |       |          |                                         
+|* 68 |              INDEX RANGE SCAN                  | IDX01_SCP_ANL_MONTH_END_STOCK_R |    133K|       |       |          |                                         
+|  69 |            TABLE ACCESS FULL                   | SCM_ITEM_M                      |    801K|       |       |          |                                         
+|* 70 |    COLLECTION ITERATOR PICKLER FETCH           | STRING_SPLIT                    |      1 |       |       |          |                                         
+------------------------------------------------------------------------------------------------------------------------------                                         
+                                                                                                                                                                       
+Predicate Information (identified by operation id):                                                                                                                    
+---------------------------------------------------                                                                                                                    
+                                                                                                                                                                       
+   3 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+   6 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+   8 - access("XB"."CHILD_ITEM_ID"=:B1 AND "XB"."PLANT_ID"=:B2 AND "XB"."MODEL_ID"=:B3)                                                                                
+  11 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  14 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  17 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  20 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  23 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  26 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  28 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  29 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                  
+  31 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  32 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                  
+  34 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  35 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=:B1)                                                                                                          
+  38 - access("XA"."DIVISION_ID"=:B1 AND "XA"."PLANT_ID"=:B2 AND "XA"."ITEM_ID_ASSY"=CASE  WHEN                                                                        
+              ((SUBSTR(:B3,(-2))='-A') OR (SUBSTR(:B4,(-2))='-B') OR (SUBSTR(:B5,(-2))='-C') OR (SUBSTR(:B6,(-2))='-D') OR                                             
+              (SUBSTR(:B7,(-2))='-E') OR (SUBSTR(:B8,(-2))='-F') OR (SUBSTR(:B9,(-2))='-G') OR (SUBSTR(:B10,(-2))='-H') OR                                             
+              (SUBSTR(:B11,(-2))='-I') OR (SUBSTR(:B12,(-2))='-J') OR (SUBSTR(:B13,(-2))='-K') OR (SUBSTR(:B14,(-2))='-R')) THEN                                       
+              SUBSTR(:B15,1,LENGTH(:B16)-3) WHEN ((SUBSTR(:B17,(-3))='-GG') OR (SUBSTR(:B18,(-3))='-GK')) THEN                                                         
+              SUBSTR(:B19,1,LENGTH(:B20)-4) END )                                                                                                                      
+  41 - access("XA"."DIVISION_ID"=:B1 AND "XA"."PLANT_ID"=:B2 AND "XA"."ITEM_ID_ASSY"=:B3)                                                                              
+  42 - filter(ROWNUM=1)                                                                                                                                                
+  43 - filter("XC"."APPLIED_MODEL">' ')                                                                                                                                
+  44 - access("XC"."ITEM_ID"=:B1)                                                                                                                                      
+  46 - filter((TRIM(:B3) IS NULL OR UPPER(:B3)='ALL' OR  IS NOT NULL))                                                                                                 
+  47 - access("ITEM_2"="A"."PLANT_ID")                                                                                                                                 
+  51 - access("DIVISION_ID"="A"."DIVISION_ID" AND "ITEM_ID"="E"."TARGET_CELL")                                                                                         
+  52 - filter("GROUP_CODE1" IS NOT NULL)                                                                                                                               
+  53 - access("C"."DIVISION_ID"="A"."DIVISION_ID" AND "C"."ITEM_ID"="A"."ITEM_ID")                                                                                     
+  55 - filter((TRIM(:B7) IS NULL OR UPPER(TRIM(:B7))='ALL' OR INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B7)),' *,                                                        
+              *',',',<not feasible>)                                                                                                                                   
+  56 - access("B"."ITEM_ID"="A"."ITEM_ID")                                                                                                                             
+  58 - access("E"."ITEM_ID"="A"."ITEM_ID")                                                                                                                             
+  59 - filter("E"."RANK_NO"=1)                                                                                                                                         
+  60 - access("F"."DIVISION_ID"="A"."DIVISION_ID" AND "F"."COMPANY_ID"="A"."COMPANY_ID" AND                                                                            
+              "F"."ITEM_ID"="A"."ITEM_ID")                                                                                                                             
+  62 - filter((TRIM(:B1) IS NULL OR UPPER(:B1)='ALL' OR INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B1)),' *, *',',',<not                                                  
+              feasible>)                                                                                                                                               
+  63 - filter(("DIVISION_ID"='81' AND ("FLOW_ID" LIKE '%A7000%' OR "FLOW_ID" LIKE '%A8000%' OR "FLOW_ID" LIKE                                                          
+              '%A5000%' OR "FLOW_ID" LIKE '%E2000%')))                                                                                                                 
+  64 - access("D"."COMPANY_ID"="A"."COMPANY_ID" AND "D"."DIVISION_ID"="A"."DIVISION_ID" AND                                                                            
+              "D"."ITEM_ID"="A"."ITEM_ID" AND SUBSTR("ITEM_ID",1,12)=SUBSTR("A"."ITEM_ID",1,12))                                                                       
+  65 - access("G"."DIVISION_ID"="A"."DIVISION_ID" AND "G"."PLANT_ID"="A"."PLANT_ID" AND                                                                                
+              "G"."ITEM_ID_ASSY"="A"."ITEM_ID")                                                                                                                        
+  66 - filter("G"."RANK_NO"=1)                                                                                                                                         
+  67 - filter(((TRIM(:B1) IS NULL OR UPPER(:B1)='ALL' OR (INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B1)),' *,                                                            
+              *',',',<not feasible>)                                                                                                                                   
+  68 - access("A"."YYYYMM"=:B5)                                                                                                                                        
+  70 - filter((TRIM(VALUE(KOKBF$)) IS NOT NULL AND (UPPER(:B1) LIKE '%'||UPPER(TRIM(VALUE(KOKBF$)))||'%' OR                                                            
+              UPPER(NVL(:B2,:B3)) LIKE '%'||UPPER(TRIM(VALUE(KOKBF$)))||'%')))                                                                                         
+                                                                                                                                                                       
+Note                                                                                                                                                                   
+-----                                                                                                                                                                  
+   - dynamic statistics used: dynamic sampling (level=2)                                                                                                               
+   - statistics feedback used for this statement                                                                                                                       
+   - Warning: basic plan statistics not available. These are only collected when:                                                                                      
+       * hint 'gather_plan_statistics' is used for the statement or                                                                                                    
+       * parameter 'statistics_level' is set to 'ALL', at session or system level                                                                                      
+                                                                                                                                                                       
+SQL_ID  3477jqv36v5u3, child number 6                                                                                                                                  
+-------------------------------------                                                                                                                                  
+SELECT SA.YYYYMM , SA.DIVISION_ID , SA.COMPANY_ID , SA.PLANT_ID ,                                                                                                      
+SA.PLANT_NAME , SA.ITEM_ID , SA.ITEM_DESCRIPTION , SA.ITEM_UOM ,                                                                                                       
+SA.STORAGE_LOCATION , SA.STORAGE_DESC , SA.UNRESTRICTED_QTY ,                                                                                                          
+SA.BLOCKED_STOCK , SA.IN_TRANSIT , SA.QUANTITY , SA.AMOUNT ,                                                                                                           
+SA.CURRENCY , SA.AMOUNT_KRW , SA.UNIT_PRICE , SA.UNIT_PRICE_KRW ,                                                                                                      
+SA.QUANTITY_XLS , SA.AMOUNT_XLS , SA.CURRENCY_XLS , SA.AMOUNT_KRW_XLS ,                                                                                                
+SA.UNIT_PRICE_XLS , SA.UNIT_PRICE_KRW_XLS , SA.VALUATION_CLASS ,                                                                                                       
+SA.PURCHASE_PO , SA.SUPPLIER_CODE , SA.SUPPLIER_NAME , SA.ITEM_TYPE ,                                                                                                  
+SA.ITEM_TYPE_CODE , SA.PROCESS_GROUP , SA.MATERIAL_GROUP ,                                                                                                             
+SA.VALUATION_TYPE , SA.PROCESS_GROUP_ORG , SA.MATERIAL_GROUP_ORG ,                                                                                                     
+SA.CELL_TYPE , SA.CP_MODEL , SA.CP_PROCESS_GROUP , SA.CP_MATERIAL_GROUP                                                                                                
+, SA.FORECAST_INFO_CELL_MODEL , SA.ITEM_ID_BASE , SA.ITEM_ID_EX ,                                                                                                      
+SA.MDM_PROJECT_NICK_NAME , SA.EXTRA_SPEC , SA.ITEM_TYPE_DETAIL ,                                                                                                       
+SA.ITEM_TYPE_GR , SA.LEVEL_1_NAME , SA.LEVEL_2_NAME , SA.LEVEL_3_NAME ,                                                                                                
+SA.LEVEL_4_NAME , SA.CELL_GROUP_ASIS , SA.PACK_GROUP_ASIS , SA.FLOW_ID ,                                                                                               
+                                                                                                                                                                       
+Plan hash value: 456269280                                                                                                                                             
+                                                                                                                                                                       
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                                      | Name                            | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                               |                                 |      1 |        |    132K|00:00:02.68 |   75662 |       |       |          |
+|   1 |  SORT AGGREGATE                                |                                 |      2 |      1 |      2 |00:00:00.01 |       7 |       |       |          |
+|   2 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |      2 |     17 |      2 |00:00:00.01 |       7 |       |       |          |
+|*  3 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      2 |      7 |      2 |00:00:00.01 |       5 |       |       |          |
+|   4 |  SORT AGGREGATE                                |                                 |      2 |      1 |      2 |00:00:00.01 |       5 |       |       |          |
+|   5 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |      2 |     17 |      0 |00:00:00.01 |       5 |       |       |          |
+|*  6 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      2 |      7 |      0 |00:00:00.01 |       5 |       |       |          |
+|   7 |  TABLE ACCESS BY INDEX ROWID BATCHED           | GT_SCP0085_CF_BOM               |    110K|      1 |     17 |00:00:00.12 |      74 |       |       |          |
+|*  8 |   INDEX RANGE SCAN                             | IX_SCP0085_CF_BOM               |    110K|        |     17 |00:00:00.06 |      73 |       |       |          |
+|   9 |  SORT AGGREGATE                                |                                 |      2 |      1 |      2 |00:00:00.01 |       6 |       |       |          |
+|  10 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |      2 |     17 |      2 |00:00:00.01 |       6 |       |       |          |
+|* 11 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      2 |      7 |      2 |00:00:00.01 |       4 |       |       |          |
+|  12 |  SORT AGGREGATE                                |                                 |      2 |      1 |      2 |00:00:00.01 |       4 |       |       |          |
+|  13 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |      2 |     17 |      0 |00:00:00.01 |       4 |       |       |          |
+|* 14 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      2 |      7 |      0 |00:00:00.01 |       4 |       |       |          |
+|  15 |  SORT AGGREGATE                                |                                 |      2 |      1 |      2 |00:00:00.01 |       6 |       |       |          |
+|  16 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |      2 |     17 |      2 |00:00:00.01 |       6 |       |       |          |
+|* 17 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      2 |      7 |      2 |00:00:00.01 |       4 |       |       |          |
+|  18 |  SORT AGGREGATE                                |                                 |      2 |      1 |      2 |00:00:00.01 |       4 |       |       |          |
+|  19 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |      2 |     17 |      0 |00:00:00.01 |       4 |       |       |          |
+|* 20 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      2 |      7 |      0 |00:00:00.01 |       4 |       |       |          |
+|  21 |  SORT AGGREGATE                                |                                 |      2 |      1 |      2 |00:00:00.01 |       6 |       |       |          |
+|  22 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |      2 |     17 |      2 |00:00:00.01 |       6 |       |       |          |
+|* 23 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      2 |      7 |      2 |00:00:00.01 |       4 |       |       |          |
+|  24 |  SORT AGGREGATE                                |                                 |      2 |      1 |      2 |00:00:00.01 |       4 |       |       |          |
+|  25 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_CELL_CF              |      2 |     17 |      0 |00:00:00.01 |       4 |       |       |          |
+|* 26 |    INDEX RANGE SCAN                            | IX_SCP0085_CELL_CF              |      2 |      7 |      0 |00:00:00.01 |       4 |       |       |          |
+|  27 |  SORT AGGREGATE                                |                                 |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 28 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 29 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|  30 |  SORT AGGREGATE                                |                                 |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 31 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 32 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|  33 |  SORT AGGREGATE                                |                                 |    152 |      1 |    152 |00:00:00.01 |     263 |       |       |          |
+|* 34 |   TABLE ACCESS BY INDEX ROWID                  | SCP_MST_FINAL_ITEM              |    152 |      1 |      3 |00:00:00.01 |     263 |       |       |          |
+|* 35 |    INDEX UNIQUE SCAN                           | PK_SCP_MST_FINAL_ITEM           |    152 |      1 |    150 |00:00:00.01 |     156 |       |       |          |
+|  36 |  SORT AGGREGATE                                |                                 |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|  37 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_ASSY_MAP             |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 38 |    INDEX RANGE SCAN                            | IX_SCP0085_ASSY_MAP             |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|  39 |  SORT AGGREGATE                                |                                 |    318 |      1 |    318 |00:00:00.01 |     320 |       |       |          |
+|  40 |   TABLE ACCESS BY INDEX ROWID BATCHED          | GT_SCP0085_ASSY_MAP             |    318 |      1 |    152 |00:00:00.01 |     320 |       |       |          |
+|* 41 |    INDEX RANGE SCAN                            | IX_SCP0085_ASSY_MAP             |    318 |      1 |    152 |00:00:00.01 |     229 |       |       |          |
+|* 42 |  COUNT STOPKEY                                 |                                 |    736 |        |    713 |00:00:00.01 |    2946 |       |       |          |
+|* 43 |   TABLE ACCESS BY INDEX ROWID BATCHED          | SCM_ITEM_M                      |    736 |      1 |    713 |00:00:00.01 |    2946 |       |       |          |
+|* 44 |    INDEX RANGE SCAN                            | PK_SCM_ITEM_M                   |    736 |      4 |    904 |00:00:00.01 |    2194 |       |       |          |
+|  45 |  SORT ORDER BY                                 |                                 |      1 |    105K|    132K|00:00:02.68 |   75662 |    82M|  3129K|   73M (0)|
+|* 46 |   FILTER                                       |                                 |      1 |        |    132K|00:00:01.15 |   72017 |       |       |          |
+|* 47 |    HASH JOIN RIGHT OUTER                       |                                 |      1 |    105K|    132K|00:00:01.14 |   72017 |  1265K|  1265K| 1391K (0)|
+|  48 |     VIEW                                       | VW_SSQ_1                        |      1 |     42 |     42 |00:00:00.01 |       3 |       |       |          |
+|  49 |      HASH GROUP BY                             |                                 |      1 |     42 |     42 |00:00:00.01 |       3 |   683K|   683K| 1489K (0)|
+|  50 |       TABLE ACCESS FULL                        | GT_SCP0085_SITE                 |      1 |     42 |     42 |00:00:00.01 |       3 |       |       |          |
+|* 51 |     HASH JOIN RIGHT OUTER                      |                                 |      1 |    100K|    132K|00:00:01.10 |   72014 |  1794K|  1595K| 2160K (0)|
+|* 52 |      TABLE ACCESS FULL                         | SCP_MST_FINAL_ITEM              |      1 |  11931 |  11931 |00:00:00.01 |    1014 |       |       |          |
+|* 53 |      HASH JOIN RIGHT OUTER                     |                                 |      1 |    100K|    132K|00:00:01.06 |   71000 |  3871K|  1549K| 3827K (0)|
+|  54 |       TABLE ACCESS FULL                        | SCP_MST_FINAL_ITEM              |      1 |  36812 |  36812 |00:00:00.01 |    1014 |       |       |          |
+|* 55 |       FILTER                                   |                                 |      1 |        |    132K|00:00:01.01 |   69986 |       |       |          |
+|* 56 |        HASH JOIN RIGHT OUTER                   |                                 |      1 |    100K|    132K|00:00:00.99 |   69986 |  2059K|  1221K|   12M (0)|
+|  57 |         TABLE ACCESS FULL                      | GT_SCP0085_SI                   |      1 |  10371 |  10406 |00:00:00.01 |     122 |       |       |          |
+|* 58 |         HASH JOIN RIGHT OUTER                  |                                 |      1 |    100K|    132K|00:00:00.95 |   69864 |  1106K|  1106K| 1789K (0)|
+|* 59 |          TABLE ACCESS FULL                     | GT_SCP0085_CELL_CF              |      1 |   1692 |   1692 |00:00:00.01 |      17 |       |       |          |
+|* 60 |          HASH JOIN RIGHT OUTER                 |                                 |      1 |    100K|    132K|00:00:00.91 |   69847 |  1993K|  1595K| 2218K (0)|
+|  61 |           VIEW                                 |                                 |      1 |   6057 |  14195 |00:00:00.09 |   31547 |       |       |          |
+|* 62 |            FILTER                              |                                 |      1 |        |  14195 |00:00:00.09 |   31547 |       |       |          |
+|* 63 |             TABLE ACCESS FULL                  | SCM_ITEM_M                      |      1 |   6057 |  14195 |00:00:00.09 |   31547 |       |       |          |
+|* 64 |           HASH JOIN OUTER                      |                                 |      1 |    100K|    132K|00:00:00.77 |   38300 |    49M|  3955K|   91M (0)|
+|* 65 |            HASH JOIN RIGHT OUTER               |                                 |      1 |    100K|    132K|00:00:00.15 |    6753 |  1385K|  1303K| 2247K (0)|
+|* 66 |             TABLE ACCESS FULL                  | GT_SCP0085_ASSY_MAP             |      1 |   5750 |   5968 |00:00:00.01 |      67 |       |       |          |
+|* 67 |             TABLE ACCESS BY INDEX ROWID BATCHED| SCP_ANL_MONTH_END_STOCK_R       |      1 |    100K|    132K|00:00:00.11 |    6686 |       |       |          |
+|* 68 |              INDEX RANGE SCAN                  | IDX01_SCP_ANL_MONTH_END_STOCK_R |      1 |    133K|    133K|00:00:00.01 |     338 |       |       |          |
+|  69 |            TABLE ACCESS FULL                   | SCM_ITEM_M                      |      1 |    801K|    801K|00:00:00.17 |   31547 |       |       |          |
+|* 70 |    COLLECTION ITERATOR PICKLER FETCH           | STRING_SPLIT                    |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                                                                                                                                                                       
+Predicate Information (identified by operation id):                                                                                                                    
+---------------------------------------------------                                                                                                                    
+                                                                                                                                                                       
+   3 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+   6 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+   8 - access("XB"."CHILD_ITEM_ID"=:B1 AND "XB"."PLANT_ID"=:B2 AND "XB"."MODEL_ID"=:B3)                                                                                
+  11 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  14 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  17 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  20 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  23 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                                              
+  26 - access("XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                                              
+  28 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  29 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-2))                                                                                  
+  31 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  32 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=SUBSTR(:B1,1,LENGTH(:B2)-3))                                                                                  
+  34 - filter(("XA"."GROUP_CODE3" IS NOT NULL AND INTERNAL_FUNCTION("XA"."OPERATION_GROUP")))                                                                          
+  35 - access("XA"."DIVISION_ID"='40' AND "XA"."ITEM_ID"=:B1)                                                                                                          
+  38 - access("XA"."DIVISION_ID"=:B1 AND "XA"."PLANT_ID"=:B2 AND "XA"."ITEM_ID_ASSY"=CASE  WHEN ((SUBSTR(:B3,(-2))='-A') OR (SUBSTR(:B4,(-2))='-B') OR                 
+              (SUBSTR(:B5,(-2))='-C') OR (SUBSTR(:B6,(-2))='-D') OR (SUBSTR(:B7,(-2))='-E') OR (SUBSTR(:B8,(-2))='-F') OR (SUBSTR(:B9,(-2))='-G') OR                   
+              (SUBSTR(:B10,(-2))='-H') OR (SUBSTR(:B11,(-2))='-I') OR (SUBSTR(:B12,(-2))='-J') OR (SUBSTR(:B13,(-2))='-K') OR (SUBSTR(:B14,(-2))='-R')) THEN           
+              SUBSTR(:B15,1,LENGTH(:B16)-3) WHEN ((SUBSTR(:B17,(-3))='-GG') OR (SUBSTR(:B18,(-3))='-GK')) THEN SUBSTR(:B19,1,LENGTH(:B20)-4) END )                     
+  41 - access("XA"."DIVISION_ID"=:B1 AND "XA"."PLANT_ID"=:B2 AND "XA"."ITEM_ID_ASSY"=:B3)                                                                              
+  42 - filter(ROWNUM=1)                                                                                                                                                
+  43 - filter("XC"."APPLIED_MODEL">' ')                                                                                                                                
+  44 - access("XC"."ITEM_ID"=:B1)                                                                                                                                      
+  46 - filter((TRIM(:B3) IS NULL OR UPPER(:B3)='ALL' OR  IS NOT NULL))                                                                                                 
+  47 - access("ITEM_2"="A"."PLANT_ID")                                                                                                                                 
+  51 - access("DIVISION_ID"="A"."DIVISION_ID" AND "ITEM_ID"="E"."TARGET_CELL")                                                                                         
+  52 - filter("GROUP_CODE1" IS NOT NULL)                                                                                                                               
+  53 - access("C"."DIVISION_ID"="A"."DIVISION_ID" AND "C"."ITEM_ID"="A"."ITEM_ID")                                                                                     
+  55 - filter((TRIM(:B7) IS NULL OR UPPER(TRIM(:B7))='ALL' OR INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B7)),' *, *',',',<not feasible>)                                 
+  56 - access("B"."ITEM_ID"="A"."ITEM_ID")                                                                                                                             
+  58 - access("E"."ITEM_ID"="A"."ITEM_ID")                                                                                                                             
+  59 - filter("E"."RANK_NO"=1)                                                                                                                                         
+  60 - access("F"."DIVISION_ID"="A"."DIVISION_ID" AND "F"."COMPANY_ID"="A"."COMPANY_ID" AND "F"."ITEM_ID"="A"."ITEM_ID")                                               
+  62 - filter((TRIM(:B1) IS NULL OR UPPER(:B1)='ALL' OR INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B1)),' *, *',',',<not feasible>)                                       
+  63 - filter(("DIVISION_ID"='81' AND ("FLOW_ID" LIKE '%A7000%' OR "FLOW_ID" LIKE '%A8000%' OR "FLOW_ID" LIKE '%A5000%' OR "FLOW_ID" LIKE '%E2000%')))                 
+  64 - access("D"."COMPANY_ID"="A"."COMPANY_ID" AND "D"."DIVISION_ID"="A"."DIVISION_ID" AND "D"."ITEM_ID"="A"."ITEM_ID" AND                                            
+              SUBSTR("ITEM_ID",1,12)=SUBSTR("A"."ITEM_ID",1,12))                                                                                                       
+  65 - access("G"."DIVISION_ID"="A"."DIVISION_ID" AND "G"."PLANT_ID"="A"."PLANT_ID" AND "G"."ITEM_ID_ASSY"="A"."ITEM_ID")                                              
+  66 - filter("G"."RANK_NO"=1)                                                                                                                                         
+  67 - filter(((TRIM(:B1) IS NULL OR UPPER(:B1)='ALL' OR (INSTR(','|| REGEXP_REPLACE (TRIM(UPPER(:B1)),' *, *',',',<not feasible>)                                     
+  68 - access("A"."YYYYMM"=:B5)                                                                                                                                        
+  70 - filter((TRIM(VALUE(KOKBF$)) IS NOT NULL AND (UPPER(:B1) LIKE '%'||UPPER(TRIM(VALUE(KOKBF$)))||'%' OR UPPER(NVL(:B2,:B3)) LIKE                                   
+              '%'||UPPER(TRIM(VALUE(KOKBF$)))||'%')))                                                                                                                  
+                                                                                                                                                                       
+Note                                                                                                                                                                   
+-----                                                                                                                                                                  
+   - dynamic statistics used: dynamic sampling (level=2)                                                                                                               
+                                                                                                                                                                       
+(1098 rows)

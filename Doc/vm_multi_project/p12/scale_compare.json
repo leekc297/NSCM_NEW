@@ -2,7 +2,7 @@
  "proposal": "20261209033114_SELF",
  "generator": "Doc/vm_multi_project/p12/scale_compare.py",
  "basis": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.9.4(253~264줄)",
- "at": "2026-12-16 11:57:33",
+ "at": "2026-12-18 10:01:43",
  "source": {
   "S": {
    "answersFrom": "C:\\Users\\LG\\AppData\\Local\\Temp\\vm_p12_mes_s\\vibe\\project.json",
@@ -785,19 +785,26 @@
    ],
    "diffs": [
     {
-     "file": "vibe/gen/db/db_design.json",
-     "gen_only": [
-      "SYS_CODE",
-      "TB_COMPANY"
-     ],
-     "disk_only": []
-    },
-    {
      "file": "vibe/gen/tobe_proposal.json",
      "recommended": {
       "gen": "SAMWON+react-hook-form+sheetjs",
-      "disk": "SAMWON+wijmo-flexgrid+react-hook-form"
+      "disk": "SAMWON+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt"
      }
+    },
+    {
+     "file": "vibe/gen/tobe_proposal.json",
+     "gen_only": [
+      "excel.io",
+      "form",
+      "grid.basic"
+     ],
+     "disk_only": [
+      "chart",
+      "gantt",
+      "label",
+      "realtime",
+      "terminal"
+     ]
     }
    ],
    "steps": {
@@ -809,8 +816,7 @@
     "G4A": "done",
     "G5": "done",
     "G6": "done",
-    "G7": "done",
-    "G8": "done"
+    "G7": "failed"
    }
   },
   "L": {
@@ -838,5 +844,5 @@
    }
   }
  },
- "sec": 0.2
+ "sec": 0.4
 }

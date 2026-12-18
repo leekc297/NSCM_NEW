@@ -80,6 +80,11 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     fs.writeFileSync(pjf, JSON.stringify({ id: 'C', asis: true })); wbr.lastRun = null;
     await wbr.runChain(p, { label: '섞인 창 체인', kind: 'chain', chainId: 'twmix2', steps: [{ task: 'T.ok', title: 'AS-IS 대조', requiresAsis: true }, { task: 'T.ok', title: 'TO-BE 문서' }] }, 'SK0005', undefined);
     chk('창 체인 AS-IS 있음: requiresAsis 단계도 실행', ((wbr.lastRun || {}).steps || []).length === 2, JSON.stringify(((wbr.lastRun || {}).steps || []).length));
+    // 개선안 20261212180205_SELF: 창 체인은 api.findTask 로 작업 정의 표시를 봄. 표시가 api.findTask 에만 있는 작업(내장, .vibe/steps.json 에 없음)도 빠져야 함
+    tasks['T.asisOnly'] = Object.assign({}, tasks['T.ok'], { id: 'T.asisOnly', title: 'AS-IS 실측', requiresAsis: true });
+    fs.writeFileSync(pjf, JSON.stringify({ id: 'NEW', asis: false })); wbr.lastRun = null; logs.length = 0;
+    await wbr.runChain(p, { label: '작업 정의 표시 창 체인', kind: 'chain', chainId: 'twfind', steps: [{ task: 'T.asisOnly', title: 'AS-IS 실측' }, { task: 'T.ok', title: 'TO-BE 문서' }] }, 'SK0006', undefined);
+    chk('창 체인 AS-IS 없음: api.findTask 표시만 있는 단계도 뺌', ((wbr.lastRun || {}).steps || []).length === 1 && logs.some(t => t.includes(cr.ASIS_NA) && t.includes('AS-IS 실측')), JSON.stringify({ n: ((wbr.lastRun || {}).steps || []).length, logs: logs.filter(t => t.includes('AS-IS')) }));
     r.dispose(); try { fs.rmSync(pjf); } catch { }
     const ex = fs.readFileSync(path.join(dir, 'extension.js'), 'utf8'); const wsrc = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
     chk('메뉴: AS-IS 없는 프로젝트 requiresAsis 메뉴 숨김(menuSections, 단계 체인)', /function menuSections\(\)[\s\S]{0,600}projectHasAsis\(p\.root\)[\s\S]{0,200}needsAsis\(it\)/.test(ex) && /function stepChainItem[\s\S]{0,700}needsAsis\(q\) && !cr\.projectHasAsis/.test(ex));

@@ -3,7 +3,7 @@
   "at": "2026-12-14T05:03:27+09:00",
   "ms": 1797192207264,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "slotledger 가 다른 vm 창의 pid 이벤트를 창 다시 로드로 보고 열린 자리 구간을 끊음",
   "title": "slotLedger 가 다른 VM 창의 pid 이벤트를 창 다시 로드로 보고 열린 자리 구간을 끊음",
   "evidence": "tools/VibeManager/orch-usercheck.js slotLedger 는 본체 pid 를 1개로 보고, pid 가 바뀌면 열린 구간을 전부 끊음. events.jsonl 2026-12-13 15:00:50~15:05:11 에 pid 25036, 35444, 1980 의 '에이전트 대화'가 pid 27968 의 prop_wave 자리(14:55:50 take) 중간에 섞임. 그 뒤 반영 실행 4건(15:04:23, 15:05:22, 15:09:08, 15:10:36 시작)이 자리 구간 밖으로 나옴. 15:04:23 시작 실행은 15:07:18 claude.end 가 있는데 끊김으로 셈",
@@ -44,7 +44,138 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T20:51:38+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T20:51:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 342/342개 파일 통과(PASS 10163, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:51:15), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self2051"
+    },
+    {
+      "at": "2026-12-16T20:52:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 20:54:33",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T20:55:02+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 시험 실패: S2 t_orch_usercheck.js 실패: exit 1 · PASS 1122 · FAIL 1 · FAIL orch-agent.js reserve, release, withLock, drain, 대화 = ai.slot take/free 기록 take 5 free 5 / SOME FAIL. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-16T20:55:20+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 27개(orch-usercheck.js AI 편집 2건만 되돌림(반영 전과 같음) / t_orch_usercheck.js AI 편집 1건만 되돌림(반영 전과 같음)) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-16T20:56:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T20:59:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 342/342개 파일 통과(PASS 10163, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self2056"
+    },
+    {
+      "at": "2026-12-16T21:00:34+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 21:03:39",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 4건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T21:04:08+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 시험 실패: S2 t_orch_usercheck.js 실패: exit 1 · PASS 1122 · FAIL 1 · FAIL orch-agent.js reserve, release, withLock, drain, 대화 = ai.slot take/free 기록 take 5 free 4 / SOME FAIL. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-16T21:10:09+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_ai_gate.js, t_orch_usercheck.js 19.7초 · 다시 실패 2건"
+    },
+    {
+      "at": "2026-12-16T21:10:09+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 27개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T21:10:09+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 2건(어느 안 때문인지 가리지 않음): S2 t_ai_gate.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL ② reserve = 사람 지시(manual)도 상한 검사  / SOME FAIL / S2 t_orch_usercheck.js 실패: exit 1 · PASS 1122 · FAIL 1 · FAIL orch-agent.js reserve, release, withLock, drain, 대화 = ai.slot take/free 기록 take 5 free 4 / SOME FAI · AI 편집만 되돌림(대상 파일 27개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-16T21-00-34_20261214050327SELF_claude_orch.log",
+      "sec": 181,
+      "costUsd": 1.3438288,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-agent.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_agent_parinc.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T02:15:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T02:16:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10365, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 02:12:38), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self0216"
+    },
+    {
+      "at": "2026-12-17T02:16:46+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T02:16:46+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 쓰지 않음: 대상 파일이 보관 뒤 바뀜(tools/VibeManager/orch-usercheck.js)"
+    },
+    {
+      "at": "2026-12-17T02:21:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10366, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-usercheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17 02:21:45",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 4건 등록(BATCH JOB 마무리 뒤 일괄): 20261217022141_SELF, 20261217022142_SELF, 20261217022144_SELF, 20261217022145_SELF"
+    },
+    {
+      "at": "2026-12-17T02:21:45+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-17 02:18~02:26. 반영 전 'events 219 slots 5 claude 11 uncovered 4', '15:04:23 apply ... cut true covered false', 'applyCut 4 reloads 5' → 반영 뒤 'uncovered 0', '15:04:23 apply ... cut false covered true', 'applyCut 2 reloads 5'. node --check orch-usercheck.js 통과. node tools/VibeManager/test/t_orc · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T02-16-46_claude_orch.log",
+      "sec": 119,
+      "costUsd": 0.9601208000000002,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261212091100_SELF",
@@ -77,5 +208,69 @@
     "tools/VibeManager/test/t_usercheck_u17_u28.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797441357423,
+  "autoFp": "c807497c09",
+  "applyStartMs": 1797441406060,
+  "aiEndMs": 1797441524757,
+  "verifyJudge": {
+    "at": "2026-12-17T02:18:50+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "interrupted": true,
+  "noWave": true,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10366, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261217_self0216",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-usercheck.js"
+  ],
+  "appliedMs": 1797441700097,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%/u3fix/m.js orch-usercheck.js .vibe/orch/events_20261214_080455.jsonl (12-13 14:50~15:12, 이벤트 219건, now=15:12): 자리 구간 5, claude 구간 11 집계 실행"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "덮이지 않은 claude 구간 반영 전 uncovered 4 → 반영 뒤 uncovered 0 (기대 0)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "15:04:23 apply '개선안 반영 신규 프로젝트 project.json 에' 반영 전 cut true → 반영 뒤 cut false (기대 false). applyCut 4 → 2"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-17 02:18~02:26. 반영 전 'events 219 slots 5 claude 11 uncovered 4', '15:04:23 apply ... cut true covered false', 'applyCut 4 reloads 5' → 반영 뒤 'uncovered 0', '15:04:23 apply ... cut false covered true', 'applyCut 2 reloads 5'. node --check orch-usercheck.js 통과. node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 'PASS U3 다른 창 pid 섞임 = 반영 구간 cut 없음, 자리 구간이 반영을 덮음, 끊긴 반영 0', 'ALL PASS'. python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet → '문장 572 | 위반 0' (반영 전 0). run_all.js 전체는 VMO 게이트에서 실행(미실행).",
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [],
+    "note": "orch-usercheck.js slotLedger: 이벤트마다 pid 의 마지막 위치(lastI)를 미리 구하고, pid 가 바뀔 때 열린 구간 중 시작 pid(pid0)의 이벤트가 뒤에 더 없는 구간만 끊음. 자리 구간(ai.slot take)에 pid0 추가. 끊긴 반영 판정(종전 76줄)도 pid0 이벤트가 뒤에 없을 때만 cut. reloads, pidAt 은 범위 밖이라 종전 그대로. 대기 안 10건은 이 변경과 원인이 다르고 해결 여부를 확인하지 못해 also_resolved 에 적지 않음."
+  },
+  "snap": "prop_20261214050327_SELF",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

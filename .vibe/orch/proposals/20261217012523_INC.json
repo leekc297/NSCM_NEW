@@ -1,0 +1,136 @@
+{
+  "id": "20261217012523_INC",
+  "at": "2026-12-17T01:25:23+09:00",
+  "ms": 1797438323483,
+  "source": "incident",
+  "status": "applied",
+  "sig": "t_server_probe_lag.js 지연 장면이 실행되지 않은 회차는 판정하지 않고 그 단계를 다시 돌림",
+  "title": "t_server_probe_lag.js 지연 장면이 실행되지 않은 회차는 판정하지 않고 그 단계를 다시 돌림",
+  "evidence": "flaky_tests.jsonl 24줄 2026-12-16 19:24 'FAIL 지연 시간 초과 = lag, 상태 유지 {state:up, since:1797416562526}'. t_server_probe_lag.js:36 조건 blockMs === 0. server-service.js:156 tcpOpen 지연 시 'lag', :168 probe 가 HTTP 전에 반환. 01:23:48 지연 주입 재현에서 같은 모양 FAIL",
+  "targets": [
+    "tools/VibeManager/test/t_server_probe_lag.js"
+  ],
+  "before_after": "전: 2단계(blockMs=6000), 4단계(listen 중 blockMs=6000)에서 요청이 서버에 닿기 전에 연결 단계 'lag' 로 끝나면 FAIL. 후: pollOnce 뒤 blockMs 가 6000 으로 남아 있으면 '지연 장면 미실행, 다시 잼' 한 줄을 찍고 상태가 바뀌지 않았는지(state, since, posts) 확인한 뒤 같은 단계를 2번까지 다시 돌림. 2번 다 미실행이면 FAIL. 판정 조건(lag 면 state, since 유지, 알림 없음)은 그대로임. FAIL 줄에 blockMs, posts 증가량, since 비교 값을 같이 찍어 다음 실패 때 어긴 조건이 보이게 함",
+  "verify": "node tools/VibeManager/test/t_server_probe_lag.js tools/VibeManager → ALL PASS(지금 6/6). 2단계 앞에 connLag=4000 을 넣은 임시 사본 → 지금 SOME FAIL, 반영 뒤 '지연 장면 미실행, 다시 잼' 1줄 뒤 ALL PASS 기대. server-service.js 를 'lag' 대신 false 를 돌려주게 바꾼 사본 → 반영 전후 둘 다 FAIL 이어야 함(판정이 약해지지 않았는지 확인). node test/run_all.js 게이트 통과",
+  "rollback": "tools/VibeManager/test/t_server_probe_lag.js 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "같은 서명 과거 사건 0건, 24시간 실패 1번(flaky_tests.jsonl 24줄). U101 감지기는 24시간 3건이지만 시험 파일과 원인이 서로 다르고(t_orch_batch_yield 는 BATCH JOB 대기열 판정), 같은 원인 묶음 2건이 확인되지 않아 L3 아님",
+  "incident": "20261216_234918_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T07:57:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T07:57:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 352/352개 파일 통과(PASS 10967, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:47:29), 정의 정합 통과 · 백업 태그 20261218_self0757"
+    },
+    {
+      "at": "2026-12-18T07:58:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T08:05:41+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(91초) · 91.2초(검사별 ms 구문 182, 시험 91041, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18T08:05:41+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건, 게이트 판정 1건. 2026-12-18 08:0x 실행. node --check t_server_probe_lag.js 통과. v1 ALL PASS 6/6 → ALL PASS 6/6. v2 SOME FAIL → '지연 장면 미실행, 다시 잼(1/2)' 1줄 뒤 ALL PASS. v3 SOME FAIL → SOME FAIL(같은 2,3,6단계). v4 run_all.js 는 지시대로 미실행(VMO 게이트가 묶음 끝에 판정) · 변경 13개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T07-58-46_20261217012523INC_claude_orch.log",
+      "sec": 244,
+      "costUsd": 0.8555891999999998,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-proptarget.js",
+        "tools/VibeManager/test/run_all.js",
+        "tools/VibeManager/test/t_claude_login.js",
+        "tools/VibeManager/test/t_git_dirty.js",
+        "tools/VibeManager/test/t_orch_consult_roles.js",
+        "tools/VibeManager/test/t_orch_proptarget.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_proc_list.js",
+        "tools/VibeManager/test/t_server_probe_lag.js",
+        "tools/VibeManager/test/t_wb_vma_style.js",
+        "tools/VibeManager/test/t_run_rule.js",
+        "tools/VibeManager/test/t_vm_freeze.js"
+      ]
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U101|t_server_probe_lag.js"
+    ],
+    "funcs": [
+      {
+        "file": "t_server_probe_lag.js",
+        "fn": "main"
+      }
+    ],
+    "events": []
+  },
+  "kind": "detector",
+  "changeKind": "defect",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797548231206,
+  "autoFp": "b78eb82899",
+  "testsChecked": true,
+  "applyStartMs": 1797548325982,
+  "aiEndMs": 1797548569688,
+  "verifyJudge": {
+    "at": "2026-12-18T08:04:10+09:00",
+    "verified": true,
+    "text": "실행 통과 3건, 게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(91초) · 91.2초(검사별 ms 구문 182, 시험 91041, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0757",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797548741520,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_server_probe_lag.js tools/VibeManager · 반영 전 ALL PASS 6/6 → 반영 뒤 ALL PASS 6/6(2·4단계 줄에 blockMs=0 posts +0 since 같음 표시)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "%TEMP%/probelag_verify/v2.js(2단계 앞 connLag=4000) · 반영 전 SOME FAIL(2,3,4단계) → 반영 뒤 '지연 장면 미실행, 다시 잼(1/2) blockMs=6000 posts +0 since 1797548502048 → 1797548502048' 1줄 뒤 ALL PASS"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "%TEMP%/probelag_verify/v3.js + v3dir/server-service.js('lag' 대신 false) · 반영 전 SOME FAIL(2,3,6단계) → 반영 뒤 SOME FAIL(2,3,6단계, 2단계 줄 'blockMs=0 posts +1 since 1797548526332 → 1797548532399'). 판정 약화 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_server_probe_lag.js"
+    ],
+    "verify_result": "2026-12-18 08:0x 실행. node --check t_server_probe_lag.js 통과. v1 ALL PASS 6/6 → ALL PASS 6/6. v2 SOME FAIL → '지연 장면 미실행, 다시 잼(1/2)' 1줄 뒤 ALL PASS. v3 SOME FAIL → SOME FAIL(같은 2,3,6단계). v4 run_all.js 는 지시대로 미실행(VMO 게이트가 묶음 끝에 판정)",
+    "obsolete": null,
+    "note": "2단계와 4단계를 lagPoll 로 바꿈(미실행 회차 = blockMs 6000 이 남은 회차, 2번까지 다시 잼, 미실행 회차의 state/since/posts 유지 확인). 판정 조건은 그대로임. FAIL 줄에 blockMs, posts 증가량, since 비교 출력. 검증용 사본 %TEMP%/probelag_verify 는 삭제 명령이 승인 확인 대상이라 남김. followups 없음"
+  },
+  "snap": "prop_20261217012523_INC",
+  "earlyClosed": "2026-12-18T08:05:41+09:00"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "20261218090157_SELF",
+  "at": "2026-12-18T09:01:57+09:00",
+  "ms": 1797552117267,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn_refs_scan.py 가 .ts 를 훑으면서 같은 폴더 안 가져오기 행이 늘어남 n n 같은 폴더 n n",
+  "title": "p9_refs_scan.py 가 .ts 를 훑으면서 같은 폴더 안 가져오기 행이 늘어남(1772 → 2646, 같은 폴더 488 → 1189)",
+  "evidence": ".vibe/orch/scratch_p9/pre.log 와 post.log 의 target 숫자",
+  "targets": [
+    "Doc/vm_multi_project/p9/p9_refs_scan.py",
+    "Doc/vm_multi_project/p9/p9_refs_count.py"
+  ],
+  "before_after": "같은 폴더 행 1189 포함 → 같은 폴더 행 제외 또는 따로 셈",
+  "verify": "p9_refs_scan.py 재생성 뒤 target '같은' 수. 지금 1189, 기대값은 정한 방식에 따름(반영 전 미측정)",
+  "rollback": "p9_refs_scan.py 를 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216080359_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797553679475,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

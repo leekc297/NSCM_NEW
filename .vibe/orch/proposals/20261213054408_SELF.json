@@ -3,7 +3,7 @@
   "at": "2026-12-13T05:44:08+09:00",
   "ms": 1797108248246,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/workbench.js|vmavmuhistory탭의변경파일줄현재와단추historyjsn줄가파",
   "title": "사용자 지시 R572 같은 문제: tools/VibeManager/workbench.js:2885 VMA, VMU History 탭의 변경 파일 줄 '현재와' 단추(history.js 351줄)가 파일 이름 바로 뒤에 붙고, 이름이 길면 다음 줄로 내려감. 실",
   "evidence": "규칙 R572 \"목록의 줄별 동작 단추는 글 길이와 관계없이 줄 오른쪽 끝 같은 자리에 두고, 글이 길면 글을 말줄임함\" (원래 지시 2026-12-10 13:32 \"vmo 의 사람확인 필요 창에서 각 row 별 버턴 위치를 우측 끝에 보이도록 해주세요.\") · tools/VibeManager/workbench.js:2885 .hf{padding:2px 4px;cursor:pointer;font-size:11px}",
@@ -118,7 +118,62 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T13:05:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T13:05:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10740, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:02:20), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self1305"
+    },
+    {
+      "at": "2026-12-17T13:06:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17 13:09:00",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-17T13:11:48+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10740, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17 13:11:50",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261217131149_SELF"
+    },
+    {
+      "at": "2026-12-17T13:11:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-17 13:1x 실행. 반영 전 값은 편집 전에 재지 않아 미측정(반영 전 문장 규칙 위반 수 2는 요청 기재값). 반영 뒤: node --check tools/VibeManager/workbench.js → CHECK_OK. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager → 'ALL PASS'. python tools/Docs/doc_style.py tools/VibeManager/workbench.js --quiet → 'workbench.js · 변경 9개 파일 · 대상 목록 밖 변경 8개: Doc/_doc_style/workbench.js.style.csv, _artifacts/_diagnostics/SCP_CREATE_DATA_PERF_20261217/43_tact_run.py, _artifacts/_diagnostics/SCP_CREATE_DATA_PERF_20261217/50_gtt.py, _artifacts/_diagnostics/SCP_CREATE_DATA_PERF_20261217/51_GT_ANL_TACT_TIME_NEW.sql, _artifacts/_diagnostics/SCP_CREATE_DATA_PERF_20261217/52_build_tact.py, _artifacts/_diagnostics/SCP_CREATE_DATA_PERF_20261217/src/PR_SCP_ANL_TACT_TIME.TOBE.sql",
+      "log": ".vibe\\logs\\2026-12-17T13-06-00_20261213054408SELF_claude_orch.log",
+      "sec": 174,
+      "costUsd": 0.9163034,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/workbench.js",
+        "_artifacts/_diagnostics/SCP_CREATE_DATA_PERF_20261217/43_tact_run.py",
+        "_artifacts/_diagnostics/SCP_CREATE_DATA_PERF_20261217/50_gtt.py",
+        "_artifacts/_diagnostics/SCP_CREATE_DATA_PERF_20261217/51_GT_ANL_TACT_TIME_NEW.sql",
+        "_artifacts/_diagnostics/SCP_CREATE_DATA_PERF_20261217/52_build_tact.py",
+        "_artifacts/_diagnostics/SCP_CREATE_DATA_PERF_20261217/src/PR_SCP_ANL_TACT_TIME.TOBE.sql",
+        "_artifacts/_diagnostics/SCP_CREATE_DATA_PERF_20261217/src/ZT_TACT_BASE.sql",
+        "_artifacts/_diagnostics/SCP_CREATE_DATA_PERF_20261217/src/ZT_TACT_NEW.sql"
+      ]
+    },
+    {
+      "at": "2026-12-17T13:35:44+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T13:34:52+09:00"
+    }
+  ],
   "plain": {
     "what": "목록의 줄별 동작 단추는 글 길이와 관계없이 줄 오른쪽 끝 같은 자리에 두고, 글이 길면 글을 말줄임함 규칙을 tools/VibeManager/workbench.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -230,5 +285,71 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797480330356,
+  "autoFp": "1c921c9a22",
+  "applyStartMs": 1797480360371,
+  "aiEndMs": 1797480534645,
+  "verifyJudge": {
+    "at": "2026-12-17T13:09:01+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10740, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261217_self1305",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1797480706054,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/workbench.js"
+    ],
+    "verify_result": "2026-12-17 13:1x 실행. 반영 전 값은 편집 전에 재지 않아 미측정(반영 전 문장 규칙 위반 수 2는 요청 기재값). 반영 뒤: node --check tools/VibeManager/workbench.js → CHECK_OK. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager → 'ALL PASS'. python tools/Docs/doc_style.py tools/VibeManager/workbench.js --quiet → 'workbench.js | 문장 845 | 위반 2 | 수식어 1 기호 1' (2 → 2, 늘지 않음). 고친 모듈 시험 run_all.js --only 113개 → 'ALL OK  파일 113/113  PASS 5139  FAIL 0  재실행 0 ... 77s'. 전체 run_all.js 는 VMO 게이트가 돌림.",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "VMO 게이트 판정 항목. 참고로 반영 뒤 node --check CHECK_OK, t_webview_syntax ALL PASS, run_all --only 113/113 FAIL 0 실행함. 전체 run_all 은 게이트가 실행"
+      }
+    ],
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [
+      {
+        "title": "History 변경 파일 줄의 파일 이름을 span 으로 감싸고 전체 경로를 title 에 넣기",
+        "evidence": "tools/VibeManager/history.js:357 .hf 줄의 파일 이름이 span 없는 글자 노드이고 줄 title 은 '클릭 = 수정전 ↔ 수정후'라 말줄임된 경로 전체를 볼 수 없음. 이번 안 targets 에 history.js 가 없어 CSS(position:absolute 단추, 줄 말줄임)만 반영함",
+        "targets": [
+          "tools/VibeManager/history.js",
+          "tools/VibeManager/workbench.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: 파일 이름이 글자로 바로 붙고 줄 전체 말줄임 → 후: <span class=\"hfn\" title=\"전체 경로\">이름</span>, .hf 를 display:flex 로 바꾸고 .hfn flex:1;min-width:0 말줄임, .hlive flex:none;margin-left:auto",
+        "verify": "node tools/VibeManager/test/t_hist_console.js tools/VibeManager (지금 PASS 76) · 기대 FAIL 0, .hf 행에 title 전체 경로 포함 시험 PASS(반영 전 미측정)",
+        "rollback": "history.js, workbench.js .bak 복원",
+        "impact": "fix"
+      }
+    ],
+    "note": "before_after 중 workbench.js CSS 부분만 반영함. .hit = display:flex, gap 4px, 자식 flex:none, .task flex:1 말줄임, .hwb margin-left:auto. .hf = 오른쪽 여백 56px, 줄 말줄임, .hlive 를 position:absolute 로 오른쪽 끝 고정. history.js 351/357줄의 span·title 변경은 targets 밖이라 followups 로 넘김. 검색 숨김은 workbench.js:4530 r.style.display='none' 인라인이라 display:flex 에 덮이지 않음. 대기 안 9건의 verify 는 실행하지 않아 also_resolved 는 빈 배열. 창 다시 로드 뒤 History 탭에서 단추 위치를 확인함."
+  },
+  "snap": "prop_20261213054408_SELF",
+  "effectiveMs": 1797482092817,
+  "effectiveAt": "2026-12-17T13:34:52+09:00"
 }

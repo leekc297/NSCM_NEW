@@ -768,7 +768,7 @@ let panel = null;
 function open(context, opts) {
   const vscode = require('vscode');
   if (panel) { panel.reveal(); return panel; }
-  panel = vscode.window.createWebviewPanel('vibeManager.projectWizard', '새 프로젝트 만들기, VIMAESTRO', vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
+  panel = vscode.window.createWebviewPanel('vibeManager.projectWizard', '새 프로젝트 만들기, VibeManager', vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
   const nonce = require('crypto').randomBytes(16).toString('hex');
   const ctl = createController(Object.assign({}, opts, { post: m => { if (panel) panel.webview.postMessage(m); } }));
   panel.webview.html = require('./tiptheme').inject(html(nonce, panel.webview.cspSource || '')); // 2026-12-07 VM 전 창 공통(풍선 도움말, 빈 공간 더블클릭 스크롤)
@@ -808,7 +808,7 @@ let skillPanel = null;
 function openSkills(context, opts) {
   const vscode = require('vscode');
   if (skillPanel) { skillPanel.reveal(); if (skillPanel.__ctl) skillPanel.__ctl.handle({ type: 'skill:init' }); return skillPanel; }
-  skillPanel = vscode.window.createWebviewPanel('vibeManager.skillTable', '스킬 표, VIMAESTRO', vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
+  skillPanel = vscode.window.createWebviewPanel('vibeManager.skillTable', '스킬 표, VibeManager', vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
   const nonce = require('crypto').randomBytes(16).toString('hex');
   const ctl = createSkillPanelController(Object.assign({}, opts, { post: m => { if (skillPanel) skillPanel.webview.postMessage(m); } }));
   skillPanel.webview.html = require('./tiptheme').inject(skillsHtml(nonce, skillPanel.webview.cspSource || '')); // 2026-12-07 VM 전 창 공통

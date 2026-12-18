@@ -1,0 +1,28 @@
+{
+  "id": "20261218023905_SELF",
+  "at": "2026-12-18T02:39:05+09:00",
+  "ms": 1797529145065,
+  "source": "self",
+  "status": "pending",
+  "sig": "항목 n n 소비 파일 orch watch.js orch usercheck.js log retention.js server service.js workbench.js 등 이 시험 프로젝트 값을 쓰는지 파일별 확인 사례 추가",
+  "title": "항목 4~24 소비 파일(orch-watch.js, orch-usercheck.js, log-retention.js, server-service.js, workbench.js 등)이 시험 프로젝트 값을 쓰는지 파일별 확인 사례 추가",
+  "evidence": "t_proj_cfg.js 는 vibe-ctx.js, orch-dict.js 반환 값만 확인함. 소비 파일의 공개 함수(log-retention.candidates, orch-dict build 문구 등) 호출 결과는 미확인",
+  "targets": [
+    "tools/VibeManager/test/t_proj_cfg.js"
+  ],
+  "before_after": "P1~P5 24건 → 소비 파일별 사례(P6) 추가, 시험 프로젝트에서 nscm-fe, nscm-be, Doc/verify, GSCM/, 8080, 5173 이 결과에 0건",
+  "verify": "node tools/VibeManager/test/t_proj_cfg.js ALL PASS. 지금 24/24, 추가 사례 반영 전 미측정",
+  "rollback": "P6 사례 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261217230712_SELF",
+  "kind": "detector",
+  "changeKind": "request",
+  "waitNote": "앞 차례 대기: 20261218011950_SELF"
+}

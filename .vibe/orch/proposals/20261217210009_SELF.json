@@ -1,0 +1,117 @@
+{
+  "id": "20261217210009_SELF",
+  "at": "2026-12-17T21:00:09+09:00",
+  "ms": 1797508809720,
+  "source": "self",
+  "status": "applied",
+  "sig": "impl_engine.py 작업 원장 유형 판정 wn wn 자가 시험 추가",
+  "title": "impl_engine.py 작업 원장 유형 판정(W1~W9) 자가 시험 추가",
+  "evidence": "입력 key S1|tools/Harness/verify/impl_engine.py(prio 2, 192줄, 최근 커밋 748a493fc 12-16). 판정 분기 impl_engine.py:105-149(PASS·NA 제외, X-NOTIMPL → W1, X-LOC → W2, 그 밖 FAIL → W3, TODO → W4, NOPATH → W5, NOT_RUN → W6, REVIEW·WARN → W7, BLOCKED → W8, 그 밖 → W9). 순수 함수 msg_mapper impl_engine.py:42-55. 자기 시험용 ROOT 바꾸기 장치 _ROOT0, _harness_path 는 impl_engine.py:30-31 에 이미 있음. 지금 --selftest 를 넣으면 화면ID 로 읽고 rc 2(impl_engine.py:59-63)",
+  "targets": [
+    "tools/Harness/verify/impl_engine.py",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: --selftest 분기 없음. 후: selftest() 를 더함. tempfile.mkdtemp 폴더로 global ROOT, DOC 를 바꾸고 아래 표본을 쓴 뒤 sys.argv=['impl_engine.py','zztest'] 로 main() 을 부르고 끝나면 ROOT, DOC, sys.argv 를 되돌림. 표본 위치: Doc/verify/ZZTEST, tools/Harness/harness.json(repairScope DB_ONLY). mapping_checkdefs.csv 는 HERE 에서 읽기만 함. 표본 = mapping_trace_instances.csv 11행(열 key,result,check,et,name,display,why,layer,cs,trace_row): PASS 1, NA 1, FAIL X-NOTIMPL(name R1), FAIL X-LOC, FAIL X-COL(why 에 V-0000000a), TODO(et COL, name PLAN_QTY), NOPATH(et MSG, name M001), NOT_RUN, REVIEW X-REASON(name R1), BLOCKED, ERROR. mapping_trace.csv 에 R1 1행(summary 'SCM_ADM_ 메타 행', verdict 미구현). mapping_trace_checks.csv 에 X-NOTIMPL, BLOCKED 인스턴스 → R1. mapping_trace_summary.json {fe_page:''}. fixlist.csv 에 FX-1(row_id V-0000000a, layer_name DB, apply 적용). dbo.TB_FX_MessageInfo.csv 에 M001 Ko '저장 하시겠습니까?'. msg_master.csv 에 MSG0001 KO '저장하시겠습니까' use_yn Y. sheet_columns.csv, proc_meta.csv 는 머리만. 지울 확인용 impl_queue.csv 1개. 기대: rc 0. work_ledger.csv 9행에 유형 W1~W9 각 1, 이 순서. work_id 첫 행 WK-ZZTEST-0001. W1 owner 'DB(' 로 시작(RX_DB 가 SCM_ADM_ 일치). W3 owner 'DB(적용)'(fixlist 연결). W4 tobe_trace '없음'. W5 tobe_trace 'MSG0001 발생 지점이 화면 소스에 없음' 포함. W8 what 에 R1 포함. work_ledger_summary.json open 9, done 2, suspect_not_implemented 2. 임시 폴더 impl_queue.csv 지워짐. msg_mapper()('m001') == ('MSG0001','저장 하시겠습니까?'), ('NONE') == ('',''). __main__ 에 `if '--selftest' in sys.argv: sys.exit(selftest())` 를 main() 앞에 둠. 끝에 ALL PASS(rc 0) 또는 SOME FAIL(rc 1). 판정, 출력 파일, 종료 코드는 그대로 둠",
+  "verify": "1) python tools/Harness/verify/impl_engine.py --selftest: 반영 전 rc 2 '[ERROR] …/--SELFTEST/mapping_trace_instances.csv 없음'(소스 확인, 실행은 미측정) → 반영 뒤 기대 ALL PASS rc 0. python -m py_compile tools/Harness/verify/impl_engine.py rc 0. 표본 뒤집기 확인: PASS 표본의 result 를 FAIL 로 바꾸면 open 10 이 되어 SOME FAIL rc 1. 2) python tools/Harness/verify/selftest_scan.py --selftest ALL PASS, selftest_scan.py 실행 결과에서 S1|tools/Harness/verify/impl_engine.py 묶음 없어짐(반영 전 S1 49 → 반영 뒤 기대 1 감소). 3) python tools/Harness/verify/engine_selfcheck.py 의 SELFTEST_PY 에 impl_engine.py 실패 추가 0, selftest_py_ran 1 증가(반영 전 미측정)",
+  "rollback": "impl_engine.py 에서 selftest() 함수와 __main__ 의 --selftest 분기 2줄을 지움. _ENGINE_MASTER.md 의 해당 한 줄을 지움",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-17T21:00:23+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T21:02:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10834, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:25:10), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261217_self2100"
+    },
+    {
+      "at": "2026-12-17T21:02:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T21:09:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10834, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-17T21:09:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-17 21:02~21:06. py_compile rc 0. impl_engine --selftest rc 2 → ALL PASS rc 0, 뒤집기 SOME FAIL rc 1. selftest_scan 49 → 48, --selftest ALL PASS. engine_selfcheck full PASS 21:05:48, SELFTEST_PY 신규 0, PY 실행 115 → 116 · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-17T21-02-09_20261217210009SELF_claude_orch.log",
+      "sec": 239,
+      "costUsd": 1.1917444000000001,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/impl_engine.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S1|tools/Harness/verify/impl_engine.py",
+  "kind": "fix",
+  "changeKind": "defect",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797508821740,
+  "autoFp": "4bb068057c",
+  "applyStartMs": 1797508929113,
+  "aiEndMs": 1797509168632,
+  "verifyJudge": {
+    "at": "2026-12-17T21:06:13+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10834, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261217_self2100",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797509373609,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -m py_compile rc 0. impl_engine.py --selftest 반영 전 rc 2 '[ERROR] ...\\--SELFTEST/mapping_trace_instances.csv 없음' → 반영 뒤 12건 PASS 'ALL PASS' rc 0. _ST_FLIP=True 뒤집기 = 'FAIL 유형 W1~W9 각 1, 이 순서', 'FAIL summary open 9, done 2, 구현 의심 2', 'SOME FAIL', rc 1. 저장소 Doc/verify/ZZTEST 생기지 않음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "selftest_scan.py --selftest ALL PASS. selftest_scan --out 임시: 반영 전 49 {'1':0,'2':2,'3':47} S1|tools/Harness/verify/impl_engine.py 있음 → 반영 뒤 48 {'1':0,'2':1,'3':47} impl_engine 묶음 없음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "engine_selfcheck.py 반영 전 21:02:03 full PASS selftest_py_ran 115 → 반영 뒤 21:05:48 full PASS 'SELFTEST_PY 0(신규 0)', 'PY 116개 실행(DB 필요 4개 미실행)'. 첫 반영(selftest(flip=False))에서는 engine_selfcheck.py:259 정규식 def selftest\\(\\) 에 걸리지 않아 115 그대로였고 인자 없는 selftest() 로 고친 뒤 116"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/impl_engine.py",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-17 21:02~21:06. py_compile rc 0. impl_engine --selftest rc 2 → ALL PASS rc 0, 뒤집기 SOME FAIL rc 1. selftest_scan 49 → 48, --selftest ALL PASS. engine_selfcheck full PASS 21:05:48, SELFTEST_PY 신규 0, PY 실행 115 → 116",
+    "obsolete": null,
+    "note": "selftest() 는 인자 없이 두고 뒤집기 확인은 모듈 값 _ST_FLIP 으로 함(engine_selfcheck.py:259 가 def selftest() 꼴만 실행 대상으로 잡음). __main__ 첫 줄에 --selftest 분기. ROOT, DOC, sys.argv 는 finally 에서 되돌리고 임시 폴더를 지움. _ENGINE_MASTER.md 2064줄에 반영 기록 1줄 추가",
+    "followups": []
+  },
+  "snap": "prop_20261217210009_SELF"
+}

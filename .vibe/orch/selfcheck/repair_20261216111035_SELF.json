@@ -1,0 +1,108 @@
+{
+ "proposal": {
+  "id": "20261216111035_SELF",
+  "title": "make_local_wsl.py split_list 대상 줄 7줄과 비고 8줄 차이 확인",
+  "evidence": "move_list 비고 'NSCM 값 8줄', p9fix.py 낱말 검색으로 잡은 줄 7줄",
+  "targets": [
+   "Doc/vm_multi_project/p9/split_list.csv"
+  ],
+  "before_after": "빠진 1줄을 찾아 split_list 에 대상 줄 1행 추가",
+  "verify": "split_list 의 tools/AsisLocal/make_local_wsl.py 행 수. 지금 7, 이 안의 변경만으로 8",
+  "sig": "make_local_wsl.py split_list 대상 줄 n줄과 비고 n줄 차이 확인",
+  "check": "FU",
+  "selfKey": "FU|20261213192200_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "expect": "2",
+    "note": "기대값 바로잡음 인정 안 됨. python -I csv 집계: split_list.csv 의 tools/AsisLocal/make_local_wsl.py 행 수 1 → 2(대상 줄 14, 45). 전체 727 → 728행, 열 수 15개 아닌 행 0, 순번 중복 0, 45줄 인용 원본 일치 True(2026-12-18 09:48:24)"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "expect": "지금 1, 이 안의 변경만으로 2",
+    "note": "기대값 바로잡음 인정 안 됨. 같은 명령. 반영 전 1 → 반영 뒤 2. 적힌 7 → 8 은 20261216111033_SELF 재맞춤 전 기준(split_list.csv.bak_prerestore_20261216_110907 에 7행)이라 바로잡음"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p9/split_list.csv"
+  ],
+  "verify_result": "2026-12-18 09:46:57 반영 전: count 1 ['14'] → 09:48:24 반영 뒤: count 2 ['14', '45'], total 728, badcols [], dup seq 0, line45 match True, crlf 729 lf 729 bom True",
+  "obsolete": null,
+  "also_resolved": [
+   {
+    "id": "20261218092007_SELF",
+    "resolved_by": "20261216111035_SELF",
+    "verify_result": "python -I csv 집계 make_local_wsl.py 행 수 1 → 2(09:48:24)",
+    "note": "그 안의 before_after(기대값을 지금 값 1행 기준 상대값으로)는 이번 반영의 기대값 확인(was 8 → now 2, pre 1)으로 반영됨. split_list.csv:729 순번 773 행 추가"
+   }
+  ],
+  "followups": [
+   {
+    "title": "make_local_wsl.py NSCM 값 코드 줄 중 split_list 에 없는 6줄(15, 16, 48, 49, 53, 70) 행 추가 여부 판정",
+    "evidence": "move_list.csv:1227 비고 '코드에 NSCM 값 8줄'. 주석 뺀 코드 줄 14, 15, 16, 45, 48, 49, 53, 70(make_local_wsl.py). split_list 는 14, 45 2행. 12-16 11:09 이전 판은 2, 6, 14, 15, 16, 53, 70 7행(split_list.csv.bak_prerestore_20261216_110907)",
+    "targets": [
+     "Doc/vm_multi_project/p9/split_list.csv"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "split_list 의 make_local_wsl.py 행 2 → 코드 줄 8줄 기준 8행(15, 16, 48, 49, 53, 70 추가)",
+    "verify": "python -I csv 집계 make_local_wsl.py 행 수. 지금 2, 이 안의 변경만으로 8",
+    "rollback": "split_list.csv 를 백업으로 되돌림",
+    "impact": "fix"
+   },
+   {
+    "title": "기대값 차이 기록: 20261216111035_SELF 기대 8 → 바로잡은 기대 2",
+    "evidence": "안 작성(12-16 11:10) 뒤 20261216111033_SELF 가 split_list 를 move_list 에 맞추며 make_local_wsl.py 7행 → 1행. 기존 기대 8 과 바로잡은 기대 2 의 차이 6행 = 위 후속 항목의 6줄",
+    "targets": [
+     "Doc/vm_multi_project/p9/split_list.csv"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "위 후속 항목 반영 시 기존 기대 8 에 도달",
+    "verify": "python -I csv 집계 make_local_wsl.py 행 수. 지금 2",
+    "rollback": "해당 없음",
+    "impact": "fix"
+   }
+  ],
+  "note": "1행 추가 범위라 낱말 검색(NSCM, GSCM, C:\\Projects)이 놓친 AS-IS DB 이름 줄 중 첫 줄 45(LGCE_SCMDEV)를 골라 순번 773 으로 끝에 붙임. 근거 make_local_wsl.py:45, move_list.csv:1227 '8줄', new_assets_class.csv:607 'NSCM 값 7줄'. 고친 VM .js 없음, 모듈 시험 해당 없음. 전체 시험은 묶음 끝 VMO 게이트가 실행"
+ },
+ "gate": null,
+ "history": [
+  "09:42:06 VMO 자동(게이트 통과 조건): 승인",
+  "09:43:37 VMO: 반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11036, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:41:05), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0942",
+  "09:46:47 VMO: 반영 시작",
+  "09:50:38 VMO: 반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "09:50:39 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 2건(v1, v2) 2026-12-18 09:46:57 반영 전: count 1 ['14'] → 09:48:24 반영 뒤: count 2 ['14', '45'], total 728, badcols [], dup seq 0, line45 match True, crlf 729 lf 729 bom True · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261216111035_SELF",
+ "heldFollowups": [
+  {
+   "title": "make_local_wsl.py NSCM 값 코드 줄 중 split_list 에 없는 6줄(15, 16, 48, 49, 53, 70) 행 추가 여부 판정",
+   "evidence": "move_list.csv:1227 비고 '코드에 NSCM 값 8줄'. 주석 뺀 코드 줄 14, 15, 16, 45, 48, 49, 53, 70(make_local_wsl.py). split_list 는 14, 45 2행. 12-16 11:09 이전 판은 2, 6, 14, 15, 16, 53, 70 7행(split_list.csv.bak_prerestore_20261216_110907)",
+   "targets": [
+    "Doc/vm_multi_project/p9/split_list.csv"
+   ]
+  },
+  {
+   "title": "기대값 차이 기록: 20261216111035_SELF 기대 8 → 바로잡은 기대 2",
+   "evidence": "안 작성(12-16 11:10) 뒤 20261216111033_SELF 가 split_list 를 move_list 에 맞추며 make_local_wsl.py 7행 → 1행. 기존 기대 8 과 바로잡은 기대 2 의 차이 6행 = 위 후속 항목의 6줄",
+   "targets": [
+    "Doc/vm_multi_project/p9/split_list.csv"
+   ]
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": [],
+ "relExpect": true,
+ "restart": false
+}

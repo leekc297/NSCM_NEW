@@ -41,10 +41,13 @@ const U = (w, f) => ({ weekly: { pct: w, resetsAt: fut }, windows: [{ type: 'sev
 // ② 감시 외 AI 호출 길목에 상한 검사
 {
   const ag = rd(path.join(dir, 'orch-agent.js'));
-  chk('② orch-agent.aiLimit = ai-gate.check', /function aiLimit\(\) \{[\s\S]{0,500}try \{ p = P\(\) \|\| \{\}; \} catch \{ p = \{\}; \}[^\n]*\n  return require\('\.\/ai-gate'\)\.check\(p\);/.test(ag));
-  const rc = ag.slice(ag.indexOf('function runClaude(prompt, opts) {'), ag.indexOf('function runClaude(prompt, opts) {') + 900);
-  chk('② runClaude 첫머리 = 상한이면 Claude 실행 없이 limited', /const L = aiLimit\(\); if \(L\.stop\)[^\n]*limited: true/.test(rc) && rc.indexOf('aiLimit()') < rc.indexOf('const args'));
-  chk('② reserve = 사람 지시(manual)도 상한 검사', /function reserve\(id, opts\) \{ if \(busy\) (?:return null;|\{ wantApply\(id\); return null; \}) \{ const L = aiLimit\(\); if \(L\.stop\)/.test(ag));
+  chk('② orch-agent.aiLimit = ai-gate.check', /function aiLimit\(o?\) \{[\s\S]{0,500}try \{ p = P\(\) \|\| \{\}; \} catch \{ p = \{\}; \}[^\n]*\n(?:  \/\/[^\n]*\n)*  return require\('\.\/ai-gate'\)\.check\(p(?:, \{ noMem: batchNoMem\(o\) \})?\);/.test(ag));
+  const rc = ag.slice(ag.indexOf('function runClaude(prompt, opts) {'), ag.indexOf('function runClaude(prompt, opts) {') + 1400); /* 2026-12-17 aiLimit 인자로 첫 줄이 길어짐 */
+  chk('② runClaude 첫머리 = 상한이면 Claude 실행 없이 limited', /const L = aiLimit\(.*?\); if \(L\.stop\)[^\n]*limited: true/.test(rc) && rc.indexOf('aiLimit(') < rc.indexOf('const args'));
+  // 개선안 20261216213338_SELF: 주 자리 길과 따로 잡는 길(side) 둘 다 slotEv('take') 전에 aiLimit().stop 이면 null. 사람 지시(manual)도 상한 검사
+  { const rl = (ag.split('\n').find(s => s.startsWith('function reserve(id, opts) {')) || '');
+    const segs = rl.split("slotEv('take'"); const lim = /const L = aiLimit\((?:\{ id \})?\); if \(L\.stop\) \{ limitNote\(L, \(opts && opts\.manual\) \? 'VMO 반영\(사람 지시\)' : 'VMO 자동 반영'\); return null; \}/;
+    chk('② reserve = 사람 지시(manual)도 상한 검사, 주 자리와 따로 잡는 길 둘 다', segs.length === 3 && lim.test(segs[0]) && lim.test(segs[1].slice(segs[1].indexOf('return held;'))) && /if \(busy \|\| held\) \{ if \(sideWhy\(id\)\) \{ wantApply\(id\); return null; \}/.test(segs[0]), `take ${segs.length - 1}`); }
   chk('② VMO 대화 = 상한 멈춤 글로 끝냄', /if \(r\.limited\) \{ say\('end', \{ ok: false, text: require\('\.\/ai-gate'\)\.blockText/.test(ag));
   const vi = rd(path.join(dir, 'orch-vision.js')); const run = vi.slice(vi.indexOf('async function run(manual) {'));
   chk('② 큰 그림 = 시작 표시, 지시문 만들기 전에 상한 검사(사람 지시 포함)', run.indexOf('agent.aiLimit()') > 0 && run.indexOf('agent.aiLimit()') < run.indexOf("say('start'") && run.indexOf('agent.aiLimit()') < run.indexOf('buildPrompt(c)') && !/!manual && L && L\.stop/.test(run.slice(0, 900)));

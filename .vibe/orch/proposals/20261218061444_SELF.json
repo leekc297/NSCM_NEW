@@ -1,0 +1,112 @@
+{
+  "id": "20261218061444_SELF",
+  "at": "2026-12-18T06:14:44+09:00",
+  "ms": 1797542084441,
+  "source": "self",
+  "status": "applied",
+  "sig": "개선안 verify 의 run_all.js only 인자를 .js 없는 이름으로 적기",
+  "title": "개선안 verify 의 run_all.js --only 인자를 .js 없는 이름으로 적기",
+  "evidence": "tools/VibeManager/test/run_all.js:14 가 f.replace(/\\.js$/,'') 로 비교함. '--only t_job_runner.js,...' 출력 'ALL OK 파일 0/0 PASS 0'",
+  "targets": [
+    "tools/VibeManager/test/run_all.js"
+  ],
+  "before_after": "전: --only 에 .js 를 붙이면 파일 0개가 돌고 ALL OK. 후: 이름 끝 .js 를 떼고 비교하거나, 잡힌 파일 0개면 FAIL 로 끝냄",
+  "verify": "node tools/VibeManager/test/run_all.js tools/VibeManager --only t_job_runner.js : 지금 '파일 0/0 ALL OK', 반영 뒤 기대 '파일 1/1'",
+  "rollback": "run_all.js 를 반영 전 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T07:57:13+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T07:57:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 352/352개 파일 통과(PASS 10967, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:47:29), 정의 정합 통과 · 백업 태그 20261218_self0757"
+    },
+    {
+      "at": "2026-12-18T07:58:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T08:00:36+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 파일 없음 · 0.1초(검사별 ms 구문 98, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18T08:00:36+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-18 08:0x 실행. node --check run_all.js 통과. v1: 반영 전 'ALL OK 파일 0/0 PASS 0' → 반영 뒤 'OK t_job_runner.js PASS 72 33.5s / ALL OK 파일 1/1 PASS 72 FAIL 0'. 추가 확인: --only t_no_such_x → 'FAIL --only 에 맞는 시험 파일 0개(t_no_such_x)', 'SOME FAIL 파일 0/0', 종료 코드 1. 전체 시험(run_all 전체)은 묶음 지시대로 미실행, VMO 게이트가 실행 · 변경 8개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T07-58-36_20261218061444SELF_claude_orch.log",
+      "sec": 94,
+      "costUsd": 0.6086860000000001,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/run_all.js",
+        "tools/VibeManager/test/t_claude_login.js",
+        "tools/VibeManager/test/t_git_dirty.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_proc_list.js",
+        "tools/VibeManager/test/t_wb_vma_style.js",
+        "tools/VibeManager/test/t_vm_freeze.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261218060121_SELF",
+  "kind": "detector",
+  "changeKind": "defect",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797548231194,
+  "autoFp": "b78eb82899",
+  "applyStartMs": 1797548316766,
+  "aiEndMs": 1797548410776,
+  "verifyJudge": {
+    "at": "2026-12-18T08:00:36+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 파일 없음 · 0.1초(검사별 ms 구문 98, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0757",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797548436313,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/run_all.js tools/VibeManager --only t_job_runner.js 실행. 반영 전 'ALL OK 파일 0/0 PASS 0' → 반영 뒤 'ALL OK 파일 1/1 PASS 72 FAIL 0 33.5s'. 기대 '파일 1/1' 과 일치"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/run_all.js"
+    ],
+    "verify_result": "2026-12-18 08:0x 실행. node --check run_all.js 통과. v1: 반영 전 'ALL OK 파일 0/0 PASS 0' → 반영 뒤 'OK t_job_runner.js PASS 72 33.5s / ALL OK 파일 1/1 PASS 72 FAIL 0'. 추가 확인: --only t_no_such_x → 'FAIL --only 에 맞는 시험 파일 0개(t_no_such_x)', 'SOME FAIL 파일 0/0', 종료 코드 1. 전체 시험(run_all 전체)은 묶음 지시대로 미실행, VMO 게이트가 실행",
+    "obsolete": null,
+    "note": "only 목록을 만들 때 이름마다 trim 하고 끝 .js 를 떼도록 run_all.js:12-13 을 고침. --only 를 준 실행에서 잡힌 파일이 0개면 out.ok=false, out.onlyMiss 기록, 사람용 출력에 FAIL 줄 1개 추가(run_all.js 170행 근처). 대상 밖 후속 작업 없음",
+    "followups": []
+  },
+  "snap": "prop_20261218061444_SELF",
+  "earlyClosed": "2026-12-18T08:00:36+09:00"
+}

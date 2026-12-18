@@ -1,0 +1,90 @@
+{
+  "id": "20261218_103533_R12_ALL",
+  "at": "2026-12-18T10:35:33+09:00",
+  "ms": 1797557733960,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_job_list.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_job_list.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 12 · FAIL 1 · FAIL ⑤ 확장 처리기 case par = jr.setPar 호출, 결과 글 note 와 VS Code 알림  / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_job_list.js",
+    "file": "t_job_list.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-18T10:39:01+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-18T10:41:52+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 2026-12-18 10:25 이름 되돌림(tools/VibeManager/CHANGELOG.md:7-12)으로 jobs.js:163 알림 문구가 `VibeManager VMW ${m.id}` 로 바뀜. t_job_list.js:28 은 옛 문구 `VIMAESTRO VMW` 를 찾아 ⑤ 1항목 FAIL. 시험 폴더에도 .bak_20261218_vibemanager 백업이 있고 t_job_list.js, t_copilot_lm.js, t_orch_awake.js, t_vm_settings_env.js 4개는 지금 내용이 그 백업과 같 · 같은 개선안에 연결 20261218103852_INC(pending)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-18T10-39-18_inc20261218103533R12ALL_claude_orch.log",
+      "sec": 149,
+      "turns": 33,
+      "costUsd": 1.014139,
+      "files": []
+    },
+    {
+      "at": "2026-12-18T10:49:53+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라졌지만 개선안 20261218103852_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-18T11:03:27+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "2026-12-18 10:25 이름 되돌림(tools/VibeManager/CHANGELOG.md:7-12)으로 jobs.js:163 알림 문구가 `VibeManager VMW ${m.id}` 로 바뀜. t_job_list.js:28 은 옛 문구 `VIMAESTRO VMW` 를 찾아 ⑤ 1항목 FAIL. 시험 폴더에도 .bak_20261218_vibemanager 백업이 있고 t_job_list.js, t_copilot_lm.js, t_orch_awake.js, t_vm_settings_env.js 4개는 지금 내용이 그 백업과 같음. 바뀐 시험 파일을 백업 상태로 돌려놓은 주체는 미확인.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "node tools/VibeManager/test/t_job_list.js 단독 재실행",
+        "result": "PASS 12, FAIL 1(⑤ 확장 처리기 case par), exit 1. 사건과 같음"
+      },
+      {
+        "grade": "A",
+        "what": "jobs.js:160-166, t_job_list.js:28 대조, 시험 폴더 옛 이름 Grep, .bak_20261218_vibemanager 백업과 내용 비교",
+        "result": "옛 이름 VIMAESTRO, Vimaestro 가 시험 5개 파일에 남음. 4개 파일은 백업과 내용 같음"
+      },
+      {
+        "grade": "A",
+        "what": ".vibe/orch/open_proposals.md, proposals/20261218103852_INC.json 확인",
+        "result": "같은 원인 개선안 pending. targets 5개 파일에 t_job_list.js 포함, doneProbe `showInformationMessage\\(`VibeManager VMW` 있음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-18 10:4x node tools/VibeManager/test/t_job_list.js 실행 결과 PASS 12, FAIL 1. 수정하지 않아 수정 뒤 검증은 미실행. 개선안 20261218103852_INC 반영 뒤 같은 명령에서 FAIL 0 이 기대값",
+    "status": "proposal",
+    "next_for_user": "",
+    "dupOf": "20261218103852_INC",
+    "summary": "새 개선안 없음. 같은 원인과 대상의 20261218103852_INC(pending)에 묶음. 앞 진단의 '시험 폴더가 빠짐'과 다르게 시험 파일 4개가 이름 바꾸기 백업과 같은 내용으로 돌아가 있음. 돌려놓은 주체는 미확인",
+    "proposal": null,
+    "followups": []
+  },
+  "proposal": "20261218103852_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261218103852_INC",
+    "at": "2026-12-18T10:41:52+09:00"
+  },
+  "progressAt": "2026-12-18T10:41:52+09:00",
+  "gone": true
+}

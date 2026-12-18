@@ -1,0 +1,194 @@
+{
+  "id": "20261217071504_SELF",
+  "at": "2026-12-17T07:15:04+09:00",
+  "ms": 1797459304143,
+  "source": "self",
+  "status": "applied",
+  "sig": "orch skills.js 역할 자체 스킬 위치를 tools/role 로 바꾸고 promptnote 의 .claude/skills/ 로 복사함 문구 수정",
+  "title": "orch-skills.js 역할 자체 스킬 위치를 tools/Role 로 바꾸고 promptNote 의 '.claude/skills/ 로 복사함' 문구 수정",
+  "evidence": "tools/VibeManager/orch-skills.js:44 roleOwn 이 .claude/skills 에서 role-<역할>-* 를 찾음(이번 반영 뒤 0개). orch-skills.js:57 promptNote 에 '작업이 끝나면 VM 이 .claude/skills/ 로 복사함' 이 남음. installed() 는 skillDir 로 찾아 원장 have 에 있는 role-* 이름은 '설치 안 됨' 으로 표시됨",
+  "targets": [
+    "tools/VibeManager/orch-skills.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_roles_skills.js",
+    "tools/VibeManager/test/t_orch_skills.js"
+  ],
+  "before_after": "전: roleOwn = .claude/skills/role-<역할>-*, 문구 = VM 이 복사함. 후: roleOwn = tools/Role/<역할>/skills/role-<역할>-*, own 스킬은 installed 로 봄, 문구에서 복사 안내 삭제",
+  "verify": "node tools/VibeManager/test/run_all.js tools/VibeManager --only t_orch_consult_roles,t_orch_roles,t_orch_roles_skills. 지금 PASS 20/99/9 FAIL 0(2026-12-17 07:09). 기대값 FAIL 0, promptNote 에 role-* 가 '설치 안 됨' 으로 나오지 않음(반영 전 미측정)",
+  "rollback": "orch-skills.js 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T08:28:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:29:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 353/353개 파일 통과(PASS 10989, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:26:22), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0828"
+    },
+    {
+      "at": "2026-12-18T08:30:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 08:34:20",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T08:34:59+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 5개 통과(35.8초), 문장 규칙 위반 0 · 38.6초(검사별 ms 구문 2824, 시험 35822, 문장 규칙 2710, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-skills.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-18 08:35:02",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261218083500_SELF, 20261218083501_SELF"
+    },
+    {
+      "at": "2026-12-18T08:35:02+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-18 08:33:03. node --check orch-skills.js, t_orch_skills.js 통과. run_all --only t_fs_retry,t_orch_roles,t_orch_roles_skills,t_orch_skills: 'ALL OK 파일 4/4 PASS 164 FAIL 0'(t_orch_skills 17 → 18). run_all --only t_orch_consult_roles,t_orch_roles,t_orch_roles_skills: 반영 전 'ALL OK 파일 3/3 PASS 142  · 변경 14개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T08-30-38_20261217071504SELF_claude_orch.log",
+      "sec": 174,
+      "costUsd": 1.1025053999999999,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/Harness/rules/toolhealth_t6_ok.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/toolhealth_scan.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-skills.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/selfcheck-s1.js",
+        "tools/VibeManager/test/run_all.js",
+        "tools/VibeManager/test/t_orch_skills.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/webview-kit.js",
+        "tools/VibeManager/test/t_sugg_owner.js"
+      ]
+    },
+    {
+      "at": "2026-12-18T08:39:45+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-18T09:10:23+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-18T09:09:01+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216042709_INC",
+  "kind": "fix",
+  "changeKind": "defect",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_roles_skills.js",
+    "tools/VibeManager/test/t_orch_skills.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797550071476,
+  "autoFp": "6138f59f29",
+  "applyStartMs": 1797550238740,
+  "aiEndMs": 1797550412643,
+  "verifyJudge": {
+    "at": "2026-12-18T08:34:20+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 5개 통과(35.8초), 문장 규칙 위반 0 · 38.6초(검사별 ms 구문 2824, 시험 35822, 문장 규칙 2710, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0828",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-skills.js"
+  ],
+  "appliedMs": 1797550499570,
+  "synced": [
+    "orch-skills.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/run_all.js tools/VibeManager --only t_orch_consult_roles,t_orch_roles,t_orch_roles_skills → 'ALL OK  파일 3/3  PASS 142  FAIL 0' (반영 전도 PASS 142 FAIL 0)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 PASS 29/104/9 FAIL 0 → 반영 뒤 PASS 29/104/9 FAIL 0. 적힌 20/99/9 는 지금 시험 건수와 다름, FAIL 0 은 같음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "실제 저장소로 promptNote 측정(pn_probe.js): role-* '설치 안 됨' 반영 전 6건(4gl 1, consultant 1, dbeng 1, fe 2, solution 1) → 반영 뒤 8역할 0건. 복사 문구 8역할 → 0역할. 고친 모듈 시험 t_fs_retry,t_orch_roles,t_orch_roles_skills,t_orch_skills 'ALL OK 파일 4/4 PASS 164 FAIL 0'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-skills.js",
+      "tools/VibeManager/test/t_orch_skills.js"
+    ],
+    "verify_result": "2026-12-18 08:33:03. node --check orch-skills.js, t_orch_skills.js 통과. run_all --only t_fs_retry,t_orch_roles,t_orch_roles_skills,t_orch_skills: 'ALL OK 파일 4/4 PASS 164 FAIL 0'(t_orch_skills 17 → 18). run_all --only t_orch_consult_roles,t_orch_roles,t_orch_roles_skills: 반영 전 'ALL OK 파일 3/3 PASS 142 FAIL 0' → 반영 뒤 'ALL OK 파일 3/3 PASS 142 FAIL 0'. promptNote role-* 설치 안 됨 6 → 0, 복사 문구 8역할 → 0. doc_style.py orch-skills.js --quiet: 반영 전 위반 0 → 반영 뒤 '문장 8 | 위반 0'. 전체 시험(run_all 인자 없음)은 지시대로 실행 안 함(게이트가 실행)",
+    "obsolete": null,
+    "note": "roleOwn = tools/Role/<역할>/skills/role-<역할>-*(SKILL.md 있는 폴더, 이름순). installed() 에 roleSkillDir 추가: role-<역할>-<이름> 앞부분으로 tools/Role 폴더를 찾아 SKILL.md 가 있으면 설치로 봄. 원장 이름 'role-4gl-asis-local(SKILL.md Read)' 처럼 뒤에 글이 붙은 것도 스킬 이름만 봄. 기대값 v3 은 before_after 만으로는 4gl 1건이 남아 같은 판정 함수 안에서 이름 앞부분만 보도록 보완함([기대값 확인]은 편집 전에 적지 못함). promptNote 에서 'VM 이 .claude/skills/ 로 복사함' 삭제. t_orch_skills.js 는 역할 스킬을 tools/Role 에 만들고 복사 문구가 없어야 통과하도록 바꾸고 3개 확인 추가. 편집 중 // 주석이 같은 줄 코드를 가린 것을 hook 이 잡아 /* */ 로 고침.",
+    "followups": [
+      {
+        "title": "역할 원장 have 에 스킬 이름 뒤 덧붙인 글로 기록되는 것 정리",
+        "evidence": "4gl 원장 have 키 'role-4gl-asis-local(SKILL.md Read)'(orch-skills.js list('4gl') 출력). noteUse 가 skills_used 값을 그대로 키로 씀(orch-skills.js noteUse)",
+        "targets": [
+          "tools/VibeManager/orch-skills.js",
+          "tools/VibeManager/test/t_orch_skills.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: skills_used 원문을 키로 저장. 후: noteUse 에서 /^[\\w:.-]+/ 앞부분만 키로 저장, 기존 키는 같은 이름으로 합침",
+        "verify": "node tools/VibeManager/test/run_all.js tools/VibeManager --only t_orch_skills. 반영 전 미측정. 기대값 원장 키에 '(' 포함 0건",
+        "rollback": "orch-skills.js 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "개선안 20261217071504_SELF 기대값 차이 기록",
+        "evidence": "적힌 기대 'PASS 20/99/9' 와 지금 시험 건수 29/104/9 다름. v3 기대값은 before_after 만으로 4gl 1건 남음(원장 키 뒤 덧붙인 글)",
+        "targets": [
+          "tools/VibeManager/orch-skills.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "판정 함수 roleSkillDir 에서 이름 앞부분만 봄으로 해소함",
+        "verify": "pn_probe 측정 role-* 설치 안 됨 6 → 0",
+        "rollback": "없음",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261217071504_SELF",
+  "earlyClosed": "2026-12-18T08:34:59+09:00",
+  "effectiveMs": 1797552541116,
+  "effectiveAt": "2026-12-18T09:09:01+09:00"
+}

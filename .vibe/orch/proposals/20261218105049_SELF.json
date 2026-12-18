@@ -1,0 +1,37 @@
+{
+  "id": "20261218105049_SELF",
+  "at": "2026-12-18T10:50:49+09:00",
+  "ms": 1797558649812,
+  "source": "self",
+  "status": "approved",
+  "sig": "split_list make_local_wsl.py nscm 값 코드 줄 n행 추가 rn",
+  "title": "split_list 에 make_local_wsl.py NSCM 값 코드 줄 7행(15, 16, 45, 48, 49, 53, 70) 추가해 move_list 비고 8줄과 맞춤",
+  "evidence": "move_list.csv:1227 비고 '코드에 NSCM 값 8줄. 근거 make_local_wsl.py:14'. make_local_wsl.py:14 ROOT = r\"C:\\Projects\\NSCM\", :15 SRC = os.path.join(ROOT, \"GSCM\", \"04.WSL\"), :16 DST = ...\"_asis_local\"..., :45 Initial Catalog=LGCE_SCMDEV, :48 conn_fp ... LGCE_FPDEV_TR, :49 pat_fp ... LGCE_FPDEV_TR, :53 <add name=\"GSCM\" ...FoxSqlDbAccess, :70 ROOT, \"GSCM\", \"_asis_local\", \"apps.txt\". split_list.csv 는 2026-12-18 확인 때 make_local_wsl.py 1행(순번 766, 대상 줄 14). 앞선 반영 실패 = 고정 기대값 7 → 8(실측 1 → 2) (반영 실패한 20261216111035_SELF 를 고친 안 · 원인 안의 검증 기대값이 고정 숫자 '지금 7, 변경 뒤 8' 이었음. 안을 쓴 12-16 11:10 뒤에 20261216111033_SELF 가 split_list 를 move_list 에 맞추며 make_local_wsl.py 행을 7행에서 1행으로 줄임(이전 판 split_list.csv.bak_prerestore_20261216_110907). 12-18 09:46:57~09:48:24 반영 세션 실측은 1 → 2 이고 기대 8 과 달라 v1, v2 가 실패함. 09:50:39 VMO 가 편집을 되돌림. 지금 split_list.csv 727행, make_local_wsl.py 행 1개(순번 766, 대상 줄 14). move_list.csv:1227 비고 '코드에 NSCM 값 8줄'. make_local_wsl.py 코드 줄 14, 15, 16, 45, 48, 49, 53, 70 중 7줄 빠짐)",
+  "targets": [
+    "Doc/vm_multi_project/p9/split_list.csv"
+  ],
+  "before_after": "전: make_local_wsl.py 행 1개(대상 줄 14). 후: 대상 줄 15, 16, 45, 48, 49, 53, 70 의 7행을 파일 끝에 더해 8행. 순번은 반영 직전 최대 순번 +1 부터 차례로 붙임. 열 15개는 순번 766 행과 같은 틀로 채움. '대상 줄'은 줄 번호, '줄 인용'은 그 줄 원문, 'NSCM 낱말'은 그 줄의 값(GSCM, LGCE_SCMDEV, LGCE_FPDEV_TR), 나머지 열은 766 행 값을 씀. 형식 utf-8 BOM, CRLF 그대로",
+  "verify": "python -I 로 split_list.csv(utf-8-sig) 를 읽어 다음을 잼. 반영 직전에 잰 값 기준. (1) 파일 열이 tools/AsisLocal/make_local_wsl.py 인 행 수: 반영 직전 N(2026-12-18 확인 1) → 반영 뒤 N+7. (2) 전체 행 수: 반영 직전 T → 반영 뒤 T+7. (3) 열 수 15개가 아닌 행 수, 순번 중복 수: 반영 직전 값과 같음. (4) 더한 7행의 줄 인용이 make_local_wsl.py 해당 줄 원문과 같음: 7/7",
+  "rollback": "VMO 반영 전 백업(.bak_<yyyymmdd>_self)으로 split_list.csv 를 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18 10:50:49",
+      "by": "VMO",
+      "what": "추가 항목 2건 포함됨(반영 실패한 20261216111035_SELF 에서): make_local_wsl.py NSCM 값 코드 줄 중 split_list 에 없는 6줄(15, 16, 48, 49, 53, 70) 행 추가 여부 판정 / 기대값 차이 기록: 20261216111035_SELF 기대 8 → 바로잡은 기대 2"
+    },
+    {
+      "at": "2026-12-18T11:20:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    }
+  ],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213192200_SELF",
+  "kind": "

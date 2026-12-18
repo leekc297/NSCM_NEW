@@ -57,6 +57,21 @@ const putBatch = () => { fs.mkdirSync(path.dirname(stF), { recursive: true }); f
     chk('직접 요청 컨설팅 = 줄에 넣고 role 없음, 보관 그대로 1건', r.ok && q2.length === 1 && !q2[0].role && q2[0].origin === 'consult' && rd(parkF).length === 1, { q2, pk: rd(parkF) });
     try { fs.unlinkSync(parkF); } catch (e) { /* 없음 */ }
     fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: {} })); }
+  // 4-2) 개선안 20261212120427_INC: 정기 실행 끔(noRegular, Role 컨설턴트가 맡음)이어도 직접 요청 대기열은 BATCH JOB 뒤 시작, 정기 실행은 0건
+  { fs.writeFileSync(reqF, '[]'); out = { summary: 's', assessment: [], roadmap: [], proposals: [] };
+    fs.writeFileSync(path.join(vibeDir, 'orch', 'consult', 'meta.json'), JSON.stringify({ lastMs: 1 })); // 주기, 보류 상한 모두 넘김 = 정기 실행 조건 참
+    putBatch(); cs.init({ paths, noRegular: true, mods: { 'orch-agent': agent, 'orch-improve': imp } });
+    const ts = cs.timerState(); chk('정기 실행 끔 = 정기 타이머, 첫 실행 없음, 대기열 확인 타이머 있음', !ts.timer && !ts.first && ts.qTimer, ts);
+    const r0 = recs.length, c0 = claudeN;
+    r = await cs.run(true, '정기끔'); chk('BATCH JOB 중 직접 요청 = 대기열 1건', cs.queue().length === 1 && r.queued === 1, r);
+    chk('BATCH JOB 중 1분 확인 = 정기 실행 안 함(보류 상한 넘어도)', cs.qTick() === null && claudeN === c0, { claudeN, c0 });
+    fs.unlinkSync(stF);
+    chk('BATCH JOB 끝 1분 확인 = 대기 주제 시작, 대기열 0건', cs.qTick() === '정기끔' && cs.queue().length === 0);
+    await new Promise(res => setTimeout(res, 50));
+    chk('1분 확인 다시 = 할 일 없음', cs.qTick() === null);
+    const reqs = recs.slice(r0).filter(e => e.type === 'consult.request');
+    chk('직접 실행 1건, 정기 실행 0건', claudeN === c0 + 1 && reqs.filter(e => e.manual).length === 1 && reqs.filter(e => !e.manual).length === 0, { claudeN, c0, reqs });
+    cs.dispose(); chk('dispose 뒤 타이머 0개', JSON.stringify(cs.timerState()) === '{"timer":false,"qTimer":false,"first":false}'); }
   // 5) orch-batch: ids 요청 = 범위 확정 AI 호출 없이 그 안으로 플랜
   fs.writeFileSync(reqF, '[]'); props.get('P2').status = 'applied';
   const rq = B.request({ title: '컨설팅 결과 작업: T', text: 't', ids: ['P1', 'P2', 'P9'], origin: 'consult' }); let intakeAi = 0;

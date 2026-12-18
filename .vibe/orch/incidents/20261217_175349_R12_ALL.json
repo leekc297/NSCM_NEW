@@ -1,0 +1,72 @@
+{
+  "id": "20261217_175349_R12_ALL",
+  "at": "2026-12-17T17:53:49+09:00",
+  "ms": 1797497629133,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U75 새 감지기 aiReplyLanguage 판정 필요(시험 운영 6건)",
+  "screen": "",
+  "sig": "R12|S13|U75|trial",
+  "count": 1,
+  "repeat": null,
+  "detail": "표본이 사용자 지적과 같은 현상인지 원본 기록과 대조하고 결과 JSON 에 detectorVerdict 를 real 또는 false 로 적음. 지적 원문: 갑자기 영문으로 나오네요.. vm의 기본 대화 언어는 한글입니다. · 표본 1) [감지기 추가 전 일] AI 답변 영어 1건 2026-12-16 17:08: _공통\\20261216_164639_claude console.jsonl, 판정한 답변 2건 중 한글 30% 미만 1건 · 마지막 2026-12-16 17:08 한글 0% 'Now the analysis md (append to the earlier cloud-reply analysis (S13|U75|20261216_164639_claude) / 2) [감지기 추가 전 일] AI 답변 영어 2건 2026-12-16 17:53: _공통\\20261216_174351_claude console.jsonl, 판정한 답변 8건 중 한글 30% 미만 2건 · 마지막 2026-12-16 17:53 한글 0% 'Rule files pass the sentence check. Last steps: memory update,  (S13|U75|20261216_1743",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U75|trial",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T18:05:04+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T18:06:12+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 완료 · 원인 engine: U75 표본은 VM 창 대화에서 AI 답변(console.jsonl 의 chat, assistant 줄)이 영어로 나간 실제 사례임. 근거는 20261216_164639_claude/console.jsonl:140, 20261216_174351_claude/console.jsonl:153, 20261217_160059_claude/console.jsonl:204, 20261217_163727_claude/console.jsonl:16, 20261217_165901_claude/console.jsonl:28 이고, 한글 비율은 0~8 · 감지기 판정 맞음(detectorVerdict real)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T18-05-21_inc20261217175349R12ALL_claude_orch.log",
+      "sec": 46,
+      "turns": 9,
+      "costUsd": 0.5197708000000001,
+      "files": []
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "handler": {
+    "by": "selfdiag",
+    "ref": "20261217175807_SELF",
+    "at": "2026-12-17T17:58:07+09:00"
+  },
+  "progressAt": "2026-12-17T17:58:07+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U75 표본은 VM 창 대화에서 AI 답변(console.jsonl 의 chat, assistant 줄)이 영어로 나간 실제 사례임. 근거는 20261216_164639_claude/console.jsonl:140, 20261216_174351_claude/console.jsonl:153, 20261217_160059_claude/console.jsonl:204, 20261217_163727_claude/console.jsonl:16, 20261217_165901_claude/console.jsonl:28 이고, 한글 비율은 0~8%임. 감지기 판정 함수는 tools/VibeManager/orch-usercheck.js:2565 aiReplyLanguage 임. AI가 진행 문장을 영어로 쓰는 원인은 미확인임.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "표본 원문 대조: Grep 과 sed 로 console.jsonl 의 assistant 줄 5건을 읽고 selfcheck/result.json 의 U75, U93 항목을 확인함",
+        "result": "5건 모두 작업 중간 진행 문장이 영어로 나감. 사용자 지적과 같은 현상임. 표본 6건 중 1건은 원본 줄 미확인"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 에서 같은 원인의 안을 찾음",
+        "result": "20261217175807_SELF(U75 기대값 24시간 뒤 다시 잼), 20261217180426_INC(U93 정정 장치), 20261217043958_INC(새 표본이 있을 때만 다시 올림)가 대기 중이라 새 안을 올리지 않음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-17 18:0x 에 Grep 으로 표본 문구 5건의 위치(위 줄 번호)를 확인하고, sed 로 두 줄 원문과 result.json 의 U75, U93 항목을 출력함. 수정한 파일이 없어 코드 시험은 미실행.",
+    "status": "resolved",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "level": "L2",
+    "levelWhy": "감지기 판정 1건을 확인함. 표본 5건을 원문과 대조했고 오판은 0건임. 원인 쪽 조치는 대기 안 3건이 맡고 있어 L3 로 올리지 않음",
+    "followups": [],
+    "proposal": null
+  }
+}

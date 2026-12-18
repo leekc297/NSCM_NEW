@@ -1,0 +1,226 @@
+{
+  "id": "20261217230651_SELF",
+  "at": "2026-12-17T23:06:51+09:00",
+  "ms": 1797516411077,
+  "source": "self",
+  "status": "applied",
+  "sig": "해석기 resolve pathslegacy 에 verifydir bedir 추가와 non legacy fe 기본값 정리",
+  "title": "해석기 resolve(), pathsLegacy 에 verifyDir, beDir 추가와 non-legacy FE 기본값 정리",
+  "evidence": "vibe-ctx.js:251-263 out 에 verifyDir, beDir 키 없음. harness.json:14 verifyDir 'Doc\\\\verify', vibe-ctx.js:505 HARNESS_PATH_KEYS 에 verifyDir 있음. vibe-ctx.js:253 non-legacy 에서도 paths.fe 가 없으면 'nscm-fe'. extension.js:103-113 pathsLegacy 도 같은 키 없음",
+  "targets": [
+    "tools/VibeManager/vibe-ctx.js",
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_claude_login.js",
+    "tools/VibeManager/test/t_copilot_bridge.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_orch_decide.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve_prior.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_paths_memo.js",
+    "tools/VibeManager/test/t_project_create.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_quick_common.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_skills.js",
+    "tools/VibeManager/test/t_spec_ctx.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_vm_projects.js",
+    "tools/VibeManager/test/t_vm_settings.js",
+    "tools/VibeManager/test/t_vm_settings_conn.js",
+    "tools/VibeManager/test/t_vm_settings_env.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_vmo_tabs.js",
+    "tools/VibeManager/test/t_wb_free.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_vma_resume.js",
+    "tools/VibeManager/test/t_wb_vmu_twin.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "전: 검증 폴더를 쓰는 곳마다 root+'Doc/verify' 결합. 후: legacy = harness verifyDir → Doc/verify, non-legacy = paths.verify → <doc>/verify. beDir = legacy 설정 → nscm-be, non-legacy = paths.be. non-legacy tobeDir 기본값은 사람 결정 1 결과를 따름. NSCM 값 같음",
+  "verify": "node tools/VibeManager/test/t_vibe_ctx.js: 반영 전 ALL PASS 71(CHANGELOG 2026-12-16 10:29 기록) → 반영 뒤 verifyDir, beDir 시험 추가로 PASS 수 증가, FAIL 0",
+  "rollback": "vibe-ctx.js, extension.js .bak 복원",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-17T23:39:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T23:39:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작 전에 VMO 가 다시 시작됨(창 다시 로드). 다시 대기"
+    },
+    {
+      "at": "2026-12-17T23:41:29+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T23:42:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 348/348개 파일 통과(PASS 10850, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:38:56), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self2342"
+    },
+    {
+      "at": "2026-12-17T23:42:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17 23:52:20",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-17T23:56:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 348/348개 파일 통과(PASS 10853, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js, vibe-ctx.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17 23:56:25",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261217235625_SELF"
+    },
+    {
+      "at": "2026-12-17T23:56:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-17 23:51:35. (1) t_vibe_ctx.js 반영 전 ALL PASS 71 → 반영 뒤 ALL PASS 74. (2) run_all.js --only 32개: 첫 실행 'FAIL t_spec_ctx.js PASS 35 FAIL N1 NSCM 반환 키 37개 = 35키'. t_spec_ctx 키 목록 갱신 뒤 'ALL OK 파일 32/32 PASS 1222 FAIL 0 재실행 0 13.9s'. (3) node --check vibe-ctx.js, extension.js, t_vibe_ctx.js, t_spec · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/extension.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T23-42-55_20261217230651SELF_claude_orch.log",
+      "sec": 553,
+      "costUsd": 1.2203501999999997,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/test/t_spec_ctx.js",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/VibeManager/vibe-ctx.js"
+      ]
+    },
+    {
+      "at": "2026-12-18T00:10:29+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-18T00:08:08+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261217_161711",
+  "kind": "fix",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_claude_login.js",
+    "tools/VibeManager/test/t_copilot_bridge.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_orch_decide.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve_prior.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_paths_memo.js",
+    "tools/VibeManager/test/t_project_create.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_quick_common.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_skills.js",
+    "tools/VibeManager/test/t_spec_ctx.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_vm_projects.js",
+    "tools/VibeManager/test/t_vm_settings.js",
+    "tools/VibeManager/test/t_vm_settings_conn.js",
+    "tools/VibeManager/test/t_vm_settings_env.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_vmo_tabs.js",
+    "tools/VibeManager/test/t_wb_free.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_vma_resume.js",
+    "tools/VibeManager/test/t_wb_vmu_twin.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1797518481708,
+  "autoFp": "0ae819bc75",
+  "applyStartMs": 1797518575375,
+  "aiEndMs": 1797519128337,
+  "verifyJudge": {
+    "at": "2026-12-17T23:52:21+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 348/348개 파일 통과(PASS 10853, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261217_self2342",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js",
+    "vibe-ctx.js"
+  ],
+  "appliedMs": 1797519383297,
+  "synced": [
+    "extension.js",
+    "vibe-ctx.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_vibe_ctx.js: 반영 전 'ALL PASS 71'(23:3x 실측, CHANGELOG 기록과 같음) → 반영 뒤 'ALL PASS 74'. 새 시험 'PASS V1 NSCM legacy verifyDir=C:\\Projects\\NSCM\\Doc\\verify beDir=C:\\Projects\\NSCM\\nscm-be', 'PASS V2 non-legacy paths.doc → <doc>/verify, paths.be', 'PASS V3 non-legacy paths.verify 우선, paths.be 없음 = 빈 값'. FAIL 0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vibe-ctx.js",
+      "tools/VibeManager/extension.js",
+      "tools/VibeManager/test/t_vibe_ctx.js",
+      "tools/VibeManager/test/t_spec_ctx.js"
+    ],
+    "verify_result": "2026-12-17 23:51:35. (1) t_vibe_ctx.js 반영 전 ALL PASS 71 → 반영 뒤 ALL PASS 74. (2) run_all.js --only 32개: 첫 실행 'FAIL t_spec_ctx.js PASS 35 FAIL N1 NSCM 반환 키 37개 = 35키'. t_spec_ctx 키 목록 갱신 뒤 'ALL OK 파일 32/32 PASS 1222 FAIL 0 재실행 0 13.9s'. (3) node --check vibe-ctx.js, extension.js, t_vibe_ctx.js, t_spec_ctx.js 통과. (4) python tools/Docs/doc_style.py vibe-ctx.js extension.js --quiet: 'vibe-ctx.js | 문장 11 | 위반 0', 'extension.js | 문장 316 | 위반 0'으로 반영 전 0, 0과 같음",
+    "obsolete": null,
+    "note": "t_spec_ctx.js 는 targets 목록에 없지만 [고친 모듈의 시험] 32개에 들어 있고 vibe-ctx resolve() 반환 키 35개를 고정 기대값으로 둠(t_spec_ctx.js:37,47). 이번 안의 키 2개 추가로 생긴 기대값 차이라 KEYS35 에 verifyDir, beDir 를 더하고 수 비교를 목록 길이로 바꿈. 검사 조건은 줄이지 않음. 승인 범위 밖 수정이라 반영 확정 전 확인 필요. before_after 의 'non-legacy tobeDir 기본값은 사람 결정 1 결과를 따름'은 결정 내용을 찾지 못해 tobeDir 기본값 'nscm-fe' 를 그대로 둠(followups 1건). extension.js 는 pathsLegacy 끝 키 2개만 Edit 로 고침. 대기 안 20261217230701_SELF 는 extension.js 의 'Doc', 'verify' 5곳이 남아 해결 안 됨. 나머지 대기 안 5건은 이번 변경과 관계없어 also_resolved 에 적지 않음.",
+    "also_resolved": [],
+    "followups": [
+      {
+        "title": "non-legacy 프로젝트 tobeDir 기본값 'nscm-fe' 정리(사람 결정 1 반영)",
+        "evidence": "tools/VibeManager/vibe-ctx.js:253 tobeDir: abs(val('tobeDir', 'fe', 'nscm-fe')). non-legacy 에서 paths.fe 가 없으면 NSCM 폴더 이름이 기본값이 됨. 이번 안 before_after 는 '사람 결정 1 결과를 따름'이라고만 적었고 결정 내용은 찾지 못함",
+        "targets": [
+          "tools/VibeManager/vibe-ctx.js",
+          "tools/VibeManager/test/t_vibe_ctx.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: non-legacy paths.fe 없음 = <root>/nscm-fe. 후: 결정 1 결과(예: 빈 값, beDir 와 같은 식). legacy 값은 같음",
+        "verify": "node tools/VibeManager/test/t_vibe_ctx.js: 지금 ALL PASS 74. 기대 = non-legacy paths.fe 없음 사례 시험 추가 뒤 FAIL 0. 반영 전 미측정",
+        "rollback": "vibe-ctx.js 해당 줄 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261217230651_SELF",
+  "effectiveMs": 1797520088242,
+  "effectiveAt": "2026-12-18T00:08:08+09:00"
+}

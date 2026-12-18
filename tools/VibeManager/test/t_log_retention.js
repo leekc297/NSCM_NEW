@@ -41,6 +41,25 @@ fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.strin
 chk('logKeepDays 0 = 끔', LR.prune({ root, vibeDir, now: NOW }).removed.length === 0 && ex('nscm-be/logs/nscm.20261101.log'));
 fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { logRetention: false } }));
 chk('logRetention false = 끔', LR.prune({ root, vibeDir, now: NOW }).off === true);
+// 개선안 20261213140145_SELF: 창 로드 기록 날짜 파일 = 보관 일수가 지나면 창 로드 줄만 activations.jsonl 로 옮기고 지움
+{ const r2 = path.join(root, 'act'); const od = path.join(r2, '.vibe', 'orch'); fs.mkdirSync(od, { recursive: true }); const F = n => path.join(od, n); const J = o => JSON.stringify(o);
+  fs.writeFileSync(F('activations.jsonl'), J({ ms: 1, pid: 1 }) + '\n' + J({ ms: 2, pid: 2 })); // 끝 줄바꿈 없음
+  fs.writeFileSync(F('activations_20261120.jsonl'), [J({ ms: 2, pid: 2 }), J({ ms: 3, pid: 3 }), J({ ms: 3, pid: 3 }), J({ at: 'x', kind: 'lock.stopclean' }), '{깨진 줄'].join('\n') + '\n');
+  fs.writeFileSync(F('activations_20261201.jsonl'), J({ ms: 4, pid: 4 }) + '\n');
+  const q = { root: r2, vibeDir: path.join(r2, '.vibe'), now: NOW, keepDays: 7, force: true }; const b0 = fs.readFileSync(F('activations.jsonl'), 'utf8');
+  LR.prune(Object.assign({ dry: true }, q)); chk('창 로드 기록: dry = 원 파일과 날짜 파일 그대로', fs.readFileSync(F('activations.jsonl'), 'utf8') === b0 && fs.existsSync(F('activations_20261120.jsonl')));
+  LR.prune(q); const ms = fs.readFileSync(F('activations.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l).ms);
+  chk('창 로드 기록: 12일 전 날짜 파일 지움, 창 로드 줄만 원 파일에 남고 겹친 줄은 1번, 1일 전 파일 남김', JSON.stringify(ms) === '[1,2,3]' && !fs.existsSync(F('activations_20261120.jsonl')) && fs.existsSync(F('activations_20261201.jsonl')), ms);
+}
+// 개선안 20261217230656_SELF: BE 로그 폴더 = 프로젝트 팩 logDir(orch-dict pack.beLogDir). 시험 프로젝트 팩 logDir = app-be/logs
+{ const r3 = path.join(root, 'pj'); const W = (rel, s) => { const f = path.join(r3, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); return f; };
+  W('vibe/project.json', JSON.stringify({ packs: { tobeBe: 'testpack' } }));
+  W('tools/packs/tobe-be/testpack/contract.js', "module.exports = { tobeBe: { logDir: () => 'app-be/logs' } };");
+  W('tools/Harness/harness.json', JSON.stringify({ orch: {} }));
+  const t9 = new Date(NOW - 9 * DAY); for (const rel of ['app-be/logs/nscm.20261120.log', 'nscm-be/logs/nscm.20261120.log']) fs.utimesSync(W(rel, 'x'), t9, t9);
+  const r4 = LR.prune({ root: r3, vibeDir: path.join(r3, '.vibe'), now: NOW, keepDays: 7, dry: true }).removed.map(x => x.file);
+  chk('시험 프로젝트 beLogDir = app-be/logs 만 대상, nscm-be/logs 는 대상 아님', JSON.stringify(r4) === '["app-be/logs/nscm.20261120.log"]', r4);
+}
 // logpipe: 날짜가 바뀌면 분할, part 이름에 그 내용의 날짜
 { const d = path.join(root, 'lp'); fs.mkdirSync(d); const logF = path.join(d, '2026-12-01T09-00-00_NSCM_BE.log'); let t = new Date(2026, 11, 1, 23, 59, 0).getTime();
   const w = LP.rotatingWriter(logF, 1048576, 5, null, { keepDays: 7, now: () => t });

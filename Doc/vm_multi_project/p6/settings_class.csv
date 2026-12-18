@@ -34,6 +34,4 @@ vibeManager.orch.autoOpen,도구 실행값,,,VS Code 시작 동작
 vibeManager.orch.stopServersOnExit,도구 실행값,,,VS Code 종료 동작
 vibeManager.orch.offthread,도구 실행값,,,VM 스레드 실행 방식
 vibeManager.orch.engineProcess,도구 실행값,,,VMO 엔진 실행 위치
-vibeManager.orch.visionEnabled,도구 실행값,,,VMO 점검 동작
 vibeManager.jobs.interruptedKeepHours,도구 실행값,,,중단 작업 보관 시간
-vibeManager.orch.visionEveryDays,도구 실행값,,,VMO 점검 주기

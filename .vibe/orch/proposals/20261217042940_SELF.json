@@ -1,0 +1,221 @@
+{
+  "id": "20261217042940_SELF",
+  "at": "2026-12-17T04:29:40+09:00",
+  "ms": 1797449380381,
+  "source": "self",
+  "status": "applied",
+  "sig": "sn|newdet|sendwaitchiplost",
+  "title": "사용자 지적 감지기 추가 U114 sendWaitChipLost: VMA 에서 프롬프트 입력 뒤 실제 실행될 때까지 대기 메시지와 대기 시간이 보이지 않음",
+  "evidence": "사용자 지적(2026-12-15T17:01:49+09:00) \"vma 에서 프롬프트 입력 후 실제 실행 될 때까지 대기 메세지와 대기시간이 보여야 하는데 보이지 않습니다.\"",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_agent_bind_pending.js",
+    "tools/VibeManager/test/t_applyfail_cause_gone.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_engine_hotreload.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_joblist_engine.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve_prior.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck_trial.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_task_pick.js",
+    "tools/VibeManager/test/t_trim_done_fix.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "DETECTORS 에 sendWaitChipLost 없음 → 추가. 판정: 사용자 전송 시각부터 AI 첫 출력(답, 도구, 생각)까지 30초 넘는 턴에서 그 사이 대기 칩 표시 기록이 없거나 첫 출력 전에 지워졌으면 실패 · 읽을 기록: .vibe/history/*/console.jsonl 의 user 전송 시각, claude start, busy, attached, 첫 assistant 출력 시각, 웹뷰 pendAi 표시 기록. user_checks.json U114 status pending-detector → active",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(새 감지기 통과/실패 표본 포함)",
+  "rollback": "두 파일을 반영 전 스냅샷으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T03:44:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T03:44:10+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10920, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 03:43:49), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0344"
+    },
+    {
+      "at": "2026-12-18T03:44:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 03:48:32",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T03:51:22+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10932, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-usercheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-18 03:51:23",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218035123_SELF"
+    },
+    {
+      "at": "2026-12-18T03:51:23+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-18 03:4x · v1 반영 전 ALL PASS(1393) → 반영 뒤 ALL PASS(1405) · run_all.js --only 37개: 'ALL OK  파일 37/37  PASS 2893  FAIL 0  재실행 0' · doc_style.py orch-usercheck.js --quiet: '문장 672 | 위반 0'(반영 전 0) · node --check orch-usercheck.js 통과, user_checks.json JSON 읽기 통과 · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-18T03-44-20_20261217042940SELF_claude_orch.log",
+      "sec": 248,
+      "costUsd": 1.3223180000000003,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    },
+    {
+      "at": "2026-12-18T06:24:27+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-18T06:23:35+09:00"
+    }
+  ],
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|U114",
+  "kind": "detector",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_agent_bind_pending.js",
+    "tools/VibeManager/test/t_applyfail_cause_gone.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_engine_hotreload.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_joblist_engine.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve_prior.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck_trial.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_task_pick.js",
+    "tools/VibeManager/test/t_trim_done_fix.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797533040082,
+  "autoFp": "354fa05b41",
+  "applyStartMs": 1797533060562,
+  "aiEndMs": 1797533308755,
+  "verifyJudge": {
+    "at": "2026-12-18T03:48:32+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10932, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261218_self0344",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-usercheck.js"
+  ],
+  "appliedMs": 1797533481862,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager · 반영 전 ALL PASS(PASS 1393줄, U114 표본 없음) → 반영 뒤 ALL PASS(PASS 1405줄, 'PASS U114 실패 표본: 보낸 글 돌려보냄(chat user)이 칩을 지움(12-15 원인) = 실패 1', 'PASS U114 통과 표본: 지금 칩 코드, 첫 출력까지 40초 = 0' 포함 12줄)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-18 03:4x · v1 반영 전 ALL PASS(1393) → 반영 뒤 ALL PASS(1405) · run_all.js --only 37개: 'ALL OK  파일 37/37  PASS 2893  FAIL 0  재실행 0' · doc_style.py orch-usercheck.js --quiet: '문장 672 | 위반 0'(반영 전 0) · node --check orch-usercheck.js 통과, user_checks.json JSON 읽기 통과",
+    "obsolete": null,
+    "note": "칩 표시 기록이 남지 않아 console.jsonl 의 실제 메시지 순서와 간격을 workbench.js 칩 코드(U109 와 같은 범위)에 재생해 판정함. 대기 안 9건은 해당 감지기, 함수가 orch-usercheck.js 에 없어 also_resolved 없음. orch-usercheck.js 는 이 안의 반영 대상이라 다른 작업 파일 제한은 해당 없음",
+    "also_resolved": [],
+    "followups": [
+      {
+        "title": "U114 감지기를 저장소 실제 console.jsonl 로 1회 돌려 12-15 VMA 30초 넘는 턴 6개 판정 확인",
+        "evidence": "user_checks.json U114 why '12-15 VMA 34턴 중 첫 출력까지 30초 이상 6턴' · 이번 반영은 가짜 기록 표본만 확인",
+        "targets": [
+          "tools/VibeManager/test/t_orch_usercheck.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: 실제 기록 판정 미확인 / 후: 12-15 기록 표본(console.jsonl 발췌)을 시험에 넣어 지금 칩 코드 = 0, 12-15 이전 칩 코드 = 실패 확인",
+        "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS. 지금 값 미측정",
+        "rollback": "추가한 표본 줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261217042940_SELF",
+  "effectiveMs": 1797542615215,
+  "effectiveAt": "2026-12-18T06:23:35+09:00"
+}

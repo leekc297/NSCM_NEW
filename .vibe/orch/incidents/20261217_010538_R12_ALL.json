@@ -1,0 +1,129 @@
+{
+  "id": "20261217_010538_R12_ALL",
+  "at": "2026-12-17T01:05:38+09:00",
+  "ms": 1797437138433,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S8 개선안 효과: 개선안 반영 뒤 같은 사건 8건: 게이트 시험이 VM 밖 파일 변경으로 무효가 되면 그 파일을 읽는 시험만 다시 실행(시험별 VM 밖 읽기 표",
+  "screen": "",
+  "sig": "R12|S8|20261216020630_INC",
+  "count": 1,
+  "repeat": null,
+  "detail": "개선안 20261216020630_INC 반영 2026-12-16 03:45 · 효력 뒤 8건, 기준 4건 · 재발 20261216_234915_R12_ALL_2, 20261216_234915_R12_ALL, 20261216_234914_R12_ALL_3, 20261216_234914_R12_ALL_2 · 서명 R12|S13|U49, selfcheck",
+  "evidence": {
+    "check": "S8",
+    "key": "S8|20261216020630_INC",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T01:11:06+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T01:13:25+09:00",
+      "what": "같은 문제를 다루는 개선안 20261217011022_VISION 에 붙임"
+    },
+    {
+      "at": "2026-12-17T01:13:25+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 개선안 20261216020630_INC 의 일부 시험만 다시 돌리는 경로가 반영 뒤 게이트에서 동작하지 않음. orch-selfcheck.js:299 는 읽기 표 VM 지문이 지금 VM 지문과 다르면 전체로 판정함. 반영으로 VM 지문이 바뀌므로 :318 이 시험 도중 VM 밖 변경에 실행을 멈추고, :201 이 멈춘 실행의 표를 버려 같은 조건이 되풀이됨. 12-16 03:46 이후 일부 다시 실행 기록 0건(history.jsonl), 다시 잰 4회 모두 전체 171~360초(events.jsonl 12076, 12127, 1 · 문장 검사 보고 파일 1개: Doc/_doc_style/orch-batch.js.style.csv · 같이 도는 반영이 바꾼 파일 2개: tools/VibeManager/orch-batch.js, tools/VibeManager/test/t_orch_batch.js · 같은 개선안이 이미 있음 20261217011022_VISION(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T01-11-23_inc20261217010538R12ALL_claude_orch.log",
+      "sec": 116,
+      "turns": 20,
+      "costUsd": 1.1568058,
+      "files": []
+    },
+    {
+      "at": "2026-12-17T10:57:08+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S8 항목에서 사라졌지만 개선안 20261217011022_VISION 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-18T07:34:13+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S8 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217011022_VISION",
+    "at": "2026-12-17T01:13:25+09:00"
+  },
+  "progressAt": "2026-12-17T01:13:25+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "개선안 20261216020630_INC 의 일부 시험만 다시 돌리는 경로가 반영 뒤 게이트에서 동작하지 않음. orch-selfcheck.js:299 는 읽기 표 VM 지문이 지금 VM 지문과 다르면 전체로 판정함. 반영으로 VM 지문이 바뀌므로 :318 이 시험 도중 VM 밖 변경에 실행을 멈추고, :201 이 멈춘 실행의 표를 버려 같은 조건이 되풀이됨. 12-16 03:46 이후 일부 다시 실행 기록 0건(history.jsonl), 다시 잰 4회 모두 전체 171~360초(events.jsonl 12076, 12127, 12193, 12754). 재발 4건 중 20261216_234914_R12_ALL_2(15:09, 413초)는 VM 밖 변경 없이 전체 1회가 300초를 넘긴 것임.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "개선안 20261216020630_INC 와 재발 사건 4건, events.jsonl 12-16 14:55~18:00 자가진단 기록 35줄 조회",
+        "result": "VM 밖 변경 무효 10회, 다시 잼 12회, 일부 다시 실행 기록 0건"
+      },
+      {
+        "grade": "A",
+        "what": "지금 s2_ext_deps.json 으로 extRerunPlan 모의 실행(사건 파일 6개)",
+        "result": "기존 파일 변경은 시험 0~4개만 고름. 표가 최신이면 일부 실행이 됨. 진단 확인"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 대조",
+        "result": "20261217011022_VISION(pending)이 같은 원인(:299, :318, :201)과 같은 대상(orch-selfcheck.js)임"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 파일을 고치지 않음. 확인 명령 node -e 로 orch-selfcheck.extRerunPlan 모의 실행(2026-12-17 01:10). 출력: make_docs.py → t_packs.js, t_s1_undef.js. design_doc_words.json → t_s1_undef.js. doc_style_rules.csv → 3개.",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "반영 게이트에서 읽기 표를 다시 만드는 시험 실행은 VM 밖 파일 변경으로 멈추지 않고, 끝난 뒤 바뀐 파일을 읽은 시험만 다시 돌림",
+      "dupOf": "20261217011022_VISION",
+      "evidence": "orch-selfcheck.js:199 의 tOut, :201 의 r.stopped 이면 표 버림, :299 의 deps.fp !== fp 이면 full, :318 의 s2StopWhy. events.jsonl 12076, 12127, 12193, 12754 는 다시 잰 전체 실행 171~360초. history.jsonl extRerun 0건",
+      "targets": [
+        "tools/VibeManager/orch-selfcheck.js"
+      ],
+      "before_after": "20261217011022_VISION 과 같음",
+      "verify": "20261217011022_VISION 과 같음. 지금 값: 12-16 03:46 이후 다시 잰 게이트 12회, 일부 다시 실행 0회",
+      "rollback": "orch-selfcheck.js 를 반영 전 백업으로 되돌림",
+      "level": "L3",
+      "levelWhy": "L3 안(20261216020630_INC) 반영 뒤 같은 묶음 U49 가 8건(기준 4건) 다시 걸림. 소스에서 확인한 원인은 그 안 구현의 멈춤 조건(:299, :318, :201)이고 목적과 구조는 맞음. 그래서 L4 로 올리지 않고 같은 L3 안의 보완(20261217011022_VISION)으로 묶음",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U49"
+        ],
+        "funcs": [
+          {
+            "file": "orch-selfcheck.js",
+            "fn": "s2StopWhy"
+          },
+          {
+            "file": "orch-selfcheck.js",
+            "fn": "extRerunPlan"
+          }
+        ],
+        "events": [
+          {
+            "type": "selfcheck",
+            "where": {
+              "stale": true,
+              "staleWhy": "VM 밖 파일 변경",
+              "restaleNo": 0
+            }
+          }
+        ]
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261217011022_VISION",
+  "gone": true
+}

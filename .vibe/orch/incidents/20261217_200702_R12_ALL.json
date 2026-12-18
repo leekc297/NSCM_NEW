@@ -1,0 +1,122 @@
+{
+  "id": "20261217_200702_R12_ALL",
+  "at": "2026-12-17T20:07:02+09:00",
+  "ms": 1797505622280,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 검증 2건",
+  "screen": "",
+  "sig": "R12|S13|U21|검증|20261217195325_INC|1797505544000",
+  "count": 1,
+  "repeat": null,
+  "detail": "원인 부류 검증 2건 · 다른 부류(부류마다 2건 미만이면 따로 올리지 않음) 게이트 시험 1, 반영 안 됨 1 · 고친 안 반영 완료 69건 제외 · 할 일 없음 반려 2건 제외 · 원인이 없어진 공통 시험 실패 4건 제외 · 개선안 2개 · 마지막 2026-12-17 20:05 20261217195325_INC '반영 실패. 검증 실패: 실행한 항목 실패 1건(v4). node --check orch-batch.js → CHECK_OK. t_orch_ba' · 20261216224924_SELF 2026-12-17 17:21, 20261217195325_INC 2026-12-17 20:05",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U21|검증|20261217195325_INC|1797505544000",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T20:10:54+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T20:13:37+09:00",
+      "what": "같은 문제를 다루는 개선안 20261217160307_SELF 에 붙임"
+    },
+    {
+      "at": "2026-12-17T20:13:39+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 개선안 검증 작성 규칙(tools/VibeManager/orch-improve.js:68 VERIFY_RULE '기대값은 개선안을 쓰는 지금 그 명령을 돌려 잰 값으로 \"반영 전 N → 반영 뒤 기대 M\" 처럼 적는다')과 tools/VibeManager/orch-batch.js:1153 이 안 작성 시점의 절대 건수, 고정 항목 목록을 기대값으로 적게 함. 반영 시점 값이 달라지면 결과 expect 정정이 orch-verify.js:153-156 에서 '기대값 바로잡음 인정 안 됨'으로 fail 처리됨. 20261216224924 · 감지기 판정 맞음(detectorVerdict real) · 같이 도는 반영이 바꾼 파일 2개: tools/VibeManager/orch-verify.js, tools/VibeManager/test/t_orch_verify_expect.js · 같은 개선안이 이미 있음 20261217160307_SELF(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T20-11-02_inc20261217200702R12ALL_claude_orch.log",
+      "sec": 145,
+      "turns": 21,
+      "costUsd": 1.049022,
+      "files": []
+    },
+    {
+      "at": "2026-12-17T21:37:12+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261217160307_SELF 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217160307_SELF",
+    "at": "2026-12-17T20:13:39+09:00"
+  },
+  "progressAt": "2026-12-17T20:13:39+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "개선안 검증 작성 규칙(tools/VibeManager/orch-improve.js:68 VERIFY_RULE '기대값은 개선안을 쓰는 지금 그 명령을 돌려 잰 값으로 \"반영 전 N → 반영 뒤 기대 M\" 처럼 적는다')과 tools/VibeManager/orch-batch.js:1153 이 안 작성 시점의 절대 건수, 고정 항목 목록을 기대값으로 적게 함. 반영 시점 값이 달라지면 결과 expect 정정이 orch-verify.js:153-156 에서 '기대값 바로잡음 인정 안 됨'으로 fail 처리됨. 20261216224924_SELF v3, v5(30→실측 36→39, 1139→실측 1377→1380), 20261217195325_INC v4(3건 고정 목록 → 실측 4건, endedN 387→391)",
+    "actions": [
+      {
+        "grade": "A",
+        "what": ".vibe/orch/proposals 의 20261217195325_INC, 20261216224924_SELF 에서 verifyJudge, result.verify_items, repair, history 확인",
+        "result": "두 건 모두 코드 시험 통과, 기대값 정정 미인정으로 실패. 둘 다 상대 기대값으로 고친 안(20261217200632_SELF, 20261217172147_SELF)이 pending"
+      },
+      {
+        "grade": "A",
+        "what": "orch-improve.js:66-70, orch-verify.js:140-170, orch-batch.js:1153 읽기. open_proposals.md 의 기대값 관련 안 대조",
+        "result": "20261217160307_SELF 에 같은 원인과 같은 대상(VERIFY_RULE)으로 U21 검증 부류 4건이 이미 붙어 있음(20261216224924_SELF 포함). 20261217175658_INC 가 orch-verify.js REL_ITEM 판정 반영 중"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 파일 수정 없음, 진단만 함(2026-12-17 20:12:53 확인)",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "proposal": {
+      "title": "개선안 검증 기대값을 반영 직전 실측 기준 상대값으로 적기(시험 PASS 수, 행 수, 바뀌는 항목 목록)",
+      "dupOf": "20261217160307_SELF",
+      "level": "L3",
+      "levelWhy": "같은 원인(작성 시점 절대 기대값 → 반영 시점 정정 미인정) 반영 실패 2건 24시간 안(20261216224924_SELF 17:21, 20261217195325_INC 20:05). 20261217160307_SELF 에 같은 원인 4건 묶임",
+      "evidence": "20261216224924_SELF verifyJudge '실행한 항목 실패 2건(v3, v5)', 기대 30, 1139 → 반영 직전 36, 1377 → 반영 뒤 39, 1380(+3 일치). 20261217195325_INC verifyJudge '실행한 항목 실패 1건(v4)', 기대 '184, 185, 186 3건' → 실측 184, 185, 186, 384(endedN 387→391). 원인 문장 orch-improve.js:68, orch-batch.js:1153. 판정 orch-verify.js:153-156. 20261217160307_SELF 는 시험 PASS 줄 수만 다룸. 195325 는 항목 목록 고정이라 그 안 반영 때 문장 범위를 행 수, 항목 목록까지 넓혀야 함",
+      "targets": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "전: 기대값을 안 작성 시점 값으로 '반영 전 N → 반영 뒤 M', 고정 항목 목록으로 적음. 후: '반영 직전 같은 명령으로 다시 잰 값 N → 반영 뒤 N+k', 바뀌는 항목은 '반영 직전 같은 스크립트로 센 K 목록과 같음'으로 적음. orch-verify.js REL_ITEM(/반영 직전/)에 맞아 정정으로 보지 않음",
+      "verify": "node tools/VibeManager/test/t_orch_batch.js tools/VibeManager: 반영 직전 PASS 수 N → 반영 뒤 N, FAIL 0(81줄 문장 검사를 새 문장으로 바꿈). node -e \"console.log(/반영 직전/.test(require('./tools/VibeManager/orch-improve').VERIFY_RULE))\": 반영 전 false → 반영 뒤 true",
+      "rollback": "orch-improve.js VERIFY_RULE, orch-batch.js:1153, t_orch_batch.js:81 을 반영 전 문장으로 되돌림",
+      "doneProbe": [
+        {
+          "file": "tools/VibeManager/orch-improve.js",
+          "has": "반영 직전 같은 명령으로 다시 잰 값"
+        },
+        {
+          "file": "tools/VibeManager/orch-batch.js",
+          "has": "반영 직전 같은 명령으로 다시 잰 값"
+        },
+        {
+          "file": "tools/VibeManager/test/t_orch_batch.js",
+          "has": "반영 직전 같은 명령으로 다시 잰 값"
+        }
+      ],
+      "recurSig": {
+        "rules": [
+          "R12|S13|U21|검증"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-improve.js:VERIFY_RULE"
+        ],
+        "events": []
+      },
+      "impact": "fix"
+    },
+    "followups": []
+  },
+  "proposal": "20261217160307_SELF",
+  "gone": true
+}

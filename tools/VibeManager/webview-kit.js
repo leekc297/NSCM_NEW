@@ -103,7 +103,67 @@ function kitZoom(st,selector,key,opt){opt=opt||{};const c=document.querySelector
   c.addEventListener('wheel',function(e){if(!e.ctrlKey||!e.deltaY)return;e.preventDefault();const b=opt.before?opt.before():undefined;set(z+(e.deltaY<0?0.1:-0.1),true);if(opt.after)opt.after(b);},{passive:false});
   c._kz={get:function(){return z;},set:set};return c._kz;}
 
+// ⑤ 이중 진자(개선안 20261214082427_SELF): 응답 대기 그림의 운동식과 그리기. 종전 workbench.js DP~dpRun, orchestra.js DP~dpTick 과 같은 식과 값
+//   kitDp(pick, vis): pick('L1'|'L2'|'B1'|'C'|'B2') = 그릴 요소, vis() = false 면 계산을 멈추고 0.5초마다 다시 봄(생략하면 늘 계산)
+//   돌려줌 { D: 상태, step, draw, reset, run(on) }. 감쇠 없음, RK4 적분, 매 그림마다 처음 에너지 E0 유지
+function dpAcc(a1,a2,w1,w2){const g=9.8,d=a1-a2,den=3-Math.cos(2*d);
+  return[(-g*3*Math.sin(a1)-g*Math.sin(a1-2*a2)-2*Math.sin(d)*(w2*w2+w1*w1*Math.cos(d)))/den,(2*Math.sin(d)*(w1*w1*2+g*2*Math.cos(a1)+w2*w2*Math.cos(d)))/den];}
+function kitDp(pick,vis){
+  const D={a1:2.2,a2:-1.3,w1:0,w2:0,on:false,raf:0,tm:0,t:0,E0:0};
+  const E=()=>D.w1*D.w1+0.5*D.w2*D.w2+D.w1*D.w2*Math.cos(D.a1-D.a2)-9.8*(2*Math.cos(D.a1)+Math.cos(D.a2));
+  const reset=()=>{const sg=()=>Math.random()<.5?-1:1;D.a1=Math.PI*(0.62+Math.random()*0.28)*sg();D.a2=Math.PI*(0.5+Math.random()*0.5)*sg();D.w1=(Math.random()-.5)*2;D.w2=(Math.random()-.5)*2;D.E0=E();};
+  const step=h=>{const a1=D.a1,a2=D.a2,w1=D.w1,w2=D.w2,k1=dpAcc(a1,a2,w1,w2);
+    const v2=[w1+k1[0]*h/2,w2+k1[1]*h/2],k2=dpAcc(a1+w1*h/2,a2+w2*h/2,v2[0],v2[1]);
+    const v3=[w1+k2[0]*h/2,w2+k2[1]*h/2],k3=dpAcc(a1+v2[0]*h/2,a2+v2[1]*h/2,v3[0],v3[1]);
+    const v4=[w1+k3[0]*h,w2+k3[1]*h],k4=dpAcc(a1+v3[0]*h,a2+v3[1]*h,v4[0],v4[1]);
+    D.a1+=h/6*(w1+2*v2[0]+2*v3[0]+v4[0]);D.a2+=h/6*(w2+2*v2[1]+2*v3[1]+v4[1]);D.w1+=h/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);D.w2+=h/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);};
+  const keep=()=>{const T=D.w1*D.w1+0.5*D.w2*D.w2+D.w1*D.w2*Math.cos(D.a1-D.a2),V=E()-T,want=D.E0-V;
+    if(want>1e-3&&T>1e-6){const r=Math.sqrt(want/T);D.w1*=r;D.w2*=r;}if(![D.a1,D.a2,D.w1,D.w2].every(Number.isFinite))reset();};
+  const draw=()=>{const L=5.2,x1=L*Math.sin(D.a1),y1=L*Math.cos(D.a1),x2=x1+L*Math.sin(D.a2),y2=y1+L*Math.cos(D.a2);const s=(k,o)=>{const e=pick(k);if(e)for(const n in o)e.setAttribute(n,o[n].toFixed(2));};
+    s('L1',{x1:0,y1:0,x2:x1,y2:y1});s('L2',{x1:x1,y1:y1,x2:x2,y2:y2});s('B1',{cx:x1,cy:y1});s('C',{cx:x1,cy:y1});s('B2',{cx:x2,cy:y2});};
+  const tick=ts=>{D.raf=0;if(!D.on)return;if(vis&&!vis()){D.t=0;D.tm=setTimeout(()=>{D.tm=0;if(D.on)D.raf=requestAnimationFrame(tick);},500);return;}
+    const dt=Math.min(0.05,D.t?(ts-D.t)/1000:0.016);D.t=ts;for(let i=0;i<8;i++)step(dt/8*1.6);keep();draw();D.raf=requestAnimationFrame(tick);};
+  const run=on=>{on=!!on;if(on&&!D.on){D.on=true;D.t=0;reset();draw();D.raf=requestAnimationFrame(tick);}
+    else if(!on&&D.on){D.on=false;cancelAnimationFrame(D.raf);clearTimeout(D.tm);D.raf=D.tm=0;}};
+  return {D:D,step:step,draw:draw,reset:reset,run:run};}
+
+// ⑤ 권장 글(개선안 20261212203205_SELF): 끝난 답변 줄 목록 → 입력 칸 권장 글, 빈 칸에서 Tab 또는 → 로 입력
+//    종전 workbench.js(secItems, replyWait, suggRec, suggTake)와 orchestra.js(sgItems, sgReply, sgPick, sgTake)에 따로 있던 규칙. VMA, VMU, VMO 가 같이 씀
+//    hd = 머리 글 식(줄 맨 앞), none = '없음' 문장 식. 마지막 머리 글 기준. 한 줄 형('남은 항목: …')과 아래 '- ' 목록 둘 다
+function suggSec(L,hd,none){let k=-1;for(let i=L.length-1;i>=0;i--){if(none.test(L[i]))return [];if(hd.test(L[i])){k=i;break;}}if(k<0)return [];
+  const rest=L[k].replace(hd,'').replace(/^\s*[:：]?\s*/,'').trim();if(rest)return /^(없음|없습니다|0건)/.test(rest)?[]:[rest.replace(/[.。]$/,'')];
+  const out=[];for(let i=k+1;i<L.length;i++){const m=/^- (.+)$/.exec(L[i]);if(!m)break;out.push(m[1].trim());}return out;}
+function suggRemain(L){return suggSec(L,/^남은 (항목|일|작업)(?![은이가]? *(없|0건))/,/남은 (항목|일|작업)(은|이)? *(없|0건)/);}
+function suggAdd(L){return suggSec(L,/^추가 (조치|확인)( ?사항| 후보| 필요)?(?![은는이가]? *(없|0건))/,/추가 (조치|확인)( ?사항| 후보)?(은|는|이|가)? *(없|0건)/);}
+/* 2026-12-04 사용자 지시 '점검 쿼리를 생성한 후 다음 추천 프롬프트 = 점검 결과 회신합니다.': 클라우드, 점검(검증) 쿼리 결과 회신 대기가 있으면 회신 글 */
+function suggReply(L){const w=L.find(l=>/회신 ?(대기|기다)|회신(을)? ?(받으면|주시면|주면|받아)/.test(l)&&/(점검|검증|확인|상세) ?쿼리|클라우드|사내 ?실행|DBA/.test(l)&&!/회신 ?(대기|기다)[^,.]{0,6}(없|0건)/.test(l));if(!w)return '';return /검증 ?쿼리/.test(w)&&!/점검/.test(w)?'검증 결과 회신합니다.':'점검 결과 회신합니다.';}
+/* '미확인' 문장 1개 → 그 확인을 권하는 글. skip(l) 이 참인 줄은 뺌. 없으면 빈 글 */
+function suggUn(L,skip){const un=L.find(l=>/미확인/.test(l)&&!/미확인(은|이|인 것은)? *(없|0건)/.test(l)&&!(skip&&skip(l)));return un?'미확인 항목 확인해 주세요. '+un.replace(/^- /,'').replace(/^미확인\s*[:：]\s*/,'').slice(0,160):'';}
+function suggJoin(head,a){return a.length?head+(a.length>1?a.map((x,i)=>(i+1)+') '+x).join(' '):a[0]):'';}
+/* 빈 입력 칸에서 Tab 또는 → 이고 조합 중, Shift, Alt, Ctrl, Meta 가 아니면 참 */
+function suggKey(e,text,typed){return !!text&&!typed&&!e.isComposing&&!e.shiftKey&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&(e.key==='Tab'||e.key==='ArrowRight');}
+/* 2026-12-18 개선안 20261218070504_SELF(L4 20261218070316_VISION 단계 1, R571, R407): 남은 항목 1개의 주인 판정.
+ *  결과 {owner,text}. owner = ai(AI 할 일), user(사용자 할 일, 회신 대기 질문), reload(창 다시 로드, 다시 로드해야 할 수 있는 일), mixed(AI 몫과 나머지가 섞임)
+ *  text = AI 몫 글. ai 는 원문 그대로, mixed 는 다시 로드, 사용자 구절을 뗀 글, user 와 reload 는 빈 글.
+ *  항목을 문장(. 뒤 빈칸)과 '와,' '과,' 로 나눠 구절마다 판정함. '다시 로드한 뒤' 앞말은 떼고 뒤 구절을 다시 판정함(U119) */
+function itemOwner(s){s=String(s||'').trim();const src=s.replace(/^(\d+\)\s*|-\s*|\d+건\s*[:：]\s*)+/,'').trim();
+  const RL=/창\s*(을\s*)?(다시\s*로드|새로\s*고침|리로드)|reload\s*window|다시\s*로드|리로드/i,AFT=/^.*?(다시\s*로드|리로드|reload\s*window)\s*(한|된|하고|를 한|을 한)?\s*(뒤|후|다음)(에|에는)?\s*,?\s*/i;
+  const USR=/클라우드(에|에서)?\s*(적용|실행|반영)|\(사용자( 작업| 할 일| 몫)?\)|사용자 (몫|실행|적용|할 일|작업|결정|판단|승인)|회신 준비|회신(이|은)?\s*(아직\s*)?(없|대기|기다)|(넣을|적용할|실행할|반영할|할)까요/;
+  const CND=/^[^.]*(뒤|후|다음)(에|에야)?\s*(할|진행할|확인할)\s*수\s*있/;
+  const ai=[];let rl=0,us=0;
+  for(let c of src.split(/(?<=[.。])\s+|(?<=[와과])\s*,\s*/)){c=c.trim().replace(/[.。]$/,'').replace(/(와|과)$/,'').trim();if(!c)continue;
+    if(AFT.test(c)){rl++;c=c.replace(AFT,'').trim();if(!c)continue;}
+    if(RL.test(c)){rl++;continue;}
+    if(CND.test(c)){rl++;continue;}
+    if(USR.test(c)){us++;continue;}
+    ai.push(c);}
+  if(!ai.length)return {owner:rl?'reload':us?'user':'ai',text:rl||us?'':s};
+  if(!rl&&!us)return {owner:'ai',text:s};
+  return {owner:'mixed',text:ai.join('. ')};}
+
 const PARTS = {
+  sugg: [suggSec, suggRemain, suggAdd, suggReply, suggUn, suggJoin, suggKey, itemOwner],
+  dp: [dpAcc, kitDp],
   cl: [kitClTarget, kitClDocStep],
   zoom: [kitZoom],
   md: [mdEsc, mdInline, mdHtml],
@@ -119,11 +179,21 @@ function script(only) {
   return out.join('\n');
 }
 
-const GLASS_VARS = `:root{--fg:var(--vscode-editor-foreground,#ccc);--g1:color-mix(in srgb,var(--fg) 5%,transparent);--g2:color-mix(in srgb,var(--fg) 9%,transparent);--gb:color-mix(in srgb,var(--fg) 14%,transparent);--acc:var(--vscode-charts-blue,#3794ff);--acc2:var(--vscode-charts-purple,#a371f7);--ok:color-mix(in srgb,var(--vscode-charts-blue,#3794ff) 55%,#8b93a7)}
+/** 완료(--ok) 색. 초록 계열 쓰지 않음(사용자 지시 R405). glassCss 를 쓰지 않는 웹뷰도 이 값을 씀 */
+const OK_COLOR = 'color-mix(in srgb,var(--vscode-charts-blue,#3794ff) 55%,#8b93a7)';
+const GLASS_VARS = `:root{--fg:var(--vscode-editor-foreground,#ccc);--g1:color-mix(in srgb,var(--fg) 5%,transparent);--g2:color-mix(in srgb,var(--fg) 9%,transparent);--gb:color-mix(in srgb,var(--fg) 14%,transparent);--acc:var(--vscode-charts-blue,#3794ff);--acc2:var(--vscode-charts-purple,#a371f7);--ok:${OK_COLOR}}
 body{background:radial-gradient(1100px 460px at 8% -12%,color-mix(in srgb,var(--acc) 15%,transparent),transparent 62%),radial-gradient(900px 440px at 104% -6%,color-mix(in srgb,var(--acc2) 12%,transparent),transparent 58%),var(--vscode-editor-background);background-attachment:fixed}
 .glass{background:var(--g1);border:1px solid var(--gb);border-radius:12px;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:0 6px 22px rgba(0,0,0,.16)}`;
 const GLASS_REDUCE = '@media (prefers-reduced-transparency:reduce){.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--vscode-editor-background)}}';
 /** 글래스 CSS. reduce = false 면 투명도 줄이기 규칙을 빼고 줌(호출한 쪽에 더 넓은 규칙이 있을 때) */
 function glassCss(reduce) { return reduce === false ? GLASS_VARS : `${GLASS_VARS}\n${GLASS_REDUCE}`; }
 
-module.exports = { script, glassCss, mdEsc, mdInline, mdHtml, MD_BT, kitClTarget, kitClDocStep, kitZoom };
+/** 이중 진자 그림 CSS 1벌(개선안 20261217100309_SELF). sels = 감싸는 선택자 목록(예 ['.dpwait','.ccsp']).
+ *  크기 27px, 선 .7, 원 아이콘 색, 가운데 흰색 점. VMA, VMU 진행 줄(workbench.js)과 VMO Agent 탭(orchestra.js)이 같이 씀 */
+function dpCss(sels) {
+  const j = x => [].concat(sels).map(s => s + ' ' + x).join(',');
+  return `${j('.dpend')}{display:inline-block;width:27px;height:27px;overflow:visible;vertical-align:-9px;margin:0 2px 0 -2px;color:var(--vm)}\n`
+    + `${j('.dpend line')}{stroke:currentColor;stroke-width:.7;stroke-linecap:round}${j('.dpend circle')}{fill:currentColor}${j('.dpend .dpc')}{fill:#f4f6fb;opacity:.95}`;
+}
+
+module.exports = { OK_COLOR, script, glassCss, dpCss,mdEsc, mdInline, mdHtml, MD_BT, kitClTarget, kitClDocStep, kitZoom, dpAcc, kitDp, suggSec, suggRemain, suggAdd, suggReply, suggUn, suggJoin, suggKey, itemOwner };

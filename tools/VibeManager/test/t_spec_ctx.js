@@ -34,7 +34,7 @@ const HOME = path.join(TMP, 'home'); fs.mkdirSync(HOME);
 const writeFile = (f, t) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, t); };
 const mkProj = (name, pj) => { const r = path.join(TMP, name); writeFile(path.join(r, 'vibe', 'project.json'), JSON.stringify(pj, null, 2)); return r; };
 const run = cwd => vc.resolve({ cfg: {}, env: {}, cwd, home: HOME, registryHome: HOME, extensionPath: 'EXT' });
-const KEYS35 = ['claudeModelSet', 'planModel','root', 'toolsDir', 'harnessDir', 'outDir', 'tobeDir', 'tobeOutDir', 'rulesDir', 'gapDir', 'genDir', 'vibeDir', 'extDir', 'promptsDir', 'dbconnDir', 'reconDir', 'e2eDir', 'dbOutDir', 'reconOutDir', 'e2eOutDir', 'goldenDir', 'checklistDir', 'python', 'powershell', 'node', 'claude', 'claudeModel', 'modelList', 'permissionMode', 'language', 'claudeDelay', 'agentDriver', 'agentModel', 'excludeScreens', 'envFiles'];
+const KEYS35 = ['claudeModelSet', 'planModel','root', 'toolsDir', 'harnessDir', 'outDir', 'tobeDir', 'tobeOutDir', 'rulesDir', 'gapDir', 'genDir', 'vibeDir', 'extDir', 'promptsDir', 'dbconnDir', 'reconDir', 'e2eDir', 'dbOutDir', 'reconOutDir', 'e2eOutDir', 'goldenDir', 'checklistDir', 'python', 'powershell', 'node', 'claude', 'claudeModel', 'modelList', 'permissionMode', 'language', 'claudeDelay', 'agentDriver', 'agentModel', 'excludeScreens', 'envFiles', 'verifyDir', 'beDir']; // 12-17 verifyDir, beDir 추가(개선안 20261217230651_SELF) = 37키
 const NEW_PJ_KEYS = ['specDir', 'expectDir', 'stages', 'tobeStack', 'tobeRules'];
 const REASON = '신규 프로젝트, 플랜 3.8.2';
 const stageNo = st => Object.keys(st).filter(k => !st[k].applies);
@@ -44,7 +44,7 @@ try {
   const n = run(REPO);
   {
     const keys = Object.keys(n).filter(k => k !== 'project');
-    ok(keys.length === 35 && KEYS35.every(k => keys.includes(k)), `N1 NSCM 반환 키 ${keys.length}개 = 35키(12-08 모델 키 2개 포함)`);
+    ok(keys.length === KEYS35.length && KEYS35.every(k => keys.includes(k)), `N1 NSCM 반환 키 ${keys.length}개 = ${KEYS35.length}키(12-08 모델 키 2개, 12-17 verifyDir, beDir 포함)`);
     ok(n.project.id === 'NSCM' && n.project.kind === 'conversion' && n.project.layout === 'legacy-in-repo', `N1 NSCM id=${n.project.id} kind=${n.project.kind} layout=${n.project.layout}`);
     ok(n.outDir === path.join(REPO, 'Doc', 'asisfacts') && n.project.expectDir === n.outDir, `N1 NSCM expectDir = outDir ${n.project.expectDir}`);
     ok(Object.keys(n.project.stages).length === 10 && stageNo(n.project.stages).length === 0, `N1 NSCM 단계 10개 전부 적용 (대상 아님 ${stageNo(n.project.stages).length})`);

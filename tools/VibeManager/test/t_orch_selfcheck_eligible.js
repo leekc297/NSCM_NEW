@@ -42,5 +42,19 @@ chk('범위 밖 대상 = 승인(자동 범위 밖)', e7.ok === false && /자동 
   chk('임시 폴더에서 .. 로 나가는 경로 = 승인 유지', t4.ok === false, JSON.stringify(t4));
   const ag = fs.readFileSync(path.join(dir, 'orch-agent.js'), 'utf8');
   chk('Claude 실행에 임시 폴더 --add-dir', ag.includes("args.push('--add-dir', s)") && ag.includes("[require('os').tmpdir()].concat(Array.isArray(cfg.outsideAutoRoots)")); }
+// 개선안 20261217230706_SELF: legacy-in-repo 가 아닌 프로젝트 = paths.tools, paths.doc 접두로 자동 범위 계산. legacy = 종전 목록
+{ const pjf = path.join(root, 'vibe', 'project.json');
+  const t0 = sc.autoEligible({ self: true, title: 'legacy 도구', targets: ['tools/Harness/x.py'] });
+  chk('legacy(project.json 없음) tools/Harness/x.py = 자동', t0.ok === true, JSON.stringify(t0));
+  chk('legacy projRoots = 같은 목록', JSON.stringify(sc.projRoots(['tools/Harness/', 'Doc/verify/', '.vibe/'], root)) === JSON.stringify(['tools/Harness/', 'Doc/verify/', '.vibe/']));
+  fs.mkdirSync(path.dirname(pjf), { recursive: true }); fs.writeFileSync(pjf, JSON.stringify({ id: 'T', layout: 'project', paths: { tools: 'vibe-tools', doc: path.join(root, 'docs') } }));
+  // CORE 기본값(templates/project/harness.default.json)은 orch.autoApplyAll true 라 자동 범위 목록을 거치지 않음. 시험 프로젝트 값으로 끔
+  fs.writeFileSync(path.join(root, 'vibe', 'harness.json'), JSON.stringify({ orch: { agentEnabled: false, autoApplyAll: false } }));
+  chk('non-legacy projRoots = paths.tools, paths.doc 접두', JSON.stringify(sc.projRoots(['tools/Harness/', 'Doc/verify/', '.vibe/', 'tools'], root)) === JSON.stringify(['vibe-tools/Harness/', 'docs/verify/', '.vibe/', 'vibe-tools']), JSON.stringify(sc.projRoots(['tools/Harness/', 'Doc/verify/', '.vibe/', 'tools'], root)));
+  const t1 = sc.autoEligible({ self: true, title: '시험 프로젝트 도구', targets: ['vibe-tools/Harness/x.py'] });
+  chk('non-legacy vibe-tools/Harness/x.py = 자동(code)', t1.ok === true && t1.kind === 'code', JSON.stringify(t1));
+  const t2 = sc.autoEligible({ self: true, title: '옛 접두', targets: ['tools/Harness/x.py'] });
+  chk('non-legacy tools/Harness/x.py = 자동 범위 밖', t2.ok === false && /자동 범위 밖/.test(t2.why), JSON.stringify(t2));
+  fs.rmSync(path.dirname(pjf), { recursive: true, force: true }); }
 try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

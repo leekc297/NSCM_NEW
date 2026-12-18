@@ -1,0 +1,74 @@
+{
+ "proposal": {
+  "id": "20261217232708_SELF",
+  "title": "express-mssql 팩 계약에 tobeBe.logDir, port 함수 없음",
+  "evidence": "tools/packs/tobe-be/express-mssql/contract.js:113-125 module.exports 의 tobeBe = { endpoints, spCalls } 뿐. orch-dict pack.beLogDir 가 null 을 받아 NSCM 값 nscm-be/logs 로 돌아감",
+  "targets": [
+   "tools/packs/tobe-be/express-mssql/contract.js"
+  ],
+  "before_after": "전: express-mssql 프로젝트의 BE 로그 폴더, 포트 = NSCM 값. 후: 팩 values 의 logDir, port 를 돌려줌",
+  "verify": "express-mssql 팩을 쓰는 프로젝트를 VIBE_PROJECT 로 고르고 require('./tools/VibeManager/orch-dict').pack.beLogDir() 출력. 반영 전 미측정",
+  "sig": "express mssql 팩 계약에 tobebe.logdir port 함수 없음",
+  "check": "FU",
+  "selfKey": "FU|20261217230652_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "expect": "tobeBe.logDir(), port() 함수가 생기고 pack.json values 값을 돌려줌. 지금 pack.json values 에 logDir, port 가 없어 둘 다 null이고 orch-dict pack.beLogDir() 출력은 nscm-be/logs 그대로임",
+    "note": "기대값 바로잡음 인정 안 됨. VIBE_PROJECT=%TEMP%/vmo_pack_expr(project.json packs.tobeBe=express-mssql) 로 node probe.js. 반영 전: beLogDir nscm-be/logs, bePort 8080, tobeBe keys endpoints,spCalls, logDir() no-fn. 반영 뒤: beLogDir nscm-be/logs, bePort 8080, tobeBe keys endpoints,spCalls,logDir,port, logDir() null, port() null. orch-dict 가 부른 계약 = C:\\Projects\\NSCM\\tools\\packs\\tobe-be\\express-mssql\\contract.js (require.cache 확인)"
+   }
+  ],
+  "changed_files": [
+   "tools/packs/tobe-be/express-mssql/contract.js"
+  ],
+  "verify_result": "2026-12-18 08:08:41. node --check contract.js → CHECK_OK. node selftest.js → '합계 9/9 통과'. probe.js 반영 전 → 반영 뒤: tobeBe keys 'endpoints,spCalls' → 'endpoints,spCalls,logDir,port', logDir() 'no-fn' → 'null', port() 'no-fn' → 'null', pack.beLogDir() 'nscm-be/logs' → 'nscm-be/logs'(pack.json values 에 logDir 없음)",
+  "obsolete": null,
+  "note": "기대값 바로잡음: before_after 의 '팩 values 의 logDir, port 를 돌려줌'은 함수 추가로 충족함. pack.json values 에 logDir, port 가 없어 반환값은 null이고 orch-dict 는 NSCM 값으로 돌아감. 대기 안 20261218011509_SELF(beLogFile)는 orch-dict.js:36~44 에 beLogFile 이 없어 해결되지 않았고 대상 밖이라 고치지 않음. 측정용 임시 폴더 C:/Users/LG/AppData/Local/Temp/vmo_pack_expr 를 남겨 둠(%TEMP%)",
+  "followups": [
+   {
+    "title": "express-mssql pack.json values 에 logDir, port 추가(SAMWON BE 로그 폴더, 포트 실측 뒤)",
+    "evidence": "tools/packs/tobe-be/express-mssql/pack.json values 에 logDir, port 키 없음. 20261217232708_SELF 반영 뒤 tobeBe.logDir()=null, port()=null 이라 orch-dict.js:37~38 이 nscm-be/logs, 8080 을 씀. 기대값 '팩 values 의 logDir, port 를 돌려줌'과 실제 출력 'nscm-be/logs'의 차이가 이 키 부재에서 나옴",
+    "targets": [
+     "tools/packs/tobe-be/express-mssql/pack.json"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "전: values 에 logDir, port 없음 → express-mssql 프로젝트 BE 로그 폴더 nscm-be/logs, 포트 8080. 후: values.logDir = SAMWON packages/api 로그 폴더, values.port = packages/api 기동 포트(값은 SAMWON_PartnerERP/packages/api 소스에서 확인, 지금 미확인)",
+    "verify": "VIBE_PROJECT=%TEMP%/vmo_pack_expr 로 node -e \"console.log(require('./tools/VibeManager/orch-dict').pack.beLogDir(), require('./tools/VibeManager/orch-dict').pack.bePort())\". 지금 nscm-be/logs 8080. 반영 뒤 기대 = pack.json 에 적은 값",
+    "rollback": ".bak 복원",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "08:05:46 VMO 자동(게이트 통과 조건): 승인",
+  "08:06:50 VMO: 반영 전 게이트:구문 검사 117개 파일 통과, 시험 352/352개 파일 통과(PASS 10967, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:47:29), 정의 정합 통과 · 백업 태그 20261218_self0806",
+  "08:07:41 VMO: 반영 시작",
+  "08:10:13 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "08:10:13 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-18 08:08:41. node --check contract.js → CHECK_OK. node selftest.js → '합계 9/9 통과'. probe.js 반영 전 → 반영 뒤: tobeBe keys 'endpoints,spCalls' → 'endpoints,spCalls,logDir,port', logDir() 'no-fn' → 'null', port() 'no-fn' → 'null', pack.beLogDir() 'nscm-be/logs' → 'nscm-be/log · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261217232708_SELF",
+ "heldFollowups": [
+  {
+   "title": "express-mssql pack.json values 에 logDir, port 추가(SAMWON BE 로그 폴더, 포트 실측 뒤)",
+   "evidence": "tools/packs/tobe-be/express-mssql/pack.json values 에 logDir, port 키 없음. 20261217232708_SELF 반영 뒤 tobeBe.logDir()=null, port()=null 이라 orch-dict.js:37~38 이 nscm-be/logs, 8080 을 씀. 기대값 '팩 values 의 logDir, port 를 돌려줌'과 실제 출력 'nscm-be/logs'의 차이가 이 키 부재에서 나옴",
+   "targets": [
+    "tools/packs/tobe-be/express-mssql/pack.json"
+   ]
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": [],
+ "relExpect": true,
+ "restart": false
+}

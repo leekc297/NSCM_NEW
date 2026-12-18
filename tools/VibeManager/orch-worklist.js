@@ -1,3 +1,4 @@
+// vm-hot: reinit
 // 2026-11-23 개선안 20261120183740_VISION(L4 개념 재정립 · 문서 .vibe/orch/vision/concept_20261120_L4_useraxis_vmoCadence.md): 열린 일 장부.
 //   종전: VMO 는 새 사건, 새 점검 실패, 새 반영 실패에 1번 반응하고 이미 열린 일은 하루 1회 진단 전까지 다시 보지 않았다
 //     (2026-11-20 18:27 result.json U3 조치 기록 없는 열린 사건 10건 174~209분 · R12 는 agentRules 밖이라 에이전트가 건너뜀).
@@ -37,11 +38,14 @@ const TAG = '열린 일 장부';
 
 let getPaths = null; let opts = {};
 const P = () => getPaths();
-const file = () => path.join(P().vibeDir, 'orch', 'worklist.json');
+// 검증 폴더(개선안 20261217230659_SELF_2). paths.verifyDir, 없으면 vibe-ctx 기본값과 같은 root/Doc/verify. 문구에는 root 상대 경로
+const verifyDir = () => P().verifyDir || path.join(P().root, 'Doc/verify');
+const verifyRel = () => path.relative(P().root, verifyDir()).replace(/\\/g, '/');
+const file =() => path.join(P().vibeDir, 'orch', 'worklist.json');
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } };
 const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); require('./fs-retry').writeFileSyncRetry(f + '.t', JSON.stringify(v, null, 1), 'utf8'); try { require('./fs-retry').renameSyncRetry(f + '.t', f); } catch { fs.copyFileSync(f + '.t', f); try { fs.unlinkSync(f + '.t'); } catch { } } return true; } catch (e) { errlog.note('orch-worklist', 'writeJson', e); return false; } }; // 2026-11-26 개선안 20261126164445_VISION: 쓰기와 바꾸기 일시 실패 재시도(fs-retry.js)
 const nowLocal = ms => (orchEv ? orchEv.nowLocal(ms) : new Date(ms || Date.now()).toISOString());
-const mod = n => { if (opts.mods && n in opts.mods) return opts.mods[n]; try { return require(`./${n}`); } catch (e) { errlog.note('orch-worklist', `require ${n}`, e); return null; } };
+const mod = n => { if (opts.mods && n in opts.mods) return opts.mods[n]; try { return require('./mod-load').load('orch-worklist', n); } catch (e) { errlog.note('orch-worklist', `require ${n}`, e); return null; } }; // 옛 판 의존 확인(개선안 20261218040529_SELF)
 function cfg() { const h = require('./vibe-ctx').readHarnessOf(P()); return Object.assign({}, DEF, (h && h.orch) || {}); }
 const tms = s => { const v = Date.parse(String(s || '')); return Number.isFinite(v) ? v : 0; };
 const lastAt = arr => (arr || []).reduce((m, h) => Math.max(m, tms(h && h.at)), 0);
@@ -237,7 +241,7 @@ function contrastOf(scr, d, appliedMs) {
 }
 /** 반영 뒤 같은 화면 전후 원장 대조 증거. 이어 돌린 대조(contrastOf) 먼저, 없으면 종전 조건(기준선 반영 전, E2E 측정 반영 뒤, 차이 0건). 반환 { screen, base, at, same, ... } 또는 null */
 function purposeContrast(appliedMs) {
-  if (!appliedMs) return null; const vd = path.join(P().root, 'Doc', 'verify'); let dirs = []; try { dirs = fs.readdirSync(vd); } catch { return null; }
+  if (!appliedMs) return null; const vd = verifyDir(); let dirs = []; try { dirs = fs.readdirSync(vd); } catch { return null; }
   for (const scr of dirs) { const d = readJson(path.join(vd, scr, 'ledger_diff.json'), null); const c = d && contrastOf(scr, d, appliedMs); if (c) return c; }
   for (const scr of dirs) {
     const d = readJson(path.join(vd, scr, 'ledger_diff.json'), null); if (!d || d.same !== true || !(d.rows_before > 0) || !(d.rows_after > 0)) continue;
@@ -255,7 +259,7 @@ function revertProposal(key, it, p, ct) {
   const sp = PURPOSE_SPEC[`${key}|${it.id}`] || { targets: (p && p.targets) || [] }; const rules = [...new Set(ct.speedRows.map(r => r.rule).filter(Boolean))];
   const ids = ct.speedRows.slice(0, 30).map(r => `${r.row_id}[${r.rule}]`).join(', ');
   return { title: `CheckList 속도 구현 ${it.id} 되돌림: 속도 방식 원인 차이 ${ct.speedRows.length}행(규칙 ${rules.join(', ')})`, impact: 'fix', level: 'L2', levelWhy: `목적 원장 ${key} ${it.id} 대조에서 속도 방식 원인 ${ct.speedRows.length}행`, sig: purposeSig(`revert|${key}`, it.id), gated: true,
-    evidence: `Doc/verify/${ct.screen}/ledger_diff.json ${ct.at} 원인 분류 ${JSON.stringify(ct.count)}. 속도 방식 행 ${ids}${ct.speedRows.length > 30 ? ` 그 밖 ${ct.speedRows.length - 30}행` : ''}. 반영 안 ${p ? p.id : ''}`,
+    evidence: `${verifyRel()}/${ct.screen}/ledger_diff.json ${ct.at} 원인 분류 ${JSON.stringify(ct.count)}. 속도 방식 행 ${ids}${ct.speedRows.length > 30 ? ` 그 밖 ${ct.speedRows.length - 30}행` : ''}. 반영 안 ${p ? p.id : ''}`,
     targets: sp.targets.slice(),
     before_after: `규칙 ${rules.join(', ')} 시험이 새 방식(${it.id})으로 돌아 종전 방식과 판정이 다름 → 그 규칙 시험만 종전 방식으로 돌림. 나머지 시험은 새 방식 유지`,
     verify: `종전 방식 측정 뒤 python tools/Harness/verify/ledger_diff.py ${ct.screen} --save ${it.id}_old --mode old, 새 방식 측정 뒤 --stamp --mode new, --base ${it.id}_old 의 속도 방식 행 ${ct.speedRows.length} → 0`,
@@ -289,10 +293,10 @@ function purposeTick() {
     const cur = readJson(purposeFile(), null); const at = nowLocal(); let dirty = false;
     const find = (k, id) => cur && cur.purposes && cur.purposes[k] && (cur.purposes[k].items || []).find(i => i.id === id && String(i.status || 'open') === 'open');
     const why = ct => (ct.same ? '차이 0건' : `차이 ${ct.diffRows}행 원인 ${Object.entries(ct.count || {}).map(([k, v]) => `${k} ${v}`).join(', ')}`);
-    for (const d of doneNow) { const it = find(d.key, d.id); if (!it) continue; it.status = 'done'; it.doneAt = at; it.doneWhy = `개선안 ${d.p.id} 반영 뒤 ${d.ct.screen} 기준선 ${d.ct.base} 대조 ${why(d.ct)}(Doc/verify/${d.ct.screen}/ledger_diff.json ${d.ct.at})`; out.done.push(`${d.key}|${d.id}`); dirty = true; }
+    for (const d of doneNow) { const it = find(d.key, d.id); if (!it) continue; it.status = 'done'; it.doneAt = at; it.doneWhy = `개선안 ${d.p.id} 반영 뒤 ${d.ct.screen} 기준선 ${d.ct.base} 대조 ${why(d.ct)}(${verifyRel()}/${d.ct.screen}/ledger_diff.json ${d.ct.at})`; out.done.push(`${d.key}|${d.id}`); dirty = true; }
     for (const d of noteNow) { // 목적 판정 근거에 대조 결과를 붙임(같은 대조면 다시 쓰지 않음)
       const it = find(d.key, d.id); if (!it || (it.contrast && it.contrast.at === d.ct.at && it.contrast.screen === d.ct.screen)) continue;
-      it.contrast = { at: d.ct.at, screen: d.ct.screen, base: d.ct.base, file: `Doc/verify/${d.ct.screen}/ledger_diff.json`, diffRows: d.ct.diffRows, count: d.ct.count, unknownRows: d.ct.unknownRows.slice(0, 50), speedRows: d.ct.speedRows.length, noteAt: at }; dirty = true;
+      it.contrast = { at: d.ct.at, screen: d.ct.screen, base: d.ct.base, file: `${verifyRel()}/${d.ct.screen}/ledger_diff.json`, diffRows: d.ct.diffRows, count: d.ct.count, unknownRows: d.ct.unknownRows.slice(0, 50), speedRows: d.ct.speedRows.length, noteAt: at }; dirty = true;
     }
     if (dirty && !writeJson(purposeFile(), cur)) out.done = [];
   }

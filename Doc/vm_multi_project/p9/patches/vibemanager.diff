@@ -126,16 +126,16 @@ diff --git a/tools/VibeManager/claim_proposal.js b/tools/VibeManager/claim_propo
 diff --git a/tools/VibeManager/orch-dict.js b/tools/VibeManager/orch-dict.js
 --- a/tools/VibeManager/orch-dict.js
 +++ b/tools/VibeManager/orch-dict.js
-@@ -13,7 +13,7 @@ const mod = n => { try { return require(`./${n}`); } catch (e) { errlog.note('or
+@@ -14,7 +14,7 @@ const mod = n => { try { return require('./mod-load').load('orch-dict', n); } ca
  //   팩이 없거나 함수가 null 이면 NSCM 값(nscm-be/logs, 8080, 5173, tools/CommonSync/screen_sync.py, tools/Harness/verify/checker_defect_scan.py)
  const PACK_DEF = { tobeBe: 'springboot35-mybatis', tobeFe: 'react18-nscm' };
  const NSCM_VAL = { beLogDir: 'nscm-be/logs', bePort: 8080, fePort: 5173, screenSync: 'tools/CommonSync/screen_sync.py', checkerScan: 'tools/Harness/verify/checker_defect_scan.py' };
 -const REPO_ROOT = path.resolve(__dirname, '..', '..');
 +const REPO_ROOT = require(path.join(__dirname, 'vibe-ctx.js')).projectRoot();
  const packCache = new Map();
- function packOf(axis, root) {
-   const r = root || REPO_ROOT; const key = `${r}|${axis}`; if (packCache.has(key)) return packCache.get(key);
-@@ -21,7 +21,7 @@ function packOf(axis, root) {
+ // 개선안 20261218000227_SELF: 프로젝트 파일 = <root>/vibe/project.json(vibe-ctx loadProject). root 가 없으면 vibe-ctx projectRoot()(VIBE_PROJECT 먼저)
+ const vctx = mod('vibe-ctx');
+@@ -26,7 +26,7 @@ function packOf(axis, root) {
    const name = (typeof pv === 'string' && pv) || (pv && typeof pv.name === 'string' && pv.name) || PACK_DEF[axis];
    const dir = String(axis).replace(/[A-Z]/g, m => '-' + m.toLowerCase());
    let c = null;
@@ -159,7 +159,7 @@ diff --git a/tools/VibeManager/test/t_claim_proposal.js b/tools/VibeManager/test
 diff --git a/tools/VibeManager/test/t_orbit_ask.js b/tools/VibeManager/test/t_orbit_ask.js
 --- a/tools/VibeManager/test/t_orbit_ask.js
 +++ b/tools/VibeManager/test/t_orbit_ask.js
-@@ -39,7 +39,7 @@
+@@ -43,7 +43,7 @@ function env(jv, longSes, needTop, state) {
    const { jvAsk, setLong } = run(document, $, vscode, window, esc, true, longSes, needTop);
    return { jvAsk, setLong, els, posts, cmds, st: () => st, body };
  }
@@ -168,13 +168,13 @@ diff --git a/tools/VibeManager/test/t_orbit_ask.js b/tools/VibeManager/test/t_or
  const NT = [{ id: 'INC1', line: 'DB MODE FE 수정 승인', next: '승인 또는 반려' }];
  {
    const e = env(false, LS, NT); e.jvAsk();
-@@ -51,7 +51,7 @@
+@@ -55,7 +55,7 @@ const NT = [{ id: 'INC1', line: 'DB MODE FE 수정 승인', next: '승인 또는
    chk('옮기기 단추 글 = 새 대화로 옮기기, 사건 단추 = 사건 보기', b._btns[0].text === '새 대화로 옮기기' && b._btns.map(x => x.dataset.act).join() === 'go,snooze,clear,new,confirm,snooze,remove,go,later' && b._btns[7].text === '사건 보기' && b._btns[4].text === '확인', b._btns.map(x => x.dataset.act).join());
    chk('첫 단추에 초점', b.focused === b._btns[0]);
    b._btns[0].onclick();
 -  chk('새 대화로 옮기기 = orch:handover 보냄(일반 모드 단추와 같은 값)', e.posts.length === 1 && e.posts[0].type === 'orch:handover' && e.posts[0].file === 'f.jsonl' && e.posts[0].entrypoint === 'claude-desktop' && e.posts[0].cwd === 'C:\\Projects\\NSCM', JSON.stringify(e.posts));
 +  chk('새 대화로 옮기기 = orch:handover 보냄(일반 모드 단추와 같은 값)', e.posts.length === 1 && e.posts[0].type === 'orch:handover' && e.posts[0].file === 'f.jsonl' && e.posts[0].entrypoint === 'claude-desktop' && e.posts[0].cwd === require(path.join(__dirname, '..', 'vibe-ctx.js')).projectRoot(), JSON.stringify(e.posts));
-   chk('처리한 건 = 팝업에서 빠지고 남은 1건 표시', b.classList.contains('on') && /사용자 승인 필요 1건/.test(b.innerHTML) && (e.st().jvAskSeen || []).includes('L:aaaa1111-2222'));
+   chk('처리한 건 = 팝업에서 빠지고 남은 1건 표시, 옮긴 긴 대화는 jvAskSeen 기록 없음(20261213045604_SELF)', b.classList.contains('on') && /사용자 승인 필요 1건/.test(b.innerHTML) && !(e.st().jvAskSeen || []).includes('L:aaaa1111-2222'), JSON.stringify(e.st()));
    b._btns.find(x => x.dataset.act === 'go').onclick();
    chk('사건 보기 = 팝업 닫고 ORBIT 사건 객체 열기', !b.classList.contains('on') && e.cmds[0] === '사건');
 diff --git a/tools/VibeManager/test/t_packs.js b/tools/VibeManager/test/t_packs.js

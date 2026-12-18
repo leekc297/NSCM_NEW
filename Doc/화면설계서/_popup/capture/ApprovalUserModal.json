@@ -1,0 +1,25 @@
+{
+ "name": "ApprovalUserModal",
+ "screen": "SSP0200",
+ "trigger": "조회조건 Dept Name 찾기 버튼",
+ "components": [
+  "ApprovalUserModal"
+ ],
+ "title": "Approval",
+ "labels": [],
+ "buttons": [
+  "Search(F5)",
+  "Confirm",
+  "Cancel"
+ ],
+ "grids": [
+  [
+   "User ID",
+   "User Name",
+   "English Name",
+   "Dept Name"
+  ]
+ ],
+ "text": "Approval​Search(F5) User IDUser NameEnglish NameDept NameNo0ConfirmCancel",
+ "at": "2026-12-17T02:12:22.381Z"
+}

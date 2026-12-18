@@ -1,0 +1,51 @@
+{
+  "id": "20261217021542_SELF",
+  "at": "2026-12-17T02:15:42+09:00",
+  "ms": 1797441342500,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/server service.js|be서버를띄울때최대힙xmxjavatooloptions을정하지않음정지n",
+  "title": "사용자 지시 R599 같은 문제: tools/VibeManager/server-service.js:273 BE 서버를 띄울 때 최대 힙(-Xmx, JAVA_TOOL_OPTIONS)을 정하지 않음. 정지(321~336줄)는 포트 점유 트리만 끊고 Gradle 데몬 종료",
+  "evidence": "규칙 R599 \"VM 이 띄우는 Java 프로세스(BE 서버, Gradle 데몬)는 최대 힙(1GB)을 정해 띄우고, 필수가 아닌 Java 프로세스는 작업이 끝나면 종료함\" (원래 지시 2026-12-15 11:21 \"현재 pc 의 메모리 사용을 보면 openJDK가 4기가를 사용하고 있습니다. 필수가 아니면 메모리 사용해제 할 수 있도록 해주세요.\") · tools/VibeManager/server-service.js:273 try { child = sa.pipe ? cp.spawn(sa.cmd, sa.args, { cwd, shell: false, env: Object.assign({}, process.env, sa.env), stdio: ['ignore', 'ignore', fd], windowsHide: true })",
+  "targets": [
+    "tools/VibeManager/server-service.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_proc_registry.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_server_belog.js",
+    "tools/VibeManager/test/t_server_probe_lag.js",
+    "tools/VibeManager/test/t_server_service.js",
+    "tools/VibeManager/test/t_spawn_logcap.js"
+  ],
+  "before_after": "port 8080, gradlew 서버 항목은 env 에 JAVA_TOOL_OPTIONS='-Xmx1g' 를 넣음. 값은 harness 설정 javaMaxHeapMB, 기본 1024. 다른 서버 항목에는 넣지 않음. stop 끝에 BE 폴더에서 gradlew.bat --stop 을 실행하고 종료 코드를 Task Log 에 남김. t_spawn_logcap.js 에 env 값 시험을 추가함",
+  "verify": "node --check tools/VibeManager/server-service.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/server-service.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "VM 이 띄우는 Java 프로세스(BE 서버, Gradle 데몬)는 최대 힙(1GB)을 정해 띄우고, 필수가 아닌 Java 프로세스는 작업이 끝나면 종료함 규칙을 tools/VibeManager/server-service.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R599|tools/VibeManager/server-service.js",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_proc_registry.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_server_belog.js",
+    "tools/VibeManager/test/t_server_probe_lag.js",
+    "tools/VibeManager/test/t_server_service.js",
+    "tools/VibeManager/test/t_spawn_logcap.js"
+  ],
+  "waitNote": "앞 차례 대기: 20261218013004_SELF"
+}

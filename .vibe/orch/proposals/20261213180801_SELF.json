@@ -3,7 +3,7 @@
   "at": "2026-12-13T18:08:01+09:00",
   "ms": 1797152881631,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "cpucheck same second pair winat cpumetricmismatch 새 방식 행만 linkincidents acting selfkey rn",
   "title": "CPU 비교 기록을 같은 1초끼리 짝짓고 U51 감지기는 새 방식 기록만 판정하며, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침",
   "evidence": "level L2. orch-state.js:205~210 cpuCheck 가 typeperf 전에 읽은 ctr.now 를 vmoCpu 로 적어 win 값과 다른 초를 비교함. orch-usercheck.js:1793 cpuMetricMismatch 는 src, 측정 시각을 거르지 않음. 앞 반영(2026-12-13 17:54~17:58) 실측: 실제 cpu_check.jsonl 로 U51 fail 1건 → 0건, 고친 cpuCheck 37회 실행에서 same-second 37/37, 15%p 이상 0/37, 차이 최대 5.5%p(반영 전 방법 12회는 1/12, 최대 16.7%p). 되돌린 사유는 반영 전부터 있던 t_orch_agent.js FAIL 3 임(이력 17:53:49). 그 원인은 orch-improve.js:190~193 linkIncidents 의 acting 조건이고 이번 진단 때 소스에 그대로 있음. 앞 반영의 편집은 tools/VibeManager 의 orch-state.js, orch-usercheck.js, test/t_orch_usercheck.js, test/t_batch_start_fast.js, test/t_cpu_sampler.js 의 .bak_prerestore_20261213_180318 에 남아 있음(t_orch_usercheck.js 를 뺀 4개는 지금 파일과 차이를 대조함). 같은 acting 고침이 20261213164132_SELF 등 대기 안에도 있으나 원인 일부만 같아 dupOf 를 쓰지 않음. 게이트 비교에서 실행마다 바뀌는 값을 빼는 일은 대기 안 20261212215625_SELF 에 있어 넣지 않음 (반영 실패한 20261210123618_INC 를 고친 안 · 원인 안의 편집과 무관한 기존 시험 실패를 게이트가 새 실패로 셈. (1) 반영 전 게이트(2026-12-13 17:53:48)도 시험 303/305, FAIL 5, 반영 전부터 어긋난 항목 2건이었고 17:53:49 이력에 t_orch_agent.js 반영 전 실패가 적혀 있음. 반영 뒤(18:03:18)도 303/305, FAIL 5 이고 PASS 만 8546 → 8559 로 늘어남. (2) t_orch_agent.js 실패 문장에 시험이 실행마다 만드는 개선안 번호(20261213180057_INC)가 들어감. tools/VibeManager/orch-improve.js:586 gateKey 는 PASS/FAIL 건수, 줄 번호, 초 값만 빼므로 :601 gateNewBad 가 반영 전 문장과 다르다고 봄. 다시 실행(86.6초)에서도 실패해 :1192 에서 되돌림. (3) 시험이 깨진 원인은 orch-improve.js:186~197 linkIncidents 가 조치 중(acting) 사건에도 pr.incident 일치만으로 handler 를 붙이는 것임. t_orch_agent.js:79, :99, :112~113 은 담당 없음(!handler)을 기대함)",
@@ -134,6 +134,47 @@
           "tools/vibemanager/test/t_orch_improve.js"
         ]
       }
+    },
+    {
+      "at": "2026-12-16T23:09:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T23:09:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10249, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:09:19), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self2309"
+    },
+    {
+      "at": "2026-12-16T23:10:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T23:17:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10262, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-state.js, orch-usercheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T23:17:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 6건. 2026-12-16 23:11~23:15. node --check orch-state.js, orch-usercheck.js = SYNTAX_OK. t_orch_agent ALL PASS → ALL PASS. t_orch_usercheck ALL PASS(U51 13) → ALL PASS(U51 21). t_cpu_sampler ⑤ 4건 PASS, ALL PASS. t_batch_start_fast 같은 초 짝 1건 PASS, ALL PASS. t_orch_improve ALL PASS → ALL PASS. 실제 cpu_check. · 변경 6개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-16T23-10-29_20261213180801SELF_claude_orch.log",
+      "sec": 251,
+      "costUsd": 1.7405356000000005,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_batch_start_fast.js",
+        "tools/VibeManager/test/t_cpu_sampler.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
     }
   ],
   "self": true,
@@ -229,5 +270,86 @@
   "waitNote": "",
   "trimmed": [
     "20261212192641_INC"
-  ]
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797430179274,
+  "autoFp": "094dbf663a",
+  "applyStartMs": 1797430229196,
+  "aiEndMs": 1797430479905,
+  "verifyJudge": {
+    "at": "2026-12-16T23:14:47+09:00",
+    "verified": true,
+    "text": "실행 통과 6건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10262, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261216_self2309",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-state.js",
+    "orch-usercheck.js"
+  ],
+  "appliedMs": 1797430665613,
+  "synced": [
+    "orch-state.js",
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_orch_agent.js . : 반영 전 ALL PASS(acting 고침이 앞선 안으로 이미 반영돼 FAIL 3 없음) → 반영 뒤 ALL PASS 유지"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node test/t_orch_usercheck.js . : 반영 전 ALL PASS, PASS U51 13줄 → 반영 뒤 ALL PASS, PASS U51 21줄(새 표본 8건 PASS, 기존 U51 확인 PASS 유지)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node test/t_cpu_sampler.js . : 반영 뒤 '⑤' 확인 4건 PASS, ALL PASS"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "node test/t_batch_start_fast.js . : 반영 뒤 'PASS ③ cpu_check 행 = 같은 초 짝(winAt, pair 칸), typeperf 전 값(ctr.now)은 적지 않음', ALL PASS"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "node test/t_orch_improve.js . : 반영 전 ALL PASS → 반영 뒤 'PASS incident 로 가리킨 사건: acting = handler 없음, open = handler.ref 가 그 안 id', ALL PASS"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "실제 .vibe/orch/cpu_check.jsonl 로 DETECTORS.cpuMetricMismatch 실행: 반영 전 14:12:13Z fail 3(02:24, 19:34, 22:51 구간) → 반영 뒤 14:13:36Z fail 0. 24시간 행 308, pair 칸 있는 행 0, 15%p 이상 차이 83행"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-state.js",
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js",
+      "tools/VibeManager/test/t_cpu_sampler.js",
+      "tools/VibeManager/test/t_batch_start_fast.js"
+    ],
+    "verify_result": "2026-12-16 23:11~23:15. node --check orch-state.js, orch-usercheck.js = SYNTAX_OK. t_orch_agent ALL PASS → ALL PASS. t_orch_usercheck ALL PASS(U51 13) → ALL PASS(U51 21). t_cpu_sampler ⑤ 4건 PASS, ALL PASS. t_batch_start_fast 같은 초 짝 1건 PASS, ALL PASS. t_orch_improve ALL PASS → ALL PASS. 실제 cpu_check.jsonl U51 fail 3 → 0. python tools/Docs/doc_style.py --quiet: 'orch-state.js | 문장 4 | 위반 0', 'orch-usercheck.js | 문장 560 | 위반 0 | 제외 1'(반영 전 0, 0 → 반영 뒤 0, 0)",
+    "obsolete": null,
+    "note": "백업 사본 .bak_prerestore_20261213_180318 의 CPU 관련 줄만 Edit 로 옮겼고 그 뒤 다른 안이 고친 줄(orch-state.js 74~79 userEnd, t_batch_start_fast.js 27·40줄)은 지금 값을 지킴. 기존 U51 시험 표본은 cc() 기본 칸에 src 'counter', pair 'same-second' 를 넣어 새 판정에서도 실패 표본으로 남김. t_orch_agent.js 는 고치지 않음(반영 전부터 ALL PASS). targets 에 든 나머지 test/t_*.js 는 before_after 에 고칠 내용이 없어 고치지 않음. 대기 안 20261210123832_INC, 20261210174330_INC, 20261211184038_INC 는 이번 반영과 같은 내용이라 이번 반영으로 해결되는 안이며 먼저 반영된 안으로 해결된 안이 아니어서 also_resolved 에 넣지 않음.",
+    "followups": []
+  },
+  "snap": "prop_20261213180801_SELF",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

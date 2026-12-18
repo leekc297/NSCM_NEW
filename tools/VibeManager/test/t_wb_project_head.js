@@ -33,6 +33,17 @@ chk('머리 이름 이스케이프', /프로젝트: a&lt;b/.test(H.projHeadHtml(
   chk('VMO 창 HTML body 첫 줄에 머리와 처리 스크립트', /<body[^>]*><div id="projHead"[^>]*>프로젝트: 시험 프로젝트<\/div><script>/.test(oh), oh.slice(0, 80));
 }
 
+// 2-1) 2026-12-18 사용자 '버튼 추가': 사이드바 제목줄 단추, 머리 클릭 → onMsg 'selectProject' → 명령 vibeManager.selectProject
+{
+  const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));
+  const vt = ((pkg.contributes || {}).menus || {})['view/title'] || [];
+  const it = vt.find(x => x.command === 'vibeManager.selectProject');
+  chk('사이드바 제목줄 단추 = vibeManager.selectProject(navigation 그룹, VM 메뉴 뷰)', !!it && /^navigation@/.test(it.group || '') && /vibeManager\\\.menu/.test(it.when || ''), JSON.stringify(it));
+  const src = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
+  chk('onMsg selectProject → 명령 vibeManager.selectProject', /case 'selectProject': \{ vscode\.commands\.executeCommand\('vibeManager\.selectProject'\)/.test(src));
+  chk('머리 = 누를 수 있음(role button, tabindex, 안내 문구)', /<div id="projHead"[^>]*role="button"[^>]*tabindex="0"[^>]*title="눌러서 VM 프로젝트 선택"/.test(H.projHeadHtml({})));
+}
+
 // 3) busyChains
 {
   const before = wbm.busyChains(); wbm._liveChains.set('__t', {}); const mid = wbm.busyChains(); wbm._liveChains.delete('__t');
@@ -61,7 +72,7 @@ const posted = [];
 const html = wbm._html({ claudeSession: '' }, mkApi(undefined, {}).paths(), { model: '', permissionMode: 'bypassPermissions' });
 const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, beforeParse(w) { w.acquireVsCodeApi = () => ({ postMessage(m) { posted.push(m); }, getState() { return {}; }, setState() { } }); w.ResizeObserver = class { observe() { } }; } });
 const w = dom.window; const send = m => w.dispatchEvent(new w.MessageEvent('message', { data: m }));
-const odom = new JSDOM(`<html><body>${H.projHeadHtml({})}${H.PROJ_HEAD_JS}</body></html>`, { runScripts: 'dangerously' });
+const odom = new JSDOM(`<html><body>${H.projHeadHtml({})}${H.PROJ_HEAD_JS}<script>const vscode={postMessage:function(m){(window.__sent=window.__sent||[]).push(m);}};</script></body></html>`, { runScripts: 'dangerously' });
 setTimeout(() => {
   try {
     const d = w.document;
@@ -86,6 +97,12 @@ setTimeout(() => {
     chk('VMO 웹뷰 머리 갱신', ow.document.getElementById('projHead').textContent === '프로젝트: 시험 프로젝트');
     ow.dispatchEvent(new ow.MessageEvent('message', { data: { type: 'logOn', on: {} } }));
     chk('VMO 웹뷰 다른 메시지 무시', ow.document.getElementById('projHead').textContent === '프로젝트: 시험 프로젝트');
+    // 2026-12-18 머리 클릭, Enter → selectProject 메시지(VM 창, VMO 창)
+    posted.length = 0; d.getElementById('projHead').click();
+    d.getElementById('projHead').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    chk('VM 웹뷰 머리 클릭, Enter = selectProject 2건', posted.filter(x => x.type === 'selectProject').length === 2, posted.map(x => x.type).join(','));
+    ow.document.getElementById('projHead').click();
+    chk('VMO 웹뷰 머리 클릭 = selectProject 1건', (ow.__sent || []).filter(x => x.type === 'selectProject').length === 1, JSON.stringify(ow.__sent || []));
   } catch (e) { chk('실행', false, e.stack); }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 }, 300);

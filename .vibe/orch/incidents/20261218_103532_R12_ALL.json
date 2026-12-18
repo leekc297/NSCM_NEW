@@ -1,0 +1,165 @@
+{
+  "id": "20261218_103532_R12_ALL",
+  "at": "2026-12-18T10:35:32+09:00",
+  "ms": 1797557732322,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_copilot_lm.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_copilot_lm.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 43 · FAIL 1 · FAIL ① 질의 = 조각 받아 합침, 앞 대화 + 이번 글  / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_copilot_lm.js",
+    "file": "t_copilot_lm.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-18T10:35:42+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-18T10:38:53+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: 2026-12-18 10:25 이름 되돌림(tools/VibeManager/CHANGELOG.md:7-10, VIMAESTRO → VibeManager 60개 파일)에서 tools/VibeManager/test 가 빠짐. 소스 copilot-lm.js:57 justification 은 'VibeManager VMU, VMA 채팅 프롬프트를 Copilot 모델에 보냄' 인데 t_copilot_lm.js:49 는 /VIMAESTRO/ 를 기대함. 같은 원인으로 t_job_list.js:28, t_orch_awake.js:36, t_or · 같이 도는 반영이 바꾼 파일 2개: tools/VibeManager/orch-roles.js, tools/VibeManager/test/t_orch_roles.js · 허용 범위 밖 파일 변경 1개: tools/VibeManager/CHANGELOG.md · 개선안 등록 20261218103852_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218103853_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-18T10-36-06_inc20261218103532R12ALL_claude_orch.log",
+      "sec": 157,
+      "turns": 26,
+      "costUsd": 1.1116004000000002,
+      "files": []
+    },
+    {
+      "at": "2026-12-18T10:39:05+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261218103852_INC 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-18T10:49:53+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라졌지만 개선안 20261218103852_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-18T11:03:25+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "2026-12-18 10:25 이름 되돌림(tools/VibeManager/CHANGELOG.md:7-10, VIMAESTRO → VibeManager 60개 파일)에서 tools/VibeManager/test 가 빠짐. 소스 copilot-lm.js:57 justification 은 'VibeManager VMU, VMA 채팅 프롬프트를 Copilot 모델에 보냄' 인데 t_copilot_lm.js:49 는 /VIMAESTRO/ 를 기대함. 같은 원인으로 t_job_list.js:28, t_orch_awake.js:36, t_orch_roles.js:45, t_vm_settings_env.js:18 도 실패함(자가진단 결과 S2 실패 5개와 일치).",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "t_copilot_lm.js 단독 재실행",
+        "result": "exit 1, PASS 43, FAIL 1(① 질의 = 조각 받아 합침), 사건과 같음"
+      },
+      {
+        "grade": "A",
+        "what": "VIMAESTRO, Vimaestro 가 남은 시험 4개 재실행",
+        "result": "t_job_list FAIL 1, t_orch_roles FAIL 1, t_vm_settings_env FAIL 1, t_orch_awake FAIL 1(12 SetThreadExecutionState, [Vimaestro.Power] 형식 없음)"
+      },
+      {
+        "grade": "A",
+        "what": "기대값만 VibeManager 로 바꾼 사본을 %TEMP%/vmo_tcheck 에 만들어 실제 모듈 폴더로 실행(반증 확인)",
+        "result": "t_copilot_lm PASS 44 ALL PASS, t_job_list PASS 13, t_orch_awake PASS 34, t_orch_roles PASS 106, t_vm_settings_env PASS 82, 5개 FAIL 0"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-18 10:36~10:38 실행. 원본 node tools/VibeManager/test/t_copilot_lm.js = SOME FAIL(1건). 기대값 교체 사본 5개 = FAIL 0(t_copilot_lm ALL PASS 10:38:09). 저장소 파일은 고치지 않음.",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "이름 되돌림(VIMAESTRO → VibeManager)에서 빠진 시험 기대값 5개 파일 맞춤",
+      "level": "L2",
+      "levelWhy": "실행 실패 1종. 원인은 2026-12-18 10:25 이름 바꾸기 1번에서 test 폴더가 빠진 것. 고친 뒤 다시 난 이력 0건(같은 서명 과거 사건 0건)이라 L3 조건 아님",
+      "evidence": "copilot-lm.js:57 justification 'VibeManager ...', t_copilot_lm.js:49 /VIMAESTRO/. jobs.js:41 `VibeManager VMW`, t_job_list.js:28 `VIMAESTRO VMW`. orch-awake.js:32 -Namespace VibeManager, t_orch_awake.js:36 [Vimaestro.Power]. orch-roles.js:42 VM(VibeManager), t_orch_roles.js:45 VM\\(VIMAESTRO\\). quick.json:2758~2782 'VMO - VibeManagerOrchestra' 등, t_vm_settings_env.js:18 'VMO - VimaestroOrchestra' 등. CHANGELOG.md:9 변경 범위에 test 없음. 자가진단 .vibe/orch/selfcheck/result.json S2 실패 = 이 5개.",
+      "targets": [
+        "tools/VibeManager/test/t_copilot_lm.js",
+        "tools/VibeManager/test/t_job_list.js",
+        "tools/VibeManager/test/t_orch_awake.js",
+        "tools/VibeManager/test/t_orch_roles.js",
+        "tools/VibeManager/test/t_vm_settings_env.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "t_copilot_lm.js:49 /VIMAESTRO/ → /VibeManager/. t_job_list.js:28 VIMAESTRO VMW → VibeManager VMW. t_orch_awake.js:36 [Vimaestro.Power] → [VibeManager.Power]. t_orch_roles.js:45 VM\\(VIMAESTRO\\) → VM\\(VibeManager\\). t_vm_settings_env.js:18 'VMO - VimaestroOrchestra,VMW - VimaestroWork,VMU - VimaestroUI,VMA - VimaestroAgent' → 'VMO - VibeManagerOrchestra,VMW - VibeManagerWork,VMU - VibeManagerUI,VMA - VibeManagerAgent', 시험 이름의 'Vimaestro 풀네임' → 'VibeManager 풀네임'. 검사 조건은 약하게 하지 않고 이름만 바꿈.",
+      "verify": "node tools/VibeManager/test/t_copilot_lm.js, t_job_list.js, t_orch_awake.js, t_orch_roles.js, t_vm_settings_env.js 각각 실행. 지금(10:36~10:37) 5개 모두 SOME FAIL(각 FAIL 1). 같은 교체를 적용한 사본은 10:38 FAIL 0(PASS 44, 13, 34, 106, 82). 반영 뒤 기대값 = 5개 FAIL 0, 자가진단 S2 실패에서 5개 빠짐.",
+      "rollback": "5개 파일을 반영 전 .bak 사본으로 되돌림. 소스는 바뀌지 않으므로 기능 영향 없음.",
+      "recurSig": {
+        "rules": [
+          "R12|S2|t_copilot_lm.js",
+          "R12|S2|t_job_list.js",
+          "R12|S2|t_orch_awake.js",
+          "R12|S2|t_orch_roles.js",
+          "R12|S2|t_vm_settings_env.js"
+        ],
+        "funcs": [],
+        "events": []
+      },
+      "doneProbe": [
+        {
+          "file": "tools/VibeManager/test/t_copilot_lm.js",
+          "has": "/VibeManager/.test(sent[0].opt.justification)"
+        },
+        {
+          "file": "tools/VibeManager/test/t_job_list.js",
+          "has": "showInformationMessage\\(`VibeManager VMW"
+        },
+        {
+          "file": "tools/VibeManager/test/t_orch_awake.js",
+          "has": "[VibeManager.Power]::SetThreadExecutionState"
+        },
+        {
+          "file": "tools/VibeManager/test/t_orch_roles.js",
+          "has": "/VM\\(VibeManager\\) 솔루션 컨설팅/"
+        },
+        {
+          "file": "tools/VibeManager/test/t_vm_settings_env.js",
+          "has": "VMO - VibeManagerOrchestra,VMW - VibeManagerWork,VMU - VibeManagerUI,VMA - VibeManagerAgent"
+        }
+      ],
+      "impact": "fix"
+    },
+    "followups": [
+      {
+        "title": "옛 솔루션 이름이 시험 폴더에 남으면 잡는 시험 추가",
+        "evidence": "2026-12-18 10:25 이름 바꾸기에서 test 폴더 5개 파일이 빠져 10:35 자가진단 S2 실패 5건. CHANGELOG.md:9 변경 범위 = tools, .claude/agents, .claude/skills, CLAUDE.md. test 를 따로 확인하는 절차 없음.",
+        "targets": [
+          "tools/VibeManager/test/t_brand_names.js"
+        ],
+        "newFiles": [
+          "tools/VibeManager/test/t_brand_names.js"
+        ],
+        "deletes": [],
+        "before_after": "전: 이름 바꾸기 뒤 시험 기대값이 남으면 자가진단 S2 실패로만 드러남. 후: BRAND.md '예전 이름' 목록(VIBEMATE, VIMAESTRO, Vimaestro)이 tools/VibeManager/test/t_*.js 에 있으면 그 파일:줄을 FAIL 로 표시함(.bak_ 제외, 예전 이름을 일부러 시험하는 줄은 허용 목록).",
+        "verify": "node tools/VibeManager/test/t_brand_names.js. 반영 전 미측정. 본 안 반영 뒤 기대값 = FAIL 0. 본 안 반영 전이면 5개 파일 줄을 FAIL 로 표시함.",
+        "rollback": "t_brand_names.js 삭제",
+        "impact": "fix",
+        "doneProbe": [
+          {
+            "file": "tools/VibeManager/test/t_brand_names.js",
+            "has": "BRAND.md"
+          }
+        ]
+      }
+    ]
+  },
+  "proposal": "20261218103852_INC",
+  "autoRec": "2026-12-18T10:39:05+09:00",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261218103852_INC",
+    "at": "2026-12-18T10:39:05+09:00"
+  },
+  "progressAt": "2026-12-18T10:39:05+09:00",
+  "gone": true
+}

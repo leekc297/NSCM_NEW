@@ -3,6 +3,7 @@ import type { MeasureMeta } from 'features/master/src/components';
 import { apiClient } from '@foundation/apis';
 import dayjs from '@foundation/dayjs';
 import type { RawFlexGridColumnConfig } from '@foundation/models';
+import { fetchTitleSet } from '@shared/components';
 import { createPersistedStoreWithTab, useSessionStore } from '@shared/stores';
 
 import {
@@ -61,6 +62,8 @@ interface Action {
 // 개인화 조건 복원 역직렬화 키(SubTitle F6 저장은 배열=콤마join·불리언=String 평문화 — personalizeCondition).
 const ARRAY_KEYS = new Set<string>(['fromSiteIds', 'toSiteIds', 'teamIds', 'electrodeTypeIds']);
 const BOOL_KEYS = new Set<string>(['chkAll', 'chkSum']);
+// F6 저장 제외 키 — 과거 저장분(DB 잔존)이 있어도 복원하지 않는다(사용자 지시 2026-12-17).
+const NOT_RESTORED_KEYS = new Set<string>(['planStartYyyymmdd', 'planType', 'planSeq']);
 
 type DayRange = { fromYyyymmdd: string; toYyyymmdd: string };
 
@@ -189,9 +192,35 @@ export const useShipmentPlanFgStore = createPersistedStoreWithTab<State & Action
             );
             const next = res.data.result ?? [];
             if (next.length === 0) return;
+            // 개인화 Cell/Text Color 오버레이 — /column SP 는 visible/폭/순서만 서버병합하고 색은 안 돌려준다.
+            //   titleSet(개인화 저장본)에서 색만 읽어 colNm 으로 덮는다(형제 sales-future-price 와 동일 계약).
+            //   divisionId 는 titleSet 조회 파라미터(개인화는 division 무관 1벌이라 필터엔 영향 적음).
+            //   조회 실패/무이력이면 색 없이 degrade(visible/폭/순서는 그대로 유효).
+            let merged = next;
+            try {
+              const titleRows = await fetchTitleSet({
+                menuId: MENU_ID,
+                sheetName: ADMIN_SHEET_NAME[sheet] ?? sheet,
+                columnType: 'C',
+                divisionId: get().searchCondition.divisionId || '40',
+              });
+              if (titleRows && titleRows.length > 0) {
+                const colorByName = new Map<string, { cellColor: string; textColor: string }>();
+                titleRows.forEach(r => {
+                  const name = String(r.COLUMN_NAME ?? '');
+                  if (name) colorByName.set(name, { cellColor: String(r.CELL_COLOR ?? ''), textColor: String(r.TEXT_COLOR ?? '') });
+                });
+                merged = next.map(c => {
+                  const col = colorByName.get(c.colNm);
+                  return col ? { ...c, cellColor: col.cellColor, textColor: col.textColor } : c;
+                });
+              }
+            } catch {
+              // 색 오버레이 실패 = 무색 degrade
+            }
             set(state => {
-              if (JSON.stringify(state.staticColumns[sheet]) !== JSON.stringify(next)) {
-                state.staticColumns[sheet] = next;
+              if (JSON.stringify(state.staticColumns[sheet]) !== JSON.stringify(merged)) {
+                state.staticColumns[sheet] = merged;
               }
             });
           } catch {
@@ -243,7 +272,7 @@ export const useShipmentPlanFgStore = createPersistedStoreWithTab<State & Action
         if (rows.length === 0) return;
         const patch: Record<string, unknown> = {};
         for (const { paramNm, paramCtn } of rows) {
-          if (!(paramNm in initSearch)) continue;
+          if (!(paramNm in initSearch) || NOT_RESTORED_KEYS.has(paramNm)) continue;
           const val = paramCtn ?? '';
           if (ARRAY_KEYS.has(paramNm)) patch[paramNm] = val ? val.split(',').filter(Boolean) : [];
           else if (BOOL_KEYS.has(paramNm)) patch[paramNm] = val === 'true';

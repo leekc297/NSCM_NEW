@@ -1,0 +1,710 @@
+child 2
+id | op | est | rows | starts | sec | gets | disk | memMB | temp
+0 | SELECT STATEMENT   |  | 4618 | 1 | 15.44 | 339157 | 6271 | 0 | 
+1 |  COUNT STOPKEY  |  | 249 | 249 | 0.24 | 92117 | 0 | 0 | 
+2 |   VIEW  SCM_MST_MODEL_FINAL_ITEM_BOM_V | 1 | 249 | 249 | 0.24 | 92117 | 0 | 0 | 
+3 |    SORT GROUP BY STOPKEY  | 1 | 249 | 249 | 0.24 | 92117 | 0 | 0 | 
+4 |     HASH JOIN   | 1 | 331 | 249 | 0.24 | 92117 | 0 | 0.5 | 
+5 |      NESTED LOOPS   | 1 | 331 | 249 | 0.01 | 3130 | 0 | 0 | 
+6 |       NESTED LOOPS   | 1 | 331 | 249 | 0.01 | 2799 | 0 | 0 | 
+7 |        NESTED LOOPS   | 1 | 331 | 249 | 0 | 2470 | 0 | 0 | 
+8 |         TABLE ACCESS BY INDEX ROWID BATCHED SCM_MST_MODEL_BOM | 1 | 336 | 249 | 0 | 1341 | 0 | 0 | 
+9 |          INDEX RANGE SCAN IX03_SCM_MST_MODEL_BOM | 1 | 336 | 249 | 0 | 1005 | 0 | 0 | 
+10 |         TABLE ACCESS BY INDEX ROWID SCM_ITEM_M | 1 | 331 | 336 | 0 | 1129 | 0 | 0 | 
+11 |          INDEX UNIQUE SCAN PK_SCM_ITEM_M | 1 | 336 | 336 | 0 | 793 | 0 | 0 | 
+12 |        INDEX UNIQUE SCAN PK_SCM_ITEM_M | 1 | 331 | 331 | 0 | 329 | 0 | 0 | 
+13 |       TABLE ACCESS BY INDEX ROWID SCM_ITEM_M | 1 | 331 | 331 | 0 | 331 | 0 | 0 | 
+14 |      VIEW  SCM_MST_FINAL_ITEM_V | 19 | 249 | 249 | 0.22 | 88987 | 0 | 0 | 
+15 |       SORT UNIQUE  | 19 | 249 | 249 | 0.22 | 88987 | 0 | 0 | 
+16 |        UNION-ALL   | 19 | 519 | 249 | 0.22 | 88987 | 0 | 0 | 
+17 |         VIEW  SCM_MST_FINAL_ITEM_ORIGIN_DIV_V | 10 | 249 | 249 | 0.18 | 64989 | 0 | 0 | 
+18 |          SORT UNIQUE  | 10 | 249 | 249 | 0.18 | 64989 | 0 | 0 | 
+19 |           UNION-ALL   | 10 | 1227 | 249 | 0.18 | 64989 | 0 | 0 | 
+20 |            FILTER   |  | 0 | 249 | 0 | 498 | 0 | 0 | 
+21 |             NESTED LOOPS OUTER  | 1 | 0 | 249 | 0 | 498 | 0 | 0 | 
+22 |              NESTED LOOPS   | 1 | 0 | 249 | 0 | 498 | 0 | 0 | 
+23 |               TABLE ACCESS BY INDEX ROWID SCM_MST_DIVISION | 1 | 0 | 249 | 0 | 498 | 0 | 0 | 
+24 |                INDEX UNIQUE SCAN PK_SCM_MST_DIVISION | 1 | 249 | 249 | 0 | 249 | 0 | 0 | 
+25 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+26 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+27 |              TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+28 |               INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+29 |            FILTER   |  | 0 | 249 | 0 | 498 | 0 | 0 | 
+30 |             NESTED LOOPS OUTER  | 1 | 0 | 249 | 0 | 498 | 0 | 0 | 
+31 |              NESTED LOOPS   | 1 | 0 | 249 | 0 | 498 | 0 | 0 | 
+32 |               TABLE ACCESS BY INDEX ROWID SCM_MST_DIVISION | 1 | 0 | 249 | 0 | 498 | 0 | 0 | 
+33 |                INDEX UNIQUE SCAN PK_SCM_MST_DIVISION | 1 | 249 | 249 | 0 | 249 | 0 | 0 | 
+34 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+35 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+36 |              TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+37 |               INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+38 |            FILTER   |  | 0 | 249 | 0 | 0 | 0 | 0 | 
+39 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+40 |              NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+41 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+42 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+43 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+44 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+45 |            FILTER   |  | 0 | 249 | 0 | 0 | 0 | 0 | 
+46 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+47 |              NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+48 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+49 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+50 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+51 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+52 |            FILTER   |  | 0 | 249 | 0 | 0 | 0 | 0 | 
+53 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+54 |              NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+55 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+56 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+57 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+58 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+59 |            FILTER   |  | 1227 | 249 | 0.04 | 13985 | 0 | 0 | 
+60 |             FILTER   |  | 1227 | 249 | 0.04 | 13985 | 0 | 0 | 
+61 |              NESTED LOOPS OUTER  | 1 | 1227 | 249 | 0.04 | 13985 | 0 | 0 | 
+62 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 1227 | 249 | 0.04 | 12502 | 0 | 0 | 
+63 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 100359 | 249 | 0.01 | 1333 | 0 | 0 | 
+64 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 1227 | 1227 | 0 | 1483 | 0 | 0 | 
+65 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 1227 | 1227 | 0 | 256 | 0 | 0 | 
+66 |            FILTER   |  | 0 | 249 | 0.03 | 12502 | 0 | 0 | 
+67 |             FILTER   |  | 0 | 249 | 0.03 | 12502 | 0 | 0 | 
+68 |              NESTED LOOPS OUTER  | 1 | 0 | 249 | 0.03 | 12502 | 0 | 0 | 
+69 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 249 | 0.03 | 12502 | 0 | 0 | 
+70 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 100359 | 249 | 0.01 | 1333 | 0 | 0 | 
+71 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+72 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+73 |            FILTER   |  | 0 | 249 | 0.03 | 12502 | 0 | 0 | 
+74 |             FILTER   |  | 0 | 249 | 0.03 | 12502 | 0 | 0 | 
+75 |              MERGE JOIN OUTER  | 1 | 0 | 249 | 0.03 | 12502 | 0 | 0 | 
+76 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 249 | 0.03 | 12502 | 0 | 0 | 
+77 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 100359 | 249 | 0.01 | 1333 | 0 | 0 | 
+78 |               BUFFER SORT  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+79 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+80 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+81 |            FILTER   |  | 0 | 249 | 0.03 | 12502 | 0 | 0 | 
+82 |             FILTER   |  | 0 | 249 | 0.03 | 12502 | 0 | 0 | 
+83 |              MERGE JOIN OUTER  | 1 | 0 | 249 | 0.03 | 12502 | 0 | 0 | 
+84 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 249 | 0.03 | 12502 | 0 | 0 | 
+85 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 100359 | 249 | 0.01 | 1333 | 0 | 0 | 
+86 |               BUFFER SORT  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+87 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+88 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+89 |            FILTER   |  | 0 | 249 | 0.03 | 12502 | 0 | 0 | 
+90 |             FILTER   |  | 0 | 249 | 0.03 | 12502 | 0 | 0 | 
+91 |              NESTED LOOPS OUTER  | 1 | 0 | 249 | 0.03 | 12502 | 0 | 0 | 
+92 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 249 | 0.03 | 12502 | 0 | 0 | 
+93 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 100359 | 249 | 0.01 | 1333 | 0 | 0 | 
+94 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+95 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+96 |         FILTER   |  | 0 | 249 | 0 | 0 | 0 | 0 | 
+97 |          VIEW  SCM_MST_FINAL_ITEM_ORIGIN_DIV_V | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 
+98 |           SORT UNIQUE  | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 
+99 |            UNION-ALL   | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 
+100 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+101 |              NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+102 |               NESTED LOOPS   | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+103 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_MST_DIVISION | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+104 |                 INDEX RANGE SCAN IX01_SCM_MST_DIVISION | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 
+105 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+106 |                 INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+107 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+108 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+109 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+110 |              NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+111 |               NESTED LOOPS   | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+112 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_MST_DIVISION | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+113 |                 INDEX RANGE SCAN IX01_SCM_MST_DIVISION | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 
+114 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+115 |                 INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+116 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+117 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+118 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+119 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+120 |               NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+121 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+122 |                 INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+123 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+124 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+125 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+126 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+127 |               NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+128 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+129 |                 INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+130 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+131 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+132 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+133 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+134 |               NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+135 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+136 |                 INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+137 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+138 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+139 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+140 |              NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+141 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+142 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+143 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+144 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+145 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+146 |              NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+147 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+148 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+149 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+150 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+151 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+152 |              MERGE JOIN OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+153 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+154 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+155 |               BUFFER SORT  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+156 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+157 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+158 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+159 |              MERGE JOIN OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+160 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+161 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+162 |               BUFFER SORT  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+163 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+164 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+165 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+166 |              NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+167 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+168 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+169 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+170 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+171 |         FILTER   |  | 0 | 249 | 0 | 0 | 0 | 0 | 
+172 |          VIEW  SCM_MST_FINAL_ITEM_ORIGIN_DIV_V | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 
+173 |           SORT UNIQUE  | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 
+174 |            UNION-ALL   | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 
+175 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+176 |              NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+177 |               NESTED LOOPS   | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+178 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_MST_DIVISION | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+179 |                 INDEX RANGE SCAN IX01_SCM_MST_DIVISION | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 
+180 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+181 |                 INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+182 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+183 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+184 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+185 |              NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+186 |               NESTED LOOPS   | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+187 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_MST_DIVISION | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+188 |                 INDEX RANGE SCAN IX01_SCM_MST_DIVISION | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 
+189 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+190 |                 INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+191 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+192 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+193 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+194 |              NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+195 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+196 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+197 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+198 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+199 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+200 |              NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+201 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+202 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+203 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+204 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+205 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+206 |              NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+207 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+208 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+209 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+210 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+211 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+212 |              NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+213 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+214 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+215 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+216 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+217 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+218 |              NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+219 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+220 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+221 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+222 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+223 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+224 |              MERGE JOIN OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+225 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+226 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+227 |               BUFFER SORT  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+228 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+229 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+230 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+231 |              MERGE JOIN OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+232 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+233 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+234 |               BUFFER SORT  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+235 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+236 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+237 |             FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+238 |              NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+239 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+240 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+241 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+242 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+243 |         FILTER   |  | 270 | 249 | 0.04 | 23998 | 0 | 0 | 
+244 |          VIEW  SCM_MST_FINAL_ITEM_ORIGIN_DIV_V | 10 | 270 | 249 | 0.04 | 23998 | 0 | 0 | 
+245 |           SORT UNIQUE  | 10 | 270 | 249 | 0.04 | 23998 | 0 | 0 | 
+246 |            UNION-ALL   | 10 | 438 | 249 | 0.04 | 23998 | 0 | 0 | 
+247 |             FILTER   |  | 404 | 249 | 0.02 | 11846 | 0 | 0 | 
+248 |              NESTED LOOPS OUTER  | 1 | 404 | 249 | 0.02 | 11846 | 0 | 0 | 
+249 |               NESTED LOOPS   | 1 | 404 | 249 | 0.02 | 11200 | 0 | 0 | 
+250 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_MST_DIVISION | 1 | 249 | 249 | 0 | 498 | 0 | 0 | 
+251 |                 INDEX RANGE SCAN IX01_SCM_MST_DIVISION | 6 | 1494 | 249 | 0 | 249 | 0 | 0 | 
+252 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 404 | 249 | 0.02 | 10702 | 0 | 0 | 
+253 |                 INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 30342 | 249 | 0.01 | 777 | 0 | 0 | 
+254 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 404 | 404 | 0 | 646 | 0 | 0 | 
+255 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 404 | 404 | 0 | 242 | 0 | 0 | 
+256 |             FILTER   |  | 0 | 249 | 0.02 | 11200 | 0 | 0 | 
+257 |              NESTED LOOPS OUTER  | 1 | 0 | 249 | 0.02 | 11200 | 0 | 0 | 
+258 |               NESTED LOOPS   | 1 | 0 | 249 | 0.02 | 11200 | 0 | 0 | 
+259 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_MST_DIVISION | 1 | 249 | 249 | 0 | 498 | 0 | 0 | 
+260 |                 INDEX RANGE SCAN IX01_SCM_MST_DIVISION | 6 | 1494 | 249 | 0 | 249 | 0 | 0 | 
+261 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 249 | 0.02 | 10702 | 0 | 0 | 
+262 |                 INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 30342 | 249 | 0.01 | 777 | 0 | 0 | 
+263 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+264 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+265 |             FILTER   |  | 34 | 249 | 0 | 366 | 0 | 0 | 
+266 |              NESTED LOOPS OUTER  | 1 | 34 | 249 | 0 | 366 | 0 | 0 | 
+267 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 34 | 249 | 0 | 293 | 0 | 0 | 
+268 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 51 | 249 | 0 | 259 | 0 | 0 | 
+269 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 34 | 34 | 0 | 73 | 0 | 0 | 
+270 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 34 | 34 | 0 | 39 | 0 | 0 | 
+271 |             FILTER   |  | 0 | 249 | 0 | 293 | 0 | 0 | 
+272 |              NESTED LOOPS OUTER  | 1 | 0 | 249 | 0 | 293 | 0 | 0 | 
+273 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 249 | 0 | 293 | 0 | 0 | 
+274 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 51 | 249 | 0 | 259 | 0 | 0 | 
+275 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+276 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+277 |             FILTER   |  | 0 | 249 | 0 | 293 | 0 | 0 | 
+278 |              NESTED LOOPS OUTER  | 1 | 0 | 249 | 0 | 293 | 0 | 0 | 
+279 |               TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 249 | 0 | 293 | 0 | 0 | 
+280 |                INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 51 | 249 | 0 | 259 | 0 | 0 | 
+281 |               TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+282 |                INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+283 |             FILTER   |  | 0 | 249 | 0 | 0 | 0 | 0 | 
+284 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+285 |               NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+286 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+287 |                 INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+288 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+289 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+290 |             FILTER   |  | 0 | 249 | 0 | 0 | 0 | 0 | 
+291 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+292 |               NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+293 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+294 |                 INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+295 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+296 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+297 |             FILTER   |  | 0 | 249 | 0 | 0 | 0 | 0 | 
+298 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+299 |               MERGE JOIN OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+300 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+301 |                 INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+302 |                BUFFER SORT  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+303 |                 TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+304 |                  INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+305 |             FILTER   |  | 0 | 249 | 0 | 0 | 0 | 0 | 
+306 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+307 |               MERGE JOIN OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+308 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+309 |                 INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+310 |                BUFFER SORT  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+311 |                 TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+312 |                  INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+313 |             FILTER   |  | 0 | 249 | 0 | 0 | 0 | 0 | 
+314 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+315 |               NESTED LOOPS OUTER  | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+316 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+317 |                 INDEX RANGE SCAN IX_SCM_ITEM_M_FBI01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+318 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+319 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+320 |  COUNT STOPKEY  |  | 43 | 44 | 0 | 130 | 0 | 0 | 
+321 |   TABLE ACCESS BY INDEX ROWID SCM_MST_SSO_DEPT_INFO | 1 | 43 | 44 | 0 | 130 | 0 | 0 | 
+322 |    INDEX UNIQUE SCAN PK_SCM_MST_SSO_DEPT_INFO | 1 | 43 | 44 | 0 | 87 | 0 | 0 | 
+323 |  COUNT STOPKEY  |  | 352 | 354 | 0 | 1359 | 0 | 0 | 
+324 |   TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 1 | 352 | 354 | 0 | 1359 | 0 | 0 | 
+325 |    INDEX RANGE SCAN PK_SCM_ITEM_M | 4 | 360 | 354 | 0 | 1005 | 0 | 0 | 
+326 |  COUNT STOPKEY  |  | 431 | 433 | 0.03 | 6227 | 0 | 0 | 
+327 |   TABLE ACCESS BY INDEX ROWID BATCHED SCM_MST_SITE | 1 | 431 | 433 | 0.03 | 6227 | 0 | 0 | 
+328 |    INDEX SKIP SCAN IDX04_SCM_MST_SITE | 1 | 431 | 433 | 0.03 | 5796 | 0 | 0 | 
+329 |  COUNT STOPKEY  |  | 447 | 448 | 0.02 | 5335 | 0 | 0 | 
+330 |   TABLE ACCESS BY INDEX ROWID BATCHED SCM_MST_SITE | 1 | 447 | 448 | 0.02 | 5335 | 0 | 0 | 
+331 |    INDEX SKIP SCAN IDX04_SCM_MST_SITE | 1 | 447 | 448 | 0.02 | 4888 | 0 | 0 | 
+332 |  SORT ORDER BY  | 46028 | 4618 | 1 | 15.44 | 339157 | 6271 | 8.1 | 
+333 |   HASH JOIN RIGHT OUTER  | 46028 | 4618 | 1 | 15.08 | 233989 | 6271 | 2.4 | 
+334 |    VIEW  SCM_MST_SITE_DEPT_REP_V | 7322 | 2514 | 1 | 0.04 | 4609 | 0 | 0 | 
+335 |     HASH GROUP BY  | 7322 | 2514 | 1 | 0.04 | 4609 | 0 | 2.6 | 
+336 |      TABLE ACCESS FULL SCM_MST_SITE_ITEM | 7322 | 125570 | 1 | 0.02 | 4609 | 0 | 0 | 
+337 |    HASH JOIN RIGHT OUTER  | 17759 | 4618 | 1 | 15.05 | 229380 | 6271 | 1.7 | 
+338 |     INDEX FAST FULL SCAN IDX04_SCM_MST_SITE | 2723 | 2723 | 1 | 0 | 77 | 0 | 0 | 
+339 |     HASH JOIN RIGHT OUTER  | 17759 | 4618 | 1 | 15.04 | 229303 | 6271 | 0.6 | 
+340 |      INDEX RANGE SCAN PK_SCM_ADM_LOOKUP_MASTER_DETAIL | 11 | 3 | 1 | 0 | 3 | 0 | 0 | 
+341 |      HASH JOIN RIGHT OUTER  | 17759 | 4618 | 1 | 15.04 | 229300 | 6271 | 4.1 | 
+342 |       VIEW  SCM_MST_FINAL_ITEM_V | 20355 | 24669 | 1 | 0.74 | 101091 | 0 | 0 | 
+343 |        HASH UNIQUE  | 20355 | 24669 | 1 | 0.74 | 101091 | 0 | 6.1 | 
+344 |         UNION-ALL   | 20355 | 25049 | 1 | 0.73 | 101091 | 0 | 0 | 
+345 |          VIEW  SCM_MST_FINAL_ITEM_ORIGIN_DIV_V | 14049 | 3062 | 1 | 0.17 | 22123 | 0 | 0 | 
+346 |           HASH UNIQUE  | 14049 | 3062 | 1 | 0.17 | 22123 | 0 | 3 | 
+347 |            UNION-ALL   | 14049 | 5186 | 1 | 0.17 | 22123 | 0 | 0 | 
+348 |             FILTER   |  | 0 | 1 | 0 | 2 | 0 | 0 | 
+349 |              HASH JOIN OUTER  | 281 | 0 | 1 | 0 | 2 | 0 | 0.2 | 
+350 |               NESTED LOOPS   | 282 | 0 | 1 | 0 | 2 | 0 | 0 | 
+351 |                TABLE ACCESS BY INDEX ROWID SCM_MST_DIVISION | 1 | 0 | 1 | 0 | 2 | 0 | 0 | 
+352 |                 INDEX UNIQUE SCAN PK_SCM_MST_DIVISION | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 
+353 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 282 | 0 | 0 | 0 | 0 | 0 | 0 | 
+354 |                 INDEX SKIP SCAN PK_SCM_ITEM_M | 13294 | 0 | 0 | 0 | 0 | 0 | 0 | 
+355 |               TABLE ACCESS FULL SCM_MST_ITEM_CLASS_M | 1459 | 0 | 0 | 0 | 0 | 0 | 0 | 
+356 |             FILTER   |  | 0 | 1 | 0 | 9 | 0 | 0 | 
+357 |              HASH JOIN RIGHT OUTER  | 3991 | 0 | 1 | 0 | 9 | 0 | 1.1 | 
+358 |               INLIST ITERATOR   |  | 4 | 1 | 0 | 7 | 0 | 0 | 
+359 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 4 | 4 | 4 | 0 | 7 | 0 | 0 | 
+360 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 4 | 4 | 4 | 0 | 6 | 0 | 0 | 
+361 |               NESTED LOOPS   | 4001 | 0 | 1 | 0 | 2 | 0 | 0 | 
+362 |                TABLE ACCESS BY INDEX ROWID SCM_MST_DIVISION | 1 | 0 | 1 | 0 | 2 | 0 | 0 | 
+363 |                 INDEX UNIQUE SCAN PK_SCM_MST_DIVISION | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 
+364 |                INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+365 |                 TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 4001 | 0 | 0 | 0 | 0 | 0 | 0 | 
+366 |                  INDEX RANGE SCAN IX02_SCM_ITEM_M | 17270 | 0 | 0 | 0 | 0 | 0 | 0 | 
+367 |             FILTER   |  | 0 | 1 | 0 | 0 | 0 | 0 | 
+368 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+369 |               HASH JOIN OUTER  | 687 | 0 | 0 | 0 | 0 | 0 | 0 | 
+370 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 689 | 0 | 0 | 0 | 0 | 0 | 0 | 
+371 |                 INDEX SKIP SCAN PK_SCM_ITEM_M | 30030 | 0 | 0 | 0 | 0 | 0 | 0 | 
+372 |                TABLE ACCESS FULL SCM_MST_ITEM_CLASS_M | 1459 | 0 | 0 | 0 | 0 | 0 | 0 | 
+373 |             FILTER   |  | 0 | 1 | 0 | 0 | 0 | 0 | 
+374 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+375 |               HASH JOIN RIGHT OUTER  | 4308 | 0 | 0 | 0 | 0 | 0 | 0 | 
+376 |                INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+377 |                 TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 
+378 |                  INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 
+379 |                INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+380 |                 TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 4318 | 0 | 0 | 0 | 0 | 0 | 0 | 
+381 |                  INDEX RANGE SCAN IX02_SCM_ITEM_M | 17270 | 0 | 0 | 0 | 0 | 0 | 0 | 
+382 |             FILTER   |  | 0 | 1 | 0 | 0 | 0 | 0 | 
+383 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+384 |               NESTED LOOPS OUTER  | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 
+385 |                TABLE ACCESS FULL SCM_ITEM_M | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 
+386 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+387 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+388 |             FILTER   |  | 2102 | 1 | 0.15 | 13779 | 0 | 0 | 
+389 |              FILTER   |  | 2102 | 1 | 0.15 | 13779 | 0 | 0 | 
+390 |               HASH JOIN OUTER  | 206 | 2102 | 1 | 0.15 | 13779 | 0 | 1 | 
+391 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 206 | 2102 | 1 | 0.15 | 13728 | 0 | 0 | 
+392 |                 INDEX SKIP SCAN PK_SCM_ITEM_M | 8952 | 41520 | 1 | 0.13 | 5905 | 0 | 0 | 
+393 |                TABLE ACCESS FULL SCM_MST_ITEM_CLASS_M | 1459 | 1461 | 1 | 0 | 51 | 0 | 0 | 
+394 |             FILTER   |  | 510 | 1 | 0 | 75 | 0 | 0 | 
+395 |              FILTER   |  | 510 | 1 | 0 | 75 | 0 | 0 | 
+396 |               HASH JOIN RIGHT OUTER  | 224 | 510 | 1 | 0 | 75 | 0 | 0.9 | 
+397 |                INLIST ITERATOR   |  | 2 | 1 | 0 | 5 | 0 | 0 | 
+398 |                 TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 2 | 2 | 2 | 0 | 5 | 0 | 0 | 
+399 |                  INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 2 | 2 | 2 | 0 | 4 | 0 | 0 | 
+400 |                INLIST ITERATOR   |  | 510 | 1 | 0 | 70 | 0 | 0 | 
+401 |                 TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 225 | 510 | 2 | 0 | 70 | 0 | 0 | 
+402 |                  INDEX RANGE SCAN IX02_SCM_ITEM_M | 970 | 787 | 2 | 0 | 14 | 0 | 0 | 
+403 |             FILTER   |  | 32 | 1 | 0 | 14 | 0 | 0 | 
+404 |              FILTER   |  | 32 | 1 | 0 | 14 | 0 | 0 | 
+405 |               HASH JOIN OUTER  | 70 | 32 | 1 | 0 | 14 | 0 | 0.5 | 
+406 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 70 | 32 | 1 | 0 | 11 | 0 | 0 | 
+407 |                 INDEX RANGE SCAN IX02_SCM_ITEM_M | 300 | 47 | 1 | 0 | 4 | 0 | 0 | 
+408 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 1 | 1 | 0 | 3 | 0 | 0 | 
+409 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 1 | 1 | 0 | 2 | 0 | 0 | 
+410 |             FILTER   |  | 836 | 1 | 0 | 112 | 0 | 0 | 
+411 |              FILTER   |  | 836 | 1 | 0 | 112 | 0 | 0 | 
+412 |               HASH JOIN RIGHT OUTER  | 278 | 836 | 1 | 0 | 112 | 0 | 0.8 | 
+413 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 1 | 1 | 0 | 3 | 0 | 0 | 
+414 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 1 | 1 | 0 | 2 | 0 | 0 | 
+415 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 279 | 836 | 1 | 0 | 109 | 0 | 0 | 
+416 |                 INDEX RANGE SCAN IX02_SCM_ITEM_M | 1205 | 1369 | 1 | 0 | 16 | 0 | 0 | 
+417 |             FILTER   |  | 1706 | 1 | 0.01 | 8132 | 0 | 0 | 
+418 |              FILTER   |  | 1706 | 1 | 0.01 | 8132 | 0 | 0 | 
+419 |               HASH JOIN RIGHT OUTER  | 3991 | 1706 | 1 | 0.01 | 8132 | 0 | 1.2 | 
+420 |                INLIST ITERATOR   |  | 4 | 1 | 0 | 7 | 0 | 0 | 
+421 |                 TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 4 | 4 | 4 | 0 | 7 | 0 | 0 | 
+422 |                  INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 4 | 4 | 4 | 0 | 6 | 0 | 0 | 
+423 |                INLIST ITERATOR   |  | 1706 | 1 | 0.01 | 8125 | 0 | 0 | 
+424 |                 TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 4001 | 1706 | 4 | 0.01 | 8125 | 0 | 0 | 
+425 |                  INDEX RANGE SCAN IX02_SCM_ITEM_M | 17270 | 18855 | 4 | 0 | 241 | 0 | 0 | 
+426 |          FILTER   |  | 0 | 1 | 0 | 0 | 0 | 0 | 
+427 |           VIEW  SCM_MST_FINAL_ITEM_ORIGIN_DIV_V | 1919 | 0 | 0 | 0 | 0 | 0 | 0 | 
+428 |            HASH UNIQUE  | 1919 | 0 | 0 | 0 | 0 | 0 | 0 | 
+429 |             UNION-ALL   | 1919 | 0 | 0 | 0 | 0 | 0 | 0 | 
+430 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+431 |               HASH JOIN OUTER  | 463 | 0 | 0 | 0 | 0 | 0 | 0 | 
+432 |                NESTED LOOPS   | 463 | 0 | 0 | 0 | 0 | 0 | 0 | 
+433 |                 NESTED LOOPS   | 16640 | 0 | 0 | 0 | 0 | 0 | 0 | 
+434 |                  TABLE ACCESS BY INDEX ROWID BATCHED SCM_MST_DIVISION | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+435 |                   INDEX RANGE SCAN IX01_SCM_MST_DIVISION | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 
+436 |                  INDEX FULL SCAN IX02_SCM_ITEM_M | 16640 | 0 | 0 | 0 | 0 | 0 | 0 | 
+437 |                 TABLE ACCESS BY INDEX ROWID SCM_ITEM_M | 560 | 0 | 0 | 0 | 0 | 0 | 0 | 
+438 |                TABLE ACCESS FULL SCM_MST_ITEM_CLASS_M | 1459 | 0 | 0 | 0 | 0 | 0 | 0 | 
+439 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+440 |               HASH JOIN RIGHT OUTER  | 443 | 0 | 0 | 0 | 0 | 0 | 0 | 
+441 |                INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+442 |                 TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 
+443 |                  INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 
+444 |                NESTED LOOPS   | 6565 | 0 | 0 | 0 | 0 | 0 | 0 | 
+445 |                 NESTED LOOPS   | 17270 | 0 | 0 | 0 | 0 | 0 | 0 | 
+446 |                  TABLE ACCESS BY INDEX ROWID BATCHED SCM_MST_DIVISION | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+447 |                   INDEX RANGE SCAN IX01_SCM_MST_DIVISION | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 
+448 |                  INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+449 |                   INDEX RANGE SCAN IX02_SCM_ITEM_M | 17270 | 0 | 0 | 0 | 0 | 0 | 0 | 
+450 |                 TABLE ACCESS BY INDEX ROWID SCM_ITEM_M | 7943 | 0 | 0 | 0 | 0 | 0 | 0 | 
+451 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+452 |               FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+453 |                HASH JOIN OUTER  | 689 | 0 | 0 | 0 | 0 | 0 | 0 | 
+454 |                 TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 689 | 0 | 0 | 0 | 0 | 0 | 0 | 
+455 |                  INDEX SKIP SCAN PK_SCM_ITEM_M | 30030 | 0 | 0 | 0 | 0 | 0 | 0 | 
+456 |                 TABLE ACCESS FULL SCM_MST_ITEM_CLASS_M | 1459 | 0 | 0 | 0 | 0 | 0 | 0 | 
+457 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+458 |               FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+459 |                HASH JOIN RIGHT OUTER  | 292 | 0 | 0 | 0 | 0 | 0 | 0 | 
+460 |                 INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+461 |                  TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 
+462 |                   INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 
+463 |                 INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+464 |                  TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 4318 | 0 | 0 | 0 | 0 | 0 | 0 | 
+465 |                   INDEX RANGE SCAN IX02_SCM_ITEM_M | 17270 | 0 | 0 | 0 | 0 | 0 | 0 | 
+466 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+467 |               FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+468 |                NESTED LOOPS OUTER  | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 
+469 |                 TABLE ACCESS FULL SCM_ITEM_M | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 
+470 |                 TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+471 |                  INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+472 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+473 |               HASH JOIN OUTER  | 206 | 0 | 0 | 0 | 0 | 0 | 0 | 
+474 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 206 | 0 | 0 | 0 | 0 | 0 | 0 | 
+475 |                 INDEX SKIP SCAN PK_SCM_ITEM_M | 8952 | 0 | 0 | 0 | 0 | 0 | 0 | 
+476 |                TABLE ACCESS FULL SCM_MST_ITEM_CLASS_M | 1459 | 0 | 0 | 0 | 0 | 0 | 0 | 
+477 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+478 |               HASH JOIN RIGHT OUTER  | 209 | 0 | 0 | 0 | 0 | 0 | 0 | 
+479 |                INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+480 |                 TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 
+481 |                  INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 
+482 |                INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+483 |                 TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 225 | 0 | 0 | 0 | 0 | 0 | 0 | 
+484 |                  INDEX RANGE SCAN IX02_SCM_ITEM_M | 970 | 0 | 0 | 0 | 0 | 0 | 0 | 
+485 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+486 |               HASH JOIN OUTER  | 65 | 0 | 0 | 0 | 0 | 0 | 0 | 
+487 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 70 | 0 | 0 | 0 | 0 | 0 | 0 | 
+488 |                 INDEX RANGE SCAN IX02_SCM_ITEM_M | 300 | 0 | 0 | 0 | 0 | 0 | 0 | 
+489 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+490 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+491 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+492 |               HASH JOIN RIGHT OUTER  | 260 | 0 | 0 | 0 | 0 | 0 | 0 | 
+493 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+494 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+495 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 279 | 0 | 0 | 0 | 0 | 0 | 0 | 
+496 |                 INDEX RANGE SCAN IX02_SCM_ITEM_M | 1205 | 0 | 0 | 0 | 0 | 0 | 0 | 
+497 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+498 |               HASH JOIN RIGHT OUTER  | 270 | 0 | 0 | 0 | 0 | 0 | 0 | 
+499 |                INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+500 |                 TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 
+501 |                  INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 
+502 |                INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+503 |                 TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 4001 | 0 | 0 | 0 | 0 | 0 | 0 | 
+504 |                  INDEX RANGE SCAN IX02_SCM_ITEM_M | 17270 | 0 | 0 | 0 | 0 | 0 | 0 | 
+505 |          FILTER   |  | 0 | 1 | 0 | 0 | 0 | 0 | 
+506 |           VIEW  SCM_MST_FINAL_ITEM_ORIGIN_DIV_V | 2917 | 0 | 0 | 0 | 0 | 0 | 0 | 
+507 |            HASH UNIQUE  | 2917 | 0 | 0 | 0 | 0 | 0 | 0 | 
+508 |             UNION-ALL   | 2917 | 0 | 0 | 0 | 0 | 0 | 0 | 
+509 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+510 |               HASH JOIN OUTER  | 467 | 0 | 0 | 0 | 0 | 0 | 0 | 
+511 |                NESTED LOOPS   | 467 | 0 | 0 | 0 | 0 | 0 | 0 | 
+512 |                 NESTED LOOPS   | 16640 | 0 | 0 | 0 | 0 | 0 | 0 | 
+513 |                  TABLE ACCESS BY INDEX ROWID BATCHED SCM_MST_DIVISION | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+514 |                   INDEX RANGE SCAN IX01_SCM_MST_DIVISION | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 
+515 |                  INDEX FULL SCAN IX02_SCM_ITEM_M | 16640 | 0 | 0 | 0 | 0 | 0 | 0 | 
+516 |                 TABLE ACCESS BY INDEX ROWID SCM_ITEM_M | 565 | 0 | 0 | 0 | 0 | 0 | 0 | 
+517 |                TABLE ACCESS FULL SCM_MST_ITEM_CLASS_M | 1459 | 0 | 0 | 0 | 0 | 0 | 0 | 
+518 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+519 |               HASH JOIN RIGHT OUTER  | 447 | 0 | 0 | 0 | 0 | 0 | 0 | 
+520 |                INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+521 |                 TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 
+522 |                  INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 
+523 |                NESTED LOOPS   | 6623 | 0 | 0 | 0 | 0 | 0 | 0 | 
+524 |                 NESTED LOOPS   | 17270 | 0 | 0 | 0 | 0 | 0 | 0 | 
+525 |                  TABLE ACCESS BY INDEX ROWID BATCHED SCM_MST_DIVISION | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+526 |                   INDEX RANGE SCAN IX01_SCM_MST_DIVISION | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 
+527 |                  INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+528 |                   INDEX RANGE SCAN IX02_SCM_ITEM_M | 17270 | 0 | 0 | 0 | 0 | 0 | 0 | 
+529 |                 TABLE ACCESS BY INDEX ROWID SCM_ITEM_M | 8014 | 0 | 0 | 0 | 0 | 0 | 0 | 
+530 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+531 |               HASH JOIN OUTER  | 689 | 0 | 0 | 0 | 0 | 0 | 0 | 
+532 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 689 | 0 | 0 | 0 | 0 | 0 | 0 | 
+533 |                 INDEX SKIP SCAN PK_SCM_ITEM_M | 30030 | 0 | 0 | 0 | 0 | 0 | 0 | 
+534 |                TABLE ACCESS FULL SCM_MST_ITEM_CLASS_M | 1459 | 0 | 0 | 0 | 0 | 0 | 0 | 
+535 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+536 |               HASH JOIN RIGHT OUTER  | 292 | 0 | 0 | 0 | 0 | 0 | 0 | 
+537 |                INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+538 |                 TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 
+539 |                  INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 
+540 |                INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+541 |                 TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 4318 | 0 | 0 | 0 | 0 | 0 | 0 | 
+542 |                  INDEX RANGE SCAN IX02_SCM_ITEM_M | 17270 | 0 | 0 | 0 | 0 | 0 | 0 | 
+543 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+544 |               NESTED LOOPS OUTER  | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 
+545 |                TABLE ACCESS FULL SCM_ITEM_M | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 
+546 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+547 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+548 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+549 |               HASH JOIN OUTER  | 206 | 0 | 0 | 0 | 0 | 0 | 0 | 
+550 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 206 | 0 | 0 | 0 | 0 | 0 | 0 | 
+551 |                 INDEX SKIP SCAN PK_SCM_ITEM_M | 8952 | 0 | 0 | 0 | 0 | 0 | 0 | 
+552 |                TABLE ACCESS FULL SCM_MST_ITEM_CLASS_M | 1459 | 0 | 0 | 0 | 0 | 0 | 0 | 
+553 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+554 |               HASH JOIN RIGHT OUTER  | 209 | 0 | 0 | 0 | 0 | 0 | 0 | 
+555 |                INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+556 |                 TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 
+557 |                  INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 
+558 |                INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+559 |                 TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 225 | 0 | 0 | 0 | 0 | 0 | 0 | 
+560 |                  INDEX RANGE SCAN IX02_SCM_ITEM_M | 970 | 0 | 0 | 0 | 0 | 0 | 0 | 
+561 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+562 |               HASH JOIN OUTER  | 65 | 0 | 0 | 0 | 0 | 0 | 0 | 
+563 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 70 | 0 | 0 | 0 | 0 | 0 | 0 | 
+564 |                 INDEX RANGE SCAN IX02_SCM_ITEM_M | 300 | 0 | 0 | 0 | 0 | 0 | 0 | 
+565 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+566 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+567 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+568 |               HASH JOIN RIGHT OUTER  | 260 | 0 | 0 | 0 | 0 | 0 | 0 | 
+569 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+570 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+571 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 279 | 0 | 0 | 0 | 0 | 0 | 0 | 
+572 |                 INDEX RANGE SCAN IX02_SCM_ITEM_M | 1205 | 0 | 0 | 0 | 0 | 0 | 0 | 
+573 |              FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+574 |               HASH JOIN RIGHT OUTER  | 270 | 0 | 0 | 0 | 0 | 0 | 0 | 
+575 |                INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+576 |                 TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 
+577 |                  INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 
+578 |                INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+579 |                 TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 4001 | 0 | 0 | 0 | 0 | 0 | 0 | 
+580 |                  INDEX RANGE SCAN IX02_SCM_ITEM_M | 17270 | 0 | 0 | 0 | 0 | 0 | 0 | 
+581 |          FILTER   |  | 21987 | 1 | 0.56 | 78968 | 0 | 0 | 
+582 |           VIEW  SCM_MST_FINAL_ITEM_ORIGIN_DIV_V | 1470 | 21987 | 1 | 0.56 | 78968 | 0 | 0 | 
+583 |            HASH UNIQUE  | 1470 | 21987 | 1 | 0.56 | 78968 | 0 | 3.4 | 
+584 |             UNION-ALL   | 1470 | 32693 | 1 | 0.55 | 78968 | 0 | 0 | 
+585 |              FILTER   |  | 12555 | 1 | 0.21 | 10633 | 0 | 0 | 
+586 |               HASH JOIN OUTER  | 241 | 12555 | 1 | 0.2 | 10633 | 0 | 2 | 
+587 |                NESTED LOOPS   | 241 | 12555 | 1 | 0.2 | 10582 | 0 | 0 | 
+588 |                 NESTED LOOPS   | 16640 | 44636 | 1 | 0.18 | 6674 | 0 | 0 | 
+589 |                  TABLE ACCESS BY INDEX ROWID BATCHED SCM_MST_DIVISION | 1 | 1 | 1 | 0 | 2 | 0 | 0 | 
+590 |                   INDEX RANGE SCAN IX01_SCM_MST_DIVISION | 6 | 6 | 1 | 0 | 1 | 0 | 0 | 
+591 |                  INDEX FULL SCAN IX02_SCM_ITEM_M | 16640 | 44636 | 1 | 0.17 | 6672 | 0 | 0 | 
+592 |                 TABLE ACCESS BY INDEX ROWID SCM_ITEM_M | 291 | 12555 | 44636 | 0.02 | 3908 | 0 | 0 | 
+593 |                TABLE ACCESS FULL SCM_MST_ITEM_CLASS_M | 1459 | 1457 | 1 | 0 | 51 | 0 | 0 | 
+594 |              FILTER   |  | 0 | 1 | 0.02 | 8134 | 0 | 0 | 
+595 |               HASH JOIN RIGHT OUTER  | 231 | 4683 | 1 | 0.02 | 8134 | 0 | 1.2 | 
+596 |                INLIST ITERATOR   |  | 4 | 1 | 0 | 7 | 0 | 0 | 
+597 |                 TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 4 | 4 | 4 | 0 | 7 | 0 | 0 | 
+598 |                  INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 4 | 4 | 4 | 0 | 6 | 0 | 0 | 
+599 |                NESTED LOOPS   | 3414 | 4683 | 1 | 0.02 | 8127 | 0 | 0 | 
+600 |                 NESTED LOOPS   | 17270 | 18855 | 1 | 0.01 | 243 | 0 | 0 | 
+601 |                  TABLE ACCESS BY INDEX ROWID BATCHED SCM_MST_DIVISION | 1 | 1 | 1 | 0 | 2 | 0 | 0 | 
+602 |                   INDEX RANGE SCAN IX01_SCM_MST_DIVISION | 6 | 6 | 1 | 0 | 1 | 0 | 0 | 
+603 |                  INLIST ITERATOR   |  | 18855 | 1 | 0 | 241 | 0 | 0 | 
+604 |                   INDEX RANGE SCAN IX02_SCM_ITEM_M | 17270 | 18855 | 4 | 0 | 241 | 0 | 0 | 
+605 |                 TABLE ACCESS BY INDEX ROWID SCM_ITEM_M | 4130 | 4683 | 18855 | 0.01 | 7884 | 0 | 0 | 
+606 |              FILTER   |  | 20135 | 1 | 0.19 | 20514 | 0 | 0 | 
+607 |               HASH JOIN OUTER  | 689 | 20432 | 1 | 0.18 | 20514 | 0 | 3.5 | 
+608 |                TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 689 | 20432 | 1 | 0.18 | 20463 | 0 | 0 | 
+609 |                 INDEX SKIP SCAN PK_SCM_ITEM_M | 30030 | 56321 | 1 | 0.14 | 5905 | 0 | 0 | 
+610 |                TABLE ACCESS FULL SCM_MST_ITEM_CLASS_M | 1459 | 1461 | 1 | 0 | 51 | 0 | 0 | 
+611 |              FILTER   |  | 0 | 1 | 0.02 | 8132 | 0 | 0 | 
+612 |               HASH JOIN RIGHT OUTER  | 292 | 10324 | 1 | 0.02 | 8132 | 0 | 1.2 | 
+613 |                INLIST ITERATOR   |  | 4 | 1 | 0 | 7 | 0 | 0 | 
+614 |                 TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 4 | 4 | 4 | 0 | 7 | 0 | 0 | 
+615 |                  INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 4 | 4 | 4 | 0 | 6 | 0 | 0 | 
+616 |                INLIST ITERATOR   |  | 10324 | 1 | 0.02 | 8125 | 0 | 0 | 
+617 |                 TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 4318 | 10324 | 4 | 0.01 | 8125 | 0 | 0 | 
+618 |                  INDEX RANGE SCAN IX02_SCM_ITEM_M | 17270 | 18855 | 4 | 0 | 241 | 0 | 0 | 
+619 |              FILTER   |  | 3 | 1 | 0.1 | 31555 | 0 | 0 | 
+620 |               NESTED LOOPS OUTER  | 12 | 3 | 1 | 0.1 | 31555 | 0 | 0 | 
+621 |                TABLE ACCESS FULL SCM_ITEM_M | 13 | 3 | 1 | 0.1 | 31547 | 0 | 0 | 
+622 |                TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 3 | 3 | 0 | 8 | 0 | 0 | 
+623 |                 INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 3 | 3 | 0 | 5 | 0 | 0 | 
+624 |              FILTER   |  | 0 | 1 | 0 | 0 | 0 | 0 | 
+625 |               FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+626 |                HASH JOIN OUTER  | 206 | 0 | 0 | 0 | 0 | 0 | 0 | 
+627 |                 TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 206 | 0 | 0 | 0 | 0 | 0 | 0 | 
+628 |                  INDEX SKIP SCAN PK_SCM_ITEM_M | 8952 | 0 | 0 | 0 | 0 | 0 | 0 | 
+629 |                 TABLE ACCESS FULL SCM_MST_ITEM_CLASS_M | 1459 | 0 | 0 | 0 | 0 | 0 | 0 | 
+630 |              FILTER   |  | 0 | 1 | 0 | 0 | 0 | 0 | 
+631 |               FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+632 |                HASH JOIN RIGHT OUTER  | 209 | 0 | 0 | 0 | 0 | 0 | 0 | 
+633 |                 INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+634 |                  TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 
+635 |                   INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 
+636 |                 INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+637 |                  TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 225 | 0 | 0 | 0 | 0 | 0 | 0 | 
+638 |                   INDEX RANGE SCAN IX02_SCM_ITEM_M | 970 | 0 | 0 | 0 | 0 | 0 | 0 | 
+639 |              FILTER   |  | 0 | 1 | 0 | 0 | 0 | 0 | 
+640 |               FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+641 |                HASH JOIN OUTER  | 65 | 0 | 0 | 0 | 0 | 0 | 0 | 
+642 |                 TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 70 | 0 | 0 | 0 | 0 | 0 | 0 | 
+643 |                  INDEX RANGE SCAN IX02_SCM_ITEM_M | 300 | 0 | 0 | 0 | 0 | 0 | 0 | 
+644 |                 TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+645 |                  INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+646 |              FILTER   |  | 0 | 1 | 0 | 0 | 0 | 0 | 
+647 |               FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+648 |                HASH JOIN RIGHT OUTER  | 260 | 0 | 0 | 0 | 0 | 0 | 0 | 
+649 |                 TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+650 |                  INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 
+651 |                 TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 279 | 0 | 0 | 0 | 0 | 0 | 0 | 
+652 |                  INDEX RANGE SCAN IX02_SCM_ITEM_M | 1205 | 0 | 0 | 0 | 0 | 0 | 0 | 
+653 |              FILTER   |  | 0 | 1 | 0 | 0 | 0 | 0 | 
+654 |               FILTER   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+655 |                HASH JOIN RIGHT OUTER  | 270 | 0 | 0 | 0 | 0 | 0 | 0 | 
+656 |                 INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+657 |                  TABLE ACCESS BY INDEX ROWID SCM_MST_ITEM_CLASS_M | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 
+658 |                   INDEX UNIQUE SCAN PK_SCM_MST_ITEM_CLASS_M | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 
+659 |                 INLIST ITERATOR   |  | 0 | 0 | 0 | 0 | 0 | 0 | 
+660 |                  TABLE ACCESS BY INDEX ROWID BATCHED SCM_ITEM_M | 4001 | 0 | 0 | 0 | 0 | 0 | 0 | 
+661 |                   INDEX RANGE SCAN IX02_SCM_ITEM_M | 17270 | 0 | 0 | 0 | 0 | 0 | 0 | 
+662 |       HASH JOIN RIGHT OUTER  | 17759 | 4618 | 1 | 14.29 | 128209 | 6271 | 9.9 | 
+663 |        TABLE ACCESS FULL SCM_MST_SSO_USER_INFO | 142673 | 142673 | 1 | 0.01 | 2640 | 0 | 0 | 
+664 |        NESTED LOOPS OUTER  | 17759 | 4618 | 1 | 14.27 | 125569 | 6271 | 0 | 
+665 |         HASH JOIN RIGHT OUTER  | 17759 | 4618 | 1 | 14.25 | 115191 | 6271 | 12.5 | 
+666 |          VIEW   | 142743 | 102986 | 1 | 0.19 | 4609 | 0 | 0 | 
+667 |           WINDOW SORT PUSHED RANK  | 142743 | 102986 | 1 | 0.18 | 4609 | 0 | 11.3 | 
+668 |            TABLE ACCESS FULL SCM_MST_SITE_ITEM | 142743 | 142743 | 1 | 0.02 | 4609 | 0 | 0 | 
+669 |          HASH JOIN   | 17759 | 4618 | 1 | 14.03 | 110582 | 6271 | 8.2 | 
+670 |           VIEW   | 1 | 4618 | 1 | 13.29 | 73736 | 6271 | 0 | 
+671 |            TRANSPOSE   |  | 4618 | 1 | 13.28 | 73736 | 6271 | 0 | 
+672 |             SORT GROUP BY PIVOT  | 1 | 2009690 | 1 | 13.08 | 73736 | 6271 | 97.6 | 52428800
+673 |              NESTED LOOPS   | 1 | 3791100 | 1 | 9.56 | 73736 | 0 | 0 | 
+674 |               HASH JOIN   | 1 | 1694124 | 1 | 4.15 | 73736 | 0 | 71 | 
+675 |                VIEW   | 1775885 | 4618 | 1 | 0.7 | 36846 | 0 | 0 | 
+676 |                 WINDOW SORT  | 1775885 | 4618 | 1 | 0.7 | 36846 | 0 | 0.9 | 
+677 |                  VIEW   | 1775885 | 4618 | 1 | 0.7 | 36846 | 0 | 0 | 
+678 |                   HASH UNIQUE  | 1775885 | 4618 | 1 | 0.7 | 36846 | 0 | 77.2 | 
+679 |                    TABLE ACCESS FULL GT_SCP0031_FNL | 1775885 | 1694124 | 1 | 0.23 | 36846 | 0 | 0 | 
+680 |                VIEW   | 16871622 | 1694124 | 1 | 1.74 | 36890 | 0 | 0 | 
+681 |                 HASH JOIN RIGHT OUTER  | 16871622 | 1694124 | 1 | 1.41 | 36890 | 0 | 1.7 | 
+682 |                  VIEW   | 364 | 61 | 1 | 0 | 22 | 0 | 0 | 
+683 |                   HASH UNIQUE  | 364 | 61 | 1 | 0 | 22 | 0 | 0 | 
+684 |                    HASH GROUP BY  | 364 | 61 | 1 | 0 | 22 | 0 | 0 | 
+685 |                     FILTER   |  | 364 | 1 | 0 | 22 | 0 | 0 | 
+686 |                      TABLE ACCESS BY INDEX ROWID BATCHED SCM_SYS_CALENDAR_M | 364 | 364 | 1 | 0 | 22 | 0 | 0 | 
+687 |                       INDEX RANGE SCAN IDX_SCM_SYS_CALENDAR_N3 | 364 | 364 | 1 | 0 | 3 | 0 | 0 | 
+688 |                  HASH JOIN RIGHT OUTER  | 4635061 | 1694124 | 1 | 0.87 | 36868 | 0 | 1.4 | 
+689 |                   VIEW   | 261 | 13 | 1 | 0 | 22 | 0 | 0 | 
+690 |                    HASH UNIQUE  | 261 | 13 | 1 | 0 | 22 | 0 | 0 | 
+691 |                     HASH GROUP BY  | 261 | 13 | 1 | 0 | 22 | 0 | 0 | 
+692 |                      FILTER   |  | 364 | 1 | 0 | 22 | 0 | 0 | 
+693 |                       TABLE ACCESS BY INDEX ROWID BATCHED SCM_SYS_CALENDAR_M | 364 | 364 | 1 | 0 | 22 | 0 | 0 | 
+694 |                        INDEX RANGE SCAN IDX_SCM_SYS_CALENDAR_N3 | 364 | 364 | 1 | 0 | 3 | 0 | 0 | 
+695 |                   TABLE ACCESS FULL GT_SCP0031_FNL | 1775885 | 1694124 | 1 | 0.31 | 36846 | 0 | 0 | 
+696 |               VIEW   | 1 | 3791100 | 1694124 | 4.89 | 0 | 0 | 0 | 
+697 |                UNION-ALL   | 3 | 5082372 | 1694124 | 3.14 | 0 | 0 | 0 | 
+698 |                 FAST DUAL   | 1 | 1694124 | 1694124 | 0.23 | 0 | 0 | 0 | 
+699 |                 FAST DUAL   | 1 | 1694124 | 1694124 | 0.26 | 0 | 0 | 0 | 
+700 |                 FAST DUAL   | 1 | 1694124 | 1694124 | 0.26 | 0 | 0 | 0 | 
+701 |           VIEW   | 1775885 | 4618 | 1 | 0.7 | 36846 | 0 | 0 | 
+702 |            WINDOW SORT  | 1775885 | 4618 | 1 | 0.7 | 36846 | 0 | 0.9 | 
+703 |             VIEW   | 1775885 | 4618 | 1 | 0.7 | 36846 | 0 | 0 | 
+704 |              HASH UNIQUE  | 1775885 | 4618 | 1 | 0.7 | 36846 | 0 | 77.1 | 
+705 |               TABLE ACCESS FULL GT_SCP0031_FNL | 1775885 | 1694124 | 1 | 0.22 | 36846 | 0 | 0 | 
+706 |         TABLE ACCESS BY INDEX ROWID BATCHED SCP_ANL_BOD_N_V_PLAN_H | 1 | 995 | 4618 | 0.01 | 10378 | 0 | 0 | 
+707 |          INDEX RANGE SCAN IX01_SCP_ANL_BOD_N_V_PLAN_H | 1 | 995 | 4618 | 0.01 | 9949 | 0 | 0 | 

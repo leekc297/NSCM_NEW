@@ -66,13 +66,15 @@ function tail(maxBytes) {
 /** 실패 원인 줄 → 반복 비교용 서명(숫자·시각·경로·화면 ID 를 지운다)
  *  2026-11-20 개선안 20261120094530_REVIEW_2: ':' 로 끝나는 머리 줄('… log tail:')과 '$ ' 로 시작하는 명령 줄은 건너뛰고
  *  처음 나오는 원인 줄로 서명을 만든다. 건너뛸 줄밖에 없으면 종전대로 첫 줄. */
+// 개선안 20261217230707_SELF: FE, BE 폴더 이름 = 선택한 프로젝트 paths.fe, paths.be(orch-proptarget.feBeAlt · 종전 글자 고정). 읽기 실패 = 맞는 글자 없음
+function feBeAltSafe() { try { return require('./orch-proptarget').feBeAlt(); } catch { return '(?!)'; } }
 function signature(label, why) {
   const rows = String(why || '').split(/\r?\n/).filter(s => s.trim());
   const isHead = s => /:\s*$/.test(s) || /^\s*\$\s/.test(s);
   const first = rows.find(s => !isHead(s)) || rows[0] || '';
   const norm = first
     .replace(/[A-Za-z]:[\\/][^\s'"|]+/g, '<path>')
-    .replace(/\b(?:Doc|tools|nscm-fe|nscm-be|\.vibe)[\\/][^\s'"|]+/g, '<path>')
+    .replace(new RegExp(`\\b(?:Doc|tools|${feBeAltSafe()}|\\.vibe)[\\\\/][^\\s'"|]+`, 'g'), '<path>')
     .replace(/\b[A-Z]{2,4}\d{4}[A-Z]?\b/g, '<ID>')
     .replace(/\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2})?/g, '<time>')
     .replace(/\d+(?:\.\d+)?/g, 'N')

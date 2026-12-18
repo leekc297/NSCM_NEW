@@ -20,6 +20,15 @@ try {
   chk('성공 = pulse_diag.json 값, pulse_diag.jsonl 1줄, 횟수 0', JSON.parse(fs.readFileSync(diag, 'utf8')).vis === true && lines('pulse_diag.jsonl').length === 1 && wb._jvDiagFail === 0);
   write(wb, od, { vis: true, ticks: 2 }); chk('조건 값이 같으면 jsonl 추가 없음', lines('pulse_diag.jsonl').length === 1);
   write(wb, od, { vis: false, ticks: 2 }); chk('조건 값이 바뀌면 jsonl 1줄 추가', lines('pulse_diag.jsonl').length === 2);
+  { // 개선안 20261214041513_SELF: 상한(512000바이트) 넘은 파일 = 최근 절반 줄만 남기고 새 표본을 이어 씀
+    const jf = path.join(od, 'pulse_diag.jsonl'); const pad = 'x'.repeat(200); let body = '';
+    for (let i = 0; i < 3000; i++) body += JSON.stringify({ at: 'old', i, pad }) + '\n';
+    realWrite(jf, body); const before = fs.statSync(jf).size;
+    write(wb, od, { vis: true, ticks: 9, ask: 'rot' }); const ls = lines('pulse_diag.jsonl'); const last = JSON.parse(ls[ls.length - 1]); const size = fs.statSync(jf).size;
+    chk('상한 넘은 파일 = 새 표본이 마지막 줄', last.ask === 'rot' && last.ticks === 9, `마지막 ${ls[ls.length - 1].slice(0, 60)}`);
+    chk('상한 넘은 파일 = 크기 512000바이트 이하', before > 512000 && size <= 512000, `전 ${before} 뒤 ${size}`);
+    chk('상한 넘은 파일 = 최근 절반 1500줄 + 새 표본 1줄', ls.length === 1501 && JSON.parse(ls[0]).i === 1500, `줄 ${ls.length} 첫 i ${JSON.parse(ls[0]).i}`);
+  }
   for (const [i, code] of ['UNKNOWN', 'EBUSY', 'EPERM', 'EACCES'].entries()) {
     failWith(code); let early = 0; for (let n = 0; n < 4; n++) { write(wb, od, {}); early += recs() - i; }
     chk(`${code} 1~4번 실패 = 기록 0건`, early === 0 && wb._jvDiagFail === 4, `기록 ${recs()} 횟수 ${wb._jvDiagFail}`);

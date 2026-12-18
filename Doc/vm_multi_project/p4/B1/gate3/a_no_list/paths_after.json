@@ -1,12 +1,12 @@
 {
   "id": "20261202133648_SELF_2",
-  "made": "2026-12-16 08:03:17",
+  "made": "2026-12-18 10:02:13",
   "command": "node Doc/vm_multi_project/p1/p1_paths_diff.js --no-claude-version",
   "cwd": "C:\\Projects\\NSCM",
   "workspaceFolders": [
     "C:\\Projects\\NSCM"
   ],
-  "key_count": 35,
+  "key_count": 37,
   "values": {
     "root": "C:\\Projects\\NSCM",
     "toolsDir": "C:\\Projects\\NSCM\\tools\\AsisFacts",
@@ -80,7 +80,9 @@
       "tools/Harness/harness.json",
       ".claude/settings.json",
       "tools/DbConn/dbconn.json"
-    ]
+    ],
+    "verifyDir": "C:\\Projects\\NSCM\\Doc\\verify",
+    "beDir": "C:\\Projects\\NSCM\\nscm-be"
   },
   "project": {
     "id": "NSCM",
@@ -225,6 +227,7 @@
     "agentDriver": "package.json default",
     "agentModel": "package.json default",
     "excludeScreenPatterns": "package.json default",
-    "envFiles": "package.json default"
+    "envFiles": "package.json default",
+    "beDir": "unset"
   }
 }

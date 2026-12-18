@@ -1,0 +1,159 @@
+{
+  "id": "20261217065015_SELF",
+  "at": "2026-12-17T06:50:15+09:00",
+  "ms": 1797457815571,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/cloudpkg/cloud_pkg.py|생성기가adb에n실행파일을따로만들고allinone",
+  "title": "사용자 지시 R606 같은 문제: tools/CloudPkg/cloud_pkg.py:2076 생성기가 A_DB 에 00, 05, 10, 20, 30, 40, 90 실행 파일을 따로 만들고 ALL_IN_ONE 일괄 실행 파일은 만들지 않음. 12-15 19",
+  "evidence": "규칙 R606 \"실행 파일이 여러 개인 클라우드 이관 패키지는 전체를 순서대로 1번 실행하는 일괄 실행 파일을 같이 만들고, 단계마다 이미 반영된 변경은 건너뛰며 한 단계가 오류여도 다음 단계로 진행해 단계별 결과를 출력함\" (원래 지시 2026-12-15 19:28 \"각각을 수행해야 하나요? 한번만 수행하면 되도록 쿼리 생성해주세요.\") · tools/CloudPkg/cloud_pkg.py:2076 # README",
+  "targets": [
+    "tools/CloudPkg/cloud_pkg.py"
+  ],
+  "before_after": "README 앞에 50_<ID>_ALL_IN_ONE.sql 을 만듦. 단계마다 PROMPT 시작/끝 표지, WHENEVER SQLERROR CONTINUE, 변경 표시 또는 해시가 이미 같으면 그 단계 건너뜀, 단계별 결과 한 줄 출력. emit_links 이관 목록 맨 앞에 일괄 파일 링크를 둠. rehearse 로 일괄 파일 1회 리허설",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/CloudPkg/cloud_pkg.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T08:40:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:42:08+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:38:47), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0841"
+    },
+    {
+      "at": "2026-12-18T08:43:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 08:50:52",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T08:50:52+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18 08:50:54",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218085054_SELF"
+    },
+    {
+      "at": "2026-12-18T08:50:54+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전: 개별 시험 없음, 일괄 파일 생성 함수 없음(grep ALL_IN_ONE 0건) → 반영 뒤(2026-12-18 08:48:07): python -m py_compile tools/CloudPkg/cloud_pkg.py = COMPILE_OK. 자기 시험 %TEMP%/aio_selftest.py(가짜 단계 파일 00,05,20,25,90,99): stages ['00_PRECHECK_CLOUD.sql','05_BACKUP_CLOUD.sql','20_PKG_PKG_X.sql','25_SHARED_P_SH.sql','90_V · 변경 20개 파일 · 대상 목록 밖 변경 5개: Doc/_doc_style/orchestra.js.style.csv, tools/Harness/README.md, tools/VibeManager/CHANGELOG.md, _artifacts/_gate_reports/COMBO_CALLSITE_PARITY_X_20261218_0843.md, _artifacts/_gate_reports/X_20261218_0843.md",
+      "log": ".vibe\\logs\\2026-12-18T08-43-08_20261217065015SELF_claude_orch.log",
+      "sec": 333,
+      "costUsd": 1.3159325999999996,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "_artifacts/_diagnostics/ui_gate_runner.py",
+        "tools/Analysis/ssp_flow.py",
+        "tools/CloudPkg/cloud_pkg.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/ui_design.py",
+        "tools/Harness/README.md",
+        "tools/TobeFacts/verify/crosscheck.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_job_runner.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_sugg_reply.js",
+        "_artifacts/_gate_reports/COMBO_CALLSITE_PARITY_X_20261218_0843.md",
+        "_artifacts/_gate_reports/X_20261218_0843.md",
+        "tools/Docs/popup_book.py",
+        "tools/Harness/verify/test_ui_gate_page_arg.py"
+      ]
+    },
+    {
+      "at": "2026-12-18T09:07:47+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "plain": {
+    "what": "실행 파일이 여러 개인 클라우드 이관 패키지는 전체를 순서대로 1번 실행하는 일괄 실행 파일을 같이 만들고, 단계마다 이미 반영된 변경은 건너뛰며 한 단계가 오류여도 다음 단계로 진행해 단계별 결과를 출력함 규칙을 tools/CloudPkg/cloud_pkg.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R606|tools/CloudPkg/cloud_pkg.py",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797550824612,
+  "autoFp": "ded1f47446",
+  "applyStartMs": 1797550988171,
+  "aiEndMs": 1797551321315,
+  "verifyJudge": {
+    "at": "2026-12-18T08:50:52+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0841",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797551452257,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/CloudPkg/cloud_pkg.py"
+    ],
+    "verify_result": "반영 전: 개별 시험 없음, 일괄 파일 생성 함수 없음(grep ALL_IN_ONE 0건) → 반영 뒤(2026-12-18 08:48:07): python -m py_compile tools/CloudPkg/cloud_pkg.py = COMPILE_OK. 자기 시험 %TEMP%/aio_selftest.py(가짜 단계 파일 00,05,20,25,90,99): stages ['00_PRECHECK_CLOUD.sql','05_BACKUP_CLOUD.sql','20_PKG_PKG_X.sql','25_SHARED_P_SH.sql','90_VERIFY.sql'], exit_left 0, has_99_in_body False, split_script stmts 18, 25 구간 제외 시 P_SH 남음 False·stmts 15, emit_links 이관 1번 = A_DB/50_TST0001_ALL_IN_ONE.sql. git diff --stat: 1 file, 48+ 1-. run_all.js 는 묶음 지시대로 미실행(VMO 게이트 몫)",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js 는 같은 묶음 다른 안 편집이 섞여 지시대로 실행하지 않음. 묶음 끝 VMO 게이트가 1회 실행. 웹뷰 파일 아님. 대신 py_compile COMPILE_OK와 일괄 파일 자기 시험 통과"
+      }
+    ],
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [
+      {
+        "title": "ALL_IN_ONE 의 PROMPT, WHENEVER 줄이 DBeaver 전체 F5 에서 오류 없이 넘어가는지 확인",
+        "evidence": "cloud_pkg.py hdr 는 SET 줄만 쓰고 DBeaver Output 창을 안내함. run_sql.split_script(tools/DbConn/run_sql.py:35)는 PROMPT/WHENEVER 를 무시해 사내 리허설로는 DBeaver 동작을 확인할 수 없음",
+        "targets": [
+          "tools/CloudPkg/cloud_pkg.py"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "DBeaver 가 PROMPT, WHENEVER 를 서버로 보내 ORA-00900 이 나면 일괄 파일에서 두 줄을 주석 표지로 바꾸고 DBMS_OUTPUT START/RESULT 줄만 남김",
+        "verify": "클라우드 PC DBeaver 에서 50_<ID>_ALL_IN_ONE.sql 전체 F5 뒤 ORA-00900 건수. 반영 전 미측정",
+        "rollback": "tools/CloudPkg/cloud_pkg.py.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      }
+    ],
+    "note": "50_<ID>_ALL_IN_ONE.sql 은 실행 파일 2개 이상일 때 99 단계 파일 다음, 리허설 앞에 생성함. 단계 건너뜀은 각 단계 파일의 기존 판정을 따름(20 지문 SKIP, 05 이미 백업 SKIP, 10 없을 때만 생성, 30 MERGE). 사내 DB 리허설은 이번에 실행하지 않았고 다음 cloud_pkg 실행 때 리허설 표에 나옴. 대기 안 20261217065012_SELF 는 build_00 대상이라 해결 안 됨."
+  },
+  "snap": "prop_20261217065015_SELF",
+  "earlyClosed": "2026-12-18T08:50:52+09:00"
+}

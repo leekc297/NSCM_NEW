@@ -1,0 +1,25 @@
+{
+  "id": "20261216235859_INC",
+  "at": "2026-12-16T23:58:59+09:00",
+  "ms": 1797433139487,
+  "source": "incident",
+  "status": "pending",
+  "sig": "반영 실패 진단 repair 이 깨진 시험의 targets 포함 여부를 proposals json 으로 확인하게 보완",
+  "title": "반영 실패 진단(repair)이 깨진 시험의 targets 포함 여부를 proposals json 으로 확인하게 보완",
+  "evidence": "20261213133422_SELF repair.cause 는 't_orch_selfcheck.js 처음 안 targets 에 없음', 20261212131316_INC repair.cause 는 't_orch_usercheck.js 이 파일은 targets 에 없었음'으로 적음. proposals json targets 에는 두 파일이 들어 있음(testsAdded 로 자동 추가, 각 109개, 146개)",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js"
+  ],
+  "before_after": "전: 실패 진단 지시문에 깨진 시험이 targets 또는 testsAdded 에 있는지 주지 않음. 후: 깨진 시험 파일마다 '직접 대상, 자동 추가 시험(testsAdded), 대상 밖' 중 하나를 진단 입력에 넣음",
+  "verify": "반영 전 미측정. 반영 뒤 기대: 게이트 시험 실패 진단 입력에 깨진 시험별 대상 구분 줄이 있음(t_orch_selfapply.js 표본 시험)",
+  "rollback": ".bak_ 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261216_234913_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": ""
+}

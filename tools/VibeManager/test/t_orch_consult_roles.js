@@ -35,4 +35,18 @@ const aw = require(path.join(__dirname, '..', 'orch-afterwork.js')).topicOf([{ t
 chk('orch-afterwork 주제 = 머리말로 시작, 역할 없음', aw.startsWith('방금 끝난 VM 작업: 체인') && R(aw) === '', aw.slice(0, 60));
 chk('자동 주제 buildPrompt = 전문가 역할 줄 없음, 주제 있음', (b => !b.includes('[이번 주제의 전문가 역할]') && b.includes('CheckList 전체기능 재점검'))(cs.buildPrompt({ consultMaxPerRun: 3 }, [], aw)));
 chk('머리말이 앞에 없는 직접 주제 = 낱말로 고름', R('UI 검토: 방금 끝난 VM 작업: 정리') === 'ui');
+// 개선안 20261218021442_SELF: 다른 프로젝트 폴더 이름(paths() tobeDir=samwon-web, beDir=samwon-api)일 때 역할 판별과 문구, beDir 빈 값일 때 'FE·BE 소스(web)'
+const root2 = fs.mkdtempSync(path.join(os.tmpdir(), 'csr2'));
+cs.init({ paths: () => ({ root: root2, vibeDir: path.join(root2, '.vibe'), tobeDir: path.join(root2, 'samwon-web'), beDir: path.join(root2, 'samwon-api') }), noTimer: true });
+chk('다른 프로젝트 FE 폴더 이름 = react', R('samwon-web 점검') === 'react', R('samwon-web 점검'));
+chk('다른 프로젝트 BE 폴더 이름 = spring', R('samwon-api 점검') === 'spring', R('samwon-api 점검'));
+chk('다른 프로젝트에서 nscm-fe, nscm-be 이름은 역할 없음', R('nscm-fe nscm-be 점검') === '', R('nscm-fe nscm-be 점검'));
+chk('폴더 이름 경계(samwon-webx, xsamwon-api) = 역할 없음', R('samwon-webx xsamwon-api') === '', R('samwon-webx xsamwon-api'));
+const rp3 = cs.rolePrompt({}, 'samwon-web samwon-api 점검').lines.join('\n');
+chk('역할 문구 = samwon-web 파일:줄, samwon-api 파일:줄', rp3.includes('근거는 samwon-web 파일:줄') && rp3.includes('근거는 samwon-api 파일:줄') && !rp3.includes('nscm-'));
+chk('buildPrompt FE·BE 소스(samwon-web, samwon-api)', cs.buildPrompt({ consultMaxPerRun: 3 }, [], '').includes('FE·BE 소스(samwon-web, samwon-api)'));
+cs.init({ paths: () => ({ root: root2, vibeDir: path.join(root2, '.vibe'), tobeDir: path.join(root2, 'web'), beDir: '' }), noTimer: true });
+chk('beDir 빈 값 = buildPrompt FE·BE 소스(web)', cs.buildPrompt({ consultMaxPerRun: 3 }, [], '').includes('FE·BE 소스(web) 안은'));
+chk('beDir 빈 값 = BE 폴더 이름으로 spring 안 고름, web = react', R('samwon-api 점검') === '' && R('web 점검') === 'react', [R('samwon-api 점검'), R('web 점검')]);
+chk('beDir 빈 값 = spring 역할 문구 BE 소스 파일:줄', cs.rolePrompt({}, 'Spring 점검').lines.join('\n').includes('근거는 BE 소스 파일:줄'));
 console.log(fail ? 'SOME FAIL' : 'ALL PASS'); process.exit(fail ? 1 : 0);

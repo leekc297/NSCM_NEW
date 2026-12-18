@@ -20,7 +20,7 @@ run({ body }, win, []); chk('③ 카드 0개 = runidle(숨김), 자리 다시 �
 run({ body }, win, ['<div>체인</div>']); chk('③ 카드 1개 = runidle 없음(보임), 자리 다시 잡기 2회', !body.cls.has('runidle') && later === 2);
 run({ body }, win, ['<div>체인</div>']); chk('③ 같은 상태 = 다시 잡지 않음', later === 2);
 { const cut = (a, b) => { const i = oc.indexOf(a); return i < 0 ? '' : oc.slice(i, oc.indexOf(b, i)); };
-  const code = cut('function bjIdle(', '/** R354(') + cut('function bjStuck(', '/** 진행 중인 BATCH JOB 없음 판정') + cut('function bjRunCards(', '/* 2026-12-02 R312(') + cut('function aStChip(', 'function aRun(') + cut('let bjSent=', '// 개선안 20261205144956_VISION');
+  const code = cut('function bjShow(', 'function bjIdle(') + cut('function bjIdle(', '/** R354(') + cut('function bjStuck(', '/** 진행 중인 BATCH JOB 없음 판정') + cut('function bjRunCards(', '/* 2026-12-02 R312(') + cut('function aStChip(', 'function aRun(') + cut('let bjSent=', '// 개선안 20261205144956_VISION');
   const pre = "let bjD=D; const KO=true, BJP={run:['순차 진행','run'],wrap:['마무리','wrap']}, esc=x=>String(x==null?'':x), elT=(t,s)=>String(s), bjT0=()=>0, vscode={postMessage:m=>sent.push(m)}, $=()=>({querySelector:()=>null});";
   const go = (st, prog) => { const sent = []; try { const r = new Function('D', 'sent', pre + code + '; return { idle: bjIdle(D&&D.st,D&&D.prog), cards: bjRunCards(a=>a).length, rep: bjShownReport };')(st === undefined ? null : { st, prog }, sent); r.rep(); r.sent = sent[0] || {}; return r; } catch (e) { return { err: e.message, sent: {} }; } };
   const P = o => Object.assign({ done: 9, total: 9, pct: 100, curs: [], cur: null }, o); const st = { id: 'B1', title: 't', phase: 'run' };

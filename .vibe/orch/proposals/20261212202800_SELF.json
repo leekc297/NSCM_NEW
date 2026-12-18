@@ -3,7 +3,7 @@
   "at": "2026-12-12T20:28:00+09:00",
   "ms": 1797074880049,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "환경 대기로 분류된 안을 서버가 다시 켜진 뒤 반영할 수 있게 준비 확인에서 나눔",
   "title": "환경 대기로 분류된 안을 서버가 다시 켜진 뒤 반영할 수 있게 준비 확인에서 나눔",
   "evidence": "orch-selfcheck.js:1286~1287 cannotApply 는 마지막 반영 실패가 notApplicable 이면 부류와 상관없이 kind cannot 을 돌려주고, 1298 preflight 가 반영을 시작하지 않음. 환경 대기는 서버 기동으로 풀리는 상태인데 다시 확인하는 조건이 없음. 2026-12-12 전체 개선안 조회에서 해당 안은 20261203090809_SELF, 20261203090811_SELF 2건이고 둘 다 superseded 라 지금 막힌 안은 0건",
@@ -98,7 +98,50 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T18:04:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T18:04:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 340/340개 파일 통과(PASS 10083, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:04:28), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1804"
+    },
+    {
+      "at": "2026-12-16T18:05:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T18:11:49+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_proc_registry.js 3.3초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-16T18:11:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 115개 파일 통과, 시험 339/340개 파일 통과(PASS 10084, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 3.3초(다시 실패 1) · 시험 실패 1건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_proc_registry.js → 20261213133422_SELF) · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T18:11:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 18:08:34 node --check orch-selfcheck.js, t_orch_usercheck_u21_cause.js 통과(SYNTAX_OK). t_orch_usercheck_u21_cause.js 결과 PASS 32줄, ALL PASS, ⑧ 열림 {\"ok\":true,\"kind\":\"\",\"why\":\"\"}, 닫힘 {\"ok\":false,\"kind\":\"cannot\",\"sub\":\"환경 대기\",\"why\":\"반영할 수 없는 안(환경 대기, 로컬 포트 59914 닫힘)...\"}. 18:08:51 대조: 실제 본문 'I · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-16T18-05-04_20261212202800SELF_claude_orch.log",
+      "sec": 244,
+      "costUsd": 1.086503,
+      "files": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_usercheck_u21_cause.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T18:13:10+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T18:12:17+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261211183839_INC",
@@ -184,5 +227,61 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797411887097,
+  "autoFp": "9381d419bb",
+  "applyStartMs": 1797411904666,
+  "aiEndMs": 1797412148800,
+  "verifyJudge": {
+    "at": "2026-12-16T18:09:15+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 115개 파일 통과, 시험 339/340개 파일 통과(PASS 10084, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 3.3초(다시 실패 1)"
+  },
+  "selfTag": "20261216_self1804",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1797412309661,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck_u21_cause.js tools/VibeManager 에 ⑧ 열림, 닫힘 표본 2개 추가함. 출력 'PASS ⑧ 환경 대기 + 로컬 포트 열림 = 준비 확인 통과', 'PASS ⑧ 환경 대기 + 로컬 포트 닫힘 = kind cannot, sub 환경 대기', 'ALL PASS'(PASS 32줄)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 미측정. 대조로 portOpen=false 를 넣어 반영 전 동작을 재현하면 kind cannot, sub 환경 대기, 본문에서 8086 찾음. 반영 뒤 열림 = {ok:true}, 닫힘 = {ok:false, kind:cannot, sub:환경 대기}. 기대값과 일치"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_orch_usercheck_u21_cause.js"
+    ],
+    "verify_result": "2026-12-16 18:08:34 node --check orch-selfcheck.js, t_orch_usercheck_u21_cause.js 통과(SYNTAX_OK). t_orch_usercheck_u21_cause.js 결과 PASS 32줄, ALL PASS, ⑧ 열림 {\"ok\":true,\"kind\":\"\",\"why\":\"\"}, 닫힘 {\"ok\":false,\"kind\":\"cannot\",\"sub\":\"환경 대기\",\"why\":\"반영할 수 없는 안(환경 대기, 로컬 포트 59914 닫힘)...\"}. 18:08:51 대조: 실제 본문 'IIS Express 8086' 에서 portOpen=false 면 cannot(반영 전과 같음), true 면 ok. 반영 전 → 반영 뒤 = 열림 표본 cannot(코드상) → ok true, 닫힘 표본 cannot → cannot. python tools/Docs/doc_style.py orch-selfcheck.js --quiet = '문장 516 | 위반 0'(반영 전 0 → 반영 뒤 0). run_all.js, S4 는 VMO 게이트가 돌리므로 실행하지 않음.",
+    "obsolete": null,
+    "note": "cannotApply(pr, o) 에 환경 대기 분기를 넣음. envWaitPort 가 본문에서 서버, 포트, IIS Express, localhost: 뒤 30자 안의 1024~65535 숫자를 찾음. portOpen 은 spawnSync 로 node 프로세스(ELECTRON_RUN_AS_NODE=1)를 띄워 127.0.0.1 연결을 1.5초까지 확인하고, 프로세스는 3초에 끊음. 시험은 o.portOpen 으로 바꿔 넣을 수 있음. 포트를 찾지 못하면 종전대로 cannot. 시험 표본은 최상위 await 를 쓸 수 없어 파일 끝 비동기 블록(⑧)에 둠. R594(게이트 비교 방식)와 겹치는 부분 없음.",
+    "followups": []
+  },
+  "snap": "prop_20261212202800_SELF",
+  "effectiveMs": 1797412337961,
+  "effectiveAt": "2026-12-16T18:12:17+09:00"
 }

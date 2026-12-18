@@ -1,0 +1,124 @@
+
+세션이 변경되었습니다.
+
+VQ|HEAD|SCP0031|PERF_1935|ZIOUI1|SYSTEM|인스턴스 1|SID 7|2026-12-17 19:25:27
+VQ|T1|시험 전 이 세션 임시 영역|0개|0블록|0개여야 새 접속
+VQ|T1|이 세션|temp_undo_enabled|TRUE
+VQ|T1I|시간|0.13초
+VQ|T1I|CPU used by this session|13
+VQ|T1I|db block changes|12904
+VQ|T1I|redo size|280
+VQ|T1I|session logical reads|10333
+VQ|T1I|undo change vector size|442436
+VQ|T1I|임시 undo 거래 수 증가|1|임시 undo 블록 증가|56
+VQ|T1I|영구 undo 블록(이 거래)|1|영구 undo 기록|1
+VQ|T1D|시간|0.04초
+VQ|T1D|CPU used by this session|5
+VQ|T1D|db block changes|9465
+VQ|T1D|redo size|0
+VQ|T1D|session logical reads|7959
+VQ|T1D|undo change vector size|11952040
+VQ|T1D|임시 undo 거래 수 증가|0|임시 undo 블록 증가|1576
+VQ|T1D|영구 undo 블록(이 거래)|1|영구 undo 기록|1
+VQ|T1D|삭제 행|100000
+VQ|T1|되돌린 뒤 시험 행|0
+VQ|T2|인스턴스 1|cluster_database|FALSE|바뀜 FALSE
+VQ|T2|인스턴스 1|compatible|23.6.0|바뀜 FALSE
+VQ|T2|인스턴스 1|optimizer_features_enable|23.1.0|바뀜 FALSE
+VQ|T2|인스턴스 1|temp_undo_enabled|TRUE|바뀜 FALSE
+VQ|T2|인스턴스 1|undo_tablespace|UNDOTBS2|바뀜 FALSE
+VQ|T2|DB|역할 PRIMARY|보조 로그 NO|강제 로그 NO|NOARCHIVELOG
+VQ|T2|버전|Oracle AI Database 26ai Enterprise Edition Release 23.26.1.0.0 - Production
+Version 23.26.1.0.0
+VQ|T2|임시 undo 10분 통계|인스턴스 1|18:15~18:25|거래 1|블록 1
+VQ|T2|임시 undo 10분 통계|인스턴스 1|18:25~18:35|거래 2|블록 506
+VQ|T2|임시 undo 10분 통계|인스턴스 1|18:35~18:45|거래 661|블록 32802
+VQ|T2|임시 undo 10분 통계|인스턴스 1|18:45~18:55|거래 3|블록 29184
+VQ|T2|임시 undo 10분 통계|인스턴스 1|18:55~19:05|거래 660|블록 29345
+VQ|T2|임시 undo 10분 통계|인스턴스 1|19:05~19:15|거래 1|블록 40508
+VQ|T2|임시 undo 10분 통계|인스턴스 1|19:15~19:25|거래 3|블록 4896
+VQ|T2|임시 표|GT_SCP0031_FNL|SYS$SESSION|색인 0|LOB 0|열 25
+VQ|T2|임시 표|GT_SCP0031_ITEM|SYS$SESSION|색인 0|LOB 0|열 2
+VQ|T2|임시 표|GT_SCP0031_LOADBASE|SYS$SESSION|색인 0|LOB 0|열 13
+VQ|T2|임시 표|GT_SCP0031_LOAD|SYS$SESSION|색인 0|LOB 0|열 27
+VQ|T2|임시 표|GT_SCP0031_MAIN|SYS$SESSION|색인 0|LOB 0|열 23
+VQ|T2|임시 표|GT_SCP0031_MEASURE|SYS$SESSION|색인 0|LOB 0|열 4
+VQ|T2|임시 표|GT_SCP0031_NICKITEM|SYS$SESSION|색인 0|LOB 0|열 1
+VQ|T2|임시 표|GT_SCP0031_RANK|SYS$SESSION|색인 0|LOB 0|열 3
+VQ|T2|임시 표|GT_SCP0031_RESULT|SYS$SESSION|색인 0|LOB 0|열 18
+VQ|T2|임시 표 통계 설정|GLOBAL_TEMP_TABLE_STATS|SESSION
+VQ|T2|사용자 임시 영역|SCMP_APP|TEMP|TEMP
+VQ|T2|사용자 임시 영역|SCM_MGR|TEMP|TEMP
+VQ|T3|끝 12-16 13:46:11|사업부 81 FN|화면 실행 7.8초|결과 0|DB 기록까지 7초
+VQ|T3|끝 12-16 13:44:25|사업부 81 FN|화면 실행 8.2초|결과 0|DB 기록까지 1초
+VQ|T3|끝 12-16 13:29:46|사업부 81 FN|화면 실행 27.5초|결과 0|DB 기록까지 1초
+VQ|T3|끝 12-13 14:54:04|사업부 81 FN|화면 실행 24.8초|결과 0|DB 기록까지 2초
+VQ|T3|끝 12-04 13:43:43|사업부 81 FN|화면 실행 7.6초|결과 0|DB 기록까지 1초
+VQ|T3|끝 12-04 12:16:12|사업부 81 FN|화면 실행 7.9초|결과 0|DB 기록까지 0초
+VQ|T3|끝 12-04 12:00:01|사업부 81 FN|화면 실행 8.8초|결과 0|DB 기록까지 0초
+VQ|T3|끝 12-04 11:50:00|사업부 81 FN|화면 실행 8.2초|결과 0|DB 기록까지 0초
+VQ|T3|끝 12-04 11:41:59|사업부 81 FN|화면 실행 25.0초|결과 0|DB 기록까지 1초
+VQ|T3|끝 12-04 11:29:14|사업부 82 FN|화면 실행 19.2초|결과 0|DB 기록까지 2초
+VQ|T3|끝 12-04 11:26:01|사업부 82 FN|화면 실행 20.7초|결과 0|DB 기록까지 3초
+VQ|T3|끝 12-04 11:15:10|사업부 82 FN|화면 실행 29.6초|결과 0|DB 기록까지 2초
+VQ|T4|커서|인스턴스 1|줄 131|1xp2fy6utmxyd|자식 수 4|적재 4|무효화 0|실행 72|파싱 39
+VQ|T4|커서|인스턴스 1|줄 132|dupw587h921k3|자식 수 4|적재 4|무효화 0|실행 72|파싱 39
+VQ|T4|커서|인스턴스 1|줄 133|6vqfa11utya8s|자식 수 4|적재 4|무효화 0|실행 72|파싱 39
+VQ|T4|커서|인스턴스 1|줄 134|0vvnq8vp4kfh0|자식 수 4|적재 4|무효화 0|실행 72|파싱 39
+VQ|T4|커서|인스턴스 1|줄 138|buu0ywjhgcj38|자식 수 4|적재 4|무효화 0|실행 72|파싱 39
+VQ|T4|커서|인스턴스 1|줄 140|bxyzbscyb6asm|자식 수 4|적재 4|무효화 0|실행 72|파싱 39
+VQ|T4|커서|인스턴스 1|줄 141|4879at82cngzv|자식 수 4|적재 4|무효화 0|실행 72|파싱 39
+VQ|T4|커서|인스턴스 1|줄 143|2g34u0d595djj|자식 수 4|적재 4|무효화 0|실행 72|파싱 39
+VQ|T4|커서|인스턴스 1|줄 144|84bts8qp36pyy|자식 수 4|적재 4|무효화 0|실행 72|파싱 39
+VQ|T4|커서|인스턴스 1|줄 146|5vgzts6ag8cwc|자식 수 10|적재 10|무효화 0|실행 72|파싱 39
+VQ|T4|커서|인스턴스 1|줄 206|bj8aukzh1xy2z|자식 수 9|적재 9|무효화 0|실행 72|파싱 39
+VQ|T4|커서|인스턴스 1|줄 213|89x6x5xsv9v13|자식 수 9|적재 9|무효화 0|실행 72|파싱 39
+VQ|T4|커서|인스턴스 1|줄 229|8xzr2c2jufqf6|자식 수 9|적재 9|무효화 0|실행 72|파싱 39
+VQ|T4|커서|인스턴스 1|줄 248|2487y5bpp3wk6|자식 수 9|적재 9|무효화 0|실행 72|파싱 39
+VQ|T4|커서|인스턴스 1|줄 269|177cauvt1pw5v|자식 수 9|적재 9|무효화 0|실행 72|파싱 39
+VQ|T4|커서|인스턴스 1|줄 394|306618b224drz|자식 수 9|적재 9|무효화 0|실행 72|파싱 39
+VQ|T4|커서|인스턴스 1|줄 486|ada184zucp060|자식 수 9|적재 9|무효화 0|실행 72|파싱 39
+VQ|T4|커서|인스턴스 1|줄 602|1jwa95phvrdas|자식 수 8|적재 8|무효화 0|실행 72|파싱 38
+VQ|T4|커서|인스턴스 1|줄 709|bt9rjmf5us7a4|자식 수 4|적재 4|무효화 0|실행 72|파싱 38
+VQ|T4|커서|인스턴스 1|줄 761|fnvk6c3d8c3j8|자식 수 8|적재 8|무효화 0|실행 72|파싱 38
+VQ|T4|커서|인스턴스 1|줄 833|5432n35kr96a8|자식 수 8|적재 8|무효화 0|실행 72|파싱 38
+VQ|T4|커서|인스턴스 1|줄 1133|2s2unkb9kzz79|자식 수 12|적재 12|무효화 0|실행 72|파싱 38
+VQ|T4|커서|인스턴스 1|줄 1291|6h3xpxxdak62s|자식 수 9|적재 9|무효화 0|실행 72|파싱 38
+VQ|T4|커서|인스턴스 1|줄 1801|3xm6y5ba74w73|자식 수 8|적재 10|무효화 0|실행 9|파싱 9
+VQ|T4|커서|인스턴스 1|줄 1801|asfva42f8zjz4|자식 수 9|적재 9|무효화 0|실행 9|파싱 9
+VQ|T4|커서|인스턴스 1|줄 1805|94gup0s7wgpqu|자식 수 9|적재 9|무효화 0|실행 12|파싱 12
+VQ|T4|커서|인스턴스 1|줄 1805|gqv3h2q0nqdh6|자식 수 15|적재 15|무효화 0|실행 31|파싱 31
+VQ|T4|커서|인스턴스 1|줄 1857|bqnhw1czdc04y|자식 수 2|적재 2|무효화 0|실행 2|파싱 2
+VQ|T4|커서|인스턴스 1|줄 1857|gjr6hyxv6k363|자식 수 6|적재 6|무효화 0|실행 7|파싱 7
+VQ|T4|공유 실패 사유|인스턴스 1|306618b224drz #8|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|306618b224drz #7|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|306618b224drz #6|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|306618b224drz #5|Bind mismatch(22)
+VQ|T4|공유 실패 사유|인스턴스 1|306618b224drz #4|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|306618b224drz #3|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|306618b224drz #2|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|306618b224drz #1|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|306618b224drz #0|Bind mismatch(22)
+VQ|T4|공유 실패 사유|인스턴스 1|8xzr2c2jufqf6 #8|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|8xzr2c2jufqf6 #7|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|8xzr2c2jufqf6 #6|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|8xzr2c2jufqf6 #5|Bind mismatch(22)
+VQ|T4|공유 실패 사유|인스턴스 1|8xzr2c2jufqf6 #4|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|8xzr2c2jufqf6 #3|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|8xzr2c2jufqf6 #2|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|8xzr2c2jufqf6 #1|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|8xzr2c2jufqf6 #0|Bind mismatch(22)
+VQ|T4|공유 실패 사유|인스턴스 1|94gup0s7wgpqu #8|-
+VQ|T4|공유 실패 사유|인스턴스 1|94gup0s7wgpqu #7|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|94gup0s7wgpqu #6|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|94gup0s7wgpqu #5|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|94gup0s7wgpqu #4|Auto Reoptimization Mismatch(1)
+VQ|T4|공유 실패 사유|인스턴스 1|94gup0s7wgpqu #3|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|94gup0s7wgpqu #2|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|94gup0s7wgpqu #1|Auto Reoptimization Mismatch(1)
+VQ|T4|공유 실패 사유|인스턴스 1|94gup0s7wgpqu #0|Auto Reoptimization Mismatch(1)
+VQ|T4|공유 실패 사유|인스턴스 1|ada184zucp060 #8|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|ada184zucp060 #7|Optimizer mismatch(12)
+VQ|T4|공유 실패 사유|인스턴스 1|ada184zucp060 #6|Optimizer mismatch(12)
+VQ|T5|화면 세션|인스턴스 1|11개|첫 로그온 12-17 19:03|마지막 로그온 12-17 19:17
+VQ|END|2026-12-17 19:25:29

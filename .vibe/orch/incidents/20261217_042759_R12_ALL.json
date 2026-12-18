@@ -1,0 +1,109 @@
+{
+  "id": "20261217_042759_R12_ALL",
+  "at": "2026-12-17T04:27:59+09:00",
+  "ms": 1797449279429,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U93 AI 답변 1건이 영문 2026-12-16 15:54",
+  "screen": "",
+  "sig": "R12|S13|U93|_공통|20261216_155114_claude",
+  "count": 1,
+  "repeat": null,
+  "detail": "_공통\\20261216_155114_claude console.jsonl, 답변 5건 중 1건, 마지막 'Now the rebuild. I'll check the build command options first.' 한글 0자, 영문 48자. 기준 한글 30% 미만",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U93|_공통|20261216_155114_claude",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T04:38:01+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T04:39:59+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: console.jsonl 81번 줄 영문 답변(2026-12-16 15:54)은 개선안 20261217012823_INC 반영(2026-12-17 01:38:16) 전 실행이고, 그 안이 원인을 다룸. 같은 key, 같은 detail 의 사건 20261216_234916_R12_ALL_2 가 03:26:31 VMO 해결 뒤 04:27:59 새 표본 없이 다시 올라옴. orch-selfcheck.js:1349-1355 userGone 이 사용자가 닫은 사건만 새 표본 비교를 하고, orch-usercheck.js answerLangK · 감지기 판정 맞음(detectorVerdict real) · 개선안 등록 20261217043958_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T04-38-14_inc20261217042759R12ALL_claude_orch.log",
+      "sec": 97,
+      "turns": 13,
+      "costUsd": 0.9268358000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-17T17:53:51+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261217043958_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "console.jsonl 81번 줄 영문 답변(2026-12-16 15:54)은 개선안 20261217012823_INC 반영(2026-12-17 01:38:16) 전 실행이고, 그 안이 원인을 다룸. 같은 key, 같은 detail 의 사건 20261216_234916_R12_ALL_2 가 03:26:31 VMO 해결 뒤 04:27:59 새 표본 없이 다시 올라옴. orch-selfcheck.js:1349-1355 userGone 이 사용자가 닫은 사건만 새 표본 비교를 하고, orch-usercheck.js answerLangKo(2115행 부근)가 항목에 lastMs 를 넣지 않음",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "console.jsonl 답변 5건 추출, 감지기 수치 대조",
+        "result": "81번 줄 한글 0자, 영문 48자 일치. 100번 줄 영문 1건은 40자 미만이라 감지 대상 아님"
+      },
+      {
+        "grade": "A",
+        "what": "U93 사건 이력(events.jsonl 31줄), 과거 사건 3건, 개선안 20261217012823_INC 상태 대조",
+        "result": "L3 안 applied 2026-12-17 01:38:16. 현재 U93 항목 3건(15:54, 17:08, 17:53) 모두 반영 전 표본"
+      },
+      {
+        "grade": "A",
+        "what": "orch-selfcheck.js syncIncidents, userGone 확인",
+        "result": "resolved 사건과 같은 key 항목이 새 표본 없이 새 사건으로 올라감 확인"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 수정 파일 없음. 기록 대조 시각 2026-12-17 04:4x",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "proposal": {
+      "title": "VMO 가 해결한 자가진단 사건과 key 가 같은 항목은 새 표본이 있을 때만 다시 올림(U93 표본 시각 lastMs 추가)",
+      "evidence": "사건 20261216_234916_R12_ALL_2 resolved 03:26:31(마지막 조치 '같은 문제 _3 조치로 해결') → 20261217_042759_R12_ALL 04:27:59 같은 key S13|U93|_공통|20261216_155114_claude, detail 문자 일치. orch-selfcheck.js:1349 byUser 가 status closed, 조치자 '사용자'만 봄. answerLangKo out.push 에 lastMs 없음(result.json S13 U93 항목 lastMs undefined)",
+      "targets": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "전: VMO 가 해결한 사건과 같은 표본이 감지 창 24시간 동안 다시 사건으로 올라와 에이전트를 부름. 후: answerLangKo 항목에 lastMs = 마지막 영문 답변 시각을 넣고, userGone 비교 대상에 VMO 가 resolved 로 닫은 같은 key 사건을 더함. 단 항목과 사건 둘 다 lastMs 가 있고 항목 lastMs <= 사건 lastMs 일 때만 건너뜀(lastMs 없는 점검은 종전대로 다시 올림)",
+      "verify": "t_orch_usercheck.js 에 표본 추가: resolved 사건(lastMs=T)과 같은 key 항목 lastMs=T 면 올리지 않음, lastMs=T+1 이면 올림. node tools/VibeManager/test/run_all.js 통과. 지금 값: 같은 표본 재올림 1건(04:27:59). 기대: 반영 뒤 U93 같은 key 같은 표본 재올림 0건",
+      "rollback": "두 파일을 .bak 사본으로 되돌림",
+      "level": "L2",
+      "levelWhy": "해결된 사건이 같은 표본으로 다시 올라온 사례 1건(20261216_234916_R12_ALL_2 → 20261217_042759_R12_ALL). 다른 key 의 같은 사례는 대조하지 않아 L3 근거 2건 미확인",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-selfcheck.js:userGone",
+          "tools/VibeManager/orch-usercheck.js:answerLangKo"
+        ],
+        "events": []
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261217043958_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217043958_INC",
+    "at": "2026-12-17T04:39:59+09:00"
+  },
+  "progressAt": "2026-12-17T04:39:59+09:00",
+  "gone": true
+}

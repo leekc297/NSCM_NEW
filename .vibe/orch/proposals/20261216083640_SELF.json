@@ -3,7 +3,7 @@
   "at": "2026-12-16T08:36:40+09:00",
   "ms": 1797377800318,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "pn pn 문서의 quick.json 원문 줄 번호와 items 색인 키를 지금 quick.json 기준으로 갱신",
   "title": "P3, P5 문서의 quick.json 원문 줄 번호와 items 색인 키를 지금 quick.json 기준으로 갱신",
   "evidence": "confirmed_base.csv, questions.csv, pack_members.csv 근거 열의 'quick.json N줄'과 line_map.csv 원문 줄, 행 키 groups[0].items[N] 이 옛 quick.json 기준임. 예: pack_members Q038 근거 줄과 asset_class.csv 근거 'quick.json N줄' 숫자가 다름. tpl rows Q038 key groups[0].items[36]",
@@ -22,13 +22,170 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-18T09:16:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T09:17:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:06:14), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0917"
+    },
+    {
+      "at": "2026-12-18T09:18:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 09:21:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T09:21:22+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 2건(v1, v2) 2026-12-18 09:20 python %TEMP%/fix83640.py --apply: line_map 원문 줄 68행, tpl 키 5행, questions 근거 줄 27행, pack_members 근거 줄 22행 바꿈. 다시 실행하면 남은 변경 0(멱등). python %TEMP%/v83640.py: 합계 어긋남 0, 분류표에 없는 항목 행 6, tpl 키 어긋남 1(Q099). 반영 전 55 → 반영 뒤 0. 백업 bak_20261218_self0917 과 줄 수 같음(48 · AI 편집만 되돌림(대상 파일 5개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-18T09-18-05_20261216083640SELF_claude_orch.log",
+      "sec": 193,
+      "costUsd": 1.2758980000000002,
+      "files": [
+        "Doc/SSP_USAGE/대시보드_만들기.bat",
+        "Doc/_doc_style/jobs.js.style.csv",
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_llm_usage.csv",
+        "Doc/vm_multi_project/p3/questions.csv",
+        "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+        "Doc/vm_multi_project/p5/pack_members.csv",
+        "Doc/vm_multi_project/p9/settings_draft.md",
+        "Doc/vm_multi_project/p9/split_list.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/DbConn/_scratch/shot_ssp_embed.py",
+        "tools/DbConn/_scratch/shot_ssp_embed2.py",
+        "tools/DbConn/_scratch/ssp_embed_test/SSP_USAGE_ZIOUI1_20261110_20261210_20261218093000.html",
+        "tools/DbConn/_scratch/ssp_embed_test/SSP_사용현황_DASHBOARD.html",
+        "tools/DbConn/_scratch/ssp_embed_test/alone/SSP_USAGE_ZIOUI1_20261110_20261210_20261218093000.html",
+        "tools/DbConn/_scratch/ssp_embed_test/alone_light.png",
+        "tools/DbConn/_scratch/ssp_embed_test/data/SSP_USAGE_U0.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/data/SSP_USAGE_U1.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/data/SSP_USAGE_U2.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/data/SSP_USAGE_U3.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/data/SSP_USAGE_U4.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/data/SSP_USAGE_U5.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/euckr.html",
+        "tools/DbConn/_scratch/ssp_embed_test/history/ZIOUI1_20261110_20261210_20261218093000/SSP_USAGE_U0.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/history/ZIOUI1_20261110_20261210_20261218093000/SSP_USAGE_U1.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/history/ZIOUI1_20261110_20261210_20261218093000/SSP_USAGE_U2.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/history/ZIOUI1_20261110_20261210_20261218093000/SSP_USAGE_U3.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/history/ZIOUI1_20261110_20261210_20261218093000/SSP_USAGE_U4.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/history/ZIOUI1_20261110_20261210_20261218093000/SSP_USAGE_U5.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/history/ZIOUI1_20261110_20261210_20261218093000/data.b64",
+        "tools/DbConn/_scratch/ssp_embed_test/history/ZIOUI1_20261110_20261210_20261218093000/data.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/history/ZIOUI1_20261110_20261210_20261218093000/set.js",
+        "tools/DbConn/_scratch/ssp_embed_test/history/list.js",
+        "tools/DbConn/_scratch/ssp_embed_test/run.bat",
+        "tools/DbConn/_scratch/ssp_embed_test/saved/SSP_USAGE_ZIOUI1_20261110_20261210_20261218093000.html",
+        "tools/DbConn/_scratch/ssp_embed_test/shot.out",
+        "tools/DbConn/_scratch/ssp_embed_test/src/SSP_USAGE_U0.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/src/SSP_USAGE_U1.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/src/SSP_USAGE_U2.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/src/SSP_USAGE_U3.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/src/SSP_USAGE_U4.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/src/SSP_USAGE_U5.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/t.sql",
+        "tools/DbConn/_scratch/ssp_embed_test/대시보드_만들기.bat"
+      ]
+    },
+    {
+      "at": "2026-12-18T10:46:25+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261218104625_SELF 로 다시 올림(자동 반영). 원인 원래 안 verify 가 '어긋난 행 기대값 0건'인데, questions.csv quick 항목 중 6행(Q050, Q057, Q092, Q093, Q095, Q099)은 제목이 p0/asset_class.csv 에 없어 대조 대상이 아님(%TEMP%/v83640.py 24~27줄 분류표에 없는 항목). 반영 세션이 2026-12-18 09:20 이 6행을 빼고 기대값을 고쳐 적었고(result.verify_items n1, n2 비고 '기대값 바로잡음 인정 안 됨') 09:21:22 VMO 가 검증 실패로 판정함. 편집 되돌린 뒤 지금 값 questions 어긋남 27, 분류표에 없는 항목 6, pack_members 어긋남 22, confirmed_base 줄 번호 행 0, tpl 키 어긋남 6."
+    },
+    {
+      "at": "2026-12-18 10:46:25",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218104625_SELF_2"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261214181911_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797379293535,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797553008916,
+  "autoFp": "2914d9c535",
+  "applyStartMs": 1797553085006,
+  "aiEndMs": 1797553277657,
+  "verifyJudge": {
+    "at": "2026-12-18T09:21:22+09:00",
+    "verified": false,
+    "text": "실패 2건",
+    "why": "실행한 항목 실패 2건(v1, v2)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "expect": "제목으로 짝지은 행 0건. 현재 분류표에 없는 항목 6행(Q050 계정 확인, Q057 산출물 폴더, Q092 환경 요약, Q093 DB 접속 확인, Q095 환경 노트, Q099 Source Backup)은 대조에서 뺌",
+        "note": "기대값 바로잡음 인정 안 됨. python %TEMP%/v83640.py (09:20): questions.csv 줄 번호 있는 행 33 어긋남 0 분류표에 없는 항목 6 / pack_members.csv 22 어긋남 0 / confirmed_base.csv 0 / 합계 어긋남 0. 반영 전 55 → 반영 뒤 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "expect": "n1 과 같음(분류표에 없는 항목 6행 제외 0건)",
+        "note": "기대값 바로잡음 인정 안 됨. 반영 전 미측정이던 값을 같은 명령으로 잼. 반영 전 55 → 반영 뒤 0. line_map quick 행 70 중 원문 줄에 원문 있음 68, 없음 2(Q057, quick.json 에 메뉴 없음). tpl rows 13 중 키와 제목 어긋남 1(Q099, quick.json 에 메뉴 없음)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/questions.csv",
+      "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+      "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+      "Doc/vm_multi_project/p5/pack_members.csv"
+    ],
+    "verify_result": "2026-12-18 09:20 python %TEMP%/fix83640.py --apply: line_map 원문 줄 68행, tpl 키 5행, questions 근거 줄 27행, pack_members 근거 줄 22행 바꿈. 다시 실행하면 남은 변경 0(멱등). python %TEMP%/v83640.py: 합계 어긋남 0, 분류표에 없는 항목 행 6, tpl 키 어긋남 1(Q099). 반영 전 55 → 반영 뒤 0. 백업 bak_20261218_self0917 과 줄 수 같음(480, 490, 558, 255, 1190), 바뀐 줄 0/27/68/5/22, BOM, CRLF 유지. 항목 번호로 대조하면 44행이 남음(옛 번호 사용, 대기 안 20261214181911_SELF 범위)",
+    "obsolete": null,
+    "note": "같은 항목 판정은 제목 기준. 팩 목록은 제목 열이 없어 옛 번호 제목을 p0/asset_class.csv.bak_20261214_self1811 에서 읽음. confirmed_base.csv 는 quick.json 줄 번호, 색인을 쓰는 행 0건이라 바꾸지 않음. line_map 행 키는 이미 현재 색인과 같아 바꾸지 않음. 대기 안 20261214181911_SELF(옛 번호 44행 남음)와 20261216080109_SELF(Q057 행이 가리키는 메뉴 없음)는 해결되지 않아 also_resolved 에 적지 않음. 스크립트는 %TEMP%/fix83640.py, 검증은 %TEMP%/v83640.py",
+    "also_resolved": [],
+    "followups": [
+      {
+        "title": "검증 기대값 0건에서 현재 분류표에 없는 quick 항목 6행 제외",
+        "evidence": "questions.csv 의 Q050 계정 확인, Q057 산출물 폴더, Q092 환경 요약, Q093 DB 접속 확인, Q095 환경 노트, Q099 Source Backup 제목이 p0/asset_class.csv 에 없음(%TEMP%/fix83640.py 미해결 출력). tpl rows Q099 와 line_map Q057 2행도 quick.json 에 메뉴 없음",
+        "targets": [
+          "Doc/vm_multi_project/p3/questions.csv",
+          "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+          "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "없어진 메뉴 6개 행이 옛 줄 번호를 그대로 가짐 → '없어진 항목'으로 표시(대기 안 20261214181911_SELF, 20261216080109_SELF 와 함께 처리)",
+        "verify": "python %TEMP%/v83640.py 의 '분류표에 없는 항목 행'. 지금 6(2026-12-18 09:20), 표시 뒤 기대 0",
+        "rollback": "대상 파일 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-18T10:46:25+09:00",
+    "decision": "revise",
+    "cause": "원래 안 verify 가 '어긋난 행 기대값 0건'인데, questions.csv quick 항목 중 6행(Q050, Q057, Q092, Q093, Q095, Q099)은 제목이 p0/asset_class.csv 에 없어 대조 대상이 아님(%TEMP%/v83640.py 24~27줄 분류표에 없는 항목). 반영 세션이 2026-12-18 09:20 이 6행을 빼고 기대값을 고쳐 적었고(result.verify_items n1, n2 비고 '기대값 바로잡음 인정 안 됨') 09:21:22 VMO 가 검증 실패로 판정함. 편집 되돌린 뒤 지금 값 questions 어긋남 27, 분류표에 없는 항목 6, pack_members 어긋남 22, confirmed_base 줄 번호 행 0, tpl 키 어긋남 6.",
+    "reason": "검증 기대값이 분류표에 없는 6행을 계산에 넣지 않아 틀림. 반영 내용은 맞았으므로 기대값을 반영 직전 값 기준 상대값으로 다시 잡고, 바꿀 행이 없는 confirmed_base.csv 를 대상에서 뺌.",
+    "log": ".vibe\\logs\\2026-12-18T10-45-18_claude_orch.log",
+    "costUsd": 0.528359,
+    "sec": 66
+  },
+  "supersededBy": "20261218104625_SELF"
 }

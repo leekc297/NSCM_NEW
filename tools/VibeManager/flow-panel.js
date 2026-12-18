@@ -1,5 +1,5 @@
 'use strict';
-// VIMAESTRO 1.3.1 — FLOW 진척 패널: 화면별 단계(파싱→문서→GAP→생성→게이트→수선→PKG→등록→E2E) 상태를 산출물로 판정해 표 + 진행률로 보여준다.
+// VibeManager 1.3.1 — FLOW 진척 패널: 화면별 단계(파싱→문서→GAP→생성→게이트→수선→PKG→등록→E2E) 상태를 산출물로 판정해 표 + 진행률로 보여준다.
 //   판정은 전부 파일 기반(기록 신뢰 X): Fact Pack / agent _gate.csv / Doc/documents xlsx / Doc/gap csv / Doc/gen(GEN_NOTES·CHECK·DOD·REPAIR·CHECK_PKG·_registration·_revert·PIPELINE) / 페이지 폴더 / Doc/e2e/results/_summary.csv
 // 2.0.2(2026-11-11 사용자 지시): FLOW 표 다시 구성 — 문서+Excel → '문서' 1칸 · Smoke/CRUD/Auth/Auth×CRUD → 'Test' 1칸 · '수선' → '보완' ·
 //   머리글 고정(요약 영역 + 표 머리글) · Doc/gen 버튼 삭제 · '★ 끝까지' → 'Batch Run' · 단일 색상 점·선 아이콘 디자인 ·
@@ -125,7 +125,7 @@ function stageStatus(p, id) {
   // 2026-11-18: AS-IS 실측 = Doc/asislive/<ID>/screen_bundle.json 상태(OK·NA 완료 · PARTIAL 일부 실패 · ERROR 미측정)
   try { const bd = JSON.parse(rd(path.join(p.root, 'Doc', 'asislive', id, 'screen_bundle.json')).replace(/^\uFEFF/, '')); s.live = /^(OK|NA)$/.test(bd.status) ? 'ok' : bd.status === 'PARTIAL' ? 'warn' : 'bad'; s.liveN = bd.status; } catch { s.live = has(path.join(p.root, 'Doc', 'asislive', id, 'latest.json')) ? 'warn' : 'none'; }
   // 2026-11-18: CheckList = run_verify.result.json(FAIL·판정필요·미검증) + '미검증' 시트(checklist_counts.json) · 보완 = fixlist 조치 필요 행 처리 상태
-  const vd = path.join(p.root, 'Doc', 'verify', id); let env = null, cc = null;
+  const vd = path.join(p.verifyDir || path.join(p.root, 'Doc', 'verify'), id); let env = null, cc = null;
   try { env = JSON.parse(rd(path.join(vd, 'run_verify.result.json')).replace(/^\uFEFF/, '')); } catch { }
   try { cc = JSON.parse(rd(path.join(vd, 'checklist_counts.json')).replace(/^\uFEFF/, '')); } catch { }
   // 2026-11-19 사용자: 미검증 해소 보완 뒤 CheckList 재수행 전이면 보완 전 건수를 보여 주지 않는다(타일·말풍선 모두) — tools/VibeManager/recheck.js
@@ -154,7 +154,7 @@ function stageStatus(p, id) {
   else if (gb && !gb.dirs.has(pgRel)) { s.gate = 'ok'; s.gateN = p.language === 'en' ? 'no change' : '변경 없음'; s.gateTip = `UI/DB MODE: 기준선(gate_baseline.tsv ${gb.at}) 이후 바뀐 파일 없음 · 게이트 대상 아님`; }
   else { const chk = rd(path.join(g, 'CHECK.md')); const m = chk.match(/BLOCK (\d+) \/ WARN (\d+)/); s.gate = m ? (Number(m[1]) === 0 ? 'ok' : 'bad') : 'none'; s.gateN = m ? `${m[1]}/${m[2]}` : ''; }
   // 2026-11-18: 게이트 = FE 게이트(Doc/verify/<ID>/fe_gate.json · 실제 브라우저 열기·콘솔·조회)가 있으면 그것을, 없으면 check.js(CHECK.md)
-  try { const fg = JSON.parse(rd(path.join(p.root, 'Doc', 'verify', id, 'fe_gate.json')).replace(/^\uFEFF/, '')); const gs = (fg.gates || []).filter(x => x && x.result); const f = gs.filter(x => x.result === 'FAIL').length, ok = gs.filter(x => x.result === 'PASS').length; if (gs.length) { s.gate = f ? 'bad' : ok === gs.length ? 'ok' : 'warn'; s.gateN = `${ok}/${gs.length}`; s.gateTip = gs.map(x => `${x.gate} ${x.result}`).join(' · ') + ` · ${fg.at || ''}`; } } catch { }
+  try { const fg = JSON.parse(rd(path.join(p.verifyDir || path.join(p.root, 'Doc', 'verify'), id, 'fe_gate.json')).replace(/^\uFEFF/, '')); const gs = (fg.gates || []).filter(x => x && x.result); const f = gs.filter(x => x.result === 'FAIL').length, ok = gs.filter(x => x.result === 'PASS').length; if (gs.length) { s.gate = f ? 'bad' : ok === gs.length ? 'ok' : 'warn'; s.gateN = `${ok}/${gs.length}`; s.gateTip = gs.map(x => `${x.gate} ${x.result}`).join(' · ') + ` · ${fg.at || ''}`; } } catch { }
   const dod = rd(path.join(g, 'DOD.md')).match(/(\d+)\/(\d+) 충족/); s.dod = dod ? `${dod[1]}/${dod[2]}` : '';
   const rep = rd(path.join(g, 'REPAIR.md')); if (!s.repair) s.repair = /\*\*PASS\*\*/.test(rep) ? 'ok' : (/NEEDS_HUMAN|사람 확인 큐/.test(rep) ? 'bad' : (rep ? 'warn' : 'none'));
   const pk = rd(path.join(g, 'CHECK_PKG.md')).match(/BLOCK (\d+) \/ WARN (\d+)/); s.pkg = pk ? (Number(pk[1]) === 0 ? 'ok' : 'bad') : (has(path.join(g, `${id}_PKG.sql`)) ? 'warn' : 'none'); s.pkgN = pk ? `${pk[1]}/${pk[2]}` : '';
@@ -215,7 +215,7 @@ const IC = {
 };
 // 워크벤치 탭과 독립 패널이 같이 쓰는 스타일 — 요약 영역은 위에 고정, 표만 스크롤(표 머리글 sticky)
 const FLOW_CSS = `
-.flow-root{--fa:var(--vscode-textLink-foreground,#3794ff);--fl:var(--vscode-editorWidget-border,rgba(128,128,128,.3));--fd:var(--vscode-descriptionForeground,#9d9d9d);--fok:var(--vscode-testing-iconPassed,#3fb950);--fwarn:var(--vscode-testing-iconQueued,#d29922);--fbad:var(--vscode-testing-iconFailed,#f85149);
+.flow-root{--fa:var(--vscode-textLink-foreground,#3794ff);--fl:var(--vscode-editorWidget-border,rgba(128,128,128,.3));--fd:var(--vscode-descriptionForeground,#9d9d9d);--fok:${require('./webview-kit').OK_COLOR};--fwarn:var(--vscode-testing-iconQueued,#d29922);--fbad:var(--vscode-testing-iconFailed,#f85149);
 display:flex;flex-direction:column;height:100%;min-height:0;font:12px/1.4 var(--vscode-font-family);color:var(--vscode-foreground)}
 .flow-root svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .flow-root .fl-head{flex:none;padding:10px 12px 8px;border-bottom:1px solid var(--fl)}
@@ -267,7 +267,7 @@ display:flex;flex-direction:column;height:100%;min-height:0;font:12px/1.4 var(--
 .flow-tbl .fbtn svg{font-size:11px;fill:currentColor;stroke:none}
 .flow-tbl td.hint{text-align:center;color:var(--fd);padding:24px}
 /* ── 2026-11-20 사용자: FLOW 프리미엄 글래스모피즘(은은한 색감) · VMO·VMW·Workbench 와 같은 변수 ── */
-.flow-root{--fg:var(--vscode-foreground);--fa:color-mix(in srgb,var(--vscode-textLink-foreground,#3794ff) 62%,#8b93a7);--fok:color-mix(in srgb,var(--vscode-testing-iconPassed,#3fb950) 72%,#8b93a7);--fwarn:color-mix(in srgb,var(--vscode-testing-iconQueued,#d29922) 72%,#8b93a7);--fbad:color-mix(in srgb,var(--vscode-testing-iconFailed,#f85149) 70%,#8b93a7);
+.flow-root{--fg:var(--vscode-foreground);--fa:color-mix(in srgb,var(--vscode-textLink-foreground,#3794ff) 62%,#8b93a7);--fok:${require('./webview-kit').OK_COLOR};--fwarn:color-mix(in srgb,var(--vscode-testing-iconQueued,#d29922) 72%,#8b93a7);--fbad:color-mix(in srgb,var(--vscode-testing-iconFailed,#f85149) 70%,#8b93a7);
   --fl:color-mix(in srgb,var(--fg) 10%,transparent);
   --gx1:color-mix(in srgb,var(--fg) 7.5%,transparent);--gx0:color-mix(in srgb,var(--fg) 3%,transparent);--gxb:color-mix(in srgb,var(--fg) 12%,transparent);
   --gxh:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(255,255,255,.02);--gxs:0 16px 40px -18px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.18);gap:8px;padding:8px}
@@ -375,7 +375,7 @@ function open(api) {
     panel.webview.html = require('./tiptheme').inject(html(p, rows, filter)); panel._rows = rows;
   };
   if (panel) { panel.reveal(); render(panel._filter || ''); return; }
-  panel = vscode.window.createWebviewPanel('vibeManager.flow', 'NSCM FLOW 진척, VIMAESTRO ' + require('./package.json').version, vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
+  panel = vscode.window.createWebviewPanel('vibeManager.flow', 'NSCM FLOW 진척, VibeManager ' + require('./package.json').version, vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
   const offGb = onGateBaseline(() => { if (panel) render(panel._filter || ''); }); // R584: 기준선 대조가 끝나면 다시 그림
   panel.onDidDispose(() => { panel = null; offGb(); });
   panel.webview.onDidReceiveMessage(async m => {
@@ -383,7 +383,7 @@ function open(api) {
     const unlock = () => { try { if (panel) panel.webview.postMessage({ type: 'runDone', lock: m.lock }); } catch { /* 닫힌 창 */ } };
     if (m.type === 'refresh') { panel._filter = m.filter || ''; render(panel._filter); }
     else if (m.type === 'task') await wb.untilRunStart(k => k === wb.taskRunKey(m.task, m.id), () => api.runTaskById(m.task, { id: m.id, ids: m.id, dir: pageDirOf(p, m.id) }), unlock);
-    else if (m.type === 'pipeline') { if (!(await wb.untilRunStart(k => k === wb.taskRunKey('chain', m.id), () => wb.runFlowEnd(m.id), unlock))) vscode.window.showWarningMessage('VIMAESTRO: VMU 를 열 수 없어 Batch Run 을 실행하지 못했습니다'); } // 2026-10-22: 기존 화면 🚒 / 새 화면 🚀
+    else if (m.type === 'pipeline') { if (!(await wb.untilRunStart(k => k === wb.taskRunKey('chain', m.id), () => wb.runFlowEnd(m.id), unlock))) vscode.window.showWarningMessage('VibeManager: VMU 를 열 수 없어 Batch Run 을 실행하지 못했습니다'); } // 2026-10-22: 기존 화면 🚒 / 새 화면 🚀
     else if (m.type === 'open') api.openPath(path.join(p.genDir, m.id));
     else if (m.type === 'csv') { const out = path.join(p.vibeDir, 'reports', `flow_${require('./history').nowLocal().slice(0, 10)}.csv`); fs.mkdirSync(path.dirname(out), { recursive: true }); const rows = panel._rows || []; const head = ['id', 'asis', 'title', 'status', ...STAGES.map(s => s.key), 'dod', 'pipeline']; fs.writeFileSync(out, '﻿' + [head.join(','), ...rows.map(r => [r.id, r.asis, r.title, r.status, ...STAGES.map(s => r.s[s.key]), r.s.dod, r.s.pipeline].map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(','))].join('\n'), 'utf8'); vscode.window.showInformationMessage(`FLOW CSV → ${out}`); }
   });

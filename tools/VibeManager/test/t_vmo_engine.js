@@ -117,6 +117,16 @@ const keys = r => (r.items || []).map(i => i.key).sort().join(',');
   await sc._runCheck('S1');
   chk('⑪ runCheck 시간 초과 = errlog.note 1번(종전대로)', notes.filter(n => /engine S1/.test(n)).length === 1, notes.join(','));
   el.note = origNote; eng.call = orig2; eng.enable(false);
+  // ⑫ 개선안 20261217192806_INC: 엔진 경로 설정(setPaths) 뒤 orch-watch listAll() = 사건 폴더 파일 수, 감시 타이머 없음(started false)
+  const incD = path.join(vibeDir, 'orch', 'incidents'); fs.mkdirSync(incD, { recursive: true });
+  for (const n of ['20261217_105706_R12_ALL_2', '20261217_175349_R12_ALL', '20261217_190940_R12_ALL']) fs.writeFileSync(path.join(incD, `${n}.json`), JSON.stringify({ id: n, rule: 'R12', status: 'resolved' }));
+  const ow = require(path.join(dir, 'orch-watch'));
+  const st0 = ow.health().started;
+  chk('⑫ 경로 설정 전 listAll() 0건', st0 || ow.listAll().length === 0, String(ow.listAll().length));
+  chk('⑫ setPaths = true, listAll() = 사건 파일 수 3', ow.setPaths({ root, vibeDir }) === true && ow.listAll().length === 3, String(ow.listAll().length));
+  chk('⑫ setPaths 뒤 감시 타이머 없음(started false)', ow.health().started === false && ow.health().lastTickMs === 0, JSON.stringify(ow.health()));
+  const engSrc = fs.readFileSync(path.join(dir, 'vmo-engine.js'), 'utf8'); const lagSrc = engSrc.slice(engSrc.indexOf('function lag('), engSrc.indexOf('// 요청은 1건씩'));
+  chk('⑫ 엔진 lag() 가 orch-watch setPaths(init.paths) 호출', /require\('\.\/orch-watch'\)\.setPaths\(init\.paths\)/.test(lagSrc), lagSrc.length);
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error(e); try { require(path.join(dir, 'vmo-engine')).stop(); } catch { } process.exit(1); });

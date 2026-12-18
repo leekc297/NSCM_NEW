@@ -1,68 +1,56 @@
 {
- "at": "2026-12-16T06:50:37.641Z",
+ "at": "2026-12-17T22:48:17.168Z",
  "items": [
   {
-   "level": "warn",
-   "what": "편집 없이 끝난 반영 세션 5개",
-   "detail": "5개 4.5M 토큰(이미 반영 2개 1.6M, 결과 있고 바뀐 파일 0 3개 2.9M). 안 20261214163429_SELF, 20261213172912_SELF, 20261213080806_INC, 20261216005814_INC, 20261213113744_SELF. 세션 0495dd85, 2e15e7f1, a2c69395, ca50d96e, d3acdc9c. 이유별로 띄우기 전에 코드로 가를 수 있는 것을 찾음. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
-   "key": "S17|T3",
-   "lastAt": "2026-12-16T03:21:26.680Z"
-  },
-  {
    "level": "fail",
-   "what": "VMO 호출 첫 응답 맥락 중앙값 62654 토큰(기준 62000)",
-   "detail": "24시간 안 VMO 세션 349개, 최소 45130, 최대 528069. 호출마다 들어가는 고정 비용(MCP 도구 목록, CLAUDE.md, MEMORY.md, 시작 지침, 스킬 목록)을 줄임. orch-agent runClaude 인자(--strict-mcp-config 등)와 지침 파일 크기를 확인. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+   "what": "VMO 호출 첫 응답 맥락 중앙값 62708 토큰(기준 62000)",
+   "detail": "24시간 안 VMO 세션 224개, 최소 44767, 최대 111768. 호출마다 들어가는 고정 비용(MCP 도구 목록, CLAUDE.md, MEMORY.md, 시작 지침, 스킬 목록)을 줄임. orch-agent runClaude 인자(--strict-mcp-config 등)와 지침 파일 크기를 확인. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
    "key": "S17|T6"
   }
  ],
  "info": {
   "hours": 24,
-  "sessions": 358,
-  "ctx": 916109016,
+  "sessions": 230,
+  "ctx": 754859115,
   "byKind": {
    "vmo-apply": {
-    "sessions": 277,
-    "resp": 4200,
-    "ctx": 343333213
-   },
-   "vmo-check": {
-    "sessions": 44,
-    "resp": 485,
-    "ctx": 35169462
+    "sessions": 140,
+    "resp": 2637,
+    "ctx": 235174618
    },
    "vmo-other": {
-    "sessions": 25,
-    "resp": 338,
-    "ctx": 28672290
+    "sessions": 38,
+    "resp": 653,
+    "ctx": 52376397
    },
-   "other": {
-    "sessions": 2,
-    "resp": 2,
-    "ctx": 115198
+   "vmo-check": {
+    "sessions": 41,
+    "resp": 607,
+    "ctx": 54141588
    },
    "vm": {
     "sessions": 6,
-    "resp": 2422,
-    "ctx": 505872020
+    "resp": 1970,
+    "ctx": 404816863
    },
    "vmo-batch": {
-    "sessions": 4,
-    "resp": 19,
-    "ctx": 2946833
+    "sessions": 5,
+    "resp": 80,
+    "ctx": 8349649
    }
   },
   "bigResults": 23,
-  "firstMed": 62654,
-  "firstN": 349,
-  "sameCalls": 10,
+  "firstMed": 62708,
+  "firstN": 224,
+  "sameCalls": 3,
   "cacheBreaks": 0,
-  "cacheExpire": 7,
-  "cacheCompact": 16,
+  "cacheExpire": 10,
+  "cacheCompact": 7,
   "cacheModel": 0,
-  "cacheKept": 7,
+  "cacheKept": 5,
   "skipped": [
-   "0af975be-1a48-4038-8fc6-fd8238bd28a7.jsonl 308MB"
+   "0af975be-1a48-4038-8fc6-fd8238bd28a7.jsonl 310MB"
   ],
-  "ms": 3338
+  "ms": 1215
  }
 }

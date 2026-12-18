@@ -1,0 +1,23 @@
+diff --git a/tools/packs/tobe-fe/react19-vite-tailwind/selftest.js b/tools/packs/tobe-fe/react19-vite-tailwind/selftest.js
+--- a/tools/packs/tobe-fe/react19-vite-tailwind/selftest.js
++++ b/tools/packs/tobe-fe/react19-vite-tailwind/selftest.js
+@@ -15,7 +15,8 @@
+ const path = require('path');
+ const crypto = require('crypto');
+ 
+-const ROOT = path.resolve(__dirname, '..', '..', '..', '..');
++const ROOT = require(path.join(__dirname, '..', '..', '..', 'tools', 'VibeManager', 'vibe-ctx.js')).projectRoot();
++const PACKS = path.resolve(__dirname, '..', '..'); // 팩 폴더: 이동 전 tools/packs, 이동 뒤 <CORE>/packs (개선안 20261213205500_SELF)
+ const SAMPLE = 'CM_BOARD_010';
+ const results = [];
+ const T = (name, ok, detail) => { results.push({ name, ok: !!ok }); console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${detail ? ' | ' + detail : ''}`); };
+@@ -37,7 +38,7 @@
+   before = snap(srcDir);
+ 
+   // T1
+-  const cv = readJson(path.join(ROOT, 'tools', 'packs', 'contract_v1.json'));
++  const cv = readJson(path.join(PACKS, 'contract_v1.json'));
+   const axis = cv.axes.find(x => x.key === 'tobeFe');
+-  const sa = require(path.join(ROOT, 'tools', 'packs', 'selftest_all.js'));
++  const sa = require(path.join(PACKS, 'selftest_all.js'));
+   const ck = sa.checkPack(pack, __dirname, cv, {});

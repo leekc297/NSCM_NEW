@@ -1,0 +1,118 @@
+{
+  "id": "20261216181728_SELF",
+  "at": "2026-12-16T18:17:28+09:00",
+  "ms": 1797412648594,
+  "source": "self",
+  "status": "superseded",
+  "sig": "pn vibemanager.diff 적용 검사 rc n 원인 확인",
+  "title": "P9 vibemanager.diff 적용 검사 rc 1 원인 확인",
+  "evidence": "verify_patches.py 2026-12-16 18:15:34 반영 전 apply.vibemanager 1. vibemanager.diff 수정 시각 17:19, 개선안 verify 기대값은 0",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/vibemanager.diff"
+  ],
+  "before_after": "verify_patches apply_check.vibemanager.err 에서 실패한 절을 찾아 diff 를 다시 생성하거나 manual/vibemanager 로 옮김",
+  "verify": "python -X utf8 Doc/vm_multi_project/p9/patches/_gen/verify_patches.py: 지금 apply.vibemanager 1 → 기대 0",
+  "rollback": "vibemanager.diff 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T09:08:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T09:09:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작 전에 VMO 가 다시 시작됨(창 다시 로드). 다시 대기"
+    },
+    {
+      "at": "2026-12-18T09:11:22+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T09:12:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:06:14), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0912"
+    },
+    {
+      "at": "2026-12-18T09:13:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 09:15:07",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T09:15:08+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261216090245_SELF 으로 이미 해결됨(AI 확인: 이미 해결됨. 20261216090245_SELF 가 2026-12-18 09:02:18 에 vibemanager.diff 를 다시 생성함. 근거: .vibe/orch/events.jsonl apply.start 09:00:41, selfcheck.autoapply 09:03:10 status applied, 파일 수정 시각 09:02:18. 대기 안 20). 고치지 않고 대체 처리 · 반영 중 바뀐 다른 파일 11개(AI 편집 아님)는 그대로 둠: Doc/vm_multi_project/p9/patches/_gen/gen_patches.py, Doc/vm_multi_project/p9/patches/_gen/verify_patches.py, Doc/vm_multi_project/p9/patches/index.csv, tools/CloudPkg/cloud_pkg.py, tools/Docs/test_ui_design.py 외"
+    },
+    {
+      "at": "2026-12-18 09:15:10",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218091509_SELF"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216174317_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1797552664344,
+  "autoFp": "7021bf53f5",
+  "applyStartMs": 1797552806218,
+  "aiEndMs": 1797552880926,
+  "verifyJudge": {
+    "at": "2026-12-18T09:15:07+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "supersededBy": "20261216090245_SELF",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "verified": true,
+    "resolved_by": "20261216090245_SELF",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -X utf8 Doc/vm_multi_project/p9/patches/_gen/verify_patches.py (2026-12-18 09:13, 17.3초): apply_check.vibemanager rc 0 checked 21, apply.vibemanager 0. 기대 0 과 일치. 반영 전 1 → 지금 0 이며 이번 편집 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "반영 전 측정 = 반영 뒤 값(편집 없음). verify_patches.py 출력 apply_check.vibemanager {rc:0, checked:21}, apply.vibemanager 0. 다른 묶음 apply_check 와 apply 모두 0. 전체 pass false 원인 = change_rows_line_same [1562, 1567, 1568](packs.diff, 이 안 대상 밖). 시각 2026-12-18 09:13",
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [
+      {
+        "title": "packs.diff 적용 뒤 index.csv 변경 행 3건(1562, 1567, 1568)의 줄이 원문과 같음",
+        "evidence": "verify_patches.py 2026-12-18 09:13 change_rows_line_same [1562, 1567, 1568]. index.csv 행: tools/packs/tobe-db/oracle19c/contract.py:11, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js:18, tools/packs/tobe-grid/tanstack-table-v8/selftest.js:14 처리 '변경' diff 파일 packs.diff. apply.packs 0 인데 해당 줄 변경 없음(줄 번호 어긋남 또는 절 누락 미확인)",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/packs.diff",
+          "Doc/vm_multi_project/p9/patches/index.csv"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "세 파일의 현재 줄 번호와 packs.diff 절을 대조해 index.csv 줄 번호를 바로잡거나 packs.diff 절을 다시 생성함",
+        "verify": "python -X utf8 Doc/vm_multi_project/p9/patches/_gen/verify_patches.py: 지금 change_rows_line_same 3건 → 기대 0, pass true",
+        "rollback": "packs.diff, index.csv 를 반영 전 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ],
+    "note": "이미 해결됨. 20261216090245_SELF 가 2026-12-18 09:02:18 에 vibemanager.diff 를 다시 생성함. 근거: .vibe/orch/events.jsonl apply.start 09:00:41, selfcheck.autoapply 09:03:10 status applied, 파일 수정 시각 09:02:18. 대기 안 20261216143314_SELF, 20261216145503_SELF 는 before_after 가 들어 있지 않아 대기 유지"
+  }
+}

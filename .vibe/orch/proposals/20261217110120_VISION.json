@@ -1,0 +1,79 @@
+{
+  "id": "20261217110120_VISION",
+  "at": "2026-12-17T11:01:20+09:00",
+  "ms": 1797472880591,
+  "source": "vision",
+  "status": "superseded",
+  "sig": "un 반영 실패 사슬 단위 chainof 시험 맞춤 턴 applytestfixturn uncausesof 빈 목록 ln 보류",
+  "title": "개념 재정립: 반영 실패를 실패 줄이 아니라 닫히지 않은 반영 사슬로 세고, 소스 문구 시험 실패는 같은 반영 안에서 1회 맞춤 뒤 판정(U21)",
+  "evidence": "proposals/20261212131316_INC.json history(t_ai_gate.js:47 정규식, targets 시험 미수정), 20261213133422_SELF.json(t_orch_selfapply.js:84 changed_files 빠짐), 20261214095603_SELF.json(t_orch_bjrun.js 줄 구간, bjShow is not defined 5건), 20261214012208_SELF.json(t_orbit_ask.js:18 정규식). 4건 supersededBy 있음, 20261217035720_SELF applied. orch-ladder.js:315~316 u21CausesOf 빈 목록이면 causeOk 전부 참. 20261212215619_SELF sig 'improve add declared dup dupof 무시 같은 안 별도 등록'(게이트 낱말 없음). orch-usercheck.js:909 history 줄 단위 셈 · 진단 사다리 묶음 L4|struct|usercheck|U21 · 문서 .vibe/orch/vision/concept_20261217_L4_struct_usercheck_U21.md",
+  "targets": [
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/orch-propstate.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/user_checks.json",
+    ".claude/skills/vmo-diagnosis-ladder/SKILL.md",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_selfapply.js"
+  ],
+  "before_after": "지금: 개선안 history 의 반영 실패 줄 하나를 실패 1건으로 세고, 게이트 시험이 깨지면 바로 되돌려 반영 실패로 끝내며, 고친 부류를 모르는 L3 안 뒤 실패도 전부 L4 근거로 셈. 바뀐 뒤: 원래 안부터 고친 안까지 사슬이 닫히지 않은 때만 실패로 세고, 반영 대상 파일을 원문으로 읽는 시험이 깨지면 같은 반영 세션에서 1회 맞춘 뒤 판정하며, 고친 부류를 모르는 L3 안으로는 U21 을 L4 로 올리지 않음",
+  "verify": "node tools/VibeManager/test/t_orch_ladder.js, t_orch_usercheck.js, t_orch_selfapply.js 에 재현 표본 추가. 지금 잰 값: U21 게이트 시험 부류 근거 4건(ladder.json 2026-12-17 10:56). 이 안만으로 기대값: 같은 원장 입력에서 사슬 기준 게이트 시험 셈 0건, 20261212215619_SELF 를 L3 안으로 둔 사다리 판정 L4 아님. 맞춤 턴 성공 비율은 반영 전 미측정, 관찰 단계 6에서 7일 측정",
+  "rollback": "harness.json orch.u21Unit 'line', orch.applyTestFixTurn false 로 종전 동작. 코드는 반영 백업 태그 .bak_<yyyymmdd>_self<hhmm> 로 복원",
+  "impact": "core",
+  "level": "L4",
+  "levelWhy": "L3 안 20261212215619_SELF 효력(2026-12-15 06:25) 뒤 3일 안에 S13 U21 게이트 시험 부류 근거 4건(12-16 21:32 ~ 12-17 03:55)으로 같은 묶음이 다시 참. U21 L4 는 11-26, 12-04, 12-05 에 이어 4번째이고, 매번 셈에서 뺄 종류만 더해 줄 단위 셈 개념은 바뀌지 않음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-17T11:01:21+09:00",
+      "by": "VMO",
+      "what": "L4 단계 원장 20261212212940_VISION 단계 6 으로 흡수(같은 축 원장 열림). 이 안은 따로 반영하지 않음"
+    }
+  ],
+  "plain": {
+    "what": "VMO 가 개선안을 반영하다 시험에 걸려 스스로 고쳐 다시 올린 경우는 '반영 실패'로 알리지 않고, 끝내 못 고친 경우만 알립니다. 반영하면서 바꾼 코드 문구 때문에 깨진 시험은 그 자리에서 한 번 맞춘 뒤 판정합니다.",
+    "risk": "시험을 맞추는 과정에서 시험이 확인하던 내용이 빠지면 결함을 놓칩니다. 맞춘 뒤 통과 항목 수가 줄면 맞춤 실패로 처리해 막습니다. 고치는 중인 안이 오래 남으면 실패 알림이 늦게 나옵니다.",
+    "undo": "환경 설정 값 두 개(u21Unit 'line', applyTestFixTurn false)를 바꾸면 지금 방식으로 돌아갑니다."
+  },
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-ladder.js",
+        "fn": "scan"
+      },
+      {
+        "file": "orch-usercheck.js",
+        "fn": "applyFailKind"
+      },
+      {
+        "file": "orch-propstate.js",
+        "fn": "chainOf"
+      },
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "preflight"
+      }
+    ],
+    "events": [
+      {
+        "type": "selfcheck",
+        "noRunId": false,
+        "running": false,
+        "where": {
+          "check": "S13",
+          "user": "U21",
+          "cause": "게이트 시험",
+          "chainOpen": true
+        }
+      }
+    ]
+  },
+  "kind": "fix",
+  "changeKind": "request",
+  "supersededBy": "20261212212940_VISION",
+  "absorbedInto": "20261212212940_VISION"
+}

@@ -1,3 +1,1 @@
 ﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
-,L22,수식어,실패 4개 모두 P12 c,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"| 게이트 1 | 파일 264/268, PASS 6920, FAIL 4. 실패 4개 모두 P12 changed_files 124건 밖(t_ai_gate.js, t_copilot_lm.js, t_spec_ctx.js, t_wb_donemark.js) | 08:52:30~08:56:47 | gate1_run_all.txt 4, 7줄 | (가) |",문장
-,L24,수식어,출처 파일 모두 P12 c,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"| 게이트 3 | pass false, P12 원인 차이 0. 차이 키 rulesDir, claudeModel, modelList, claudeModelSet, planModel 출처 파일 모두 P12 changed_files 밖 | 08:55:37 | gate3_paths.json p12_cause_diff | (가) |",문장

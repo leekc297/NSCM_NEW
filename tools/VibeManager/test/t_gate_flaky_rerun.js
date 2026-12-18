@@ -51,7 +51,7 @@ const mkCtx = () => { const memo = new Map(); return { once(k, fn) { if (!memo.h
     fs.mkdirSync(vibeDir, { recursive: true }); fs.mkdirSync(path.join(vm, 'test'), { recursive: true }); fs.copyFileSync(path.join(dir, 'test', 'run_all.js'), path.join(vm, 'test', 'run_all.js'));
     W('tools/VibeManager/test/t_ok.js', "console.log('PASS ok');\n");
     W('tools/VibeManager/test/t_bad.js', "console.log('FAIL bad 값 다름'); process.exit(1);\n");
-    W('tools/VibeManager/test/t_flip.js', "const fs = require('fs'); const p = require('path').join(__dirname, 'flip.cnt'); const n = fs.existsSync(p) ? 1 : 0; fs.writeFileSync(p, '1'); if (n) console.log('PASS flip'); else { console.log('FAIL flip 첫 실행'); process.exit(1); }\n");
+    W('tools/VibeManager/test/t_flip.js', "const fs = require('fs'); const p = " + JSON.stringify(path.join(root, 'flip.cnt')) + "; const n = fs.existsSync(p) ? 1 : 0; fs.writeFileSync(p, '1'); if (n) console.log('PASS flip'); else { console.log('FAIL flip 첫 실행'); process.exit(1); }\n");
     const sc = require(path.join(dir, 'orch-selfcheck')); sc.init({ paths: () => ({ root, vibeDir }), vmDir: vm, timer: false, incidents: false, docStyle: false });
     process.env.VM_TEST_PAR = '1'; // t_flip = 첫 실행 실패(flip.cnt 생성), 두 번째 실행 통과
     const r = await sc.rerunTests(['t_bad.js', 't_flip.js']);

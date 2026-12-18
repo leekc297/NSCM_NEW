@@ -14,6 +14,8 @@ let orchEv = null; try { orchEv = require('./orch-events'); } catch { orchEv = n
 let getPaths = null; let opts = {}; let timer = null; let running = null; let notifier = null;
 const listeners = new Set();
 const P = () => getPaths();
+// 검증 폴더(개선안 20261217230659_SELF_2). paths.verifyDir, 없으면 vibe-ctx 기본값과 같은 root/Doc/verify
+const verifyDir = () => P().verifyDir || path.join(P().root, 'Doc/verify');
 const vDir = () => path.join(P().vibeDir, 'orch', 'vision');
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } };
 const readText = (f, max) => { try { const t = fs.readFileSync(f, 'utf8').replace(/^﻿/, ''); return max ? t.slice(0, max) : t; } catch { return ''; } };
@@ -21,7 +23,7 @@ const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: t
 const nowLocal = ms => (orchEv ? orchEv.nowLocal(ms) : new Date(ms || Date.now()).toISOString());
 const two = n => String(n).padStart(2, '0');
 const stamp = () => { const d = new Date(); return `${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}_${two(d.getHours())}${two(d.getMinutes())}${two(d.getSeconds())}`; };
-const mod = n => { if (opts.mods && opts.mods[n]) return opts.mods[n]; try { return require(`./${n}`); } catch (e) { errlog.note('orch-vision', `require ${n}`, e); return null; } };
+const mod = n => { if (opts.mods && opts.mods[n]) return opts.mods[n]; try { return require('./mod-load').load('orch-vision', n); } catch (e) { errlog.note('orch-vision', `require ${n}`, e); return null; } }; // 옛 판 의존 확인(개선안 20261218040529_SELF)
 const DEF = { visionEnabled: true, visionEveryDays: 1, visionAutoApply: false, visionMaxPerRun: 8 }; // 2026-11-26 사용자 지시('VMO 기능에 한계 없음 · 기능 개선과 추가 · UI MODE 준비 · UI/UX 추천'): 관점 3개를 더해 상한 5 → 8
 /** harness.json orch 절 위에 환경설정(VS Code 설정 · opts.settings) 값을 덮는다. 일수는 1 이상 */
 function cfg() { const h = require('./vibe-ctx').readHarnessOf(P()); let s = {}; try { s = opts.settings ? opts.settings() || {} : {}; } catch { s = {}; } const c = Object.assign({}, DEF, (h && h.orch) || {}, s); c.visionEveryDays = Math.max(1, Number(c.visionEveryDays) || 1); return c; }
@@ -105,7 +107,7 @@ function checklistEffect(c) {
     // 개선안 20261126173842_SELF(단계 6, 흡수 20261126000934_VISION 단계 3): 1판 단계별 분과 단계 밖 분. run_timing.json 중 run_at 이 1판 구간(체인 시작 ~ 첫 문서 단계 끝, 1판 없으면 체인 끝) 안인 기록
     //   측정 기록(docs 외 단계)의 unattributed_min 합 = 단계 밖 분, docs 만 있는 기록 = 문서 1판 분(1판 길이로 읽지 않음). 동시 실행 = 구간이 겹친 다른 CheckList 체인 수
     try {
-      const end = best != null ? best : (e.ms || 0); const tm = readJson(path.join(P().root, 'Doc', 'verify', String(e.screen || ''), 'run_timing.json'), []);
+      const end = best != null ? best : (e.ms || 0); const tm = readJson(path.join(verifyDir(), String(e.screen || ''), 'run_timing.json'), []);
       const stage = {}; let outMin = 0, docsMin = 0, nRec = 0;
       for (const r of Array.isArray(tm) ? tm : []) { const at = Date.parse(String((r && r.run_at) || '').replace(' ', 'T')); if (!Number.isFinite(at) || at < t0 - 60000 || at > end) continue; nRec++;
         const sm = (r && r.stage_min) || {}; const keys = Object.keys(sm); for (const k of keys) stage[k] = Math.round(((stage[k] || 0) + Number(sm[k] || 0)) * 10) / 10;
@@ -127,7 +129,7 @@ function checklistEffect(c) {
     //   실례 SCP0005_1795544944003(2026-11-25 03:29:04 시작, 끝 기록 없음) 안의 run_timing 03:29:05, 06:12:20
     const ended = new Set(evs.filter(e => e.type === 'chain.end' && e.runId).map(e => e.runId)); const starts = evs.filter(e => e.type === 'chain.start' && isCLChain(e)).sort((a, b) => (a.ms || 0) - (b.ms || 0));
     const opens = starts.filter(s => s.runId && !ended.has(s.runId)).map(s => { const nx = starts.find(o => o !== s && String(o.screen || '').toUpperCase() === String(s.screen || '').toUpperCase() && (o.ms || 0) > (s.ms || 0)); return { runId: s.runId, screen: String(s.screen || '').toUpperCase(), t0: (s.ms || 0) - 60000, t1: nx ? nx.ms : (s.ms || 0) + 86400000 }; });
-    const vd = path.join(P().root, 'Doc', 'verify'); let dirs = []; try { dirs = fs.readdirSync(vd, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name); } catch { dirs = []; }
+    const vd = verifyDir(); let dirs = []; try { dirs = fs.readdirSync(vd, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name); } catch { dirs = []; }
     for (const scr of dirs) { const f = path.join(vd, scr, 'run_timing.json'); if (!fs.existsSync(f)) continue; const tm = readJson(f, []);
       for (const r of Array.isArray(tm) ? tm : []) { const at = Date.parse(String((r && r.run_at) || '').replace(' ', 'T')); if (!Number.isFinite(at) || at < eff) continue;
         const sm = (r && r.stage_min) || {}; const keys = Object.keys(sm); if (!keys.length || keys.every(k => k === 'docs')) continue;
@@ -147,7 +149,7 @@ function stateDocs() {
   try { const imp = mod('orch-improve'); o.digest7d = imp && imp.digest ? imp.digest(7) : null; const ps = imp ? imp.list() : []; const by = {}; for (const p of ps) { const k = `${p.source || '-'}:${p.status}`; by[k] = (by[k] || 0) + 1; } o.proposals = by; o.applyFailed = ps.filter(p => p.status === 'apply-failed').slice(0, 10).map(p => `${p.id} ${String(p.title).slice(0, 80)}`); } catch (e) { errlog.note('orch-vision', 'proposals', e); }
   try { const sc = mod('orch-selfcheck'); const r = sc && sc.result ? sc.result() : null; if (r && r.checks) o.selfcheck = Object.fromEntries(Object.entries(r.checks).map(([k, v]) => [k, { status: v.status, count: v.count, items: (v.items || []).slice(0, 5).map(i => `${i.level} ${i.what}`) }])); } catch (e) { errlog.note('orch-vision', 'selfcheck', e); }
   try { const w = mod('orch-watch'); const inc = w ? w.list(400) : []; const cut = Date.now() - 7 * 86400000; const by = {}; for (const i of inc) if ((i.ms || 0) >= cut) { const k = `${i.rule}:${i.status}`; by[k] = (by[k] || 0) + 1; } o.incidents7d = by; } catch (e) { errlog.note('orch-vision', 'incidents', e); }
-  try { const vd = path.join(P().root, 'Doc', 'verify'); const tm = {}; for (const id of fs.readdirSync(vd)) { const t = readJson(path.join(vd, id, 'run_timing.json'), null); if (Array.isArray(t) && t.length) { const l = t[t.length - 1]; tm[id] = { at: l.run_at, wallMin: l.wall_min, top: (l.top || []).slice(0, 3).map(x => `${x.stage} ${x.tool} ${x.min}분`) }; } } o.checklistTiming = tm; } catch { /* 소요표 없음 */ }
+  try { const vd = verifyDir(); const tm = {}; for (const id of fs.readdirSync(vd)) { const t = readJson(path.join(vd, id, 'run_timing.json'), null); if (Array.isArray(t) && t.length) { const l = t[t.length - 1]; tm[id] = { at: l.run_at, wallMin: l.wall_min, top: (l.top || []).slice(0, 3).map(x => `${x.stage} ${x.tool} ${x.min}분`) }; } } o.checklistTiming = tm; } catch { /* 소요표 없음 */ }
   try { const ch = readText(path.join(opts.vmDir || path.join(P().root, 'tools', 'VibeManager'), 'CHANGELOG.md'), 400000); const d = new Date(); const ds = [0, 1].map(k => { const x = new Date(d.getTime() - k * 86400000); return `${x.getFullYear()}-${two(x.getMonth() + 1)}-${two(x.getDate())}`; }); o.changes24h = ch.split('\n').filter(l => /^## /.test(l) && ds.some(s => l.includes(s))).slice(0, 40).map(l => l.slice(3, 200)); } catch { /* 변경 기록 없음 */ }
   try { const lg = mod('orch-ledger'); if (lg) { if (!lg.ready()) lg.init({ paths: () => P() }); const s = lg.stats(7); o.interventions7d = { total: s.total, byRule: s.byRule, falses: s.falses.slice(-10), observe: s.observe, overdue: s.overdue }; } } catch (e) { errlog.note('orch-vision', 'interventions', e); } // 2026-11-20 VMO 개입 장부(오판, 관찰 모드)
   // 2026-11-23 개선안 20261123000643_VISION 단계 4: 문장 규칙(S11) 판정 수치 = 대상 문장 잔량(remain), 7일 안 점검 사이 증가 합(newSum7d), 반영 게이트가 막은 개선안 수(gateBlocked7d)
@@ -172,7 +174,7 @@ function buildPrompt(c) {
   return [
     '.claude/agents/vm-orchestra.md 의 지킬 것을 따른다. 이번 일은 하루 1회 큰 그림 점검이다. 파일을 고치지 않는다(읽기만).',
     'Skill 도구로 vmo-diagnosis-ladder 를 불러 어긋난 목적마다 단계(L3 구조 · L4 개념)를 판정한다. L4 로 판정한 목적은 vmo-concept-review 를 불러 그 순서대로 개념 재정립안을 낸다(impact core, level L4, 제목 "개념 재정립: …").',
-    'VIMAESTRO(VM = VMO, VMW, VMU, VMA 네 창. VMO: 감시, 자가 복구, 자가진단, 개선안, 에이전트. VMW: 업무 작업. VMU: UI별 작업. VMA: 화면 ID 없는 BATCH JOB, VM 작업. 공통 기능)가 아래 [목적] 에 맞게 움직이는지 판단한다.',
+    'VibeManager(VM = VMO, VMW, VMU, VMA 네 창. VMO: 감시, 자가 복구, 자가진단, 개선안, 에이전트. VMW: 업무 작업. VMU: UI별 작업. VMA: 화면 ID 없는 BATCH JOB, VM 작업. 공통 기능)가 아래 [목적] 에 맞게 움직이는지 판단한다.',
     '',
     '할 일',
     '1. [목적] 에서 사용자가 요구한 목적을 항목으로 뽑고, 항목마다 지금 상태가 맞음/어긋남/미확인 인지 [실행 상태] 수치와 소스를 근거로 판단한다.',
@@ -192,8 +194,9 @@ function buildPrompt(c) {
     require('./orch-improve').IMPACT_RULE,
     require('./orch-improve').VERIFY_RULE,
     require('./orch-proptarget').FIELDS_RULE,
+    require('./orch-ladder').DONE_PROBE_NOTE || '', // 개선안 20261217121958_SELF
     '```json',
-    '{ "summary": "3문장 이내", "purposes": [ { "purpose": "", "source": "근거 문서", "verdict": "맞음|어긋남|미확인", "evidence": "수치와 출처" } ], "proposals": [ { "title": "", "impact": "core|fix", "level": "L1|L2|L3|L4", "levelWhy": "", "evidence": "수치와 출처 파일", "targets": ["바꿀 파일 경로"], "newFiles": [], "deletes": [], "before_after": "변경 전 → 변경 후", "verify": "검증 명령과 반영 전 값 → 반영 뒤 기대값", "rollback": "되돌리는 방법", "sig": "같은 안을 가릴 짧은 서명", "plain": { "what": "", "risk": "", "undo": "" } } ] }',
+    '{ "summary": "3문장 이내", "purposes": [ { "purpose": "", "source": "근거 문서", "verdict": "맞음|어긋남|미확인", "evidence": "수치와 출처" } ], "proposals": [ { "title": "", "impact": "core|fix", "level": "L1|L2|L3|L4", "levelWhy": "", "evidence": "수치와 출처 파일", "targets": ["바꿀 파일 경로"], "newFiles": [], "deletes": [], "before_after": "변경 전 → 변경 후", "verify": "검증 명령과 반영 전 값 → 반영 뒤 기대값", "rollback": "되돌리는 방법", "sig": "같은 안을 가릴 짧은 서명", "doneProbe": [{ "file": "", "has": "" }], "plain": { "what": "", "risk": "", "undo": "" } } ] }',
     '```',
     '',
     '[목적]', ...purposeDocs().map(d => `--- ${d.src}\n${d.text}`),
@@ -247,7 +250,7 @@ async function run(manual) {
 
 function init(o) {
   getPaths = o.paths; opts = o || {}; notifier = o.notify || null;
-  try { require('./orch-consult').init({ paths: o.paths, notify: o.notify, noTimer: o.noTimer || byRole() }); /* 2026-12-10 improveByRole = 주기 컨설팅 타이머 안 띄움(Role 컨설턴트가 맡음) */ } catch (e) { errlog.note('orch-vision', 'consult init', e); }
+  try { require('./orch-consult').init({ paths: o.paths, notify: o.notify, noTimer: o.noTimer, noRegular: byRole() }); /* 2026-12-10 improveByRole = 주기 컨설팅 타이머 안 띄움(Role 컨설턴트가 맡음) · 개선안 20261212120427_INC: 정기 실행만 끄고 직접 요청 대기열 확인은 돎 */ } catch (e) { errlog.note('orch-vision', 'consult init', e); }
   try { require('./orch-afterwork').init({ paths: o.paths, notify: o.notify, noListen: o.noTimer }); } catch (e) { errlog.note('orch-vision', 'afterwork init', e); } // 2026-11-26 사용자 지시 '작업 종료 시 개선항목 찾아서 자동 진행'(orch-afterwork.js) // 2026-11-26 VMO 컨설팅 검토(orch-consult.js) — 큰 그림 점검과 같은 paths·알림, 자기 타이머
   if (timer) return;
   if (o.noTimer) return;

@@ -1,0 +1,32 @@
+{
+  "id": "20261218091509_SELF",
+  "at": "2026-12-18T09:15:09+09:00",
+  "ms": 1797552909882,
+  "source": "self",
+  "status": "pending",
+  "sig": "packs.diff 적용 뒤 index.csv 변경 행 n건 n n n 의 줄이 원문과 같음",
+  "title": "packs.diff 적용 뒤 index.csv 변경 행 3건(1562, 1567, 1568)의 줄이 원문과 같음",
+  "evidence": "verify_patches.py 2026-12-18 09:13 change_rows_line_same [1562, 1567, 1568]. index.csv 행: tools/packs/tobe-db/oracle19c/contract.py:11, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js:18, tools/packs/tobe-grid/tanstack-table-v8/selftest.js:14 처리 '변경' diff 파일 packs.diff. apply.packs 0 인데 해당 줄 변경 없음(줄 번호 어긋남 또는 절 누락 미확인)",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/packs.diff",
+    "Doc/vm_multi_project/p9/patches/index.csv"
+  ],
+  "before_after": "세 파일의 현재 줄 번호와 packs.diff 절을 대조해 index.csv 줄 번호를 바로잡거나 packs.diff 절을 다시 생성함",
+  "verify": "python -X utf8 Doc/vm_multi_project/p9/patches/_gen/verify_patches.py: 지금 change_rows_line_same 3건 → 기대 0, pass true",
+  "rollback": "packs.diff, index.csv 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216181728_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797554674770,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-16T17:43:51+09:00",
+  "end": "2026-12-16T17:54:39+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "SSP, SCP  화면 설계서 관련 아래와 같이 수정 반영하도록 해주세요. \n\n(SP 배선 없음)  , (미배선) --> 문구 제거\n \n6.EVENT : 근거(파일.줄)  --> 제거\n7.VALIDATION : 사용위치 --> 제거\n8.API·SP : 근거(파일:줄) --> 제거\n \nSP 배선\t -->\tSP 호출 관계\n게이트\t -->\t실행 조건\n열쇠\t -->\tKEY\n판본\t -->\t버전\n걸러 내기 · 걸러져\t -->\t{조건} 기준으로 조회\n…표(DB 객체)\t -->\t… 테이블\n버린다\t -->\t삭제\n잠근다\t -->\t비활성화\n통째로\t -->\t전체 \n고름\t -->\t선택\n엶\t -->\t호출\n만듦\t -->\t생성\n(메시지가) 뜸\t -->\t(메시지) 표시\n값만 나옴\t -->\t값만 조회됨\n조건이 잠김\t -->\t조건이 비활성화\n누르면\t -->\t클릭하면\n바뀜\t -->\t변경됨\n지움\t -->\t삭제\n채워짐\t -->\t자동 입력됨\n보임\t -->\t표시됨\n안 됨\t -->\t불가\n돌릴 때\t -->\t실행할 때\n막힘\t -->\t할 수 없음\n넘으면\t -->\t초과하면\n\n그리고 수정부분에 대해서 RULE 로 반영해주세요. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-16T17-43-51_claude_wb2.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

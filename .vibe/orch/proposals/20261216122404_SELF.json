@@ -3,7 +3,7 @@
   "at": "2026-12-16T12:24:04+09:00",
   "ms": 1797391444176,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "role 화면에 시간 초과 보류 목록 timeouthold 표시",
   "title": "Role 화면에 시간 초과 보류 목록(timeoutHold) 표시",
   "evidence": "orch-roles.js view() 가 n.timeout, timeoutHold 를 내보내지만 Role 패널 웹뷰는 이 안의 대상 밖이라 아직 그리지 않음",
@@ -18,13 +18,136 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-18T10:50:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T10:50:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 118개 파일 통과, 시험 354/354개 파일 통과(PASS 11043, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 10:49:50), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self1050"
+    },
+    {
+      "at": "2026-12-18T10:50:46+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 10:52:35",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T10:52:37+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 1개 파일 통과, 시험 파일 없음, 문장 규칙 위반 0 · 1.5초(검사별 ms 구문 75, 시험 0, 문장 규칙 1393, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-18 10:52:37",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218105237_SELF"
+    },
+    {
+      "at": "2026-12-18T10:52:37+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 t_webview_syntax.js: 'ALL PASS' → 반영 뒤 t_webview_syntax.js: FAIL 0줄, 'ALL PASS'. node --check tools/VibeManager/orchestra.js: CHECK_OK. 시각 2026-12-18 10:51:51. 전체 시험 run_all.js 는 지시대로 미실행(VMO 게이트가 실행) · 변경 8개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/orchestra.js",
+      "log": ".vibe\\logs\\2026-12-18T10-50-46_20261216122404SELF_claude_orch.log",
+      "sec": 102,
+      "costUsd": 0.7840652,
+      "files": [
+        "Doc/vm_multi_project/p3/questions.csv",
+        "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+        "Doc/vm_multi_project/p5/pack_members.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_hotreload.js"
+      ]
+    },
+    {
+      "at": "2026-12-18T10:58:35+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-18T10:57:40+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261214095615_SELF",
   "kind": "fix",
   "changeKind": "propagate",
-  "autoWaitMs": 1797392833695,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797558621565,
+  "autoFp": "429f5864fc",
+  "applyStartMs": 1797558646567,
+  "aiEndMs": 1797558748860,
+  "verifyJudge": {
+    "at": "2026-12-18T10:52:35+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 1개 파일 통과, 시험 파일 없음, 문장 규칙 위반 0 · 1.5초(검사별 ms 구문 75, 시험 0, 문장 규칙 1393, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self1050",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1797558757177,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager · 반영 전 ALL PASS → 반영 뒤 ALL PASS, FAIL 0줄 (2026-12-18 10:51:51)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orchestra.js"
+    ],
+    "verify_result": "반영 전 t_webview_syntax.js: 'ALL PASS' → 반영 뒤 t_webview_syntax.js: FAIL 0줄, 'ALL PASS'. node --check tools/VibeManager/orchestra.js: CHECK_OK. 시각 2026-12-18 10:51:51. 전체 시험 run_all.js 는 지시대로 미실행(VMO 게이트가 실행)",
+    "obsolete": null,
+    "note": "대상 파일 미확인 → tools/VibeManager/orchestra.js paintRoles(770줄)로 확인. roleCnt 에 n.timeout 건수(rhold), 새 함수 roleToHold(r) 가 r.timeoutHold 목록과 다시 단추(data-rx=retry, 기존 orch:roleTask 처리)를 그림. 역할 카드의 pd 뒤에 붙임. followups: 시험 추가는 대상 밖",
+    "followups": [
+      {
+        "title": "Role 탭 시간 초과 보류 블록 그림 시험 추가",
+        "evidence": "tools/VibeManager/orchestra.js roleToHold 추가(개선안 20261216122404_SELF), 그리는 결과를 보는 시험 없음",
+        "targets": [
+          "tools/VibeManager/test/t_orch_roles.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "timeoutHold 1건인 역할 자료로 roleToHold 결과에 '시간 초과 보류 1건'과 data-rx=\"retry\" 가 있는지 확인하는 항목 추가",
+        "verify": "node tools/VibeManager/test/t_orch_roles.js · 반영 전 미측정 · 기대 = 새 항목 PASS",
+        "rollback": "추가한 시험 항목 삭제",
+        "impact": "fix",
+        "doneProbe": [
+          {
+            "file": "tools/VibeManager/test/t_orch_roles.js",
+            "has": "roleToHold"
+          }
+        ]
+      }
+    ]
+  },
+  "snap": "prop_20261216122404_SELF",
+  "earlyClosed": "2026-12-18T10:52:37+09:00",
+  "effectiveMs": 1797559060801,
+  "effectiveAt": "2026-12-18T10:57:40+09:00"
 }

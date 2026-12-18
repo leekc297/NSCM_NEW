@@ -3,7 +3,7 @@
   "at": "2026-12-09T23:50:52+09:00",
   "ms": 1796827852694,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/workbench.js|결론에서plih줄을하나도못읽으면결론이표나코드블록뿐이거나fin노드가없음추천",
   "title": "사용자 지시 R448 같은 문제: tools/VibeManager/workbench.js:3458 결론에서 p, li, h 줄을 하나도 못 읽으면(결론이 표나 코드 블록뿐이거나 .fin 노드가 없음) 추천 글이 비어 남음. VMA, VMU 공통",
   "evidence": "규칙 R448 \"남은 항목이 없을 때도 작업 창 입력칸에 AI 가 할 다음 작업 추천 프롬프트를 흐린 글로 보임\" (원래 지시 2026-12-04 09:55 \"남은 항목이나 추가 조치사항이 없을 때도 VMA, VMU 둘다 추천 프롬프트를 제안해주는 것도 기능으로 추가해주세요.\") · tools/VibeManager/workbench.js:3458 if(L.length){suggSet([suggRec(L)],'','추천: ');SUGG_REC=true;...}else suggSet([]);",
@@ -107,7 +107,46 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T12:29:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T12:30:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10724, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:29:33), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self1230"
+    },
+    {
+      "at": "2026-12-17T12:30:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T12:36:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10725, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T12:36:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-17 12:4x 실행. node --check tools/VibeManager/workbench.js → CHECK_OK. t_wb_vma_style.js: 반영 전 ALL PASS → 반영 뒤 ALL PASS(새 시험 'PASS ⑯ 결론 줄 0건이어도 추천, 취소 때만 빈 값(R448, VMA, VMU 공통)' 포함). t_next_prompt_echo.js 반영 전 ALL PASS. run_all.js --only 113개 → 'ALL OK  파일 113/113  PASS 5124  FAIL 0  재실행 0 ... · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T12-30-20_20261209235052SELF_claude_orch.log",
+      "sec": 195,
+      "costUsd": 1.0638813999999999,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/test/t_wb_vma_style.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T12:51:06+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T12:49:55+09:00"
+    }
+  ],
   "plain": {
     "what": "남은 항목이 없을 때도 작업 창 입력칸에 AI 가 할 다음 작업 추천 프롬프트를 흐린 글로 보임 규칙을 tools/VibeManager/workbench.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -208,5 +247,57 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797478193389,
+  "autoFp": "ba99f489ba",
+  "applyStartMs": 1797478220617,
+  "aiEndMs": 1797478415449,
+  "verifyJudge": {
+    "at": "2026-12-17T12:33:41+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10725, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261217_self1230",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1797478587601,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_wb_vma_style.js"
+    ],
+    "verify_result": "2026-12-17 12:4x 실행. node --check tools/VibeManager/workbench.js → CHECK_OK. t_wb_vma_style.js: 반영 전 ALL PASS → 반영 뒤 ALL PASS(새 시험 'PASS ⑯ 결론 줄 0건이어도 추천, 취소 때만 빈 값(R448, VMA, VMU 공통)' 포함). t_next_prompt_echo.js 반영 전 ALL PASS. run_all.js --only 113개 → 'ALL OK  파일 113/113  PASS 5124  FAIL 0  재실행 0 ... 76.8s'(t_webview_syntax, t_sugg_reply, t_next_prompt_echo 포함). doc_style.py workbench.js --quiet: 반영 전 '위반 2' → 반영 뒤 '위반 2'(늘지 않음). 전체 run_all.js 는 VMO 게이트가 돌리므로 실행하지 않음",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check workbench.js 통과, run_all.js --only 113개 FAIL 0(t_webview_syntax 포함). 전체 run_all.js 는 게이트가 판정"
+      }
+    ],
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [],
+    "note": "workbench.js:3705 suggFromRun 의 if(L.length) → if(!(r&&r.intr)). result = L 이 있으면 L.join, 없으면 결론 노드 f.textContent, 결론 노드도 없으면 빈 글. r.intr 는 workbench.js:4593 에서 endRun 전에 설정되고 ccEnd → suggFromRun 이 그 뒤에 불림. 회신 대기, 남은 항목, 추가 조치 분기와 suggEcho 대조 4곳은 그대로 둠. 다른 작업이 함께 고치는 파일이라 필요한 줄만 Edit 로 고침."
+  },
+  "snap": "prop_20261209235052_SELF",
+  "effectiveMs": 1797479395126,
+  "effectiveAt": "2026-12-17T12:49:55+09:00"
 }

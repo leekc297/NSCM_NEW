@@ -1,0 +1,97 @@
+{
+ "proposal": {
+  "id": "20261213194615_SELF",
+  "title": "README_refs_patches.md 판정 기준과 묶음 표를 지금 패치에 맞추기",
+  "evidence": "README_refs_patches.md 의 'move_list 에 없는 파일 = 상위 폴더에 이동 파일이 있으면 이동으로 봄' 은 diff 생성 기준과 다름. 생성기는 이제 이동 행만 diff 를 만듦. 묶음 표의 tools_other.diff 파일 수 57 은 지금 40",
+  "targets": [
+   "Doc/vm_multi_project/p9/patches/README_refs_patches.md"
+  ],
+  "before_after": "종전 기준 문구와 파일 수 57 → 이동 행만 diff 를 만든다는 기준과 지금 파일 수, 행 수",
+  "verify": "README 묶음 표의 tools_other.diff 파일 수와 tools_other.diff 의 'diff --git' 줄 수 비교. 지금 57 과 40, 기대 같은 값",
+  "sig": "readme_refs_patches.md 판정 기준과 묶음 표를 지금 패치에 맞추기",
+  "check": "FU",
+  "selfKey": "FU|20261209131027_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "python 으로 README 표 파일 수와 각 diff 의 '^diff --git' 줄 수 비교. tools_other README 49, diff 49 OK. 6묶음 전부 OK(반영 전 README 57, diff 49)"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "expect": "지금 57 과 49, 기대 같은 값(49)",
+    "note": "기대값 바로잡음 인정 안 됨. 반영 전 57 대 49, 반영 뒤 49 대 49. 기존 기대 '57 과 40' 의 40 은 index.csv 파일 수이고, diff 에는 manual/tools_other 수동 절 9개가 더해져 49줄임"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p9/patches/README_refs_patches.md"
+  ],
+  "verify_result": "2026-12-16 19:40:43 실행. 반영 전 README tools_other 57, grep -c '^diff --git' tools_other.diff 49 → 반영 뒤 README 49 = diff 49. vibemanager 21/21, harness 347/347, e2e 18/18, docs 10/10, packs 20/20 일치. tools/Docs/doc_style.py README_refs_patches.md: 문장 35, 위반 0",
+  "obsolete": null,
+  "note": "표 값 출처 = index.csv 1613행(처리 칸 건수)과 diff 헤더 수. 기준 문구 근거 = gen_patches.py:19-20, 56-64. 백업 README_refs_patches.md.bak_20261216_self1936 있음",
+  "followups": [
+   {
+    "title": "개선안 20261213194615_SELF 기대값 정정 기록(40 → 49)",
+    "evidence": "tools_other.diff 'diff --git' 49줄 = index.csv 파일 40 + manual/tools_other 수동 절 9",
+    "targets": [
+     ".vibe/orch/proposals/20261213194615_SELF.json"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "verify 문구 '지금 57 과 40' → '지금 57 과 49'",
+    "verify": "grep -c '^diff --git' tools_other.diff = 49(2026-12-16 19:40 측정)",
+    "rollback": "문구 되돌림",
+    "impact": "fix"
+   },
+   {
+    "title": "README '남은 일' 표와 대체값 행 수를 지금 index.csv 에 맞추기",
+    "evidence": "README F4 26행인데 지금 index.csv 처리 '변경'이면서 사유에 '수동 남음' 있는 행 18건. F3 104행, 판정 기준 30줄 '181행'은 지금 값과 대조하지 않음(미확인)",
+    "targets": [
+     "Doc/vm_multi_project/p9/patches/README_refs_patches.md"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "F3, F4, F5, 대체값 행 수 → index.csv 2026-12-16 19:26 판 건수",
+    "verify": "python 으로 index.csv 조건별 건수 세기. F4 지금 18(README 26), 나머지 반영 전 미측정",
+    "rollback": "README 백업으로 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "19:36:26 VMO 자동(게이트 통과 조건): 승인",
+  "19:39:36 VMO: 반영 전 게이트:구문 검사 116개 파일 통과, 시험 342/342개 파일 통과(PASS 10137, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1936",
+  "19:39:48 VMO: 반영 시작",
+  "19:41:05 VMO: 반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "19:41:05 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 2026-12-16 19:40:43 실행. 반영 전 README tools_other 57, grep -c '^diff --git' tools_other.diff 49 → 반영 뒤 README 49 = diff 49. vibemanager 21/21, harness 347/347, e2e 18/18, docs 10/10, packs 20/20 일치. tools/Docs/doc_style.py README_refs_patches.md: 문장 35, 위반 0 · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261213194615_SELF",
+ "heldFollowups": [
+  {
+   "title": "개선안 20261213194615_SELF 기대값 정정 기록(40 → 49)",
+   "evidence": "tools_other.diff 'diff --git' 49줄 = index.csv 파일 40 + manual/tools_other 수동 절 9",
+   "targets": [
+    ".vibe/orch/proposals/20261213194615_SELF.json"
+   ]
+  },
+  {
+   "title": "README '남은 일' 표와 대체값 행 수를 지금 index.csv 에 맞추기",
+   "evidence": "README F4 26행인데 지금 index.csv 처리 '변경'이면서 사유에 '수동 남음' 있는 행 18건. F3 104행, 판정 기준 30줄 '181행'은 지금 값과 대조하지 않음(미확인)",
+   "targets": [
+    "Doc/vm_multi_project/p9/patches/README_refs_patches.md"
+   ]
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": []
+}

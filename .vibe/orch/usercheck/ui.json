@@ -1,83 +1,6 @@
 {
  "miss": [
   {
-   "ms": 1797149869049,
-   "tab": "prop",
-   "received": 660,
-   "total": 2636,
-   "gapMs": 67000,
-   "shownAt": "2026-12-13T17:16:33+09:00",
-   "srcAt": "2026-12-13T17:17:40+09:00",
-   "srcId": "20261209061556_SELF",
-   "kind": "time"
-  },
-  {
-   "ms": 1797149869337,
-   "tab": "prop",
-   "received": 660,
-   "total": 2636,
-   "gapMs": 63000,
-   "shownAt": "2026-12-13T17:16:37+09:00",
-   "srcAt": "2026-12-13T17:17:40+09:00",
-   "srcId": "20261209061556_SELF",
-   "kind": "time"
-  },
-  {
-   "ms": 1797149869636,
-   "tab": "prop",
-   "received": 660,
-   "total": 2636,
-   "gapMs": 62000,
-   "shownAt": "2026-12-13T17:16:38+09:00",
-   "srcAt": "2026-12-13T17:17:40+09:00",
-   "srcId": "20261209061556_SELF",
-   "kind": "time"
-  },
-  {
-   "ms": 1797150256265,
-   "tab": "prop",
-   "received": 656,
-   "total": 2636,
-   "gapMs": 189000,
-   "shownAt": "2026-12-13T17:21:01+09:00",
-   "srcAt": "2026-12-13T17:24:10+09:00",
-   "srcId": "20261209020456_SELF",
-   "kind": "time"
-  },
-  {
-   "ms": 1797151844701,
-   "tab": "prop",
-   "received": 653,
-   "total": 2640,
-   "gapMs": 218000,
-   "shownAt": "2026-12-13T17:47:00+09:00",
-   "srcAt": "2026-12-13T17:50:38+09:00",
-   "srcId": "20261210123618_INC",
-   "kind": "time"
-  },
-  {
-   "ms": 1797151845290,
-   "tab": "prop",
-   "received": 653,
-   "total": 2640,
-   "gapMs": 217000,
-   "shownAt": "2026-12-13T17:47:01+09:00",
-   "srcAt": "2026-12-13T17:50:38+09:00",
-   "srcId": "20261210123618_INC",
-   "kind": "time"
-  },
-  {
-   "ms": 1797151845869,
-   "tab": "prop",
-   "received": 653,
-   "total": 2640,
-   "gapMs": 216000,
-   "shownAt": "2026-12-13T17:47:02+09:00",
-   "srcAt": "2026-12-13T17:50:38+09:00",
-   "srcId": "20261210123618_INC",
-   "kind": "time"
-  },
-  {
    "ms": 1797151846384,
    "tab": "prop",
    "received": 653,
@@ -549,19 +472,100 @@
    "srcAt": "2026-12-16T04:27:15+09:00",
    "srcId": "20261215_132333_R2_ALL",
    "kind": "time"
+  },
+  {
+   "ms": 1797467291009,
+   "tab": "prop",
+   "received": 446,
+   "total": 3052,
+   "gapMs": 85000,
+   "shownAt": "2026-12-17T09:26:24+09:00",
+   "srcAt": "2026-12-17T09:27:49+09:00",
+   "srcId": "20261217091726_INC",
+   "kind": "time"
+  },
+  {
+   "ms": 1797486721031,
+   "tab": "inc",
+   "received": 184,
+   "total": 2274,
+   "gapMs": 549748,
+   "shownAt": "2026-12-17T14:42:46+09:00",
+   "srcAt": "2026-12-17T14:51:56+09:00",
+   "srcId": "20261217_145156_R5_ALL",
+   "kind": "time"
+  },
+  {
+   "ms": 1797501505397,
+   "tab": "inc",
+   "received": 186,
+   "total": 2286,
+   "gapMs": 2303529,
+   "shownAt": "2026-12-17T18:20:00+09:00",
+   "srcAt": "2026-12-17T18:58:23+09:00",
+   "srcId": "20261217_185823_R5_ALL",
+   "kind": "time"
+  },
+  {
+   "ms": 1797504184131,
+   "tab": "inc",
+   "received": 190,
+   "total": 2294,
+   "gapMs": 152000,
+   "lagMs": 3129,
+   "shownAt": "2026-12-17T19:40:30+09:00",
+   "srcAt": "2026-12-17T19:43:02+09:00",
+   "srcId": "20261217_194023_R12_ALL",
+   "kind": "time"
+  },
+  {
+   "ms": 1797520269414,
+   "tab": "prop",
+   "received": 476,
+   "total": 3151,
+   "gapMs": 108000,
+   "lagMs": 40410,
+   "shownAt": "2026-12-18T00:09:08+09:00",
+   "srcAt": "2026-12-18T00:10:56+09:00",
+   "srcId": "20261217230700_SELF",
+   "kind": "time"
+  },
+  {
+   "ms": 1797552616334,
+   "tab": "inc",
+   "received": 187,
+   "total": 2310,
+   "gapMs": 4670170,
+   "lagMs": 1163,
+   "shownAt": "2026-12-18T07:52:25+09:00",
+   "srcAt": "2026-12-18T09:10:15+09:00",
+   "srcId": "20261218_091015_R5_ALL",
+   "kind": "time"
+  },
+  {
+   "ms": 1797552693408,
+   "tab": "prop",
+   "received": 458,
+   "total": 3243,
+   "gapMs": 61000,
+   "lagMs": 23404,
+   "shownAt": "2026-12-18T09:10:23+09:00",
+   "srcAt": "2026-12-18T09:11:24+09:00",
+   "srcId": "20261216090244_SELF",
+   "kind": "time"
   }
  ],
  "last": {
   "inc": {
-   "ms": 1797409280105,
-   "received": 207,
-   "total": 2225,
+   "ms": 1797559431293,
+   "received": 188,
+   "total": 2315,
    "gapMs": 0
   },
   "prop": {
-   "ms": 1797410000549,
-   "received": 495,
-   "total": 2962,
+   "ms": 1797560112539,
+   "received": 444,
+   "total": 3270,
    "gapMs": 0
   }
  },
@@ -601,18 +605,18 @@
   }
  },
  "ai": {
-  "ms": 1797410064474,
-  "shownAt": 1797409715898,
-  "pct": 26,
+  "ms": 1797560300852,
+  "shownAt": 1797560107571,
+  "pct": 55,
   "source": "api",
   "stale": false
  },
  "batch": {
-  "ms": 1797410068445,
-  "id": "B20261216_051801",
+  "ms": 1797560327990,
+  "id": "B20261218_073953",
   "phase": "run",
-  "done": 221,
-  "total": 376
+  "done": 99,
+  "total": 221
  },
  "card": {
   "ms": 1796369986220,
@@ -624,10 +628,10 @@
   "changed": false
  },
  "look": {
-  "ms": 1797410067830,
+  "ms": 1797560308836,
   "by": {
    "vmo": {
-    "ms": 1797410067830,
+    "ms": 1797560308836,
     "theme": "dark",
     "empty": [],
     "fg": "191,191,191",
@@ -637,20 +641,353 @@
     "bright": []
    },
    "wb": {
-    "ms": 1797409562165,
+    "ms": 1797559323697,
     "theme": "dark",
     "empty": [],
-    "fg": "191,191,191",
+    "fg": "212,212,212",
     "themeFg": "191,191,191",
-    "diff": 0,
-    "worst": "body.vma.vscode-dark.vscode-reduce-motion",
+    "diff": 21,
+    "worst": "#chat",
     "bright": [],
     "sel": {
      "file": true,
-     "target": "#dt-c__projects_nscm_doc_perf____ui_scp0027_ui______scp0027_20261216_1740_sql"
+     "target": "#dt-c__projects_nscm_doc_ssp_usage_ssp______dashboard_html"
     },
-    "selMs": 1797409562165
+    "selMs": 1797553449413
    }
   }
+ },
+ "self": {
+  "ms": 1797559096039,
+  "shown": false,
+  "since": 0,
+  "pid": 6716
+ },
+ "ctx": {
+  "ms": 1797559327795,
+  "list": [
+   {
+    "ms": 1797465608137,
+    "win": "VMA1",
+    "sess": "5a47f87e-9ef2-4d51-a512-a6e8cd5cbfce",
+    "pct": 75,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797465634304,
+    "win": "VMA2",
+    "sess": "46d7b2f7-7bdf-406a-989a-810db0530352",
+    "pct": 43,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797466076405,
+    "win": "VMA1",
+    "sess": "5a47f87e-9ef2-4d51-a512-a6e8cd5cbfce",
+    "pct": 75,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797466325094,
+    "win": "VMA1",
+    "sess": "5a47f87e-9ef2-4d51-a512-a6e8cd5cbfce",
+    "pct": 75,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797467117663,
+    "win": "VMA1",
+    "sess": "5a47f87e-9ef2-4d51-a512-a6e8cd5cbfce",
+    "pct": 87,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797468342768,
+    "win": "VMA2",
+    "sess": "46d7b2f7-7bdf-406a-989a-810db0530352",
+    "pct": 43,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797468458346,
+    "win": "VMA1",
+    "sess": "5a47f87e-9ef2-4d51-a512-a6e8cd5cbfce",
+    "pct": 90,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797468933627,
+    "win": "VMA2",
+    "sess": "46d7b2f7-7bdf-406a-989a-810db0530352",
+    "pct": 43,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797471175816,
+    "win": "VMA3",
+    "sess": "2fa1d198-8aac-41ed-8d35-35ba73c96471",
+    "pct": 0,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797473899904,
+    "win": "VMA4",
+    "sess": "443a2ee0-630c-4244-ba0c-d14ec9a2539c",
+    "pct": 33,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797474652272,
+    "win": "VMA1",
+    "sess": "2fa1d198-8aac-41ed-8d35-35ba73c96471",
+    "pct": 71,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797474756151,
+    "win": "VMA2",
+    "sess": "46d7b2f7-7bdf-406a-989a-810db0530352",
+    "pct": 24,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797479407542,
+    "win": "VMA1",
+    "sess": "2fa1d198-8aac-41ed-8d35-35ba73c96471",
+    "pct": 38,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797480637770,
+    "win": "VMA2",
+    "sess": "443a2ee0-630c-4244-ba0c-d14ec9a2539c",
+    "pct": 33,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797480651528,
+    "win": "VMA3",
+    "sess": "5a47f87e-9ef2-4d51-a512-a6e8cd5cbfce",
+    "pct": 17,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797482101046,
+    "win": "VMA1",
+    "sess": "2fa1d198-8aac-41ed-8d35-35ba73c96471",
+    "pct": 84,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797484732450,
+    "win": "VMA1",
+    "sess": "2fa1d198-8aac-41ed-8d35-35ba73c96471",
+    "pct": 53,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797484748583,
+    "win": "VMA2",
+    "sess": "443a2ee0-630c-4244-ba0c-d14ec9a2539c",
+    "pct": 46,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797485868628,
+    "win": "VMA1",
+    "sess": "2fa1d198-8aac-41ed-8d35-35ba73c96471",
+    "pct": 59,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797485943891,
+    "win": "VMA2",
+    "sess": "5a47f87e-9ef2-4d51-a512-a6e8cd5cbfce",
+    "pct": 17,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797486782997,
+    "win": "VMA1",
+    "sess": "2fa1d198-8aac-41ed-8d35-35ba73c96471",
+    "pct": 65,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797488310419,
+    "win": "VMA1",
+    "sess": "2fa1d198-8aac-41ed-8d35-35ba73c96471",
+    "pct": 81,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797488315673,
+    "win": "VMA2",
+    "sess": "443a2ee0-630c-4244-ba0c-d14ec9a2539c",
+    "pct": 46,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797490204215,
+    "win": "VMA3",
+    "sess": "5a47f87e-9ef2-4d51-a512-a6e8cd5cbfce",
+    "pct": 17,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797492472215,
+    "win": "VMA1",
+    "sess": "2fa1d198-8aac-41ed-8d35-35ba73c96471",
+    "pct": 34,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797492644983,
+    "win": "VMA2",
+    "sess": "5a47f87e-9ef2-4d51-a512-a6e8cd5cbfce",
+    "pct": 17,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797493050556,
+    "win": "VMA3",
+    "sess": "2bd1758e-c1de-4fdc-8f6b-3dd165dd17c1",
+    "pct": 0,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797493580558,
+    "win": "VMA1",
+    "sess": "2bd1758e-c1de-4fdc-8f6b-3dd165dd17c1",
+    "pct": 27,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797493588467,
+    "win": "VMA2",
+    "sess": "5a47f87e-9ef2-4d51-a512-a6e8cd5cbfce",
+    "pct": 17,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797494284916,
+    "win": "VMA3",
+    "sess": "443a2ee0-630c-4244-ba0c-d14ec9a2539c",
+    "pct": 73,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797498118201,
+    "win": "VMA2",
+    "sess": "5a47f87e-9ef2-4d51-a512-a6e8cd5cbfce",
+    "pct": 68,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797498122934,
+    "win": "VMA1",
+    "sess": "443a2ee0-630c-4244-ba0c-d14ec9a2539c",
+    "pct": 87,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797500623450,
+    "win": "VMA1",
+    "sess": "5a47f87e-9ef2-4d51-a512-a6e8cd5cbfce",
+    "pct": 42,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797501468372,
+    "win": "VMA1",
+    "sess": "5a47f87e-9ef2-4d51-a512-a6e8cd5cbfce",
+    "pct": 67,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797504372816,
+    "win": "VMA2",
+    "sess": "6eee6225-22bd-41cb-a749-96a0089e5a65",
+    "pct": 14,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797508330986,
+    "win": "VMA1",
+    "sess": "6eee6225-22bd-41cb-a749-96a0089e5a65",
+    "pct": 20,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797513082449,
+    "win": "VMA1",
+    "sess": "6eee6225-22bd-41cb-a749-96a0089e5a65",
+    "pct": 30,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797513125399,
+    "win": "VMA2",
+    "sess": "5a47f87e-9ef2-4d51-a512-a6e8cd5cbfce",
+    "pct": 75,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797515926016,
+    "win": "VMA1",
+    "sess": "6eee6225-22bd-41cb-a749-96a0089e5a65",
+    "pct": 43,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797544169125,
+    "win": "VMA1",
+    "sess": "5a47f87e-9ef2-4d51-a512-a6e8cd5cbfce",
+    "pct": 75,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797552713325,
+    "win": "VMA1",
+    "sess": "5a47f87e-9ef2-4d51-a512-a6e8cd5cbfce",
+    "pct": 75,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797552819085,
+    "win": "VMA2",
+    "sess": "0a9939cb-fe12-4c56-8554-bc8d0fa70e6b",
+    "pct": 14,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797555832471,
+    "win": "VMA3",
+    "sess": "6eee6225-22bd-41cb-a749-96a0089e5a65",
+    "pct": 43,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797558094436,
+    "win": "VMA1",
+    "sess": "5a47f87e-9ef2-4d51-a512-a6e8cd5cbfce",
+    "pct": 75,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797559156606,
+    "win": "VMA2",
+    "sess": "6eee6225-22bd-41cb-a749-96a0089e5a65",
+    "pct": 43,
+    "winTok": 400000
+   },
+   {
+    "ms": 1797559327795,
+    "win": "VMA1",
+    "sess": "5a47f87e-9ef2-4d51-a512-a6e8cd5cbfce",
+    "pct": 75,
+    "winTok": 400000
+   }
+  ]
  }
 }

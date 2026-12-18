@@ -3,7 +3,7 @@
   "at": "2026-12-12T09:30:25+09:00",
   "ms": 1797035425846,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn|newdet|batchdetailregenloop",
   "title": "사용자 지적 감지기 추가 U103 batchDetailRegenLoop: BATCH JOB P9 VibeCore 분리에서 상세 완료 뒤 게이트가 상세 목록을 다시 만들어 작업을 반복함",
   "evidence": "사용자 지적(2026-12-09T10:42:38+09:00) \"BATCH JOB에서 VM 멀티 프로젝트 P9 VibeCore 분리 프로젝트 진행 중 상세 완료 후 게이트에서 다시 상세 목록을 생성해서 작업하고 완료 후 게이트에서 상세 목록을 생성해서 작업하는 걸 반복하고 있습니다. 이부분이 맞는 작업이면 아무 문제 없습니다. 혹시. 오류로 반복 작업을 하고 있는 것이면 찾아서 보완 조치 해주세요.\"",
@@ -42,7 +42,54 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T04:40:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T04:41:12+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10486, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 04:40:43), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self0441"
+    },
+    {
+      "at": "2026-12-17T04:41:46+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T04:45:03+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(22.2초), 문장 규칙 위반 0 · 23.1초(검사별 ms 구문 943, 시험 22190, 문장 규칙 268, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-usercheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T04:45:03+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-17 04:41~04:43. node --check orch-usercheck.js, test/t_orch_usercheck.js 통과. user_checks.json JSON 읽기 'json ok'. t_orch_usercheck.js 반영 전 PASS 1266/FAIL 0 'ALL PASS' → 반영 뒤 PASS 1274/FAIL 0 'ALL PASS'. python tools/Docs/doc_style.py orch-usercheck.js --quiet: 반영 전 위반 0 → 반영 뒤 '문장 593 | 위반 0' · 변경 6개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T04-41-46_20261212093025SELF_claude_orch.log",
+      "sec": 160,
+      "costUsd": 1.2842802000000002,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    },
+    {
+      "at": "2026-12-17T04:48:55+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10496, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
+    }
+  ],
   "self": true,
   "check": "S13",
   "selfKey": "S13|U103",
@@ -71,5 +118,58 @@
     "tools/VibeManager/test/t_usercheck_u17_u28.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797450057156,
+  "autoFp": "ce2f8f7f44",
+  "applyStartMs": 1797450106361,
+  "aiEndMs": 1797450266732,
+  "verifyJudge": {
+    "at": "2026-12-17T04:44:39+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(22.2초), 문장 규칙 위반 0 · 23.1초(검사별 ms 구문 943, 시험 22190, 문장 규칙 268, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261217_self0441",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-usercheck.js"
+  ],
+  "appliedMs": 1797450303258,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager: 반영 전 PASS 1266, FAIL 0, ALL PASS → 반영 뒤 PASS 1274, FAIL 0, ALL PASS. 새 표본 'PASS U103 같은 gate GATE 판정 상세 끝 3번 + gate 없음 = 실패 1', 'PASS U103 2번 = 0', 'PASS U103 남은 항목 있는 줄은 셈에서 뺌 = 0', 'PASS U103 GATE 판정 아닌 BATCH JOB = 0', 'PASS U103 gate 다르면 따로 셈 = 0', 'PASS U103 마지막 끝이 24시간 넘음 = 0', 'PASS U103 gate 파일 지금 있음 = 경고 1', 'PASS 원장 U103 batchDetailRegenLoop active + 감지기 함수 있음'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-17 04:41~04:43. node --check orch-usercheck.js, test/t_orch_usercheck.js 통과. user_checks.json JSON 읽기 'json ok'. t_orch_usercheck.js 반영 전 PASS 1266/FAIL 0 'ALL PASS' → 반영 뒤 PASS 1274/FAIL 0 'ALL PASS'. python tools/Docs/doc_style.py orch-usercheck.js --quiet: 반영 전 위반 0 → 반영 뒤 '문장 593 | 위반 0'. 전체 시험 run_all.js 는 지시대로 미실행(VMO 게이트가 묶음 끝에 실행).",
+    "obsolete": null,
+    "note": "판정 기준은 batch_history.jsonl 에서 제목이 'GATE 판정' 으로 끝나고 상세 목록을 끝낸(n≥1, left 0) 줄을 gate 파일별로 센 수가 maxRuns 2 를 넘고 마지막 끝이 winH 24시간 안인 것. gate 파일이 없으면 fail, 있으면 warn. 실제 기록 12-09 04:57~10:27 에 p12 GATE_PASS 판정 3번(20, 12, 9건)이 이 형태이고, 12-09 전 기록은 제목이 'P9 VibeCore 분리 GATE 판정' 이라 gate 로 묶음(orch-batch.js:539, 530 gateOwnerTitle). 끝난 상세 항목이 다시 진행되는 경우는 상세 목록을 끝낸 GATE 판정 실행의 횟수로 셈. batch_history 에는 항목 id 목록이 없어(left, deferred 만 있음) 항목 id 를 대조하지 않음. targets 에 든 다른 test 파일 22개는 이번 변경에 필요 없어 고치지 않음. 대기 안 10건(20261210203938_INC, 20261213022054_SELF, 20261213022103_SELF, 20261213094917_SELF, 20261213094924_SELF, 20261213094929_SELF, 20261213094935_SELF, 20261213094940_SELF, 20261213233153_SELF, 20261213234926_SELF)은 해결되지 않았거나 확인하지 못함. 감지기 9개(crashNeedUser, injectedPromptShown, needUserRepeat, nextPromptEcho, pendingWaitShown, selfcheckTooOften, batchItemLong, aiReplyLanguage, routineOptionCoverage)는 orch-usercheck.js 에서 검색되지 않음. U3 판정 기준 변경(20261210203938_INC)은 해결 여부 미확인. 그래서 also_resolved 에 적지 않음.",
+    "followups": []
+  },
+  "snap": "prop_20261212093025_SELF",
+  "earlyClosed": "2026-12-17T04:45:03+09:00",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

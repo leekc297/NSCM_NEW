@@ -3,14 +3,14 @@
   "at": "2026-12-12T22:14:08+09:00",
   "ms": 1797081248432,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "t_orch_usercheck.js un 표본이 console.jsonl 캐시 때문에 가끔 실패함",
   "title": "t_orch_usercheck.js U62 표본이 console.jsonl 캐시 때문에 가끔 실패함",
   "evidence": "2026-12-12 22:06 이전 실행에서 'FAIL U62 graceSec 10 지정 = 멈춤 끝 10초 뒤 기록도 실패' 1건, 뒤이은 6회는 FAIL 0. orch-usercheck.js:1748 캐시는 파일 크기와 수정 시각이 같으면 다시 읽지 않음. t_orch_usercheck.js:1573, 1575 는 크기가 같은 내용을 같은 파일에 잇달아 씀. 수정 시각이 같아 앞 내용을 쓴 것이 원인인지는 재현하지 못해 미확인",
   "targets": [
     "tools/VibeManager/test/t_orch_usercheck.js"
   ],
-  "before_after": "전: con() 이 같은 크기의 console.jsonl 을 잇달아 쓰고 수정 시각을 정하지 않음. 후: con() 이 쓸 때마다 fs.utimesSync 로 수정 시각을 1초씩 다르게 정함",
+  "before_after": "전: con() 이 같은 크기의 console.jsonl 을 잇달아 쓰고 수정 시각을 정하지 않음. 후: con() 이 쓸 때마다 fs.utimesSync 로 수정 시각을 1초씩 다르게 정함\n[합친 안 20261213072011_INC] t_orch_usercheck.js U62 표본이 쓸 때마다 console.jsonl 수정 시각을 다르게 정해 간헐 실패를 없앰(20261212221408_SELF 와 같음, 원인 재현 완료): 전: con() 이 W() 로 쓰기만 함. 후: con() 이 쓴 뒤 호출 순번마다 1초씩 커지는 값으로 fs.utimesSync(path.join(root, conRel), s, s) 를 부름. 시작 값은 현재 시각 60초 전이라 감지기의 24시간 조건(orch-usercheck.js:1748) 안에 있음. 시험 항목 수와 기대값은 그대로 둠 / 검증: node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 를 20회 실행해 U62 FAIL 수를 셈. 지금 값: 원본 1회 실행 FAIL 0, 두 쓰기의 수정 시각을 같게 한 사본 2회 중 2회 FAIL 1. 기대값: 20회 FAIL 0. 같은 방식으로 고친 사본은 3회 FAIL 0(PASS 787)\n[합친 안 20261213225320_SELF] t_orch_usercheck.js 에서 사라진 U59 batchPrematureDone 시험 표본 되살리기: U59 시험 블록 없음 → 사본 1101~1118행 블록과 원장 확인 목록의 U59 항목을 다시 넣음. 파일 전체를 사본으로 되돌리지 않음 / 검증: node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS, 출력에 U59 PASS 줄 있음. 지금 값: ALL PASS, 시험 파일의 U59 문구 0줄",
   "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 를 20회 실행해 U62 FAIL 수를 셈. 지금 값: 8회 실행 중 이번 변경 코드와 이전 코드를 합쳐 기록된 7회에서 FAIL 1건. 기대값: 20회 FAIL 0건. con() 의 수정 시각을 같은 값으로 고정하면 실패가 재현되는지 먼저 확인",
   "rollback": "t_orch_usercheck.js 를 반영 백업으로 되돌림",
   "impact": "fix",
@@ -18,10 +18,106 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16 21:10:17",
+      "by": "VMO",
+      "what": "같은 시험 파일 t_orch_usercheck.js 을 고치는 대기 안 2건을 합침: 20261213072011_INC, 20261213225320_SELF"
+    },
+    {
+      "at": "2026-12-16T21:10:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T21:13:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 342/342개 파일 통과(PASS 10163, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과 · 백업 태그 20261216_self2110"
+    },
+    {
+      "at": "2026-12-16T21:13:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T21:23:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 342/342개 파일 통과(PASS 10175, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T21:23:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-16 21:1x~21:2x. node --check t_orch_usercheck.js 결과 SYNTAX_OK. 반영 전 1회: U62 FAIL 0, U59 PASS 줄 0, ALL PASS. 수정 시각 고정 사본 3회: U62 FAIL 3. 반영 뒤 20회: U62 FAIL 0, 전체 FAIL 줄 0, U59 PASS 줄 260(1회 13줄), 매 회 ALL PASS. 반영 전 → 반영 뒤: U59 PASS 줄 0 → 13(1회), U62 FAIL 0/1회 → 0/20회 · 변경 2개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-16T21-13-27_claude_orch.log",
+      "sec": 454,
+      "costUsd": 0.9488724,
+      "files": [
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261211080113_INC",
   "kind": "detector",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797423025141,
+  "autoFp": "4d7f021ef5",
+  "applyStartMs": 1797423207165,
+  "aiEndMs": 1797423661707,
+  "verifyJudge": {
+    "at": "2026-12-16T21:21:07+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 342/342개 파일 통과(PASS 10175, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261216_self2110",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797423836109,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%/uc_loop.js C:/Projects/NSCM 20 plain 으로 t_orch_usercheck.js 를 20회 실행. 출력 {runs:20, u62Fail:0, failLines:0, u59PassLines:260, last: ALL PASS, sec:195}"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 값. 반영 전 1회 실행에서 u62Fail 0, failLines 0, u59PassLines 0, ALL PASS(10초). 이번에 잰 값은 1회분이고 기록된 '7회 중 FAIL 1'은 다시 재지 않음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 뒤 20회 실행에서 U62 FAIL 0건. 기대값 20회 FAIL 0건과 맞음"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "conMt += S 를 뺀 사본(_tmp_samemt_usercheck.js, 실행 뒤 지움)을 3회 실행. 3회 모두 'FAIL U62 graceSec 10 지정 = 멈춤 끝 10초 뒤 기록도 실패'로 재현됨"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-16 21:1x~21:2x. node --check t_orch_usercheck.js 결과 SYNTAX_OK. 반영 전 1회: U62 FAIL 0, U59 PASS 줄 0, ALL PASS. 수정 시각 고정 사본 3회: U62 FAIL 3. 반영 뒤 20회: U62 FAIL 0, 전체 FAIL 줄 0, U59 PASS 줄 260(1회 13줄), 매 회 ALL PASS. 반영 전 → 반영 뒤: U59 PASS 줄 0 → 13(1회), U62 FAIL 0/1회 → 0/20회",
+    "obsolete": null,
+    "note": "U62 con() 수정 시각 보정(20261212221408_SELF, 20261213072011_INC 본문)은 대상 파일 2028행(반영 전)에 이미 들어 있어 고치지 않음. 이번 반영 = 합친 안 20261213225320_SELF 의 U59 batchPrematureDone 시험 블록(백업 bak_prerestore_20261213_215927 1101~1118행)과 원장 확인 목록 U59 항목 복원. 블록이 쓰는 od, hsF, rq, bf, v, locT 는 현재 파일 977행 블록 안에 그대로 있음. followups 없음"
+  },
+  "snap": "prop_20261212221408_SELF"
 }

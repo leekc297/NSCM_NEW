@@ -50,6 +50,9 @@ try {
   chk('orchestra 줄 단추 3개 + 일괄 3개 + 단추는 사건 탭으로 옮기지 않음', /needBtn\('confirm','data-na'/.test(oc) && /needBtn\('remove','data-nall'/.test(oc) && /closest\('button'\)\) return; show\('inc'\)/.test(oc) && /type:'orch:needAct'/.test(oc));
   chk('줄마다 단추 오른쪽 끝(2026-12-10 사용자 지시)', /#bNeed \.nr\{display:grid;grid-template-columns:minmax\(0,1fr\) auto/.test(oc) && /#bNeed \.nr>\.nb\{grid-column:2;grid-row:1 \/ span 2/.test(oc));
   chk('이름 = 확인 필요(2026-12-10 사용자 지시)', /\(KO\?'확인 필요 ':'Needs you '\)/.test(oc) && !/'사람 확인 필요 '/.test(oc));
+  // 20261216201341_SELF: 일괄 단추 4종이 보내는 메시지를 workbench 가 받음
+  chk('일괄 단추 메시지 받는 곳 = workbench orch:needAct, orch:longSnooze, orch:propApprove, orch:propReject', ["case 'orch:needAct'", "case 'orch:longSnooze'", "case 'orch:propApprove'", "case 'orch:propReject'"].every(s => wb.includes(s)));
+  chk('일괄 단추 4종 = orchestra data-jall(needAct), data-lall(longAct snooze), data-pball(propApprove, propReject), data-ph(보류)', /\[data-jall\]'\)\.forEach\(function\(btn\)\{ btn\.onclick=function\(\)\{[^\n]*needAct\(nIds,btn\.dataset\.act\)/.test(oc) && /\[data-lall\]'\)[^\n]*longAct\(r,'snooze'\)/.test(oc) && /\[data-pball\]'\)[^\n]*'orch:propApprove':'orch:propReject'/.test(oc) && /\[data-ph\]'\)[^\n]*hold\(\[b\.dataset\.ph\]\)/.test(oc));
   chk('ORBIT 팝업 키에 보류 횟수(다시 알림 때 다시 뜸)', /'N:'\+x\.id\+\(x\.snoozeN\?/.test(oc));
 } finally { ev.emit = emit0; try { fs.rmSync(root, { recursive: true, force: true }); } catch { } }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

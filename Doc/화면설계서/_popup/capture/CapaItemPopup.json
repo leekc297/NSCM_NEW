@@ -1,0 +1,32 @@
+{
+ "name": "CapaItemPopup",
+ "screen": "SCP0104",
+ "trigger": "조회조건 Material 찾기 버튼",
+ "components": [
+  "CapaItemPopup"
+ ],
+ "title": "Item by DivisionPopup",
+ "labels": [
+  "Div",
+  "Item",
+  "​"
+ ],
+ "buttons": [
+  "Search",
+  "Close",
+  "OK"
+ ],
+ "grids": [
+  [
+   "No",
+   "Div",
+   "Operation Group",
+   "Operation",
+   "Item Id",
+   "Item Name",
+   "Nickname"
+  ]
+ ],
+ "text": "Item by DivisionPopupDiv​Item​Search총3,214건 NoDivOperation GroupOperationItem IdItem NameNickname181EE2000E3000E4000APCCS0223A595490 P A595490C2281EE2000E3000E4000APCCS006903449A9 P 03449109L1(X621)381EE2000E3000APCCA3504AACEN4128I-A1T009 1275 I P Non Taping AE128A-T009481EE2000E3000E4000APCCA3540AA",
+ "at": "2026-12-17T02:06:58.749Z"
+}

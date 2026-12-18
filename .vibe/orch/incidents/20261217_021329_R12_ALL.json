@@ -1,0 +1,117 @@
+{
+  "id": "20261217_021329_R12_ALL",
+  "at": "2026-12-17T02:13:29+09:00",
+  "ms": 1797441209243,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U101 VM 시험 t_job_runner.js 전체 실행에서만 실패 1번",
+  "screen": "",
+  "sig": "R12|S13|U101|t_job_runner.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "최근 24시간 · 2026-12-17 01:32 자가진단 'FAIL R589 상한 넘은 화면 = 보류(실패 아님), 다음 화면 계속 진행 TST0081:hold TST0082:hold {\"kind\":\"hold\",\"sec\":1,\"total\"' · 단독 실행은 통과 · 기준 1번",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U101|t_job_runner.js",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T02:16:51+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T02:18:39+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: t_job_runner.js:191 이 보류 상한을 0.01분(0.6초)으로 두고, 지연 없는 TST0082 가 0.6초 안에 끝난다고 가정함. job-runner.js:287-288 은 화면 실행 시작(t0)부터 시간을 재므로 doc.js 프로세스 기동 시간이 기준에 들어감. run_all.js 동시 실행(VM_TEST_PAR 기본 4) 부하에서 TST0082 도 보류가 되어 실패함(flaky_tests.jsonl:25 TST0082:hold). 단독 실행은 통과함(02:17:58 TST0082:done, ALL PASS). · 감지기 판정 맞음(detectorVerdict real) · 문장 검사 보고 파일 1개: Doc/_doc_style/orch-usercheck.js.style.csv · 같이 도는 반영이 바꾼 파일 2개: tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js · 개선안 등록 20261217021839_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T02-16-59_inc20261217021329R12ALL_claude_orch.log",
+      "sec": 95,
+      "turns": 13,
+      "costUsd": 0.7138178,
+      "files": []
+    },
+    {
+      "at": "2026-12-18T04:48:30+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 1590분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(VMO)에게 다시 넘김(1번째). need-user 계약(개선안 20261217021839_INC applied), 다음 행동 '개선안 결과 확인 뒤 사건 닫기'"
+    },
+    {
+      "at": "2026-12-18T05:58:35+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 70분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(VMO)에게 다시 넘김(2번째). need-user 계약(개선안 20261217021839_INC applied), 다음 행동 '개선안 결과 확인 뒤 사건 닫기'"
+    },
+    {
+      "at": "2026-12-18T06:01:22+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 0분(시한 60분). 담당(자가진단 진단)에게 넘김. 진단 결과 개선안 2건 등록"
+    },
+    {
+      "at": "2026-12-18T07:24:19+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 83분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(3번째)"
+    },
+    {
+      "at": "2026-12-18T07:24:28+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-18T07:29:09+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 완료 · 원인 engine: t_job_runner.js 의 R589 블록이 보류 기준을 0.01분(0.6초)으로 둬서, 지연이 없는 TST0082 도 동시 실행 부하에서 보류로 판정됐음(flaky_tests.jsonl:25, 36, 38, 모두 limMin 0.01). 개선안 20261217021839_INC 반영으로 기준이 0.05분이 되고 느린 화면은 slow2.txt 로 5초 지연함(t_job_runner.js:17, 195, 196, 200) · 감지기 판정 맞음(detectorVerdict real)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-18T07-24-48_claude_orch.log",
+      "sec": 257,
+      "turns": 14,
+      "costUsd": 0.6379282,
+      "files": []
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "t_job_runner.js 의 R589 블록이 보류 기준을 0.01분(0.6초)으로 둬서, 지연이 없는 TST0082 도 동시 실행 부하에서 보류로 판정됐음(flaky_tests.jsonl:25, 36, 38, 모두 limMin 0.01). 개선안 20261217021839_INC 반영으로 기준이 0.05분이 되고 느린 화면은 slow2.txt 로 5초 지연함(t_job_runner.js:17, 195, 196, 200)",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "t_job_runner.js 반영 줄, CHANGELOG.md:74, flaky_tests.jsonl 의 t_job_runner 행 3건 시각 조회",
+        "result": "반영 확인. 실패 3건 모두 반영 전(12-17, limMin 0.01). 반영 뒤 새 실패 0건"
+      },
+      {
+        "grade": "A",
+        "what": "node tools/VibeManager/test/t_job_runner.js 단독 실행(2026-12-18 07:25)",
+        "result": "R589 8개 PASS, ALL PASS, TST0081:hold TST0082:done"
+      },
+      {
+        "grade": "A",
+        "what": "node tools/VibeManager/test/run_all.js 전체 실행(동시 8개, 2026-12-18 07:26~07:29)",
+        "result": "t_job_runner.js OK PASS 72. 전체 352/352, FAIL 0, 재실행 0, 동시 실행 실패 뒤 단독 통과 0"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-18 07:25 t_job_runner.js 단독 실행 ALL PASS. 07:29 run_all.js 출력 'ALL OK 파일 352/352 PASS 10965 FAIL 0 재실행 0 동시 8 동시실패 단독통과 0 165.7s'. flaky_tests.jsonl 에 반영 뒤 t_job_runner 행 0건",
+    "status": "resolved",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "level": "L2",
+    "levelWhy": "시험 1개의 시간 기준 결함 1건. 반영 뒤 같은 서명 재발 0건(flaky_tests.jsonl 반영 뒤 행 0, 동시 8개 전체 실행 통과)",
+    "proposal": null,
+    "followups": []
+  },
+  "handler": {
+    "by": "selfdiag",
+    "ref": "20261218060121_SELF",
+    "at": "2026-12-18T06:01:21+09:00"
+  },
+  "progressAt": "2026-12-18T05:58:30+09:00"
+}

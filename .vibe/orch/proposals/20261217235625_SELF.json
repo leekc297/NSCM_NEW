@@ -1,0 +1,163 @@
+{
+  "id": "20261217235625_SELF",
+  "at": "2026-12-17T23:56:25+09:00",
+  "ms": 1797519385504,
+  "source": "self",
+  "status": "applied",
+  "sig": "non legacy 프로젝트 tobedir 기본값 nscm fe 정리 사람 결정 n 반영",
+  "title": "non-legacy 프로젝트 tobeDir 기본값 'nscm-fe' 정리(사람 결정 1 반영)",
+  "evidence": "tools/VibeManager/vibe-ctx.js:253 tobeDir: abs(val('tobeDir', 'fe', 'nscm-fe')). non-legacy 에서 paths.fe 가 없으면 NSCM 폴더 이름이 기본값이 됨. 이번 안 before_after 는 '사람 결정 1 결과를 따름'이라고만 적었고 결정 내용은 찾지 못함",
+  "targets": [
+    "tools/VibeManager/vibe-ctx.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_project_create.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_skills.js",
+    "tools/VibeManager/test/t_spec_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "전: non-legacy paths.fe 없음 = <root>/nscm-fe. 후: 결정 1 결과(예: 빈 값, beDir 와 같은 식). legacy 값은 같음",
+  "verify": "node tools/VibeManager/test/t_vibe_ctx.js: 지금 ALL PASS 74. 기대 = non-legacy paths.fe 없음 사례 시험 추가 뒤 FAIL 0. 반영 전 미측정",
+  "rollback": "vibe-ctx.js 해당 줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T08:03:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:04:14+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 352/352개 파일 통과(PASS 10967, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:47:29), 정의 정합 통과 · 백업 태그 20261218_self0804"
+    },
+    {
+      "at": "2026-12-18T08:04:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 08:07:07",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T08:09:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 12개 파일 통과, 시험 9개 통과(117.2초), 문장 규칙 위반 0 · 131.1초(검사별 ms 구문 13853, 시험 117226, 문장 규칙 2686, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vibe-ctx.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-18 08:09:20",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218080920_SELF"
+    },
+    {
+      "at": "2026-12-18T08:09:20+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-18 08:05:39 node --check vibe-ctx.js = CHECK_OK. t_vibe_ctx.js ALL PASS 74 → ALL PASS 75(V4 추가, FAIL 0). doc_style.py vibe-ctx.js = '문장 11 | 위반 0'(반영 전 0). 08:05:57 run_all.js --only 11개 = 'ALL OK  파일 11/11  PASS 648  FAIL 0  재실행 0' · 변경 4개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T08-04-51_20261217235625SELF_claude_orch.log",
+      "sec": 89,
+      "costUsd": 0.7090298,
+      "files": [
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/VibeManager/vibe-ctx.js"
+      ]
+    },
+    {
+      "at": "2026-12-18T08:14:38+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-18T08:13:32+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261217230651_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_project_create.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_skills.js",
+    "tools/VibeManager/test/t_spec_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797548584043,
+  "autoFp": "de8831f593",
+  "applyStartMs": 1797548691591,
+  "aiEndMs": 1797548781152,
+  "verifyJudge": {
+    "at": "2026-12-18T08:07:07+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 12개 파일 통과, 시험 9개 통과(117.2초), 문장 규칙 위반 0 · 131.1초(검사별 ms 구문 13853, 시험 117226, 문장 규칙 2686, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0804",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vibe-ctx.js"
+  ],
+  "appliedMs": 1797548958969,
+  "synced": [
+    "vibe-ctx.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_vibe_ctx.js: 반영 전 ALL PASS 74 → 반영 뒤 ALL PASS 75, 'PASS V4 tobeDir legacy=C:\\Projects\\NSCM\\nscm-fe paths.fe=...\\v4_other\\web paths.fe 없음='''"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vibe-ctx.js",
+      "tools/VibeManager/test/t_vibe_ctx.js"
+    ],
+    "verify_result": "2026-12-18 08:05:39 node --check vibe-ctx.js = CHECK_OK. t_vibe_ctx.js ALL PASS 74 → ALL PASS 75(V4 추가, FAIL 0). doc_style.py vibe-ctx.js = '문장 11 | 위반 0'(반영 전 0). 08:05:57 run_all.js --only 11개 = 'ALL OK  파일 11/11  PASS 648  FAIL 0  재실행 0'",
+    "obsolete": null,
+    "note": "사람 결정 1 원문은 찾지 못함. 결정 목록 파일은 같은 묶음의 다른 안이 고치는 중이라 읽지 않음. 사용자 상시 지시(2026-12-03)에 따라 before_after 예시 'beDir 와 같은 식'(paths.fe 없음 = 빈 값)을 권장안으로 반영함. 빈 값을 받는 곳 orch-watch.js:60, flow-panel.js:86, extension.js:26 은 빈 값 처리 확인함. 되돌리기 = vibe-ctx.js 253줄 원복",
+    "followups": [
+      {
+        "title": "Python 해석기 vibe_ctx.py 의 non-legacy tobeDir 기본값을 JS 와 같게(paths.fe 없음 = 빈 값)",
+        "evidence": "tools/Harness/vibe_ctx.py:523 'tobeDir': absp(val('tobeDir', 'fe', 'nscm-fe')). JS vibe-ctx.js:253 은 이번 반영으로 non-legacy paths.fe 없음 = 빈 값",
+        "targets": [
+          "tools/Harness/vibe_ctx.py"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: non-legacy paths.fe 없음 = <root>/nscm-fe. 후: 빈 값. legacy 는 nscm-fe 그대로",
+        "verify": "python -c 로 paths.fe 없는 tools-outside project.json 임시 폴더를 resolve 해 tobeDir 확인. 반영 전 미측정. 기대 = 빈 값",
+        "rollback": "vibe_ctx.py 523줄 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261217235625_SELF",
+  "earlyClosed": "2026-12-18T08:09:19+09:00",
+  "effectiveMs": 1797549212341,
+  "effectiveAt": "2026-12-18T08:13:32+09:00"
+}

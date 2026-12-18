@@ -1,0 +1,113 @@
+{
+  "id": "20261217_042759_R12_ALL_2",
+  "at": "2026-12-17T04:27:59+09:00",
+  "ms": 1797449279788,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U93 AI 답변 1건이 영문 2026-12-16 17:08",
+  "screen": "",
+  "sig": "R12|S13|U93|_공통|20261216_164639_claude",
+  "count": 1,
+  "repeat": null,
+  "detail": "_공통\\20261216_164639_claude console.jsonl, 답변 2건 중 1건, 마지막 'Now the analysis md (append to the earlier cloud-reply analy' 한글 0자, 영문 78자. 기준 한글 30% 미만",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U93|_공통|20261216_164639_claude",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T04:40:04+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T04:41:59+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: orch-selfcheck.js:1361~1376 syncIncidents 는 열린 사건(raised.json)과 사용자가 닫은 사건(1348 userGone)만 거르고, VMO 에이전트가 resolved 로 닫은 같은 key 항목은 1376 에서 새 사건으로 다시 올림. U93 answerLangKo(orch-usercheck.js:2127)는 24시간 창이라 2026-12-16 17:08 영문 답변이 12-17 17:08 까지 매 점검 다시 걸리고, 항목에 lastMs 없이 ms 만 있어(2132, selfcheck 1028 은 · 감지기 판정 맞음(detectorVerdict real) · 같은 개선안이 이미 있음 20261217043958_INC(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T04-40-21_inc20261217042759R12ALL2_claude_orch.log",
+      "sec": 83,
+      "turns": 14,
+      "costUsd": 0.8091467999999999,
+      "files": []
+    },
+    {
+      "at": "2026-12-17T17:53:51+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261217043958_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217043958_INC",
+    "at": "2026-12-17T04:41:59+09:00"
+  },
+  "progressAt": "2026-12-17T04:41:59+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "orch-selfcheck.js:1361~1376 syncIncidents 는 열린 사건(raised.json)과 사용자가 닫은 사건(1348 userGone)만 거르고, VMO 에이전트가 resolved 로 닫은 같은 key 항목은 1376 에서 새 사건으로 다시 올림. U93 answerLangKo(orch-usercheck.js:2127)는 24시간 창이라 2026-12-16 17:08 영문 답변이 12-17 17:08 까지 매 점검 다시 걸리고, 항목에 lastMs 없이 ms 만 있어(2132, selfcheck 1028 은 lastMs 만 넘김) 표본 시각 비교도 안 됨. 이번 사건 detail 이 03:26 resolved 된 20261216_234916_R12_ALL_3 과 같음",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "이번 사건과 같은 서명 과거 사건의 detail, evidence, 조치 기록 대조",
+        "result": "detail 같음, 과거 사건 2026-12-17 03:26:30 에이전트 resolved, evidence.lastMs 없음"
+      },
+      {
+        "grade": "A",
+        "what": "incidents 2026121*_R12_*.json 중 S13 사건이 resolved 뒤 같은 detail 로 다시 올라온 사례 집계",
+        "result": "2건(U93 20261216_155114_claude, 20261216_164639_claude, 둘 다 2026-12-17 04:27:59)"
+      },
+      {
+        "grade": "A",
+        "what": "console.jsonl 140행 원문 대조",
+        "result": "t=1797408523059 assistant 'Now the analysis md (append to the earlier cloud-reply analysis) and the corporate apply record.' 영문"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 중복 확인",
+        "result": "363행 20261217043958_INC(pending, L2, targets orch-selfcheck.js, orch-usercheck.js, t_orch_usercheck.js) 원인, 대상 같음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 이번 조치에서 파일을 고치지 않음. 2026-12-17 04:4x 조회: grep 1797408523059 console.jsonl → 140행 영문 답변 확인",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "dupOf": "20261217043958_INC",
+    "proposal": {
+      "title": "VMO 가 해결한 자가진단 사건과 key 가 같은 항목은 새 표본이 있을 때만 다시 올림(U93 표본 시각 lastMs 추가)",
+      "evidence": "orch-selfcheck.js:1348 userGone(사용자 closed 만), 1376 raise. orch-usercheck.js:2132 U93 항목 ms 만 있음. 사건 20261216_234916_R12_ALL_3(resolved 03:26) → 20261217_042759_R12_ALL_2(04:27:59) detail 같음",
+      "targets": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "20261217043958_INC 와 같음",
+      "verify": "20261217043958_INC 와 같음",
+      "rollback": "20261217043958_INC 와 같음",
+      "dupOf": "20261217043958_INC",
+      "level": "L2",
+      "levelWhy": "같은 원인 사례 2건이 같은 실행(2026-12-17 04:27:59 자가진단 1회)에서 나옴. 반영 뒤 재발 이력 없음. 사용자가 닫은 사건 경로는 20261211184040_INC 로 고쳤고 이번은 VMO 해결 경로임",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U93"
+        ],
+        "funcs": [
+          "orch-selfcheck.js:userGone",
+          "orch-usercheck.js:answerLangKo"
+        ],
+        "events": []
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261217043958_INC",
+  "gone": true
+}

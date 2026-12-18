@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-17T10:32:52+09:00",
+  "end": "2026-12-17T10:45:52+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "SCP BATCHJOB  속도개선 \nPR_SCP_ANL_CREATE_DATA 실행시간 61분 소요됩니다. 클라우드에서 로그 읽어서 실제 어디에서 시간많이 소요되었는지 점검하는 쿼리 생성해주세요.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-17T10-32-52_claude_wb3.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

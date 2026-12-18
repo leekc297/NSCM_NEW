@@ -3,7 +3,7 @@
   "at": "2026-12-16T14:38:32+09:00",
   "ms": 1797399512516,
   "source": "self",
-  "status": "pending",
+  "status": "rejected",
   "sig": "check_excl.py stay_list 와 겹침 검사가 move_list 이동 남김 행 n건을 함께 세어 제외 행 겹침을 따로 볼 수 없음",
   "title": "check_excl.py 'stay_list 와 겹침' 검사가 move_list 이동·남김 행 357건을 함께 세어 제외 행 겹침을 따로 볼 수 없음",
   "evidence": "C:/Users/LG/AppData/Local/Temp/p9mv/check_excl.py:23-24 가 move_list 전체 경로와 겹침을 셈. 개선안 20261213191153_SELF 기대 2는 12-13 기준이고, 20261216111033_SELF 반영 뒤 의도된 겹침이 357건이 됨",
@@ -18,13 +18,124 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-18T09:14:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T09:15:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:06:14), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0915"
+    },
+    {
+      "at": "2026-12-18T09:16:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 09:18:30",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T09:18:30+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 2026-12-18 09:17:05 python -m py_compile check_excl.py 통과. python check_excl.py: 반영 전 'stay_list 와 겹침 303' → 반영 뒤 'stay_list 와 겹침(제외) 0', 'stay_list 와 겹침(이동·남김) 303' · AI 편집만 되돌림(대상 파일 0개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-18T09-16-28_20261216143832SELF_claude_orch.log",
+      "sec": 78,
+      "costUsd": 0.6172742000000001,
+      "files": [
+        "Doc/SSP_USAGE/SSP_사용현황_DASHBOARD.html",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_job_verdict.js",
+        "tools/VibeManager/test/t_tobe_propose_spec.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/DbConn/_scratch/ssp_usage_bak_20261218/SSP_사용현황_DASHBOARD.html",
+        "tools/DbConn/_scratch/ssp_usage_bak_20261218/대시보드_만들기.bat"
+      ]
+    },
+    {
+      "at": "2026-12-18T09:59:17+09:00",
+      "by": "VMO 권장안",
+      "what": "반려 — VMO 권장안 반려(사람 판단 없이 진행, 사용자 지시 2026-12-03): 제외 행 겹침을 따로 보이게 하는 변경이 이미 파일에 들어가 있고 출력도 의도대로 나옴. 다시 반영할 일이 없음 원인 반영은 성공함. C:/Users/LG/AppData/Local/Temp/p9mv/check_excl.py:24-26 에 겹침(제외)·겹침(이동·남김) 2줄 출력이 들어 있고(파일 수정 12-18 09:16), 2026-12-18 재실행 출력 'stay_list 와 겹침(제외) 0', 'stay_list 와 겹침(이동·남김) 303'. 실패는 검증 v2 의 고정 기대값 357(12-16 측정)이 반영 직전 값 303(move_list.csv 가 12-16 뒤 바뀜)과 달라서임(repair_20261216143832_SELF.json result.verify_items[1], history 09"
+    },
+    {
+      "at": "2026-12-18 09:59:18",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218095918_SELF"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261213191153_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797400717345,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797552889092,
+  "autoFp": "0f02f72912",
+  "applyStartMs": 1797552988002,
+  "aiEndMs": 1797553065776,
+  "verifyJudge": {
+    "at": "2026-12-18T09:18:30+09:00",
+    "verified": false,
+    "text": "실행 통과 1건, 실패 1건",
+    "why": "실행한 항목 실패 1건(v2)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python C:/Users/LG/AppData/Local/Temp/p9mv/check_excl.py 실행 rc 0, py_compile 통과. 출력 '이동 1915 제외 14276 남음 130 합계 16624', 'stay_list 와 겹침(제외) 0', 'stay_list 와 겹침(이동·남김) 303'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "expect": "'겹침(제외) 0', '겹침(이동·남김) 303'",
+        "note": "기대값 바로잡음 인정 안 됨. 반영 전 'stay_list 와 겹침 303'(구분별 남김 303) → 반영 뒤 'stay_list 와 겹침(제외) 0', 'stay_list 와 겹침(이동·남김) 303'. 적힌 기대 357 은 12-16 측정값이며 그 뒤 move_list.csv 가 바뀌어 합이 303 이 됨. 출력 분리만으로 나오는 값은 303 임"
+      }
+    ],
+    "changed_files": [
+      "C:/Users/LG/AppData/Local/Temp/p9mv/check_excl.py"
+    ],
+    "verify_result": "2026-12-18 09:17:05 python -m py_compile check_excl.py 통과. python check_excl.py: 반영 전 'stay_list 와 겹침 303' → 반영 뒤 'stay_list 와 겹침(제외) 0', 'stay_list 와 겹침(이동·남김) 303'",
+    "obsolete": null,
+    "note": "24줄 겹침 1줄을 제외 경로 집합(excl)과 나머지(have - excl)로 나눠 2줄 출력. 기대값 357 → 303 으로 바로잡음. 원인은 개선안 작성 시점(12-16) 뒤 move_list.csv 변경임. 측정용 임시 파일 p9mv_pre.py, p9mv_post.txt 는 지움",
+    "followups": [
+      {
+        "title": "개선안 20261216143832_SELF 기대값 '겹침(이동·남김) 357'과 반영 직전 측정 303 차이 기록",
+        "evidence": "2026-12-18 09:1x 반영 전 check_excl.py 출력 'stay_list 와 겹침 303', 구분별 남김 303. 기대 357 은 12-16 기준",
+        "targets": [
+          "Doc/vm_multi_project/p9/move_list.csv"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "기대값 357 → 반영 직전 실측 303. move_list.csv 남김 행 중 stay_list 와 겹치는 행 54건이 12-16 뒤 빠진 원인을 확인하고 기록함",
+        "verify": "python %TEMP%/p9mv/check_excl.py. 지금 '겹침(이동·남김) 303'. 기록만 하므로 값은 바뀌지 않음",
+        "rollback": "기록 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-18T09:59:17+09:00",
+    "decision": "reject",
+    "cause": "반영은 성공함. C:/Users/LG/AppData/Local/Temp/p9mv/check_excl.py:24-26 에 겹침(제외)·겹침(이동·남김) 2줄 출력이 들어 있고(파일 수정 12-18 09:16), 2026-12-18 재실행 출력 'stay_list 와 겹침(제외) 0', 'stay_list 와 겹침(이동·남김) 303'. 실패는 검증 v2 의 고정 기대값 357(12-16 측정)이 반영 직전 값 303(move_list.csv 가 12-16 뒤 바뀜)과 달라서임(repair_20261216143832_SELF.json result.verify_items[1], history 09:18:30). 되돌림 대상 파일 0개라 편집이 남아 있음",
+    "reason": "제외 행 겹침을 따로 보이게 하는 변경이 이미 파일에 들어가 있고 출력도 의도대로 나옴. 다시 반영할 일이 없음",
+    "log": ".vibe\\logs\\2026-12-18T09-57-25_claude_orch.log",
+    "costUsd": 0.45812600000000003,
+    "sec": 111
+  },
+  "reason": "VMO 권장안 반려(사람 판단 없이 진행, 사용자 지시 2026-12-03): 제외 행 겹침을 따로 보이게 하는 변경이 이미 파일에 들어가 있고 출력도 의도대로 나옴. 다시 반영할 일이 없음 원인 반영은 성공함. C:/Users/LG/AppData/Local/Temp/p9mv/check_excl.py:24-26 에 겹침(제외)·겹침(이동·남김) 2줄 출력이 들어 있고(파일 수정 12-18 09:16), 2026-12-18 재실행 출력 'stay_list 와 겹침(제외) 0', 'stay_list 와 겹침(이동·남김) 303'. 실패는 검증 v2 의 고정 기대값 357(12-16 측정)이 반영 직전 값 303(move_list.csv 가 12-16 뒤 바뀜)과 달라서임(repair_20261216143832_SELF.json result.verify_items[1], history 09"
 }

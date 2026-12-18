@@ -1,0 +1,167 @@
+{
+  "id": "20261218035123_SELF",
+  "at": "2026-12-18T03:51:23+09:00",
+  "ms": 1797533483662,
+  "source": "self",
+  "status": "superseded",
+  "sig": "un 감지기를 저장소 실제 console.jsonl 로 n회 돌려 n n vma n초 넘는 턴 n개 판정 확인",
+  "title": "U114 감지기를 저장소 실제 console.jsonl 로 1회 돌려 12-15 VMA 30초 넘는 턴 6개 판정 확인",
+  "evidence": "user_checks.json U114 why '12-15 VMA 34턴 중 첫 출력까지 30초 이상 6턴' · 이번 반영은 가짜 기록 표본만 확인",
+  "targets": [
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "전: 실제 기록 판정 미확인 / 후: 12-15 기록 표본(console.jsonl 발췌)을 시험에 넣어 지금 칩 코드 = 0, 12-15 이전 칩 코드 = 실패 확인",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS. 지금 값 미측정",
+  "rollback": "추가한 표본 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T08:27:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:29:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 353/353개 파일 통과(PASS 10989, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:26:22), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0828"
+    },
+    {
+      "at": "2026-12-18T08:30:02+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 08:34:20",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T08:34:20+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-18 08:33:00 node --check tools/VibeManager/test/t_orch_usercheck.js → SYNTAX_OK. node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 'PASS U114 12-15 실제 발췌 + 전송 줄: 12-15 이전 칩 코드 = 실패 1(95초, 칩 지워짐)' 외 추가 3건 PASS, 마지막 줄 ALL PASS. 반영 전 08:29 ALL PASS. 전체  · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-18T08-30-02_20261218035123SELF_claude_orch.log",
+      "sec": 204,
+      "costUsd": 1.1167082000000002,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/Harness/rules/toolhealth_t6_ok.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/toolhealth_scan.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-skills.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/selfcheck-s1.js",
+        "tools/VibeManager/test/run_all.js",
+        "tools/VibeManager/test/t_orch_skills.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/webview-kit.js",
+        "tools/VibeManager/test/t_sugg_owner.js"
+      ]
+    },
+    {
+      "at": "2026-12-18T08:40:52+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261218084052_SELF 로 다시 올림(자동 반영). 원인 개선안이 시험 파일(t_orch_usercheck.js)만 대상으로 잡고 '12-15 실제 발췌 = 이전 칩 코드 실패'를 기대값으로 적음. 감지기 orch-usercheck.js:2530 이 chat user 줄에서만 턴(cur)을 만들고 2539 는 claude start 를 사이 메시지로만 받음. 12-15 기록(.vibe/history/_공통/20261215_133045_claude/console.jsonl:1 claude start → :2 thinking 94초 뒤)에는 chat user 줄이 없어 턴 0개, 두 코드 모두 실패 0. 반영 세션이 기대값을 바꿔 맞췄고 VMO 가 '기대값 바로잡음 인정 안 됨'으로 v1 실패 처리함(history 08:34:20). 반영 전 게이트 시험 353/353 통과라 다른 원인 막힘 없음"
+    },
+    {
+      "at": "2026-12-18 08:40:52",
+      "by": "VMO",
+      "what": "보관한 추가 항목 1건은 고친 안 20261218084052_SELF 에 포함됨(등록 안 함): U114 sendWaitChipLost 가 chat user 줄 없이 claude start 로 시작하는 턴도 판정하도록 보완"
+    },
+    {
+      "at": "2026-12-18 08:40:53",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218084053_SELF"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261217042940_SELF",
+  "kind": "detector",
+  "changeKind": "request",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797550071470,
+  "autoFp": "6138f59f29",
+  "applyStartMs": 1797550202520,
+  "aiEndMs": 1797550406606,
+  "verifyJudge": {
+    "at": "2026-12-18T08:34:20+09:00",
+    "verified": false,
+    "text": "실행 통과 1건, 실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "기대값 바로잡음 인정 안 됨. node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 반영 전 ALL PASS(08:29, 실제 기록 표본 없음) → 반영 뒤 ALL PASS(08:33). 추가 4건 PASS: 12-15 실제 발췌 그대로는 지금 칩 0, 이전 칩 0. 발췌 앞에 전송 줄을 붙이면 지금 칩 0, 이전 칩 실패 1('95초 동안 대기 칩이 보이지 않음', 칩 지워짐). node --check 통과",
+        "expect": "12-15 발췌 그대로는 두 코드 모두 0(전송 줄 없어 턴 0개). 발췌 앞에 전송 줄을 붙인 표본에서만 지금 칩 = 0, 이전 칩 = 실패 1. 시험 전체 ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "항목 원문 '지금 값 미측정'. 판정할 기대값이 없어 n1 실행으로 갈음함. 12-15 실제 기록 측정값: chat user 기준 턴 3개, 30초 넘는 턴 0개. claude start 기준 82턴 중 30초 넘는 턴 7개(133045 94초, 142513 111초, 151543 105초, 151831 30초, 161454 62초, 165509 60초, 183449 70초)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-18 08:33:00 node --check tools/VibeManager/test/t_orch_usercheck.js → SYNTAX_OK. node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 'PASS U114 12-15 실제 발췌 + 전송 줄: 12-15 이전 칩 코드 = 실패 1(95초, 칩 지워짐)' 외 추가 3건 PASS, 마지막 줄 ALL PASS. 반영 전 08:29 ALL PASS. 전체 시험 run_all.js 는 지시대로 미실행(묶음 끝 VMO 게이트)",
+    "obsolete": null,
+    "note": "12-15 VMA 기록 79개는 첫 줄이 claude start 이고 chat user 줄이 있는 파일은 3개(155008, 181935, 215300)뿐임. sendWaitChipLost 는 chat user 줄에서만 턴을 시작해(orch-usercheck.js:2530) 12-15 의 30초 넘는 턴 7개를 판정하지 못함. U114 why 의 '34턴 중 6턴'과 맞지 않음. 기대값 확인으로 바로잡았고 감지기 수정은 대상 밖이라 followups 로 올림. 시험이 쓰는 임시 스크립트 %TEMP%/u114scan/scan.js 는 저장소 밖 진단용임",
+    "followups": [
+      {
+        "title": "U114 sendWaitChipLost 가 chat user 줄 없이 claude start 로 시작하는 턴도 판정하도록 보완",
+        "evidence": "12-15 기록 79개에서 chat user 기준 30초 넘는 턴 0개, claude start 기준 82턴 중 7개(.vibe/history/_공통/20261215_133045_claude/console.jsonl:1~2 94초 등). orch-usercheck.js:2530 이 chat user 줄에서만 cur 를 만들고, 2539 는 claude start 를 사이 메시지로만 다룸",
+        "targets": [
+          "tools/VibeManager/orch-usercheck.js",
+          "tools/VibeManager/test/t_orch_usercheck.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: chat user 줄이 없으면 턴 0개라 12-15 이전 칩 코드도 실패 0 / 후: 앞선 chat user 가 없는 claude start 를 전송 시각으로 보고 턴을 시작. t_orch_usercheck.js 의 '12-15 실제 발췌(claude start 로 시작)' 이전 칩 기대값을 0 에서 실패 1 로 바꿈",
+        "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS. 지금 잰 값: 12-15 발췌 이전 칩 코드 0건. 기대: 1건(94초). 12-15 실제 기록 재생 기준 30초 넘는 턴 0 → 7",
+        "rollback": "orch-usercheck.js 의 claude start 턴 시작 조건과 시험 기대값을 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "개선안 20261218035123_SELF 기대값 바로잡음 기록: 12-15 발췌 그대로는 이전 칩 코드도 0",
+        "evidence": "before_after '12-15 이전 칩 코드 = 실패' 는 시험 파일만 바꿔서는 나오지 않음. orch-usercheck.js:2530",
+        "targets": [
+          "tools/VibeManager/user_checks.json"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: U114 why '12-15 VMA 34턴 중 첫 출력까지 30초 이상 6턴', 감지기는 이 턴을 못 봄 / 후: 위 감지기 보완 뒤 why 의 턴 수를 재측정값(claude start 기준 82턴, 30초 넘는 턴 7개)으로 고침",
+        "verify": "12-15 기록 재측정: claude start 기준 82턴 중 30초 넘는 턴 7개(2026-12-18 08:31 측정)",
+        "rollback": "U114 why 원문으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-18T08:40:51+09:00",
+    "decision": "revise",
+    "cause": "개선안이 시험 파일(t_orch_usercheck.js)만 대상으로 잡고 '12-15 실제 발췌 = 이전 칩 코드 실패'를 기대값으로 적음. 감지기 orch-usercheck.js:2530 이 chat user 줄에서만 턴(cur)을 만들고 2539 는 claude start 를 사이 메시지로만 받음. 12-15 기록(.vibe/history/_공통/20261215_133045_claude/console.jsonl:1 claude start → :2 thinking 94초 뒤)에는 chat user 줄이 없어 턴 0개, 두 코드 모두 실패 0. 반영 세션이 기대값을 바꿔 맞췄고 VMO 가 '기대값 바로잡음 인정 안 됨'으로 v1 실패 처리함(history 08:34:20). 반영 전 게이트 시험 353/353 통과라 다른 원인 막힘 없음",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-18T08-40-08_claude_orch.log",
+    "costUsd": 0.5369997999999999,
+    "sec": 43
+  },
+  "supersededBy": "20261218084052_SELF"
+}

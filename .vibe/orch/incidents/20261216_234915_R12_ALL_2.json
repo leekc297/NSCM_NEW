@@ -1,0 +1,112 @@
+{
+  "id": "20261216_234915_R12_ALL_2",
+  "at": "2026-12-16T23:49:15+09:00",
+  "ms": 1797432555614,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 394초(기준 300초) 20261212172630_SELF,20261213054336_SELF",
+  "screen": "",
+  "sig": "R12|S13|U49|20261212172630_SELF,20261213054336_SELF|1797410640829",
+  "count": 1,
+  "repeat": null,
+  "detail": "2026-12-16 17:44~2026-12-16 17:50 회차 3개: 2026-12-16 17:44 S1,S2 43초(VM 밖 파일 변경: tools/Docs/_tmp_scan/scan.py) · 2026-12-16 17:46 S1,S2 77초 다시 잼 1(VM 밖 파일 변경: tools/Docs/design_doc_words.json) · 2026-12-16 17:50 S1,S2,S4 211초 다시 잼 2(VM 밖 파일 변경: tools/Docs/doc_style_rules.csv, tools/Docs/make_docs.py, tools/Docs/) · 검사별 소요 기록 없음(selfcheck/result.json 이 뒤 점검으로 바뀜, 회차 기록에 검사별 소요 칸 없음) · 기록 events.jsonl selfcheck",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U49|20261212172630_SELF,20261213054336_SELF|1797410640829",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-16T23:59:15+09:00",
+      "by": "VMO",
+      "what": "PC 메모리 부족(커밋 85.1%(기준 85%), 측정 2026-12-16 23:56:24). 자동 조치 보류(사건 기록, 감시는 계속. 사건 탭 에이전트 단추로 직접 실행 가능)"
+    },
+    {
+      "at": "2026-12-17T01:05:52+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 66분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-17T01:28:33+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-17T03:19:48+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 111분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(2번째)"
+    },
+    {
+      "at": "2026-12-17T03:29:12+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T03:30:33+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: 반영 게이트가 표를 다시 만드는 시험 실행 도중 VM 밖 파일(tools/Docs/_tmp_scan/scan.py, design_doc_words.json, doc_style_rules.csv, make_docs.py)이 바뀌자 2번 멈추고 다시 잼(events.jsonl:12743 restaleNo 0, :12749 restaleNo 1 waitSec 21.2, :12754 restaleNo 2 waitSec 42.1). 실행 43+77+211=331초와 대기 63.3초를 더해 394초로 기준 300초를 넘음. 대기 개선안 202 · 감지기 판정 맞음(detectorVerdict real) · 허용 범위 밖 파일 변경 1개: tools/VibeManager/CHANGELOG.md · 같은 개선안에 연결 20261217011022_VISION(pending)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T03-29-29_inc20261216234915R12ALL2_claude_orch.log",
+      "sec": 45,
+      "turns": 8,
+      "costUsd": 0.5960258000000002,
+      "files": []
+    },
+    {
+      "at": "2026-12-17T03:30:35+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261217011022_VISION 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-17T17:53:50+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261217011022_VISION 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217011022_VISION",
+    "at": "2026-12-17T03:30:35+09:00"
+  },
+  "progressAt": "2026-12-17T03:30:35+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "반영 게이트가 표를 다시 만드는 시험 실행 도중 VM 밖 파일(tools/Docs/_tmp_scan/scan.py, design_doc_words.json, doc_style_rules.csv, make_docs.py)이 바뀌자 2번 멈추고 다시 잼(events.jsonl:12743 restaleNo 0, :12749 restaleNo 1 waitSec 21.2, :12754 restaleNo 2 waitSec 42.1). 실행 43+77+211=331초와 대기 63.3초를 더해 394초로 기준 300초를 넘음. 대기 개선안 20261217011022_VISION 이 orch-selfcheck.js:199~201, :299, :318(s2StopWhy, 실행을 멈추면 표를 버림)을 원인으로 진단해 둠",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 의 12-16 17:44~17:58 selfcheck 행 대조",
+        "result": "사건 detail 3회차와 일치, 17:57:08 다음 회차는 다시 재지 않고 157초"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 대조",
+        "result": "원인과 대상이 같은 20261217011022_VISION(pending) 확인, dupOf 로 적음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 코드를 고치지 않음. 확인 명령 grep '\"selfcheck\"' .vibe/orch/events.jsonl 2026-12-17 03:3x 실행, 출력 행 12743/12749/12754 인용",
+    "status": "proposal",
+    "dupOf": "20261217011022_VISION",
+    "detectorVerdict": "real",
+    "level": "L3",
+    "levelWhy": "같은 원인(VM 밖 파일 변경으로 다시 잼) 게이트 초과 8건, 12-16 01:13~17:50(20261217011022_VISION evidence). 이번 사건도 그 묶음의 1건",
+    "waitWhy": "대기 개선안 20261217011022_VISION 반영 기다림. 대상 orch-selfcheck.js 는 20261217032331_SELF 반영 중",
+    "next_for_user": "",
+    "proposal": null,
+    "followups": []
+  },
+  "proposal": "20261217011022_VISION",
+  "shownAt": "2026-12-17T03:30:34+09:00",
+  "shownMs": 1797445834388,
+  "autoRec": "2026-12-17T03:30:35+09:00",
+  "gone": true
+}

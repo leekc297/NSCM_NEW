@@ -14,9 +14,11 @@ import { ProgressIndicator } from '@shared/lges';
 import { SalesPriceSchemeForm } from './components/SalesPriceSchemeForm';
 import { SalesPriceSchemeGrid } from './components/SalesPriceSchemeGrid';
 import { SalesPriceSchemeModals } from './components/SalesPriceSchemeModals';
+import { useCalcPrice } from './hooks/useCalcPrice';
 import { useProjectInput } from './hooks/useProjectInput';
 import { useSalesPriceSchemeSave } from './hooks/useSalesPriceSchemeSave';
 import {
+  BTN_CALC_PRICE,
   CURRENT_VERSION,
   LBL,
   MENU_ID,
@@ -46,8 +48,9 @@ const lockDynamic = (columns: FlexGridColumnConfig[]): FlexGridColumnConfig[] =>
   }));
 
 // DMF0087 Sales Price Scheme — 82 사업부 Team · End Customer · Project · Model 별 시스템 판가(Sales Price LOC/kWh)와
-//   영업 담당이 입력한 판가 구성을 견주어 계약판가(B) · 매출판가(C)와 일치 여부를 본다(설계서 v2, 신규 화면).
+//   영업 담당이 입력한 판가 구성을 견주어 계약판가(B) · 매출판가(C)와 일치 여부를 본다(설계서 v3, 신규 화면).
 //   Version Current 만 입력 · 저장, SP_W 마감 버전은 그 버전 컷오프를 조회만 한다. 행 추가 · 삭제는 없다.
+//   시스템 판가는 조회 때 계산하지 않고 저장된 값을 보이며, 「Sales Price (LOC/kWh) Calculate」로 다시 계산한다(v3).
 export const SalesPriceScheme = ({ tabId, title }: PageProps<MENU_ID>) => {
   const { t } = useTranslation();
   const gridRef = useRef<FlexGrid<SalesPriceSchemeRow> | null>(null);
@@ -184,10 +187,18 @@ export const SalesPriceScheme = ({ tabId, title }: PageProps<MENU_ID>) => {
     tariffs,
   });
 
+  const { handleCalcPrice, calculating } = useCalcPrice({
+    editTrackerRef,
+    divisionId: applied?.divisionId ?? '',
+    onCalculated: () => void refetch(),
+  });
+
   const [openColumnSetting, setOpenColumnSetting] = useState(false);
   const [openVersion, setOpenVersion] = useState(false);
 
   const canSave = hasButton('SAVE', SHEETS.MAIN) && editable;
+  // 판가 재계산 = 버튼 권한 main / CALC_PRICE(DM ADMIN) · Div 82 · Version Current 일 때만(설계서 v3 [권한] · [레이아웃]).
+  const canCalcPrice = hasButton(BTN_CALC_PRICE, SHEETS.MAIN) && editable;
 
   const hotkeyConfig: HotkeyConfig = {
     search: hasButton('SEARCH') ? handleSearch : false,
@@ -234,6 +245,15 @@ export const SalesPriceScheme = ({ tabId, title }: PageProps<MENU_ID>) => {
                 },
               ]
             : []),
+          ...(canCalcPrice
+            ? [
+                {
+                  label: t(LBL.CALC_PRICE, '_Sales Price (LOC/kWh) Calculate'),
+                  title: t(LBL.CALC_PRICE, '_Sales Price (LOC/kWh) Calculate'),
+                  action: () => void handleCalcPrice(),
+                },
+              ]
+            : []),
           ...(hasButton('SEARCH', SHEETS.TITLE_SET)
             ? [
                 {
@@ -271,8 +291,8 @@ export const SalesPriceScheme = ({ tabId, title }: PageProps<MENU_ID>) => {
         onVersionSelected={versionNo => setSearchParams({ versionNo })}
       />
       {/* 조회 중 표시는 탭 틀(MDIContainer useIsBusy)이 띄운다 — 여기서 또 띄우면 두 개가 겹친다.
-          저장은 call-proc 직접 호출이라 react-query 키가 없어 탭 틀이 못 잡으므로 저장 중에만 띄운다. */}
-      <ProgressIndicator shape='circular' placement='parent' open={saving} />
+          저장 · 판가 재계산은 call-proc 직접 호출이라 react-query 키가 없어 탭 틀이 못 잡으므로 그동안만 띄운다. */}
+      <ProgressIndicator shape='circular' placement='parent' open={saving || calculating} />
     </>
   );
 };

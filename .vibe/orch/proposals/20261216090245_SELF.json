@@ -3,7 +3,7 @@
   "at": "2026-12-16T09:02:45+09:00",
   "ms": 1797379365746,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "vibemanager.diff 를 현재 소스에 맞게 다시 만들기",
   "title": "vibemanager.diff 를 현재 소스에 맞게 다시 만들기",
   "evidence": "eol_scoped.py 실행(2026-12-16 09:00~09:01) 출력에서 vibemanager apply_rc 1. 'patch failed: tools/VibeManager/claim_proposal.js:12', 't_orbit_ask.js:37', 'vm-proj...' 절이 적용되지 않음",
@@ -18,13 +18,129 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-18T08:57:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:59:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:38:47), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0859"
+    },
+    {
+      "at": "2026-12-18T09:00:41+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 09:03:07",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T09:03:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18 09:03:08",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218090308_SELF"
+    },
+    {
+      "at": "2026-12-18T09:03:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 2026-12-18 08:5x: check_vmd.py 출력 'error: patch failed: tools/VibeManager/orch-dict.js:13', 'error: patch failed: tools/VibeManager/test/t_orbit_ask.js:51', 'files 21 rc 1'. 반영 뒤 2026-12-18 09:02:27: 'files 21 rc 0'. 생성 절 대조 'section in diff: True' 2건(orch-dict.js, t_orbit_ask.js). CRLF 줄 8 → 8 · 변경 7개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T09-00-41_20261216090245SELF_claude_orch.log",
+      "sec": 140,
+      "costUsd": 1.2136832000000002,
+      "files": [
+        "Doc/vm_multi_project/p9/p9_refs_scan.py",
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "Doc/vm_multi_project/p9/patches/_gen/verify_patches.py",
+        "Doc/vm_multi_project/p9/patches/harness.diff",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-18T09:07:47+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261213202508_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797380892572,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797551863009,
+  "autoFp": "db532fabb5",
+  "applyStartMs": 1797552041157,
+  "aiEndMs": 1797552180829,
+  "verifyJudge": {
+    "at": "2026-12-18T09:03:07+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0859",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797552187399,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -X utf8 .vibe/orch/scratch_vmd/check_vmd.py Doc/vm_multi_project/p9/patches/vibemanager.diff <TEMP>/vmd_post (diff 대상 21개 파일을 사본에 복사한 뒤 git -c core.autocrlf=false apply --check --include=tools/VibeManager/*). 반영 전: 'patch failed: tools/VibeManager/orch-dict.js:13', 'patch failed: tools/VibeManager/test/t_orbit_ask.js:51', 'files 21 rc 1' → 반영 뒤: 'files 21 rc 0' (2026-12-18 09:02:27). tools/VibeManager 폴더 전체 복사 실행은 권한 확인에 막혀 돌리지 못함. apply --check 는 diff 대상 파일만 읽으므로 결과 같음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 명령. 반영 전 rc 1 → 반영 뒤 rc 0 (기대 rc 0)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/patches/vibemanager.diff"
+    ],
+    "verify_result": "반영 전 2026-12-18 08:5x: check_vmd.py 출력 'error: patch failed: tools/VibeManager/orch-dict.js:13', 'error: patch failed: tools/VibeManager/test/t_orbit_ask.js:51', 'files 21 rc 1'. 반영 뒤 2026-12-18 09:02:27: 'files 21 rc 0'. 생성 절 대조 'section in diff: True' 2건(orch-dict.js, t_orbit_ask.js). CRLF 줄 8 → 8 그대로, 크기 28642 → 28916 바이트",
+    "obsolete": null,
+    "note": "원인: vibemanager.diff 생성(12-16 19:26) 뒤 소스 2개가 바뀜. orch-dict.js(12-18 04:08)는 13~18줄 사이에 vctx, rootOf, projOf 줄이 들어가 packOf 첫 줄이 'const r = rootOf(root)' 로 바뀜. t_orbit_ask.js(12-17 08:14)는 59줄 chk('처리한 건 …') 문장이 바뀜. 조치: 두 절을 지금 소스 기준으로 다시 만들어 Edit 로 교체. 교체 줄은 종전 수동 절과 같은 4곳(REPO_ROOT 정의, 팩 기본 경로 '..','..','packs', LS cwd, cwd 비교). 다른 19개 절과 CRLF 줄은 손대지 않음. 대기 안 20261216181728_SELF 는 검증 명령(verify_patches.py)이 동시 반영 중인 파일이라 돌리지 않아 also_resolved 에 적지 않음. 20261216143314_SELF 는 vm-wizard-panel.js 절 대상이라 이 안으로 해결되지 않음. 20261216145503_SELF 는 미확인.",
+    "followups": [
+      {
+        "title": "P9 수동 절 원본 orch-dict.js.diff, test__t_orbit_ask.js.diff 를 지금 소스 기준 절로 바꾸기",
+        "evidence": "gen_patches.py:5 '수동 절을 생성 절 뒤에 붙이고 같은 파일은 수동 절 우선'. 이번 반영은 vibemanager.diff 만 고쳤고 manual/vibemanager/orch-dict.js.diff, test__t_orbit_ask.js.diff 는 옛 문맥(@@ -13, @@ -21, @@ -39, @@ -51) 그대로임. gen_patches.py 를 다시 돌리면 rc 1 로 돌아감",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/manual/vibemanager/orch-dict.js.diff",
+          "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_orbit_ask.js.diff"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "수동 절 2개의 문맥 = 12-16 판 → 지금 vibemanager.diff 의 같은 파일 절과 같음",
+        "verify": "gen_patches.py 다시 실행 뒤 check_vmd.py 로 apply --check. 반영 전 미측정. 이 안만으로 기대 rc 0",
+        "rollback": "수동 절 2개를 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261216090245_SELF",
+  "earlyClosed": "2026-12-18T09:03:07+09:00"
 }

@@ -1,6 +1,6 @@
 ---
 name: vmo-diagnosis-ladder
-description: VMO(Vimaestro Orchestra)가 VM 문제를 진단할 때 쓴다. 문제를 L1 사소, L2 결함, L3 구조, L4 개념 4단계로 나누고, 단계마다 필요한 근거와 조치를 정한다. 아래 단계 조치로 안 풀린 것을 윗단계로 올려 공통 원인을 찾을 때, 자기 판단이 오판인지 확인할 때 쓴다.
+description: VMO(VibeManager Orchestra)가 VM 문제를 진단할 때 쓴다. 문제를 L1 사소, L2 결함, L3 구조, L4 개념 4단계로 나누고, 단계마다 필요한 근거와 조치를 정한다. 아래 단계 조치로 안 풀린 것을 윗단계로 올려 공통 원인을 찾을 때, 자기 판단이 오판인지 확인할 때 쓴다.
 ---
 
 # VMO 진단 사다리
@@ -28,6 +28,7 @@ VMO 가 고치는 문제는 크기가 다르다. 문구 한 줄과, 같은 결�
    - L3 구조 개선을 반영했는데 며칠 안에 같은 묶음이 다시 참이 됐다
    - Overall Review 에서 같은 목적이 3번 연속 '어긋남'
    - 같은 목적을 두고 사용자 지적이 7일에 3건 이상
+   - 같은 묶음 key 에 반영 전 L4 안(pending, approved, applying)이 있으면 새 L4 진단을 하지 않는다. 그 안을 BATCH JOB 맨 앞으로 올린다(orch-ladder.js pendingL4Of, orch-batch.js l4First). 그 안이 반영 실패했거나 등록 뒤 7일이 지나면 다시 진단한다. 종전 = harness.json orch.ladderL4PendingSkip false.
 4. 판정을 결과에 적는다: `level: L1|L2|L3|L4`, `levelWhy: 올린 조건과 수치`.
 
 ## L3 구조 진단 방법
@@ -43,6 +44,7 @@ VMO 가 고치는 문제는 크기가 다르다. 문구 한 줄과, 같은 결�
    - 감지 조건이 있는 묶음(usercheck, recur, false, applyfail)은 효력 뒤 그 묶음 근거가 다시 참인지로 L4 를 판정하고 서명 결과는 why 에 표시만 한다(orch-ladder.js scan). 서명은 감지 조건이 없는 반복 수정 묶음(edits)의 재발 판정에 쓴다.
    - 반영 실패 반복(U21)은 원인 부류(게이트 시험, 문장 규칙, 검증, 실행 끊김, 대상 어긋남, 반영 안 됨, 기타)마다 따로 판정한다. key = `S13|U21|<부류>|…`. 안내 글('반영 실패한 <id> 의 추가 항목')과 반영할 수 없는 안(권한 막힘, 사람 작업, 변경 없음, 실행 작업)은 반영 실패로 세지 않는다. 반영할 수 없는 안은 준비 확인(preflight kind cannot)에서 반영을 시작하지 않고, 실행 작업은 BATCH JOB 실행 단계 대기, 나머지는 재진단으로 간다. 판정 = orch-usercheck.js applyFailKind.
    - U21 묶음의 L4 재발은 L3 안이 고친 부류 key 근거만 센다(orch-usercheck.js u21CausesOf, 안의 u21Causes 칸 또는 제목과 sig 낱말). 다른 부류 2건이 새로 걸리면 그 부류의 L3 진단으로 본다. 종전 합계 판정 = harness.json orch.u21ByCause false.
+   - U21 의 반영 실패 1건 = 원인 서명 1개(orch-usercheck.js applyFailSig). 게이트 시험은 시험 파일과 FAIL 첫 줄, 실행 끊김은 끊김 종류(결과 JSON 없음, 시간 초과, Claude exit)로 묶는다. 그 밖의 부류는 실패 줄마다 1건이다. 같은 서명이 안 여러 개에 걸치면 key `S13|U21|sig|<서명>` 1건이고 L2 로 그 시험, 그 끊김을 고친다. 종전 = harness.json orch.u21BySig false.
 
 ## 반증 시도(모든 단계)
 

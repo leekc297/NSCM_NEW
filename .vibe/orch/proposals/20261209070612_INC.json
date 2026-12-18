@@ -3,12 +3,52 @@
   "at": "2026-12-09T07:06:12+09:00",
   "ms": 1796767572257,
   "source": "incident",
-  "status": "pending",
+  "status": "rejected",
   "sig": "새 대기 안 자동 보류 규칙이 감시 오판 수정 안까지 보류해 같은 오판 사건이 되풀이됨",
   "title": "새 대기 안 자동 보류 규칙이 감시 오판 수정 안까지 보류해 같은 오판 사건이 되풀이됨",
   "evidence": "20261204191839_INC, 20261205160346_INC 의 park.by 'VMO(재취합 규칙)', waitNote '보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)'. 보류 뒤에도 U37 card 사건이 12-05 15:22, 12-09 05:35 에 다시 남",
   "targets": [
-    "tools/VibeManager/orch-batch.js"
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_cfg_once.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_batch_urgent_turns.js",
+    "tools/VibeManager/test/t_batch_view_reads.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_verdict.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_gateid.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_proj.js",
+    "tools/VibeManager/test/t_orch_batch_retry.js",
+    "tools/VibeManager/test/t_orch_batch_rolepark.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve_prior.js",
+    "tools/VibeManager/test/t_orch_ladder_applyfail_gate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_propwait.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_repair_blocked.js",
+    "tools/VibeManager/test/t_repair_blocker.js",
+    "tools/VibeManager/test/t_trim_done_fix.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
   ],
   "before_after": "변경 전: 새 대기 안은 출처와 상관없이 기능 추가 묶음으로 보류됨. 변경 후: 대상이 VM 감시 코드(orch-usercheck.js)뿐이고 사건 출처(INC)인 오판 수정 안은 보류하지 않고 자동 반영 대상에 둠",
   "verify": "U37 card 사건 수를 셈(지금 7건). 이 변경만 반영하고 20261205160346_INC 가 반영된 뒤 B..._g1 id 로 새 사건 0건. 반영 전 미측정",
@@ -18,7 +58,142 @@
   "levelWhy": "",
   "incident": "20261209_053507_R12_ALL_2",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T00:25:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T00:25:50+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 40개 더함: tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_batch_cfg_once.js, tools/VibeManager/test/t_batch_close_release.js, tools/VibeManager/test/t_batch_dep_stall.js, tools/VibeManager/test/t_batch_slow.js, tools/VibeManager/test/t_batch_start_fast.js"
+    },
+    {
+      "at": "2026-12-17T00:26:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10294, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 00:25:27), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self0025"
+    },
+    {
+      "at": "2026-12-17T00:26:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T00:27:49+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 반영 안 됨: orch-batch.js:412-417 detFix(코드 대상이 orch-usercheck.js 뿐이고 제목, 근거, 변경 설명에 '오판'이 있는 안), orch-batch.js:442 focusPark 에서 detFix 안은 보류하지 않음. 이 안의 before_after(대상이 orch-usercheck.js 뿐인 INC 출처 오판 수정 안은 보류하지 않음)는 이 조건에 포함됨. 근거 안 20261204191839_INC, 20261205160346_INC 는 둘 다 applied, park 없음 · AI 편집만 되돌림(대상 파일 41개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-17T00-26-42_20261209070612INC_claude_orch.log",
+      "sec": 62,
+      "costUsd": 0.7848398,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv"
+      ],
+      "wave": true,
+      "na": "변경 없음"
+    },
+    {
+      "at": "2026-12-17T00:28:03+09:00",
+      "by": "VMO",
+      "what": "반영 실패(준비 확인): 반영할 수 없는 안(변경 없음): 2026-12-17T00:27:49+09:00 '병렬 반영에서 합격하지 못함: 반영 안 됨: orch-batch.js:412-417 detFix(코드 대상이 orch-usercheck.js 뿐이고 제목, 근거, 변경 설명에 '오판'이 있는 안), orch-batc'. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+    },
+    {
+      "at": "2026-12-17 00:35:44",
+      "by": "VMO",
+      "what": "BATCH JOB B20261216_051801 재시도 1/2: 실패 뒤 같은 목록 항목 20261214095605_SELF 가 같은 파일을 반영함(tools/vibemanager/orch-batch.js)"
+    },
+    {
+      "at": "2026-12-17T00:35:50+09:00",
+      "by": "VMO",
+      "what": "반영 실패(준비 확인): 반영할 수 없는 안(변경 없음): 2026-12-17T00:27:49+09:00 '병렬 반영에서 합격하지 못함: 반영 안 됨: orch-batch.js:412-417 detFix(코드 대상이 orch-usercheck.js 뿐이고 제목, 근거, 변경 설명에 '오판'이 있는 안), orch-batc'. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+    },
+    {
+      "at": "2026-12-17T00:46:14+09:00",
+      "by": "VMO 권장안",
+      "what": "반려 — VMO 권장안 반려(사람 판단 없이 진행, 사용자 지시 2026-12-03): 감지기 오판을 고치는 안을 보류하지 않는 동작은 개선안 20261209091555_INC 가 이미 반영함(orch-batch.js 415~419줄, 445줄). 이 안으로 더 고칠 것이 없음. 원인 같은 동작이 이미 소스에 있음. tools/VibeManager/orch-batch.js:415-419 detFix(코드 대상이 orch-usercheck.js 뿐이고 제목, 근거, 변경 설명에 '오판'이 있는 안), 같은 파일 445줄 focusPark 에서 detFix 안은 보류하지 않음. 반영한 안 = 20261209091555_INC(status applied). 2026-12-17 00:27:49 반영 세션 '반영 안 됨'(바뀐 파일 0건), 00:28:03, 00:35:50 준비 확인 '변경 없음'. "
+    }
+  ],
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 0,
+  "autoMs": 1797434747304,
+  "autoFp": "3447a2cdae",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_cfg_once.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_batch_urgent_turns.js",
+    "tools/VibeManager/test/t_batch_view_reads.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_verdict.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_gateid.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_proj.js",
+    "tools/VibeManager/test/t_orch_batch_retry.js",
+    "tools/VibeManager/test/t_orch_batch_rolepark.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve_prior.js",
+    "tools/VibeManager/test/t_orch_ladder_applyfail_gate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_propwait.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_repair_blocked.js",
+    "tools/VibeManager/test/t_repair_blocker.js",
+    "tools/VibeManager/test/t_trim_done_fix.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "applyStartMs": 1797434802298,
+  "aiEndMs": 1797434863931,
+  "verifyJudge": {
+    "at": "2026-12-17T00:27:47+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "noWave": true,
+  "preflight": {
+    "at": "2026-12-17T00:35:50+09:00",
+    "kind": "cannot",
+    "why": "반영할 수 없는 안(변경 없음): 2026-12-17T00:27:49+09:00 '병렬 반영에서 합격하지 못함: 반영 안 됨: orch-batch.js:412-417 detFix(코드 대상이 orch-usercheck.js 뿐이고 제목, 근거, 변경 설명에 '오판'이 있는 안), orch-batc'"
+  },
+  "batchRetryN": 1,
+  "batchRetry": [
+    {
+      "at": "2026-12-17 00:35:44",
+      "why": "실패 뒤 같은 목록 항목 20261214095605_SELF 가 같은 파일을 반영함(tools/vibemanager/orch-batch.js)",
+      "batch": "B20261216_051801"
+    }
+  ],
+  "repair": {
+    "at": "2026-12-17T00:46:14+09:00",
+    "decision": "reject",
+    "cause": "같은 동작이 이미 소스에 있음. tools/VibeManager/orch-batch.js:415-419 detFix(코드 대상이 orch-usercheck.js 뿐이고 제목, 근거, 변경 설명에 '오판'이 있는 안), 같은 파일 445줄 focusPark 에서 detFix 안은 보류하지 않음. 반영한 안 = 20261209091555_INC(status applied). 2026-12-17 00:27:49 반영 세션 '반영 안 됨'(바뀐 파일 0건), 00:28:03, 00:35:50 준비 확인 '변경 없음'. 근거 안 20261204191839_INC, 20261205160346_INC 는 00:27:49 기록에 applied, 보류 없음으로 적힘(다시 확인하지 않음)",
+    "reason": "감지기 오판을 고치는 안을 보류하지 않는 동작은 개선안 20261209091555_INC 가 이미 반영함(orch-batch.js 415~419줄, 445줄). 이 안으로 더 고칠 것이 없음.",
+    "log": ".vibe\\logs\\2026-12-17T00-45-40_claude_orch.log",
+    "costUsd": 0.6262970000000001,
+    "sec": 34
+  },
+  "reason": "VMO 권장안 반려(사람 판단 없이 진행, 사용자 지시 2026-12-03): 감지기 오판을 고치는 안을 보류하지 않는 동작은 개선안 20261209091555_INC 가 이미 반영함(orch-batch.js 415~419줄, 445줄). 이 안으로 더 고칠 것이 없음. 원인 같은 동작이 이미 소스에 있음. tools/VibeManager/orch-batch.js:415-419 detFix(코드 대상이 orch-usercheck.js 뿐이고 제목, 근거, 변경 설명에 '오판'이 있는 안), 같은 파일 445줄 focusPark 에서 detFix 안은 보류하지 않음. 반영한 안 = 20261209091555_INC(status applied). 2026-12-17 00:27:49 반영 세션 '반영 안 됨'(바뀐 파일 0건), 00:28:03, 00:35:50 준비 확인 '변경 없음'. "
 }

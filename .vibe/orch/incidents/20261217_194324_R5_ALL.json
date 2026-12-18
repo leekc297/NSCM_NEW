@@ -1,0 +1,33 @@
+{
+  "id": "20261217_194324_R5_ALL",
+  "at": "2026-12-17T19:43:24+09:00",
+  "ms": 1797504204201,
+  "rule": "R5",
+  "ruleName": "진행 없음",
+  "title": "창 다시 로드로 끊긴 실행 1건(알림)",
+  "screen": "",
+  "sig": "R5|reloadcut|53384",
+  "count": 1,
+  "repeat": null,
+  "detail": "Claude R12 VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 27분 B20261216_051801 · 시작 19:40",
+  "evidence": {
+    "owner": 53384,
+    "runs": [
+      {
+        "what": "claude",
+        "screen": "",
+        "label": "R12 VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 27분 B20261216_051801",
+        "log": ""
+      }
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-17T19:43:24+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

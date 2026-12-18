@@ -1,0 +1,48 @@
+{
+  "id": "20261217191607_INC",
+  "at": "2026-12-17T19:16:07+09:00",
+  "ms": 1797502567878,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un 게이트 소요 감지기가 게이트 구간에 겹친 claude 세션 수와 부하 없는 게이트의 평소 sn 소요를 적고 n개 넘게 겹친 회차는 부하 겹침 경고로 따로 셈 n시간 n회부터 실패",
+  "title": "U49 게이트 소요 감지기가 게이트 구간에 겹친 Claude 세션 수와 부하 없는 게이트의 평소 S2 소요를 적고, 3개 넘게 겹친 회차는 부하 겹침 경고로 따로 셈(24시간 3회부터 실패)",
+  "evidence": "events.jsonl 17651줄 18:08 게이트 334초(S2 314902ms) 동안 claude.start/end 6개 겹침. 17686줄 같은 안 18:18 다시 돌린 게이트 232초. 12-16 19시 이후 반영 게이트 155회 가운데 겹친 세션 0개인 회차의 S2 146~231초. 게이트 낮은 우선순위 = orch-selfcheck.js:1146-1150(2026-12-10 사용자 지시), 201줄 setPriority BELOW_NORMAL. 감지기 = orch-usercheck.js gateDurationLong 1888~1921줄, 부하 정보 없이 300초 넘으면 바로 fail",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "전: 게이트 묶음 소요가 300초를 넘으면 겹친 작업과 상관없이 fail 1건이 사건이 되고 Claude 진단이 불림. 후: x.events 의 claude.start/end 짝으로 게이트 구간 [g.start, g.end] 에 겹친 세션 수 nClaude 를 구해 detail 에 '겹친 Claude 세션 N개'와 '부하 없는 게이트 S2 중앙값 M초(24시간 n회)'를 붙임. nClaude 가 params.loadClaudeMin(기본 3) 이상이면 level warn, key S13|U49|load|<propId>|<start>로 냄. 24시간 안 부하 겹침 warn 이 params.loadRepeat(기본 3)회 이상이면 fail 1건(key S13|U49|loadrep|<날짜>)을 내 게이트 일정 개선 진단으로 넘김. nClaude 가 기준 미만이면 종전대로 fail",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 표본 3개 추가: ① 334초 게이트 + 겹친 claude.start/end 6쌍 = fail 0, warn 1(detail 에 '겹친 Claude 세션 6개') ② 334초 게이트 + 겹침 0 = fail 1(종전과 같음) ③ 24시간 안 부하 겹침 게이트 3회 = fail 1(loadrep). 지금 값: 반영 전 미측정. 이 변경만으로 달라지는 기대값 = 17651줄 같은 회차를 다시 판정하면 fail 1 → warn 1, 겹침 0 회차의 판정은 그대로",
+  "rollback": "orch-usercheck.js gateDurationLong 과 t_orch_usercheck.js 를 반영 전 사본으로 되돌림. params.loadClaudeMin 을 0 으로 두면 부하 분리를 끔",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "사례 1건(동시 Claude 세션 6개가 겹친 334초 게이트)의 판정을 고치는 안. 다른 U49 재발 사례와 공통 원인은 대조하지 못함",
+  "incident": "20261217_190939_R12_ALL",
+  "screen": "",
+  "history": [],
+  "doneProbe": [
+    {
+      "file": "tools/VibeManager/orch-usercheck.js",
+      "has": "S13|${u.id}|load|"
+    },
+    {
+      "file": "tools/VibeManager/test/t_orch_usercheck.js",
+      "has": "U49 부하 겹침"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U49"
+    ],
+    "funcs": [
+      {
+        "file": "orch-usercheck.js",
+        "fn": "gateDurationLong"
+      }
+    ],
+    "events": []
+  },
+  "kind": "detector",
+  "changeKind": "defect",
+  "waitNote": "앞 차례 대기: 20261217225626_SELF"
+}

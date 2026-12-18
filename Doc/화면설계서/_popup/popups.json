@@ -1,0 +1,2403 @@
+{
+ "at": "2026-12-17 10:33",
+ "screens": [
+  "SCP0001",
+  "SCP0002",
+  "SCP0005",
+  "SCP0006",
+  "SCP0007",
+  "SCP0009",
+  "SCP0010",
+  "SCP0011",
+  "SCP0013",
+  "SCP0016",
+  "SCP0017",
+  "SCP0018",
+  "SCP0019",
+  "SCP0020",
+  "SCP0022",
+  "SCP0023",
+  "SCP0024",
+  "SCP0025",
+  "SCP0027",
+  "SCP0028",
+  "SCP0030",
+  "SCP0031",
+  "SCP0033",
+  "SCP0037",
+  "SCP0039",
+  "SCP0041",
+  "SCP0048",
+  "SCP0049",
+  "SCP0053",
+  "SCP0055",
+  "SCP0080",
+  "SCP0084",
+  "SCP0085",
+  "SCP0087",
+  "SCP0095",
+  "SCP0096",
+  "SCP0097",
+  "SCP0098",
+  "SCP0100",
+  "SCP0101",
+  "SCP0104",
+  "SCP0105",
+  "SCP0106",
+  "SCP0107",
+  "SCP0108",
+  "SCP0110",
+  "SCP0111",
+  "SCP0114",
+  "SCP0120",
+  "SCP0121",
+  "SCP0122",
+  "SCP0123",
+  "SCP0124",
+  "SCP0125",
+  "SCP0126",
+  "SCP0127",
+  "SCP0128",
+  "SCP0129",
+  "SCP0130",
+  "SCP0131",
+  "SCP0132",
+  "SCP0133",
+  "SCP0134",
+  "SSP0003",
+  "SSP0005",
+  "SSP0012",
+  "SSP0014",
+  "SSP0015",
+  "SSP0017",
+  "SSP0019",
+  "SSP0020",
+  "SSP0021",
+  "SSP0022",
+  "SSP0023",
+  "SSP0024",
+  "SSP0025",
+  "SSP0026",
+  "SSP0045",
+  "SSP0046",
+  "SSP0060",
+  "SSP0200",
+  "SSP0201",
+  "SSP0202"
+ ],
+ "popups": [
+  {
+   "name": "MaterialByDivisionModal",
+   "screens": [
+    "SCP0006",
+    "SCP0009",
+    "SCP0010",
+    "SCP0011",
+    "SCP0013",
+    "SCP0016",
+    "SCP0017",
+    "SCP0018",
+    "SCP0020",
+    "SCP0022",
+    "SCP0023",
+    "SCP0024",
+    "SCP0025",
+    "SCP0027",
+    "SCP0028",
+    "SCP0030",
+    "SCP0031",
+    "SCP0033",
+    "SCP0037",
+    "SCP0039",
+    "SCP0041",
+    "SCP0048",
+    "SCP0049",
+    "SCP0053",
+    "SCP0055",
+    "SCP0080",
+    "SCP0085",
+    "SCP0095",
+    "SCP0098",
+    "SCP0100",
+    "SCP0101",
+    "SCP0105",
+    "SCP0110",
+    "SCP0111",
+    "SCP0125",
+    "SCP0126",
+    "SCP0127",
+    "SCP0128",
+    "SCP0129",
+    "SCP0130",
+    "SCP0131",
+    "SCP0132",
+    "SCP0133",
+    "SSP0003",
+    "SSP0012",
+    "SSP0014",
+    "SSP0015",
+    "SSP0017",
+    "SSP0019",
+    "SSP0021",
+    "SSP0022",
+    "SSP0023",
+    "SSP0024",
+    "SSP0025",
+    "SSP0026",
+    "SSP0045",
+    "SSP0046",
+    "SSP0060",
+    "SSP0200",
+    "SSP0201",
+    "SSP0202"
+   ],
+   "used_in": [
+    "features/supply/src/pages/project-route/components/ProjectRouteForm.tsx",
+    "features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx",
+    "features/supply/src/pages/shipment-plan-semi/ShipmentPlanSemi.tsx",
+    "features/supply/src/pages/production-plan/ProductionPlan.tsx",
+    "features/supply/src/pages/production-plan-line/ProductionPlanLine.tsx",
+    "features/supply/src/pages/waterfall-shipment-plan-fg/WaterfallShipmentPlanFg.tsx",
+    "features/supply/src/pages/production-plan-waterfall/ProductionPlanWaterfall.tsx",
+    "features/supply/src/pages/waterfall-shipment-plan-semi/components/WaterfallShipmentPlanSemiForm.tsx",
+    "features/supply/src/pages/tact-time/TactTime.tsx",
+    "features/supply/src/pages/formation/components/FormationForm.tsx",
+    "features/supply/src/pages/outsourcing-capacity/OutsourcingCapacity.tsx",
+    "features/supply/src/pages/production-plan-fix/ProductionPlanFix.tsx",
+    "features/supply/src/pages/shipment-plan-fix/ShipmentPlanFix.tsx",
+    "features/supply/src/pages/project-route-electrode/components/ProjectRouteElectrodeForm.tsx",
+    "features/supply/src/pages/project-route-electrode/ProjectRouteElectrode.tsx",
+    "features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.tsx",
+    "features/supply/src/pages/bod-item/BodItem.tsx",
+    "features/supply/src/pages/global-psi/GlobalPsi.tsx",
+    "features/shipping/src/pages/shipment-semi-dept-day/ShipmentSemiDeptDay.tsx",
+    "features/supply/src/pages/operation-lt/OperationLT.tsx",
+    "features/supply/src/pages/master-validation/components/MasterValidationForm.tsx",
+    "features/supply/src/pages/stock-osp/StockOspPage.tsx",
+    "features/supply/src/pages/project-route-warranty/components/ProjectRouteWarrantyForm.tsx",
+    "features/supply/src/pages/capa/components/CapaForm.tsx",
+    "features/supply/src/pages/scp-bom/ScpBom.tsx",
+    "features/supply/src/pages/shipment-allo-report/components/ShipmentAlloReportForm.tsx",
+    "features/supply/src/pages/group-code-management/GroupCodeManagement.tsx",
+    "features/supply/src/pages/ending-inventory/EndingInventory.tsx",
+    "features/supply/src/pages/global-psi-elec/GlobalPsiElec.tsx",
+    "features/supply/src/pages/capa-mobility-it/components/CapaMobilityItForm.tsx",
+    "features/supply/src/pages/global-psi-report/GlobalPsiReport.tsx",
+    "features/supply/src/pages/inventory-trend/InventoryTrend.tsx",
+    "features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanItemPopup.tsx",
+    "features/supply/src/pages/demand-group-master/components/DemandGroupMasterForm.tsx",
+    "features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx",
+    "features/supply/src/pages/integration-psi/IntegrationPsi.tsx",
+    "features/supply/src/pages/workbench/components/WorkbenchForm.tsx",
+    "features/supply/src/pages/opt-capa/OptCapa.tsx",
+    "features/supply/src/pages/precede-safety-stock-day/components/PrecedeSafetyStockDayForm.tsx",
+    "features/supply/src/pages/precede-safety-stock-day/components/PrecedeSafetyStockDayGrid.tsx",
+    "features/supply/src/pages/safety-stock/components/SafetyStockForm.tsx",
+    "features/supply/src/pages/safety-stock/components/SafetyStockGrid.tsx",
+    "features/supply/src/pages/demand-exception/components/DemandExceptionForm.tsx",
+    "features/supply/src/pages/demand-exception/components/DemandExceptionGrid.tsx",
+    "features/supply/src/pages/scheduled-receipt-information/components/ScheduledReceiptInformationForm.tsx",
+    "features/supply/src/pages/scheduled-receipt-information/components/ScheduledReceiptInformationVirtualBomGrid.tsx",
+    "features/supply/src/pages/sales-site-priority/components/SalesSitePriorityForm.tsx",
+    "features/supply/src/pages/sales-site-priority/components/SalesSitePriorityGrid.tsx",
+    "features/supply/src/pages/constraint-of-shipment-qty/components/ConstraintOfShipmentQtyForm.tsx",
+    "features/supply/src/pages/constraint-of-shipment-qty/components/ConstraintOfShipmentQtyGrid.tsx",
+    "features/supply/src/pages/warehouse-capacity/components/WarehouseItemMappingGrid.tsx",
+    "features/supply/src/pages/warehouse-capacity/WarehouseCapacity.tsx",
+    "features/shipping/src/pages/shipment-change-request-confirm-ssp0003/ShipmentChangeRequestConfirmSsp0003.tsx",
+    "features/shipping/src/pages/shipment-plan-confirm-detail/ShipmentPlanConfirmDetail.tsx",
+    "features/shipping/src/pages/shipment-model-pic/ShipmentModelPic.tsx",
+    "features/shipping/src/pages/shipment-plan-mobility-it/ShipmentPlanMobilityIt.tsx",
+    "features/shipping/src/pages/inventory-raw/InventoryRaw.tsx",
+    "features/shipping/src/pages/shipment-change-history/ShipmentChangeHistory.tsx",
+    "features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx",
+    "features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx",
+    "features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx",
+    "features/shipping/src/pages/shipment-master-electrode/ShipmentMasterElectrode.tsx",
+    "features/shipping/src/pages/shipment-requestor-pic/ShipmentRequestorPic.tsx",
+    "features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackDetailSearch.tsx",
+    "features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackForm.tsx",
+    "features/shipping/src/pages/shipment-request-semi/ShipmentRequestSemi.tsx",
+    "features/demand/src/pages/shipment-request-ssp0046/components/ShipmentRequestForm.tsx",
+    "features/demand/src/pages/shipment-request-ssp0046/components/ShipmentRequestModals.tsx",
+    "features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx",
+    "features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanModals.tsx",
+    "features/shipping/src/pages/shipment-change-request/ShipmentChangeRequest.tsx",
+    "features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx"
+   ],
+   "files": [
+    "features/master/src/components/materialByDivisionModal/MaterialByDivisionModal.tsx"
+   ],
+   "titles": [
+    "Material by Division"
+   ],
+   "headers": [],
+   "buttons": [],
+   "labels": [
+    "Div.",
+    "Operation Group",
+    "Material"
+   ],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [
+    "COM0013"
+   ],
+   "sp": [],
+   "menu_sp": [
+    "COM0013 materialByDivision SEARCH: PKG_SCM0002.P_SCM0002_GET_MATERIAL_BY_DIVISION"
+   ]
+  },
+  {
+   "name": "CustomDialog",
+   "screens": [
+    "SCP0001",
+    "SCP0005",
+    "SCP0006",
+    "SCP0007",
+    "SCP0009",
+    "SCP0010",
+    "SCP0013",
+    "SCP0019",
+    "SCP0028",
+    "SCP0030",
+    "SCP0041",
+    "SCP0049",
+    "SCP0080",
+    "SCP0095",
+    "SCP0096",
+    "SCP0098",
+    "SCP0104",
+    "SCP0120",
+    "SCP0121",
+    "SCP0123",
+    "SCP0126",
+    "SSP0005",
+    "SSP0012",
+    "SSP0015",
+    "SSP0019",
+    "SSP0021",
+    "SSP0022",
+    "SSP0023",
+    "SSP0024",
+    "SSP0025",
+    "SSP0026",
+    "SSP0045",
+    "SSP0046",
+    "SSP0060",
+    "SSP0200"
+   ],
+   "used_in": [
+    "features/supply/src/pages/plant-site/components/modals/CityByCountryModal.tsx",
+    "features/supply/src/pages/plant-site/components/modals/CustomerModal.tsx",
+    "features/supply/src/pages/plant-site/components/modals/VendorModal.tsx",
+    "features/shipping/src/pages/distribution-route/components/modals/ExcelUploadModal.tsx",
+    "features/supply/src/pages/project-route/components/modals/ProjectRouteListSaveModal.tsx",
+    "features/supply/src/pages/bod/components/modals/BodDistributionRoutePopup.tsx",
+    "features/supply/src/pages/shipment-plan-fg/components/modals/FixReasonModal.tsx",
+    "features/supply/src/pages/shipment-plan-semi/components/FixReasonModal.tsx",
+    "features/supply/src/pages/production-plan-line/components/modals/ProductionPlanFixReasonModal.tsx",
+    "features/supply/src/pages/production-plan-line/components/modals/ProductionPlanInsertModal.tsx",
+    "features/supply/src/pages/production-plan-line/components/modals/ProductionPlanLineLoadModal.tsx",
+    "features/supply/src/pages/working-time/components/WorkingTimeInputModal.tsx",
+    "features/shipping/src/pages/shipment-lot-size/components/modals/ShipmentLotSizeBatchModal.tsx",
+    "features/supply/src/pages/bod-item/components/modals/GetBodItemModal.tsx",
+    "features/supply/src/pages/stock-osp/components/modals/ExcelUploadModal.tsx",
+    "features/supply/src/pages/capa/components/modals/CapaExcelUploadModal.tsx",
+    "features/supply/src/pages/capa/components/modals/NewVersionConfirmModal.tsx",
+    "features/supply/src/pages/capa/components/modals/VersionInfoModal.tsx",
+    "features/supply/src/pages/group-code-management/components/GroupCodeRtfGubunModal.tsx",
+    "features/supply/src/pages/global-psi-elec/components/GlobalPsiElecDrilldownModal.tsx",
+    "features/supply/src/pages/shipment-working-day-osp/components/ShipmentWorkingDayOspInputModal.tsx",
+    "features/supply/src/pages/capa-mobility-it/components/modals/BulkUpdateModal.tsx",
+    "features/supply/src/pages/capa-mobility-it/components/modals/CopySelectModal.tsx",
+    "features/supply/src/pages/capa-mobility-it/components/modals/ExcelOptionModal.tsx",
+    "features/supply/src/pages/capa-line-assign/components/modals/CapaLineAssignModelModal.tsx",
+    "features/supply/src/pages/capa-line-assign/components/modals/CapaLineModal.tsx",
+    "features/supply/src/pages/constraint-mgmt/components/BulkInsertModal.tsx",
+    "features/supply/src/pages/plan-group-master/components/modals/OwnerSelectModal.tsx",
+    "features/supply/src/pages/plan-group-master/components/modals/PlanGroupInfoModal.tsx",
+    "features/supply/src/pages/plan-control/components/PlanIdCreatePopup.tsx",
+    "features/supply/src/pages/opt-capa/components/modals/NoWorkBatchModal.tsx",
+    "features/supply/src/pages/opt-capa/components/modals/NoWorkExcelUploadModal.tsx",
+    "features/shipping/src/pages/shipment-working-day/components/ShipmentWorkingDayBulkModal.tsx",
+    "features/shipping/src/pages/shipment-plan-confirm-detail/components/modals/BodDetailModal.tsx",
+    "features/shipping/src/pages/shipment-plan-confirm-detail/components/modals/ShipmentRequestDetailModal.tsx",
+    "features/shipping/src/pages/shipment-plan-mobility-it/components/ShipmentChangeRequestDraftingModal.tsx",
+    "features/shipping/src/pages/shipment-plan-mobility-it/components/ShipmentOrderDetailModal.tsx",
+    "features/shipping/src/pages/shipment-plan-mobility-it/components/ShipmentPsiMemoModal.tsx",
+    "features/shipping/src/pages/shipment-change-history/components/modals/ShipmentPlanRequestModal.tsx",
+    "features/shipping/src/pages/shipment-plan-auto-ess/components/modals/RequestorModal.tsx",
+    "features/shipping/src/pages/shipment-request-electrode/components/ExcelUploadModal.tsx",
+    "features/shipping/src/pages/shipment-request-electrode/components/modals/BodItemModal.tsx",
+    "features/shipping/src/pages/shipment-request-electrode/components/modals/ShipmentRequestInsertModal.tsx",
+    "features/shipping/src/pages/shipment-plan-electrode/components/modals/ExcelUploadModal.tsx",
+    "features/shipping/src/pages/shipment-plan-electrode/components/modals/OrderDetailModal.tsx",
+    "features/shipping/src/pages/shipment-master-electrode/components/modals/ElectrodeItemByDivisionModal.tsx",
+    "features/shipping/src/pages/shipment-requestor-pic/components/modals/RequestorPicItemByDivisionModal.tsx",
+    "features/shipping/src/pages/shipment-request-pack/components/ExcelUploadModal.tsx",
+    "features/shipping/src/pages/shipment-request-pack/components/modals/BodItemRouteModal.tsx",
+    "features/shipping/src/pages/shipment-request-semi/components/modals/BodItemRouteModal.tsx",
+    "features/demand/src/pages/shipment-request-ssp0046/components/modals/BodItemRouteModal.tsx",
+    "features/shipping/src/pages/shipment-plan/components/modals/RequestorModal.tsx",
+    "features/shipping/src/pages/shipment-plan/components/modals/ShipmentRequestModal.tsx",
+    "features/shipping/src/pages/shipment-change-request-plan/components/modals/InsertMultipleModal.tsx",
+    "features/shipping/src/pages/shipment-change-request-plan/components/modals/OrderDetailModal.tsx"
+   ],
+   "files": [
+    "packages/shared/src/components/molecules/dialog/CustomDialog.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "MeasureSelectModal",
+   "screens": [
+    "SCP0009",
+    "SCP0010",
+    "SCP0011",
+    "SCP0013",
+    "SCP0016",
+    "SCP0017",
+    "SCP0018",
+    "SCP0031",
+    "SCP0095",
+    "SCP0098",
+    "SCP0100",
+    "SSP0015",
+    "SSP0021",
+    "SSP0022",
+    "SSP0023",
+    "SSP0026",
+    "SSP0046",
+    "SSP0060"
+   ],
+   "used_in": [
+    "features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx",
+    "features/supply/src/pages/shipment-plan-semi/ShipmentPlanSemi.tsx",
+    "features/supply/src/pages/production-plan/ProductionPlan.tsx",
+    "features/supply/src/pages/production-plan-line/ProductionPlanLine.tsx",
+    "features/supply/src/pages/waterfall-shipment-plan-fg/WaterfallShipmentPlanFg.tsx",
+    "features/supply/src/pages/production-plan-waterfall/ProductionPlanWaterfall.tsx",
+    "features/supply/src/pages/waterfall-shipment-plan-semi/WaterfallShipmentPlanSemi.tsx",
+    "features/supply/src/pages/global-psi/components/GlobalPsiModals.tsx",
+    "features/supply/src/pages/global-psi-elec/GlobalPsiElec.tsx",
+    "features/supply/src/pages/capa-mobility-it/CapaMobilityIt.tsx",
+    "features/supply/src/pages/global-psi-report/components/GlobalPsiReportModals.tsx",
+    "features/shipping/src/pages/shipment-plan-mobility-it/ShipmentPlanMobilityIt.tsx",
+    "features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx",
+    "features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx",
+    "features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx",
+    "features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx",
+    "features/demand/src/pages/shipment-request-ssp0046/components/ShipmentRequestModals.tsx",
+    "features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx"
+   ],
+   "files": [
+    "features/demand/src/pages/business-plan/components/modals/MeasureSelectModal.tsx",
+    "features/master/src/components/measureSelectModal/MeasureSelectModal.tsx"
+   ],
+   "titles": [],
+   "headers": [
+    "Class",
+    "Measure Code",
+    "Measure Name"
+   ],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "ColumnLayoutModal",
+   "screens": [
+    "SCP0009",
+    "SCP0016",
+    "SCP0017",
+    "SCP0049",
+    "SCP0100",
+    "SCP0101",
+    "SCP0104",
+    "SCP0105",
+    "SCP0106",
+    "SCP0107",
+    "SCP0108",
+    "SSP0012",
+    "SSP0046"
+   ],
+   "used_in": [
+    "features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx",
+    "features/supply/src/pages/waterfall-shipment-plan-fg/WaterfallShipmentPlanFg.tsx",
+    "features/supply/src/pages/production-plan-waterfall/ProductionPlanWaterfall.tsx",
+    "features/supply/src/pages/capa/Capa.tsx",
+    "features/supply/src/pages/global-psi-report/components/GlobalPsiReportModals.tsx",
+    "features/supply/src/pages/inventory-trend/InventoryTrend.tsx",
+    "features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx",
+    "features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanColumnModal.tsx",
+    "features/supply/src/pages/capa-loss-plan/components/CapaLossPlanColumnModal.tsx",
+    "features/supply/src/pages/capa-teep-report/components/modals/CapaTeepReportColumnModal.tsx",
+    "features/supply/src/pages/capa-lob-report/components/modals/CapaLobReportColumnModal.tsx",
+    "features/shipping/src/pages/shipment-plan-confirm-detail/ShipmentPlanConfirmDetail.tsx",
+    "features/demand/src/pages/shipment-request-ssp0046/components/ShipmentRequestModals.tsx"
+   ],
+   "files": [
+    "packages/shared/src/components/templates/modals/column-layout-modal/ColumnLayoutModal.tsx"
+   ],
+   "titles": [
+    "Column Setting",
+    "Cell Color",
+    "Text Color"
+   ],
+   "headers": [
+    "Small Class",
+    "Column",
+    "Width",
+    "Cell Color",
+    "Text Color"
+   ],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "ProjectByDivisionModal",
+   "screens": [
+    "SCP0006",
+    "SCP0009",
+    "SCP0016",
+    "SCP0100",
+    "SCP0110",
+    "SCP0125",
+    "SSP0021",
+    "SSP0026",
+    "SSP0046",
+    "SSP0060",
+    "SSP0200",
+    "SSP0201"
+   ],
+   "used_in": [
+    "features/supply/src/pages/project-route/components/ProjectRouteForm.tsx",
+    "features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx",
+    "features/supply/src/pages/waterfall-shipment-plan-fg/WaterfallShipmentPlanFg.tsx",
+    "features/supply/src/pages/global-psi-report/GlobalPsiReport.tsx",
+    "features/supply/src/pages/demand-group-master/components/DemandGroupMasterForm.tsx",
+    "features/supply/src/pages/workbench/components/WorkbenchGrid.tsx",
+    "features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx",
+    "features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackForm.tsx",
+    "features/demand/src/pages/shipment-request-ssp0046/components/ShipmentRequestModals.tsx",
+    "features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx",
+    "features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanModals.tsx",
+    "features/shipping/src/pages/shipment-change-request/ShipmentChangeRequest.tsx"
+   ],
+   "files": [
+    "features/master/src/components/projectByDivisionModal/ProjectByDivisionModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [
+    "Div.",
+    "Team",
+    "End Customer",
+    "Sales Site",
+    "Project"
+   ],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [
+    "COM0005"
+   ],
+   "sp": [],
+   "menu_sp": [
+    "COM0005 projectByDivision SEARCH: PKG_COM0000.P_COM0005_GET_PROJECT_BY_DIVISION_POPUP"
+   ]
+  },
+  {
+   "name": "SsoUserModal",
+   "screens": [
+    "SCP0080",
+    "SSP0003",
+    "SSP0014",
+    "SSP0015",
+    "SSP0020",
+    "SSP0021",
+    "SSP0022",
+    "SSP0023",
+    "SSP0025",
+    "SSP0026",
+    "SSP0060",
+    "SSP0202"
+   ],
+   "used_in": [
+    "features/supply/src/pages/group-code-management/GroupCodeManagement.tsx",
+    "features/shipping/src/pages/shipment-change-request-confirm-ssp0003/ShipmentChangeRequestConfirmSsp0003.tsx",
+    "features/shipping/src/pages/shipment-model-pic/ShipmentModelPic.tsx",
+    "features/shipping/src/pages/shipment-plan-mobility-it/ShipmentPlanMobilityIt.tsx",
+    "features/shipping/src/pages/delegate/Delegate.tsx",
+    "features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx",
+    "features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx",
+    "features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx",
+    "features/shipping/src/pages/shipment-requestor-pic/ShipmentRequestorPic.tsx",
+    "features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackDetailSearch.tsx",
+    "features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx",
+    "features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx"
+   ],
+   "files": [
+    "packages/shared/src/components/templates/modals/sso-user-modal/SsoUserModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [
+    "User ID(Name)"
+   ],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [
+    "COM0010"
+   ],
+   "sp": [],
+   "menu_sp": [
+    "COM0010 ssoUser SEARCH: PKG_COM0000.P_COM0010_GET_SSO_USER_POPUP"
+   ]
+  },
+  {
+   "name": "ModelByDivisionPopup",
+   "screens": [
+    "SCP0033",
+    "SCP0048",
+    "SCP0121",
+    "SCP0125",
+    "SCP0126",
+    "SSP0026",
+    "SSP0060"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/shipment-semi-dept-day/ShipmentSemiDeptDay.tsx",
+    "features/supply/src/pages/project-route-warranty/ProjectRouteWarranty.tsx",
+    "features/supply/src/pages/plan-group-master/components/PlanGroupMasterGrid.tsx",
+    "features/supply/src/pages/workbench/components/WorkbenchGrid.tsx",
+    "features/supply/src/pages/opt-capa/OptCapa.tsx",
+    "features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx",
+    "features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx"
+   ],
+   "files": [
+    "features/master/src/components/modelByDivisionPopup/ModelByDivisionPopup.tsx"
+   ],
+   "titles": [
+    "Model by DivisionPopup"
+   ],
+   "headers": [],
+   "buttons": [],
+   "labels": [
+    "Div",
+    "Project",
+    "Site",
+    "Model"
+   ],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [
+    "SCM0002"
+   ],
+   "sp": [],
+   "menu_sp": [
+    "SCM0002 CapaItemPopup SEARCH: PKG_SCM0002.P_SCM0002_GET_CAPA_ITEM_POPUP",
+    "SCM0002 ElecPopup SEARCH: PKG_SCM0002.P_SCM0002_GET_ITEM_ELEC",
+    "SCM0002 ModelPopup SEARCH: PKG_SCM0002.P_SCM0002_GET_ITEM_BY_DIVISION_POPUP",
+    "SCM0002 ProjectByDivPopup SEARCH: PKG_SCM0002.P_SCM0002_GET_PROJECT_BY_DIVISION_POPUP"
+   ]
+  },
+  {
+   "name": "ExcelUploadModal",
+   "screens": [
+    "SCP0005",
+    "SCP0041",
+    "SSP0022",
+    "SSP0023",
+    "SSP0026"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/distribution-route/DistributionRoute.tsx",
+    "features/supply/src/pages/stock-osp/StockOspPage.tsx",
+    "features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx",
+    "features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx",
+    "features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx"
+   ],
+   "files": [
+    "features/shipping/src/pages/distribution-route/components/modals/ExcelUploadModal.tsx",
+    "features/shipping/src/pages/shipment-plan-electrode/components/modals/ExcelUploadModal.tsx",
+    "features/shipping/src/pages/shipment-request-electrode/components/ExcelUploadModal.tsx",
+    "features/shipping/src/pages/shipment-request-pack/components/ExcelUploadModal.tsx",
+    "features/supply/src/pages/stock-osp/components/modals/ExcelUploadModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "OrderDetailModal",
+   "screens": [
+    "SSP0021",
+    "SSP0023",
+    "SSP0060",
+    "SSP0200"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx",
+    "features/shipping/src/pages/shipment-plan-electrode/ShipmentPlanElectrode.tsx",
+    "features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx",
+    "features/shipping/src/pages/shipment-change-request-plan/ShipmentChangeRequestPlan.tsx"
+   ],
+   "files": [
+    "features/shipping/src/pages/shipment-change-request-plan/components/modals/OrderDetailModal.tsx",
+    "features/shipping/src/pages/shipment-plan-electrode/components/modals/OrderDetailModal.tsx"
+   ],
+   "titles": [
+    "ERP Order Detail"
+   ],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [
+    "P_SSP0300_GET_ORDER_DETAIL"
+   ],
+   "menu_sp": []
+  },
+  {
+   "name": "BodItemRouteModal",
+   "screens": [
+    "SSP0026",
+    "SSP0045",
+    "SSP0046"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx",
+    "features/shipping/src/pages/shipment-request-semi/ShipmentRequestSemi.tsx",
+    "features/demand/src/pages/shipment-request-ssp0046/components/ShipmentRequestModals.tsx"
+   ],
+   "files": [
+    "features/demand/src/pages/shipment-request-ssp0046/components/modals/BodItemRouteModal.tsx",
+    "features/shipping/src/pages/shipment-request-pack/components/modals/BodItemRouteModal.tsx",
+    "features/shipping/src/pages/shipment-request-semi/components/modals/BodItemRouteModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [
+    "DMF0045",
+    "SCP0030"
+   ],
+   "sp": [],
+   "menu_sp": [
+    "DMF0045 Cell Biz SAVE: PKG_DMF0045.P_DMF0045_SAVE_SHIPMENT_REQUEST",
+    "DMF0045 Cell Biz SEARCH: PKG_DMF0045.P_DMF0045_GET_SHIPMENT_REQUEST",
+    "DMF0045 Pack Biz SAVE: PKG_DMF0045.P_DMF0045_SAVE_SHIPMENT_REQUEST",
+    "DMF0045 Pack Biz SEARCH: PKG_DMF0045.P_DMF0045_GET_SHIPMENT_REQUEST",
+    "DMF0045 spreadTitle SEARCH: PKG_DMF0045.P_DMF0045_GET_SPREAD_TITLE",
+    "DMF0045 titleSet SAVE: SCM0002_SET_TITLESET_POPUP",
+    "DMF0045 titleSet SEARCH: DMF0002_GET_TITLESET_POPUP",
+    "SCP0030 bodItem SAVE: PKG_SCP0030.P_SCP0030_SAVE_BOD_ITEM",
+    "SCP0030 bodItem SEARCH: PKG_SCP0030.P_SCP0030_GET_BOD_ITEM",
+    "SCP0030 bodItemExcluded SAVE: PKG_SCP0030.P_SCP0030_SAVE_BOD_EXCLUDED_ITEM",
+    "SCP0030 bodItemExcluded SEARCH: PKG_SCP0030.P_SCP0030_GET_BOD_EXCLUDED_ITEM",
+    "SCP0030 bodPopup SEARCH: PKG_SCP0030.P_SCP0030_GET_BOD_POPUP"
+   ]
+  },
+  {
+   "name": "CapaItemPopup",
+   "screens": [
+    "SCP0104",
+    "SCP0106",
+    "SCP0108"
+   ],
+   "used_in": [
+    "features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx",
+    "features/supply/src/pages/capa-line-assign/components/CapaLineAssignForm.tsx",
+    "features/supply/src/pages/capa-loss-plan/components/CapaLossPlanItemPopup.tsx",
+    "features/supply/src/pages/capa-lob-report/components/modals/CapaLobReportItemPopup.tsx"
+   ],
+   "files": [
+    "features/supply/src/components/CapaItemPopup.tsx"
+   ],
+   "titles": [
+    "Item by DivisionPopup"
+   ],
+   "headers": [],
+   "buttons": [],
+   "labels": [
+    "Div",
+    "Item"
+   ],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [
+    "SCM0002",
+    "SCP0022"
+   ],
+   "sp": [],
+   "menu_sp": [
+    "SCM0002 CapaItemPopup SEARCH: PKG_SCM0002.P_SCM0002_GET_CAPA_ITEM_POPUP",
+    "SCM0002 ElecPopup SEARCH: PKG_SCM0002.P_SCM0002_GET_ITEM_ELEC",
+    "SCM0002 ModelPopup SEARCH: PKG_SCM0002.P_SCM0002_GET_ITEM_BY_DIVISION_POPUP",
+    "SCM0002 ProjectByDivPopup SEARCH: PKG_SCM0002.P_SCM0002_GET_PROJECT_BY_DIVISION_POPUP",
+    "SCP0022 except SAVE: PKG_SCP0022.P_SCP0022_SAVE_FORMATION_EXCEPT",
+    "SCP0022 except SEARCH: PKG_SCP0022.P_SCP0022_GET_FORMATION_EXCEPT",
+    "SCP0022 exceptLt SAVE: PKG_SCP0022.P_SCP0022_SAVE_FORMATION_EXCEPT_LT",
+    "SCP0022 exceptLt SEARCH: PKG_SCP0022.P_SCP0022_GET_FORMATION_EXCEPT_LT",
+    "SCP0022 formation SAVE: PKG_SCP0022.P_SCP0022_SAVE_FORMATION",
+    "SCP0022 formation SEARCH: PKG_SCP0022.P_SCP0022_GET_FORMATION"
+   ]
+  },
+  {
+   "name": "ApprovalUserModal",
+   "screens": [
+    "SSP0200",
+    "SSP0201"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanModals.tsx",
+    "features/shipping/src/pages/shipment-change-request/ShipmentChangeRequest.tsx"
+   ],
+   "files": [
+    "features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "BodMasterModal",
+   "screens": [
+    "SCP0009",
+    "SCP0010"
+   ],
+   "used_in": [
+    "features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx",
+    "features/supply/src/pages/shipment-plan-semi/ShipmentPlanSemi.tsx"
+   ],
+   "files": [
+    "features/supply/src/components/bodMasterModal/BodMasterModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "ConfirmDetailModal",
+   "screens": [
+    "SSP0021",
+    "SSP0060"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx",
+    "features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx"
+   ],
+   "files": [
+    "features/shipping/src/components/confirm-detail-modal/ConfirmDetailModal.tsx"
+   ],
+   "titles": [
+    "Request Info Popup"
+   ],
+   "headers": [],
+   "buttons": [
+    "Request No",
+    "Requestor",
+    "Dept Name",
+    "Approval"
+   ],
+   "labels": [
+    "Request No",
+    "Requestor",
+    "Dept Name",
+    "Approval"
+   ],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "FixReasonModal",
+   "screens": [
+    "SCP0009",
+    "SCP0010"
+   ],
+   "used_in": [
+    "features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx",
+    "features/supply/src/pages/shipment-plan-semi/ShipmentPlanSemi.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/shipment-plan-fg/components/modals/FixReasonModal.tsx",
+    "features/supply/src/pages/shipment-plan-semi/components/FixReasonModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "ItemByDivisionModal",
+   "screens": [
+    "SCP0048",
+    "SSP0021"
+   ],
+   "used_in": [
+    "features/supply/src/pages/project-route-warranty/ProjectRouteWarranty.tsx",
+    "features/shipping/src/pages/shipment-plan-auto-ess/ShipmentPlanAutoEss.tsx"
+   ],
+   "files": [
+    "features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx",
+    "features/spms-demand/src/components/model-item-popup/ItemByDivisionModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [
+    "Div.",
+    "Team",
+    "End Customer",
+    "Sales Site",
+    "Project",
+    "Item Type"
+   ],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [
+    "COM0008"
+   ],
+   "sp": [],
+   "menu_sp": [
+    "COM0008 itemByDivision SEARCH: PKG_COM0000.P_COM0008_GET_ITEM_BY_DIVISION_POPUP",
+    "COM0008 itemBySmallDivision SEARCH: PKG_DMF0002.P_DMF0002_GET_ITEM_BY_SMALLDIVISION_POPUPEX"
+   ]
+  },
+  {
+   "name": "NewPlanModal",
+   "screens": [
+    "SCP0009",
+    "SCP0010"
+   ],
+   "used_in": [
+    "features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx",
+    "features/supply/src/pages/shipment-plan-semi/ShipmentPlanSemi.tsx"
+   ],
+   "files": [
+    "features/supply/src/components/newPlanModal/NewPlanModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [
+    "Div",
+    "Plan Date",
+    "Plan Type",
+    "Seq",
+    "Operation Group",
+    "Model",
+    "Project Code",
+    "Electrode Type",
+    "Project",
+    "Origin From Div",
+    "From Site",
+    "Origin To Div",
+    "To Site",
+    "BOD",
+    "Incoterms",
+    "Trans Mode",
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun",
+    "From",
+    "To"
+   ],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "RegionModal",
+   "screens": [
+    "SCP0005",
+    "SCP0007"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/distribution-route/DistributionRoute.tsx",
+    "features/supply/src/pages/bod/components/modals/BodDistributionRoutePopup.tsx"
+   ],
+   "files": [
+    "features/master/src/components/regionModal/RegionModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [
+    "Country",
+    "City"
+   ],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [
+    "COM0001"
+   ],
+   "sp": [],
+   "menu_sp": [
+    "COM0001 region SEARCH: PKG_COM0000.P_COM0001_GET_CITY_BY_COUNTRY_POPUP"
+   ]
+  },
+  {
+   "name": "BodDetailModal",
+   "screens": [
+    "SSP0012"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/shipment-plan-confirm-detail/ShipmentPlanConfirmDetail.tsx"
+   ],
+   "files": [
+    "features/shipping/src/pages/shipment-plan-confirm-detail/components/modals/BodDetailModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [
+    "PKG_SCM0002.P_SCM0002_SHIPMENT_PLAN_CONFIRM_BOD_POPUP"
+   ],
+   "menu_sp": []
+  },
+  {
+   "name": "BodDistributionRoutePopup",
+   "screens": [
+    "SCP0007"
+   ],
+   "used_in": [
+    "features/supply/src/pages/bod/Bod.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/bod/components/modals/BodDistributionRoutePopup.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [
+    "From Country",
+    "From City",
+    "Trans Mode",
+    "To Country",
+    "To City"
+   ],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [
+    "SCP0005"
+   ],
+   "sp": [],
+   "menu_sp": [
+    "SCP0005 Distribution Route UPLOAD: PKG_SCP0005.P_SCP0005_EXCEL_UPLOAD",
+    "SCP0005 Distribution Route UPLOAD_SAVE: PKG_SCP0005.P_SCP0005_EXCEL_UPLOAD",
+    "SCP0005 history SEARCH: PKG_SCP0005.P_SCP0005_GET_ROUTE_HIST",
+    "SCP0005 route SAVE: PKG_SCP0005.P_SCP0005_SAVE_ROUTE",
+    "SCP0005 route SEARCH: PKG_SCP0005.P_SCP0005_GET_DISTRIBUTION_ROUTE",
+    "SCP0005 route SEARCH_CITY: PKG_SCP0005.P_SCP0005_GET_COUNTRY_CITY",
+    "SCP0005 route SEARCH_ROUTEID: PKG_SCP0005.P_SCP0005_GET_ROUTEID"
+   ]
+  },
+  {
+   "name": "BodItemModal",
+   "screens": [
+    "SSP0022"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx"
+   ],
+   "files": [
+    "features/shipping/src/pages/shipment-request-electrode/components/modals/BodItemModal.tsx"
+   ],
+   "titles": [
+    "Model by DivisionPopup"
+   ],
+   "headers": [],
+   "buttons": [
+    "To Site"
+   ],
+   "labels": [
+    "To Site"
+   ],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "BulkInsertModal",
+   "screens": [
+    "SCP0120"
+   ],
+   "used_in": [
+    "features/supply/src/pages/constraint-mgmt/ConstraintMgmt.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/constraint-mgmt/components/BulkInsertModal.tsx"
+   ],
+   "titles": [
+    "Bulk Insert"
+   ],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "BulkUpdateModal",
+   "screens": [
+    "SCP0098"
+   ],
+   "used_in": [
+    "features/supply/src/pages/capa-mobility-it/CapaMobilityIt.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/capa-mobility-it/components/modals/BulkUpdateModal.tsx"
+   ],
+   "titles": [
+    "Bulk Update"
+   ],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "CapaLineAssignModelModal",
+   "screens": [
+    "SCP0104"
+   ],
+   "used_in": [
+    "features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/capa-line-assign/components/modals/CapaLineAssignModelModal.tsx"
+   ],
+   "titles": [
+    "CAPA Line Assign Search"
+   ],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "CapaLineModal",
+   "screens": [
+    "SCP0104"
+   ],
+   "used_in": [
+    "features/supply/src/pages/capa-line-assign/CapaLineAssign.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/capa-line-assign/components/modals/CapaLineModal.tsx"
+   ],
+   "titles": [
+    "CAPA Line Search"
+   ],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "CapaLobReportColumnModal",
+   "screens": [
+    "SCP0108"
+   ],
+   "used_in": [
+    "features/supply/src/pages/capa-lob-report/CapaLobReport.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/capa-lob-report/components/modals/CapaLobReportColumnModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "CapaLobReportItemPopup",
+   "screens": [
+    "SCP0108"
+   ],
+   "used_in": [
+    "features/supply/src/pages/capa-lob-report/CapaLobReport.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/capa-lob-report/components/modals/CapaLobReportItemPopup.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "CapaLossPlanColumnModal",
+   "screens": [
+    "SCP0106"
+   ],
+   "used_in": [
+    "features/supply/src/pages/capa-loss-plan/CapaLossPlan.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/capa-loss-plan/components/CapaLossPlanColumnModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "CapaLossPlanItemPopup",
+   "screens": [
+    "SCP0106"
+   ],
+   "used_in": [
+    "features/supply/src/pages/capa-loss-plan/CapaLossPlan.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/capa-loss-plan/components/CapaLossPlanItemPopup.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "CapaNewModelPopup",
+   "screens": [
+    "SCP0006"
+   ],
+   "used_in": [
+    "features/supply/src/pages/project-route/ProjectRoute.tsx"
+   ],
+   "files": [
+    "features/master/src/components/capaNewModelPopup/CapaNewModelPopup.tsx"
+   ],
+   "titles": [
+    "CAPA New Model"
+   ],
+   "headers": [],
+   "buttons": [],
+   "labels": [
+    "Division",
+    "Group",
+    "Plant",
+    "Building",
+    "Line",
+    "Operation",
+    "Model/Nickname",
+    "Material",
+    "Nick Name"
+   ],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [
+    "SCP0049",
+    "SYS0011"
+   ],
+   "sp": [],
+   "menu_sp": [
+    "SCP0049 CAPA UPLOAD: PKG_SCP0049.P_CAPA_EXCEL_UPLOAD",
+    "SCP0049 CAPA UPLOAD_SAVE: PKG_SCP0049.P_CAPA_EXCEL_UPLOAD",
+    "SCP0049 calendar SEARCH: PKG_SCP0049.P_GET_SHEET_CALENDAR",
+    "SCP0049 calendarPopup SEARCH: PKG_SCP0049.P_GET_SHEET_CALENDAR_POPUP",
+    "SCP0049 capa SAVE: PKG_SCP0049.P_SAVE_CAPA",
+    "SCP0049 capa SEARCH: PKG_SCP0049.P_GET_CAPA",
+    "SCP0049 dayRange SEARCH: PKG_SCP0049.P_GET_DAY_RANGE",
+    "SCP0049 find SEARCH: PKG_SCP0049.P_FIND",
+    "SCP0049 fpInstance SEARCH: PR_UI_FP01886_AUTHORITY_REQUEST",
+    "SCP0049 mailSend SAVE: PKG_SCP0049.P_SAVE_MAIL_SEND_REQUEST",
+    "SCP0049 newModel SAVE: PKG_SCP0049.P_SAVE_NEW_MODEL",
+    "SCP0049 newModel SEARCH: PKG_SCP0049.P_GET_NEW_MODEL",
+    "SCP0049 newVersion SAVE: PKG_SCP0049.P_SAVE_NEW_VERSION",
+    "SCP0049 newVersion SEARCH: PKG_SCP0049.P_GET_NEW_VERSION_INFO",
+    "SCP0049 userTitle SEARCH: PKG_SCP0049.P_GET_SHEET_USER_TITLE",
+    "SYS0011 authority SEARCH: PKG_SYS0011.P_SYS0011_GET_AUTH_DATA",
+    "SYS0011 division RETRIEVE: P_SCM0008_GET_DIVISION_LIST",
+    "SYS0011 division SEARCH: PKG_SYS0011.P_SYS0011_GET_DIVISION_DATA",
+    "SYS0011 main RETRIEVE: P_SCM0008_GET_AUTH_GROUP_INFO",
+    "SYS0011 myAuth ADD: PKG_SYS0011.P_SYS0011_SAVE_MY_AUTH_DATA",
+    "SYS0011 myAuth DELETE: PKG_SYS0011.P_SYS0011_SAVE_MY_AUTH_DATA",
+    "SYS0011 myAuth REQUEST: PKG_SYS0011.P_SYS0011_SAVE_MY_AUTH_DATA",
+    "SYS0011 myAuth RETRIEVE: P_SCM0008_GET_MY_AUTH_LIST",
+    "SYS0011 myAuthorityList SAVE: PKG_SYS0011.P_SYS0011_SAVE_MY_AUTH_DATA",
+    "SYS0011 myAuthorityList SEARCH: PKG_SYS0011.P_SYS0011_GET_MY_AUTH_DATA",
+    "SYS0011 userInfo RETRIEVE: P_SCM0008_GET_CURRENT_USER",
+    "SYS0011 userInfo SAVE: PKG_SYS0011.P_SYS0011_SAVE_USER_INFO_DATA",
+    "SYS0011 userInfo SEARCH: PKG_SYS0011.P_SYS0011_GET_USER_INFO_DATA"
+   ]
+  },
+  {
+   "name": "CapaSpeedPlanColumnModal",
+   "screens": [
+    "SCP0105"
+   ],
+   "used_in": [
+    "features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanColumnModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "CapaSpeedPlanItemPopup",
+   "screens": [
+    "SCP0105"
+   ],
+   "used_in": [
+    "features/supply/src/pages/capa-speed-plan/CapaSpeedPlan.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/capa-speed-plan/components/CapaSpeedPlanItemPopup.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "CapaTeepReportColumnModal",
+   "screens": [
+    "SCP0107"
+   ],
+   "used_in": [
+    "features/supply/src/pages/capa-teep-report/CapaTeepReport.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/capa-teep-report/components/modals/CapaTeepReportColumnModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "CityByCountryModal",
+   "screens": [
+    "SCP0001"
+   ],
+   "used_in": [
+    "features/supply/src/pages/plant-site/components/PlantSiteGrid.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/plant-site/components/modals/CityByCountryModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [
+    "COM0001",
+    "COM0002"
+   ],
+   "sp": [],
+   "menu_sp": [
+    "COM0001 region SEARCH: PKG_COM0000.P_COM0001_GET_CITY_BY_COUNTRY_POPUP",
+    "COM0002 customer SEARCH: PKG_COM0000.P_COM0002_GET_CUSTOMER_BY_DIVISION_POPUP"
+   ]
+  },
+  {
+   "name": "CopySelectModal",
+   "screens": [
+    "SCP0098"
+   ],
+   "used_in": [
+    "features/supply/src/pages/capa-mobility-it/CapaMobilityIt.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/capa-mobility-it/components/modals/CopySelectModal.tsx"
+   ],
+   "titles": [
+    "Copy Type"
+   ],
+   "headers": [],
+   "buttons": [
+    "Week",
+    "Month"
+   ],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "CustomerModal",
+   "screens": [
+    "SCP0001"
+   ],
+   "used_in": [
+    "features/supply/src/pages/plant-site/components/PlantSiteCustomerGrid.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/plant-site/components/modals/CustomerModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [
+    "COM0001",
+    "COM0002"
+   ],
+   "sp": [],
+   "menu_sp": [
+    "COM0001 region SEARCH: PKG_COM0000.P_COM0001_GET_CITY_BY_COUNTRY_POPUP",
+    "COM0002 customer SEARCH: PKG_COM0000.P_COM0002_GET_CUSTOMER_BY_DIVISION_POPUP"
+   ]
+  },
+  {
+   "name": "ElectrodeItemByDivisionModal",
+   "screens": [
+    "SSP0024"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/shipment-master-electrode/ShipmentMasterElectrode.tsx"
+   ],
+   "files": [
+    "features/shipping/src/pages/shipment-master-electrode/components/modals/ElectrodeItemByDivisionModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "ExcelOptionModal",
+   "screens": [
+    "SCP0098"
+   ],
+   "used_in": [
+    "features/supply/src/pages/capa-mobility-it/CapaMobilityIt.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/capa-mobility-it/components/modals/ExcelOptionModal.tsx"
+   ],
+   "titles": [
+    "SELECT Excel Export Option"
+   ],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "GetBodItemModal",
+   "screens": [
+    "SCP0030"
+   ],
+   "used_in": [
+    "features/supply/src/pages/bod-item/BodItem.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/bod-item/components/modals/GetBodItemModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "GlobalPsiElecDrilldownModal",
+   "screens": [
+    "SCP0095"
+   ],
+   "used_in": [
+    "features/supply/src/pages/global-psi-elec/GlobalPsiElec.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/global-psi-elec/components/GlobalPsiElecDrilldownModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "GroupCodeRtfGubunModal",
+   "screens": [
+    "SCP0080"
+   ],
+   "used_in": [
+    "features/supply/src/pages/group-code-management/GroupCodeManagement.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/group-code-management/components/GroupCodeRtfGubunModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "InsertMultipleModal",
+   "screens": [
+    "SSP0200"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanModals.tsx"
+   ],
+   "files": [
+    "features/shipping/src/pages/shipment-change-request-plan/components/modals/InsertMultipleModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "ItemByPlantSiteModal",
+   "screens": [
+    "SCP0037"
+   ],
+   "used_in": [
+    "features/supply/src/pages/operation-lt/components/OperationLTGrid.tsx"
+   ],
+   "files": [
+    "features/master/src/components/itemByPlantSiteModal/ItemByPlantSiteModal.tsx"
+   ],
+   "titles": [
+    "Item by DivisionPopup"
+   ],
+   "headers": [],
+   "buttons": [],
+   "labels": [
+    "Div.",
+    "Site",
+    "Item"
+   ],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [
+    "COM0014"
+   ],
+   "sp": [],
+   "menu_sp": [
+    "COM0014 itemByPlantSite SEARCH: PKG_SCM0002.P_SCM0002_GET_ITEM_BY_PLANT_SITE_POPUP"
+   ]
+  },
+  {
+   "name": "NoWorkBatchModal",
+   "screens": [
+    "SCP0126"
+   ],
+   "used_in": [
+    "features/supply/src/pages/opt-capa/OptCapa.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/opt-capa/components/modals/NoWorkBatchModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [
+    "PKG_SCP0126.P_SCP0126_SAVE_NO_WORK_BATCH"
+   ],
+   "menu_sp": []
+  },
+  {
+   "name": "NoWorkExcelUploadModal",
+   "screens": [
+    "SCP0126"
+   ],
+   "used_in": [
+    "features/supply/src/pages/opt-capa/OptCapa.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/opt-capa/components/modals/NoWorkExcelUploadModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "NoWorkWeekModal",
+   "screens": [
+    "SCP0126"
+   ],
+   "used_in": [
+    "features/supply/src/pages/opt-capa/OptCapa.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/opt-capa/components/modals/NoWorkWeekModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "OwnerSelectModal",
+   "screens": [
+    "SCP0121"
+   ],
+   "used_in": [
+    "features/supply/src/pages/plan-group-master/components/modals/PlanGroupInfoModal.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/plan-group-master/components/modals/OwnerSelectModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "PlanGroupInfoModal",
+   "screens": [
+    "SCP0121"
+   ],
+   "used_in": [
+    "features/supply/src/pages/plan-group-master/PlanGroupMaster.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/plan-group-master/components/modals/PlanGroupInfoModal.tsx"
+   ],
+   "titles": [
+    "Plan Group Info"
+   ],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "PlanIdCreatePopup",
+   "screens": [
+    "SCP0123"
+   ],
+   "used_in": [
+    "features/supply/src/pages/plan-control/PlanControl.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/plan-control/components/PlanIdCreatePopup.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [
+    "Plan Type",
+    "Plan ID",
+    "Plan Group",
+    "Plan Horizon",
+    "FCST Version",
+    "Cell",
+    "Period",
+    "Parameter"
+   ],
+   "labels": [
+    "Plan Type",
+    "Plan ID",
+    "Plan Group",
+    "Plan Horizon",
+    "FCST Version",
+    "Cell",
+    "Period",
+    "Parameter",
+    "Desc."
+   ],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [
+    "PKG_SCP0123.P_SCP0123_GET_PLAN_ID_INFO",
+    "PKG_SCP0123.P_SCP0123_SAVE_PLAN_ID_CREATE_82",
+    "PKG_SCP0123.P_SCP0123_SAVE_PLAN_ID_CREATE"
+   ],
+   "menu_sp": []
+  },
+  {
+   "name": "ProductionPlanFixReasonModal",
+   "screens": [
+    "SCP0013"
+   ],
+   "used_in": [
+    "features/supply/src/pages/production-plan-line/ProductionPlanLine.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/production-plan-line/components/modals/ProductionPlanFixReasonModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "ProductionPlanInsertModal",
+   "screens": [
+    "SCP0013"
+   ],
+   "used_in": [
+    "features/supply/src/pages/production-plan-line/ProductionPlanLine.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/production-plan-line/components/modals/ProductionPlanInsertModal.tsx"
+   ],
+   "titles": [
+    "Production Plan Insert"
+   ],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [
+    "PKG_SCP0013.P_SCP0013_GET_LINE_NEW_CHECK",
+    "PKG_SCP0013.P_SCP0013_SAVE_LINE_POPUP"
+   ],
+   "menu_sp": []
+  },
+  {
+   "name": "ProductionPlanLineLoadModal",
+   "screens": [
+    "SCP0013"
+   ],
+   "used_in": [
+    "features/supply/src/pages/production-plan-line/ProductionPlanLine.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/production-plan-line/components/modals/ProductionPlanLineLoadModal.tsx"
+   ],
+   "titles": [
+    "Line Load(%) Popup"
+   ],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "ProjectRouteListSaveModal",
+   "screens": [
+    "SCP0006"
+   ],
+   "used_in": [
+    "features/supply/src/pages/project-route/ProjectRoute.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/project-route/components/modals/ProjectRouteListSaveModal.tsx"
+   ],
+   "titles": [
+    "Project Route List For Save"
+   ],
+   "headers": [],
+   "buttons": [
+    "Model",
+    "Item Code"
+   ],
+   "labels": [
+    "Div.",
+    "Model",
+    "Item Code"
+   ],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [
+    "PKG_SCM0002.P_SCM0002_GET_PROJECT_ROUTE_LIST_FORSAVE_POPUP"
+   ],
+   "menu_sp": []
+  },
+  {
+   "name": "RequestorPicItemByDivisionModal",
+   "screens": [
+    "SSP0025"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/shipment-requestor-pic/ShipmentRequestorPic.tsx"
+   ],
+   "files": [
+    "features/shipping/src/pages/shipment-requestor-pic/components/modals/RequestorPicItemByDivisionModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "ShipmentChangeRequestDraftingModal",
+   "screens": [
+    "SSP0015"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/shipment-plan-mobility-it/ShipmentPlanMobilityIt.tsx"
+   ],
+   "files": [
+    "features/shipping/src/pages/shipment-plan-mobility-it/components/ShipmentChangeRequestDraftingModal.tsx"
+   ],
+   "titles": [
+    "Request Info Popup"
+   ],
+   "headers": [],
+   "buttons": [],
+   "labels": [
+    "Request No",
+    "Requestor",
+    "Dept Name",
+    "Approval",
+    "Title",
+    "Change Reason",
+    "Reason Detail"
+   ],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [
+    "PKG_SSP0003.P_SSP0003_GET_REQ_DRAFTING"
+   ],
+   "menu_sp": []
+  },
+  {
+   "name": "ShipmentLotSizeBatchModal",
+   "screens": [
+    "SCP0028"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.tsx"
+   ],
+   "files": [
+    "features/shipping/src/pages/shipment-lot-size/components/modals/ShipmentLotSizeBatchModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "ShipmentOrderDetailModal",
+   "screens": [
+    "SSP0015"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/shipment-plan-mobility-it/ShipmentPlanMobilityIt.tsx"
+   ],
+   "files": [
+    "features/shipping/src/pages/shipment-plan-mobility-it/components/ShipmentOrderDetailModal.tsx"
+   ],
+   "titles": [
+    "ERP Order Detail"
+   ],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [
+    "P_SSP0300_GET_ORDER_DETAIL"
+   ],
+   "menu_sp": []
+  },
+  {
+   "name": "ShipmentPlanRequestModal",
+   "screens": [
+    "SSP0019"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/shipment-change-history/ShipmentChangeHistory.tsx"
+   ],
+   "files": [
+    "features/shipping/src/pages/shipment-change-history/components/modals/ShipmentPlanRequestModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [
+    "Request No",
+    "Requestor",
+    "Dept Name",
+    "Approval",
+    "Title",
+    "Change Reason",
+    "Reason Detail"
+   ],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [
+    "PKG_SSP0003.P_SSP0003_GET_REQ_DRAFTING"
+   ],
+   "menu_sp": []
+  },
+  {
+   "name": "ShipmentPsiMemoModal",
+   "screens": [
+    "SSP0015"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/shipment-plan-mobility-it/ShipmentPlanMobilityIt.tsx"
+   ],
+   "files": [
+    "features/shipping/src/pages/shipment-plan-mobility-it/components/ShipmentPsiMemoModal.tsx"
+   ],
+   "titles": [
+    "Memo"
+   ],
+   "headers": [],
+   "buttons": [
+    "Div",
+    "Plan Date",
+    "From Site",
+    "Model",
+    "Date",
+    "Measure",
+    "WH in Qty",
+    "Prod Qty",
+    "Change Qty",
+    "Gap Qty",
+    "Before Qty"
+   ],
+   "labels": [
+    "Div",
+    "Plan Date",
+    "From Site",
+    "Model",
+    "Date",
+    "Measure",
+    "WH in Qty",
+    "Prod Qty",
+    "Change Qty",
+    "Gap Qty",
+    "Before Qty"
+   ],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "ShipmentRequestDetailModal",
+   "screens": [
+    "SSP0012"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/shipment-plan-confirm-detail/ShipmentPlanConfirmDetail.tsx"
+   ],
+   "files": [
+    "features/shipping/src/pages/shipment-plan-confirm-detail/components/modals/ShipmentRequestDetailModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [
+    "Request No",
+    "Requestor",
+    "Dept Name",
+    "Approval",
+    "Title",
+    "Change Reason",
+    "Reason Detail"
+   ],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [
+    "PKG_SSP0003.P_SSP0003_GET_REQ_DRAFTING"
+   ],
+   "menu_sp": []
+  },
+  {
+   "name": "ShipmentRequestInsertModal",
+   "screens": [
+    "SSP0022"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx"
+   ],
+   "files": [
+    "features/shipping/src/pages/shipment-request-electrode/components/modals/ShipmentRequestInsertModal.tsx"
+   ],
+   "titles": [
+    "Shipment Request Insert"
+   ],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [
+    "PKG_SSP0022.P_SSP0022_GET_ITEM_POPUP"
+   ],
+   "menu_sp": []
+  },
+  {
+   "name": "ShipmentRequestModal",
+   "screens": [
+    "SSP0060"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/shipment-plan/ShipmentPlan.tsx"
+   ],
+   "files": [
+    "features/shipping/src/pages/shipment-plan/components/modals/ShipmentRequestModal.tsx"
+   ],
+   "titles": [],
+   "headers": [
+    "Confirmed",
+    "Change"
+   ],
+   "buttons": [
+    "Auto Set"
+   ],
+   "labels": [
+    "Change Reason",
+    "Reason Detail"
+   ],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [
+    "PKG_SSP0060.P_SSP0060_SAVE_SHIPMENT_REQUEST_CONFIRM"
+   ],
+   "menu_sp": []
+  },
+  {
+   "name": "ShipmentWorkingDayBulkModal",
+   "screens": [
+    "SSP0005"
+   ],
+   "used_in": [
+    "features/shipping/src/pages/shipment-working-day/ShipmentWorkingDay.tsx"
+   ],
+   "files": [
+    "features/shipping/src/pages/shipment-working-day/components/ShipmentWorkingDayBulkModal.tsx"
+   ],
+   "titles": [
+    "Bulk Update"
+   ],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "ShipmentWorkingDayOspInputModal",
+   "screens": [
+    "SCP0096"
+   ],
+   "used_in": [
+    "features/supply/src/pages/shipment-working-day-osp/ShipmentWorkingDayOsp.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/shipment-working-day-osp/components/ShipmentWorkingDayOspInputModal.tsx"
+   ],
+   "titles": [
+    "Bulk Update"
+   ],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "VendorModal",
+   "screens": [
+    "SCP0001"
+   ],
+   "used_in": [
+    "features/supply/src/pages/plant-site/components/PlantSiteGrid.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/plant-site/components/modals/VendorModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [
+    "Packer"
+   ],
+   "labels": [
+    "Packer"
+   ],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [
+    "COM0001",
+    "COM0002"
+   ],
+   "sp": [],
+   "menu_sp": [
+    "COM0001 region SEARCH: PKG_COM0000.P_COM0001_GET_CITY_BY_COUNTRY_POPUP",
+    "COM0002 customer SEARCH: PKG_COM0000.P_COM0002_GET_CUSTOMER_BY_DIVISION_POPUP"
+   ]
+  },
+  {
+   "name": "VersionInfoModal",
+   "screens": [
+    "SCP0049"
+   ],
+   "used_in": [
+    "features/supply/src/pages/capa/Capa.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/capa/components/modals/VersionInfoModal.tsx"
+   ],
+   "titles": [],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": false,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  },
+  {
+   "name": "WorkingTimeInputModal",
+   "screens": [
+    "SCP0019"
+   ],
+   "used_in": [
+    "features/supply/src/pages/working-time/WorkingTime.tsx"
+   ],
+   "files": [
+    "features/supply/src/pages/working-time/components/WorkingTimeInputModal.tsx"
+   ],
+   "titles": [
+    "Bulk Update"
+   ],
+   "headers": [],
+   "buttons": [],
+   "labels": [],
+   "calls": [],
+   "procs": [],
+   "select": true,
+   "save": false,
+   "menu_ids": [],
+   "sp": [],
+   "menu_sp": []
+  }
+ ]
+}

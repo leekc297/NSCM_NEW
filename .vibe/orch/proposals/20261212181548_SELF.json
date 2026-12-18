@@ -3,7 +3,7 @@
   "at": "2026-12-12T18:15:48+09:00",
   "ms": 1797066948328,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "glasscss 를 쓰지 않는 웹뷰 n개 파일의 초록 고정값 n줄을 파랑 회색으로 바꿈",
   "title": "glassCss 를 쓰지 않는 웹뷰 6개 파일의 초록 고정값 14줄을 파랑 회색으로 바꿈",
   "evidence": "2026-12-12 17:56 grep 결과: jobs.js:195,213,272,322 · workbench.js:2482,2666,2686 · orch-orbit.js:85,193,201 · flow-panel.js:195,246 · extension.js:860 · menu-view.js:240. 사용자 지시 R405(초록 계열 사용 안 함)",
@@ -149,7 +149,63 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T07:46:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T07:46:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10626, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:45:50), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self0746"
+    },
+    {
+      "at": "2026-12-17T07:46:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17 07:50:56",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-17T07:53:34+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10626, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 7개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 webview-kit.js, extension.js, flow-panel.js, jobs.js, menu-view.js, orch-orbit.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17 07:53:35",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261217075335_SELF"
+    },
+    {
+      "at": "2026-12-17T07:53:35+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-17 07:48:26 node --check 7개 파일 CHECK_OK. 초록 고정값 grep 14줄 → 0줄. t_webview_syntax.js 'ALL PASS'. 07:50:21 run_all.js --only 142개 'ALL OK  파일 142/142  PASS 5919  FAIL 0  재실행 0  삭제 0  동시 8  동시실패 단독통과 0  77s'. doc_style.py --quiet: jobs.js 위반 0, workbench.js 위반 2(반영 전 2), orch-orbit.js 0, flow-pa · 변경 10개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/extension.js.style.csv, Doc/_doc_style/jobs.js.style.csv, Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T07-46-40_20261212181548SELF_claude_orch.log",
+      "sec": 249,
+      "costUsd": 1.4063738000000001,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "Doc/_doc_style/jobs.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/flow-panel.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/menu-view.js",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/webview-kit.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T08:10:15+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T08:09:24+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261210035929_SELF",
@@ -281,5 +337,88 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797461174095,
+  "autoFp": "2d9d5d5e64",
+  "applyStartMs": 1797461200594,
+  "aiEndMs": 1797461450091,
+  "verifyJudge": {
+    "at": "2026-12-17T07:50:57+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10626, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261217_self0746",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "webview-kit.js",
+    "extension.js",
+    "flow-panel.js",
+    "jobs.js",
+    "menu-view.js",
+    "orch-orbit.js",
+    "workbench.js"
+  ],
+  "appliedMs": 1797461611271,
+  "synced": [
+    "webview-kit.js",
+    "extension.js",
+    "flow-panel.js",
+    "jobs.js",
+    "menu-view.js",
+    "orch-orbit.js",
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -rnE '#3fb950|#56d364' tools/VibeManager --include=*.js --exclude-dir=test --exclude-dir=node_modules: 반영 전 14줄 → 반영 뒤 0줄(07:48:26). node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 반영 전 ALL PASS(개선안 기재값) → 반영 뒤 ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/webview-kit.js",
+      "tools/VibeManager/jobs.js",
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/orch-orbit.js",
+      "tools/VibeManager/flow-panel.js",
+      "tools/VibeManager/extension.js",
+      "tools/VibeManager/menu-view.js"
+    ],
+    "verify_result": "2026-12-17 07:48:26 node --check 7개 파일 CHECK_OK. 초록 고정값 grep 14줄 → 0줄. t_webview_syntax.js 'ALL PASS'. 07:50:21 run_all.js --only 142개 'ALL OK  파일 142/142  PASS 5919  FAIL 0  재실행 0  삭제 0  동시 8  동시실패 단독통과 0  77s'. doc_style.py --quiet: jobs.js 위반 0, workbench.js 위반 2(반영 전 2), orch-orbit.js 0, flow-panel.js 0, extension.js 0, menu-view.js 0, webview-kit.js 0. 늘어난 파일 없음",
+    "obsolete": null,
+    "note": "webview-kit.js:122 에 OK_COLOR 상수를 두고 GLASS_VARS 의 --ok 와 module.exports 에서 씀. 다른 파일은 템플릿 문자열 안이라 ${require('./webview-kit').OK_COLOR} 로 넣음(줄마다 감싼 백틱 시작 줄 확인: jobs.js 194, workbench.js 2671, extension.js 918, menu-view.js 236, flow-panel.js 217). orch-orbit.js CSS 는 orchestra.js glassCss 의 --ok 를 받으므로 기본값만 지움. workbench.js 2879 .step.done .sno 는 color-mix(var(--ok) calc(18%*var(--kf,1))) 로 바꿔 종전 불투명도 비율을 유지함. 대기 안 10건은 이번 반영으로 해결되지 않아 also_resolved 에 적지 않음(dpAcc webview-kit 0, workbench 1, orchestra 1 · replyWait, sgReply 각 1 · 'Thinking…' 2 · dropAsisSteps(item.steps) 1). 창 다시 로드 뒤 실제 색 확인 미실행.",
+    "also_resolved": [],
+    "followups": [
+      {
+        "title": "workbench.js 에 남은 rgba(63,185,80) 초록 8줄과 밝은 테마 완료 번호 #1a7f37 을 var(--ok) 로 바꿈",
+        "evidence": "2026-12-17 07:47 grep: workbench.js:2813, 2848, 2869, 2888, 2945, 2947, 2959, 3215 에 rgba(63,185,80) · 2882 body.vscode-light .step.done .sno{color:#1a7f37}. 검사 조건이 #3fb950, #56d364 뿐이라 이번 안 범위 밖. 사용자 지시 R405(초록 계열 사용 안 함)",
+        "targets": [
+          "tools/VibeManager/workbench.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "rgba(63,185,80,a) → color-mix(in srgb,var(--ok) a*100%,transparent). 2882 의 .step.done .sno 밝은 테마 color:#1a7f37 → 지움 또는 var(--ok)",
+        "verify": "grep -cE '63,185,80|#1a7f37' tools/VibeManager/workbench.js: 지금 반영 전 미측정(줄 9개 확인) → 기대 0. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager ALL PASS",
+        "rollback": "workbench.js .bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261212181548_SELF",
+  "effectiveMs": 1797462564105,
+  "effectiveAt": "2026-12-17T08:09:24+09:00"
 }

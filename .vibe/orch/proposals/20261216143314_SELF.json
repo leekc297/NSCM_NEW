@@ -18,13 +18,51 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-18T09:42:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T09:43:15+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11036, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:41:05), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0942"
+    },
+    {
+      "at": "2026-12-18T09:46:03+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T09:49:45+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 반영 안 됨: before_after 판단 결과 = 절 넣지 않음. 근거: extension.js:844-845 wizardOpts 가 vibe-ctx packsDirOf(p) 결과를 packsDir 로 넘김. vm-wizard-panel.js:78-79 pathsOf 는 wm.basePaths(vm-wizard-model.js:19 vc.packsDirOf(p)) 의 packsDir 를 씀. vm-wizard-panel.js:150 은 approvalLog 만 씀. 73줄 예비 경로까지 내려가는 호출 없음. 예비 경로 root/t · AI 편집만 되돌림(대상 파일 1개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-18T09-46-03_20261216143314SELF_claude_orch.log",
+      "sec": 87,
+      "costUsd": 0.5858275999999999,
+      "files": []
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261213191857_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797400663472,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": false,
+  "autoTries": 0,
+  "autoMs": 1797554515497,
+  "autoFp": "21c1ecf4e9",
+  "applyStartMs": 1797554763831,
+  "aiEndMs": 1797554850940,
+  "verifyJudge": {
+    "at": "2026-12-18T09:49:45+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "noWave": true
 }

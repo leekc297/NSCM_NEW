@@ -1,0 +1,94 @@
+{
+  "id": "20261218070316_VISION",
+  "at": "2026-12-18T07:03:16+09:00",
+  "ms": 1797544996556,
+  "source": "vision",
+  "status": "planned",
+  "sig": "ln|useraxis|reloadinremaining",
+  "title": "개념 재정립: 남은 항목을 주인(AI, 사용자, 반영 조건)별로 판정해 추천 프롬프트에는 AI 몫만 넣음",
+  "evidence": "user_checks.json:1341-1398 · workbench.js:3698 userOwn, 3700 reloadChk('다시 로드'와 '확인' 둘 다 필요) · orchestra.js:1128-1131 sgPick 거르기 없음 · next-prompt.js:17-28 clean 다시 로드 판정 없음 · run-rule.js:29 · CHANGELOG.md:642-644, 2199-2201 · .vibe/history/_공통 Grep: 12-05~12-16 11개 파일, 12-17 이후 0건. 겹치는 열린 안 20261217122939_SELF(orchestra.js, next-prompt.js 일부), 20261218024830_SELF(감지기)는 대상 일부만 같아 dupOf 없음 · 진단 사다리 묶음 L4|useraxis|reloadInRemaining · 문서 .vibe/orch/vision/concept_20261218_L4_useraxis_reloadInRemaining.md",
+  "targets": [
+    "tools/VibeManager/webview-kit.js",
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/next-prompt.js",
+    "tools/VibeManager/run-rule.js",
+    "tools/VibeManager/test/t_sugg_owner.js",
+    "tools/VibeManager/test/t_sugg_reply.js",
+    "tools/VibeManager/test/t_next_prompt_echo.js",
+    "tools/VibeManager/test/t_orch_busy.js"
+  ],
+  "before_after": "지금: 남은 항목 1개 목록에 AI 할 일, 사용자 할 일, 다시 로드가 섞이고, 창 3곳이 금지 낱말로 따로 뺌(VMO 창과 AI 추천은 빼지 않음). 바꾼 뒤: 공용 함수 1개가 항목마다 주인을 판정하고 VMA, VMU, VMO, AI 추천은 AI 몫만 '남은 항목 진행해 주세요'에 넣음. 다시 로드는 본문 1줄과 VM 반영 대기 표시로만 보임",
+  "verify": "node tools/VibeManager/test/t_sugg_owner.js(U115, U117, U119, U120 원문 4건: 지금 3건 통과 판정(정적 대입), 기대 0건 통과, U119 AI 몫 'CPU 상위 함수 확인' 유지) · t_sugg_reply.js, t_wb_vma_style.js, t_vma_vmo_label.js, t_next_prompt_echo.js, t_orch_busy.js, t_webview_syntax.js 통과 · 효력 뒤 7일 .vibe/history 보낸 글 중 '남은 항목 진행해 주세요'+'다시 로드' Grep 0건(지금 12-17 이후 0건, 12-05~12-16 11개 파일)",
+  "rollback": "대상 파일 .bak_<yyyymmdd>_orch 백업으로 복원. 빠르게 끄려면 itemOwner 가 항상 ai 를 돌려주게 1줄 바꿈",
+  "impact": "core",
+  "level": "L4",
+  "levelWhy": "useraxis 묶음 reloadInRemaining 7일 지적 4건(U115 12-15 23:35, U117 12-16 00:56, U119 01:35, U120 07:17) ≥ 3. L3 조치(run-rule.js 18) 12-16 12:21, workbench.js reloadChk 12-17 12:29) 뒤 재발 0건(12-17 세션 46개)이지만 판정이 금지 낱말뿐이라 U115, U117, U120 원문이 지금도 통과함(정적 대입)",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18 07:03:48",
+      "by": "VMO",
+      "what": "같은 묶음 재발: 새 L4 진단 대신 이 안을 BATCH JOB 맨 앞으로 올림"
+    },
+    {
+      "at": "2026-12-18T07:04:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "L4 단계 원장으로 진행(단계 6개, 단계마다 하위 안 반영). 원장 .vibe/orch/vision/plans.json"
+    }
+  ],
+  "newFiles": [
+    "tools/VibeManager/test/t_sugg_owner.js"
+  ],
+  "deletes": [],
+  "plain": {
+    "what": "AI 답 끝에 '이어서 할 일'을 추천할 때 사용자가 할 일(창 다시 로드, 클라우드 실행)은 빼고 AI 가 할 일만 넣습니다. VMA, VMU, VMO 창이 같은 기준을 씁니다.",
+    "risk": "AI 가 할 일을 사용자 몫으로 잘못 보면 추천 글에서 그 일이 빠집니다. 답 본문의 남은 항목 목록은 그대로 보입니다.",
+    "undo": "바꾼 파일을 백업으로 되돌리거나 판정 함수가 모든 항목을 AI 몫으로 보게 1줄 바꾸면 지금처럼 동작합니다."
+  },
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "webview-kit.js",
+        "fn": "suggRemain"
+      },
+      {
+        "file": "workbench.js",
+        "fn": "remainItems"
+      },
+      {
+        "file": "orchestra.js",
+        "fn": "sgPick"
+      },
+      {
+        "file": "next-prompt.js",
+        "fn": "clean"
+      }
+    ],
+    "events": [
+      {
+        "type": "selfcheck",
+        "noRunId": false,
+        "running": false,
+        "where": {
+          "detector": "reloadInRemaining"
+        }
+      }
+    ],
+    "unparsed": [
+      "S13|reloadInRemaining"
+    ]
+  },
+  "kind": "fix",
+  "changeKind": "request",
+  "l4First": 1797545028745,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797545090047,
+  "autoFp": "9acddef4d7",
+  "plan": "20261218070316_VISION"
+}

@@ -1,0 +1,108 @@
+{
+  "id": "20261217_200701_R12_ALL",
+  "at": "2026-12-17T20:07:01+09:00",
+  "ms": 1797505621206,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S8 개선안 효과: 개선안 반영 뒤 같은 사건 4건: U75 영어 답변의 원인 확인: _공통 VMA 세션에 한국어 규칙 문구가 들어갔는지",
+  "screen": "",
+  "sig": "R12|S8|20261217124144_INC",
+  "count": 1,
+  "repeat": null,
+  "detail": "개선안 20261217124144_INC 반영 2026-12-17 17:58 · 효력 뒤 4건, 기준 1건 · 재발 20261217_194024_R12_ALL, 20261217_194023_R12_ALL_2, 20261217_194023_R12_ALL, 20261217_190940_R12_ALL · 서명 R12|S13|U75",
+  "evidence": {
+    "check": "S8",
+    "key": "S8|20261217124144_INC",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T20:07:09+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T20:10:53+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: VM 자가진단 '개선안 효과' 재발 셈이 사건을 올린 시각(incident.ms)으로 효력 전후를 가름(tools/VibeManager/orch-recursig.js:150 count, orch-selfcheck.js:874·879 가 사건 목록을 그대로 넘김). U75 사건 3건은 19:40 에 함께 올라왔지만 영문 답변이 나온 시각은 16:37, 17:00, 18:47(.vibe/orch/usercheck/state.json itemMs)이고, 앞 2건은 반영(17:58:08) 전 일임. 20261217_190940_R12_AL · 개선안 등록 20261217201053_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T20-07-20_inc20261217200701R12ALL_claude_orch.log",
+      "sec": 207,
+      "turns": 26,
+      "costUsd": 1.4268112000000002,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "VM 자가진단 '개선안 효과' 재발 셈이 사건을 올린 시각(incident.ms)으로 효력 전후를 가름(tools/VibeManager/orch-recursig.js:150 count, orch-selfcheck.js:874·879 가 사건 목록을 그대로 넘김). U75 사건 3건은 19:40 에 함께 올라왔지만 영문 답변이 나온 시각은 16:37, 17:00, 18:47(.vibe/orch/usercheck/state.json itemMs)이고, 앞 2건은 반영(17:58:08) 전 일임. 20261217_190940_R12_ALL 은 서명 R12|S13|U75|trial 인 새 감지기 판정 요청이라 재발이 아님. 발생 시각 기준 재계산 = 효력 뒤 1건, 기준 2건으로 재발 아님(20:07 실행). 남은 1건(18:47)은 새 NOTE 문구가 들어간 세션(로그 1행 '도구 호출 사이')에서 나왔고, 개선안 20261217194924_INC(20:01 반영, 창 다시 로드 대기)가 맡음",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "개선안 20261217124144_INC 이력, 재발 사건 4건, usercheck state.json itemMs, 18:44 세션 실행 로그 1·75행 확인",
+        "result": "반영 전 일 2건, 판정 요청 1건, 반영 뒤 실제 1건"
+      },
+      {
+        "grade": "A",
+        "what": "orch-recursig.hits 로 같은 서명을 올린 시각 기준과 발생 시각 기준(trial 제외)으로 재계산",
+        "result": "올린 시각 기준 n 4, base 1, recur true / 발생 시각 기준 n 1, base 2, recur false"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-17 20:07 node -e 로 orch-recursig.hits 재계산: 지금 n 4 base 1 recur true, 발생 시각 기준 n 1 base 2 recur false. 파일 수정 없음",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "개선안 효과 재발 셈을 문제가 생긴 시각 기준으로 하고 감지기 판정 요청 사건은 셈에서 뺌",
+      "level": "L2",
+      "levelWhy": "S8|20261217124144_INC 오판 1건. 원인 = 셈 시각 칸 1곳(orch-selfcheck.js s8 가 넘기는 사건 ms). 서명 넓이 묶음(20261216123548_SELF, 20261213190743_VISION)과 원인이 달라 L3 로 올리지 않음",
+      "dupOf": "",
+      "evidence": "orch-recursig.js:150 count 가 msOf(inc)=올린 시각으로 구간 판정. orch-selfcheck.js:874 rsig.hits(sg,{incidents: incs ...}), :879 cand 가 x.ms > t 로 거름. usercheck/state.json itemMs: S13|U75|20261217_163727_claude 16:37:46, S13|U75|20261217_165901_claude 17:00:02, S13|U75|20261217_184424_claude 18:47:03. 사건 20261217_194023_R12_ALL, 20261217_194023_R12_ALL_2, 20261217_194024_R12_ALL 올린 시각 19:40. 20261217_190940_R12_ALL sig R12|S13|U75|trial",
+      "targets": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_s8_evtime.js"
+      ],
+      "newFiles": [
+        "tools/VibeManager/test/t_orch_s8_evtime.js"
+      ],
+      "deletes": [],
+      "before_after": "변경 전: s8() 이 incList() 를 그대로 rsig.hits 와 사건 갈래 cand 에 넘김. 올린 시각으로 효력 전후를 가르고, 서명 끝이 |trial 인 판정 요청도 셈. 변경 후: s8() 안에 const ucEvMs = (readJson(path.join(P().vibeDir, 'orch', 'usercheck', 'state.json'), {}) || {}).itemMs || {}; 를 두고, 사건마다 evidence.key 의 ucEvMs 값이 있고 올린 시각보다 앞서면 ms 를 그 값으로 바꾼 사본(raisedMs 에 원래 값)을 만들고 sig 끝이 |trial 인 사건은 뺌. 이 목록을 874행 hits 의 incidents 와 879행 cand 거름에 씀. watch.get(원 사건 찾기)은 종전 목록을 그대로 씀. itemMs 에 key 가 없는 옛 사건은 종전대로 올린 시각",
+      "verify": "node tools/VibeManager/test/t_orch_s8_evtime.js: 실제 사건 4건(190940 trial, 194023, 194023_2, 194024)과 itemMs 3개, 효력 2026-12-17 17:58:08, 끝 20:07:01 표본으로 hits 결과 n 1, base 2, recur false 확인. itemMs 없는 사건은 올린 시각으로 세는 표본 1건 포함. node tools/VibeManager/test/t_orch_selfcheck.js 기존 표본 통과. 지금 잰 값 = S8|20261217124144_INC fail(효력 뒤 4건, 기준 1건). 반영 뒤 기대 = 다음 자가진단 S8 에 S8|20261217124144_INC 항목 없음",
+      "rollback": "tools/VibeManager/orch-selfcheck.js 를 반영 전 백업으로 되돌리고 test/t_orch_s8_evtime.js 삭제",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12|S8|20261217124144_INC"
+        ],
+        "funcs": [
+          {
+            "file": "orch-selfcheck.js",
+            "fn": "s8"
+          }
+        ],
+        "events": []
+      },
+      "doneProbe": [
+        {
+          "file": "tools/VibeManager/orch-selfcheck.js",
+          "has": "const ucEvMs = (readJson(path.join(P().vibeDir, 'orch', 'usercheck', 'state.json'), {}) || {}).itemMs || {};"
+        },
+        {
+          "file": "tools/VibeManager/test/t_orch_s8_evtime.js",
+          "has": "20261217_190940_R12_ALL"
+        }
+      ]
+    },
+    "followups": []
+  },
+  "proposal": "20261217201053_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217201053_INC",
+    "at": "2026-12-17T20:10:53+09:00"
+  },
+  "progressAt": "2026-12-17T20:10:53+09:00"
+}

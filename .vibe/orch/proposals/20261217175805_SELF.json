@@ -1,0 +1,127 @@
+{
+  "id": "20261217175805_SELF",
+  "at": "2026-12-17T17:58:05+09:00",
+  "ms": 1797497885843,
+  "source": "self",
+  "status": "applied",
+  "sig": "run rule.js note 문구 포함 시험 추가 한국어 문장 진행 문장 구",
+  "title": "run-rule.js NOTE 문구 포함 시험 추가(한국어 문장, 진행 문장 구)",
+  "evidence": "run-rule.js 를 require 하는 시험이 있는 7개 파일(t_longsess 등)은 다른 모듈 시험이고, NOTE 문구 자체를 확인하는 시험이 없음",
+  "targets": [
+    "tools/VibeManager/test/t_run_rule.js"
+  ],
+  "before_after": "변경 전: NOTE 문구가 빠져도 시험이 통과함. 변경 후: NOTE 에 '한국어로 씀', '도구 호출 사이에 쓰는 한 줄 진행 문장' 구가 있는지 확인",
+  "verify": "node tools/VibeManager/test/t_run_rule.js. 반영 전 미측정(파일 없음). 기대 = PASS",
+  "rollback": "새 시험 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T07:57:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T07:57:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 352/352개 파일 통과(PASS 10967, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:47:29), 정의 정합 통과 · 백업 태그 20261218_self0757"
+    },
+    {
+      "at": "2026-12-18T07:58:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T08:03:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(49.5초) · 49.6초(검사별 ms 구문 95, 시험 49492, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18T08:03:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-18 08:01: node --check test/t_run_rule.js 출력 없음. node test/t_run_rule.js → ①~⑧ PASS, ALL OK (반영 전: 파일 없음 → 반영 뒤: ALL OK). 구 빠짐 확인: 진행 문장 구를 뺀 run-rule 사본 → FAIL ③, SOME FAIL, exit 1. 전체 run_all.js 는 묶음 지시로 미실행(VMO 게이트가 실행) · 변경 11개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T07-58-30_20261217175805SELF_claude_orch.log",
+      "sec": 192,
+      "costUsd": 0.7293043999999997,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/run_all.js",
+        "tools/VibeManager/test/t_claude_login.js",
+        "tools/VibeManager/test/t_git_dirty.js",
+        "tools/VibeManager/test/t_orch_consult_roles.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_proc_list.js",
+        "tools/VibeManager/test/t_server_probe_lag.js",
+        "tools/VibeManager/test/t_wb_vma_style.js",
+        "tools/VibeManager/test/t_run_rule.js",
+        "tools/VibeManager/test/t_vm_freeze.js"
+      ]
+    }
+  ],
+  "newFiles": [
+    "tools/VibeManager/test/t_run_rule.js"
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261217124144_INC",
+  "kind": "detector",
+  "changeKind": "defect",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797548231209,
+  "autoFp": "b78eb82899",
+  "applyStartMs": 1797548310812,
+  "aiEndMs": 1797548503164,
+  "verifyJudge": {
+    "at": "2026-12-18T08:02:27+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(49.5초) · 49.6초(검사별 ms 구문 95, 시험 49492, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0757",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797548597048,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_run_rule.js → PASS 8건, ALL OK, exit 0 (2026-12-18 08:01). 구 빠진 사본 → FAIL ③ 진행 문장 구, SOME FAIL, exit 1"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 측정: 파일 없음(Cannot find module). 반영 뒤 파일 생성, node --check 출력 없음(구문 통과)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "기대 PASS, 실측 ALL OK exit 0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_run_rule.js"
+    ],
+    "verify_result": "2026-12-18 08:01: node --check test/t_run_rule.js 출력 없음. node test/t_run_rule.js → ①~⑧ PASS, ALL OK (반영 전: 파일 없음 → 반영 뒤: ALL OK). 구 빠짐 확인: 진행 문장 구를 뺀 run-rule 사본 → FAIL ③, SOME FAIL, exit 1. 전체 run_all.js 는 묶음 지시로 미실행(VMO 게이트가 실행)",
+    "obsolete": null,
+    "note": "새 파일 1개만 만듦. run-rule.js 는 고치지 않음. 작업 중 잘못 띄운 명령(node tools 입력 대기)은 TaskStop 으로 멈춤. followups 없음"
+  },
+  "snap": "prop_20261217175805_SELF",
+  "earlyClosed": "2026-12-18T08:03:17+09:00"
+}

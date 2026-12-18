@@ -44,7 +44,8 @@ chk('⑥ 실행 끝에 doneMark · 탭 활성에 doneClear · 창 포커스 감�
   chk('⑪ VMO 탭 활성 아님 + 입력창 작업 끝 = 표시, 이름 그대로', orchDoneMark(o, { kind: 'end', ok: true }) === true && on(o) && o.panel.title === 'VMO');
   chk('⑪ 다시 보면 지움', doneClear(o) === true && off(o) && o.panel.title === 'VMO');
   chk('⑪ 사건 조치 끝(id 있음), 끝 아닌 알림 = 표시 안 함', orchDoneMark(o, { kind: 'end', id: 'X' }) === false && orchDoneMark(o, { kind: 'note' }) === false && off(o));
-  o.panel.active = true; chk('⑪ VMO 탭 활성 = 표시 안 함', orchDoneMark(o, { kind: 'end', ok: true }) === false && off(o));
+  o.panel.active = true; chk('⑪ VMO 탭 활성이어도 표시(R419 포커스와 관계없이)', orchDoneMark(o, { kind: 'end', ok: true }) === true && on(o) && o.panel.title === 'VMO');
+  chk('⑪ 다음 프롬프트(orch:agentAsk)에 지움, 원래 로고', /case 'orch:agentAsk': doneClear\(wb\);/.test(src) && doneClear(o) === true && off(o) && o.panel.title === 'VMO');
   o.panel.active = false; orchDoneMark(o, { kind: 'end', ok: true }); o.panel.active = true; focusCb = null; doneFocusWatch();
   if (focusCb) focusCb({ focused: true }); chk('⑪ VS Code 창 초점이 돌아오면 지움', !!focusCb && off(o)); setOrch(null);
   chk('⑪ 연결 = 에이전트 알림 구독, VMO 창에도 완료 로고', src.includes('wb.post(m); orchDoneMark(wb, m);') && /\n  \{ const iconDone = /.test(src)); }

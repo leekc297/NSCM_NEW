@@ -23,6 +23,7 @@ const runner = async (prompt, o) => {
   const p = plan[key] || {}; const cls = o.allowedTools === 'Skill,Read,Glob,Grep'; calls.push({ cls, key, wave: o.wave, prompt });
   if (gates[key] && !cls) await gates[key].p;
   if (!cls && typeof p.act === 'function') p.act(); // 실행 중 파일 쓰기 흉내
+  if (cls && p.clsTimedOut) return { ok: false, timedOut: true, text: '', log: 'cto.log' }; // 20261216113935_SELF 분류 시간 초과 흉내
   if (cls) return { ok: true, text: J(p.cls || { size: 'small', reason: '한 파일', files: [], plan: [] }) };
   if (p.timedOut) return { ok: false, timedOut: true, text: '', log: 'to.log' }; // R591 시간 초과 흉내
   return { ok: p.ok !== false, text: J(p.out || { done: true, summary: '고침', skills_used: ['db'], need_skills: [] }), writes: (p.writes || []).map(w => path.join(root, w)), log: 'x.log' };
@@ -41,7 +42,7 @@ const T = (k, id) => R.tasks(k).find(x => x.id === id);
   const rs = R.roles(); chk('R1 역할 8개, 화면 순서 PM, 컨설턴트, DBA, DB 엔지니어, 보안전문가, Solution, FE, 4GL(2026-12-08 사용자 지시, 12-10 PM 맨 앞), 담당자 자동(일 없으면 0, 역할별 상한 4)', rs.map(r => r.k).join() === 'pm,consultant,dba,dbeng,security,solution,fe,4gl' && R.view().roles.map(r => r.k).join() === 'pm,consultant,dba,dbeng,security,solution,fe,4gl' && rs.every(r => r.workers === 0 && r.workerMax === 4));
   { const sc = rs.find(r => r.k === 'security') || {}; chk('R1 보안전문가 = 쓰기 Doc/VMO_ROLES/security/ 만, 시작 스킬 security-review, 비밀값 원문 옮기지 않음', sc.en === 'Security Specialist' && sc.write.join() === 'Doc/VMO_ROLES/security/' && sc.skills.includes('security-review') && /비밀값 원문은 결과에 옮기지 않음/.test(sc.duty));
     chk('R8 배정: SQL 인젝션, .env 비밀번호 = security / PKG 튜닝 = dba / 배치 JOB = dbeng', R.route('SQL 인젝션 점검') === 'security' && R.route('.env 비밀번호 노출') === 'security' && R.route('PKG 튜닝') === 'dba' && R.route('배치 JOB 실패') === 'dbeng'); }
-  chk('R1 컨설턴트 = VM 솔루션 컨설팅만(12-08 사용자), 큰 그림 점검 맡음', /VM\(VIMAESTRO\) 솔루션 컨설팅/.test(rs.find(r => r.k === 'consultant').duty) && /관계없는 일반론/.test(rs.find(r => r.k === 'consultant').duty) && /큰 그림 점검/.test(rs.find(r => r.k === 'consultant').duty));
+  chk('R1 컨설턴트 = VM 솔루션 컨설팅만(12-08 사용자), 큰 그림 점검 맡음', /VM\(VibeManager\) 솔루션 컨설팅/.test(rs.find(r => r.k === 'consultant').duty) && /관계없는 일반론/.test(rs.find(r => r.k === 'consultant').duty) && /큰 그림 점검/.test(rs.find(r => r.k === 'consultant').duty));
   chk('R1 DB 엔지니어 = DB 배치 프로그램(12-08 회신 D2)', /배치 프로그램/.test((rs.find(r => r.k === 'dbeng') || {}).duty));
   chk('R1 담당자 수 단추 없음(2026-12-08 자동 배정) = setWorkers 아무것도 안 바꿈', R.setWorkers('fe', 3) === null && R.roles().find(r => r.k === 'fe').workerMax === 4);
   hj({ orch: { roles: { dba: { workers: 0, skills: ['db', 'x-skill'] } } } });
@@ -201,12 +202,13 @@ const T = (k, id) => R.tasks(k).find(x => x.id === id);
     const sd = R.scanDue({ force: true }); chk('roleUse = 쓰는 Role 만 스스로 점검', sd.every(k => ['dba', 'fe'].includes(k)), sd.join()); await until(() => !R.view().roles.some(r => r.scan.running)); await wait(50);
     for (const k of ['dba', 'fe']) for (const t of R.tasks(k)) if (/^self/.test(t.from) && !/^(done|fail|stop)$/.test(t.status)) R.stopTask(k, t.id);
     hj({ orch: { roleUse: [] } }); chk('roleUse 빈 목록 = 전부', R.roles().length === 8); hj({}); }
-  // 2026-12-08 실패 9건 점검 보완: 역할 스킬은 tools/Role/<역할>/skills/ 에 쓰고 VM 이 .claude/skills/ 로 복사(acceptEdits 가 .claude/ 쓰기를 막음), PM 이 나눈 작업은 PM 도구 자리도 범위 안
+  // 2026-12-08 실패 9건 점검 보완: 역할 스킬은 tools/Role/<역할>/skills/ 에 씀(acceptEdits 가 .claude/ 쓰기를 막음, 12-16 복사 중지), PM 이 나눈 작업은 PM 도구 자리도 범위 안
   { const sd = path.join(root, 'tools', 'Role', 'dbeng', 'skills', 'role-dbeng-runs'); fs.mkdirSync(sd, { recursive: true }); fs.writeFileSync(path.join(sd, 'SKILL.md'), '# runs'); fs.mkdirSync(path.join(root, 'tools', 'Role', 'dbeng', 'skills', 'other-x'), { recursive: true }); fs.writeFileSync(path.join(root, 'tools', 'Role', 'dbeng', 'skills', 'other-x', 'SKILL.md'), 'x');
     plan['스킬 게시'] = { writes: ['tools/Role/dbeng/skills/role-dbeng-runs/SKILL.md'] }; const s0 = R.add({ role: 'dbeng', title: '스킬 게시', text: 'x' }); R.schedule(); await until(() => /^(done|fail)$/.test(T('dbeng', s0.id).status));
     const st = T('dbeng', s0.id); const dst = path.join(root, '.claude', 'skills', 'role-dbeng-runs', 'SKILL.md');
-    chk('역할 스킬 게시 = tools/Role/dbeng/skills/role-dbeng-* 를 .claude/skills/ 로 복사, 다른 이름 폴더는 안 함, 고친 파일 목록에 남음', st.status === 'done' && fs.existsSync(dst) && fs.readFileSync(dst, 'utf8') === '# runs' && !fs.existsSync(path.join(root, '.claude', 'skills', 'other-x')) && st.changed.includes('.claude/skills/role-dbeng-runs/SKILL.md') && !(st.outside || []).length, JSON.stringify([st.status, st.changed, st.outside]));
-    chk('같은 내용 = 다시 복사 안 함', R.publishSkills('dbeng').length === 0);
+    chk('역할 스킬 = .claude/skills/ 로 복사 안 함(개선안 20261216042709_INC), 다른 이름 폴더도 안 함, 범위 안', st.status === 'done' && !fs.existsSync(dst) && !fs.existsSync(path.join(root, '.claude', 'skills', 'other-x')) && !st.changed.some(c => /^\.claude\/skills\//.test(c)) && !(st.outside || []).length, JSON.stringify([st.status, st.changed, st.outside]));
+    chk('publishSkills = 빈 목록', R.publishSkills('dbeng').length === 0);
+    chk('역할 지시문 = 그 역할 SKILL.md 경로가 들어감, 다른 이름 폴더는 안 들어감', R.persona(R.roleOf('dbeng')).includes('tools/Role/dbeng/skills/role-dbeng-runs/SKILL.md') && !R.persona(R.roleOf('dbeng')).includes('other-x'));
     chk('역할 지시문 = 스킬은 tools/Role/<역할>/skills/ 에 씀, .claude/ 직접 쓰지 않음', /tools\/Role\/dbeng\/skills\/role-dbeng-/.test(R.persona(R.roleOf('dbeng'))) && /\.claude\/ 는 Claude Code 가 쓰기를 막으므로/.test(R.persona(R.roleOf('dbeng'))));
     plan['PM 도구'] = { writes: ['tools/Role/pm/scan.js', 'tools/Role/dba/x.py'] }; const p0 = R.add({ role: 'consultant', title: 'PM 도구', text: 'x', from: 'pm', parent: 'RTPM1' }); R.schedule(); await until(() => /^(done|fail)$/.test(T('consultant', p0.id).status));
     const pt = T('consultant', p0.id); chk('PM 이 나눈 작업 = tools/Role/pm/ 는 범위 안, 다른 역할 도구는 범위 밖', pt.outside.join() === 'tools/Role/dba/x.py', JSON.stringify(pt.outside));
@@ -262,6 +264,25 @@ const T = (k, id) => R.tasks(k).find(x => x.id === id);
     chk('실행한 역할 작업마다 ai.slot take 있음(빠진 작업 0건)', ran.length > 0 && miss.length === 0, JSON.stringify([ran.length, miss]));
     chk('스스로 점검 실행마다 ai.slot take, free 1건씩', scanCalls.length > 0 && n('take', sc) === scanCalls.length && n('free', sc) === scanCalls.length, JSON.stringify([scanCalls.length, n('take', sc), n('free', sc)]));
     const open = R._running.size; chk('역할 작업 free 수 = take 수에서 진행 중을 뺀 수, kind other, ms_run 있음', n('take', tk) - n('free', tk) === open && ev.every(e => e.kind === 'other' && (e.state !== 'free' || e.ms_run >= 0)), JSON.stringify([n('take', tk), n('free', tk), open])); }
+  // 개선안 20261217230708_SELF_2: 시험 프로젝트(vibe/project.json paths fe web, be api, asisSrc LEGACY, dbAlias DEVDB) = 쓰기 범위, 맡는 일, 배정, 점검 문구가 그 프로젝트 값
+  { const pjF = path.join(root, 'vibe', 'project.json'); fs.mkdirSync(path.dirname(pjF), { recursive: true });
+    fs.writeFileSync(pjF, JSON.stringify({ id: 'TPRJ', kind: 'conversion', paths: { fe: 'web', be: 'api', asisSrc: path.join(root, 'LEGACY') }, dbAlias: 'DEVDB' }));
+    const w = k => R.roleOf(k).write.join();
+    chk('시험 프로젝트 쓰기 범위 = solution web/packages/foundation, shared, api / fe web/features, web/apps/web / 4gl LEGACY(절대 경로 → 상대)', w('solution') === 'web/packages/foundation/,web/packages/shared/,api/,Doc/VMO_ROLES/solution/' && w('fe') === 'web/features/,web/apps/web/,Doc/VMO_ROLES/fe/' && w('4gl') === 'LEGACY/_asis_local/,LEGACY/tools/AsisLocal/,LEGACY/_build_logs/,Doc/VMO_ROLES/4gl/' && !/nscm-|GSCM/.test(w('solution') + w('fe') + w('4gl')), [w('solution'), w('fe'), w('4gl')].join(' | '));
+    chk('시험 프로젝트 맡는 일, 배정 = DEVDB, web/, api/, LEGACY/', /사내 DEVDB 적용/.test(R.roleOf('dba').duty) && /AS-IS LEGACY/.test(R.roleOf('4gl').duty) && R.route('DEVDB 적용 확인') === 'dba' && R.route('x', ['api/A.java']) === 'solution' && R.route('x', ['web/features/b.tsx']) === 'fe' && R.route('x', ['LEGACY/w_main.txt']) === '4gl' && R.route('x', ['GSCM/w_main.txt']) !== '4gl' && R.routeAll('WinForms 화면 web/ 반영').includes('fe') && !R.routeAll('WinForms 화면 src/ 반영').includes('fe'), [R.route('DEVDB 적용 확인'), R.route('x', ['api/A.java']), R.route('x', ['web/features/b.tsx']), R.route('x', ['LEGACY/w_main.txt'])].join());
+    const sf = R.scanPrompt(R.roleOf('fe')), s4 = R.scanPrompt(R.roleOf('4gl')), ss = R.scanPrompt(R.roleOf('security'));
+    chk('시험 프로젝트 점검 문구 = web/features, LEGACY/_build_logs, api MyBatis ${}', /점검 범위: .*web\/features 화면/.test(sf) && /LEGACY\/_build_logs/.test(s4) && ss.includes('api MyBatis ${} 문자열 연결') && !/nscm-fe|GSCM\//.test(sf + s4));
+    hj({ top: { repairScope: 'DB_ONLY', project: { dbAlias: 'HDB' } } });
+    chk('시험 프로젝트 DB MODE 문구 = web, api 파일, harness project.dbAlias 먼저', /작업 모드 = DB MODE\. web, api 파일은 고치지 않고/.test(R.persona(R.roleOf('fe'))) && /사내 HDB 적용/.test(R.roleOf('dba').duty));
+    hj({}); fs.rmSync(pjF, { force: true });
+    chk('프로젝트 값 없음 = NSCM 값(nscm-fe, GSCM, ZIOUI1)', w('fe') === 'nscm-fe/features/,nscm-fe/apps/web/,Doc/VMO_ROLES/fe/' && w('4gl').startsWith('GSCM/_asis_local/') && /사내 ZIOUI1 적용/.test(R.roleOf('dba').duty));
+    // 개선안 20261218021158_SELF: persona 프로젝트 소개 줄 = project.json name, root, packs. NSCM, 값 없음 = 종전 글자
+    const NS = '프로젝트: LG Energy Solution NSCM(C:\\Projects\\NSCM). AS-IS C#.NET WinForms → TO-BE React 18 + Spring Boot 3.5 + Oracle 19c. 규칙은 CLAUDE.md 를 따름.';
+    const pNone = R.persona(R.roleOf('fe'));
+    fs.writeFileSync(pjF, JSON.stringify({ name: 'LGES NSCM', packs: { asisLang: 'csharp-winforms', asisDb: 'mssql', tobeFe: 'react18-nscm', tobeBe: 'springboot35-mybatis', tobeDb: 'oracle19c' } })); const pNs = R.persona(R.roleOf('fe'));
+    fs.writeFileSync(pjF, JSON.stringify({ name: 'PartnerERP_SAMWON', packs: { asisLang: 'powerbuilder', tobeFe: 'react18-nscm', tobeBe: 'express-mssql', tobeDb: 'mssql' } })); const pT = R.persona(R.roleOf('fe'));
+    fs.rmSync(pjF, { force: true });
+    chk('persona 프로젝트 줄 = NSCM, 값 없음 종전 글자 / 시험 프로젝트 = name, root, 팩 값이고 NSCM 없음', pNone.includes(NS) && pNs.includes(NS) && pT.includes(`프로젝트: PartnerERP_SAMWON(${root}). AS-IS PowerBuilder → TO-BE React 18 + express-mssql + MSSQL. 규칙은 CLAUDE.md 를 따름.`) && !/NSCM/.test(pT.split('\n')[1]), pT.split('\n')[1]); }
   // 화면 자료
   const v = R.view(); const fe = v.roles.find(r => r.k === 'fe');
   chk('R9 자료 = 역할 8개, 담당자 수, 건수, 최근 작업(최대 15건, 진행 중 먼저, 최신 먼저)', v.roles.length === 8 && fe.workerMax === 4 && fe.n.done >= 5 && fe.recent.length === Math.min(15, R.tasks('fe').length) && fe.recent[0].id === (R.tasks('fe').filter(t => !/^(done|fail|stop|batch)$/.test(t.status)).slice(-1)[0] || R.tasks('fe').slice(-1)[0]).id && !/^(done|fail|stop|batch)$/.test(fe.recent[0].status) && /^(done|fail|stop|batch)$/.test(fe.recent[1].status) && fe.recent[0].statusKo, JSON.stringify(fe.n) + ' ' + fe.recent.length + ' ' + fe.recent.map(x => x.status).join() + ' ' + R.tasks('fe').map(x => x.status).join());
@@ -273,6 +294,11 @@ const T = (k, id) => R.tasks(k).find(x => x.id === id);
     chk('R591 Role 작업 시간 초과 = fail 아닌 보류, 화면 자료 timeoutHold', tt.status === 'hold' && tt.holdKind === 'timeout' && /시간 초과 보류/.test(tt.result) && !tt.failKind && vv.n.timeout >= 1 && vv.timeoutHold.some(x => x.id === t0.id), JSON.stringify([tt.status, tt.result, vv.n]));
     R.retry('fe', t0.id); chk('R591 보류 풀기 = retry 로 대기', T('fe', t0.id).status === 'wait');
     R.stopTask('fe', t0.id); }
+  // 개선안 20261216113935_SELF 분류 단계 시간 초과 = system 실패 아닌 보류
+  { plan['분류지연 Q'] = { clsTimedOut: true }; const t1 = R.add({ role: 'fe', title: '분류지연 Q', text: '화면 버튼 수정' }); R.schedule(); await until(() => /^(hold|fail)$/.test(T('fe', t1.id).status));
+    const tc = T('fe', t1.id);
+    chk('분류 시간 초과 = fail 아닌 보류(holdKind timeout), 분류 로그', tc.status === 'hold' && /^timeout/.test(tc.holdKind) && /시간 초과/.test(tc.result) && !tc.failKind && tc.logFile === 'cto.log' && (tc.log || []).some(x => /분류 시간 초과/.test(x)), JSON.stringify([tc.status, tc.holdKind, tc.result, tc.failKind, tc.logFile, tc.log]));
+    R.stopTask('fe', t1.id); }
   // 다시 로드
   const a = R.tasks('fe'); a.push({ id: 'RTX', role: 'fe', title: '끊김', text: 'x', status: 'run', log: [] }); fs.writeFileSync(path.join(vibeDir, 'orch', 'roles', 'fe', 'tasks.json'), JSON.stringify(a));
   R.dispose(); R.init({ paths: () => ({ root, vibeDir }), runner, mods, tickMs: 0, noScan: true });

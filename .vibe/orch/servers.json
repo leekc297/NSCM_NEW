@@ -2,9 +2,9 @@
   {
     "name": "NSCM BE",
     "port": 8080,
-    "pid": 15056,
-    "logF": "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-14T01-13-18_NSCM_BE.log",
-    "t0": 1797178398352,
+    "pid": 108016,
+    "logF": "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-18T10-02-53_NSCM_BE.log",
+    "t0": 1797555773821,
     "ready": true
   }
 ]

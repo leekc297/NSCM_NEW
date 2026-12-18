@@ -16,7 +16,7 @@
     "file": "",
     "result": ".vibe/orch/selfcheck/result.json"
   },
-  "status": "open",
+  "status": "resolved",
   "notice": false,
   "actions": [
     {
@@ -73,6 +73,12 @@
       "at": "2026-12-13T06:08:22+09:00",
       "by": "VMO",
       "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-16T23:49:19+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
     }
   ],
   "agent": {

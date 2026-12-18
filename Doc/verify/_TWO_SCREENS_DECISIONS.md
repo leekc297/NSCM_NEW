@@ -1326,3 +1326,76 @@ BATCH B20261202_110738xxxxxxxxxxg1 8줄 사람 결정을 권장안으로 진행�
 - 선택: 용어 목록 = tools/Docs/user_manual_words.json. user_manual.py check 가 왼쪽 표현을 [FAIL] 로 잡고 build 가 오른쪽 표현으로 바꿔 넣음. 뒤에 한글이 붙은 낱말은 바꾸지 않음. 오른쪽 표현은 문장 규칙 추상어 검사에서 뺌. 내용 파일 4개 모듈 118개를 바꿈. VMW 사용자 매뉴얼 작성 단계와 내용 보완 항목 프롬프트(quick.json)에 용어 목록을 넣음. 매뉴얼 4개(DM, SCP, SSP, SYSTEM) 다시 생성
 - 근거: 예전 표현 장표 기준 DM 215, SCP 642, SSP 284, SYSTEM 65 → 4개 0. check 4개 모듈 종료코드 0. SCP Constraint Mgmt 장표가 3장 → 4장(문장이 길어져 나눔), SCP 전체 166 → 167장
 - 되돌리는 방법: Doc/_doc_inputs_logs/um_words_bak_20261216/ 의 모듈별 content, pptx/, quick.json.bak 를 제자리로 복사. user_manual.py 에서 WORD_MAP, fix_words, fix_words_obj, word_hits 와 style_hits 의 hits, keep 줄, cmd_build content 줄의 fix_words_obj 를 뺌. user_manual_words.json 삭제
+
+## N145 (2026-12-17 10:30) SCP, SSP 화면설계서 재작성 구성
+- 항목: 화면설계서보완_20261217.xlsx 의견 중 해석이 필요한 3건(개정이력 판 번호, 5.GRID 컬럼 스펙 범위, 팝업 화면설계서 파일 수)
+- 선택: 권장안. 1) 개정이력 = 최초 작성 1행, 파일 이름 v1.0, 현재 판은 old/ 로 옮김 2) 5.GRID = 그리드와 연결된 컬럼 메타 시트 전체를 표시, 숨김과 함께 적음 3) 팝업 화면설계서 = SCP, SSP 공통 1개 파일(SCP_SSP_팝업_화면설계서_v1.0.xlsx), 팝업마다 시트 1개
+- 근거: 1) 의견 8 '최초 작성 유지(현재의 수정은 개정이력에 넣지 않음)' 2) 캡처 화면에는 가로로 보이는 컬럼만 잡힘(SCP0085 Ending Inventory Main 시트 컬럼 73개 중 15개) 3) 팝업 67종 중 SCP, SSP 두 업무가 같이 쓰는 팝업 9종(MaterialByDivisionModal 61화면 등)
+- 되돌리는 방법: tools/Docs/make_docs.py.bak_20261217_designfix 로 되돌리고 old/ 의 v3.0 파일을 제자리로 옮김. 팝업을 업무별 2개 파일로 나누려면 popup_book.py 에서 접두별로 build 호출
+
+## N146 (2026-12-17 13:26) SCP 배치 PR_SCP_ANL_CREATE_DATA 잔여분 보완 판단 3건
+- 항목 1: PR_SCP_ANL_TACT_TIME 을 지우고 다시 넣는 방식에서 바뀐 행만 반영하는 방식으로 바꿀 때 CREATION_DATE, LAST_UPDATE_DATE 처리
+- 선택 1: 값이 같은 행은 두 날짜를 지난 실행 값 그대로 둠. 값이 바뀐 행, 새 행은 원문과 같이 실행 시각
+- 근거 1: 날짜 열을 뺀 21개 중 19개 컬럼 결과는 원문 사본과 같음(사업부 40, 5,809,946행, 해시 합 12470631551847781). 날짜까지 매번 갱신하면 370만 행 갱신이 다시 생김. 이 표의 날짜 열을 조건으로 쓰는 문장은 미확인
+- 되돌리는 방법 1: 끝 반영 MERGE 의 WHEN MATCHED 조건(WHERE DECODE ... > 0)을 지우면 모든 행의 날짜를 갱신함. 전체 원복은 패키지 99_ROLLBACK.sql
+- 항목 2: PR_SCP_XLS_PSI_GLOBAL_SMALL_PACK_S CHILD_ITEM_ID MERGE 의 ON 조건에 사업부 조건이 없음
+- 선택 2: 바꾸지 않음
+- 근거 2: AS-IS UPDATE 에도 사업부 조건 없음. SCP_XLS_PSI_GLOBAL_SMALL_PACK 행은 사업부 40 만 있음(1,449,111행, 12-17 12:53 사내 조회)
+- 되돌리는 방법 2: 해당 없음
+- 항목 3: 라인 부하(GT_XPGS_LINELOAD) 적재가 회차마다 3번 돎(SMALL 1번, SMALL_S 2번)
+- 선택 3: 바꾸지 않음
+- 근거 3: AS-IS 개선 건 E20260408 이 1년 단위로 다시 만들도록 설계함. 해시 힌트 적용 뒤 사내 1번 1.7 ~ 1.8초
+- 되돌리는 방법 3: 해당 없음. 클라우드 적용 뒤 [R7] 에서 XLS_PSI_GLOBAL_SMALL 이 줄지 않으면 다시 봄
+
+## N147 BATCH JOB B20261216_051801 마무리와 '프로젝트 기반 확인' 범위(2026-12-17 15:53, VMA)
+- 항목 1: 반영 시작(12-16 05:36) 뒤 다시 세운 안 48건이 목록 끝에 붙어 끝나지 않음(1단계 39건, 2단계 8건, 3단계 1건)
+- 선택 1: 2단계부터는 진행 중 목록에 넣지 않고 마무리 뒤 일괄로 넘김(orch.batchRepairDepthMax 1, orch-batch.js)
+- 근거 1: 같은 안을 3 ~ 4번 다시 세운 묶음 6개. 20261213195723_SELF 는 4번 다시 세운 끝에 반려됨
+- 되돌리는 방법 1: harness.json orch.batchRepairDepthMax 를 -1 로 두면 종전처럼 전부 넣음. 코드 사본 tools/VibeManager/orch-batch.js.bak_20261217_repaircap
+- 항목 2: 요청 문구 '프로젝트 기반으로 확인' 의 뜻
+- 선택 2: 보완 BATCH JOB 을 닫은 뒤 대기 중인 프로젝트 요청(VM 멀티 프로젝트 P8 SAMWON 시범, P10, P13, SAMWON PowerBuilder 재개)으로 넘어가는 길을 확인하는 것으로 읽음. 이번에는 막힌 곳만 확인하고 코드는 바꾸지 않음
+- 근거 2: 4건 모두 시작 조건 파일(p7/GATE_PASS, p8/GATE_PASS, hold/RESUME_SAMWON_PB)이 없어 보완 BATCH JOB 이 끝나도 시작하지 않음(15:49 확인)
+- 되돌리는 방법 2: 다른 뜻이면 회신으로 바로잡음
+
+## N148 (2026-12-17 15:55) SCP 배치 PR_SCP_ANL_PSI_GLOBAL_SMALL 속도 개선 판단 3건
+- 항목 1: 임시 표를 쓰는 SP 에 세션 동적 표본 2 줄을 넣는 기준 적용 여부
+- 선택 1: 넣지 않음
+- 근거 1: 원문을 클라우드 설정(adaptive 끔, 동적 표본 0)으로 돌려 118.4초, 사내 기본 125.1초. 계획이 바뀐 문장은 1840행 하나(2.8초 → 41.0초)라 그 문장에만 힌트를 넣음. 세션 줄은 CREATE_DATA 뒤 하위 프로시저에도 남는 문제가 있음(미확인 영향)
+- 되돌리는 방법 1: 클라우드 [S2] 에서 1840행 밖 문장이 사내보다 크게 느리면 다시 봄
+- 항목 2: 클라우드 패키지를 기존 SCP_CREATE_DATA_PERF_CLOUD_20261217 에 합칠지
+- 선택 2: 새 패키지 SCP_ANL_PSI_GLOBAL_SMALL_PERF_CLOUD_20261217 로 따로 만듦
+- 근거 2: 기존 10_PATCH 14:48 판은 클라우드 실행 회신 대기 중. 대상 프로시저가 겹치지 않아 순서 무관
+- 되돌리는 방법 2: 해당 없음
+- 항목 3: 368행 FG 적재(사내 캐시 빈 회차 디스크 읽기 201.8초) 색인 추가
+- 선택 3: 이번에는 하지 않음
+- 근거 3: SCP_ANL_SHIPMENT_PLAN_FG 2억 1천만 행 표에 QTY 포함 색인을 새로 만드는 일이고, 클라우드에서 이 문장이 느린지 자료 없음
+- 되돌리는 방법 3: 클라우드 점검 쿼리 [S2] 회신에서 368행 IO_SEC 가 크면 색인안 작성
+
+## N149 프로젝트 기반 확인 = 프로젝트별 환경설정 동작(2026-12-17 16:17, VMA, N147 항목 2 바로잡음)
+- 항목: 사용자 회신 '이전에 NSCM 한정적이였던 것을 프로젝트 선택하면 프로젝트별 환경설정에 맞도록 동작하는 것을 의미합니다.'
+- 선택: N147 항목 2의 해석(프로젝트 요청 4건으로 넘어가기)을 거둠. VMO 대기 요청 BQ20261217_161711 '프로젝트별 환경설정 동작(NSCM 고정 값 정리)' 을 등록함. 지금 보완 BATCH JOB 이 끝나면 시작함(선행 파일 없음)
+- 근거: 프로젝트 선택 기능(vibeManager.selectProject, vibe-ctx.js, vibe/project.json)은 있음. VM 소스에 NSCM 고정 값이 남음(16:16 grep, 주석 뺀 줄: nscm-fe 13, nscm-be 8, harness.json 직접 경로 6, Doc/verify 31, GSCM 13, ZIOUI1 2)
+- 시험 방법: SAMWON 저장소 대신 %TEMP% 시험 프로젝트를 씀. P7, P8 SAMWON 요청 순서와 12-05 보류는 그대로 둠
+- 되돌리는 방법: .vibe/orch/batch_requests.json.bak_20261217_projcfg 로 돌리거나 VMO 창 요청 목록에서 BQ20261217_161711 취소
+
+## N150 PR_SCP_ANL_PSI_GLOBAL_SMALL v2 범위(2026-12-17 16:20, 클라우드 16:00 점검 쿼리 회신)
+- 항목 1: 클라우드 표본 최다 489행(SCP_OPT_PLANT_ONHAND_V, 28표본)
+- 선택 1: 이번에는 바꾸지 않음. 2차 점검 쿼리 BATCH_속도점검2_PR_SCP_ANL_PSI_GLOBAL_SMALL_20261217_1630.sql 로 클라우드 계획, 건수 확인
+- 근거 1: 사내에 사업부 40 20261116 엔진 결과가 없어 재현 불가. 뷰를 부르는 객체 16개
+- 항목 2: S7(1137행 INSERT 힌트)은 클라우드 12-16 상위에 없음
+- 선택 2: 넣음. 사내 클라우드 설정 1460 에서 106.0 ~ 108.8초, v2 0.3초. 결과 해시 같음
+- 되돌리는 방법: 패키지 99_ROLLBACK.sql(보관 원문 = 12-14 10:46:30 원문)
+
+## N151 BATCH JOB 부하 기준(2026-12-17 17:15, VMA)
+- 항목: 사용자 지시 'BATCH JOB 의 경우에는 부하 기준을 낮춰서 진행. 메모리 기준의 부하는 적용되지 않도록' 의 CPU 상한 값
+- 선택: BATCH JOB 진행 중 CPU 상한 90%(종전 80%), 메모리 조건 없음. 다른 VMO 자동 작업(자가진단, 사건 조치)은 종전 기준
+- 근거: 12-15 지시 '부하의 영향을 받아서 멈추는 것은 VMO 의 작업들' 은 BATCH JOB 밖 VMO 작업에 그대로 둠
+- 되돌리는 방법: harness.json orch.batchMemHold true, CPU 상한은 orch.batchLoadCpuMax
+
+## N152 시험 계정 결정 2 반영 범위(2026-12-18 08:05, 개선안 20261218011952_SELF)
+
+BATCH JOB B20261217_161711 사람 결정 2(AS-IS 로그인 계정 jaeuk.shin 고정 값)를 권장안으로 진행한 기록. 사용자 회신 미확인.
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 |
+|---|---|---|---|
+| 시험 계정 기본값 | 계정 값 없으면 계정 비교만 건너뜀. AS-IS 사용자 표시 Guest 점검과 메뉴 수 점검은 남김 | Guest, 메뉴 수는 프로젝트와 무관. orch-usercheck.js:1275 want = harness.json asisLiveUser(없으면 빈 값), 1284 want 가 빈 값이면 계정 비교 건너뜀, 1285~1286 Guest, 메뉴 수 점검 | orch-usercheck.js want 기본값 복원 |

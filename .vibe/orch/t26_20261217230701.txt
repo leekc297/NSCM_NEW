@@ -1,0 +1,28 @@
+OK   t_wizard_panel.js  PASS 114  0.8s
+OK   t_chain_skip_post.js  PASS 21  1.3s
+OK   t_orch_history_kind.js  PASS 97  0.6s
+OK   t_model_list.js  PASS 32  1.6s
+OK   t_orch_hotreload.js  PASS 49  0.4s
+OK   t_vm_settings_env.js  PASS 81  0.3s
+OK   t_claude_login.js  PASS 11  0.4s
+OK   t_vm_settings_conn.js  PASS 40  0.6s
+OK   t_batch_slow.js  PASS 38  0.3s
+OK   t_reload_block_ask.js  PASS 22  0.2s
+OK   t_quick_common.js  PASS 16  0.3s
+OK   t_chain_abort.js  PASS 7  0.2s
+OK   t_vm_settings.js  PASS 29  0.2s
+OK   t_wb_vma_resume.js  PASS 12  0.2s
+OK   t_orch_decide.js  PASS 19  0.3s
+OK   t_wb_load.js  PASS 36  0.1s
+OK   t_tiptheme.js  PASS 7  0.1s
+OK   t_wb_vmu_twin.js  PASS 16  0.1s
+OK   t_dblscroll_orbit.js  PASS 21  0.2s
+OK   t_paths_memo.js  PASS 14  0.1s
+OK   t_vmo_tabs.js  PASS 9  0.1s
+OK   t_copilot_bridge.js  PASS 40  3.1s
+OK   t_orch_improve_prior.js  PASS 17  3.5s
+OK   t_vma_restore.js  PASS 31  4s
+OK   t_wb_free.js  PASS 68  4s
+OK   t_orch_selfcheck.js  PASS 124  10.2s
+ALL OK  파일 26/26  PASS 971  FAIL 0  재실행 0  삭제 0  동시 8  동시실패 단독통과 0  10.2s
+RESULT_FILE C:\Users\LG\AppData\Local\Temp\vm_run_all_result_ea0a5417430f.json

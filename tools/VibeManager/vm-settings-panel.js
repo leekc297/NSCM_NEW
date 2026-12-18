@@ -9,13 +9,20 @@
 const vscode = require('vscode');
 const vs = require('./vm-settings');
 let panel = null; let api = null;
+// 개선안 20261217230704_SELF_2: 저장 위치 문구 = 이 프로젝트의 harness.json(harnessFileOf), dbconn envFile, vibe/project.json. 루트 상대 경로, 루트 밖이면 절대 경로
+function saveFiles(p, conn) {
+  const path = require('path');
+  const rel = f => { if (!f) return ''; const r = path.relative(p.root || '', f); return (!r || r.startsWith('..') || path.isAbsolute(r)) ? f : r.split(path.sep).join('/'); };
+  let h = ''; try { h = require('./vibe-ctx').harnessFileOf(p); } catch { /* 경로 없음 */ }
+  return [rel(h), rel(conn && conn.envFile), rel(conn && conn.projectFile) || 'vibe/project.json'].filter(Boolean);
+}
 function envState() {
   if (!api) return null;
   const env = require('./vm-settings-env'); let rows = []; let err = '';
   try { rows = env.rows(api).map(r => { const o = Object.assign({}, r); delete o.item; return o; }); } catch (e) { err = String(e && e.message || e); }
   let snap = null; try { snap = api.envSnapshot ? api.envSnapshot() : null; } catch (e) { err = err || String(e && e.message || e); }
   let conn = null; try { conn = require('./vm-settings-conn').read(api.paths()); } catch (e) { conn = { db: [], git: [], err: String(e && e.message || e) }; } // 2026-12-07 연결, 계정(비밀번호 값은 넣지 않음)
-  return { cats: env.CATS, rows, snap, conn, err, en: (api.paths().language === 'en') };
+  return { cats: env.CATS, rows, snap, conn, err, files: saveFiles(api.paths(), conn), en: (api.paths().language === 'en') };
 }
 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
@@ -106,7 +113,7 @@ function closeFileTab(key){const id=FT[key];if(!id)return;const b=document.query
 const st0=vscode.getState();if(st0&&(st0.tab==='code'||st0.tab==='vm'))document.querySelector('.tabs button[data-t='+st0.tab+']').click();
 const envRes={};
 function renderEnv(){const E=S.env;if(!E){$('p-env').innerHTML='<div class="sub">환경설정 항목을 읽지 못했습니다(VM 명령으로 다시 열기).</div>';return;}
- let h='<div class="scope">프로젝트 설정. 이 프로젝트를 여는 VM, VMO, CheckList 스크립트, hook 이 같이 읽음. 저장 tools/Harness/harness.json, .env.asis, vibe/project.json</div>'+(E.err?'<div class="e">'+esc(E.err)+'</div>':'');
+ let h='<div class="scope">프로젝트 설정. 이 프로젝트를 여는 VM, VMO, CheckList 스크립트, hook 이 같이 읽음. 저장 '+esc((E.files||[]).join(', '))+'</div>'+(E.err?'<div class="e">'+esc(E.err)+'</div>':'');
  E.cats.forEach(c=>{const rs=E.rows.filter(r=>r.cat===c);if(!rs.length)return;h+='<h2>'+esc(c)+'</h2>';
   rs.forEach(r=>{const lb=E.en&&r.label_en?r.label_en:r.label;const res=envRes[r.i];
    h+='<div class="row"><div class="k">'+esc(lb)+(r.key?'<small>'+esc(r.key)+'</small>':'')+'</div>'
@@ -226,6 +233,7 @@ function fileTab(file, line) {
 /** 편집기로 열기(파일 탭의 '편집기로 열기' 단추). 폴더 = 탐색기에서 보기 */
 async function openFile(file, line) {
   const fs = require('fs'); if (!file || !fs.existsSync(file)) { vscode.window.showWarningMessage(`파일 없음: ${file || '(빈 경로)'}`); return false; }
+  global.__vmLastFileOpen = { from: 'settings.file', file: String(file), ms: Date.now() }; // 개선안 20261214005031_SELF: 2초 안에 뜬 VMU 창의 vmu.open from
   const uri = vscode.Uri.file(file);
   if (fs.statSync(file).isDirectory()) { await vscode.commands.executeCommand('revealFileInOS', uri); return true; }
   try { const doc = await vscode.workspace.openTextDocument(uri); const ed = await vscode.window.showTextDocument(doc, { preview: false, viewColumn: vscode.ViewColumn.Active }); if (line > 0 && ed && vscode.Position) { const pos = new vscode.Position(line - 1, 0); ed.selection = new vscode.Selection(pos, pos); ed.revealRange(new vscode.Range(pos, pos)); } }
@@ -247,12 +255,14 @@ async function onMsg(m) {
     if (!row) { post({ type: 'envRes', i: m.i, ok: false, msg: '항목을 찾지 못함(목록이 바뀜). 화면을 다시 엶' }); post(state()); return; }
     const r = await env.runOption(api, row, String(m.value));
     if (row.kind === 'work-mode' && api.broadcastWorkMode) { try { api.broadcastWorkMode(api.paths()); } catch { /* 표시만 */ } }
+    if ((row.key === 'orch.historyAuto' || row.key === 'orch.historyAutoMin') && r.ok) { try { (api.broadcastHistory || require('./workbench').broadcastHistory)(); } catch { /* 표시만 */ } } // 2026-12-17 열린 VMO 이력 탭 체크 상자 맞춤
     const after = env.rows(api).find(x => x.i === row.i) || {}; const last = String(r.out || '').split(/\r?\n/).filter(Boolean).pop() || '';
     post(state()); post({ type: 'envRes', i: row.i, ok: r.ok && after.value === m.value, msg: r.ok ? (after.value === m.value ? `${m.value} 로 바꿈${last ? ` · ${last}` : ''}` : `실행은 끝났으나 값이 ${after.value || '(없음)'} 임 · ${last}`) : `실패(exit ${r.code}) · ${last}` });
     return;
   }
   // 2026-12-07 사용자 지시: 설정 화면 파일 열기 = VMU 안 띄우고 설정 화면 탭 줄에 새 파일 탭
   if (m.type === 'envOpen') {
+    global.__vmLastFileOpen = { from: 'settings.file', file: String(m.file || ''), ms: Date.now() }; // 개선안 20261214005031_SELF
     const t = fileTab(m.file, Number(m.line) || 0);
     if (t.err) { vscode.window.showWarningMessage(t.err); return; }
     if (t.external) { if (t.kind === 'image') await vscode.commands.executeCommand('vscode.open', vscode.Uri.file(t.file)); else await vscode.env.openExternal(vscode.Uri.file(t.file)); return; }

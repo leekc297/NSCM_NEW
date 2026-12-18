@@ -74,12 +74,41 @@ def selftest():
     out2 = apply_text(out, 'none')
     chk('키 있음 → 값만 바뀜(키 1개)', json.loads(out2)['orch']['rerunAfterFix'] == 'none' and out2.count('"rerunAfterFix"') == 1 and out2.replace('"none"', '"rerun"', 1) == out)
     chk('orch 없음 = None', apply_text('{\n  "a": 1\n}\n', 'rerun') is None)
+    _argv_guard_tests(chk, src, ('NONE', '--dry-run'))
     print('selftest', 'PASS' if ok else 'FAIL')
     return 0 if ok else 1
 
 
+def _argv_guard_tests(chk, src, value_args):
+    """옵션 허용 목록 시험(개선안 20261217210253_SELF). 임시 harness.json 으로 PATH 를 바꿔 main 을 부름"""
+    global PATH
+    import contextlib, io, shutil, tempfile
+    d = tempfile.mkdtemp(); tmp = os.path.join(d, 'harness.json')
+    with open(tmp, 'w', encoding='utf-8', newline='') as f:
+        f.write(src)
+    old = (PATH, sys.argv)
+
+    def run(*av):
+        sys.argv = ['x'] + list(av)
+        with contextlib.redirect_stdout(io.StringIO()):
+            return main()
+    try:
+        PATH = tmp
+        chk('옵션 — --bogus 단독 rc 2', run('--bogus') == 2)
+        chk('옵션 — 값 뒤 모르는 옵션 rc 2, 임시 harness.json 그대로', run(*value_args) == 2 and open(tmp, encoding='utf-8', newline='').read() == src)
+        chk('옵션 — --help rc 0', run('--help') == 0)
+    finally:
+        PATH, sys.argv = old
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def main():
     args = [a for a in sys.argv[1:] if a.strip()]
+    if '--help' in args or '-h' in args:  # 개선안 20261217210253_SELF 옵션 허용 목록
+        print(__doc__); return 0
+    bad = [x for x in args if x.startswith('-') and x not in ('--selftest', '--help', '-h')]
+    if bad:
+        print(__doc__); print(f'[FAIL] 모르는 옵션: {", ".join(bad)}'); return 2
     if args and args[0] == '--selftest':
         return selftest()
     try:

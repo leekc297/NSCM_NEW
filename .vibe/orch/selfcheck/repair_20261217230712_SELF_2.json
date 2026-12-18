@@ -1,0 +1,83 @@
+{
+ "proposal": {
+  "id": "20261217230712_SELF_2",
+  "title": "REPORT.md 작성과 GATE_PASS",
+  "evidence": "요청 끝 조건: Doc/vm_multi_project/proj_cfg/GATE_PASS(표, 시험 결과, 남은 NSCM 전용 목록을 REPORT.md 에 적은 뒤)",
+  "targets": [
+   "Doc/vm_multi_project/proj_cfg/REPORT.md (신규)",
+   "Doc/vm_multi_project/proj_cfg/GATE_PASS (신규)"
+  ],
+  "before_after": "없음 → REPORT.md = 표 링크, t_proj_cfg.js 와 run_all.js 출력과 시각, 남은 NSCM 팩 전용 목록(extension.js:26,105 legacy 기본값, orch-dict.js:16 NSCM_VAL, vibe-merge.js 시험 자료, orch-busy.js:13,80, workbench.js:4630~4660 AS-IS 프로그램 목록, 실행 hook 2개). SAMWON 저장소, nscm-fe, nscm-be 변경 0 과 hold/RESUME_SAMWON_PB 보류 유지 확인",
+  "verify": "REPORT.md, GATE_PASS 있음. REPORT.md 에 '## 표', '## 시험 결과', '## 남은 NSCM 전용' 3절 있음. git status 로 SAMWON 저장소, nscm-fe, nscm-be 변경 0 줄 확인",
+  "sig": "report.md 작성과 gate_pass",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261217_161711"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "python os.path.exists 로 Doc/vm_multi_project/proj_cfg/REPORT.md True, GATE_PASS True 확인(2026-12-18 02:45). 반영 전 = 폴더 안 NSCM_FIXED_TABLE.md 1개만 있었음(ls 02:39)"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "python re 줄 단위 검색으로 '## 표' True, '## 시험 결과' True, '## 남은 NSCM 전용' True 확인. 반영 전 = 파일 없음"
+   },
+   {
+    "n": 3,
+    "result": "fail",
+    "expect": "nscm-fe, nscm-be 변경 0 줄, SAMWON 저장소는 BATCH JOB 시작(2026-12-17 22:56:37) 뒤 수정 파일 0건(git status 17줄은 모두 2026-12-02 09:27~09:54 수정분)",
+    "note": "02:44:16 확인. git status --porcelain -- nscm-fe 0줄, -- nscm-be 0줄. git -C C:/Projects/SAMWON_PartnerERP status --porcelain 17줄(M 10, ?? 7)이라 승인된 기대값 '변경 0 줄'과 다름. 17줄의 파일 수정 시각은 2026-12-02 09:27~09:54이고, 미추적 폴더 asis_source/, scripts/pb-analysis/ 안 파일도 최신 수정이 2026-12-02 09:54라 BATCH JOB 시작 뒤 수정 0건임. 바로잡은 기대값으로는 맞지만, 편집 전에 [기대값 확인]으로 적은 바로잡은 값은 승인된 기대값이 아니어서 fail 로 냄. 이번 반영은 Doc/vm_multi_project/proj_cfg 아래 파일 2개만 만들었으므로 이 17줄을 바꿀 수 없음. hold/RESUME_SAMWON_PB 는 없어서 보류가 유지됨(결정 N20, N148)"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/proj_cfg/REPORT.md",
+   "Doc/vm_multi_project/proj_cfg/GATE_PASS"
+  ],
+  "verify_result": "반영 전 → 반영 뒤. v1: 파일 없음 → REPORT.md, GATE_PASS 있음. v2: 파일 없음 → 3절 모두 True. v3: nscm-fe 0줄, nscm-be 0줄, SAMWON 17줄(모두 2026-12-02 09:27~09:54 수정분) → 그대로이며, 승인된 기대값 '변경 0 줄'과 SAMWON 17줄이 달라 fail(문서 2개 생성은 저장소 변경에 영향 없음). 시험: node tools/VibeManager/test/t_proj_cfg.js 02:41:27 rc 0 'ALL PASS 24/24'. node tools/VibeManager/test/run_all.js tools/VibeManager 02:41:34~02:44:08 rc 0 'ALL OK  파일 350/350  PASS 10913  FAIL 0  재실행 0  삭제 0  동시 8  동시실패 단독통과 0  154.5s'. 고친 VM .js 0개라 node --check 대상 없음",
+  "obsolete": null,
+  "note": "REPORT.md 의 남은 NSCM 전용 목록은 소스에서 다시 확인함. extension.js:26, 105 legacy 기본값 nscm-fe, orch-dict.js:16 NSCM_VAL, orch-busy.js:13 FILE_RE, :80 SHARED, vibe-merge.js 55, 182, 469, 472, 484 줄, workbench.js:4630~4660 pickFromAsisList(list_asis_programs.py, TB_FX_ProgramInfo). before_after 에는 'AS-IS 프로그램 목록'으로만 적혀 있었고, 그 범위에 GSCM 문자열은 0줄임. 실행 hook 2개(.claude/hooks/check-work-mode.ps1 3곳, .claude/hooks/auto-improve-on-stop.js 2곳)는 배치 목록 B20261217_161711.md 10번째 줄 내용을 옮겼고, 각 위치는 따로 열어보지 않았음. auto-improve-on-stop.js 파일이 있는 것만 확인함. v3 는 SAMWON 저장소 17줄 때문에 fail 로 냈고 verified 는 false 임.",
+  "followups": [
+   {
+    "title": "결과 확인 v3 기대값 바로잡기: SAMWON 저장소 변경 0 줄 → BATCH JOB 시작 뒤 수정 0건",
+    "evidence": "git -C C:/Projects/SAMWON_PartnerERP status --porcelain 17줄(2026-12-18 02:44:16). 파일 수정 시각 2026-12-02 09:27~09:54. 마지막 커밋 2026-04-06 20:34. 기존 기대 '변경 0 줄'은 12-02 이전에 생긴 미커밋 변경 때문에 이번 BATCH JOB 결과와 상관없이 맞지 않음",
+    "targets": [],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "다음 SAMWON 관련 확인 항목의 기대값을 'git status 0줄'에서 '기준 시각 뒤 수정 파일 0건'으로 바꿈. SAMWON 저장소의 12-02 미커밋 17줄은 커밋할지 둘지 SAMWON 작업 재개(hold/RESUME_SAMWON_PB) 때 정함",
+    "verify": "python 으로 SAMWON git status 파일들의 수정 시각을 기준 시각과 비교. 지금 잰 값 = 기준 뒤 0건, git status 17줄. 이 안만으로는 git status 줄 수가 바뀌지 않음",
+    "rollback": "기대값 문구를 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "02:39:21 VMO 자동(게이트 통과 조건): 승인",
+  "02:39:31 VMO: 반영 전 게이트:구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10913, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 02:39:00), 정의 정합 통과 · 백업 태그 20261218_self0239",
+  "02:39:37 VMO: 반영 시작",
+  "02:45:41 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "02:45:41 VMO: 기대값 바로잡음 인정 안 함: vNaN 반영할 때 실행 항목 아님",
+  "02:45:41 VMO: 반영 실패. 검증 실패: 실행한 항목 실패 1건(v3). 반영 전 → 반영 뒤. v1: 파일 없음 → REPORT.md, GATE_PASS 있음. v2: 파일 없음 → 3절 모두 True. v3: nscm-fe 0줄, nscm-be 0줄, SAMWON 17줄(모두 2026-12-02 09:27~09:54 수정분) → 그대로이며, 승인된 기대값 '변경 0 줄'과 SAMWON 17줄이 달라 fail(문서 2개 생성은 · 대상 파일 2개 복원"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261217230712_SELF_2",
+ "heldFollowups": [
+  {
+   "title": "결과 확인 v3 기대값 바로잡기: SAMWON 저장소 변경 0 줄 → BATCH JOB 시작 뒤 수정 0건",
+   "evidence": "git -C C:/Projects/SAMWON_PartnerERP status --porcelain 17줄(2026-12-18 02:44:16). 파일 수정 시각 2026-12-02 09:27~09:54. 마지막 커밋 2026-04-06 20:34. 기존 기대 '변경 0 줄'은 12-02 이전에 생긴 미커밋 변경 때문에 이번 BATCH JOB 결과와 상관없이 맞지 않음",
+   "targets": []
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": [],
+ "relExpect": false,
+ "restart": false
+}

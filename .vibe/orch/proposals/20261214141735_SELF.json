@@ -3,7 +3,7 @@
   "at": "2026-12-14T14:17:35+09:00",
   "ms": 1797225455026,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "vma 창 이름을 지울 때 vma.title 사건을 내지 않아 실행 중인 vmo 카드에 지운 이름이 남음",
   "title": "VMA 창 이름을 지울 때 vma.title 사건을 내지 않아 실행 중인 VMO 카드에 지운 이름이 남음",
   "evidence": "workbench.js:458 freeTitleClear 에는 evt 호출이 없음. 이름을 넣는 freeTitleSet(438)에만 vma.title 이 있음. 빈 값으로 이름을 고치면 workbench.js:4951 이 freeTitleClear 를 부름",
@@ -119,7 +119,44 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T23:43:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T23:44:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10282, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:43:38), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self2344"
+    },
+    {
+      "at": "2026-12-16T23:44:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T23:48:16+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10282, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T23:48:16+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-16 23:45:04. grep 'vma.title' 1건 → 2건(448, 468). t_vma_win_label.js ALL PASS → ALL PASS. node --check workbench.js CHECK_OK. t_webview_syntax.js ALL PASS. doc_style.py workbench.js '위반 2' → '위반 2'(늘지 않음) · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-16T23-44-39_20261214141735SELF_claude_orch.log",
+      "sec": 36,
+      "costUsd": 0.5511697999999999,
+      "files": [
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204092414_SELF",
@@ -227,5 +264,64 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797432236696,
+  "autoFp": "95b7bd932c",
+  "applyStartMs": 1797432279362,
+  "aiEndMs": 1797432315217,
+  "verifyJudge": {
+    "at": "2026-12-16T23:45:22+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10282, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261216_self2344",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1797432493771,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c \"'vma.title'\" tools/VibeManager/workbench.js → 2 (448, 468)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 1건(448) → 반영 뒤 2건(448, 468), 기대값 2건과 일치"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_vma_win_label.js tools/VibeManager: 반영 전 ALL PASS → 반영 뒤 ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js"
+    ],
+    "verify_result": "2026-12-16 23:45:04. grep 'vma.title' 1건 → 2건(448, 468). t_vma_win_label.js ALL PASS → ALL PASS. node --check workbench.js CHECK_OK. t_webview_syntax.js ALL PASS. doc_style.py workbench.js '위반 2' → '위반 2'(늘지 않음)",
+    "obsolete": null,
+    "note": "workbench.js:468 freeTitleClear 끝에 freeTitleSet(448)과 같은 evt(..., 'vma.title', { wb, win: 'vma', title: freeLabel(wb) }) 를 try/catch 로 추가함. 한 줄만 Edit 로 고침. 대기 안 10건은 먼저 반영된 안으로 해결됐는지 확인하지 않아 also_resolved 에 적지 않음. 사용자 지시 R598, R600 과 충돌 없음."
+  },
+  "snap": "prop_20261214141735_SELF",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

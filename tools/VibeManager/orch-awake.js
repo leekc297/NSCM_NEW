@@ -29,12 +29,12 @@ const TODO = [
 function helperScript(parentPid) {
   return [
     "$ErrorActionPreference='SilentlyContinue'",
-    "Add-Type -Namespace Vimaestro -Name Power -MemberDefinition '[DllImport(\"kernel32.dll\")] public static extern uint SetThreadExecutionState(uint esFlags);'",
+    "Add-Type -Namespace VibeManager -Name Power -MemberDefinition '[DllImport(\"kernel32.dll\")] public static extern uint SetThreadExecutionState(uint esFlags);'",
     '$f = [uint32]2147483651', // ES_CONTINUOUS 0x80000000 | ES_DISPLAY_REQUIRED 0x2 | ES_SYSTEM_REQUIRED 0x1
-    '[void][Vimaestro.Power]::SetThreadExecutionState($f)',
+    '[void][VibeManager.Power]::SetThreadExecutionState($f)',
     "Write-Output 'AWAKE_ON'",
-    `while ($true) { Start-Sleep -Seconds 30; if (-not (Get-Process -Id ${Number(parentPid) || 0} -ErrorAction SilentlyContinue)) { break }; [void][Vimaestro.Power]::SetThreadExecutionState($f) }`,
-    '[void][Vimaestro.Power]::SetThreadExecutionState([uint32]2147483648)',
+    `while ($true) { Start-Sleep -Seconds 30; if (-not (Get-Process -Id ${Number(parentPid) || 0} -ErrorAction SilentlyContinue)) { break }; [void][VibeManager.Power]::SetThreadExecutionState($f) }`,
+    '[void][VibeManager.Power]::SetThreadExecutionState([uint32]2147483648)',
   ].join('; ');
 }
 

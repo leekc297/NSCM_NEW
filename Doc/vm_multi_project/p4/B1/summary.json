@@ -1,6 +1,6 @@
 {
   "bundle": "B1",
-  "started": "2026-12-16 08:03:17",
+  "started": "2026-12-18 10:02:13",
   "order": [
     3
   ],
@@ -199,10 +199,12 @@
     {
       "gate": 3,
       "title": "paths() 값 전후 비교",
-      "pass": true,
+      "pass": false,
       "file": "gate3.json"
     }
   ],
-  "pass": true,
-  "ended": "2026-12-16 08:03:17"
+  "pass": false,
+  "failed_gate": 3,
+  "ended": "2026-12-18 10:02:13",
+  "check_mode": true
 }

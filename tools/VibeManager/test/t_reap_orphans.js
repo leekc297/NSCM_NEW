@@ -75,5 +75,26 @@ const sleep = t => new Promise(r => setTimeout(r, t));
   chk('중지 뒤 다음 단계를 띄우지 않음', !fs.existsSync(mark) && evs().filter(e => e.type === 'proc.start' && e.screen === 'TST0002').length === 1);
   chk('이 실행이 띄우지 않은 프로그램은 그대로', alive(other.pid)); try { other.kill(); } catch { }
   if (left && alive(left)) try { process.kill(left); } catch { }
+  // 개선안 20261214122329_SELF: cmd → node(중간, 실행 중) → node(먼저 끝남) → 프로그램(detached = node 작업 개체에 묶이지 않는 외부 프로그램). 실행 중 자손 기록으로 부모가 끝난 프로그램도 중지 때 종료
+  { const mid = path.join(root, 'mid.js'); const ppid = path.join(root, 'prog.pid'); const bJs = path.join(root, 'b.js');
+    fs.writeFileSync(bJs, `const g=require('child_process').spawn(process.execPath,['-e','setTimeout(()=>{},60000)'],{stdio:'ignore',detached:true,windowsHide:true});require('fs').writeFileSync(${JSON.stringify(ppid)},String(g.pid));setTimeout(()=>process.exit(0),9000);`);
+    fs.writeFileSync(mid, `require('child_process').spawn(process.execPath,[${JSON.stringify(bJs)}],{stdio:'ignore'});setTimeout(()=>{},60000);`);
+    const p3 = Object.assign({}, p2, { node: 'node' }); const tasks3 = { 'T.mid': { id: 'T.mid', title: '중간 프로세스', kind: 'node', script: mid, args: [], cwd: root }, 'T.mark': tasks['T.mark'] };
+    const api3 = Object.assign({}, api, { paths: () => p3, findTask: id => tasks3[id] || null, collectInputs: async (t, preset) => Object.assign({}, p3, { inputs: Object.assign({}, preset || {}) }) });
+    const ENV0 = process.env.VM_DESC_POLL_MS; process.env.VM_DESC_POLL_MS = '700';
+    const run3 = new ChainRunner(api3, { id: 'TST0003', jobId: '', autoAnswer: false, onLog: () => { }, onStep: () => { }, onNote: () => { } });
+    const fin3 = run3.run({ kind: 'chain', label: '중간 프로세스 정리 시험', chainId: 'tstop3', steps: [{ task: 'T.mid', title: '1. 중간' }, { task: 'T.mark', title: '2. 다음 단계' }] });
+    for (let i = 0; i < 100 && !(fs.existsSync(ppid) && fs.readFileSync(ppid, 'utf8')); i++) await sleep(100);
+    const prog = Number(fs.existsSync(ppid) ? fs.readFileSync(ppid, 'utf8') : 0);
+    await sleep(10000); // 중간 node(b.js) 가 끝날 때까지(자손 조회 1번 = powershell 2~5초)
+    chk('준비: 프로그램 실행 중, 부모 node 끝남', !!prog && alive(prog), String(prog));
+    run3.stop({ by: '중지 단추', why: '시험' });
+    await Promise.race([fin3, sleep(25000)]);
+    for (let i = 0; i < 100 && !evs().some(e => e.type === 'proc.reap' && e.screen === 'TST0003') && alive(prog); i++) await sleep(100); await sleep(300); // 정리는 중지 1초 뒤 목록 조회로 비동기 진행
+    if (ENV0 == null) delete process.env.VM_DESC_POLL_MS; else process.env.VM_DESC_POLL_MS = ENV0;
+    chk('중지 = 부모가 먼저 끝난 프로그램 종료', !!prog && !alive(prog), String(prog));
+    const rp3 = evs().filter(e => e.type === 'proc.reap' && e.by === 'stop' && e.screen === 'TST0003');
+    chk('사건 proc.reap 1건(TST0003, 프로그램 PID 포함)', rp3.length === 1 && rp3[0].pids.includes(prog), JSON.stringify(rp3));
+    if (prog && alive(prog)) try { process.kill(prog); } catch { } }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

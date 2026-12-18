@@ -1,0 +1,18 @@
+PASS 창 종료(VS Code 종료, VM, 창 닫기, vscode.dispose, panel.dispose) = window 
+PASS 'VMO…' = vmo 
+PASS '중지 단추', '작업 목록 중지', 사용자+Workbench 창에서 중지 = button 
+PASS 목록 밖 by('에이전트 대화') = other 
+PASS runStopIndex = runId 별 첫 줄만 
+PASS userStopsByScreen = 화면 있는 user.stop 만 
+PASS wait.gone 키 = kind|screen|waiter_pid 
+PASS proc.gone 키 = 화면 대문자|start_ms 
+PASS 대기 짝 맞춤 = kind, screen 같고 pid = waiter_pid 
+PASS 실행 짝 맞춤 = 화면 대소문자 무시, t0 = start_ms 
+PASS cutRuns = runs 배열(없으면 []) 
+PASS cutMatch = 항목 owner 없으면 기록 owner 
+PASS cutMatchStart = chain.start 의 pid, ms 로 맞춤 
+PASS is.* 유형 판정 
+PASS stepBase: 이름 5개 = 키 1개, 끝이 회차만인 이름도 같음, stepKey, task 우선 키 1개
+PASS orch-improve.js 에 e.type === 'user.stop|wait.gone|proc.gone|run.cut' 비교 0곳 
+PASS orch-state.js 가 EK.waitGoneMatch, procGoneMatch, cutMatch 를 씀 
+ALL PASS

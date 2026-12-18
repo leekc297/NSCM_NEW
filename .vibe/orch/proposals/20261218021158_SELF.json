@@ -1,0 +1,140 @@
+{
+  "id": "20261218021158_SELF",
+  "at": "2026-12-18T02:11:58+09:00",
+  "ms": 1797527518746,
+  "source": "self",
+  "status": "applied",
+  "sig": "orch roles.js persona 의 프로젝트 소개 줄을 선택한 프로젝트 값으로",
+  "title": "orch-roles.js persona 의 프로젝트 소개 줄을 선택한 프로젝트 값으로",
+  "evidence": "tools/VibeManager/orch-roles.js persona() '프로젝트: LG Energy Solution NSCM(C:\\\\Projects\\\\NSCM). AS-IS C#.NET WinForms → TO-BE React 18 + Spring Boot 3.5 + Oracle 19c' 고정 글자",
+  "targets": [
+    "tools/VibeManager/orch-roles.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_improve_by_role.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_roles_skills.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "before_after": "전: 모든 프로젝트에서 NSCM 소개 줄. 후: project.json name, root, packs(asisLang, tobeFe, tobeBe, tobeDb)로 만들고, 값이 없으면 종전 글자",
+  "verify": "node tools/VibeManager/test/t_orch_roles.js tools/VibeManager. 지금 PASS 104. 기대: NSCM persona 글자 같음, 시험 프로젝트 persona 에 NSCM 없음 시험 1건 추가 PASS",
+  "rollback": ".bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T09:41:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T09:43:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11036, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:41:05), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0942"
+    },
+    {
+      "at": "2026-12-18T09:46:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T09:51:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 10개 파일 통과, 시험 7개 통과(23.2초), 문장 규칙 위반 0 · 27.4초(검사별 ms 구문 4181, 시험 23221, 문장 규칙 227, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-roles.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-18T09:51:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-18 반영 전 t_orch_roles PASS 104 ALL PASS → 반영 뒤 PASS 105 ALL PASS. node --check orch-roles.js 통과. run_all.js --only 7개: 'ALL OK  파일 7/7  PASS 1746  FAIL 0  재실행 0'. doc_style.py orch-roles.js: '문장 139 | 위반 0'(반영 전 0) · 변경 파일 감지 미실행",
+      "log": ".vibe\\logs\\2026-12-18T09-46-40_20261218021158SELF_claude_orch.log",
+      "sec": 176,
+      "costUsd": 0.8129336,
+      "files": []
+    },
+    {
+      "at": "2026-12-18T09:56:25+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 118개 파일 통과, 시험 353/354개 파일 통과(PASS 11041, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 8.1초(다시 실패 0)"
+    },
+    {
+      "at": "2026-12-18T10:29:50+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-18T10:28:25+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261217230708_SELF_2",
+  "kind": "fix",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_improve_by_role.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_roles_skills.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797554515491,
+  "autoFp": "21c1ecf4e9",
+  "applyStartMs": 1797554800652,
+  "aiEndMs": 1797554976723,
+  "verifyJudge": {
+    "at": "2026-12-18T09:50:39+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 10개 파일 통과, 시험 7개 통과(23.2초), 문장 규칙 위반 0 · 27.4초(검사별 ms 구문 4181, 시험 23221, 문장 규칙 227, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0942",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-roles.js"
+  ],
+  "appliedMs": 1797555067014,
+  "synced": [
+    "orch-roles.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_roles.js tools/VibeManager: 반영 전 PASS 104 ALL PASS → 반영 뒤 PASS 105 ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "추가 시험 'PASS persona 프로젝트 줄 = NSCM, 값 없음 종전 글자 / 시험 프로젝트 = name, root, 팩 값이고 NSCM 없음'. NSCM 글자 = 값 없음, LGES NSCM project.json 둘 다 종전 글자 일치. init 전 persona 줄도 종전 글자 확인"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-roles.js",
+      "tools/VibeManager/test/t_orch_roles.js"
+    ],
+    "verify_result": "2026-12-18 반영 전 t_orch_roles PASS 104 ALL PASS → 반영 뒤 PASS 105 ALL PASS. node --check orch-roles.js 통과. run_all.js --only 7개: 'ALL OK  파일 7/7  PASS 1746  FAIL 0  재실행 0'. doc_style.py orch-roles.js: '문장 139 | 위반 0'(반영 전 0)",
+    "obsolete": null,
+    "note": "projLine() 추가(orch-roles.js persona 앞). 이름에 NSCM 이 있거나 이름이 없고, 팩 4축이 없거나 NSCM 팩과 같으면 종전 글자를 씀. 그 밖에는 '이름(root). AS-IS 팩 → TO-BE fe + be + db' 로 만듦. 팩 표시 이름은 PACK_LABEL 에 있는 6개만 바꾸고, 없으면 팩 이름 그대로 씀. 대기 안 20261213133424_SELF(원장 날짜 파일 나누기), 20261216113935_SELF(분류 단계 시간 초과 보류)는 이번 변경으로 해결되지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261218021158_SELF",
+  "earlyClosed": "2026-12-18T09:51:07+09:00",
+  "effectiveMs": 1797557305630,
+  "effectiveAt": "2026-12-18T10:28:25+09:00"
+}

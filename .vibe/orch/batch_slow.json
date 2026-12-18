@@ -1312,5 +1312,37 @@
    "Doc/vm_multi_project/p3/roundtrip.json",
    "Doc/vm_multi_project/p3/gate6_assets.json"
   ]
+ },
+ {
+  "id": "20261213164132_SELF",
+  "title": "U47 감지기가 재진단으로 대체된 안의 지난 실패를 다시 사건으로 올리지 않게 하고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침",
+  "at": "2026-12-16 19:57:16",
+  "sec": 1913,
+  "kind": "slow",
+  "dep": "",
+  "why": "반영 중 기준 넘어 끊음",
+  "batch": "B20261216_051801",
+  "targets": [
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_applyfail_cause_gone.js",
+   "tools/VibeManager/test/t_batch_close_release.js",
+   "tools/VibeManager/test/t_end_after_running.js",
+   "tools/VibeManager/test/t_engine_hotreload.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_improve_link.js",
+   "tools/VibeManager/test/t_job_list.js",
+   "tools/VibeManager/test/t_joblist_engine.js",
+   "tools/VibeManager/test/t_json_retry.js",
+   "tools/VibeManager/test/t_offthread.js",
+   "tools/VibeManager/test/t_orch_applyfail.js",
+   "tools/VibeManager/test/t_orch_batch.js",
+   "tools/VibeManager/test/t_orch_batch_park.js",
+   "tools/VibeManager/test/t_orch_ccwork.js",
+   "tools/VibeManager/test/t_orch_history_kind.js",
+   "tools/VibeManager/test/t_orch_hotreload.js",
+   "tools/VibeManager/test/t_orch_improve_prior.js",
+   "tools/VibeManager/test/t_orch_ladder.js"
+  ]
  }
 ]

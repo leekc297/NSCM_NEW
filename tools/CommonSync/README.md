@@ -126,3 +126,8 @@ python tools/CommonSync/common_sync.py --upload-prepare --keys DMF0082 --files-f
 - CheckList(run_verify.py, --only 제외) 시작 때 자동 실행. DB MODE(harness.json repairScope=DB_ONLY)일 때만 그 화면 FE 페이지 폴더를 Source Download & Merge 와 같은 규칙(common_sync.py --overwrite-local)으로 받는다. UI/DB MODE 는 건너뜀.
 - common_sync.py --paths <nscm-fe 기준 경로>: 받을 범위를 좁힌다. 전체 기준선(state.json)은 옮기지 않는다.
 - 결과 Doc/verify/<ID>/screen_sync.json · 보고·백업은 common_sync 와 같다(.vibe/common_sync · _artifacts/_backup/NSCMFE_PRE_COMMON_*).
+
+
+## 로컬 BE 메모리 설정 (2026-12-17)
+- 본문 `be_memory.init.gradle`, 연결 `~/.gradle/init.d/nscm_be_memory.gradle`. bootRun 을 어떤 명령으로 띄워도 적용됨.
+- 최대 힙 4GB, 20초 주기 GC 로 유휴 때 빈 힙 반환, GC 로그 `_artifacts/_diagnostics/be_gc.log`. 끄려면 init.d 파일 삭제.

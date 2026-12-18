@@ -31,13 +31,19 @@ const srv = http.createServer((q, r) => { if (mode === 'ok') { r.end('ok'); retu
   const ss = require(svcFile); let posts = 0; ss.subscribe(m => { if (m.type === 'serverState') posts++; });
   const st = () => ss.stateList().find(x => x.port === 8080) || {};
   const si = global.setInterval; global.setInterval = () => null; try { ss.init({ root, vibeDir }); } finally { global.setInterval = si; }
+  // 2026-12-18 개선안 20261217012523_INC: 연결 단계 'lag' 로 요청이 시험 서버에 닿기 전에 끝난 회차(blockMs 가 6000 으로 남음)는 판정하지 않고 2번까지 다시 잼.
+  //   미실행 회차도 state, since, posts 가 그대로인지 확인함. 2번 다 미실행이면 뒤 chk 의 blockMs === 0 조건이 FAIL 로 잡음
+  const lagPoll = async () => { const b = st(); const p0 = posts; for (let i = 0; ; i++) { await ss.pollOnce(); if (blockMs !== 6000 || i >= 2) return; const s = st();
+    console.log(`지연 장면 미실행, 다시 잼(${i + 1}/2) blockMs=${blockMs} posts +${posts - p0} since ${b.since} → ${s.since}`);
+    if (!(s.state === b.state && s.since === b.since && posts === p0)) chk('미실행 회차 상태 유지', false, `state ${b.state} → ${s.state}`); } };
+  const why = (since0, p0) => { const s = st(); return `blockMs=${blockMs} posts +${posts - p0} since ${since0} → ${s.since} ${JSON.stringify(s)}`; };
   await ss.pollOnce(); const up = st(); chk('응답 있음 = up', up.state === 'up', JSON.stringify(up));
-  mode = 'hang'; blockMs = 6000; let n = posts; await ss.pollOnce(); let s = st();
-  chk('지연 시간 초과 = lag, 상태 유지', blockMs === 0 && s.state === 'up' && s.since === up.since && posts === n, JSON.stringify(s));
+  mode = 'hang'; blockMs = 6000; let n = posts; await lagPoll(); let s = st();
+  chk('지연 시간 초과 = lag, 상태 유지', blockMs === 0 && s.state === 'up' && s.since === up.since && posts === n, why(up.since, n));
   n = posts; await ss.pollOnce(); const ls = st();
   chk('지연 없는 시간 초과 = listen', ls.state === 'listen' && posts === n + 1, JSON.stringify(ls));
-  blockMs = 6000; await ss.pollOnce(); s = st();
-  chk('listen 중 지연 시간 초과 = listen 과 since 유지', blockMs === 0 && s.state === 'listen' && s.since === ls.since, JSON.stringify(s));
+  blockMs = 6000; n = posts; await lagPoll(); s = st();
+  chk('listen 중 지연 시간 초과 = listen 과 since 유지', blockMs === 0 && s.state === 'listen' && s.since === ls.since, why(ls.since, n));
   mode = 'ok'; await ss.pollOnce(); const rc = st(); chk('응답 회복 = up', rc.state === 'up');
   connLag = 4000; n = posts; await ss.pollOnce(); s = st();
   chk('연결 단계 지연 시간 초과 = lag, 상태 유지', connLag === 0 && s.state === 'up' && s.since === rc.since && posts === n, JSON.stringify(s));

@@ -1,0 +1,207 @@
+{
+  "id": "20261217102817_SELF",
+  "at": "2026-12-17T10:28:17+09:00",
+  "ms": 1797470897042,
+  "source": "self",
+  "status": "applied",
+  "sig": "vmw 로그 칸 글자 줄 텍스트 노드 에도 ctrl 휠 배율 적용",
+  "title": "VMW 로그 칸 글자 줄(텍스트 노드)에도 Ctrl+휠 배율 적용",
+  "evidence": "jobs.js:632 addLog 가 스크립트 로그를 document.createTextNode 로 #log 에 바로 붙임. 승인된 CSS #log>*{zoom:var(--cz,1)} 는 요소 자식(mdEl 마크다운 줄)에만 걸리고 텍스트 노드에는 걸리지 않음",
+  "targets": [
+    "tools/VibeManager/jobs.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_dup.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_job_verdict.js",
+    "tools/VibeManager/test/t_joblist_engine.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_selfcheck_hidden.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_resume_failed.js",
+    "tools/VibeManager/test/t_self_realrun.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_vm_popup.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "before_after": "전: Ctrl+휠이 마크다운 줄만 확대함 · 후: #log 글자 크기를 calc(11.5px*var(--cz,1)) 로 두고 자식 zoom 을 빼거나, addLog 의 글 줄을 span 으로 감싸 글 줄도 같은 배율이 되게 함",
+  "verify": "node tools/VibeManager/test/t_webview_kit.js tools/VibeManager ALL PASS. 지금 값: 텍스트 노드 배율 미적용(CSS 규칙상), 화면 실측 미측정. 기대값: 글 줄과 마크다운 줄이 같은 배율로 커짐",
+  "rollback": "jobs.js, t_webview_kit.js .bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T09:42:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T09:43:10+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11036, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:41:05), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0942"
+    },
+    {
+      "at": "2026-12-18T09:46:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T09:51:54+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 36개 파일 통과, 시험 33개 통과(69.4초), 문장 규칙 위반 0 · 73.4초(검사별 ms 구문 3972, 시험 69388, 문장 규칙 185, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 jobs.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-18T09:51:54+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-18 반영 전 t_webview_kit ALL PASS → 반영 뒤 ALL PASS. node --check jobs.js 통과. t_webview_syntax ALL PASS. run_all --only 시험 33개 'ALL OK  파일 33/33  PASS 2403  FAIL 0  재실행 0  75.4s'. doc_style jobs.js '문장 91 | 위반 0'(반영 전 0) · 변경 파일 감지 미실행",
+      "log": ".vibe\\logs\\2026-12-18T09-46-07_20261217102817SELF_claude_orch.log",
+      "sec": 225,
+      "costUsd": 0.7559175999999999,
+      "files": []
+    },
+    {
+      "at": "2026-12-18T09:56:25+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 118개 파일 통과, 시험 353/354개 파일 통과(PASS 11041, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 8.1초(다시 실패 0)"
+    },
+    {
+      "at": "2026-12-18T10:29:50+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-18T10:28:25+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261214081534_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_dup.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_job_verdict.js",
+    "tools/VibeManager/test/t_joblist_engine.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_selfcheck_hidden.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_resume_failed.js",
+    "tools/VibeManager/test/t_self_realrun.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_vm_popup.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797554515493,
+  "autoFp": "21c1ecf4e9",
+  "applyStartMs": 1797554767834,
+  "aiEndMs": 1797554993347,
+  "verifyJudge": {
+    "at": "2026-12-18T09:50:40+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 36개 파일 통과, 시험 33개 통과(69.4초), 문장 규칙 위반 0 · 73.4초(검사별 ms 구문 3972, 시험 69388, 문장 규칙 185, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0942",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "jobs.js"
+  ],
+  "appliedMs": 1797555114220,
+  "synced": [
+    "jobs.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_webview_kit.js tools/VibeManager → 반영 전 ALL PASS → 반영 뒤 ALL PASS(새 항목 'jobs: addLog 글 줄 = span 요소' PASS 포함)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전: jobs.js:641 addLog 가 document.createTextNode(text) 로 붙여 #log>* 배율 밖. 반영 뒤: logSpan(text) 가 span 요소를 만들어 붙임. 가짜 DOM 실행 결과 [{nodeType:1,tagName:SPAN,textContent:'줄1\\n'}]. 화면 실측은 창 다시 로드 뒤 확인 대상이라 미측정"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "글 줄(span)과 마크다운 줄(div.md) 둘 다 #log 의 요소 자식이 되어 #log>*{zoom:var(--cz,1)} 를 같이 받음(jobs.js:361 CSS, 642 addLog). t_webview_syntax ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/jobs.js",
+      "tools/VibeManager/test/t_webview_kit.js"
+    ],
+    "verify_result": "2026-12-18 반영 전 t_webview_kit ALL PASS → 반영 뒤 ALL PASS. node --check jobs.js 통과. t_webview_syntax ALL PASS. run_all --only 시험 33개 'ALL OK  파일 33/33  PASS 2403  FAIL 0  재실행 0  75.4s'. doc_style jobs.js '문장 91 | 위반 0'(반영 전 0)",
+    "obsolete": null,
+    "note": "before_after 의 두 방법 중 'addLog 글 줄을 span 으로 감쌈'을 선택함. 기존 CSS #log>* 와 t_webview_kit.js:117 CSS 확인은 그대로 둠. 앞선 반영 20261216092312_SELF, 20261218003110_SELF 는 addLog 를 바꾸지 않아 겹침 없음. 화면 실측은 VS Code 창 다시 로드 뒤 확인함",
+    "followups": [],
+    "doneProbe": [
+      {
+        "file": "tools/VibeManager/jobs.js",
+        "has": "function logSpan(text){ const s=document.createElement('span'); s.textContent=text; return s; }"
+      },
+      {
+        "file": "tools/VibeManager/test/t_webview_kit.js",
+        "has": "jobs: addLog 글 줄 = span 요소(#log>* 배율 대상), createTextNode 안 씀"
+      }
+    ]
+  },
+  "snap": "prop_20261217102817_SELF",
+  "earlyClosed": "2026-12-18T09:51:54+09:00",
+  "effectiveMs": 1797557305630,
+  "effectiveAt": "2026-12-18T10:28:25+09:00"
+}

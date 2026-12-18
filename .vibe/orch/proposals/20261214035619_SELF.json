@@ -3,7 +3,7 @@
   "at": "2026-12-14T03:56:19+09:00",
   "ms": 1797188179001,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "자가진단 카드 표시 상태를 웹뷰가 보고하고 un 가 읽게 함",
   "title": "자가진단 카드 표시 상태를 웹뷰가 보고하고 U95 가 읽게 함",
   "evidence": "2026-12-08 12:37:37 자가진단(S17)은 1초 만에 끝났는데(events.jsonl selfcheck sec 1) 카드가 21분 남음(orchestra.js:1345 주석). 끝난 뒤 남은 카드는 events.jsonl, procs.jsonl 에 기록이 없음. ui.json 에 자가진단 카드 보고(tab self)가 없음",
@@ -151,7 +151,50 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T02:54:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T02:54:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10385, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 02:53:52), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self0254"
+    },
+    {
+      "at": "2026-12-17T02:55:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T03:01:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10398, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 3개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-usercheck.js, orchestra.js, workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T03:01:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-17 03:0x 실행. node --check 3개 파일 SYNTAX_OK. t_orch_usercheck.js: 반영 전 'ALL PASS, 해당 표본 없음'(요청 원문, 직접 측정 못 함) → 반영 뒤 PASS 1213 FAIL 0 ALL PASS, 'PASS U95 실패 표본: 끝난 뒤 남은 카드 = 실패 1'. t_webview_syntax.js ALL PASS. doc_style --quiet: orchestra.js 위반 0, workbench.js 위반 2(수식어 1 기호 1), orch-usercheck · 변경 7개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T02-55-16_20261214035619SELF_claude_orch.log",
+      "sec": 174,
+      "costUsd": 1.4192352000000001,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261212072305_SELF",
@@ -289,5 +332,61 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": "앞 차례 대기: 20261214034751_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797443654346,
+  "autoFp": "c8b16b8fd0",
+  "applyStartMs": 1797443716559,
+  "aiEndMs": 1797443890250,
+  "verifyJudge": {
+    "at": "2026-12-17T02:58:17+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10398, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261217_self0254",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-usercheck.js",
+    "orchestra.js",
+    "workbench.js"
+  ],
+  "appliedMs": 1797444063998,
+  "synced": [
+    "orch-usercheck.js",
+    "orchestra.js",
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → PASS 1213, FAIL 0, ALL PASS. 새 표본 'PASS U95 실패 표본: 끝난 뒤 남은 카드 = 실패 1' 있음, 통과 표본 7개(끝난 뒤 1분, 반영 게이트 끝, 다른 VM 끝, 카드 시작 앞의 끝, 보고 5분 넘음, 카드 없음 보고, 가려진 창 보고 기록 안 함) PASS. 반영 전 측정 명령은 셸 검사(변수 확인 불가, 스크립트 블록)에 막혀 실행되지 않음. 반영 전 값은 요청 원문 'ALL PASS, 해당 표본 없음'을 씀"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-17 03:0x 실행. node --check 3개 파일 SYNTAX_OK. t_orch_usercheck.js: 반영 전 'ALL PASS, 해당 표본 없음'(요청 원문, 직접 측정 못 함) → 반영 뒤 PASS 1213 FAIL 0 ALL PASS, 'PASS U95 실패 표본: 끝난 뒤 남은 카드 = 실패 1'. t_webview_syntax.js ALL PASS. doc_style --quiet: orchestra.js 위반 0, workbench.js 위반 2(수식어 1 기호 1), orch-usercheck.js 위반 0. 반영 전 수(0, 2, 0)와 같음",
+    "obsolete": null,
+    "note": "orchestra.js scShownReport 를 새로 둠(bjShownReport 옆). 카드 [data-etcrun=self] 표시 여부와 시작 시각(rtS.t0 또는 runSince)을 바뀐 때, 그리고 표시 중 1분마다 tab self 로 보냄. workbench.js orch:uiStat 1줄에 self 의 visible 구분을 더함. orch-usercheck.js 변경: noteUi tab self → ui.json self { ms, shown, since, pid }, UI_SOURCES selfcheckCardStale: 'self', scCardLeft 도우미. selfcheckCardStale 은 기존 판정 앞에 끝난 뒤 남은 카드 판정을 더함(카드 시작 뒤 같은 VM 의 게이트 아닌 자가진단 끝, 그 끝에서 보고까지 staleMin 2분 넘음, 보고가 repMin 5분 안). user_checks.json U95 params 는 고치지 않음(repMin 기본값 5분은 코드에 있음). 대기 안 9건은 대상 파일을 고치지 않았고 해결 여부도 확인하지 않아 also_resolved 에 넣지 않음"
+  },
+  "snap": "prop_20261214035619_SELF",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

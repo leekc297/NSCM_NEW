@@ -144,8 +144,33 @@ chk('보류한 안은 대기 아님(자동 묶음, 미룬 항목에 서지 않�
     const keep = pk.park; delete pk.park; bj(); const r0 = await B.closeIfDone(xc); chk('보류 아닌 대기 안이 남음 = 닫지 않음', r0 === null && fs.existsSync(bf), r0);
     pk.park = keep; const r1 = await B.closeIfDone(xc); const md = fs.readFileSync(path.join(od, 'batches', 'BPK.md'), 'utf8');
     chk('남은 1건이 보류 안 = BATCH JOB 닫음, 기록 상태 칸 = 보완 프로젝트로 보류', r1 && r1.phase === 'closed' && !fs.existsSync(bf) && /20261205151600_SELF \| 보류 안 \| 보완 프로젝트로 보류/.test(md), [r1, md.slice(0, 400)]); }
+  // 2026-12-14 개선안 20261210045513_SELF(R464): 제외 원장(user_excluded.json) 낱말이 든 대기 안은 자동 묶음, 미룬 항목, 재취합, 요청 범위에서 빠짐
+  { const bf = path.join(od, 'batch.json'); const ef = path.join(od, 'user_excluded.json'); const clr = () => { try { fs.unlinkSync(bf); } catch { } };
+    const mk = () => [{ id: 'EX1', status: 'pending', title: '파워빌더 해석기 보완', targets: ['tools/Docs/a.py'] }, { id: 'EX2', status: 'pending', title: '해석기 보완', targets: ['tools/packs/powerbuilder/a.js'] }, { id: 'EX3', status: 'pending', title: '문서 도구 보완', targets: ['tools/Docs/b.py'], evidence: '파워빌더 낱말이 근거에만 있음' }, { id: 'EX4', status: 'pending', title: '파워빌더 시험 실패', targets: ['tools/Docs/c.py'], approvedWait: true }];
+    const xe = L => ({ list: () => L, get: id => L.find(p => p.id === id), save() { }, eligible: () => true, say() { }, chainNext: false, agent: null });
+    const led = on => (on ? fs.writeFileSync(ef, JSON.stringify({ topics: [{ words: ['파워빌더', 'PowerBuilder'] }] })) : fs.rmSync(ef, { force: true }));
+    const auto = async () => { clr(); fs.writeFileSync(RQ, '[]'); await B.tick(xe(mk())); const s = B.state(); return s ? s.ids.join() : ''; };
+    led(false); const a0 = await auto(); led(true); const a1 = await auto();
+    chk('R464 자동 묶음 = 원장 없으면 EX1~EX3, 있으면 제목, 대상 경로에 낱말 든 EX1, EX2 빠짐(근거에만 든 EX3 은 남음)', a0 === 'EX1,EX2,EX3' && a1 === 'EX3', [a0, a1]);
+    const run = async (def) => { const L = [...mk(), { id: 'CUR', status: 'pending', title: '진행 중 안', targets: ['tools/Docs/z.py'] }]; const n = Date.now(); fs.writeFileSync(bf, JSON.stringify({ id: 'BEX', topic: '요청', phase: 'run', at: '', ms: n, newMs: n, ids: ['CUR'], order: ['CUR'], deferred: def, planTries: 0, runMs: n, lastEndMs: n, endedN: 0 })); await B.tick(xe(L)); return B.state().deferred.join(); };
+    led(false); const d0 = await run([]); led(true); const d1 = await run(['EX1']);
+    chk('R464 미룬 항목 = 제외 안 안 들어감, 이미 든 것은 뺌', d0 === 'EX1,EX2,EX3' && d1 === 'EX3', [d0, d1]);
+    const req = async title => { clr(); fs.writeFileSync(RQ, JSON.stringify([{ id: 'BQE', title, text: 'r', ids: ['EX1', 'EX3'], sessions: [] }])); await B.tick(xe(mk())); const s = B.state(); return [s.ids.join(), s.scopeNote]; };
+    const r1 = await req('보완 프로젝트: 보완'); const r2 = await req('PowerBuilder 상세 재개');
+    chk('R464 요청 범위 = 제외 안은 사유와 함께 뺌, 제목이 그 주제인 요청은 그대로', r1[0] === 'EX3' && /EX1 사용자 제외 주제/.test(r1[1]) && r2[0] === 'EX1,EX3', [r1, r2]);
+    clr(); const LF = mk(); fs.writeFileSync(RQ, JSON.stringify([{ id: 'BQR3', after: 'Doc/none9/GATE', title: '보완 프로젝트: 보완', text: 'r', ids: [], origin: 'regroup', unpark: true, sessions: [], group: '보완' }]));
+    const o1 = B.focusPark(null, Object.assign(xe(LF), { now: Date.now() }), LF);
+    const pr = B.intakePrompt({ req: { id: 'BQP', title: '대기 전체', text: 't', sessions: [], pending: true } }, Object.assign(xe(mk()), { now: Date.now() }));
+    chk('R464 재취합 보류, 요청 대기 목록 글에도 제외 안 없음', o1.join() === 'EX3' && !LF[0].park && /"id":"EX3"/.test(pr) && !/"id":"EX[12]"/.test(pr), [o1]);
+    chk('R464 사람이 승인한 안은 거르지 않음', B.exOut && !B.exOut(mk()[3], {}) && B.exOut(mk()[0], {}));
+    led(false); clr(); fs.writeFileSync(RQ, '[]'); }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   { const pk = { id: '20261205151600_SELF', status: 'pending', park: { group: 'SAMWON·PB 상세' }, autoWaitMs: Date.now() + 9e9 }; const xx = Object.assign({}, x, { get: id => (id === pk.id ? pk : M.get(id)) });
     chk('2026-12-09 보류 안 = BATCH JOB 끝 사유 = 보완 프로젝트로 보류(목록에 들어도 정체 안 함), 보류 풀리면 다시 끝 아님', B._ended(pk, xx) === '보완 프로젝트로 보류' && B._ended(Object.assign({}, pk, { park: undefined, autoWaitMs: 0 }), xx) === '', B._ended(pk, xx)); }
+  // 개선안 20261213213047_SELF: 대체한 안이 보류 = 카드 셈(shownEnded)은 끝, endedN 셈(ended)은 끝 아님
+  { const S = [{ id: 's1', status: 'applied' }, { id: 's2', status: 'applied' }, { id: 's3', status: 'superseded', supersededBy: 's5' }, { id: 's4', status: 'pending' }, { id: 's5', status: 'pending', park: { group: '보완' }, autoWaitMs: Date.now() + 9e9 }];
+    const MS = new Map(S.map(p => [p.id, p])); const xs = Object.assign({}, x, { get: id => MS.get(id) }); const ord = ['s1', 's2', 's3', 's4'];
+    const shown = ord.filter(id => B._shownEnded(id, xs)).length; const endN = ord.filter(id => B._ended(MS.get(id), xs)).length;
+    chk('대체한 안이 보류 = 카드 셈 shownN 3/4, endedN 2', shown === 3 && endN === 2, [shown, endN, ord.map(id => B._ended(MS.get(id), xs))]); }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

@@ -1,0 +1,207 @@
+{
+  "id": "20261217124144_INC",
+  "at": "2026-12-17T12:41:44+09:00",
+  "ms": 1797478904712,
+  "source": "incident",
+  "status": "applied",
+  "sig": "un 영어 답변의 원인 확인 _공통 vma 세션에 한국어 규칙 문구가 들어갔는지",
+  "title": "U75 영어 답변의 원인 확인: _공통 VMA 세션에 한국어 규칙 문구가 들어갔는지",
+  "evidence": "tools/VibeManager/run-rule.js:12 NOTE '답변, 진행 보고, 알림 문장은 한국어로 씀'. 20261216_155114_claude/console.jsonl 의 사용자 입력 줄 0건이라 이 세션 프롬프트에 NOTE 가 붙었는지 미확인. 영어 답변 3건은 작업 중간 진행 문장임",
+  "targets": [
+    "tools/VibeManager/run-rule.js",
+    "tools/VibeManager/test/t_longsess.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_orch_busy.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_tokwatch.js",
+    "tools/VibeManager/test/t_wb_priority.js",
+    "tools/VibeManager/test/t_wb_vma_bgonly.js"
+  ],
+  "before_after": "변경 전: 중간 진행 문장이 영어로 나간 원인 미확인. 변경 후: NOTE 를 넣는 경로(VMA _공통 입력)를 소스로 확인해 빠진 곳이면 NOTE 를 넣고, 들어갔다면 중간 진행 문장에도 적용한다는 문구를 더함",
+  "verify": "node tools/VibeManager/orch-usercheck.js 로 U75 판정 건수 확인. 반영 전 미측정(현재 시험 운영 3건). 기대 = 반영 뒤 24시간 U75 0건",
+  "rollback": "run-rule.js 변경 줄을 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "U75 첫 실제 판정. 원인 경로 미확인 1건",
+  "incident": "20261217_105706_R12_ALL_2",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-17T17:53:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T17:53:58+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 7개 더함: tools/VibeManager/test/t_longsess.js, tools/VibeManager/test/t_model_list.js, tools/VibeManager/test/t_orch_busy.js, tools/VibeManager/test/t_orch_hotreload.js, tools/VibeManager/test/t_tokwatch.js, tools/VibeManager/test/t_wb_priority.js"
+    },
+    {
+      "at": "2026-12-17T17:54:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10796, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:52:51), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self1754"
+    },
+    {
+      "at": "2026-12-17T17:54:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17 17:57:48",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-17T17:58:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 9개 파일 통과, 시험 7개 통과(13.5초), 문장 규칙 위반 0 · 13.8초(검사별 ms 구문 265, 시험 13548, 문장 규칙 100, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 run-rule.js"
+    },
+    {
+      "at": "2026-12-17 17:58:08",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261217175805_SELF, 20261217175807_SELF"
+    },
+    {
+      "at": "2026-12-17T17:58:08+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 기대 = 반영 뒤 24시간 U75 0건 (반영 뒤 24시간 U75 0건은 시간 경과가 필요함)"
+    },
+    {
+      "at": "2026-12-17T17:58:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건. 2026-12-17 17:57. node --check tools/VibeManager/run-rule.js → check-ok. NOTE 길이 2332자, '도구 호출 사이에 쓰는 한 줄 진행 문장' 포함 true. python tools/Docs/doc_style.py tools/VibeManager/run-rule.js --quiet → 'run-rule.js | 문장 16 | 위반 0 |'(반영 전 0 → 반영 뒤 0). node tools/VibeManager/test/run_all.js tools/VibeManager - · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-17T17-54-45_20261217124144INC_claude_orch.log",
+      "sec": 179,
+      "costUsd": 1.3567756000000002,
+      "files": [
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/run-rule.js",
+        "tools/VibeManager/test/t_orch_wave.js"
+      ]
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U75"
+    ],
+    "funcs": [
+      {
+        "file": "run-rule.js",
+        "fn": "NOTE"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797497636323,
+  "autoFp": "92ff0f478c",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_longsess.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_orch_busy.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_tokwatch.js",
+    "tools/VibeManager/test/t_wb_priority.js",
+    "tools/VibeManager/test/t_wb_vma_bgonly.js"
+  ],
+  "applyStartMs": 1797497685143,
+  "aiEndMs": 1797497864041,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "기대 = 반영 뒤 24시간 U75 0건",
+      "why": "반영 뒤 24시간 U75 0건은 시간 경과가 필요함",
+      "status": "open",
+      "at": "2026-12-17T17:57:48+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-17T17:57:48+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 9개 파일 통과, 시험 7개 통과(13.5초), 문장 규칙 위반 0 · 13.8초(검사별 ms 구문 265, 시험 13548, 문장 규칙 100, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261217_self1754",
+  "needsReload": false,
+  "hotLoaded": [
+    "run-rule.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797497884938,
+  "synced": [
+    "run-rule.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "판정 함수 aiReplyLanguage 를 직접 불러 잰 U75 판정 건수: 반영 전 3건(12-17 16:24, 16:37, 17:00 _공통 VMA) → 반영 뒤 3건. 지난 기록을 다시 셈이라 같은 값임. orch-usercheck.js 는 CLI 진입점이 없어 init 뒤 DETECTORS 를 호출함"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 값 측정 = 시험 운영 3건, 개선안 기재값(3건)과 일치. state.json trial.aiReplyLanguage stage trial"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "반영 뒤 24시간 U75 0건은 시간 경과가 필요함",
+        "expect": "반영 뒤 24시간 U75 0건(반영 직후에는 측정 불가, 시간 경과 필요)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/run-rule.js"
+    ],
+    "verify_result": "2026-12-17 17:57. node --check tools/VibeManager/run-rule.js → check-ok. NOTE 길이 2332자, '도구 호출 사이에 쓰는 한 줄 진행 문장' 포함 true. python tools/Docs/doc_style.py tools/VibeManager/run-rule.js --quiet → 'run-rule.js | 문장 16 | 위반 0 |'(반영 전 0 → 반영 뒤 0). node tools/VibeManager/test/run_all.js tools/VibeManager --only t_longsess,t_model_list,t_orch_busy,t_orch_hotreload,t_tokwatch,t_wb_priority,t_wb_vma_bgonly → 'ALL OK  파일 7/7  PASS 295  FAIL 0  재실행 0'. U75 판정 3건 → 3건(지난 기록 재집계).",
+    "obsolete": null,
+    "note": "원인 확인 결과 NOTE 를 넣는 경로는 빠지지 않았음. workbench.js:1821 ruleNote = run-rule NOTE, :1826 sendHead 에 포함됨. 실행 기록 .vibe/logs/2026-12-17T16-59-01_claude_wb3.log:2 에 '# 머리글 3005자'가 있고, --append-system-prompt 한국어 지시도 붙어 있음. 그래서 before_after 의 두 번째 경우(들어갔다면 중간 진행 문장에도 적용 문구 추가)로 반영함. 12-16 15:51 실행 기록에는 머리글 길이 줄이 없음(기록 기능이 그 뒤 반영). 그 실행은 소스 경로로만 판단함. targets 의 시험 7개는 고치지 않음. 대기 안 20261217065010_SELF 는 내용이 달라 해결로 적지 않음.",
+    "followups": [
+      {
+        "title": "run-rule.js NOTE 문구 포함 시험 추가(한국어 문장, 진행 문장 구)",
+        "evidence": "run-rule.js 를 require 하는 시험이 있는 7개 파일(t_longsess 등)은 다른 모듈 시험이고, NOTE 문구 자체를 확인하는 시험이 없음",
+        "targets": [
+          "tools/VibeManager/test/t_run_rule.js"
+        ],
+        "newFiles": [
+          "tools/VibeManager/test/t_run_rule.js"
+        ],
+        "deletes": [],
+        "before_after": "변경 전: NOTE 문구가 빠져도 시험이 통과함. 변경 후: NOTE 에 '한국어로 씀', '도구 호출 사이에 쓰는 한 줄 진행 문장' 구가 있는지 확인",
+        "verify": "node tools/VibeManager/test/t_run_rule.js. 반영 전 미측정(파일 없음). 기대 = PASS",
+        "rollback": "새 시험 파일 삭제",
+        "impact": "fix"
+      },
+      {
+        "title": "U75 기대값 확인 시점 분리(24시간 경과 뒤 재측정)",
+        "evidence": "verify 의 '반영 뒤 24시간 U75 0건'은 반영 시각에 측정할 수 없음. 반영 직후 판정 3건은 반영 전 기록임",
+        "targets": [
+          "tools/VibeManager/orch-usercheck.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "변경 전: 기대값이 반영 시각 기준이라 blocked. 변경 후: 2026-12-18 17:57 이후 U75 판정에서 반영 시각 뒤에 시작한 실행만 세어 0건 확인",
+        "verify": "2026-12-18 17:57 이후 U75 판정 건수. 지금 측정값 3건(모두 반영 전 실행)",
+        "rollback": "해당 없음",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261217124144_INC",
+  "earlyClosed": "2026-12-17T17:58:05+09:00"
+}

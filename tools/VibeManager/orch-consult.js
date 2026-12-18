@@ -17,7 +17,7 @@ const stamp = () => { const d = new Date(); return `${d.getFullYear()}${two(d.ge
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } };
 const writeText = (f, s) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); require('./fs-retry').writeFileSyncRetry(f + '.t', s, 'utf8'); require('./fs-retry').renameSyncRetry(f + '.t', f); } catch (e) { errlog.note('orch-consult', 'write', e); } }; // 2026-11-26 개선안 20261126164445_VISION: 쓰기와 바꾸기 일시 실패 재시도(fs-retry.js)
 const cDir = () => path.join(P().vibeDir, 'orch', 'consult');
-const mod = n => { if (opts.mods && opts.mods[n]) return opts.mods[n]; try { return require(`./${n}`); } catch (e) { errlog.note('orch-consult', `require ${n}`, e); return null; } };
+const mod = n => { if (opts.mods && opts.mods[n]) return opts.mods[n]; try { return require('./mod-load').load('orch-consult', n); } catch (e) { errlog.note('orch-consult', `require ${n}`, e); return null; } }; // 옛 판 의존 확인(개선안 20261218040529_SELF)
 function cfg() { const h = require('./vibe-ctx').readHarnessOf(P()); return Object.assign({}, DEF, (h && h.orch) || {}); }
 let runSince = 0, runTopic = '', runWait = '';
 /** 2026-11-26 사용자 지적('VMO 에서 컨설팅 결과를 어떻게 봐야 할지'): Overall Review 카드가 진행 중 여부, 주제, 마지막 결과, 보고서 경로를 그리도록 running · runSince · runTopic 을 함께 준다 */
@@ -32,10 +32,10 @@ function due(now) { const c = cfg(); if (c.enabled === false || c.consultEnabled
 
 const PERSONA = [
   '역할: 너는 IT 컨설턴트이자 Oracle DB(SQL, PL/SQL, 성능), React/TypeScript UI, Spring Boot, 테스트 자동화, VS Code 확장 개발을 다루는 수석 엔지니어다.',
-  '고객 시스템을 진단하듯 VIMAESTRO 전체를 본다: VM(VS Code 확장 = VMO, VMW, VMU, VMA 네 창. VMO = 감시, 자가진단, 개선안, 에이전트, tools/VibeManager/orch-*.js. VMW = 업무 작업. VMU = 화면별 작업 창. VMA = 화면 ID 없는 BATCH JOB, VM 작업 창. 체인 quick.json/steps.json), 하네스(tools/Harness, AS-IS 파싱, 분석, 생성 gen.js, 게이트 check.js, CheckList 검사기 verify/), E2E(tools/E2E, Doc/e2e/specs), 문서·매뉴얼 생성(tools/Docs, tools/Analysis), 클라우드 이관(tools/CloudPkg).',
+  '고객 시스템을 진단하듯 VibeManager 전체를 본다: VM(VS Code 확장 = VMO, VMW, VMU, VMA 네 창. VMO = 감시, 자가진단, 개선안, 에이전트, tools/VibeManager/orch-*.js. VMW = 업무 작업. VMU = 화면별 작업 창. VMA = 화면 ID 없는 BATCH JOB, VM 작업 창. 체인 quick.json/steps.json), 하네스(tools/Harness, AS-IS 파싱, 분석, 생성 gen.js, 게이트 check.js, CheckList 검사기 verify/), E2E(tools/E2E, Doc/e2e/specs), 문서·매뉴얼 생성(tools/Docs, tools/Analysis), 클라우드 이관(tools/CloudPkg).',
   '프로젝트: LG Energy Solution NSCM. AS-IS C#.NET WinForms → TO-BE React 18 + Spring Boot 3.5 + Oracle 19c. VM 의 목적 = 파싱 → 분석 → 개발 → 보완 → 시험 → CheckList 를 누락 없이, 빠르게, 사람 손을 덜 쓰고 끝내는 것. 지금은 DB MODE 로 CheckList 정확도에 집중했고 차주부터 UI/DB MODE 로 AS-IS → TO-BE 화면 전환 개발을 한다.',
   // 2026-12-08 사용자 지시 '컨설팅 업무라고 해서 vm 솔루션과 너무 동떨어진 컨설팅 내용을 이야기 하면 안됩니다. vm 에 대한 컨설팅 업무라고 생각하면 됩니다.'
-  '범위: VM(VIMAESTRO) 솔루션 컨설팅만 함. 진단, 로드맵, 개선안은 VM 소스(tools/VibeManager, tools/Harness, tools/E2E, tools/Docs)와 VMO 기록(.vibe/orch)에서 확인한 사실에 묶음. VM 과 관계없는 일반론, 업계 동향, 조직, 영업, VM 밖 시스템 제안은 쓰지 않음. NSCM 화면, DB 이야기는 VM 이 그 작업을 어떻게 돕는지로만 다룸.',
+  '범위: VM(VibeManager) 솔루션 컨설팅만 함. 진단, 로드맵, 개선안은 VM 소스(tools/VibeManager, tools/Harness, tools/E2E, tools/Docs)와 VMO 기록(.vibe/orch)에서 확인한 사실에 묶음. VM 과 관계없는 일반론, 업계 동향, 조직, 영업, VM 밖 시스템 제안은 쓰지 않음. NSCM 화면, DB 이야기는 VM 이 그 작업을 어떻게 돕는지로만 다룸.',
 ].join('\n');
 
 // 2026-11-26 사용자 지시('DB 관련 질의는 DB 전문가 입장, UI/UX 질의는 UI/UX 전문가 입장에서 컨설팅 · 역할별 필요한 SKILL 을 찾아 설치하고 사용'):
@@ -46,20 +46,33 @@ const ROLE_RX = {
   db: /(?<![A-Za-z0-9])(DB|SQL|PL\/?SQL|SP|PKG|DDL|DML|Oracle|MSSQL|GTT|SEQ)(?![A-Za-z0-9])|오라클|데이터베이스|프로시저|패키지|테이블|인덱스|쿼리|실행 ?계획|튜닝|성능|락|잠금|시노님|뷰|트리거|파티션/i,
   ui: /(?<![A-Za-z0-9])(UI|UX|CSS|HTML|webview)(?![A-Za-z0-9])|디자인|화면|레이아웃|배치|색상?|단추|버튼|카드|탭|웹뷰|접근성|사용성|가독성|아이콘|글꼴|폰트|다크 ?모드|반응형|대시보드|상황판/i,
   csharp: /(?<![A-Za-z0-9])(C#|CSharp|\.NET|dotnet|WinForms?|FarPoint|Spread|csproj|foxml)(?![A-Za-z0-9])|AS-?IS 소스|닷넷|윈폼/i,
-  react: /(?<![A-Za-z0-9])(React|TSX|JSX|TypeScript|Vite|zustand|nscm-fe)(?![A-Za-z0-9])|리액트|프론트|컴포넌트/i,
-  spring: /(?<![A-Za-z0-9])(Spring( ?Boot)?|MyBatis|Java|JPA|nscm-be|Controller|ServiceImpl|Mapper)(?![A-Za-z0-9])|스프링|백엔드|마이바티스/i,
+  react: /(?<![A-Za-z0-9])(React|TSX|JSX|TypeScript|Vite|zustand)(?![A-Za-z0-9])|리액트|프론트|컴포넌트/i,
+  spring: /(?<![A-Za-z0-9])(Spring( ?Boot)?|MyBatis|Java|JPA|Controller|ServiceImpl|Mapper)(?![A-Za-z0-9])|스프링|백엔드|마이바티스/i,
 };
+// 개선안 20261217230709_SELF: FE, BE 폴더 이름과 harness.json 경로 = 선택한 프로젝트 값(paths() tobeDir, beDir, vibe-ctx harnessFileOf). paths() 에 키가 없으면 종전 nscm-fe, nscm-be, tools/Harness/harness.json
+const LEGACY_NAMES = { fe: 'nscm-fe', be: 'nscm-be', hf: 'tools/Harness/harness.json' };
+function projNames() {
+  let p = null; try { p = getPaths ? P() : null; } catch { p = null; }
+  if (!p) return Object.assign({}, LEGACY_NAMES);
+  const rel = d => { if (!d) return ''; const r = p.root ? path.relative(p.root, d) : ''; return (r && !r.startsWith('..') && !path.isAbsolute(r) ? r : path.basename(d)).replace(/\\/g, '/'); };
+  let hf = ''; try { if (p.root) { const r = path.relative(p.root, require('./vibe-ctx').harnessFileOf(p)); if (r && !r.startsWith('..') && !path.isAbsolute(r)) hf = r.replace(/\\/g, '/'); } } catch { hf = ''; }
+  return { fe: 'tobeDir' in p ? rel(p.tobeDir) : LEGACY_NAMES.fe, be: 'beDir' in p ? rel(p.beDir) : LEGACY_NAMES.be, hf: hf || LEGACY_NAMES.hf };
+}
+const escRx = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// 폴더 이름 낱말(마지막 이름)이 주제에 있으면 그 역할. react = FE 폴더, spring = BE 폴더
+function dirRoleHit(k, t, nm) { const d = k === 'react' ? nm.fe : k === 'spring' ? nm.be : ''; const b = d ? d.split('/').pop() : ''; return !!b && new RegExp(`(?<![A-Za-z0-9_-])${escRx(b)}(?![A-Za-z0-9_-])`, 'i').test(t); }
 const ROLE_NAME = { db: 'DB 전문가', ui: 'UI/UX 전문가', csharp: 'C#.NET 전문가', react: 'React 전문가', spring: 'Spring Boot 전문가' };
 const ROLE_PERSONA = {
   db: '역할(DB 전문가): 너는 Oracle 19c, MSSQL, PL/SQL 성능·설계 전문가다. 실행 계획, 인덱스, 통계, 잠금과 대기, 트랜잭션·COMMIT 경계, GTT, 패키지 구조, AS-IS MSSQL → TO-BE Oracle 변환 함정을 기준으로 진단한다. 근거는 SP·PKG 원문(파일:줄), 실행 기록의 시간과 행 수로 적는다. 운영 DB 에 쓰는 SQL 은 내지 않고 읽기 전용 확인 SQL 만 적는다.',
   csharp: '역할(C#.NET 전문가): 너는 .NET Framework 4.x WinForms, FarPoint Spread, ADO.NET, WCF 서비스 호출 전문가다. AS-IS GSCM 소스의 이벤트 순서, 그리드 이벤트, 검증 분기, 서비스 호출 인자, 타임아웃 기본값, 주석과 #if 로 꺼진 코드 구분을 기준으로 진단한다. 근거는 .cs, .foxml 파일:줄로 적는다. AS-IS 소스는 고치지 않는다.',
-  react: '역할(React 전문가): 너는 React 18, TypeScript, Vite 화면 개발 전문가다. 컴포넌트 분리와 공용 컴포넌트 재사용, 상태 관리, 렌더 성능(불필요한 재렌더, 메모이제이션), 데이터 조회와 오류 처리, 타입 안정성, import 경로 규칙(alias, feature 간 직접 import 금지)을 기준으로 진단한다. 근거는 nscm-fe 파일:줄로 적는다.',
-  spring: '역할(Spring Boot 전문가): 너는 Spring Boot 3.5, MyBatis, Oracle 연동 전문가다. Controller → Service → ServiceImpl → Mapper 계층, 트랜잭션 경계, 프로시저 호출과 타임아웃, 예외 처리와 응답 형식, 로그를 기준으로 진단한다. 근거는 nscm-be 파일:줄로 적는다.',
+  react: '역할(React 전문가): 너는 React 18, TypeScript, Vite 화면 개발 전문가다. 컴포넌트 분리와 공용 컴포넌트 재사용, 상태 관리, 렌더 성능(불필요한 재렌더, 메모이제이션), 데이터 조회와 오류 처리, 타입 안정성, import 경로 규칙(alias, feature 간 직접 import 금지)을 기준으로 진단한다. 근거는 {fe} 파일:줄로 적는다.',
+  spring: '역할(Spring Boot 전문가): 너는 Spring Boot 3.5, MyBatis, Oracle 연동 전문가다. Controller → Service → ServiceImpl → Mapper 계층, 트랜잭션 경계, 프로시저 호출과 타임아웃, 예외 처리와 응답 형식, 로그를 기준으로 진단한다. 근거는 {be} 파일:줄로 적는다.',
   ui: '역할(UI/UX 전문가): 너는 업무 시스템 대시보드와 VS Code 웹뷰 UI/UX 전문가다. 정보 위계(요약 먼저), 한 화면에서 결정할 일, 상태 표시(진행·대기·완료·실패), 빈 상태, 접근성(대비, 키보드), 다크 테마, 좁은 폭, 일관된 용어를 기준으로 진단한다. 안마다 화면 구성(영역 배치를 글로 그림), 장단점, 바뀌는 파일:줄을 적는다.',
 };
 // 2026-12-14 사용자 지시('고쳐줘'): 작업 종료 뒤 자동 주제(orch-afterwork.topicOf)는 '화면 SCP0005 실패' 같은 작업 이름이 ui 낱말에 걸려 11-30~12-02 보고서 4건이 UI/UX 전문가로 돌았음 → 이 머리말로 시작하면 낱말로 고르지 않고 공통 역할(수석 엔지니어)로 진단
 const AUTO_TOPIC = '방금 끝난 VM 작업:';
-function rolesOf(topic) { const t = String(topic || '').trim(); if (t.startsWith(AUTO_TOPIC)) return []; return Object.keys(ROLE_RX).filter(k => ROLE_RX[k].test(t)); }
+function rolesOf(topic) { const t = String(topic || '').trim(); if (t.startsWith(AUTO_TOPIC)) return []; const nm = projNames(); return Object.keys(ROLE_RX).filter(k => ROLE_RX[k].test(t) || dirRoleHit(k, t, nm)); }
+function personaOf(r, nm) { return String(ROLE_PERSONA[r] || '').replace('{fe}', nm.fe || 'FE 소스').replace('{be}', nm.be || 'BE 소스'); }
 // 개선안 20261126192238_SELF: 스킬 찾는 곳 = ~/.claude/skills, <저장소>/.claude/skills, ~/.agents/skills, ~/.claude/plugins 아래 skills/<이름>/SKILL.md(깊이 6, 10분 캐시). 'plugin:name' 은 name 으로 찾음
 let pluginSkillCache = { ms: 0, names: new Set() };
 function pluginSkills() {
@@ -89,20 +102,21 @@ function roleSkills(c, roles) {
 function rolePrompt(c, topic) {
   const roles = rolesOf(topic); if (!roles.length) return { roles, lines: [], sk: { use: [], missing: [] } };
   const sk = roleSkills(c, roles);
-  const lines = ['', `[이번 주제의 전문가 역할] ${roles.map(r => ROLE_NAME[r] || r).join(', ')}. 아래 역할 기준을 위 공통 역할보다 앞세운다.`, ...roles.map(r => ROLE_PERSONA[r])];
+  const lines = ['', `[이번 주제의 전문가 역할] ${roles.map(r => ROLE_NAME[r] || r).join(', ')}. 아래 역할 기준을 위 공통 역할보다 앞세운다.`, ...(nm => roles.map(r => personaOf(r, nm)))(projNames())];
   if (sk.use.length) lines.push(`Skill 도구로 ${sk.use.join(', ')} 를 먼저 불러 그 기준과 점검 목록을 진단에 쓴다. 보고의 근거 칸에 어느 스킬 기준을 썼는지 적는다.`);
   if (sk.missing.length) lines.push(`설치 위치에서 찾지 못한 역할 스킬 ${sk.missing.join(', ')} 도 Skill 도구로 불러 본다. 불러지지 않으면 보고의 근거 칸에 '스킬 없음: 이름'으로 적고 역할 기준만으로 진단한다.`); // 개선안 20261126192238_SELF
   return { roles, lines, sk };
 }
 
 function buildPrompt(c, known, topic) {
+  const nm = projNames(); const feBe = [nm.fe, nm.be].filter(Boolean).join(', ');
   return [
     '.claude/agents/vm-orchestra.md 의 지킬 것을 따른다. 이번 일은 VMO 컨설팅 검토다. 파일을 고치지 않는다(읽기만).',
     PERSONA,
     ...rolePrompt(c, topic).lines,
     ...(topic ? ['', `[사용자 요청 주제] ${topic}`, '이번 검토는 이 주제를 중심으로 한다. 현황 진단과 로드맵은 주제와 관련된 영역만 적고, 주제가 안(案) 여러 개를 요청하면 개선안을 그 수만큼 서로 다른 방향으로 낸다(안마다 화면 구성, 장단점, 대상 파일). summary 첫 문장에 주제의 답을 적는다.'] : []),
     '',
-    '읽을 곳(필요한 만큼 더 읽는다): tools/VibeManager/CONCEPT.md, README.md, CHANGELOG.md(위쪽 최근 절), quick.json, steps.json, package.json, orch-*.js, workbench.js 와 웹뷰 파일, tools/Harness/harness.json, tools/Harness/README.md(도구 등록부), .vibe/orch/selfcheck/result.json(자가진단 결과), .vibe/orch/selfcheck/checker_scan.json(검사기 결함 탐색), .vibe/orch/vision/meta.json(큰 그림 점검), Doc/verify/_ENGINE_MASTER.md, Doc/verify/_checker_defects.md(끝부분), CLAUDE.md, .vibe/orch/consult/last.md(지난 컨설팅 보고, 같은 제안을 되풀이하지 않는다).',
+    '읽을 곳(필요한 만큼 더 읽는다): tools/VibeManager/CONCEPT.md, README.md, CHANGELOG.md(위쪽 최근 절), quick.json, steps.json, package.json, orch-*.js, workbench.js 와 웹뷰 파일, ' + nm.hf + ', tools/Harness/README.md(도구 등록부), .vibe/orch/selfcheck/result.json(자가진단 결과), .vibe/orch/selfcheck/checker_scan.json(검사기 결함 탐색), .vibe/orch/vision/meta.json(큰 그림 점검), Doc/verify/_ENGINE_MASTER.md, Doc/verify/_checker_defects.md(끝부분), CLAUDE.md, .vibe/orch/consult/last.md(지난 컨설팅 보고, 같은 제안을 되풀이하지 않는다).',
     '',
     '할 일',
     '1. 현황 진단: 영역(파싱, 분석, UI 개발, DB 개발, 보완, 시험, CheckList, VMO, UI/UX, 운영)마다 강점, 약점, 위험을 근거(파일:줄, 기록 파일의 수치와 시각)와 함께 적는다.',
@@ -112,15 +126,16 @@ function buildPrompt(c, known, topic) {
     '규칙',
     '- 근거를 소스·기록에서 확인하지 못한 것은 올리지 않는다. 감·예측 금지, 확인 못 한 것은 "미확인".',
     '- 아래 [이미 올라온 개선안], 반려된 안과 같은 내용은 올리지 않는다. 사용자 결정(tools/Harness/rules/checker_scan_ignore.csv, 메모리 feedback_* 문서)을 뒤집는 안은 올리지 않는다.',
-    '- 개선안 하나는 한 번에 반영·검증할 수 있는 크기로 나눈다. targets 는 저장소 기준 경로. 실행 hook 스크립트·.claude/settings.json 을 고치는 부분은 코드 안과 나눠 올린다. FE·BE 소스(nscm-fe, nscm-be) 안은 작업 모드가 UI/DB MODE(DB_FE)일 때 반영된다는 점을 plain 에 적는다.',
+    '- 개선안 하나는 한 번에 반영·검증할 수 있는 크기로 나눈다. targets 는 저장소 기준 경로. 실행 hook 스크립트·.claude/settings.json 을 고치는 부분은 코드 안과 나눠 올린다. FE·BE 소스' + (feBe ? `(${feBe})` : '') + ' 안은 작업 모드가 UI/DB MODE(DB_FE)일 때 반영된다는 점을 plain 에 적는다.',
     '- verify 는 반영할 때 실행할 명령(node tools/VibeManager/test/run_all.js, python tools/Harness/verify/engine_selfcheck.py, 해당 --selftest)과 반영 뒤 확인을 나눠 적는다. 새 기능에는 시험 파일을 함께 넣는다.',
     '- 문장은 한국어 업무 문서 문체(수식어, 번역투, 줄표 금지).',
     '',
     '마지막 출력은 JSON 코드 블록 1개다.',
     (() => { try { return require('./orch-improve').IMPACT_RULE; } catch { return ''; } })(),
     require('./orch-proptarget').FIELDS_RULE,
+    (() => { try { return require('./orch-ladder').DONE_PROBE_NOTE || ''; } catch { return ''; } })(), // 개선안 20261217121958_SELF
     '```json',
-    '{ "summary": "3문장 이내", "assessment": [ { "area": "", "verdict": "강점|약점|위험", "evidence": "" } ], "roadmap": [ { "when": "지금|다음|나중", "item": "", "why": "", "measure": "" } ], "proposals": [ { "title": "", "impact": "fix|core", "level": "L1|L2|L3|L4", "evidence": "", "targets": [""], "newFiles": [], "deletes": [], "before_after": "", "verify": "", "rollback": "", "plain": "" } ], "role_tasks": [ { "role": "' + require('./orch-roles').KEYS.join('|') + '", "title": "", "text": "할 일, 근거 파일, 끝난 기준" } ] }', // 2026-12-12 개선안 20261212061702_SELF: role 값 목록 = orch-roles.js KEYS
+    '{ "summary": "3문장 이내", "assessment": [ { "area": "", "verdict": "강점|약점|위험", "evidence": "" } ], "roadmap": [ { "when": "지금|다음|나중", "item": "", "why": "", "measure": "" } ], "proposals": [ { "title": "", "impact": "fix|core", "level": "L1|L2|L3|L4", "evidence": "", "targets": [""], "newFiles": [], "deletes": [], "before_after": "", "verify": "", "rollback": "", "doneProbe": [{ "file": "", "has": "" }], "plain": "" } ], "role_tasks": [ { "role": "' + require('./orch-roles').KEYS.join('|') + '", "title": "", "text": "할 일, 근거 파일, 끝난 기준" } ] }', // 2026-12-12 개선안 20261212061702_SELF: role 값 목록 = orch-roles.js KEYS
     '```',
     // 2026-12-08 VMO 역할 담당자(orch-roles.js R8): 개선안으로 올리기보다 역할 담당자가 맡을 일은 role_tasks 로 냄(최대 20건). VM 과 관계없는 일은 내지 않음
     'role_tasks = 역할 담당자(DBA = DB 튜닝·보완, solution = FE·BE 프레임워크, fe = 화면 개발·보완, 4gl = 4GL(PowerBuilder, C#.NET WinForms, VB) 개발·보완, dbeng = DB 배치 프로그램, security = 보안 점검·조치 가이드, pm = 여러 Role 에 걸친 일(PM 이 나눠 넣음), consultant = VM 문서·방향)가 맡을 일. 개선안(proposals)과 같은 일을 두 번 쓰지 않음. 없으면 빈 배열.',
@@ -220,19 +235,30 @@ async function run(manual, topic) {
   }
 }
 
+// 개선안 20261212120427_INC: 정기 실행 끄기(noRegular, Role 컨설턴트가 맡음)와 시험용 noTimer(타이머 0개)를 나눔
+//   noRegular = 정기 타이머(timer), 첫 실행(first), qTimer 안 보류 상한 실행만 끄고 대기열 확인(drainQueue)은 1분마다 돎
+let first = null;
+/** 1분 확인 1회. 반환 = 대기열에서 시작한 주제, 'regular'(보류 상한 정기 실행) 또는 null */
+function qTick() {
+  const t = drainQueue(); if (t !== null) return t;
+  if (!opts.noRegular && !running && due() && batchBusy() && holdOver() && batchIdle()) { run(false); return 'regular'; }
+  return null;
+}
 function init(o) {
-  getPaths = o.paths; opts = o || {}; notifier = o.notify || null; if (timer || o.noTimer) return;
-  timer = setInterval(() => { try { if (due()) run(false); } catch (e) { errlog.note('orch-consult', 'timer', e); } }, 3600000);
+  getPaths = o.paths; opts = o || {}; notifier = o.notify || null; if (timer || qTimer || o.noTimer) return;
+  if (!o.noRegular) timer = setInterval(() => { try { if (due()) run(false); } catch (e) { errlog.note('orch-consult', 'timer', e); } }, 3600000);
   // 2026-12-03 BATCH JOB 때문에 대기한 직접 요청 = 1분마다 확인해 BATCH JOB 이 끝나면 시작
   //   개선안 20261205160706_INC: 보류 상한을 넘긴 정기 실행은 1분마다 BATCH JOB 항목 사이 빈 때를 확인해 시작(빈 때가 아니면 run 을 부르지 않아 보류 기록이 늘지 않음)
-  qTimer = setInterval(() => { try { if (!drainQueue() && !running && due() && batchBusy() && holdOver() && batchIdle()) run(false); } catch (e) { errlog.note('orch-consult', 'qTimer', e); } }, 60000); if (qTimer.unref) qTimer.unref();
+  qTimer = setInterval(() => { try { qTick(); } catch (e) { errlog.note('orch-consult', 'qTimer', e); } }, 60000); if (qTimer.unref) qTimer.unref();
   // 2026-11-26 개선안 20261126182420_SELF(R254): 실행 기록(meta.json lastMs)이 없으면 60초 뒤 기동. 기록이 있으면 종전대로 창을 연 뒤 25분(큰 그림 점검과 겹침은 withLock 대기가 막음)
-  const first = setTimeout(() => { try { if (due()) run(false); } catch (e) { errlog.note('orch-consult', 'first', e); } }, firstDelayMs()); if (first.unref) first.unref();
+  if (!o.noRegular) { first = setTimeout(() => { first = null; try { if (due()) run(false); } catch (e) { errlog.note('orch-consult', 'first', e); } }, firstDelayMs()); if (first.unref) first.unref(); }
 }
+/** 시험용: 지금 띄운 타이머 */
+function timerState() { return { timer: !!timer, qTimer: !!qTimer, first: !!first }; }
 // 2026-12-10 개선안 20261204075515_INC(U32): 기록이 있어도 주기를 넘었으면(due() 참) 60초 뒤. 주기 전이면 25분 그대로
 function firstDelayMs(now) { try { const m = readJson(path.join(cDir(), 'meta.json'), {}); if (!m.lastMs) return 60000; return due(now) ? 60000 : 25 * 60000; } catch { return 25 * 60000; } }
 function setOnDone(fn) { onDone = typeof fn === 'function' ? fn : null; }
-function dispose() { if (timer) { clearInterval(timer); timer = null; } if (qTimer) { clearInterval(qTimer); qTimer = null; } }
+function dispose() { if (timer) { clearInterval(timer); timer = null; } if (qTimer) { clearInterval(qTimer); qTimer = null; } if (first) { clearTimeout(first); first = null; } }
 function ready() { return !!getPaths; }
 
-module.exports = { batchBusy, holdOver, batchIdle, queue, enqueue, drainQueue, skillInstalled, init, dispose, ready, run, due, meta, firstDelayMs, reports, setOnDone, AUTO_TOPIC, rolesOf, roleSkills, roleDefaults, rolePrompt, ROLE_NAME, buildPrompt, reportMd, PERSONA };
+module.exports = { batchBusy, holdOver, batchIdle, queue, enqueue, drainQueue, qTick, timerState, skillInstalled, init, dispose, ready, run, due, meta, firstDelayMs, reports, setOnDone, AUTO_TOPIC, rolesOf, roleSkills, roleDefaults, rolePrompt, ROLE_NAME, buildPrompt, reportMd, PERSONA };

@@ -3,7 +3,7 @@
   "at": "2026-12-10T12:38:32+09:00",
   "ms": 1796873912827,
   "source": "incident",
-  "status": "pending",
+  "status": "superseded",
   "sig": "cpu 비교 기록을 같은 n초끼리 짝짓고 un 감지기는 새 방식 기록만 판정 n_inc 와 같음",
   "title": "CPU 비교 기록을 같은 1초끼리 짝짓고 U51 감지기는 새 방식 기록만 판정(20261210123618_INC 와 같음)",
   "evidence": "이 사건 표본 4행 기준. cpu_check.jsonl 02:06:51Z vmo 43.4 taskMgr 23, samples 11:06:55 ctr 23.8 / 02:11:52Z vmo 11.4 taskMgr 56, samples 11:11:53 ctr 54.3 / 02:16:53Z vmo 12.2 taskMgr 30, samples 11:16:53 ctr 33.6 / 02:22:15Z vmo 14.7(vmoAt 69.2초 전) taskMgr 30, samples 11:22:18 ctr 29.8. orch-usercheck.js:1683-1696, orch-state.js:206-211",
@@ -20,7 +20,20 @@
   "levelWhy": "감지기 오판 1건(같은 서명 과거 사건 0건). 같은 원인 안 20261210123618_INC 는 대기 상태라 반영 뒤 재발 없음. L3 조건 미충족",
   "incident": "20261210_112426_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T23:20:58+09:00",
+      "by": "VMO",
+      "what": "같은 안으로 적힌 원래 안 20261213180801_SELF(반영 완료) 으로 대체. 게이트, AI 호출 없음"
+    }
+  ],
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261213180801_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797430856135,
+  "autoFp": "f0d457a0ea",
+  "supersededBy": "20261213180801_SELF"
 }

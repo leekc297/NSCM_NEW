@@ -16,4 +16,19 @@ chk('S10', d.S_DESC.S10[0] === BEFORE.S10 && typeof p.beLogDir === 'function' &&
 chk('S16', d.S_DESC.S16[0] === BEFORE.S16 && typeof p.checkerScan === 'function' && p.checkerScan(root) === 'tools/Harness/verify/checker_defect_scan.py', `${p.checkerScan && p.checkerScan(root)}`);
 chk('R6', d.R_DESC.R6[0] === BEFORE.R6 && typeof p.bePort === 'function' && p.bePort(root) === 8080 && p.fePort(root) === 5173, `(${p.bePort && p.bePort(root)}, ${p.fePort && p.fePort(root)})`);
 chk('R13', d.R_DESC.R13[0] === BEFORE.R13 && typeof p.screenSync === 'function' && `python ${p.screenSync(root)} SCP0028` === 'python tools/CommonSync/screen_sync.py SCP0028', `(python ${p.screenSync && p.screenSync(root)} SCP0028)`);
+{ // 개선안 20261218000227_SELF: 팩 이름 = <root>/vibe/project.json. 루트 project.json 은 읽지 않음. root 없으면 VIBE_PROJECT 루트
+  const fs = require('fs'); const os = require('os'); const { execFileSync } = require('child_process');
+  const t = fs.mkdtempSync(path.join(os.tmpdir(), 'vmo-dictpack-'));
+  try {
+    const pd = path.join(t, 'tools', 'packs', 'tobe-be', 'tmp-be'); fs.mkdirSync(pd, { recursive: true }); fs.writeFileSync(path.join(pd, 'contract.js'), "module.exports={tobeBe:{logDir(){return 'tmp-be/logs';}}};");
+    fs.writeFileSync(path.join(t, 'project.json'), JSON.stringify({ packs: { tobeBe: 'tmp-be' }, tools: { screenSync: 'root/ss.py' } })); p._reset();
+    chk('루트 project.json 은 읽지 않음', p.beLogDir(t) === 'nscm-be/logs' && p.screenSync(t) === 'tools/CommonSync/screen_sync.py', `${p.beLogDir(t)} ${p.screenSync(t)}`);
+    fs.mkdirSync(path.join(t, 'vibe'), { recursive: true }); fs.writeFileSync(path.join(t, 'vibe', 'project.json'), JSON.stringify({ packs: { tobeBe: 'tmp-be' }, tools: { screenSync: 'x/ss.py', checkerScan: 'x/cs.py' } })); p._reset();
+    chk('vibe/project.json 팩, 도구 값', p.beLogDir(t) === 'tmp-be/logs' && p.screenSync(t) === 'x/ss.py' && p.checkerScan(t) === 'x/cs.py', `${p.beLogDir(t)} ${p.screenSync(t)} ${p.checkerScan(t)}`);
+    const code = `console.log(require(${JSON.stringify(path.join(dir, 'orch-dict'))}).pack.beLogDir())`;
+    const env = { ...process.env, VIBE_PROJECT: t }; const env0 = { ...process.env }; delete env0.VIBE_PROJECT;
+    const a = execFileSync(process.execPath, ['-e', code], { cwd: root, env, encoding: 'utf8' }).trim(); const b = execFileSync(process.execPath, ['-e', code], { cwd: root, env: env0, encoding: 'utf8' }).trim();
+    chk('root 없음 = VIBE_PROJECT 루트, 없으면 NSCM 값', a === 'tmp-be/logs' && b === 'nscm-be/logs', `${a} / ${b}`);
+  } finally { p._reset(); try { fs.rmSync(t, { recursive: true, force: true }); } catch { /* 임시 폴더 */ } }
+}
 console.log(`${pass}/${pass + fail} ${fail ? 'SOME FAIL' : 'ALL PASS'}`); process.exit(fail ? 1 : 0);

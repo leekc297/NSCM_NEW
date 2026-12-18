@@ -1,0 +1,13 @@
+PASS ① 겹침 자료 1번 읽기: 다른 세션이 맡은 대상(시험 파일 빼고)을 돌려줌, 맡은 안 자신은 뺌 ["tools/VibeManager/a.js","tools/VibeManager/a.js"]
+PASS ① 넘겨 받은 겹침 자료로 준비 확인 = 겹친 안은 next, 안 겹친 안은 통과 
+PASS ① autoApplyNext 준비 확인은 겹침 자료를 넘김(안마다 다시 읽지 않음) 
+PASS ① 사건 조치 양보 = R1 과 지금 도는 화면 사건만 바로, 나머지(R5 등)는 BATCH JOB 먼저 
+PASS ② 다시 세운 안 = 시작 시각과 걸린 시간을 다시 시작한 시각부터 {"start":5000000,"end":5300000,"sec":300,"step":"","fixed":false}
+PASS ② 다시 세운 안을 아직 안 골랐으면 만든 시각부터 
+PASS ② 다시 세운 안 진행 중 = 다시 시작한 시각부터 셈 {"start":5000000,"end":0,"sec":600,"step":"AI 가 고치는 중","fixed":false}
+PASS ② 같은 안 다시 시도 = 시도마다 적은 autoMs 부터 
+PASS ① 16:00 멈춤: 개선안 목록이 최신 500개만 읽어도 진행 중 BATCH JOB 의 ids, order, deferred 는 더함 
+PASS ② autoApplyNext 가 시도마다 autoMs 를 새로 적음 
+PASS ③ VMO CPU 값과 관계없이 Windows 값과 같이 cpu_check.jsonl 에 기록(5분에 1번, 80 조건 없음, src 칸) 
+PASS ③ 화면 CPU = 측정 시각과 구간 같이 보임(load cpuAt, cpuWin · orchestra cpuWhen) 
+ALL PASS

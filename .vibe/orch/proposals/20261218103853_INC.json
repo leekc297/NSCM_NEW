@@ -1,0 +1,37 @@
+{
+  "id": "20261218103853_INC",
+  "at": "2026-12-18T10:38:53+09:00",
+  "ms": 1797557933141,
+  "source": "incident",
+  "status": "pending",
+  "sig": "옛 솔루션 이름이 시험 폴더에 남으면 잡는 시험 추가",
+  "title": "옛 솔루션 이름이 시험 폴더에 남으면 잡는 시험 추가",
+  "evidence": "2026-12-18 10:25 이름 바꾸기에서 test 폴더 5개 파일이 빠져 10:35 자가진단 S2 실패 5건. CHANGELOG.md:9 변경 범위 = tools, .claude/agents, .claude/skills, CLAUDE.md. test 를 따로 확인하는 절차 없음.",
+  "targets": [
+    "tools/VibeManager/test/t_brand_names.js"
+  ],
+  "before_after": "전: 이름 바꾸기 뒤 시험 기대값이 남으면 자가진단 S2 실패로만 드러남. 후: BRAND.md '예전 이름' 목록(VIBEMATE, VIMAESTRO, Vimaestro)이 tools/VibeManager/test/t_*.js 에 있으면 그 파일:줄을 FAIL 로 표시함(.bak_ 제외, 예전 이름을 일부러 시험하는 줄은 허용 목록).",
+  "verify": "node tools/VibeManager/test/t_brand_names.js. 반영 전 미측정. 본 안 반영 뒤 기대값 = FAIL 0. 본 안 반영 전이면 5개 파일 줄을 FAIL 로 표시함.",
+  "rollback": "t_brand_names.js 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261218_103532_R12_ALL",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_brand_names.js"
+  ],
+  "deletes": [],
+  "doneProbe": [
+    {
+      "file": "tools/VibeManager/test/t_brand_names.js",
+      "has": "BRAND.md"
+    }
+  ],
+  "kind": "detector",
+  "changeKind": "request",
+  "autoWaitMs": 1797559516233,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

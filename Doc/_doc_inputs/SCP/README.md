@@ -1,17 +1,40 @@
-# SCP 문서 원천 현황 (2026-12-16 01:02 생성, tools/Docs/doc_inputs.py)
+# SCP 문서 원천 현황 (2026-12-18 08:55 생성, tools/Docs/doc_inputs.py)
 
 - 화면 61(사내 메뉴 사용 화면), 운영 범위(권한 그룹 연결) 57
 - AS-IS 대응 있음 60, AS-IS Fact Pack 6종 있음 60
 - AS-IS 분석 md(analysis 또는 screen_design) 있음 60, AS-IS 대응 있는데 없음 0
 - TO-BE 화면 소스 색인 있음 61, 버튼 배선 있음 61, 컬럼 메타 있음 61
-- CheckList 있음 14, 기존 화면설계서 있음 0, 흐름 문서(SCP_FLOW) 화면 61
-- 사용자 매뉴얼 캡처 원본 있음 57, 매뉴얼 내용 파일(본문 작성 전) 있음 57
+- CheckList 있음 14, 기존 화면설계서 있음 61, 흐름 문서(SCP_FLOW) 화면 61
+- 사용자 매뉴얼 캡처 원본 있음 61, 매뉴얼 내용 파일(본문 작성 전) 있음 61
 - 설계서 원천 다 있음 61, 빠진 것 있음 0
+- BATCH JOB 흐름(scp_batch_inventory.csv) 잡 177, 엔진 흐름(scp_engine_steps.csv) 엔진 3, 단계 2107
 
 ## 빠진 원천
 
 | 화면 | 이름 | 묶음 | AS-IS | 빠진 것 |
 |---|---|---|---|---|
+
+## 배치 잡
+
+| 묶음 | 잡 |
+|---|---|
+| A 외부 수신(RFC, I/F, DNM 적재) | 45 |
+| C KPI, BI(유관부서 제공) | 8 |
+| D 분석, PSI, 리포트 생성 | 52 |
+| B 기준정보 복사, 동기화 | 15 |
+| F 송신 I/F(SCP → 외부) | 5 |
+| G 알림, 감시(메일, SMS) | 3 |
+| E 계획 버전, 엔진 실행 | 49 |
+| 합계 | 177 |
+
+## 엔진 단계
+
+| 엔진 | 단계 |
+|---|---|
+| PR_SCP_ENG_CONTROL | 1075 |
+| PR_SCP_ENG_CONTROL_OPTRUN | 1006 |
+| PR_SCP_ENG_CONTROL_N | 26 |
+| 합계 | 2107 |
 
 ## 화면 목록
 
@@ -74,7 +97,7 @@
 | SCP0016 | Shipment Plan FG Waterfall | Waterfall | Y | SCP0016 | 8/8 | Y | 3 | 28 | Y | Y |
 | SCP0017 | Production Plan Waterfall | Waterfall | Y | SCP0017 | 8/8 | Y | 2 | 43 | N | Y |
 | SCP0018 | Shipment Plan Semi Waterfall | Waterfall | Y | SCP0018 | 8/8 | Y | 3 | 24 | N | Y |
-| SCP0055 | Shipment(Allo) Report | SCM Supply | N | SCP0055 | 8/8 | Y | 3 | 6 | N | N |
-| SCP0084 | Long-term stock | SCM Supply | N | SCP0084 | 8/8 | Y | 2 | 59 | Y | N |
-| SCP0085 | Ending Inventory | SCM Supply | N | SCP0085 | 8/8 | Y | 2 | 99 | N | N |
-| SCP0101 | Inventory Trend | SCM Supply | N | SCP0101 | 8/8 | Y | 1 | 47 | N | N |
+| SCP0055 | Shipment(Allo) Report | SCM Supply | N | SCP0055 | 8/8 | Y | 3 | 6 | N | Y |
+| SCP0084 | Long-term stock | SCM Supply | N | SCP0084 | 8/8 | Y | 2 | 59 | Y | Y |
+| SCP0085 | Ending Inventory | SCM Supply | N | SCP0085 | 8/8 | Y | 2 | 99 | N | Y |
+| SCP0101 | Inventory Trend | SCM Supply | N | SCP0101 | 8/8 | Y | 1 | 47 | N | Y |

@@ -1,0 +1,31 @@
+{
+  "id": "20261218084053_SELF",
+  "at": "2026-12-18T08:40:53+09:00",
+  "ms": 1797550853387,
+  "source": "self",
+  "status": "pending",
+  "sig": "개선안 n_self 기대값 바로잡음 기록 n n 발췌 그대로는 이전 칩 코드도 n",
+  "title": "개선안 20261218035123_SELF 기대값 바로잡음 기록: 12-15 발췌 그대로는 이전 칩 코드도 0",
+  "evidence": "before_after '12-15 이전 칩 코드 = 실패' 는 시험 파일만 바꿔서는 나오지 않음. orch-usercheck.js:2530",
+  "targets": [
+    "tools/VibeManager/user_checks.json"
+  ],
+  "before_after": "전: U114 why '12-15 VMA 34턴 중 첫 출력까지 30초 이상 6턴', 감지기는 이 턴을 못 봄 / 후: 위 감지기 보완 뒤 why 의 턴 수를 재측정값(claude start 기준 82턴, 30초 넘는 턴 7개)으로 고침",
+  "verify": "12-15 기록 재측정: claude start 기준 82턴 중 30초 넘는 턴 7개(2026-12-18 08:31 측정)",
+  "rollback": "U114 why 원문으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261218035123_SELF",
+  "kind": "detector",
+  "changeKind": "request",
+  "autoWaitMs": 1797553679475,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "20261216174319_SELF",
+  "at": "2026-12-16T17:43:19+09:00",
+  "ms": 1797410599015,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn 패치 빠진 절 기대값 정정 move_list 남김 변경으로 ene n절이 빠짐",
+  "title": "P9 패치 빠진 절 기대값 정정: move_list 남김 변경으로 e2e 2절이 빠짐",
+  "evidence": "Doc/vm_multi_project/p9/move_list.csv:1772, 1897 이 17:31:50 이동 → 남김으로 바뀜(bak_20261216_self0857 은 이동). 다시 만든 index.csv 366, 392행 그대로",
+  "targets": [
+    "Doc/vm_multi_project/p9/REPORT.md"
+  ],
+  "before_after": "개선안 기대값 '빠진 절 0' → 'e2e 2절 빠짐(move_list 남김), 그 밖 0'. P9 보고서에 남김으로 바뀐 2파일을 패치 대상에서 뺐다고 적음",
+  "verify": "python -X utf8 %TEMP%/p9fix/cmp_hunks.py <반영 전 diff 폴더> Doc/vm_multi_project/p9/patches: 지금 e2e missing 2, 그 밖 0. 보고서 문구 추가만으로 수치는 바뀌지 않음",
+  "rollback": "REPORT.md 를 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216173745_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "waitNote": "앞 차례 대기: 20261216134906_SELF"
+}

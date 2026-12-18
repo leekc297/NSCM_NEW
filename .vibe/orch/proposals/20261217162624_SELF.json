@@ -1,0 +1,345 @@
+{
+  "id": "20261217162624_SELF",
+  "at": "2026-12-17T16:26:24+09:00",
+  "ms": 1797492384131,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orchestra.js|batchjob카드의완료수와그밖끝에보류skip건이섞임pdone은orchb|bjrun runidle slice rel rn",
+  "title": "R590 BATCH JOB 카드 완료 수에서 보류, SKIP 빼기(bjShow)와 orchestra.js 구간을 잘라 실행하는 시험 2개(t_orch_bjrun, t_orbit_runidle)에 bjShow 넣기(기대값은 반영 직전 값 기준)",
+  "evidence": "규칙 R590(원래 지시 2026-12-11 14:31): 차례로 도는 작업의 카드는 완료 수(n/N)와 보류, SKIP 건수를 나눠 보이고 보류 항목을 완료 건수에 섞지 않음. 앞 안 20261217023606_SELF 반영 2026-12-17 16:23:54 에서 편집과 시험이 통과함: t_orch_bjrun PASS 116 → 116 FAIL 0, t_orch_batch PASS 185 → 188, 'PASS R590' 2 → 5줄, t_webview_syntax PASS 154 FAIL 0, doc_style 위반 0. 고정 숫자 기대값(115, 185)이 반영 직전 값(116, 185)과 달라 되돌려짐. t_orbit_runidle.js:23 은 orchestra.js 함수 구간을 잘라 실행하므로 bjShow 구간이 없으면 FAIL 6('bjShow is not defined', 게이트 04:08:51)이 남. 이 줄에 bjShow 구간을 넣은 뒤 run_all 46/46 PASS 3441 FAIL 0(16:24:53). 고친 파일은 4개임(changed_files). 원래 안 20261214095603_SELF 를 2번째로 고친 안임. (반영 실패한 20261217023606_SELF 를 고친 안 · 원인 verify 기대값을 고정 숫자(t_orch_bjrun PASS 115, t_orch_batch PASS 185)로 적었음. 반영 직전 측정은 116, 185이고 반영 뒤 116, 188이라 늘어난 수는 기대대로 3건이었는데도 v1, v2 실패로 처리됨(history 16:25:22). VMO가 기대값 바로잡음을 인정하지 않고 대상 46개 파일을 되돌림. 대상 파일도 1개 빠져 있었음. t_orbit_runidle.js:22~23 이 orchestra.js 에서 bjIdle, bjStuck, bjRunCards, aStChip 구간만 잘라 실행해 bjShow 를 찾지 못함('bjShow is not defined' FAIL 6, 게이트 04:08:51 과 run_all 1차 16:24:07). 23줄에 bjShow 구간을 추가하자 run_all 46/46 PASS 3441 FAIL 0 이 됨(16:24:53). 지금 orchestra.js 와 시험 파일에 bjShow( 호출 0건이라 되돌림을 확인함(검색에 걸린 것은 bjShownReport 뿐).)",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orbit_runidle.js",
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_gate_background.js",
+    "tools/VibeManager/test/t_inc_wait_label.js",
+    "tools/VibeManager/test/t_jv_bj_cols.js",
+    "tools/VibeManager/test/t_load_rings.js",
+    "tools/VibeManager/test/t_longsess.js",
+    "tools/VibeManager/test/t_longsess_hold.js",
+    "tools/VibeManager/test/t_need_act.js",
+    "tools/VibeManager/test/t_orbit_ask.js",
+    "tools/VibeManager/test/t_orbit_board_cover.js",
+    "tools/VibeManager/test/t_orch_agent_outside.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_improve_prior.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_kpi_asked.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_orbit.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfcheck_hidden.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_vma_vmo_label.js",
+    "tools/VibeManager/test/t_vma_win_label.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "orchestra.js: 표시용 함수 bjShow(p) 1개를 bjIdle 바로 앞에 둠. 계산식: 완료 수 = p.done-(p.held?p.held.n:0), 그 밖 끝 = p.other-(p.held?p.held.n:0), % = 표시 완료 수/전체. held.n 이 있으면 ' · 보류 n(SKIP n)' 글을 붙임. 쓰는 곳은 bjN, 카드 막대, bj-cnt, 전체 목록 제목, bjBusy, aRunChip, 실행 카드 막대, '이 요청 안' 줄임. bjIdle, data-bjdone, bjShownReport, orch-batch.js prog.done 은 종전 p.done 을 유지함. t_orch_batch.js: R590 표시 시험 3건 추가. 보류 3건이면 완료 3/10 30%, 그 밖 끝 1, ' · 보류 3(SKIP 1)'임. 보류가 없으면 완료 수가 그대로임. 카드 숨김과 U37 보고는 종전 p.done 임. 정규식은 /bjShow\\(/ 로 써서 bjShownReport 에 걸리지 않게 함. t_orch_bjrun.js: 'function bjShow(' 구간을 잘라 읽는 줄 1개를 두고 5줄 ctx, 55~56줄 drawBusy, 69~70줄 rtS, 144줄 bjBusy 실행 공간에서 먼저 실행함. t_orbit_runidle.js:23: code 앞에 cut('function bjShow(', 'function bjIdle(') 를 더함. bjShow 가 없으면 두 시험 모두 빈 문자열을 실행해 종전 동작을 유지함.",
+  "verify": "반영 직전에 아래 4개 명령을 돌려 PASS 줄 수를 기준값으로 적고, 반영 뒤 같은 명령과 비교함. 지난 반영 때 반영 직전 값과 반영 뒤 값이 숫자 그대로 일치하는지 보지 않고 기준값 대비 증감만 봄. node tools/VibeManager/test/t_orch_bjrun.js tools/VibeManager: 반영 직전 PASS N → 반영 뒤 기대 PASS N(반영 직전 값과 같음), FAIL 0, 'bjShow is not defined' 0줄. node tools/VibeManager/test/t_orch_batch.js tools/VibeManager: 반영 직전 PASS M, 'PASS R590' K줄 → 반영 뒤 기대 PASS M+3, 'PASS R590' K+3줄, FAIL 0. node tools/VibeManager/test/t_orbit_runidle.js tools/VibeManager: 반영 직전 PASS P FAIL 0 → 반영 뒤 기대 PASS P(반영 직전 값과 같음), FAIL 0, 'bjShow is not defined' 0줄. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 반영 직전 FAIL 값과 같음. 이번 진단에서는 시험을 돌리지 않아 반영 전 미측정임. 참고로 지난 반영 때 반영 직전 값은 N=116, M=185, K=2, 2026-12-17 16:2x 임.",
+  "rollback": "백업 태그 또는 git 으로 대상 4개 파일을 반영 전 내용으로 되돌림. bjShow 를 지우면 카드 완료 수가 종전 p.done 표시로 돌아감.",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-17 16:26:24",
+      "by": "VMO",
+      "what": "추가 항목 1건 포함됨(반영 실패한 20261217023606_SELF 에서): 20261217023606_SELF verify 기대값 차이 기록"
+    },
+    {
+      "at": "2026-12-17T16:47:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T16:48:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 346/346개 파일 통과(PASS 10781, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:45:41), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self1648"
+    },
+    {
+      "at": "2026-12-17T16:48:53+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T16:52:45+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 48개 파일 통과, 시험 46개 통과(17.3초), 문장 규칙 위반 0 · 18.4초(검사별 ms 구문 1121, 시험 17302, 문장 규칙 1486, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T16:52:45+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 7건. 2026-12-17 16:49 반영 전 → 16:51 반영 뒤. t_orch_bjrun PASS 115 → 115 FAIL 0. t_orch_batch PASS 184 → 187, 'PASS R590' 2 → 5줄, FAIL 0. t_orbit_runidle PASS 18 → 18 FAIL 0. t_webview_syntax PASS 153 FAIL 0 → PASS 153 FAIL 0. 'bjShow is not defined' 0줄. node --check orchestra.js와 시험 3개 CHECK_OK. python tool · 변경 15개 파일 · 대상 목록 밖 변경 9개: Doc/_doc_style/orchestra.js.style.csv, tools/VibeManager/CHANGELOG.md, _artifacts/_apply_corporate/SCP0031_PERF_20261217/base.out, _artifacts/_apply_corporate/SCP0031_PERF_20261217/body_before.sql, _artifacts/_apply_corporate/SCP0031_PERF_20261217/calls.json, _artifacts/_apply_corporate/SCP0031_PERF_20261217/calls.out",
+      "log": ".vibe\\logs\\2026-12-17T16-48-54_20261217162624SELF_claude_orch.log",
+      "sec": 207,
+      "costUsd": 1.2197602000000003,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orbit_runidle.js",
+        "tools/VibeManager/test/t_orch_batch.js",
+        "tools/VibeManager/test/t_orch_bjrun.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "_artifacts/_apply_corporate/SCP0031_PERF_20261217/base.out",
+        "_artifacts/_apply_corporate/SCP0031_PERF_20261217/body_before.sql",
+        "_artifacts/_apply_corporate/SCP0031_PERF_20261217/calls.json",
+        "_artifacts/_apply_corporate/SCP0031_PERF_20261217/calls.out",
+        "_artifacts/_apply_corporate/SCP0031_PERF_20261217/cases.json",
+        "_artifacts/_apply_corporate/SCP0031_PERF_20261217/dump.out",
+        "_artifacts/_apply_corporate/SCP0031_PERF_20261217/spec_before.sql"
+      ]
+    },
+    {
+      "at": "2026-12-17T16:55:40+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 47개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-17T16:55:40+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_orch_usercheck_u21_cause.js 실패: exit 1 · PASS 32 · FAIL 1 · FAIL ② L4|struct|usercheck|U21 미생성, L3 유지(고친 부류 게이트 시험 밖 근거 제외) L2|usercheck|U21 · undefined / SOME FAIL · AI 편집 되돌림(대상 파일 47개) · 설치 폴더 다시 복사 1개 · 1건씩 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-17T18:56:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T18:56:13+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10808, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:55:37), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self1856"
+    },
+    {
+      "at": "2026-12-17T18:56:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T18:56:38+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 쓰지 않음: 대상 파일이 보관 뒤 바뀜(tools/VibeManager/orchestra.js)"
+    },
+    {
+      "at": "2026-12-17T18:57:44+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 47개(orchestra.js 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 tools/VibeManager/orchestra.js.bak_prerestore_20261217_185744) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-17T18:59:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T18:59:36+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10808, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:55:37), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self1859"
+    },
+    {
+      "at": "2026-12-17T18:59:59+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T19:08:41+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10811, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T19:08:41+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 7건. 2026-12-17 19:02~19:04. node --check orchestra.js 통과. t_orch_bjrun PASS 116 → 116 FAIL 0 ALL PASS. t_orch_batch PASS 185 → 188, 'PASS R590' 2 → 5줄, FAIL 0, 추가 3건: 'PASS R590 카드 표시: 보류 3건이면 완료 3/10 30%, 그 밖 끝 1, \" · 보류 3(SKIP 1)\"', 'PASS R590 카드 표시: 보류 없으면 완료 수 그대로 6/10 60%, 빈 글', 'PASS R590 카드 숨김(bj · 변경 16개 파일 · 대상 목록 밖 변경 12개: Doc/_doc_style/orchestra.js.style.csv, Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_llm_usage.csv, tools/Harness/gate_baseline.tsv, Doc/PERF_점검/UI/SCP0031/UI_속도점검_SCP0031_20261217_1850_클라우드분석.md, _artifacts/_apply_corporate/SCP0031_PERF_20261217/tempundo2.out",
+      "log": ".vibe\\logs\\2026-12-17T18-59-59_claude_orch.log",
+      "sec": 273,
+      "costUsd": 1.3763998000000002,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_llm_usage.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orbit_runidle.js",
+        "tools/VibeManager/test/t_orch_batch.js",
+        "tools/VibeManager/test/t_orch_bjrun.js",
+        "Doc/PERF_점검/UI/SCP0031/UI_속도점검_SCP0031_20261217_1850_클라우드분석.md",
+        "_artifacts/_apply_corporate/SCP0031_PERF_20261217/tempundo2.out",
+        "_artifacts/_apply_corporate/SCP0031_PERF_20261217/tempundo2.py",
+        "_artifacts/_apply_corporate/SCP0031_PERF_20261217/vqtu/r.sql",
+        "_artifacts/_apply_corporate/SCP0031_PERF_20261217/vqtu/run.py",
+        "_artifacts/_deploy_packages/SCP0031_TEMPUNDO_CLOUD_20261217/00_README.md",
+        "_artifacts/_deploy_packages/SCP0031_TEMPUNDO_CLOUD_20261217/A_DB/10_TEMP_UNDO_ON.sql",
+        "_artifacts/_deploy_packages/SCP0031_TEMPUNDO_CLOUD_20261217/A_DB/99_ROLLBACK.sql"
+      ]
+    },
+    {
+      "at": "2026-12-17T19:43:47+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T19:42:53+09:00"
+    }
+  ],
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R590|tools/VibeManager/orchestra.js",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "testsAdded": [
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_gate_background.js",
+    "tools/VibeManager/test/t_inc_wait_label.js",
+    "tools/VibeManager/test/t_jv_bj_cols.js",
+    "tools/VibeManager/test/t_load_rings.js",
+    "tools/VibeManager/test/t_longsess.js",
+    "tools/VibeManager/test/t_longsess_hold.js",
+    "tools/VibeManager/test/t_need_act.js",
+    "tools/VibeManager/test/t_orbit_ask.js",
+    "tools/VibeManager/test/t_orbit_board_cover.js",
+    "tools/VibeManager/test/t_orch_agent_outside.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_improve_prior.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_kpi_asked.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_orbit.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfcheck_hidden.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_vma_vmo_label.js",
+    "tools/VibeManager/test/t_vma_win_label.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "repairOf": "20261217023606_SELF",
+  "repairRoot": "20261214095603_SELF",
+  "repairDepth": 3,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797501553513,
+  "autoFp": "5492bfd916",
+  "applyStartMs": 1797501599681,
+  "aiEndMs": 1797501872950,
+  "verifyJudge": {
+    "at": "2026-12-17T19:04:44+09:00",
+    "verified": true,
+    "text": "실행 통과 7건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10811, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261217_self1859",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "반영 직전(18:59~19:00) 기준값: t_orch_bjrun PASS 116, t_orch_batch PASS 185(R590 2줄), t_orbit_runidle PASS 19, t_webview_syntax PASS 154 FAIL 0. 반영 뒤(19:02) 같은 명령: 116, 188(R590 5줄), 19, 154 FAIL 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "기준값 대비 증감: bjrun +0, batch +3, R590 +3, runidle +0, webview_syntax FAIL 0 → 0"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_bjrun.js tools/VibeManager: PASS 116 → 116, FAIL 0, 'bjShow is not defined' 0줄, ALL PASS"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "t_orch_batch: PASS 185 → 188, 'PASS R590' 2 → 5줄, FAIL 0, ALL PASS. t_orbit_runidle: PASS 19 → 19, FAIL 0, 'bjShow is not defined' 0줄, ALL PASS"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 반영 전 PASS 154 FAIL 0 → 반영 뒤 PASS 154 FAIL 0"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "진단 때 미측정이던 반영 전 값을 이번에 18:59~19:00 에 측정함(v1 기준값)"
+      },
+      {
+        "n": 7,
+        "result": "pass",
+        "note": "지난 반영 직전 값 N=116, M=185, K=2 와 이번 반영 직전 값 116, 185, 2 일치"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_orch_batch.js",
+      "tools/VibeManager/test/t_orch_bjrun.js",
+      "tools/VibeManager/test/t_orbit_runidle.js"
+    ],
+    "verify_result": "2026-12-17 19:02~19:04. node --check orchestra.js 통과. t_orch_bjrun PASS 116 → 116 FAIL 0 ALL PASS. t_orch_batch PASS 185 → 188, 'PASS R590' 2 → 5줄, FAIL 0, 추가 3건: 'PASS R590 카드 표시: 보류 3건이면 완료 3/10 30%, 그 밖 끝 1, \" · 보류 3(SKIP 1)\"', 'PASS R590 카드 표시: 보류 없으면 완료 수 그대로 6/10 60%, 빈 글', 'PASS R590 카드 숨김(bjIdle)과 U37 보고(bjShownReport)는 종전 p.done'. t_orbit_runidle PASS 19 → 19 FAIL 0. t_webview_syntax PASS 154 FAIL 0 → PASS 154 FAIL 0. run_all --only 46개: 'ALL OK  파일 46/46  PASS 3454  FAIL 0  재실행 0  삭제 0  동시 8  동시실패 단독통과 1  63.5s'(t_orch_usercheck U3 무활동 시간 시험이 동시 실행 때 실패, 혼자 다시 돌려 통과). doc_style: 'orchestra.js | 문장 86 | 위반 0'(반영 전 0).",
+    "obsolete": null,
+    "note": "bjShow 는 orchestra.js bjIdle 바로 앞에 둠. bjIdle, data-bjdone, bjShownReport 는 종전대로 p.done 을 씀. 남은 수(p.total-p.done)도 그대로 둠. 대기 안 8건은 이번 변경으로 해결된 것 없음.",
+    "also_resolved": [],
+    "followups": []
+  },
+  "snap": "prop_20261217162624_SELF",
+  "earlyClosed": "2026-12-17T16:52:45+09:00",
+  "noWave": true,
+  "interrupted": true,
+  "appliedMs": 1797502119786,
+  "effectiveMs": 1797504173579,
+  "effectiveAt": "2026-12-17T19:42:53+09:00"
+}

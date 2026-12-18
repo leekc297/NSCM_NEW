@@ -161,12 +161,41 @@ def selftest():
     chk('쓰기 키 없음', apply_text(src, 'dedupGeneral', True) is None and apply_text('{"a": 1}', 'orch.agentEnabled', True) is None)
     chk('읽기 기본값', get({}, 'snapAutoApprove') is False and get({}, 'orch.agentEnabled') is True and get({'orch': {'r14Enabled': False}}, 'orch.r14Enabled') is False)
     chk('Role 적용 키 = 보관 키와 짝, 기본 켬', find_key('orch.roleEnabled') == 'orch.roleEnabled' and LINKED['orch.roleEnabled'][0] == 'orch.roleBatchPark' and get({}, 'orch.roleEnabled') is True)
+    _argv_guard_tests(chk, src, ('snapAutoApprove', 'OFF', '--x'))
     print('SELFTEST ' + ('OK' if ok else 'FAIL'))
     return 0 if ok else 1
 
 
+def _argv_guard_tests(chk, src, value_args):
+    """옵션 허용 목록 시험(개선안 20261217210253_SELF). 임시 harness.json 으로 PATH 를 바꿔 main 을 부름"""
+    global PATH
+    import contextlib, io, shutil, tempfile
+    d = tempfile.mkdtemp(); tmp = os.path.join(d, 'harness.json')
+    with open(tmp, 'w', encoding='utf-8', newline='') as f:
+        f.write(src)
+    old = (PATH, sys.argv)
+
+    def run(*av):
+        sys.argv = ['x'] + list(av)
+        with contextlib.redirect_stdout(io.StringIO()):
+            return main()
+    try:
+        PATH = tmp
+        chk('옵션 — --bogus 단독 rc 2', run('--bogus') == 2)
+        chk('옵션 — 값 뒤 모르는 옵션 rc 2, 임시 harness.json 그대로', run(*value_args) == 2 and open(tmp, encoding='utf-8', newline='').read() == src)
+        chk('옵션 — --help rc 0', run('--help') == 0)
+    finally:
+        PATH, sys.argv = old
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def main():
     a = [x for x in sys.argv[1:] if x.strip()]
+    if '--help' in a or '-h' in a:  # 개선안 20261217210253_SELF 옵션 허용 목록
+        print(__doc__); return 0
+    bad = [x for x in a if x.startswith('-') and x not in ('--selftest', '--help', '-h')]
+    if bad:
+        print(__doc__); print(f'[FAIL] 모르는 옵션: {", ".join(bad)}'); return 2
     if a and a[0] == '--selftest':
         return selftest()
     key = find_key(a[0]) if a else None

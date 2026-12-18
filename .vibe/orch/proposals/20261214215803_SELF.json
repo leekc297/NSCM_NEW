@@ -3,7 +3,7 @@
   "at": "2026-12-14T21:58:03+09:00",
   "ms": 1797253083281,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "events.jsonl 교체 뒤에도 un 가 첫 자리 대기와 마지막 컨설팅 기록을 잃지 않음",
   "title": "events.jsonl 교체 뒤에도 U32 가 첫 자리 대기와 마지막 컨설팅 기록을 잃지 않음",
   "evidence": "orch-events.js tail() 은 지금 events.jsonl 만 읽음. 2026-12-14 08:04:55 에 events_20261214_080455.jsonl 로 교체됐고 지금 파일 첫 줄도 08:04:55 임. 교체 앞의 consult.wait, hold 는 감지기에 오지 않아 24시간 상한이 교체 시각 뒤 첫 wait 부터 다시 셈. 교체 직후에는 마지막 기록이 없어 fail 로 판정함. 코드와 파일로 확인했고 이 원인으로 생긴 사건은 미확인",
@@ -46,7 +46,58 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T20:43:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T20:43:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 342/342개 파일 통과(PASS 10154, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:43:02), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self2043"
+    },
+    {
+      "at": "2026-12-16T20:43:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 20:45:58",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T20:47:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 31개 파일 통과, 시험 28개 통과(113.3초), 문장 규칙 위반 0 · 114초(검사별 ms 구문 712, 시험 113334, 문장 규칙 246, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-16 20:47:55",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216204755_SELF"
+    },
+    {
+      "at": "2026-12-16T20:47:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-16 20:45. node --check 두 파일 통과. node tools/VibeManager/test/t_orch_usercheck.js: PASS 1119, FAIL 0 → PASS 1121, FAIL 0(ALL PASS). python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet: '문장 558 | 위반 0' (반영 전 0 → 0). node tools/VibeManager/test/t_u33_consult.js: ALL PASS.  · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-16T20-43-48_20261214215803SELF_claude_orch.log",
+      "sec": 123,
+      "costUsd": 0.9888013999999999,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_improve_link.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T20:51:17+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 116개 파일 통과, 시험 342/342개 파일 통과(PASS 10163, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261212193025_INC",
@@ -81,5 +132,85 @@
     "tools/VibeManager/test/t_usercheck_u17_u28.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797421403750,
+  "autoFp": "7d74e05343",
+  "applyStartMs": 1797421428003,
+  "aiEndMs": 1797421551177,
+  "verifyJudge": {
+    "at": "2026-12-16T20:45:58+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 31개 파일 통과, 시험 28개 통과(113.3초), 문장 규칙 위반 0 · 114초(검사별 ms 구문 712, 시험 113334, 문장 규칙 246, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self2043",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797421673383,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "t_orch_usercheck.js 에 시험 2건 추가(U32 교체 앞 25시간 전 wait, U32 5분 전 hold 읽은 뒤 EV 비움). 두 시험 PASS 출력 확인"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js 출력 'PASS U32 교체 앞 25시간 전 wait 읽은 뒤 EV 가 3분 전 wait 1건 = fail 1건(상한 24시간)', 상세 '첫 자리 대기 2026-12-15 19:45 뒤 1500분으로 상한 24시간 넘음'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "같은 실행 출력 'PASS U32 5분 전 hold 읽은 뒤 EV 비움 = warn 1건(마지막 미룸)', what '컨설팅 대기(에이전트가 다른 일 중) 1740분, 마지막 미룸 20:40'"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "반영 전 PASS 1119, FAIL 0, ALL PASS. 반영 뒤 PASS 1121, FAIL 0, ALL PASS. 개선안의 1025 는 작성 시점 값이고 그 뒤 시험이 늘어 1119 였음. 새 시험 2건의 반영 전 값은 미측정"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-16 20:45. node --check 두 파일 통과. node tools/VibeManager/test/t_orch_usercheck.js: PASS 1119, FAIL 0 → PASS 1121, FAIL 0(ALL PASS). python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet: '문장 558 | 위반 0' (반영 전 0 → 0). node tools/VibeManager/test/t_u33_consult.js: ALL PASS. run_all.js 는 지시대로 미실행(VMO 게이트가 실행)",
+    "obsolete": null,
+    "note": "orch-usercheck.js consultCadence 에서 x.events 로 첫 wait(W1), 마지막 기록(S)을 구한 뒤 x.state.u32={A,w1,last} 와 합침(W1 은 이른 값, S 는 늦은 값). A 가 바뀌면 비움. 상태가 state.json 에 남아 기존 시험 순서가 서로 영향을 주므로, 시험 act() 와 '창 로드 전 미룸만 있음' 시험 앞에서 u32 를 비우게 함. 기존 기대값은 바꾸지 않음. targets 의 다른 시험 파일 27개는 고칠 필요가 없어 그대로 둠.",
+    "followups": [
+      {
+        "title": "U32 warn 상세의 기록 건수에 상태에서 이어받은 기록 표시",
+        "evidence": "반영 뒤 시험 출력 detail '창 로드 뒤 미룸 기록 0건(events.jsonl consult.hold)'. S 를 x.state.u32 에서 가져온 경우 ce 건수만 셈(orch-usercheck.js:1298 근처 warn detail)",
+        "targets": [
+          "tools/VibeManager/orch-usercheck.js",
+          "tools/VibeManager/test/t_orch_usercheck.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: 상태에서 이어받은 마지막 기록도 'N건(events.jsonl)' 으로 0건 표시. 후: '교체 전 기록에서 이어받음' 을 덧붙임",
+        "verify": "node tools/VibeManager/test/t_orch_usercheck.js 의 'U32 5분 전 hold 읽은 뒤 EV 비움' detail 에 이어받음 표시. 반영 전 미측정",
+        "rollback": "두 파일을 반영 전 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261214215803_SELF",
+  "earlyClosed": "2026-12-16T20:47:53+09:00"
 }

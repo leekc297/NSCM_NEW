@@ -1,0 +1,39 @@
+{
+  "id": "20261217021541_SELF",
+  "at": "2026-12-17T02:15:41+09:00",
+  "ms": 1797441341389,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/copilot bridge.js|aiprovidercopilot일때vmavmuvmw호출이지나는중계경로가메",
+  "title": "사용자 지시 R598 같은 문제: tools/VibeManager/copilot-bridge.js:39 aiProvider copilot 일 때 VMA, VMU, VMW 호출이 지나는 중계 경로가 메모리 부족 멈춤(orch-mem hold)을 그대로 적용해 사용자 ",
+  "evidence": "규칙 R598 \"PC 부하(CPU, 메모리) 기준 멈춤은 VMO 자동 작업에만 적용하고 사용자가 지시한 VMA, VMU, VMW 작업은 AI 주간 사용량 100% 전까지 실행함\" (원래 지시 2026-12-15 11:17 \"메모리 여유가 있는데 vma scp0049 속도개선 작업이 진행이 되고 있지 않습니다.\") · tools/VibeManager/copilot-bridge.js:39 { let L = null; try { L = require('./ai-gate').check({ root, vibeDir: path.join(root, '.vibe') }); } catch { L = null; } if (L && L.stop) { send({ ev: 'done', ok: false, err: 'AI 사용률 상한: ' + L.why, li",
+  "targets": [
+    "tools/VibeManager/copilot-bridge.js",
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_copilot_bridge.js"
+  ],
+  "before_after": "VMO 호출(orch-agent 등)은 j.env 에 VM_CALLER=VMO 를 넘기고, 중계는 VM_CALLER 가 VMO 가 아니면 ai-gate.check(.., { noMem: true }) 로 AI 한도만 봄. 메모리 부족이면 안내 1줄만 보냄. t_ai_gate.js 에 copilot 경로 창 실행 = 메모리 부족이어도 실행, VMO = 멈춤 시험을 추가함",
+  "verify": "node --check tools/VibeManager/copilot-bridge.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/copilot-bridge.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "PC 부하(CPU, 메모리) 기준 멈춤은 VMO 자동 작업에만 적용하고 사용자가 지시한 VMA, VMU, VMW 작업은 AI 주간 사용량 100% 전까지 실행함 규칙을 tools/VibeManager/copilot-bridge.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R598|tools/VibeManager/copilot-bridge.js",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "testsAdded": [
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_copilot_bridge.js"
+  ],
+  "waitNote": "앞 차례 대기: 20261218020506_SELF"
+}

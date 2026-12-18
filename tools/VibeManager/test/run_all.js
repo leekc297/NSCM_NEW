@@ -9,7 +9,8 @@ const cp = require('child_process'); const fs = require('fs'); const path = requ
 // 2026-11-29 사용자 지시(속도 저하 원인 보완): CheckList E2E 가 CPU 를 먼저 쓰게 '보통 이하' 우선순위로 돈다(시험 자식 프로세스도 물려받음). 시험 내용·판정은 그대로. 끄기 = VM_TEST_PRIORITY=normal
 if (process.env.VM_TEST_PRIORITY !== 'normal') { try { os.setPriority(0, os.constants.priority.PRIORITY_BELOW_NORMAL); } catch { } }
 const args = process.argv.slice(2); const dir = path.resolve(args.find(a => !a.startsWith('--')) || path.join(__dirname, '..'));
-const only = (() => { const i = args.indexOf('--only'); return i >= 0 && args[i + 1] ? args[i + 1].split(',') : null; })();
+// 개선안 20261218061444_SELF: --only 이름 끝 .js 를 떼고 비교(종전 't_x.js' 로 적으면 0개가 돌고 ALL OK). 잡힌 파일 0개면 SOME FAIL 로 끝냄
+const only = (() => { const i = args.indexOf('--only'); return i >= 0 && args[i + 1] ? args[i + 1].split(',').map(s => s.trim().replace(/\.js$/i, '')).filter(Boolean) : null; })();
 const SKIP = ['t_orch_agent_real.js', 't_orch_agent_diag.js']; const TIMEOUT = 300000; const MAXBUF = 32 * 1024 * 1024;
 const files = fs.readdirSync(path.join(dir, 'test')).filter(f => /^t_.*\.js$/.test(f) && !SKIP.includes(f) && (!only || only.includes(f.replace(/\.js$/, '')))).sort();
 // 개선안 20261214144845_INC: 시작 때 1개로 정해도 시험 1개가 끝날 때마다 다시 계산해 늘림(줄이지는 않음). 사건 20261214_144219 = 12:52 1587MB 로 1개 시작, 12:57 3533MB 회복 뒤에도 1개로 돌아 907초
@@ -25,7 +26,32 @@ const HUMAN = !args.includes('--json');
 const out = { dir, at: new Date().toISOString(), files: [], pass: 0, fail: 0, skipped: SKIP, rerun: [], removed: [], par: PAR.n, parWhy: PAR.why, parMax: PAR.n, parUp: [], parRerun: [] };
 const t00 = Date.now();
 // 직전 실행의 파일별 소요(오래 걸린 시험 먼저 시작용). 저장소 밖 임시 폴더에 둠(VM 폴더 변경 감지에 걸리지 않게)
-const MSFILE = path.join(os.tmpdir(), `vm_run_all_ms_${require('crypto').createHash('md5').update(dir.toLowerCase()).digest('hex').slice(0, 12)}.json`);
+// 개선안 20261212213649_SELF: 고정 사본(vm-freeze.js)은 폴더 이름이 매번 달라 VM_TEST_MS_DIR(저장소 VM 폴더)로 기록 이름을 만듦. 시험이 띄우는 다른 run_all 에 넘어가지 않게 읽고 지움
+const msGiven = !!process.env.VM_TEST_MS_DIR; const msDir = msGiven ? path.resolve(process.env.VM_TEST_MS_DIR) : dir; delete process.env.VM_TEST_MS_DIR;
+const MSFILE = path.join(os.tmpdir(), `vm_run_all_ms_${require('crypto').createHash('md5').update(msDir.toLowerCase()).digest('hex').slice(0, 12)}.json`);
+// 개선안 20261217181134_INC: 시험이 임시 폴더에 만든 VM 표본(t_a.js 1~4행)으로 run_all 을 부를 때마다 %TEMP% 에 기록 파일 1개가 쌓임(12-17 42,374개).
+//   VM 폴더가 %TEMP% 아래이고 VM_TEST_MS_DIR 을 주지 않은 실행은 소요 기록을 쓰지 않음. VM_TEST_MS_DIR 을 준 실행(고정 사본)은 종전대로 씀
+const underTmp = p => { const t = path.resolve(os.tmpdir()).toLowerCase() + path.sep; return path.resolve(p).toLowerCase().startsWith(t); };
+const MS_WRITE = msGiven || !underTmp(msDir);
+//   이미 쌓인 기록은 저장소 VM 폴더 실행에서 하루 1번(%TEMP%/vm_run_all_clean.stamp) 마지막 수정 뒤 7일(orch.selfDeleteMinDays 기본) 지난 것만 지움.
+//   지우기 전 목록과 크기를 <저장소>/.vibe/orch/selfcheck/delete_log.jsonl 에 남김. 그 폴더가 없으면 지우지 않음. 지금 쓰는 MSFILE 은 남김
+const cleanOldMs = () => {
+  try {
+    const T = os.tmpdir(); const stamp = path.join(T, 'vm_run_all_clean.stamp'); const now = Date.now();
+    try { if (now - fs.statSync(stamp).mtimeMs < 86400000) return; } catch { }
+    const logDir = path.join(path.resolve(msDir, '..', '..'), '.vibe', 'orch', 'selfcheck'); if (!fs.existsSync(logDir)) return;
+    fs.writeFileSync(stamp, new Date(now).toISOString());
+    const lim = now - 7 * 86400000; const del = []; let bytes = 0;
+    for (const f of fs.readdirSync(T)) {
+      if (!/^vm_run_all_ms_[0-9a-f]{12}\.json$/.test(f) || path.join(T, f) === MSFILE) continue;
+      try { const s = fs.statSync(path.join(T, f)); if (s.isFile() && s.mtimeMs < lim) { del.push({ f, size: s.size }); bytes += s.size; } } catch { }
+    }
+    if (!del.length) return;
+    fs.appendFileSync(path.join(logDir, 'delete_log.jsonl'), JSON.stringify({ at: new Date(now).toISOString(), id: '20261217181134_INC', title: `%TEMP% 시험 소요 기록 vm_run_all_ms_*.json ${del.length}개 삭제(${bytes}바이트)`, minDays: 7, dir: T, deleted: del.map(x => `${x.f} ${x.size}`), kept: [] }) + '\n');
+    let n = 0; for (const x of del) { try { fs.rmSync(path.join(T, x.f)); n++; } catch { } }
+    out.msClean = { deleted: n, of: del.length, bytes };
+  } catch { }
+};
 const prevMs = (() => { try { return JSON.parse(fs.readFileSync(MSFILE, 'utf8')) || {}; } catch { return {}; } })();
 // 2026-11-26 개선안 20261126180319_VISION: 여러 세션이 같은 VM 폴더를 고치는 동안 전체 실행을 돌리면, 시험이 도는 사이 소스가 바뀌어 실패하는 일이 있음
 //   (11-26 17:37 t_run_end.js · orch-agent.js 같은 분 수정, 17:45 t_om_job.js·t_lk_job.js 단독 통과). 실패한 시험 중 그 시험이 도는 동안 VM 폴더 *.js, *.json, test/*.js 가 바뀐 것만 단독 1번 다시 돌린다.
@@ -98,7 +124,9 @@ if (TRACE_DIR) Object.assign(TEST_ENV, { VM_TRACE_DIR: TRACE_DIR, VM_TRACE_FILE:
 /** 추적 기록 → 저장소 기준 경로(소문자 비교는 읽는 쪽). __pycache__/x.cpython-NN.pyc 는 x.py 로 바꿈. 저장소 밖, node_modules, 추적 폴더는 뺌 */
 function traceTable(root) {
   const tests = {}; const rootN = path.resolve(root).replace(/\\/g, '/'); const rl = rootN.toLowerCase() + '/';
-  const rel = a => { let p = path.resolve(a).replace(/\\/g, '/'); if (!p.toLowerCase().startsWith(rl)) return null; p = p.slice(rl.length); if (/(^|\/)node_modules\//i.test(p)) return null; const m = /^(.*\/)?__pycache__\/([^/.]+)\.[^/]*\.pyc$/i.exec(p); return m ? `${m[1] || ''}${m[2]}.py` : p; };
+  // 개선안 20261214231447_SELF: 고정 사본에서 돌면 정션 너머 읽기가 저장소 루트 경로로 남음. msDir(저장소 VM 폴더)의 루트도 같은 상대 경로로 셈
+  const rl2 = path.resolve(msDir, '..', '..').replace(/\\/g, '/').toLowerCase() + '/';
+  const rel = a => { let p = path.resolve(a).replace(/\\/g, '/'); const pl = p.toLowerCase(); const hit = pl.startsWith(rl) ? rl : pl.startsWith(rl2) ? rl2 : null; if (!hit) return null; p = p.slice(hit.length); if (/(^|\/)node_modules\//i.test(p)) return null; const m = /^(.*\/)?__pycache__\/([^/.]+)\.[^/]*\.pyc$/i.exec(p); return m ? `${m[1] || ''}${m[2]}.py` : p; };
   for (const f of files) {
     let t = ''; try { t = fs.readFileSync(traceLog(f), 'utf8'); } catch { }
     const fs1 = new Set(), ds = new Set();
@@ -163,7 +191,9 @@ const settle = async (f, t0, rec, solo) => {
   for (const x of failed) finish(await settle(x.f, x.t0, x.rec, true));
   out.files.sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : 0));
   out.sec = Math.round((Date.now() - t00) / 100) / 10; out.ok = out.files.every(x => x.ok);
-  try { const ms = { ...prevMs }; for (const r of out.files) if (!r.removed) ms[r.file] = r.ms; fs.writeFileSync(MSFILE, JSON.stringify(ms)); } catch { }
+  if (only && !out.files.length) { out.ok = false; out.onlyMiss = `--only ${only.join(',')} 에 맞는 시험 파일 0개`; if (HUMAN) console.log(`FAIL --only 에 맞는 시험 파일 0개(${only.join(',')})`); }
+  if (MS_WRITE) { try { const ms = { ...prevMs }; for (const r of out.files) if (!r.removed) ms[r.file] = r.ms; fs.writeFileSync(MSFILE, JSON.stringify(ms)); } catch { } }
+  if (MS_WRITE && !msGiven) cleanOldMs();
   if (TRACE_OUT) { const tt = Date.now(); try { const tb = traceTable(path.resolve(dir, '..', '..')); fs.mkdirSync(path.dirname(TRACE_OUT), { recursive: true }); fs.writeFileSync(TRACE_OUT, JSON.stringify(tb)); out.trace = { out: TRACE_OUT, tests: Object.keys(tb.tests).length, ms: Date.now() - tt }; } catch (e) { out.trace = { error: String(e.message || e).slice(0, 200) }; } try { fs.rmSync(TRACE_DIR, { recursive: true, force: true }); } catch { } }
   if (HUMAN) {
     for (const p of out.parRerun) console.log(`PAR  ${p.file}  동시 실행 중 실패, 혼자 다시 돌려 통과  첫 실패: ${(p.first.failLines[0] || `종료 코드 ${p.first.code}`).slice(0, 120)}`);

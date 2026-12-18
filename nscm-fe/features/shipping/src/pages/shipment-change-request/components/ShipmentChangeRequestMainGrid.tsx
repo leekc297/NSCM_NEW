@@ -30,6 +30,7 @@ import {
   firstMissingTransportModePrereq,
   isReasonCodeMissing,
   markPropagated,
+  normalizeShipmentDate,
   propagateChangeReason,
   setEditMain,
   shipmentDateDerivedOf,
@@ -294,8 +295,17 @@ export const ShipmentChangeRequestMainGrid = ({
           break;
         }
         case 'SHIPMENT_DATE': {
-          // NEW_LT_DAY 공백이면 파생 없음 → AS-IS 처럼 그 자리에서 끝낸다(마킹·전파 없음, cs:5528 return).
-          dateDerived = shipmentDateDerivedOf(row, row.SHIPMENT_DATE);
+          // FPDate 는 Date 객체를 커밋한다(이 화면은 날짜 포맷 핀이 없어 항상 Date). 저장
+          //   (toSpDateTime→safeString)은 Date 를 '' 로 떨어뜨리므로, 고른 날짜를 먼저 'YYYY-MM-DD'
+          //   문자열로 정규화해 보존한다 — 없으면 New 행(NEW_LT_DAY 공백) 날짜가 빈값으로 전송된다
+          //   (자매 SSP0200 과 동일, 사용자 신고 2026-12-14).
+          const normalizedShipDate = normalizeShipmentDate(row.SHIPMENT_DATE);
+          if (normalizedShipDate && str(row.SHIPMENT_DATE) !== normalizedShipDate) {
+            write(row, 'SHIPMENT_DATE', normalizedShipDate);
+          }
+          // NEW_LT_DAY 공백이면 LT 파생(NEW_ETD/ETA) 없음 → AS-IS 처럼 그 자리에서 끝낸다(마킹·전파
+          //   없음, cs:5528 return). 파생이 없어도 위에서 SHIPMENT_DATE 는 정규화해 보존했다.
+          dateDerived = shipmentDateDerivedOf(row, normalizedShipDate);
           if (!dateDerived) {
             sender.invalidate();
             return;

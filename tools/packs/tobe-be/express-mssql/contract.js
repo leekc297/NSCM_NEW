@@ -102,6 +102,10 @@ function spCalls() {
   return out;
 }
 
+// tobeBe.logDir, port: pack.json values 값(개선안 20261218081615_SELF). 파일 로그 없음 → logDir null
+function logDir() { return V.logDir || null; }
+function port() { return Number.isInteger(V.port) ? V.port : null; }
+
 const genGate = {
   scaffold() { return null; },
   check,
@@ -117,7 +121,7 @@ module.exports = {
   root,
   listTs,
   mounts,
-  tobeBe: { endpoints, spCalls },
+  tobeBe: { endpoints, spCalls, logDir, port },
   genGate,
   rules,
   skills,

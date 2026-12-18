@@ -16,10 +16,17 @@ if len(sys.argv) < 3:
 ROOT = os.path.abspath(sys.argv[1])
 OUT = os.path.abspath(sys.argv[2])
 
-CODE_EXT = {'.py', '.js', '.ps1'}
+# 2026-12-18 VMO 20261216080359_SELF: .ts 를 코드로 봄, .claude/hooks 를 훑음,
+#   ps1 Join-Path $var "..\X" 와 require(path.join(...)), join(__dirname, '..', 'X') 를 폴더 간 참조로 잡음
+#   (종전 refs.csv 1608~1613 행을 손으로 더함)
+CODE_EXT = {'.py', '.js', '.ps1', '.ts'}
 ABS_EXT = {'.py', '.js', '.ps1', '.psm1', '.cjs', '.mjs', '.ts', '.json', '.cmd', '.bat', '.sh'}
+SCAN_DIRS = ('tools', '.claude/hooks')
 ROOT_RE = re.compile(r"""parents\[\d+\]|\.\.[/\\]\.\.|dirname\(.*dirname\(.*dirname\(|['"]\.\.['"]\s*,\s*['"]\.\.['"]""")
-CROSS_RE = re.compile(r"""require\(\s*['"]\.\.[/\\]|from\s+['"]\.\.[/\\]|sys\.path\.(insert|append)\(""")
+CROSS_RE = re.compile(r"""require\(\s*['"]\.\.[/\\]|from\s+['"]\.\.[/\\]|sys\.path\.(insert|append)\("""
+                      r"""|Join-Path\s+\$\w+\s+['"]\.\.[/\\](?!\.\.)"""
+                      r"""|require\(\s*path\.(?:join|resolve)\("""
+                      r"""|join\(\s*__dirname\s*,\s*['"]\.\.['"]\s*,\s*['"][A-Za-z]""")
 ABS_RE = re.compile(r"c:[\\/]+projects[\\/]+nscm", re.I)
 PROJ_SEG = {'Doc', '.vibe', 'nscm-fe', 'nscm-be', '_analysis', '.claude', '_verify_next', 'Analysis_out'}
 
@@ -145,9 +152,62 @@ def dir_label(rel, dd):
     return '프로젝트 자료 %s' % dd
 
 
+def label_tgt(rel, tgt):
+    top_f = '/'.join(rel.split('/')[:2])
+    if tgt.startswith('..'):
+        return '저장소 밖(%s)' % tgt
+    if '/'.join(tgt.split('/')[:2]) == top_f:
+        return '같은 폴더(%s) %s' % (top_f, tgt)
+    if tgt.startswith('tools/'):
+        return 'CORE 자산 %s' % tgt
+    return '프로젝트 자료 %s' % tgt
+
+
+def join_target(rel, line, text):
+    """Join-Path $var "..\\X" 와 path.join(var, '..', 'X') 풀이. 못 풀면 None"""
+    d = os.path.dirname(rel)
+    m = re.search(r"""Join-Path\s+\$(\w+)\s+['"]((?:\.\.[/\\])+[^'"]+)['"]""", line)
+    if m:
+        var, sub = m.group(1), m.group(2)
+        if var == 'PSScriptRoot':
+            base, why = d, '$PSScriptRoot 기준 상대 경로 풀이'
+        else:
+            am = re.search(r"""(?m)^\s*\$%s\s*=\s*(.*)$""" % re.escape(var), text)
+            asg = am.group(1) if am else ''
+            if not re.match(r"""Split-Path\s+-Parent\s+\$MyInvocation|\$PSScriptRoot\s*$""", asg.strip()):
+                return None
+            ln_no = text[:am.start()].count('\n') + 1
+            base, why = d, '변수 $%s(줄 %d, 파일 폴더) 기준 상대 경로 풀이' % (var, ln_no)
+        tgt = os.path.normpath(os.path.join(base, sub.replace('\\', '/'))).replace('\\', '/')
+        return label_tgt(rel, tgt), why
+    m = re.search(r"""join\(\s*(\w+)\s*,((?:\s*['"][^'"]+['"]\s*,?)+)\)""", line)
+    if m:
+        var = m.group(1)
+        parts = re.findall(r"""['"]([^'"]+)['"]""", m.group(2))
+        if var == '__dirname':
+            base, why = d, '__dirname 기준 상대 경로 풀이'
+        else:
+            asg = find_assign(text, var)
+            ups = ups_from_file(asg) if asg else None
+            if ups is None:
+                return None
+            base = dir_after(rel, ups)
+            if base is None:
+                return None
+            ln_no = text[:text.find(asg)].count('\n') + 1
+            why = '변수 %s(줄 %d, 위로 %d단계) 기준' % (var, ln_no, ups)
+        tgt = os.path.normpath(os.path.join(base or '.', *parts)).replace('\\', '/')
+        return label_tgt(rel, tgt), why
+    return None
+
+
 def target_of(rel, line, kind, text, lines=None, i=0):
     """(가리키는 것, 근거)"""
     d = os.path.dirname(rel)
+    if kind == '폴더 간 참조' and 'sys.path' not in line and not re.search(r"""(?:require\(\s*|from\s+)['"]\.\.""", line):
+        jt = join_target(rel, line, text)
+        if jt:
+            return jt
     if kind == '폴더 간 참조' and CROSS_RE.search(line) and 'sys.path' in line:
         m = re.search(r'sys\.path\.(?:insert|append)\((.*)', line)
         arg = m.group(1) if m else ''
@@ -248,8 +308,10 @@ def change_expr(rel, kind, target):
 
 def main():
     rows = []
-    tools = os.path.join(ROOT, 'tools')
-    for dp, dns, fns in os.walk(tools):
+    walk = []
+    for sd in SCAN_DIRS:
+        walk.extend(os.walk(os.path.join(ROOT, *sd.split('/'))))
+    for dp, dns, fns in walk:
         dns[:] = [x for x in dns if x not in ('node_modules', '__pycache__', '.git')]
         for fn in fns:
             full = os.path.join(dp, fn)
@@ -280,6 +342,8 @@ def main():
                     if m:
                         tmv = move_of(m.group(1))
                     note = '_verify_next 아래' if '/_verify_next/' in rel else ''
+                    if not rel.startswith('tools/'):
+                        note = 'tools 밖 파일(%s), move_list 에 없음' % os.path.dirname(rel)
                     rows.append([rel, i, k, ln.strip()[:160], tg, why, mv, tmv, vc,
                                  change_expr(rel, k, tg), note])
     rows.sort(key=lambda r: (r[0], r[1], r[2]))

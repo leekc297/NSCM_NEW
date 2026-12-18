@@ -1,0 +1,102 @@
+{
+  "id": "20261217_123721_R12_ALL",
+  "at": "2026-12-17T12:37:21+09:00",
+  "ms": 1797478641474,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U101 VM 시험 t_proc_list.js 전체 실행에서만 실패 1번",
+  "screen": "",
+  "sig": "R12|S13|U101|t_proc_list.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "최근 24시간 · 2026-12-17 11:17 자가진단 'FAIL (마) 중지 표시와 단계 프로세스 종료는 기다리지 않음 [654,\"888884\"]' · 단독 실행은 통과 · 기준 1번",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U101|t_proc_list.js",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T12:37:31+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T12:40:20+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: tools/VibeManager/test/t_proc_list.js:112 가 stopAll() 동기 구간을 고정 500ms 로 판정함. 2026-12-17 11:17 전체 실행에서 654ms 로 FAIL. 같은 기록의 단계 종료 목록이 '888884' 뿐이라 AI Agent 종료(999994)는 동기 구간에 없었고, 조회 대기도 없었음(대기했다면 시험 시한 LIM 1000ms 이상). 동기 구간은 workbench.js:1462 종료 명령, workbench.js:1472 → 75 조회 명령 띄우기 2개뿐임. 단독 측정에서 띄우기 · 감지기 판정 맞음(detectorVerdict real) · 문장 검사 보고 파일 1개: Doc/_doc_style/workbench.js.style.csv · 같이 도는 반영이 바꾼 파일 2개: tools/VibeManager/test/t_next_prompt_echo.js, tools/VibeManager/workbench.js · 개선안 등록 20261217124020_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T12-37-44_inc20261217123721R12ALL_claude_orch.log",
+      "sec": 146,
+      "turns": 24,
+      "costUsd": 1.0921782000000002,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "tools/VibeManager/test/t_proc_list.js:112 가 stopAll() 동기 구간을 고정 500ms 로 판정함. 2026-12-17 11:17 전체 실행에서 654ms 로 FAIL. 같은 기록의 단계 종료 목록이 '888884' 뿐이라 AI Agent 종료(999994)는 동기 구간에 없었고, 조회 대기도 없었음(대기했다면 시험 시한 LIM 1000ms 이상). 동기 구간은 workbench.js:1462 종료 명령, workbench.js:1472 → 75 조회 명령 띄우기 2개뿐임. 단독 측정에서 띄우기 2개는 최대 17~22ms. 654ms 가 된 OS 쪽 원인은 미확인임",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "flaky_tests.jsonl, selfcheck/result.json, orch-usercheck.js:2317 selfTestFail 과 stfRows 확인",
+        "result": "t_proc_list.js 기록 1건(11:17, first '[654,\"888884\"]'). 31건 중 t_orch_batch_yield 15, t_orch_usercheck 11, t_project_roundtrip 2, t_server_probe_lag 1, t_job_runner 1, t_proc_list 1"
+      },
+      {
+        "grade": "A",
+        "what": "workbench.js:1453-1480 stopAll, 75-89 procList, 1061-1071 liveDescendantsAsync 읽기",
+        "result": "동기 구간 = 단계 종료 spawn 1번, 조회 execFile 1번. 조회 결과는 Promise 로 기다리고 AI Agent 종료는 그 뒤임"
+      },
+      {
+        "grade": "A",
+        "what": "%TEMP%/sp_meas.js 로 spawn+execFile 동기 소요 측정(부하 프로세스 0, 8, 16개)",
+        "result": "최대 17ms, 22ms, 16ms. 654ms 재현 안 됨"
+      },
+      {
+        "grade": "A",
+        "what": "node tools/VibeManager/test/t_proc_list.js tools/VibeManager 단독 실행",
+        "result": "12:39:38 PASS 21건, ALL PASS"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-17 12:39:38 node tools/VibeManager/test/t_proc_list.js tools/VibeManager → PASS 21, 'ALL PASS'. 개선안 반영 전이라 반영 뒤 시험은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "proposal": {
+      "title": "t_proc_list.js (마) 중지 비대기 판정 기준을 500ms 고정에서 조회 시한 LIM 으로 바꿈",
+      "evidence": "flaky_tests.jsonl 2026-12-17T11:17:05 t_proc_list.js 'FAIL (마) 중지 표시와 단계 프로세스 종료는 기다리지 않음 [654,\"888884\"]'. t_proc_list.js:112 기준 t1 < 500. workbench.js:1472 조회를 기다린 뒤에만 AI Agent 종료. kNow='888884' 로 동기 구간에 999994 종료 없음. 단독 실행 12:39:38 ALL PASS",
+      "targets": [
+        "tools/VibeManager/test/t_proc_list.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "전: chk('(마) 중지 표시와 단계 프로세스 종료는 기다리지 않음', t1 < 500 && marked && kNow === '888884', ...). 후: t1 < LIM && marked && kNow === '888884'. LIM 은 시험 1000ms, VM_TEST_DESC_FULL=1 이면 8000ms. 조회를 기다리면 가짜 조회(slow)가 시한까지 끝나지 않아 t1 >= LIM 이 되고 kNow 에 999994 가 들어가므로 기다림 결함은 계속 FAIL 로 잡힘. 줄 끝에 '// 개선안 <id>: 전체 실행 부하에서 프로세스 생성 지연 654ms(2026-12-17 11:17), 기다림 판정은 조회 시한으로' 주석 1줄",
+      "verify": "node tools/VibeManager/test/t_proc_list.js tools/VibeManager → 지금 ALL PASS(PASS 21), 반영 뒤 기대 ALL PASS(PASS 21). 반증 시험: workbench.js stopAll 에서 aiEnd 를 동기로 기다리게 임시로 바꾸면 (마) FAIL 이 나야 함(반영 전 미측정). node tools/VibeManager/test/run_all.js 반영 뒤 t_proc_list.js 전체 실행 실패 0 기대, 반영 전 24시간 기록 1건",
+      "rollback": "t_proc_list.js:112 의 t1 < LIM 을 t1 < 500 으로 되돌림",
+      "impact": "fix",
+      "level": "L2",
+      "levelWhy": "t_proc_list.js 전체 실행 실패 24시간 1건(flaky_tests.jsonl). 같은 서명 과거 사건 0건. 고친 뒤 재발 기록 없음. L3 조건(재발 2건 이상, 7일 4번 넘는 결함 수정) 해당 없음",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U101|t_proc_list.js"
+        ],
+        "funcs": [
+          "tools/VibeManager/test/t_proc_list.js:(마) 중지"
+        ],
+        "events": []
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261217124020_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217124020_INC",
+    "at": "2026-12-17T12:40:20+09:00"
+  },
+  "progressAt": "2026-12-17T12:40:20+09:00"
+}

@@ -72,7 +72,9 @@ function legacyPaths(c, wsList) {
     python: c.get('pythonCommand') || 'python', powershell: c.get('powershell') || 'powershell', node: c.get('nodeCommand') || 'node', claude: (() => { const s = (c.get('claudeCommand') || '').trim(); return s && s !== 'claude' ? s : resolveClaude().file; })(), claudeModelSet: c.get('claudeModel') || '', planModel: c.get('planModel') || '', modelList: Array.isArray(c.get('modelList')) ? c.get('modelList') : [], get claudeModel() { return require(path.join(__dirname, '..', 'model-list')).defaultModel(this); }, /* 2026-12-08 */ permissionMode: c.get('defaultPermissionMode') || 'bypassPermissions',
     language: (c.get('language') === 'ko' ? 'ko' : 'en'),
     claudeDelay: Number(c.get('claudeStartupDelayMs') || 6000), agentDriver: c.get('agentDriver') || 'claude-cli', agentModel: require(path.join(__dirname, '..', 'model-list')).defaultModel({ claudeModelSet: c.get('agentModel'), modelList: c.get('modelList') }),
-    excludeScreens: (c.get('excludeScreenPatterns') || []).map(s => new RegExp(s)), envFiles: c.get('envFiles') || []
+    excludeScreens: (c.get('excludeScreenPatterns') || []).map(s => new RegExp(s)), envFiles: c.get('envFiles') || [],
+    verifyDir: abs((() => { try { return JSON.parse(fs.readFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), 'utf8').replace(/^\uFEFF/, '')).verifyDir || ''; } catch { return ''; } })() || 'Doc/verify'),
+    beDir: abs(c.get('beDir') || 'nscm-be')
   };
 }
 // 비교용 직렬화(RegExp = source)
@@ -99,7 +101,7 @@ try {
     ok(pj && pj.layout === 'legacy-in-repo', `C1 준비: ${pjFile} layout=${pj && pj.layout}`);
     const c = mkCfg(); const r = run({ cfg: c, workspaceFolders: [{ uri: { fsPath: REPO } }] }); const L = legacyPaths(c, [REPO]);
     const keys = Object.keys(r).filter(k => k !== 'project');
-    ok(Object.keys(L).length === 35 && keys.length === 35, `C1 키 수 해석기 ${keys.length}, 종전 ${Object.keys(L).length} (기대 35)`);
+    ok(Object.keys(L).length === 37 && keys.length === 37, `C1 키 수 해석기 ${keys.length}, 종전 ${Object.keys(L).length} (기대 37 = 35 + verifyDir, beDir)`);
     const d = diffKeys(r, L);
     ok(d.length === 0, `C1 NSCM 저장소 35키 종전 값과 같음 (차이 ${d.length}${d.length ? ': ' + d.slice(0, 3).join(' | ') : ''})`);
     ok(r.project.source === 'walkup' && r.project.id === 'NSCM' && path.resolve(r.project.file) === path.resolve(pjFile), `C1 출처=${r.project.source} id=${r.project.id} file=${r.project.file}`);
@@ -359,6 +361,21 @@ try {
     const diffs = [];
     if (Array.isArray(pyOut)) js.forEach((list, i) => { const pl2 = pyOut[i] || []; if (pl2.length !== list.length) diffs.push(`사례 ${i} 축 수 JS ${list.length} Python ${pl2.length}`); list.forEach((p, j) => { if (JSON.stringify(p) !== JSON.stringify(pl2[j])) diffs.push(`사례 ${i} ${p.axis}: JS=${JSON.stringify(p).slice(0, 120)} Python=${JSON.stringify(pl2[j] || null).slice(0, 120)}`); }); });
     ok(Array.isArray(pyOut) && diffs.length === 0, `K1 JS·Python 팩 목록 2사례(${js[0].length}+${js[1].length}축) 차이 ${Array.isArray(pyOut) ? diffs.length : '(Python 실행 실패 ' + String(sp.stderr || (sp.error && sp.error.message) || '').split('\n').slice(-2).join(' ') + ')'}${diffs.length ? ': ' + diffs.slice(0, 2).join(' | ') : ''}`);
+  }
+  // V1~V3 검증 폴더, BE 폴더(개선안 20261217230651_SELF)
+  {
+    const r = run({ cfg: mkCfg(), workspaceFolders: [{ uri: { fsPath: REPO } }] });
+    ok(sameRoot(r.verifyDir, path.join(REPO, 'Doc', 'verify')) && sameRoot(r.beDir, path.join(REPO, 'nscm-be')), `V1 NSCM legacy verifyDir=${r.verifyDir} beDir=${r.beDir}`);
+    const V = mk('v2_other'); writePj(V, { id: 'V2', layout: 'tools-outside', paths: { doc: 'docs', be: 'server' } });
+    const r2 = run({ cfg: mkCfg(), workspaceFolders: [{ uri: { fsPath: V } }] });
+    ok(sameRoot(r2.verifyDir, path.join(V, 'docs', 'verify')) && sameRoot(r2.beDir, path.join(V, 'server')), `V2 non-legacy paths.doc → <doc>/verify, paths.be: verifyDir=${r2.verifyDir} beDir=${r2.beDir}`);
+    const V3 = mk('v3_other'); writePj(V3, { id: 'V3', layout: 'tools-outside', paths: { verify: 'chk' } });
+    const r3 = run({ cfg: mkCfg(), workspaceFolders: [{ uri: { fsPath: V3 } }] });
+    ok(sameRoot(r3.verifyDir, path.join(V3, 'chk')) && r3.beDir === '', `V3 non-legacy paths.verify 우선, paths.be 없음 = 빈 값: verifyDir=${r3.verifyDir} beDir='${r3.beDir}'`);
+    // V4 FE 폴더(개선안 20261217235625_SELF): legacy = nscm-fe, non-legacy paths.fe 있음 = 그 값, 없음 = 빈 값
+    const V4 = mk('v4_other'); writePj(V4, { id: 'V4', layout: 'tools-outside', paths: { fe: 'web' } });
+    const r4 = run({ cfg: mkCfg(), workspaceFolders: [{ uri: { fsPath: V4 } }] });
+    ok(sameRoot(r.tobeDir, path.join(REPO, 'nscm-fe')) && sameRoot(r4.tobeDir, path.join(V4, 'web')) && r3.tobeDir === '', `V4 tobeDir legacy=${r.tobeDir} paths.fe=${r4.tobeDir} paths.fe 없음='${r3.tobeDir}'`);
   }
   // T1 소요: resolve 1,000회 vs 종전 계산 1,000회 (NSCM 저장소, 같은 설정)
   {

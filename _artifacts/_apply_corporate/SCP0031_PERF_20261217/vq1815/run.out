@@ -1,0 +1,222 @@
+
+세션이 변경되었습니다.
+
+VQ|HEAD|SCP0031|PERF_1815|ZIOUI1|SYSTEM|2026-12-17 18:13:07
+VQ|Q1|PACKAGE|VALID|LAST_DDL 2026-11-17 17:17:12
+VQ|Q1|PACKAGE BODY|VALID|LAST_DDL 2026-12-17 17:19:54
+VQ|Q1|이번 변경 표시 줄|4줄|4줄 = 반영됨
+VQ|Q1|보관 표|없음
+VQ|Q1|cursor_sharing|EXACT
+VQ|Q1|optimizer_adaptive_plans|TRUE
+VQ|Q1|optimizer_adaptive_statistics|FALSE
+VQ|Q1|optimizer_dynamic_sampling|2
+VQ|Q1|optimizer_features_enable|23.1.0
+VQ|Q1|pga_aggregate_limit|68719476736
+VQ|Q1|pga_aggregate_target|34359738368
+VQ|Q1|statistics_level|TYPICAL
+VQ|Q1|workarea_size_policy|AUTO
+VQ|Q2|시작 12-16 13:46:11|반영 전|실행 7752ms|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-16 13:44:25|반영 전|실행 8193ms|jaeuk.shin|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'jaeuk.shin', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-16 13:29:46|반영 전|실행 27475ms|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-13 14:54:04|반영 전|실행 24835ms|jaehun_cho|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'jaehun_cho', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-04 13:43:43|반영 전|실행 7562ms|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-04 12:16:12|반영 전|실행 7867ms|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-04 12:00:01|반영 전|실행 8801ms|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-04 11:50:00|반영 전|실행 8219ms|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-04 11:41:59|반영 전|실행 25001ms|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-04 11:29:14|반영 전|실행 19197ms|gsong|( '20261116', '20271114', '82', '', '', '', '', '20261116', 'FN', '1', 'SCP0031', 'Global PSI', 'gsong', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-04 11:26:01|반영 전|실행 20684ms|gsong|( '20261116', '20271114', '82', '', '', '', '', '20261116', 'FN', '1', 'SCP0031', 'Global PSI', 'gsong', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-04 11:15:10|반영 전|실행 29593ms|gsong|( '20261116', '20271114', '82', '', '', '', '', '20261116', 'FN', '1', 'SCP0031', 'Global PSI', 'gsong', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-02 09:55:54|반영 전|실행 65657ms|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 12-01 09:50:26|반영 전|실행 66595ms|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q2|시작 11-30 17:49:44|반영 전|실행 63833ms|minyonglee1|( '20261116', '20271114', '81', '', '', '', '', '20261116', 'FN', '3', 'SCP0031', 'Global PSI', 'minyonglee1', 'DAILY', 'Y', 'F', NULL, NULL)}
+VQ|Q3|줄 144|84bts8qp36pyy #1|PHV 2792184695|C:\Python3.11.5\python.exe|실행 5|1번 .29초|CPU .29|IO대기 0|경합 0|버퍼 142266|디스크 0|임시 쓰기 0|행 617708|마지막 12-17 18:12:41|DELETE GT_SCP0031_FNL
+VQ|Q3|줄 144|84bts8qp36pyy #0|PHV 2792184695|JDBC Thin Client|실행 41|1번 .15초|CPU .15|IO대기 0|경합 0|버퍼 32578|디스크 0|임시 쓰기 0|행 9865036|마지막 12-17 18:12:33|DELETE GT_SCP0031_FNL
+VQ|Q3|줄 229|8xzr2c2jufqf6 #6|PHV 1590143078|SQL*Plus|실행 1|1번 .27초|CPU .27|IO대기 0|경합 0|버퍼 12876|디스크 0|임시 쓰기 0|행 191|마지막 12-17 18:12:41|INSERT INTO GT_SCP0031_RANK ( CELL_ITEM_
+VQ|Q3|줄 229|8xzr2c2jufqf6 #5|PHV 1590143078|SQL*Plus|실행 1|1번 .18초|CPU .18|IO대기 0|경합 0|버퍼 12893|디스크 0|임시 쓰기 0|행 191|마지막 12-17 18:12:33|INSERT INTO GT_SCP0031_RANK ( CELL_ITEM_
+VQ|Q3|줄 229|8xzr2c2jufqf6 #0|PHV 1590143078|JDBC Thin Client|실행 13|1번 .3초|CPU .3|IO대기 .01|경합 0|버퍼 19465|디스크 1978|임시 쓰기 0|행 3135|마지막 12-17 18:12:33|INSERT INTO GT_SCP0031_RANK ( CELL_ITEM_
+VQ|Q3|줄 229|8xzr2c2jufqf6 #3|PHV 1590143078|C:\Python3.11.5\python.exe|실행 13|1번 .48초|CPU .48|IO대기 0|경합 0|버퍼 29345|디스크 0|임시 쓰기 0|행 4113|마지막 12-17 17:23:11|INSERT INTO GT_SCP0031_RANK ( CELL_ITEM_
+VQ|Q3|줄 229|8xzr2c2jufqf6 #1|PHV 1590143078|C:\Python3.11.5\python.exe|실행 14|1번 .4초|CPU .4|IO대기 .02|경합 0|버퍼 23578|디스크 3366|임시 쓰기 0|행 3815|마지막 12-17 17:21:09|INSERT INTO GT_SCP0031_RANK ( CELL_ITEM_
+VQ|Q3|줄 229|8xzr2c2jufqf6 #4|PHV 1590143078|C:\Python3.11.5\python.exe|실행 2|1번 .8초|CPU .8|IO대기 0|경합 0|버퍼 34292|디스크 0|임시 쓰기 0|행 708|마지막 12-17 17:07:50|INSERT INTO GT_SCP0031_RANK ( CELL_ITEM_
+VQ|Q3|줄 229|8xzr2c2jufqf6 #2|PHV 1590143078|C:\Python3.11.5\python.exe|실행 2|1번 .55초|CPU .55|IO대기 0|경합 0|버퍼 23583|디스크 0|임시 쓰기 0|행 545|마지막 12-17 16:59:48|INSERT INTO GT_SCP0031_RANK ( CELL_ITEM_
+VQ|Q3|줄 394|306618b224drz #6|PHV 1118090906|SQL*Plus|실행 1|1번 2.33초|CPU 2.32|IO대기 0|경합 0|버퍼 110818|디스크 0|임시 쓰기 0|행 615524|마지막 12-17 18:12:43|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|Q3|줄 394|306618b224drz #5|PHV 1118090906|SQL*Plus|실행 1|1번 1.36초|CPU 1.36|IO대기 0|경합 0|버퍼 117290|디스크 0|임시 쓰기 0|행 615524|마지막 12-17 18:12:34|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|Q3|줄 394|306618b224drz #0|PHV 1118090906|JDBC Thin Client|실행 13|1번 6.31초|CPU 2.06|IO대기 4.27|경합 0|버퍼 175184|디스크 2677|임시 쓰기 0|행 12004356|마지막 12-17 18:12:33|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|Q3|줄 394|306618b224drz #3|PHV 1118090906|C:\Python3.11.5\python.exe|실행 13|1번 2.94초|CPU 2.93|IO대기 0|경합 0|버퍼 267980|디스크 0|임시 쓰기 0|행 18008172|마지막 12-17 17:23:14|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|Q3|줄 394|306618b224drz #1|PHV 1118090906|C:\Python3.11.5\python.exe|실행 14|1번 12.13초|CPU 2.44|IO대기 9.72|경합 0|버퍼 206716|디스크 5080|임시 쓰기 0|행 15621788|마지막 12-17 17:21:12|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|Q3|줄 394|306618b224drz #4|PHV 1118090906|C:\Python3.11.5\python.exe|실행 2|1번 5.3초|CPU 5.29|IO대기 0|경합 0|버퍼 318710|디스크 0|임시 쓰기 0|행 3232320|마지막 12-17 17:07:55|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|Q3|줄 394|306618b224drz #2|PHV 1118090906|C:\Python3.11.5\python.exe|실행 2|1번 3.77초|CPU 3.76|IO대기 0|경합 0|버퍼 212459|디스크 0|임시 쓰기 0|행 2231684|마지막 12-17 16:59:53|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|Q3|줄 486|ada184zucp060 #0|PHV 2169447840|JDBC Thin Client|실행 13|1번 .1초|CPU .1|IO대기 0|경합 0|버퍼 51878|디스크 26|임시 쓰기 0|행 29120|마지막 12-17 18:12:34|INSERT INTO GT_SCP0031_LOADBASE ( DIVISI
+VQ|Q3|줄 486|ada184zucp060 #3|PHV 2169447840|C:\Python3.11.5\python.exe|실행 13|1번 .24초|CPU .24|IO대기 0|경합 0|버퍼 127853|디스크 0|임시 쓰기 0|행 72800|마지막 12-17 17:23:15|INSERT INTO GT_SCP0031_LOADBASE ( DIVISI
+VQ|Q3|줄 486|ada184zucp060 #1|PHV 2169447840|C:\Python3.11.5\python.exe|실행 14|1번 1.24초|CPU .17|IO대기 1.07|경합 0|버퍼 83493|디스크 228|임시 쓰기 0|행 50960|마지막 12-17 17:21:12|INSERT INTO GT_SCP0031_LOADBASE ( DIVISI
+VQ|Q3|줄 486|ada184zucp060 #4|PHV 2169447840|C:\Python3.11.5\python.exe|실행 2|1번 .44초|CPU .44|IO대기 0|경합 0|버퍼 165883|디스크 0|임시 쓰기 0|행 14560|마지막 12-17 17:07:55|INSERT INTO GT_SCP0031_LOADBASE ( DIVISI
+VQ|Q3|줄 486|ada184zucp060 #2|PHV 2169447840|C:\Python3.11.5\python.exe|실행 2|1번 .23초|CPU .23|IO대기 0|경합 0|버퍼 83561|디스크 0|임시 쓰기 0|행 7280|마지막 12-17 16:59:54|INSERT INTO GT_SCP0031_LOADBASE ( DIVISI
+VQ|Q3|줄 602|1jwa95phvrdas #3|PHV 2186357169|C:\Python3.11.5\python.exe|실행 13|1번 .22초|CPU .22|IO대기 0|경합 0|버퍼 36633|디스크 0|임시 쓰기 0|행 647920|마지막 12-17 17:23:15|INSERT INTO GT_SCP0031_LOAD ( DIVISION_I
+VQ|Q3|줄 602|1jwa95phvrdas #1|PHV 585995686|C:\Python3.11.5\python.exe|실행 14|1번 .13초|CPU .13|IO대기 0|경합 0|버퍼 23868|디스크 0|임시 쓰기 0|행 453544|마지막 12-17 17:21:13|INSERT INTO GT_SCP0031_LOAD ( DIVISION_I
+VQ|Q3|줄 602|1jwa95phvrdas #4|PHV 2186357169|C:\Python3.11.5\python.exe|실행 2|1번 .52초|CPU .52|IO대기 0|경합 0|버퍼 47672|디스크 0|임시 쓰기 0|행 129584|마지막 12-17 17:07:56|INSERT INTO GT_SCP0031_LOAD ( DIVISION_I
+VQ|Q3|줄 602|1jwa95phvrdas #2|PHV 585995686|C:\Python3.11.5\python.exe|실행 2|1번 .27초|CPU .27|IO대기 0|경합 0|버퍼 23703|디스크 0|임시 쓰기 0|행 64792|마지막 12-17 16:59:54|INSERT INTO GT_SCP0031_LOAD ( DIVISION_I
+VQ|Q3|줄 1133|2s2unkb9kzz79 #9|PHV 3035047121|SQL*Plus|실행 1|1번 .19초|CPU .19|IO대기 0|경합 0|버퍼 27727|디스크 0|임시 쓰기 0|행 2184|마지막 12-17 18:12:44|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|Q3|줄 1133|2s2unkb9kzz79 #7|PHV 3035047121|SQL*Plus|실행 4|1번 .15초|CPU .15|IO대기 0|경합 0|버퍼 32649|디스크 0|임시 쓰기 0|행 4368|마지막 12-17 18:12:34|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|Q3|줄 1133|2s2unkb9kzz79 #8|PHV 3035047121|SQL*Plus|실행 1|1번 .16초|CPU .16|IO대기 0|경합 0|버퍼 27070|디스크 0|임시 쓰기 0|행 2184|마지막 12-17 18:12:34|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|Q3|줄 1133|2s2unkb9kzz79 #6|PHV 3035047121|SQL*Plus|실행 4|1번 .16초|CPU .15|IO대기 0|경합 0|버퍼 32649|디스크 0|임시 쓰기 0|행 4368|마지막 12-17 17:27:21|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|Q3|줄 1133|2s2unkb9kzz79 #0|PHV 3035047121|JDBC Thin Client|실행 5|1번 .12초|CPU .12|IO대기 0|경합 0|버퍼 26924|디스크 0|임시 쓰기 0|행 10920|마지막 12-17 17:26:27|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|Q3|줄 1133|2s2unkb9kzz79 #3|PHV 3035047121|C:\Python3.11.5\python.exe|실행 13|1번 .15초|CPU .15|IO대기 0|경합 0|버퍼 34841|디스크 0|임시 쓰기 0|행 6552|마지막 12-17 17:23:15|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|Q3|줄 1133|2s2unkb9kzz79 #5|PHV 3035047121|C:\Python3.11.5\python.exe|실행 10|1번 .13초|CPU .13|IO대기 0|경합 0|버퍼 31929|디스크 0|임시 쓰기 0|행 10920|마지막 12-17 17:21:13|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|Q3|줄 1133|2s2unkb9kzz79 #1|PHV 3035047121|C:\Python3.11.5\python.exe|실행 4|1번 .15초|CPU .15|IO대기 0|경합 0|버퍼 31951|디스크 1|임시 쓰기 0|행 4368|마지막 12-17 17:10:15|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|Q3|줄 1133|2s2unkb9kzz79 #4|PHV 3035047121|C:\Python3.11.5\python.exe|실행 2|1번 .14초|CPU .14|IO대기 0|경합 0|버퍼 36957|디스크 0|임시 쓰기 0|행 0|마지막 12-17 17:07:56|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|Q3|줄 1133|2s2unkb9kzz79 #2|PHV 3035047121|C:\Python3.11.5\python.exe|실행 2|1번 .16초|CPU .16|IO대기 0|경합 0|버퍼 31963|디스크 0|임시 쓰기 0|행 2184|마지막 12-17 16:59:54|INSERT INTO GT_SCP0031_FNL ( DIVISION_ID
+VQ|Q3|줄 1801|asfva42f8zjz4 #7|PHV 908522729|SQL*Plus|실행 1|1번 10.79초|CPU 10.02|IO대기 .78|경합 0|버퍼 489706|디스크 6283|임시 쓰기 6283|행 4618|마지막 12-17 17:27:16|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1801|asfva42f8zjz4 #6|PHV 115652695|SQL*Plus|실행 1|1번 10.53초|CPU 9.72|IO대기 .82|경합 0|버퍼 341949|디스크 6288|임시 쓰기 6288|행 4618|마지막 12-17 17:26:58|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1801|3xm6y5ba74w73 #6|PHV 4171277589|SQL*Plus|실행 1|1번 5.34초|CPU 5.32|IO대기 0|경합 0|버퍼 188239|디스크 0|임시 쓰기 0|행 1697|마지막 12-17 17:26:41|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1801|3xm6y5ba74w73 #5|PHV 1886642351|SQL*Plus|실행 1|1번 5.37초|CPU 5.35|IO대기 0|경합 0|버퍼 180419|디스크 0|임시 쓰기 0|행 1697|마지막 12-17 17:26:33|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1801|asfva42f8zjz4 #5|PHV 908522729|C:\Python3.11.5\python.exe|실행 1|1번 16.23초|CPU 15.43|IO대기 .8|경합 0|버퍼 484895|디스크 6271|임시 쓰기 6271|행 4618|마지막 12-17 17:08:13|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1801|asfva42f8zjz4 #4|PHV 115652695|C:\Python3.11.5\python.exe|실행 1|1번 15.61초|CPU 14.86|IO대기 .76|경합 0|버퍼 339855|디스크 6271|임시 쓰기 6271|행 4618|마지막 12-17 17:06:37|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1801|asfva42f8zjz4 #3|PHV 115652695|C:\Python3.11.5\python.exe|실행 1|1번 10.68초|CPU 9.93|IO대기 .77|경합 0|버퍼 339909|디스크 6271|임시 쓰기 6271|행 4618|마지막 12-17 17:03:01|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1801|asfva42f8zjz4 #2|PHV 115652695|C:\Python3.11.5\python.exe|실행 1|1번 15.99초|CPU 15.17|IO대기 .8|경합 0|버퍼 339909|디스크 6271|임시 쓰기 6271|행 4618|마지막 12-17 17:00:11|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1801|3xm6y5ba74w73 #4|PHV 1886642351|C:\Python3.11.5\python.exe|실행 1|1번 7.81초|CPU 7.78|IO대기 0|경합 0|버퍼 180458|디스크 0|임시 쓰기 0|행 1697|마지막 12-17 16:59:45|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1801|asfva42f8zjz4 #1|PHV 1305244492|C:\Python3.11.5\python.exe|실행 1|1번 10.48초|CPU 9.77|IO대기 .71|경합 0|버퍼 443027|디스크 6308|임시 쓰기 6272|행 4618|마지막 12-17 16:58:58|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1801|asfva42f8zjz4 #0|PHV 115652695|C:\Python3.11.5\python.exe|실행 1|1번 35.59초|CPU 10.04|IO대기 25.65|경합 0|버퍼 339921|디스크 13449|임시 쓰기 6270|행 4618|마지막 12-17 16:58:40|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1801|3xm6y5ba74w73 #3|PHV 4171277589|C:\Python3.11.5\python.exe|실행 1|1번 6.01초|CPU 5.98|IO대기 .01|경합 0|버퍼 187267|디스크 36|임시 쓰기 0|행 1697|마지막 12-17 16:56:41|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1801|3xm6y5ba74w73 #2|PHV 1886642351|C:\Python3.11.5\python.exe|실행 1|1번 273.41초|CPU 6.56|IO대기 267.26|경합 0|버퍼 182195|디스크 39339|임시 쓰기 0|행 1697|마지막 12-17 16:56:31|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1801|3xm6y5ba74w73 #1|PHV 4171277589|JDBC Thin Client|실행 1|1번 5.23초|CPU 5.21|IO대기 0|경합 0|버퍼 187208|디스크 0|임시 쓰기 0|행 1697|마지막 12-16 13:44:24|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1801|3xm6y5ba74w73 #0|PHV 1886642351|JDBC Thin Client|실행 2|1번 5.62초|CPU 5.34|IO대기 0|경합 .26|버퍼 180227|디스크 10|임시 쓰기 0|행 3394|마지막 12-16 13:29:46|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1805|gqv3h2q0nqdh6 #7|PHV 1456606088|SQL*Plus|실행 1|1번 5.74초|CPU 5.68|IO대기 0|경합 0|버퍼 202087|디스크 0|임시 쓰기 0|행 1697|마지막 12-17 18:12:49|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|Q3|줄 1805|gqv3h2q0nqdh6 #6|PHV 1456606088|SQL*Plus|실행 1|1번 5.01초|CPU 5|IO대기 0|경합 0|버퍼 200723|디스크 0|임시 쓰기 0|행 1697|마지막 12-17 18:12:39|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|Q3|줄 1805|94gup0s7wgpqu #5|PHV 1183216949|SQL*Plus|실행 1|1번 9.53초|CPU 8.8|IO대기 .74|경합 0|버퍼 528455|디스크 6268|임시 쓰기 6268|행 4618|마지막 12-17 17:28:06|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|Q3|줄 1805|94gup0s7wgpqu #4|PHV 4031602449|SQL*Plus|실행 1|1번 9.38초|CPU 8.61|IO대기 .79|경합 0|버퍼 504441|디스크 6274|임시 쓰기 6274|행 4618|마지막 12-17 17:27:49|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|Q3|줄 1805|gqv3h2q0nqdh6 #5|PHV 1006320168|SQL*Plus|실행 1|1번 4.73초|CPU 4.72|IO대기 0|경합 0|버퍼 202133|디스크 0|임시 쓰기 0|행 1697|마지막 12-17 17:27:34|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|Q3|줄 1805|gqv3h2q0nqdh6 #4|PHV 1456606088|SQL*Plus|실행 1|1번 4.78초|CPU 4.76|IO대기 0|경합 0|버퍼 200757|디스크 0|임시 쓰기 0|행 1697|마지막 12-17 17:27:26|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|Q3|줄 1805|94gup0s7wgpqu #3|PHV 3342438845|C:\Python3.11.5\python.exe|실행 4|1번 2.96초|CPU 2.73|IO대기 .23|경합 0|버퍼 153803|디스크 1564|임시 쓰기 1564|행 4618|마지막 12-17 17:23:25|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|Q3|줄 1805|gqv3h2q0nqdh6 #3|PHV 3458422854|C:\Python3.11.5\python.exe|실행 3|1번 1.84초|CPU 1.84|IO대기 0|경합 0|버퍼 75920|디스크 0|임시 쓰기 0|행 1697|마지막 12-17 17:22:39|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|Q3|줄 1805|94gup0s7wgpqu #2|PHV 1894449017|C:\Python3.11.5\python.exe|실행 1|1번 9.45초|CPU 8.72|IO대기 .72|경합 0|버퍼 521871|디스크 6258|임시 쓰기 6258|행 4618|마지막 12-17 17:21:23|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|Q3|줄 1805|94gup0s7wgpqu #1|PHV 1183216949|C:\Python3.11.5\python.exe|실행 1|1번 9.41초|CPU 8.66|IO대기 .75|경합 0|버퍼 521871|디스크 6257|임시 쓰기 6257|행 4618|마지막 12-17 17:21:06|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|Q3|줄 1805|94gup0s7wgpqu #0|PHV 4031602449|C:\Python3.11.5\python.exe|실행 1|1번 9.3초|CPU 8.55|IO대기 .74|경합 0|버퍼 501625|디스크 6257|임시 쓰기 6257|행 4618|마지막 12-17 17:20:49|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|Q3|줄 1805|gqv3h2q0nqdh6 #2|PHV 1456606088|C:\Python3.11.5\python.exe|실행 1|1번 4.9초|CPU 4.89|IO대기 0|경합 0|버퍼 200714|디스크 0|임시 쓰기 0|행 1697|마지막 12-17 17:20:32|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|Q3|줄 1805|gqv3h2q0nqdh6 #1|PHV 1006320168|C:\Python3.11.5\python.exe|실행 1|1번 4.97초|CPU 4.95|IO대기 0|경합 0|버퍼 200714|디스크 0|임시 쓰기 0|행 1697|마지막 12-17 17:20:23|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|Q3|줄 1805|gqv3h2q0nqdh6 #0|PHV 1456606088|C:\Python3.11.5\python.exe|실행 1|1번 5.08초|CPU 5.06|IO대기 0|경합 0|버퍼 200736|디스크 1|임시 쓰기 0|행 1697|마지막 12-17 17:20:14|WITH XGID AS ( SELECT ROW_NUMBER() OVER
+VQ|Q3|줄 1857|gjr6hyxv6k363 #5|PHV 3135855359|C:\Python3.11.5\python.exe|실행 2|1번 9.54초|CPU 8.72|IO대기 .83|경합 0|버퍼 413429|디스크 6258|임시 쓰기 6258|행 9236|마지막 12-17 17:18:01|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1857|gjr6hyxv6k363 #4|PHV 1140780691|C:\Python3.11.5\python.exe|실행 1|1번 10.05초|CPU 9.14|IO대기 .92|경합 0|버퍼 558997|디스크 6257|임시 쓰기 6257|행 4618|마지막 12-17 17:14:37|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1857|gjr6hyxv6k363 #3|PHV 453384969|C:\Python3.11.5\python.exe|실행 1|1번 10.39초|CPU 9.41|IO대기 .99|경합 0|버퍼 558727|디스크 6257|임시 쓰기 6257|행 4618|마지막 12-17 17:13:04|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1857|gjr6hyxv6k363 #2|PHV 3135855359|C:\Python3.11.5\python.exe|실행 1|1번 9.71초|CPU 8.98|IO대기 .74|경합 0|버퍼 413835|디스크 6257|임시 쓰기 6257|행 4618|마지막 12-17 17:11:29|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1857|gjr6hyxv6k363 #1|PHV 453384969|C:\Python3.11.5\python.exe|실행 1|1번 9.83초|CPU 9.14|IO대기 .7|경합 0|버퍼 558747|디스크 6257|임시 쓰기 6257|행 4618|마지막 12-17 17:11:04|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1857|gjr6hyxv6k363 #0|PHV 3135855359|C:\Python3.11.5\python.exe|실행 1|1번 9.68초|CPU 8.94|IO대기 .74|경합 0|버퍼 413815|디스크 6257|임시 쓰기 6257|행 4618|마지막 12-17 17:10:46|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1857|bqnhw1czdc04y #1|PHV 1900343381|C:\Python3.11.5\python.exe|실행 1|1번 5.07초|CPU 5.05|IO대기 0|경합 0|버퍼 214055|디스크 0|임시 쓰기 0|행 1697|마지막 12-17 17:10:29|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q3|줄 1857|bqnhw1czdc04y #0|PHV 680737328|C:\Python3.11.5\python.exe|실행 1|1번 5.14초|CPU 5.12|IO대기 0|경합 0|버퍼 207258|디스크 0|임시 쓰기 0|행 1697|마지막 12-17 17:10:20|SELECT CASE WHEN A.BOD_ID = '-' THEN '-'
+VQ|Q9|변경 후|gqv3h2q0nqdh6 #7|PHV 1456606088|실행 1|1번 5.74초|IO대기 0|임시 쓰기 0|버퍼 202087|재최적화 Y|적응 계획 Y|생성 2026-12-17/18:12:44
+VQ|Q9|변경 후|gqv3h2q0nqdh6 #6|PHV 1456606088|실행 1|1번 5.01초|IO대기 0|임시 쓰기 0|버퍼 200723|재최적화 N|적응 계획 Y|생성 2026-12-17/18:12:35
+VQ|Q9|gqv3h2q0nqdh6 #6|새로 만든 사유|Optimizer mismatch(12)
+VQ|Q9|변경 후|94gup0s7wgpqu #5|PHV 1183216949|실행 1|1번 9.53초|IO대기 .74|임시 쓰기 6268|버퍼 528455|재최적화 Y|적응 계획 Y|생성 2026-12-17/17:27:55
+VQ|Q9|변경 후|94gup0s7wgpqu #4|PHV 4031602449|실행 1|1번 9.38초|IO대기 .79|임시 쓰기 6274|버퍼 504441|재최적화 Y|적응 계획 Y|생성 2026-12-17/17:27:39
+VQ|Q9|94gup0s7wgpqu #4|새로 만든 사유|Auto Reoptimization Mismatch(1)
+VQ|Q9|변경 후|gqv3h2q0nqdh6 #5|PHV 1006320168|실행 1|1번 4.73초|IO대기 0|임시 쓰기 0|버퍼 202133|재최적화 Y|적응 계획 Y|생성 2026-12-17/17:27:28
+VQ|Q9|gqv3h2q0nqdh6 #5|새로 만든 사유|Auto Reoptimization Mismatch(1)
+VQ|Q9|변경 후|gqv3h2q0nqdh6 #4|PHV 1456606088|실행 1|1번 4.78초|IO대기 0|임시 쓰기 0|버퍼 200757|재최적화 Y|적응 계획 Y|생성 2026-12-17/17:27:21
+VQ|Q9|gqv3h2q0nqdh6 #4|새로 만든 사유|Auto Reoptimization Mismatch(1)
+VQ|Q9|변경 전|asfva42f8zjz4 #7|PHV 908522729|실행 1|1번 10.79초|IO대기 .78|임시 쓰기 6283|버퍼 489706|재최적화 Y|적응 계획 -|생성 2026-12-17/17:27:04
+VQ|Q9|변경 전|asfva42f8zjz4 #6|PHV 115652695|실행 1|1번 10.53초|IO대기 .82|임시 쓰기 6288|버퍼 341949|재최적화 Y|적응 계획 -|생성 2026-12-17/17:26:46
+VQ|Q9|asfva42f8zjz4 #6|새로 만든 사유|Auto Reoptimization Mismatch(1)
+VQ|Q9|변경 전|3xm6y5ba74w73 #6|PHV 4171277589|실행 1|1번 5.34초|IO대기 0|임시 쓰기 0|버퍼 188239|재최적화 Y|적응 계획 -|생성 2026-12-17/17:26:35
+VQ|Q9|변경 전|3xm6y5ba74w73 #5|PHV 1886642351|실행 1|1번 5.37초|IO대기 0|임시 쓰기 0|버퍼 180419|재최적화 Y|적응 계획 -|생성 2026-12-17/17:26:27
+VQ|Q9|3xm6y5ba74w73 #5|새로 만든 사유|Auto Reoptimization Mismatch(1)
+VQ|Q9|변경 후|94gup0s7wgpqu #3|PHV 3342438845|실행 4|1번 2.96초|IO대기 .23|임시 쓰기 1564|버퍼 153803|재최적화 N|적응 계획 Y|생성 2026-12-17/17:21:55
+VQ|Q9|94gup0s7wgpqu #3|새로 만든 사유|NLS Settings(2)
+VQ|Q9|변경 후|gqv3h2q0nqdh6 #3|PHV 3458422854|실행 3|1번 1.84초|IO대기 0|임시 쓰기 0|버퍼 75920|재최적화 N|적응 계획 Y|생성 2026-12-17/17:22:15
+VQ|Q9|gqv3h2q0nqdh6 #3|새로 만든 사유|Optimizer mismatch(12)
+VQ|Q4|306618b224drz|계획 줄 13|TABLE ACCESS BY USER ROWID|db file sequential read|표본 135|12-17 16:50:41 ~ 12-17 16:57:48
+VQ|Q4|3xm6y5ba74w73|계획 줄 354|INDEX SKIP SCAN|db file sequential read|표본 75|12-17 16:51:59 ~ 12-17 16:54:44
+VQ|Q4|3xm6y5ba74w73|계획 줄 353|TABLE ACCESS BY INDEX ROWID BATCHED|db file parallel read|표본 49|12-17 16:52:01 ~ 12-17 16:54:09
+VQ|Q4|306618b224drz|계획 줄 1|LOAD TABLE CONVENTIONAL |ON CPU|표본 48|12-17 16:56:35 ~ 12-17 17:27:54
+VQ|Q4|3xm6y5ba74w73|계획 줄 353|TABLE ACCESS BY INDEX ROWID BATCHED|db file sequential read|표본 38|12-17 16:52:03 ~ 12-17 16:54:08
+VQ|Q4|3xm6y5ba74w73|계획 줄 532|TABLE ACCESS BY INDEX ROWID BATCHED|db file parallel read|표본 34|12-17 16:54:50 ~ 12-17 16:55:37
+VQ|Q4|306618b224drz|계획 줄 13|TABLE ACCESS BY USER ROWID|ON CPU|표본 25|12-17 16:51:56 ~ 12-17 17:27:38
+VQ|Q4|asfva42f8zjz4|계획 줄 591|INDEX FULL SCAN|db file sequential read|표본 20|12-17 16:58:06 ~ 12-17 16:58:25
+VQ|Q4|gqv3h2q0nqdh6|계획 줄 353|SORT GROUP BY PIVOT|ON CPU|표본 16|12-17 17:20:10 ~ 12-17 18:12:46
+VQ|Q4|3xm6y5ba74w73|계획 줄 545|TABLE ACCESS FULL|db file scattered read|표본 15|12-17 16:55:38 ~ 12-17 16:55:54
+VQ|Q4|ada184zucp060|계획 줄 16|TABLE ACCESS BY INDEX ROWID|db file sequential read|표본 14|12-17 16:57:50 ~ 12-17 16:58:04
+VQ|Q4|asfva42f8zjz4|계획 줄 672|SORT GROUP BY PIVOT|ON CPU|표본 14|12-17 16:58:29 ~ 12-17 17:26:55
+VQ|Q4|3xm6y5ba74w73|계획 줄 532|TABLE ACCESS BY INDEX ROWID BATCHED|db file sequential read|표본 13|12-17 16:54:47 ~ 12-17 16:55:31
+VQ|Q4|asfva42f8zjz4|계획 줄 674|HASH JOIN |ON CPU|표본 13|12-17 16:58:30 ~ 12-17 17:26:52
+VQ|Q4|3xm6y5ba74w73|계획 줄 8|TABLE ACCESS BY INDEX ROWID BATCHED|db file sequential read|표본 13|12-17 16:56:14 ~ 12-17 16:56:31
+VQ|Q4|asfva42f8zjz4|계획 줄 346|SORT GROUP BY PIVOT|ON CPU|표본 13|12-17 16:58:50 ~ 12-17 17:27:12
+VQ|Q4|94gup0s7wgpqu|계획 줄 354|HASH JOIN |ON CPU|표본 11|12-17 17:20:41 ~ 12-17 17:28:02
+VQ|Q4|3xm6y5ba74w73|계획 줄 706|TABLE ACCESS BY INDEX ROWID BATCHED|db file parallel read|표본 9|12-17 16:56:08 ~ 12-17 16:56:27
+VQ|Q4|306618b224drz|계획 줄 10|SORT ORDER BY|ON CPU|표본 9|12-17 17:02:46 ~ 12-17 17:27:52
+VQ|Q4|8xzr2c2jufqf6|계획 줄 3|SORT GROUP BY|ON CPU|표본 9|12-17 16:58:44 ~ 12-17 17:27:00
+VQ|Q4|3xm6y5ba74w73|계획 줄 672|SORT GROUP BY PIVOT|ON CPU|표본 8|12-17 16:56:05 ~ 12-17 17:26:33
+VQ|Q4|84bts8qp36pyy|계획 줄 1|DELETE |ON CPU|표본 7|12-17 17:21:57 ~ 12-17 18:12:41
+VQ|Q4|94gup0s7wgpqu|계획 줄 353|SORT GROUP BY PIVOT|ON CPU|표본 7|12-17 17:20:40 ~ 12-17 17:27:47
+VQ|Q4|306618b224drz|계획 줄 12|INDEX RANGE SCAN|ON CPU|표본 7|12-17 16:56:45 ~ 12-17 17:26:43
+VQ|Q4|8xzr2c2jufqf6|계획 줄 5|INDEX RANGE SCAN|ON CPU|표본 7|12-17 16:56:44 ~ 12-17 17:27:35
+VQ|Q5|조건|20261116~20271114|사업부 81|품목 |별칭 |From |To |계획 20261116 FN 차수 3|DAILY|Y
+VQ|Q5|1회차|프로시저 1.94초|결과 받기 4.18초|1697행|합계 6.12초
+VQ|Q5|2회차 실행 통계 수집|프로시저 4.83초|결과 받기 4.50초|1697행|합계 9.33초
+VQ|Q6|결과 문장|gqv3h2q0nqdh6 #8
+VQ|Q6|줄 0|위 |SELECT STATEMENT |-|시작 1|추정 |실제 1697|4.78초|버퍼 201312|디스크 0|메모리 0MB|임시 0MB|-
+VQ|Q6|줄 332|위 0|TEMP TABLE TRANSFORMATION |-|시작 1|추정 |실제 1697|4.78초|버퍼 201312|디스크 0|메모리 0MB|임시 0MB|-
+VQ|Q6|줄 338|위 332|SORT ORDER BY|-|시작 1|추정 1|실제 1697|4.48초|버퍼 187642|디스크 0|메모리 3.1MB|임시 0MB|OPTIMAL
+VQ|Q6|줄 339|위 338|NESTED LOOPS OUTER|-|시작 1|추정 1|실제 1697|4.41초|버퍼 166534|디스크 0|메모리 0MB|임시 0MB|-
+VQ|Q6|줄 340|위 339|HASH JOIN OUTER|-|시작 1|추정 1|실제 1697|4.41초|버퍼 164534|디스크 0|메모리 4.3MB|임시 0MB|OPTIMAL
+VQ|Q6|줄 341|위 340|HASH JOIN OUTER|-|시작 1|추정 1|실제 1697|4.19초|버퍼 159925|디스크 0|메모리 4MB|임시 0MB|OPTIMAL
+VQ|Q6|줄 342|위 341|JOIN FILTER CREATE|:BF0000|시작 1|추정 1|실제 1697|3.5초|버퍼 53818|디스크 0|메모리 0MB|임시 0MB|-
+VQ|Q6|줄 343|위 342|HASH JOIN OUTER|-|시작 1|추정 1|실제 1697|3.5초|버퍼 53818|디스크 0|메모리 4MB|임시 0MB|OPTIMAL
+VQ|Q6|줄 344|위 343|JOIN FILTER CREATE|:BF0001|시작 1|추정 1|실제 1697|3.45초|버퍼 49209|디스크 0|메모리 0MB|임시 0MB|-
+VQ|Q6|줄 345|위 344|NESTED LOOPS OUTER|-|시작 1|추정 1|실제 1697|3.45초|버퍼 49209|디스크 0|메모리 0MB|임시 0MB|-
+VQ|Q6|줄 346|위 345|NESTED LOOPS OUTER|-|시작 1|추정 1|실제 1697|3.45초|버퍼 46975|디스크 0|메모리 0MB|임시 0MB|-
+VQ|Q6|줄 347|위 346|HASH JOIN OUTER|-|시작 1|추정 1|실제 1697|3.45초|버퍼 41057|디스크 0|메모리 3.5MB|임시 0MB|OPTIMAL
+VQ|Q6|줄 348|위 347|NESTED LOOPS OUTER|-|시작 1|추정 1|실제 1697|3.43초|버퍼 41054|디스크 0|메모리 0MB|임시 0MB|-
+VQ|Q6|줄 349|위 348|STATISTICS COLLECTOR |-|시작 1|추정 |실제 1697|3.43초|버퍼 41054|디스크 0|메모리 0MB|임시 0MB|-
+VQ|Q6|줄 350|위 349|HASH JOIN |-|시작 1|추정 1|실제 1697|3.43초|버퍼 41054|디스크 0|메모리 3.3MB|임시 0MB|OPTIMAL
+VQ|Q6|줄 351|위 350|VIEW |-|시작 1|추정 1|실제 1697|3.42초|버퍼 41054|디스크 0|메모리 0MB|임시 0MB|-
+VQ|Q6|줄 352|위 351|TRANSPOSE |-|시작 1|추정 |실제 1697|3.42초|버퍼 41054|디스크 0|메모리 0MB|임시 0MB|-
+VQ|Q6|줄 353|위 352|SORT GROUP BY PIVOT|-|시작 1|추정 1|실제 743286|3.35초|버퍼 41054|디스크 0|메모리 45.9MB|임시 0MB|OPTIMAL
+VQ|Q6|줄 354|위 353|HASH JOIN |-|시작 1|추정 1|실제 743286|2.14초|버퍼 41054|디스크 0|메모리 2.8MB|임시 0MB|OPTIMAL
+VQ|Q6|줄 357|위 354|VIEW |-|시작 1|추정 4226136|실제 743286|1.34초|버퍼 41054|디스크 0|메모리 0MB|임시 0MB|-
+VQ|Q6|줄 358|위 357|UNION-ALL |-|시작 1|추정 4226136|실제 743286|1.26초|버퍼 41054|디스크 0|메모리 0MB|임시 0MB|-
+VQ|Q6|줄 392|위 341|VIEW |SCM_MST_FINAL_ITEM_V|시작 1|추정 43121|실제 273|.67초|버퍼 106107|디스크 0|메모리 0MB|임시 0MB|-
+VQ|Q6|줄 393|위 392|HASH UNIQUE|-|시작 1|추정 43121|실제 273|.67초|버퍼 106107|디스크 0|메모리 6.2MB|임시 0MB|OPTIMAL
+VQ|Q6|줄 394|위 393|JOIN FILTER USE|:BF0000|시작 1|추정 43121|실제 278|.67초|버퍼 106107|디스크 0|메모리 0MB|임시 0MB|-
+VQ|Q6|줄 395|위 394|UNION-ALL |-|시작 1|추정 43121|실제 26831|.67초|버퍼 106107|디스크 0|메모리 0MB|임시 0MB|-
+VQ|Q7|추정 차이|줄 0|SELECT STATEMENT |-|시작 1|추정 |실제 1697
+VQ|Q7|추정 차이|줄 26|INDEX RANGE SCAN|IX_SCM_ITEM_M_FBI01|시작 171|추정 1|실제 13565
+VQ|Q7|추정 차이|줄 35|INDEX RANGE SCAN|IX_SCM_ITEM_M_FBI01|시작 171|추정 1|실제 13565
+VQ|Q7|추정 차이|줄 196|INDEX RANGE SCAN|IX_SCM_ITEM_M_FBI01|시작 171|추정 1|실제 2264
+VQ|Q7|추정 차이|줄 202|INDEX RANGE SCAN|IX_SCM_ITEM_M_FBI01|시작 171|추정 1|실제 2264
+VQ|Q7|추정 차이|줄 208|INDEX RANGE SCAN|IX_SCM_ITEM_M_FBI01|시작 171|추정 1|실제 2264
+VQ|Q7|추정 차이|줄 332|TEMP TABLE TRANSFORMATION |-|시작 1|추정 |실제 1697
+VQ|Q7|추정 차이|줄 338|SORT ORDER BY|-|시작 1|추정 1|실제 1697
+VQ|Q7|추정 차이|줄 339|NESTED LOOPS OUTER|-|시작 1|추정 1|실제 1697
+VQ|Q7|추정 차이|줄 340|HASH JOIN OUTER|-|시작 1|추정 1|실제 1697
+VQ|Q7|추정 차이|줄 341|HASH JOIN OUTER|-|시작 1|추정 1|실제 1697
+VQ|Q7|추정 차이|줄 342|JOIN FILTER CREATE|:BF0000|시작 1|추정 1|실제 1697
+VQ|Q7|추정 차이|줄 343|HASH JOIN OUTER|-|시작 1|추정 1|실제 1697
+VQ|Q7|추정 차이|줄 344|JOIN FILTER CREATE|:BF0001|시작 1|추정 1|실제 1697
+VQ|Q7|추정 차이|줄 345|NESTED LOOPS OUTER|-|시작 1|추정 1|실제 1697
+VQ|Q7|추정 차이|줄 346|NESTED LOOPS OUTER|-|시작 1|추정 1|실제 1697
+VQ|Q7|추정 차이|줄 347|HASH JOIN OUTER|-|시작 1|추정 1|실제 1697
+VQ|Q7|추정 차이|줄 348|NESTED LOOPS OUTER|-|시작 1|추정 1|실제 1697
+VQ|Q7|추정 차이|줄 349|STATISTICS COLLECTOR |-|시작 1|추정 |실제 1697
+VQ|Q7|추정 차이|줄 350|HASH JOIN |-|시작 1|추정 1|실제 1697
+VQ|Q7|추정 차이|줄 351|VIEW |-|시작 1|추정 1|실제 1697
+VQ|Q7|추정 차이|줄 352|TRANSPOSE |-|시작 1|추정 |실제 1697
+VQ|Q7|추정 차이|줄 353|SORT GROUP BY PIVOT|-|시작 1|추정 1|실제 743286
+VQ|Q7|추정 차이|줄 354|HASH JOIN |-|시작 1|추정 1|실제 743286
+VQ|Q7|추정 차이|줄 361|FILTER |-|시작 1|추정 |실제 438635
+VQ|Q7|추정 차이|줄 371|FILTER |-|시작 1|추정 |실제 410267
+VQ|Q7|추정 차이|줄 399|FILTER |-|시작 1|추정 |실제 12555
+VQ|Q7|추정 차이|줄 400|HASH JOIN OUTER|-|시작 1|추정 277|실제 12555
+VQ|Q7|추정 차이|줄 401|NESTED LOOPS |-|시작 1|추정 278|실제 12555
+VQ|Q7|추정 차이|줄 404|TABLE ACCESS BY INDEX ROWID BATCHED|SCM_ITEM_M|시작 1|추정 278|실제 12555
+VQ|Q7|추정 차이|줄 407|FILTER |-|시작 1|추정 |실제 4683
+VQ|Q7|추정 차이|줄 415|INLIST ITERATOR |-|시작 1|추정 |실제 4683
+VQ|Q7|추정 차이|줄 556|FILTER |-|시작 1|추정 |실제 17076
+VQ|Q7|추정 차이|줄 581|FILTER |-|시작 1|추정 |실제 20135
+VQ|Q7|추정 차이|줄 587|HASH JOIN RIGHT OUTER|-|시작 1|추정 697|실제 10324
+VQ|Q7|추정 차이|줄 591|INLIST ITERATOR |-|시작 1|추정 |실제 10324
+VQ|Q7|추정 차이|줄 599|FILTER |-|시작 1|추정 |실제 2102
+VQ|Q7|추정 차이|줄 629|INLIST ITERATOR |-|시작 1|추정 |실제 1706
+VQ|Q8|GT_SCP0031_FNL|617708행|사내 81 617708행, 82 1694124행
+VQ|Q8|GT_SCP0031_FNL 통계|행 |블록 ||오래됨
+VQ|Q8|SCM_MST_SITE_ITEM 통계|행 146448|블록 4694|2026-12-02|오래됨 NO
+VQ|Q8|SCM_SYS_CALENDAR_M 통계|행 15340|블록 392|2026-11-25|오래됨 NO
+VQ|Q8|SCP_ANL_PSI_GLOBAL 통계|행 660844938|블록 16973056|2026-12-07|오래됨 NO
+VQ|END|2026-12-17 18:13:27

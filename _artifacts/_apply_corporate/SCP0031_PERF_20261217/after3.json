@@ -1,0 +1,270 @@
+[
+ {
+  "args": [
+   "20261116",
+   "20271114",
+   "81",
+   "",
+   "",
+   "",
+   "",
+   "20261116",
+   "FN",
+   "3",
+   "SCP0031",
+   "Global PSI",
+   "minyonglee1",
+   "DAILY",
+   "Y",
+   "F"
+  ],
+  "rows": 1697,
+  "hash": "5483e8cbd5c5f6704fd94e0a7b8e2781",
+  "shash": "a03b1cc61a51e227df772063ed1dcce3",
+  "res": [
+   [
+    "0",
+    "SUCCESS",
+    "0"
+   ]
+  ],
+  "proc": 1.78,
+  "fetch": 4.18,
+  "sql": [
+   {
+    "sec": 4.24,
+    "execs": 1,
+    "gets": 199948,
+    "sql_id": "gqv3h2q0nqdh6",
+    "phv": 1456606088,
+    "where": "PKG_SCP0031:1805 WITH XGID AS ( SELECT ROW_NUMBER() OVER (ORDER BY SA.DIVISION_ID                "
+   },
+   {
+    "sec": 1.76,
+    "execs": 1,
+    "gets": 163594,
+    "sql_id": "cycy622zjhv7u",
+    "phv": 0,
+    "where": "-:0 begin PKG_SCP0031.P_SCP0031_GET_GLOBAL_PSI(:1,:2,:3,:4,:5,:6,:7,:8,:9,:10,:11,:1"
+   },
+   {
+    "sec": 1.33,
+    "execs": 1,
+    "gets": 108580,
+    "sql_id": "306618b224drz",
+    "phv": 1118090906,
+    "where": "PKG_SCP0031:394 INSERT INTO GT_SCP0031_FNL ( DIVISION_ID , OPERATION_GROUP , CELL_ITEM_ID , ITEM"
+   },
+   {
+    "sec": 0.12,
+    "execs": 1,
+    "gets": 27015,
+    "sql_id": "2s2unkb9kzz79",
+    "phv": 3035047121,
+    "where": "PKG_SCP0031:1133 INSERT INTO GT_SCP0031_FNL ( DIVISION_ID , OPERATION_GROUP , CELL_ITEM_ID , ITEM"
+   }
+  ],
+  "runs": [
+   [
+    1.69,
+    4.02
+   ],
+   [
+    1.78,
+    4.18
+   ]
+  ]
+ },
+ {
+  "args": [
+   "20261116",
+   "20271114",
+   "82",
+   "",
+   "",
+   "",
+   "",
+   "20261116",
+   "FN",
+   "1",
+   "SCP0031",
+   "Global PSI",
+   "gsong",
+   "DAILY",
+   "Y",
+   "F"
+  ],
+  "rows": 4618,
+  "hash": "d5d6a440b26270740aaddbf8a419c9bc",
+  "shash": "89a21003818061802bd09a16eb30dd41",
+  "res": [
+   [
+    "0",
+    "SUCCESS",
+    "0"
+   ]
+  ],
+  "proc": 4.64,
+  "fetch": 8.37,
+  "sql": [
+   {
+    "sec": 8.47,
+    "execs": 1,
+    "gets": 500673,
+    "sql_id": "94gup0s7wgpqu",
+    "phv": 4031602449,
+    "where": "PKG_SCP0031:1805 WITH XGID AS ( SELECT ROW_NUMBER() OVER (ORDER BY SA.DIVISION_ID                "
+   },
+   {
+    "sec": 4.63,
+    "execs": 1,
+    "gets": 637632,
+    "sql_id": "cycy622zjhv7u",
+    "phv": 0,
+    "where": "-:0 begin PKG_SCP0031.P_SCP0031_GET_GLOBAL_PSI(:1,:2,:3,:4,:5,:6,:7,:8,:9,:10,:11,:1"
+   },
+   {
+    "sec": 3.14,
+    "execs": 1,
+    "gets": 294269,
+    "sql_id": "306618b224drz",
+    "phv": 1118090906,
+    "where": "PKG_SCP0031:394 INSERT INTO GT_SCP0031_FNL ( DIVISION_ID , OPERATION_GROUP , CELL_ITEM_ID , ITEM"
+   },
+   {
+    "sec": 0.29,
+    "execs": 1,
+    "gets": 165765,
+    "sql_id": "ada184zucp060",
+    "phv": 2169447840,
+    "where": "PKG_SCP0031:486 INSERT INTO GT_SCP0031_LOADBASE ( DIVISION_ID , OPERATION_GROUP , FROM_SITE , AT"
+   },
+   {
+    "sec": 0.25,
+    "execs": 1,
+    "gets": 47994,
+    "sql_id": "1jwa95phvrdas",
+    "phv": 585995686,
+    "where": "PKG_SCP0031:602 INSERT INTO GT_SCP0031_LOAD ( DIVISION_ID , OPERATION_GROUP , CELL_ITEM_ID , ITE"
+   },
+   {
+    "sec": 0.13,
+    "execs": 1,
+    "gets": 36853,
+    "sql_id": "2s2unkb9kzz79",
+    "phv": 3035047121,
+    "where": "PKG_SCP0031:1133 INSERT INTO GT_SCP0031_FNL ( DIVISION_ID , OPERATION_GROUP , CELL_ITEM_ID , ITEM"
+   },
+   {
+    "sec": 0.05,
+    "execs": 1,
+    "gets": 36846,
+    "sql_id": "84bts8qp36pyy",
+    "phv": 2792184695,
+    "where": "PKG_SCP0031:144 DELETE GT_SCP0031_FNL"
+   }
+  ],
+  "runs": [
+   [
+    4.79,
+    8.43
+   ],
+   [
+    4.64,
+    8.37
+   ]
+  ]
+ },
+ {
+  "args": [
+   "20261116",
+   "20271114",
+   "81",
+   "AMCOME782-A1-0K0",
+   "",
+   "",
+   "",
+   "20261116",
+   "FN",
+   "3",
+   "SCP0031",
+   "Global PSI",
+   "minyonglee1",
+   "DAILY",
+   "Y",
+   "F"
+  ],
+  "rows": 11,
+  "hash": "529688d78ca4b9ebd36d56e86145ca55",
+  "shash": "cc7e2eba467fc6af702b9a650ecf0587",
+  "res": [
+   [
+    "0",
+    "SUCCESS",
+    "0"
+   ]
+  ],
+  "proc": 0.54,
+  "fetch": 1.0,
+  "sql": [
+   {
+    "sec": 1.04,
+    "execs": 1,
+    "gets": 263039,
+    "sql_id": "gqv3h2q0nqdh6",
+    "phv": 1456606088,
+    "where": "PKG_SCP0031:1805 WITH XGID AS ( SELECT ROW_NUMBER() OVER (ORDER BY SA.DIVISION_ID                "
+   },
+   {
+    "sec": 0.53,
+    "execs": 1,
+    "gets": 163882,
+    "sql_id": "cycy622zjhv7u",
+    "phv": 0,
+    "where": "-:0 begin PKG_SCP0031.P_SCP0031_GET_GLOBAL_PSI(:1,:2,:3,:4,:5,:6,:7,:8,:9,:10,:11,:1"
+   },
+   {
+    "sec": 0.17,
+    "execs": 1,
+    "gets": 12869,
+    "sql_id": "8xzr2c2jufqf6",
+    "phv": 1590143078,
+    "where": "PKG_SCP0031:229 INSERT INTO GT_SCP0031_RANK ( CELL_ITEM_ID , ITEM_ID , RANK_NO) SELECT CELL_ITEM"
+   },
+   {
+    "sec": 0.16,
+    "execs": 1,
+    "gets": 30574,
+    "sql_id": "27yzvznmhz15x",
+    "phv": 4162114416,
+    "where": "PKG_SCP0031:318 INSERT INTO GT_SCP0031_FNL ( DIVISION_ID , OPERATION_GROUP , CELL_ITEM_ID , ITEM"
+   },
+   {
+    "sec": 0.05,
+    "execs": 1,
+    "gets": 36853,
+    "sql_id": "2s2unkb9kzz79",
+    "phv": 3035047121,
+    "where": "PKG_SCP0031:1133 INSERT INTO GT_SCP0031_FNL ( DIVISION_ID , OPERATION_GROUP , CELL_ITEM_ID , ITEM"
+   },
+   {
+    "sec": 0.05,
+    "execs": 1,
+    "gets": 36846,
+    "sql_id": "84bts8qp36pyy",
+    "phv": 2792184695,
+    "where": "PKG_SCP0031:144 DELETE GT_SCP0031_FNL"
+   }
+  ],
+  "runs": [
+   [
+    0.54,
+    1.02
+   ],
+   [
+    0.54,
+    1.0
+   ]
+  ]
+ }
+]

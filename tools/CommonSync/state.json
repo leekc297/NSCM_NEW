@@ -1,8 +1,8 @@
 {
- "baseline": "b5de098a88361be73e2e639e103f8c8aa780165b",
- "baselineInfo": "b5de098a8 2026-12-15 11:23 eunjoo_hwang fix(SCP0009): RTF Execution 을 New 버튼과 동일한 실행 조건으로 게이트",
- "applied": "2026-12-15T13:32:38",
- "report": "_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261215\\README.md",
+ "baseline": "b1a38e51d059cc75ba7e25c6ccc1471b5e806127",
+ "baselineInfo": "b1a38e51d 2026-12-17 18:03 eunjoo_hwang fix: 최일성 수정 동기화",
+ "applied": "2026-12-18T10:06:05",
+ "report": "_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261218\\README.md",
  "baselineBeApplied": "2026-11-12T10:30:49",
  "reportBe": "_artifacts\\_backup\\NSCMBE_PRE_COMMON_20261112\\README.md",
  "baselineBe": "3e1e0a081018e7121c5e7c323c3785532097f201",
@@ -152,6 +152,12 @@
    "from": "390b405f4d842c86097a8b21806cfd9415ace9f8",
    "applied": "2026-12-15T13:32:38",
    "report": "_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261215\\README.md"
+  },
+  {
+   "baseline": "b1a38e51d059cc75ba7e25c6ccc1471b5e806127",
+   "from": "b5de098a88361be73e2e639e103f8c8aa780165b",
+   "applied": "2026-12-18T10:06:05",
+   "report": "_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261218\\README.md"
   }
  ]
 }

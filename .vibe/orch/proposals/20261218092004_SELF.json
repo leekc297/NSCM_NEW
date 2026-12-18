@@ -1,0 +1,31 @@
+{
+  "id": "20261218092004_SELF",
+  "at": "2026-12-18T09:20:04+09:00",
+  "ms": 1797553204252,
+  "source": "self",
+  "status": "pending",
+  "sig": "move_list.csv 의 base tpl n건 비고 split_list 행 없음 을 split_list 순번 n n 기준으로 고치기",
+  "title": "move_list.csv 의 BASE-TPL 3건 비고 'split_list 행 없음'을 split_list 순번 770~772 기준으로 고치기",
+  "evidence": "move_list.csv 4517, 4518, 16489줄 비고 'NSCM 값 분리 뒤 이동(split_list 행 없음)'. 20261216085928_SELF 반영 뒤 split_list.csv 순번 770, 771, 772 에 같은 경로 행이 있음",
+  "targets": [
+    "Doc/vm_multi_project/p9/move_list.csv"
+  ],
+  "before_after": "비고 'split_list 행 없음' 3건 → 'split_list 순번 770'(771, 772) 3건",
+  "verify": "python -I 로 move_list.csv 에서 비고에 'split_list 행 없음'이 있는 행 중 3개 경로 수 집계. 지금 3, 기대 0",
+  "rollback": "비고 3건을 원래 문구로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216085928_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797554674770,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

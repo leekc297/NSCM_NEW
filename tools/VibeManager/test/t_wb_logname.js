@@ -30,5 +30,9 @@ let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x 
   await Promise.all([1, 2].map(() => wb1.spawnStream(p, 'node', [echoJs], {}, 'task', 'same')));
   chk('같은 창 같은 라벨 2건도 이름 다름', two.length === 2 && two[0] !== two[1], two.join(' | '));
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
+  // 개선안 20261216004025_INC: Claude 실행 로그 prompt 칸 앞에 실제로 보낸 머리글 길이와 sha8 한 줄
+  const wbSrc = fs.readFileSync(path.join(__dirname, '..', 'workbench.js'), 'utf8');
+  chk('Claude 로그 머리글 줄', /logWs\.write\(`\$\{logCmd\}# 머리글 \$\{sendHead\.length\}자 sha8 \$\{sha8\}\\n--- prompt ---\\n\$\{full\.slice\(0, 2000\)\}/.test(wbSrc));
+  chk('보낸 글 = 머리글 + 본문', /writeUser\(slashCmd \? String\(prompt\)\.trim\(\) : sendHead \+ full\)/.test(wbSrc));
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('ERROR', e && e.stack || e); process.exit(1); });

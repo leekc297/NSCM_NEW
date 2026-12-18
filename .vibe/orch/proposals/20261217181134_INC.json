@@ -1,0 +1,160 @@
+{
+  "id": "20261217181134_INC",
+  "at": "2026-12-17T18:11:34+09:00",
+  "ms": 1797498694171,
+  "source": "incident",
+  "status": "applied",
+  "sig": "temp 에 시험이 만든 vm_run_all_ms_ .json n n개가 남음",
+  "title": "%TEMP% 에 시험이 만든 vm_run_all_ms_*.json 42,374개가 남음",
+  "evidence": "os.tmpdir() 의 vm_run_all_ms_* 42,374개, 대부분 t_a.js, t_all.js 같은 시험 표본 1~4행(2026-12-02~12-17). run_all.js:30 MSFILE 이 시험 폴더마다 새 이름을 만들고 시험이 지우지 않음",
+  "targets": [
+    "tools/VibeManager/test/run_all.js"
+  ],
+  "before_after": "전: run_all.js 를 임시 폴더로 부르는 시험마다 %TEMP% 에 파일 1개가 쌓임. 후: VM_TEST_MS_DIR 이 %TEMP% 아래이면 MSFILE 을 쓰지 않거나 끝날 때 지움. 기존 파일 정리는 7일 지난 것만 delete_log.jsonl 에 남기고 지움",
+  "verify": "node tools/VibeManager/test/run_all.js tools/VibeManager 전후 vm_run_all_ms_* 개수 비교. 지금 값 42,374개. 기대값: 시험 1회 뒤 늘어난 개수 0",
+  "rollback": "run_all.js 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "임시 파일 정리 누락 1곳",
+  "incident": "20261217_105705_R12_ALL_2",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T08:27:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:29:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 353/353개 파일 통과(PASS 10989, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:26:22), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0828"
+    },
+    {
+      "at": "2026-12-18T08:29:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T08:34:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 파일 없음 · 8.4초(검사별 ms 구문 8362, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18T08:34:04+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js tools/VibeManager 전후 vm_run_all_ms_* 개수 비교. (묶음 지시로 run_all.js 전체 실행 금지(마지막 안 뒤 VMO 게이트가 1회 실행). 대신 같은 조건)"
+    },
+    {
+      "at": "2026-12-18T08:34:04+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건. 2026-12-18 08:2x~08:32 node --check run_all.js SYNTAX_OK. 임시 폴더 run_all 1회: 반영 전 'before 44275 after 44276 diff 1' → 반영 뒤 'before 44276 after 44276 diff 0'. 개별 시험: t_vm_freeze pass=19 fail=0 ALL PASS, t_run_all_par pass=23 fail=0 ALL PASS, t_run_all_fastenv pass=5 fail=0, t_run_all_changed pass=7 fa · 변경 14개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_ENGINE_MASTER.md, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T08-29-58_20261217181134INC_claude_orch.log",
+      "sec": 199,
+      "costUsd": 1.1654638000000002,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/Harness/rules/toolhealth_t6_ok.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/toolhealth_scan.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-skills.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/selfcheck-s1.js",
+        "tools/VibeManager/test/run_all.js",
+        "tools/VibeManager/test/t_orch_skills.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/webview-kit.js",
+        "tools/VibeManager/test/t_sugg_owner.js"
+      ]
+    },
+    {
+      "at": "2026-12-18T08:39:45+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "doneProbe": [
+    {
+      "file": "tools/VibeManager/test/run_all.js",
+      "has": "MSFILE_TMP_SKIP"
+    }
+  ],
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "run_all.js",
+        "fn": "MSFILE"
+      }
+    ],
+    "events": []
+  },
+  "kind": "detector",
+  "changeKind": "defect",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797550071468,
+  "autoFp": "6138f59f29",
+  "testsChecked": true,
+  "applyStartMs": 1797550198895,
+  "aiEndMs": 1797550397565,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js tools/VibeManager 전후 vm_run_all_ms_* 개수 비교.",
+      "why": "묶음 지시로 run_all.js 전체 실행 금지(마지막 안 뒤 VMO 게이트가 1회 실행). 대신 같은 조건(임시 폴더 VM 표본 test/t_a.js)으로 run_all 1회 전후 개수: 반영 전 44,275→44,276(+1), 반영 뒤 44,276→44,276(+0)",
+      "status": "open",
+      "at": "2026-12-18T08:33:55+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-18T08:33:55+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 파일 없음 · 8.4초(검사별 ms 구문 8362, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0828",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797550443965,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "묶음 지시로 run_all.js 전체 실행 금지(마지막 안 뒤 VMO 게이트가 1회 실행). 대신 같은 조건(임시 폴더 VM 표본 test/t_a.js)으로 run_all 1회 전후 개수: 반영 전 44,275→44,276(+1), 반영 뒤 44,276→44,276(+0)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 측정 44,275개(개선안 작성 때 42,374개에서 늘어남). 반영 뒤 7일 지난 25,403개 정리로 18,873개(남은 것 7일 지난 파일 0개)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "임시 폴더 run_all 1회 뒤 늘어난 개수: 반영 전 +1 → 반영 뒤 0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/run_all.js"
+    ],
+    "verify_result": "2026-12-18 08:2x~08:32 node --check run_all.js SYNTAX_OK. 임시 폴더 run_all 1회: 반영 전 'before 44275 after 44276 diff 1' → 반영 뒤 'before 44276 after 44276 diff 0'. 개별 시험: t_vm_freeze pass=19 fail=0 ALL PASS, t_run_all_par pass=23 fail=0 ALL PASS, t_run_all_fastenv pass=5 fail=0, t_run_all_changed pass=7 fail=0, t_run_all_errtail pass=6 fail=0. 정리: delete_log.jsonl 마지막 행 id 20261217181134_INC '%TEMP% 시험 소요 기록 vm_run_all_ms_*.json 25403개 삭제(720644바이트)' listed 25403, 이후 total 18873 old7d 0. 다시 실행(--only t_run_all_fastenv) ok true, msClean 없음(하루 1번 제한)",
+    "obsolete": null,
+    "note": "VM_TEST_MS_DIR 을 준 실행은 종전대로 기록함(t_vm_freeze.js:65 가 임시 폴더 이름을 주고 파일 생성을 기대함). 정리는 저장소 VM 폴더 실행에서만, 하루 1번(%TEMP%/vm_run_all_clean.stamp), .vibe/orch/selfcheck 폴더가 있을 때만 함. 전체 시험은 묶음 지시대로 VMO 게이트 몫. followups: []"
+  },
+  "snap": "prop_20261217181134_INC",
+  "earlyClosed": "2026-12-18T08:34:04+09:00"
+}

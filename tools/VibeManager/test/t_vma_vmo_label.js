@@ -62,5 +62,12 @@ chk('⑤ sgEvt = 보낸 글과 비슷하면 빈 추천, 기본 추천은 SG.rec 
   const sameAsNp = !!run && np.ECHO_MIN === 0.6 && pairs.every(([x, y]) => run.sgSim(x, y) === np.similar(x, y));
   chk('⑤ 같은 글, 기호만 다른 글 = 숨김 · 다른 글, 끝 5개 밖 글 = 보임', src && same === true && near === true && other === false && old === false, JSON.stringify([same, near, other, old]));
   chk('⑤ 비교 값 = next-prompt.js similar, 기준 0.6 과 같음', sameAsNp, JSON.stringify(pairs.map(([x, y]) => run && run.sgSim(x, y)))); }
+// ⑥ R567 VMO 대화 사용자 프롬프트 = 3줄 상자 + 넘칠 때만 Show more, Show less · add() 따라가기, 5000개 상한 유지
+{ const os6 = fs.readFileSync(path.join(dir, 'orchestra.js'), 'utf8');
+  const fn = (os6.match(/function agUser\(id, t, text\)\{[\s\S]*?setTimeout\(ck,300\); \}\); \}/) || [''])[0];
+  chk('⑥ user 종류 = agUser 로 붙임(전체 글 add 아님)', /m\.kind==='user'\) agUser\('agB',t,m\.text\)/.test(os6) && !/m\.kind==='user'\) add\('agB'/.test(os6));
+  chk('⑥ 3줄 높이 제한 CSS, 펼침 CSS', /\.log \.agu \.ccut\{display:block;max-height:calc\(1\.45em \* 3\);overflow:hidden\}/.test(os6) && /\.log \.agu\.open \.ccut\{max-height:none/.test(os6));
+  chk('⑥ 넘칠 때만 단추, Show more ↔ Show less', !!fn && /u\.scrollHeight<=u\.clientHeight\+2\)return/.test(fn) && /'Show less':'Show more'/.test(fn) && /x\.textContent='Show more'/.test(fn));
+  chk('⑥ 맨 아래 따라가기, 5000개 상한 유지', !!fn && /stick=s\.scrollHeight-s\.scrollTop-s\.clientHeight<60/.test(fn) && /childNodes\.length>5000/.test(fn) && /if\(stick\)s\.scrollTop=s\.scrollHeight/.test(fn)); }
 fs.rmSync(root, { recursive: true, force: true });
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

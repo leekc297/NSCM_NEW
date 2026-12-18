@@ -1,45 +1,15 @@
 {
- "at": "2026-12-16 06:46:03",
+ "at": "2026-12-18 04:03:04",
  "days": 3,
  "totals": {
-  "S1": 49
+  "S1": 43
  },
  "prio": {
-  "1": 2,
-  "2": 1,
-  "3": 46
+  "1": 0,
+  "2": 0,
+  "3": 43
  },
  "clusters": [
-  {
-   "key": "S1|tools/Harness/verify/impl_engine.py",
-   "kind": "S1",
-   "prio": 1,
-   "count": 1,
-   "refs": [
-    "tools/Harness/verify/impl_engine.py"
-   ],
-   "what": "자가 시험 없는 검증 도구 impl_engine.py 192줄 · 우선순위 1(HEAD 뒤 내용 변경)"
-  },
-  {
-   "key": "S1|tools/Harness/verify/repair_plan.py",
-   "kind": "S1",
-   "prio": 1,
-   "count": 1,
-   "refs": [
-    "tools/Harness/verify/repair_plan.py"
-   ],
-   "what": "자가 시험 없는 검증 도구 repair_plan.py 71줄 · 우선순위 1(HEAD 뒤 내용 변경)"
-  },
-  {
-   "key": "S1|tools/Harness/verify/verify_if_stale.py",
-   "kind": "S1",
-   "prio": 2,
-   "count": 1,
-   "refs": [
-    "tools/Harness/verify/verify_if_stale.py"
-   ],
-   "what": "자가 시험 없는 검증 도구 verify_if_stale.py 180줄 · 우선순위 2(최근 커밋 내용 변경)"
-  },
   {
    "key": "S1|tools/Harness/verify/asis_layout.py",
    "kind": "S1",
@@ -59,36 +29,6 @@
     "tools/Harness/verify/asis_live.py"
    ],
    "what": "자가 시험 없는 검증 도구 asis_live.py 158줄 · 우선순위 3(나머지)"
-  },
-  {
-   "key": "S1|tools/Harness/verify/asis_live_ingest.py",
-   "kind": "S1",
-   "prio": 3,
-   "count": 1,
-   "refs": [
-    "tools/Harness/verify/asis_live_ingest.py"
-   ],
-   "what": "자가 시험 없는 검증 도구 asis_live_ingest.py 214줄 · 우선순위 3(나머지)"
-  },
-  {
-   "key": "S1|tools/Harness/verify/checker_regress.py",
-   "kind": "S1",
-   "prio": 3,
-   "count": 1,
-   "refs": [
-    "tools/Harness/verify/checker_regress.py"
-   ],
-   "what": "자가 시험 없는 검증 도구 checker_regress.py 133줄 · 우선순위 3(나머지)"
-  },
-  {
-   "key": "S1|tools/Harness/verify/checklist_selftest.py",
-   "kind": "S1",
-   "prio": 3,
-   "count": 1,
-   "refs": [
-    "tools/Harness/verify/checklist_selftest.py"
-   ],
-   "what": "자가 시험 없는 검증 도구 checklist_selftest.py 130줄 · 우선순위 3(나머지)"
   },
   {
    "key": "S1|tools/Harness/verify/cleanup_marker.py",
@@ -501,7 +441,7 @@
    "what": "자가 시험 없는 검증 도구 xlsx_probe.py 104줄 · 우선순위 3(나머지)"
   }
  ],
- "cluster_count": 49,
+ "cluster_count": 43,
  "ignored": {
   "tools/Harness/verify/_tmp_new_sort.py": "facts_sortrules.py 옛 임시 사본(진입점 없음 · 원본에 --selftest 있음) (tools/Harness/verify/_tmp_new_sort.py:4)",
   "tools/Harness/verify/facts_auth_db.py": "판정 5종 모두 사내 DB 접속(measure·column·groups·literal·reqgroup) (tools/Harness/verify/facts_auth_db.py:60)",
@@ -510,5 +450,5 @@
  "ignore_bad": [],
  "errors": [],
  "tool": "tools/Harness/verify/selftest_scan.py",
- "fingerprint": "af04441d8d3a66cb8f3adde68e5291595c858d38"
+ "fingerprint": "36833d379e4e825c509d56ff5ce27c1e32e7d41b"
 }

@@ -1,0 +1,177 @@
+{
+  "id": "20261217230701_SELF",
+  "at": "2026-12-17T23:07:01+09:00",
+  "ms": 1797516421554,
+  "source": "self",
+  "status": "applied",
+  "sig": "extension.js 트리 항목 화면 결과 읽기 검증 폴더 고정",
+  "title": "extension.js 트리 항목, 화면 결과 읽기 검증 폴더 고정",
+  "evidence": "extension.js:511(2곳),521(2곳),588,612,629 path.join(…,'Doc','verify',…)",
+  "targets": [
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_claude_login.js",
+    "tools/VibeManager/test/t_copilot_bridge.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_orch_decide.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve_prior.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_paths_memo.js",
+    "tools/VibeManager/test/t_quick_common.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_vm_settings.js",
+    "tools/VibeManager/test/t_vm_settings_conn.js",
+    "tools/VibeManager/test/t_vm_settings_env.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_vmo_tabs.js",
+    "tools/VibeManager/test/t_wb_free.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_vma_resume.js",
+    "tools/VibeManager/test/t_wb_vmu_twin.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "전: root+'Doc/verify'. 후: paths().verifyDir. pathsLegacy(105줄) NSCM 기본값은 유지",
+  "verify": "Grep \"'Doc', 'verify'\" extension.js: 반영 전 7 → 반영 뒤 0",
+  "rollback": ".bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T00:30:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T00:30:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 347/348개 파일 통과(PASS 10852, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 00:29:56), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261218_self0030"
+    },
+    {
+      "at": "2026-12-18T00:31:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T00:32:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 27개 파일 통과, 시험 26개 통과(12.9초), 문장 규칙 위반 0 · 13.7초(검사별 ms 구문 792, 시험 12880, 문장 규칙 164, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-18T00:32:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-18 00:3x. ① 'Doc', 'verify' 건수 7 → 0. ② node --check tools/VibeManager/extension.js 출력 CHECK_OK. ③ node tools/VibeManager/test/run_all.js tools/VibeManager --only (지정 26개) 출력 'ALL OK  파일 26/26  PASS 971  FAIL 0  재실행 0', 로그 .vibe/orch/t26_20261217230701.txt. ④ python tools/Docs/doc_style.py t · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/extension.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-18T00-31-04_20261217230701SELF_claude_orch.log",
+      "sec": 83,
+      "costUsd": 0.7563586,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "tools/VibeManager/extension.js"
+      ]
+    },
+    {
+      "at": "2026-12-18T00:37:33+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 116개 파일 통과, 시험 348/348개 파일 통과(PASS 10854, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-18T01:01:33+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-18T00:59:58+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261217_161711",
+  "kind": "fix",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_claude_login.js",
+    "tools/VibeManager/test/t_copilot_bridge.js",
+    "tools/VibeManager/test/t_dblscroll_orbit.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_orch_decide.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve_prior.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_paths_memo.js",
+    "tools/VibeManager/test/t_quick_common.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_vm_settings.js",
+    "tools/VibeManager/test/t_vm_settings_conn.js",
+    "tools/VibeManager/test/t_vm_settings_env.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_vmo_tabs.js",
+    "tools/VibeManager/test/t_wb_free.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_vma_resume.js",
+    "tools/VibeManager/test/t_wb_vmu_twin.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797521418332,
+  "autoFp": "2e41d0a6d5",
+  "applyStartMs": 1797521464133,
+  "aiEndMs": 1797521546812,
+  "verifyJudge": {
+    "at": "2026-12-18T00:32:33+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 27개 파일 통과, 시험 26개 통과(12.9초), 문장 규칙 위반 0 · 13.7초(검사별 ms 구문 792, 시험 12880, 문장 규칙 164, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0030",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js"
+  ],
+  "appliedMs": 1797521567229,
+  "synced": [
+    "extension.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e 로 extension.js 의 'Doc', 'verify' 건수를 셈: 반영 전 7(514줄 2곳, 524줄 2곳, 591, 615, 632) → 반영 뒤 0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/extension.js"
+    ],
+    "verify_result": "2026-12-18 00:3x. ① 'Doc', 'verify' 건수 7 → 0. ② node --check tools/VibeManager/extension.js 출력 CHECK_OK. ③ node tools/VibeManager/test/run_all.js tools/VibeManager --only (지정 26개) 출력 'ALL OK  파일 26/26  PASS 971  FAIL 0  재실행 0', 로그 .vibe/orch/t26_20261217230701.txt. ④ python tools/Docs/doc_style.py tools/VibeManager/extension.js --quiet 출력 'extension.js | 문장 316 | 위반 0' (반영 전 0 → 반영 뒤 0). 전체 시험 run_all.js 는 지시대로 실행하지 않음(묶음 끝에 VMO 게이트가 실행)",
+    "obsolete": null,
+    "note": "p = paths() (497, 580줄)이고 verifyDir 는 paths 의 legacy 해석(vibe-ctx.js:264, 기본값 Doc/verify)과 pathsLegacy(extension.js:114)에 있어 NSCM 에서 읽는 경로는 같음. 치환은 node 스크립트로 함. 바꿀 문자열이 1번만 있을 때만 바꾸도록 확인함. 대기 안 20261216092022_SELF, 20261216095310_SELF(610줄 '사람 확인 필요'), 20261217030422_SELF(307줄 NoExit/shellIntegration), 20261217062745_SELF, 20261217062747_SELF(1201줄 noTimer: byRole())는 남아 있어 also_resolved 에 넣지 않음",
+    "also_resolved": [],
+    "followups": []
+  },
+  "snap": "prop_20261217230701_SELF",
+  "earlyClosed": "2026-12-18T00:32:47+09:00",
+  "effectiveMs": 1797523198080,
+  "effectiveAt": "2026-12-18T00:59:58+09:00"
+}

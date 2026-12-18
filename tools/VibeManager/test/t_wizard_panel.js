@@ -346,8 +346,10 @@ const set = (field, value) => send({ type: 'wiz:set', field, value });
     const i6 = out6b[out6b.length - 1].tobe.items;
     const p6b = c6b.state.tobe.prop || { plans: [], excluded: [] };
     chk('tanstack table 8 분석 뒤 만든 안 전부 fe react18-nscm', p6b.plans.length > 0 && p6b.plans.every(p => p.items.fe === 'react18-nscm'), JSON.stringify(p6b.plans.map(p => p.items.fe)));
+    // 2026-12-18 개선안 20261216142413_SELF: 대응표에 handsontable 추가(7개) → 안 그리드 전부 tanstack-table-v8
     const gridView = require(path.join(dir, 'vm-tobe-analyze.js')).PACK_VIEW.grid;
-    chk('업무 분야 없음 + tanstack 분석 = 안 그리드 중 대응표 팩은 전부 tanstack-table-v8', p6b.plans.length > 0 && p6b.plans.every(p => !(p.items.grid in gridView) || p.items.grid === 'tanstack-table-v8'), JSON.stringify(p6b.plans.map(p => p.items.grid)));
+    chk('대응표 그리드 팩 7개(handsontable 포함)', Object.keys(gridView).length === 7 && gridView.handsontable && gridView.handsontable['fe.grid'] === 'handsontable', JSON.stringify(Object.keys(gridView)));
+    chk('업무 분야 없음 + tanstack 분석 = 안 그리드 전부 tanstack-table-v8', p6b.plans.length > 0 && p6b.plans.every(p => p.items.grid === 'tanstack-table-v8'), JSON.stringify(p6b.plans.map(p => p.items.grid)));
     chk('안을 만든 뒤에도 분석 값 우선(출처 분석), 라디오 후보 첫 줄 = 분석', i6.find(x => x.key === 'fe').value === 'react 18' && i6.find(x => x.key === 'fe').srcText === '분석' && i6.find(x => x.key === 'fe').options[0].from[0] === '분석' && i6.find(x => x.key === 'be').srcText === '제안 선택', JSON.stringify(i6.map(x => `${x.key}=${x.value}(${x.srcText})`)));
 
     // 2026-12-04 개선안 20261204194551_SELF: 7번 스킬 표, 후보 보기, 설치 승인. 같은 표를 환경설정에서 봄

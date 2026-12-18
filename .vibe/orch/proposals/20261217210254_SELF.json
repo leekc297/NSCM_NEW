@@ -1,0 +1,167 @@
+{
+  "id": "20261217210254_SELF",
+  "at": "2026-12-17T21:02:54+09:00",
+  "ms": 1797508974227,
+  "source": "self",
+  "status": "applied",
+  "sig": "set_scope.py 를 tn 결함 아님 표 toolhealth_tn_ok.csv 에 n행 등록",
+  "title": "set_scope.py 를 T6 결함 아님 표(toolhealth_t6_ok.csv)에 1행 등록",
+  "evidence": "T6 입력 항목 T6|tools/Harness/verify/set_scope.py|argv(argv 201, 쓰기 42). set_scope.py:201 a = sys.argv[1:], :206~208 --path, --events 를 값과 함께 지움, :122 v = ALIASES.get(' '.join(args).strip().upper()) 가 인자 전체로 대조 → '--help', '--bogus', 'UIDB --bogus' 모두 :123~125 rc 2. 쓰기 :42(append_event), :137(write_replace)는 그 뒤에만 지남. --selftest 쓰기는 :156 임시 폴더 안. 같은 표에 결함 아님을 등록한 선례 = _ENGINE_MASTER.md:2060(12-12 18:55, 도구 6개)",
+  "targets": [
+    "tools/Harness/rules/toolhealth_t6_ok.csv"
+  ],
+  "before_after": "전: 표 11행, set_scope.py 없음. 후: 1행 추가 tool=tools/Harness/verify/set_scope.py, argv_line='201: a = sys.argv[1:]', write_line=\"42: f.write(json.dumps(rec, ensure_ascii=False) + '\\n')\", reason='인자 전체를 ALIASES 와 대조(122행), 모르는 옵션은 124~125행 rc 2로 끝남, 쓰기 전 막힘'. 반영 때 Doc/verify/_ENGINE_MASTER.md 에 '- MM-DD HH:MM 추가:' 한 줄",
+  "verify": "python tools/Harness/verify/toolhealth_scan.py --selftest → 반영 전 미측정, 반영 뒤 기대 ALL PASS(표 형식 검사 포함). toolhealth_scan.py 실행 결과에서 key T6|tools/Harness/verify/set_scope.py|argv 반영 전 1 → 반영 뒤 기대 0, ignored '결함 아님' 건수 반영 전 11(입력 ignored 10 + gen_param_map 1, 표 11행) → 반영 뒤 기대 +1",
+  "rollback": "tools/Harness/rules/toolhealth_t6_ok.csv 에서 set_scope.py 행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T08:28:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:29:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 353/353개 파일 통과(PASS 10989, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:26:22), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0828"
+    },
+    {
+      "at": "2026-12-18T08:30:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 08:34:21",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T08:34:21+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/rules/toolhealth_t6_ok.csv, tools/harness/rules/toolhealth_t6_ok.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-18T08:39:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18 08:39:45",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261218083944_SELF, 20261218083945_SELF"
+    },
+    {
+      "at": "2026-12-18T08:39:45+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전(08:2x) selftest ALL PASS, set_scope T6 1, 결함 아님 16 → 반영 뒤(08:32:34) selftest ALL PASS(FAIL 0), set_scope T6 0, 결함 아님 17, 표 읽기 실패 0, gen_param_map T6 1 그대로 · 변경 14개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_ENGINE_MASTER.md, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T08-30-35_20261217210254SELF_claude_orch.log",
+      "sec": 178,
+      "costUsd": 1.1367053999999999,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/Harness/rules/toolhealth_t6_ok.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/toolhealth_scan.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-skills.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/selfcheck-s1.js",
+        "tools/VibeManager/test/run_all.js",
+        "tools/VibeManager/test/t_orch_skills.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/webview-kit.js",
+        "tools/VibeManager/test/t_sugg_owner.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "T6|tools/Harness/verify/set_scope.py|argv",
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797550071478,
+  "autoFp": "6138f59f29",
+  "applyStartMs": 1797550235726,
+  "aiEndMs": 1797550413972,
+  "verifyJudge": {
+    "at": "2026-12-18T08:34:21+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261218_self0828",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797550783567,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -X utf8 tools/Harness/verify/toolhealth_scan.py --selftest: 반영 전 ALL PASS → 반영 뒤 ALL PASS, '^FAIL' 0줄 (2026-12-18 08:32)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "toolhealth_scan.scan(run_tests=False) 결과: key T6|tools/Harness/verify/set_scope.py|argv 1 → 0, ignored '결함 아님' 16 → 17(새로 생긴 키 '결함 아님 tools/Harness/verify/set_scope.py: 인자 전체를 ALIASES 와 대조(122행)...'), 'T6 결함 아님 표 읽기 실패' 0건 (08:32:34). 반영 전 16 = 입력에 적힌 11 + 앞선 안 20261218031309_SELF 가 넣은 6행 - 맞지 않는 gen_param_map 1행. +1 기대 그대로"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/toolhealth_t6_ok.csv",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "반영 전(08:2x) selftest ALL PASS, set_scope T6 1, 결함 아님 16 → 반영 뒤(08:32:34) selftest ALL PASS(FAIL 0), set_scope T6 0, 결함 아님 17, 표 읽기 실패 0, gen_param_map T6 1 그대로",
+    "obsolete": null,
+    "also_resolved": [],
+    "note": "write_line 칸을 before_after 원문(43행 글 f.write(json.dumps(rec...)에 번호 42)에서 42행 실제 원문 \"42: with open(events, 'a', encoding='utf-8') as f:\" 로 바로잡음. 근거: toolhealth_scan.py:448 이 번호와 원문을 함께 대조함, t6_check(set_scope.py) = (201, 42). 앞선 안 20261218031309_SELF 의 6행은 표 13~18행에 그대로 있고 그 아래에 1행을 추가함. 대기 안 20261212033656_SELF, 20261212102807_SELF 는 대상 도구 행이 표에 없고, 20261218082722_SELF 는 gen_param_map T6 이 1건 남아 해결되지 않음. 전체 시험 run_all.js, engine_selfcheck.py 는 지시대로 실행하지 않음(묶음 끝 VMO 게이트).",
+    "followups": [
+      {
+        "title": "_ENGINE_MASTER.md:2060 에 6개 도구 등록 기록이 있는데 toolhealth_t6_ok.csv 에는 그 행이 없음",
+        "evidence": "Doc/verify/_ENGINE_MASTER.md:2060 '12-12 18:55 추가: ... 도구 6개 등록(i18n_lang_check, impl_engine, keyset_guard, ledger_guard, llm_call, lookup_check) 표 11 → 17행'. 2026-12-18 08:32 표 18행 중 이 6개 도구 행 0건. 대기 안 20261212033656_SELF 그대로 열림",
+        "targets": [
+          "tools/Harness/rules/toolhealth_t6_ok.csv",
+          "Doc/verify/_ENGINE_MASTER.md"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: 기록은 등록, 표에는 없음. 후: 대기 안 20261212033656_SELF 를 반영하면서 현재 원문 기준 6행을 넣고, 2060행 기록 옆에 표에서 빠졌던 사실과 다시 넣은 시각을 적음",
+        "verify": "toolhealth_scan.scan(run_tests=False) 에서 6개 key T6 반영 전 미측정 → 반영 뒤 0, 결함 아님 +6",
+        "rollback": "추가한 6행 삭제",
+        "impact": "fix"
+      },
+      {
+        "title": "T6 결함 아님 개선안을 만들 때 argv_line, write_line 원문을 t6_check 결과 줄에서 그대로 뽑기",
+        "evidence": "20261217210254_SELF before_after 의 write_line = 번호 42 + 43행 원문이라 그대로 넣으면 toolhealth_scan.py:448 대조에서 빠지지 않음. gen_param_map 행이 표에 있는데도 묶음에 남는 대기 안 20261218082722_SELF 도 같은 종류의 어긋남인지는 미확인",
+        "targets": [
+          "tools/Harness/verify/toolhealth_scan.py"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: 표 행 원문을 진단이 손으로 적음. 후: toolhealth_scan 출력 clusters 의 T6 samples 에 argv, 쓰기 줄 원문을 넣어 진단이 그대로 옮김",
+        "verify": "toolhealth_scan.py --selftest ALL PASS, T6 samples 에 'N: 원문' 형식 2칸이 들어감(반영 전 미측정)",
+        "rollback": "samples 원문 추가 줄 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261217210254_SELF"
+}

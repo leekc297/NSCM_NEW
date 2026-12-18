@@ -53,6 +53,10 @@ import {
 } from './utils/shipment-plan-fg.insert';
 import { buildFixRows, buildSavePayload, buildSaveRows, isSaveResultFailure } from './utils/shipment-plan-fg.save';
 
+// 저장·RTF Execution 호출 대기시간(15분, 사용자 지시 2026-12-16). 기본 timeout(300초)은 Weekly 대량 저장(셀 단위
+//   LOOP SP)·RTF 엔진(DB 로그 실측 최대 10분 51초)이 넘겨, DB 는 계속 진행되는데 화면만 끊기는 문제가 있었다.
+const LONG_PROC_TIMEOUT_MS = 15 * 60 * 1000;
+
 // AS-IS GSCM.SCP.Analysis.UIL SCP0009_Shipment_Plan_FG — spdMain 단일 그리드(하단 서브그리드는 제외, 사용자 결정).
 //   설계: .atlas/gscm-design/SCP0009/design/00~03. 상세 매핑: __asis-mapping__.md.
 export const ShipmentPlanFg = ({ tabId, title }: PageProps<MENU_ID>) => {
@@ -68,6 +72,12 @@ export const ShipmentPlanFg = ({ tabId, title }: PageProps<MENU_ID>) => {
   const fixCellsRef = useRef<FixedCellSet>();
 
   const sc = useShipmentPlanFgStore(s => s.searchCondition);
+  // F6 Condition 저장 대상 — Plan Date/Type/Seq 는 저장하지 않는다(사용자 지시 2026-12-17, 항상 최신 자동선택).
+  //   planStartYyyymmdd 는 공용 날짜 제외 규칙으로 이미 빠지고, planType/planSeq 는 여기서 뺀다.
+  const conditionParam = useMemo(() => {
+    const { planType: _planType, planSeq: _planSeq, ...rest } = sc;
+    return rest;
+  }, [sc]);
   const set = useShipmentPlanFgStore(s => s.setSearchCondition);
   const latestPlanSeq = useShipmentPlanFgStore(s => s.latestPlanSeq);
   const filters = useShipmentPlanFgStore(s => s.filters);
@@ -203,7 +213,9 @@ export const ShipmentPlanFg = ({ tabId, title }: PageProps<MENU_ID>) => {
     mutationKey: [tabId, SHEETS.MAIN, 'SAVE'],
     retry: 0,
     mutationFn: (args: { path: string; payload: ReturnType<typeof buildSavePayload> }) =>
-      apiClient.post<{ o_rc1?: { RESULT_CODE?: string; ERR_MESSAGE?: string }[] }>(args.path, args.payload),
+      apiClient.post<{ o_rc1?: { RESULT_CODE?: string; ERR_MESSAGE?: string }[] }>(args.path, args.payload, {
+        timeout: LONG_PROC_TIMEOUT_MS,
+      }),
   });
 
   // 서버 저장가능 판정 — AS-IS Get_IsSaveYn(.cs:3661-3705). PKG_SCP0013.P_SCP0013_GET_PLAN_SAVE_YN 이 O_RC1.EDIT_YN 으로
@@ -386,7 +398,8 @@ export const ShipmentPlanFg = ({ tabId, title }: PageProps<MENU_ID>) => {
     mutationFn: (payload: { divisionId: string; planStartYyyymmdd: string; planType: string; seq: string }) =>
       apiClient.post<{ o_rc1?: { RESULT_CODE?: string; ERR_MESSAGE?: string }[] }>(
         `/${MENU_ID}/${SHEETS.MAIN}/RTF_EXECUTION/call-proc`,
-        payload
+        payload,
+        { timeout: LONG_PROC_TIMEOUT_MS }
       ),
   });
 
@@ -520,10 +533,18 @@ export const ShipmentPlanFg = ({ tabId, title }: PageProps<MENU_ID>) => {
       setToast({ type: 'error', message: t(MSG.NO_CHANGE, '_No changes.') });
       return;
     }
-    const res = await saveProcAsync({
-      path: `/${MENU_ID}/${SHEETS.MAIN}/SAVE/call-proc`,
-      payload: buildSavePayload(rows),
-    });
+    // 주의: 대기시간 초과·네트워크 오류는 응답이 아니라 예외로 온다. 잡지 않으면 알림 없이 함수가 끝나
+    //   로딩만 사라지고 행이 M 상태로 남는다(PI 신고 2026-12-16). 서버는 계속 진행될 수 있어 실패로만 안내한다.
+    let res: Awaited<ReturnType<typeof saveProcAsync>>;
+    try {
+      res = await saveProcAsync({
+        path: `/${MENU_ID}/${SHEETS.MAIN}/SAVE/call-proc`,
+        payload: buildSavePayload(rows),
+      });
+    } catch {
+      void setAlert({ type: 'alert', content: t(MSG.SAVE_FAIL, '_Save failed.') });
+      return;
+    }
     if (isSaveResultFailure(res)) {
       void setAlert({
         type: 'alert',
@@ -623,7 +644,7 @@ export const ShipmentPlanFg = ({ tabId, title }: PageProps<MENU_ID>) => {
         excelFileName='ShipmentPlanFg'
         useHotkey={true}
         hotkeyConfig={hotkeyConfig}
-        searchParam={sc}
+        searchParam={conditionParam}
         customButtons={[
           hasButton('NEW') && { label: t(SCREEN_TEXT.NEW, { defaultValue: 'New' }), action: handleNew, disabled: !canCreateNew },
           hasButton('FIX') && { label: t(LBL.FIX, '_Fix'), action: handleFix, disabled: isLockedPlan },

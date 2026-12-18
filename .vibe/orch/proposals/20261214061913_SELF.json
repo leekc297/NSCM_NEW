@@ -3,7 +3,7 @@
   "at": "2026-12-14T06:19:13+09:00",
   "ms": 1797196753943,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "cpu 수집 기록 멈춤 때 수집 프로세스 다시 띄우기와 os.cpus 값 사용 및 조치 중 사건 담당 연결 조건 좁힘 rn",
   "title": "CPU 수집 기록이 30초 넘게 멈추면 수집 프로세스를 다시 띄우고 60초 넘으면 os.cpus 값으로 입장을 판단하며, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침",
   "evidence": "level L2. levelWhy: 입장 판단 결함 1건과 원인이 확인된 시험 실패 1건. tools/VibeManager/cpu-sampler.js:73 ensure 는 sampler.json 의 PID 가 살아 있으면 기록이 멈춰도 '이미 실행 중'으로 끝남. job-runner.js admitCpu 는 기록이 30초 넘게 멈추면 cpu null 을 돌려주고 admitWhy 는 '부하 미측정'으로 입장을 막음. orch-selfcheck.js:1808 loadOk 도 null 이면 false 임. 수집 중단은 되풀이됨: .vibe/orch/cpu/sampler_log.jsonl 에 2026-12-13T20:49:55Z 종료 → 20:53:24Z 시작, 21:14:45Z 종료 → 21:16:53Z 시작(종료 사유 'lease 120초 넘게 갱신 없음'). lease 갱신이 끊기는 원인은 미확인이고 이 안은 그 원인을 다루지 않음. 앞 반영은 verified true 였고 게이트의 t_orch_agent.js 때문에 되돌려짐. 앞 반영의 편집 원문은 .vibe/logs/2026-12-14T05-58-31_20261210020844SELF_claude_orch.log 의 115줄(t_cpu_sampler.js), 120, 122, 123, 126, 127줄(cpu-sampler.js), 130, 132, 133, 167줄(orch-state.js) Edit 입력에 있음. 시험 실패 원인은 orch-improve.js:186~197 linkIncidents 이고, 조건 1줄을 메모리에서 바꾸면 t_orch_agent.js FAIL 3 → 0, t_orch_improve.js PASS 114 FAIL 0(2026-12-12 21:45)이라는 20261212210900_SELF 이력 값이 20261214055503_SELF 근거에 인용돼 있음. 같은 고침이 든 20261212192641_INC, 20261212210900_SELF 는 대기 중임(2026-12-14 06:18 확인). 게이트 비교에서 개선안 번호를 빼는 일은 20261212210900_SELF, 20261212215625_SELF 에 있어 넣지 않음. (반영 실패한 20261210020844_SELF 를 고친 안 · 원인 이 안과 무관한 기존 시험 실패를 게이트가 새 실패로 셈. (1) t_orch_agent.js 는 반영 전부터 실패함(이력 2026-12-14 05:58:25 '대상 시험 t_orch_agent.js 이 반영 전부터 실패'). 전체 시험은 반영 전후 둘 다 304/306, FAIL 5 이고 PASS 만 8887 → 8898 로 11건 늘어 t_cpu_sampler.js 에 더한 확인 11건과 같음. 반영 전 실패 문장 원문은 입력에 없어 건수와 반영 세션 기록으로 대조함. (2) 실패 문장에 시험이 실행마다 만드는 개선안 번호(20261214061020_INC)가 들어 있음. tools/VibeManager/orch-improve.js 의 gateKey 는 PA",
@@ -88,6 +88,44 @@
           "tools/vibemanager/test/t_orch_improve.js"
         ]
       }
+    },
+    {
+      "at": "2026-12-16T23:21:13+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T23:21:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10262, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:17:37), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self2321"
+    },
+    {
+      "at": "2026-12-16T23:21:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T23:27:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10273, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 cpu-sampler.js, orch-state.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T23:27:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건. 2026-12-16 23:22~23:24. node --check cpu-sampler.js, orch-state.js, t_cpu_sampler.js 통과. t_cpu_sampler PASS 24 → 35 ALL PASS. e2e: started true, stalled true, ageSec 1277 → 1, old alive false. t_orch_agent PASS 76 → 76 FAIL 0. t_orch_improve PASS 135 → 135 ALL PASS. t_batch_start_fast PASS 14 → 14 A · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-16T23-21-44_20261214061913SELF_claude_orch.log",
+      "sec": 190,
+      "costUsd": 1.1781204,
+      "files": [
+        "tools/VibeManager/cpu-sampler.js",
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/test/t_cpu_sampler.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
     }
   ],
   "self": true,
@@ -159,5 +197,79 @@
   "waitNote": "",
   "trimmed": [
     "20261212192641_INC"
-  ]
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797430871734,
+  "autoFp": "f0d457a0ea",
+  "applyStartMs": 1797430904285,
+  "aiEndMs": 1797431094122,
+  "verifyJudge": {
+    "at": "2026-12-16T23:25:00+09:00",
+    "verified": true,
+    "text": "실행 통과 5건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10273, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261216_self2321",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "cpu-sampler.js",
+    "orch-state.js"
+  ],
+  "appliedMs": 1797431261154,
+  "synced": [
+    "cpu-sampler.js",
+    "orch-state.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_cpu_sampler.js tools/VibeManager: 반영 전 PASS 24 FAIL 0(새 시험 없음) → 반영 뒤 PASS 35 FAIL 0 ALL PASS. 새 확인 11건 PASS: 'PID 살아 있어도 기록 1277초 멈춤 = 다시 띄움 {started:true,pid:999999,stalled:true}', '입장 판단: 45초 = 미측정, 1277초 = os.cpus 값과 출처 {cpu:41,src:os.cpus 2초 값}', 'load() 의 ctr 칸 = cpuCtrAdmit'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node %TEMP%/smp_e2e_0844.js(앞 반영 로그 139줄 원문 재작성): before 1277, ensure1 {started:true,pid:121660,stalled:true}, after 1, old alive false, sampler_log = stall(ageSec 1277) → start → end '새 수집 프로세스로 바뀜'. 반영 전 값은 앞 반영 기록 인용"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_agent.js tools/VibeManager: 반영 전 PASS 76 FAIL 0 → 반영 뒤 PASS 76 FAIL 0 ALL PASS. linkIncidents 를 다른 안이 먼저 고쳐 반영 전부터 PASS"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_improve.js tools/VibeManager: 반영 전 PASS 135 ALL PASS → 반영 뒤 PASS 135 ALL PASS. 'selfKey S8|X 개선안 = R12|S8|X 사건(open, acting)의 handler.ref', 'incident 로 가리킨 사건: acting = handler 없음, open = handler.ref' PASS"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_batch_start_fast.js tools/VibeManager: 반영 전 PASS 14 → 반영 뒤 PASS 14 ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/cpu-sampler.js",
+      "tools/VibeManager/orch-state.js",
+      "tools/VibeManager/test/t_cpu_sampler.js"
+    ],
+    "verify_result": "2026-12-16 23:22~23:24. node --check cpu-sampler.js, orch-state.js, t_cpu_sampler.js 통과. t_cpu_sampler PASS 24 → 35 ALL PASS. e2e: started true, stalled true, ageSec 1277 → 1, old alive false. t_orch_agent PASS 76 → 76 FAIL 0. t_orch_improve PASS 135 → 135 ALL PASS. t_batch_start_fast PASS 14 → 14 ALL PASS. doc_style: 'cpu-sampler.js | 문장 6 | 위반 0', 'orch-state.js | 문장 4 | 위반 0'(반영 전 0, 0)",
+    "obsolete": null,
+    "note": "before_after (1)~(4) 반영. (5)(6) 은 20261212192641_INC 로 이미 반영돼 고치지 않음(t_orch_agent 반영 전 FAIL 0). orch-state.js 232줄 cpuCtrAdmit 정의 안 된 이름 hook 알림은 271줄 함수 선언(호이스팅)이라 오판이고 구문 검사, 시험 통과. 같은 대상 파일의 대기 안은 해결 여부를 확인하지 않아 also_resolved 에 적지 않음. 임시 실행 스크립트 %TEMP%/smp_e2e_0844.js 는 targets 밖 검증용 파일. 걸린 시간 약 3분, 오래 걸린 단계 = 반영 뒤 시험 3종 실행",
+    "followups": []
+  },
+  "snap": "prop_20261214061913_SELF",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

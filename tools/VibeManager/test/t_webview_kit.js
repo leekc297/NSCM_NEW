@@ -113,6 +113,22 @@ chk('.glass 기본 규칙 복사본 0', cnt(/\.glass\{background:var\(--g1\);bor
 for (const f of files) chk(`${f}: webview-kit.js 사용`, src(f).includes("require('./webview-kit')"));
 // R405(개선안 20261212181545_SELF): glassCss 를 쓰는 웹뷰 2개는 --ok 를 다시 정의하지 않고 초록 고정값을 쓰지 않음
 for (const f of ['orchestra.js', 'history.js']) { const hit = src(f).match(/--ok\s*:|#3fb950|#56d364|63,\s*185,\s*80|charts-green|#3fb9a8/gi) || []; chk(`${f}: --ok 정의, 초록 고정값 0곳`, hit.length === 0, String(hit.length)); }
+// R408(개선안 20261210045803_SELF): 글을 보이는 영역은 kitZoom 을 부르고 배율 CSS 가 있음. 종전 czWatch 없음
+for (const [f, css] of [['workbench.js', '.logbody>*'], ['orchestra.js', '.log>*'], ['history.js', '#r>*'], ['jobs.js', '#log>*']]) { const n = (src(f).match(/kitZoom\(vscode,/g) || []).length; chk(`${f}: kitZoom 호출 1건 이상, 배율 CSS`, n >= 1 && src(f).includes(css) && src(f).includes('zoom:var(--cz,1)') && src(f).includes('.cztip{'), String(n)); }
+{ // 개선안 20261217102817_SELF: jobs.js addLog 글 줄도 요소(span)로 붙어 #log>* 배율을 받음
+  const js = src('jobs.js').split(String.fromCharCode(13)).join(''); const a = js.indexOf('function logSpan('), b = js.indexOf('let recentSel=');
+  const kids = []; const log = { scrollHeight: 0, scrollTop: 0, clientHeight: 0, textContent: '', get childNodes() { return kids; }, appendChild(n) { kids.push(n); }, removeChild() { kids.shift(); } };
+  const ctx = vm.createContext({ document: { createElement: t => ({ nodeType: 1, tagName: t.toUpperCase(), textContent: '' }), createTextNode: t => ({ nodeType: 3, textContent: t }) }, $: () => log, isMdChunk: () => false, mdEl: () => ({ nodeType: 1, tagName: 'DIV' }) });
+  vm.runInContext(js.slice(a, b) + ';addLog("줄1\\n", true, "stdout");', ctx);
+  chk('jobs: addLog 글 줄 = span 요소(#log>* 배율 대상), createTextNode 안 씀', a > 0 && kids.length === 1 && kids[0].nodeType === 1 && kids[0].tagName === 'SPAN' && kids[0].textContent === '줄1\n' && !/createTextNode\(text\)/.test(js.slice(a, b)), JSON.stringify(kids));
+}
+chk('workbench.js: czWatch 정의 0건', !/function czWatch/.test(src('workbench.js')));
+{ // 종전 chatZoom 이관: zoomWatch 를 가짜 상태에서 실행
+  const js = src('workbench.js'); const a = js.indexOf('function zoomWatch('), b = js.indexOf('if(document.readyState', a);
+  const run = v => { const st = { v }; const keys = []; vm.runInContext(js.slice(a, b) + ';zoomWatch();', vm.createContext({ vscode: { getState: () => st.v, setState: x => { st.v = x; } }, kitZoom: (s, q, k) => keys.push(k), $: () => null, chatStick() { }, Object })); return { v: st.v, keys }; };
+  const r = run({ id: 'X', chatZoom: 1.4 }); chk('chatZoom 1.4 = kitZoom.chat 1.4, 다른 상태 유지', r.v.kitZoom.chat === 1.4 && !('chatZoom' in r.v) && r.v.id === 'X' && r.keys.join() === 'chat,log,rplog,felog,belog', JSON.stringify(r));
+  chk('kitZoom.chat 이 있으면 그 값 유지', run({ chatZoom: 1.4, kitZoom: { chat: 0.8 } }).v.kitZoom.chat === 0.8);
+}
 // 3-1. VMW 로그 높이 경계 막대(2026-11-30 개선안 20261130071222_SELF, R179): jobs.js 코드를 가짜 DOM 에서 실행
 {
   const js = src('jobs.js').split(String.fromCharCode(13)).join(''); const a = js.indexOf('function setLogH('), b = js.indexOf('function mdEl(');
@@ -139,6 +155,8 @@ try { const u = require(path.join(dir, 'orch-userrule.js')); u.init({ paths: () 
 { const src = fs.readFileSync(path.join(dir, 'orchestra.js'), 'utf8').replace(/\r/g, ''); const wb = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
   const a = src.indexOf('const DP={'), z = src.indexOf('\nfunction agStatus(s)', a); const code = a >= 0 && z > a ? src.slice(a, z).split('\\\\').join('\\') : '';
   chk('진자: orchestra.js 에 코드 있음', !!code);
+  { const k = require(path.join(dir, 'webview-kit.js')); const n = f => (fs.readFileSync(path.join(dir, f), 'utf8').match(/function dpAcc\(/g) || []).length;
+    chk('진자: 운동식 1벌 = webview-kit.js(orchestra.js, workbench.js 0)', typeof k.kitDp === 'function' && n('webview-kit.js') === 1 && n('orchestra.js') === 0 && n('workbench.js') === 0 && /kitDp\(/.test(k.script()) && !/kitDp\(/.test(k.script(['md']))); }
   if (code) {
     const mk = (cls) => ({ className: cls || '', kids: [], at: {}, par: null, shown: true, html: '', setAttribute(k, v) { this.at[k] = Number(v); }, get lastChild() { return this.kids[this.kids.length - 1]; },
       remove() { if (this.par) this.par.kids = this.par.kids.filter(x => x !== this); this.par = null; }, appendChild(n) { n.remove(); this.kids.push(n); n.par = this; },
@@ -146,7 +164,8 @@ try { const u = require(path.join(dir, 'orch-userrule.js')); u.init({ paths: () 
     const box = mk('log'); box.scrollHeight = 100; box.scrollTop = 0; box.clientHeight = 100; let rafs = [], tms = []; let made = null;
     const ctx = vm.createContext({ Math, Number, String, $: () => box, scroller: () => box, add: () => box.appendChild(mk('line')), document: { createElement: () => (made = mk()) },
       requestAnimationFrame: f => rafs.push(f), cancelAnimationFrame() { rafs = []; }, setTimeout: f => tms.push(f), clearTimeout() { tms = []; } });
-    vm.runInContext(code, ctx); const ev = k => vm.runInContext("agAdd({kind:'" + k + "',at:'2026-12-12T10:00:00',text:'x',ok:true})", ctx); const n = () => box.kids.filter(x => x.className === 'agdp').length;
+    // 개선안 20261214082427_SELF: 운동식과 그리기는 webview-kit.js kitDp. 웹뷰와 같이 공용 코드를 먼저 넣음
+    vm.runInContext(require(path.join(dir, 'webview-kit.js')).script(['dp']), ctx); vm.runInContext(code, ctx); const ev = k => vm.runInContext("agAdd({kind:'" + k + "',at:'2026-12-12T10:00:00',text:'x',ok:true})", ctx); const n = () => box.kids.filter(x => x.className === 'agdp').length;
     ev('text'); chk('진자: 시작 전에는 없음', n() === 0);
     ev('start'); chk('진자: start = 맨 끝 줄에 1개', n() === 1 && box.lastChild === made);
     ev('tool'); ev('text'); chk('진자: 줄이 붙어도 맨 끝 1개', n() === 1 && box.lastChild === made);
@@ -160,8 +179,15 @@ try { const u = require(path.join(dir, 'orch-userrule.js')); u.init({ paths: () 
     const g = /<svg class="dpend"[^>]*>(.*?)<\/svg>/; const norm = h => ((g.exec(h) || [])[1] || '').replace(/ (id|class)="[^"]*"/g, '');
     chk('진자: 선, 원, 반지름, 순서 = workbench.js 그림과 같음', !!norm(wb) && norm(wb) === norm(made.html), norm(made.html));
   }
+  // 개선안 20261217100309_SELF: CSS 도 webview-kit.js dpCss 1벌. 비교 = 화면 출력(orchestra.js html())과 dpCss 출력. 묶음 선택자('.dpwait .dpend,.ccsp .dpend')도 찾음
   const css = (s, p) => ['.dpend{', '.dpend line{', '.dpend circle{', '.dpend .dpc{'].map(k => { const i = s.indexOf(p + ' ' + k); return i < 0 ? '' : s.slice(i + p.length, s.indexOf('}', i)); }).join('|');
-  chk('진자: 크기, 굵기 .7, 가운데 흰색 = workbench.js 진행 줄과 같음', css(src, '.agdp') === css(wb, '.ccsp') && css(src, '.agdp').includes('stroke-width:.7') && css(src, '.agdp').includes('#f4f6fb'));
+  const oh = require(path.join(dir, 'orchestra.js')).html({ language: 'ko', root: dir }, {}).replace(/\r/g, ''); const kd = require(path.join(dir, 'webview-kit.js'));
+  const wbOut = kd.dpCss(['.dpwait', '.ccsp']);
+  chk('진자: 크기, 굵기 .7, 가운데 흰색 = workbench.js 진행 줄과 같음', css(oh, '.agdp') === css(wbOut, '.ccsp') && css(oh, '.agdp').includes('stroke-width:.7') && css(oh, '.agdp').includes('#f4f6fb'));
+  chk('dpCss: 묶음 선택자 출력 = 종전 workbench.js 진행 줄 CSS', wbOut === '.dpwait .dpend,.ccsp .dpend{display:inline-block;width:27px;height:27px;overflow:visible;vertical-align:-9px;margin:0 2px 0 -2px;color:var(--vm)}\n.dpwait .dpend line,.ccsp .dpend line{stroke:currentColor;stroke-width:.7;stroke-linecap:round}.dpwait .dpend circle,.ccsp .dpend circle{fill:currentColor}.dpwait .dpend .dpc,.ccsp .dpend .dpc{fill:#f4f6fb;opacity:.95}', wbOut);
+  chk('dpCss: 선택자 1개 = 종전 orchestra.js .agdp CSS', kd.dpCss(['.agdp']) === '.agdp .dpend{display:inline-block;width:27px;height:27px;overflow:visible;vertical-align:-9px;margin:0 2px 0 -2px;color:var(--vm)}\n.agdp .dpend line{stroke:currentColor;stroke-width:.7;stroke-linecap:round}.agdp .dpend circle{fill:currentColor}.agdp .dpend .dpc{fill:#f4f6fb;opacity:.95}');
+  const dpCopy = t => /(^|[,\n])[^{}\n]*\.dpend\{display:inline-block;width:27px/.test(t);
+  chk('dpCss: workbench.js, orchestra.js 원문에 진자 CSS 복사본 없음, dpCss 를 부름', !dpCopy(wb) && !dpCopy(src) && wb.includes("dpCss(['.dpwait', '.ccsp'])") && src.includes("dpCss(['.agdp'])"));
   chk('진자: 상태의 busy, Console 지우기 단추와 연결', src.includes('dpRun(s.busy);') && src.includes("if(b.dataset.clear==='agB') dpPut();")); }
 // 6. VMO 입력칸 권장 글(규칙 R426, 개선안 20261205202800_SELF): html() 결과의 코드를 가짜 입력칸에서 실행
 { const page = require(path.join(dir, 'orchestra.js')).html({ language: 'ko', root: dir }, {}).replace(/\r/g, '');
@@ -170,7 +196,7 @@ try { const u = require(path.join(dir, 'orch-userrule.js')); u.init({ paths: () 
   if (code) {
     const ta = { value: '', placeholder: '기본', cls: false, classList: { toggle: (c, on) => { ta.cls = on; } } }; const agq = { childNodes: [] }; const posts = [];
     const ctx = vm.createContext({ KO: true, MD_BT: BT, AH: { list: ['앞 요청'] }, $: id => (id === 'agq' ? agq : ta), ahShow: v => { ta.value = v; }, vscode: { postMessage: m => posts.push(m) } });
-    vm.runInContext(code, ctx); const call = (f, ...x) => { ctx.x = x; return vm.runInContext(f + '(...x)', ctx); };
+    vm.runInContext(kit.script(['sugg']), ctx); vm.runInContext(code, ctx); const call = (f, ...x) => { ctx.x = x; return vm.runInContext(f + '(...x)', ctx); };
     const talk = (ans, live) => { ta.value = ''; for (const m of [{ kind: 'user', text: '요청' }, { kind: 'text', text: '중간 글' }, { kind: 'text', text: ans }, { kind: 'end', ok: true }]) call('sgEvt', m, live); };
     let pd = 0; const key = (k, o) => call('sgTake', Object.assign({ key: k, preventDefault() { pd++; } }, o));
     chk('권장 글: 없으면 Tab 은 기본 동작', key('Tab') === false && pd === 0);
@@ -193,4 +219,18 @@ try { const u = require(path.join(dir, 'orch-userrule.js')); u.init({ paths: () 
     agq.childNodes = [1]; talk('남은 항목: F', true); chk('권장 글: 대기열이 있으면 권장 안 함', ta.placeholder === '기본');
   }
   chk('권장 글: 키, 메시지, 색 연결', page.includes('if(sgTake(e)) return; ahKey(e);') && page.includes("if(m.type==='sugg:rec'){ sgAi(m); return; }") && page.includes('agAdd(m); sgEvt(m,true);') && page.includes('sgEvt(x,false);') && page.includes('textarea.sugg::placeholder')); }
+// 개선안 20261212203205_SELF: 권장 글 고르기, Tab, → 입력 규칙 = webview-kit.js sugg 1벌. workbench.js, orchestra.js 는 복사본 없이 불러 씀
+{ const L = ['결과', '남은 항목', '- A 확인', '- B 수정', '끝'];
+  chk('sugg: 남은 항목 목록', JSON.stringify(kit.suggRemain(L)) === '["A 확인","B 수정"]');
+  chk('sugg: 한 줄 형, 없음 문장', JSON.stringify(kit.suggRemain(['남은 항목: C 작성.'])) === '["C 작성"]' && kit.suggRemain(['남은 항목', '- A', '남은 항목은 없습니다']).length === 0);
+  chk('sugg: 추가 조치 목록', JSON.stringify(kit.suggAdd(['추가 확인 후보', '- D 조회'])) === '["D 조회"]');
+  chk('sugg: 회신 대기 글', kit.suggReply(['- 점검 쿼리 클라우드 실행 결과 회신 대기']) === '점검 결과 회신합니다.' && kit.suggReply(['- 검증 쿼리를 클라우드에서 실행한 뒤 회신 주시면 정리']) === '검증 결과 회신합니다.' && kit.suggReply(['클라우드 회신 대기 없음']) === '');
+  chk('sugg: 미확인 글, skip', kit.suggUn(['- 미확인: SCP0027 조회']) === '미확인 항목 확인해 주세요. SCP0027 조회' && kit.suggUn(['- 미확인: SCP0027 조회'], () => true) === '' && kit.suggUn(['미확인 없음']) === '');
+  chk('sugg: 번호 붙이기', kit.suggJoin('H ', ['a', 'b']) === 'H 1) a 2) b' && kit.suggJoin('H ', ['a']) === 'H a' && kit.suggJoin('H ', []) === '');
+  const e = o => Object.assign({ key: 'Tab' }, o);
+  chk('sugg: Tab, → 판정', kit.suggKey(e(), 'x', '') && kit.suggKey(e({ key: 'ArrowRight' }), 'x', '') && !kit.suggKey(e(), '', '') && !kit.suggKey(e(), 'x', 'y') && !kit.suggKey(e({ shiftKey: true }), 'x', '') && !kit.suggKey(e({ isComposing: true }), 'x', '') && !kit.suggKey(e({ key: 'Enter' }), 'x', ''));
+  const n = f => (fs.readFileSync(path.join(dir, f), 'utf8').match(/function (secItems|replyWait|sgItems|sgReply)\(/g) || []).length;
+  chk('sugg: workbench.js, orchestra.js 복사본 없음', n('workbench.js') === 0 && n('orchestra.js') === 0);
+  chk('sugg: workbench.js 가 sugg 를 불러옴', fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8').includes("script(['md','sel','cl','dp','zoom','sugg'])"));
+  chk('sugg: orchestra.js 화면에 sugg 포함', require(path.join(dir, 'orchestra.js')).html({ language: 'ko', root: dir }, {}).includes('function suggReply(')); }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

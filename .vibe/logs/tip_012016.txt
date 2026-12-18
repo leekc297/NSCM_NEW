@@ -1,0 +1,18 @@
+PASS 1 20261209012340_SELF 반영 뒤 = 앞선 반영 줄 1개 1개 - 앞선 반영 20261209012340_SELF: 바뀐 파일 없음(이미 들어 있던 변경을 검증만 함) · MES 팩 S 등급 공정(PROCESS) 고아 엔터티 해소
+PASS 2 바뀐 파일을 적고 겹친 대상이 앞 - 앞선 반영 20261209053332_SELF: 바뀐 파일 tools/packs/domain/mes/entities.csv, tools/Harness/generative/g3_model.js · MES 팩 G3 고아 엔터티
+PASS 3 지시문 = 바뀐 파일부터 확인, resolved_by 안내 유지 
+PASS 4 결과 기록 없는 안 = 바뀐 파일 미확인과 대상 
+PASS 5 다른 파일 안, 이 안보다 먼저 반영된 안은 없음(앞선 반영 줄 0, 같은 파일 대기 안 줄은 있음) 같은 대상 파일의 대기 안(이 안과 함께 확인). 안마다 verify 를 실행하고, 이미 해결된 안만 결과 JSON 의 "also_resolved": [{ "id", "resolved_by": "그 안을 해결한 안 id", "verify_result": "실행한 명령과 출력", "note": "해결 근거 파일:줄" }] 로 적는다. 먼저 반영된 안으로 해결됐으면 resolved_by 에 그 안 id 를 적는다. 해결되지 않았거나 확인하지 못한 안은 적지 않는다. 이 대기 안의 대상 파일은 이 안의 범위 밖이면 고치지 않는다. / 이
+PASS 6b 실제 안 20261212120425_INC = 해결한 안 20261210173840_INC 가 첫 줄 - 앞선 반영 20261210173840_INC: 바뀐 파일 미확인, 대상 tools/vibemanager/orch-vision.js, tools/vibemanager/orch-afterwork.js, tools/vibemanager/orch-usercheck.js · 20261210173840_INC
+PASS 6c 앞선 반영 줄 8개, 나머지 1건은 그 밖의 줄에 id [8,["그 밖의 앞선 반영 1건: 20261209191635_SELF"]]
+PASS 6d 고르는 순서 = 글에 적힌 안, 겹친 대상 수, 최근 반영 20261210173840_INC,20261210024501_INC,20261210122129_INC / 20261209191635_SELF,20261210173840_INC,20261210024501_INC
+PASS 6e 8건 이하면 그 밖의 줄 없음 
+PASS 6 approveHeld 지시문이 priorLines 를 씀 
+PASS 7 안 작성 뒤 지시 R494 가 지시문 줄에 있음 - R494, 2026-12-07 14:28, 설정 항목은 설정 화면 1곳에 모으고 환경설정 메뉴에는 설정 진입 메뉴 1개만 둠
+PASS 8 먼저 나온 지시, 끝난 지시, 다른 파일 지시는 줄 없음(40건 넘으면 최근 40건과 뺀 건수, 원장을 못 읽으면 빈 목록) [1,true,[]]
+PASS 9 병렬 묶음에서도 편집 0건 + R494 = 반려, 1건씩 다시 없음, 결정 기록 1줄, 같은 묶음 안은 반영 ["rejected","applied","vibe/logs/20261204213557_SELF_1.log\",\"sec\":0,\"costUsd\":0,\"files\":[\"tools/VibeManager/other.js\"]},{\"at\":\"2026-12-17T01:26:06+09:00\",\"by\":\"VMO 권장안\",\"what\":\"반려 — 전제 없어짐: 안 작성 뒤 나온 사용자 지시 R494(2026-12-07 14:28) 와 충돌: 설정 항목은 설정 화면 1곳에 모으고 환경설정 메뉴에는 설정 진입 메뉴 1개만 둠. AI 확인: extension.js:725 가 설정 1개만 보여 줌\"}]"]
+PASS 10 대상 개선안이 안 작성 뒤 이미 반영됨 = 반려 ["rejected","what\":\"전제가 없어진 안으로 확인(20261202132921_SELF). AI 편집 0건, 다시 반영하지 않음\",\"log\":\".vibe/logs/20261203090808_SELF_3.log\",\"sec\":0,\"costUsd\":0,\"files\":[]},{\"at\":\"2026-12-17T01:26:06+09:00\",\"by\":\"VMO 권장안\",\"what\":\"반려 — 전제 없어짐: 대상 개선안 20261202132921_SELF 이 안 작성 뒤 이미 반영 완료됨. AI 확인: extension.js:725 가 설정 1개만 보여 줌\"}]"]
+PASS 11 목록에 없는 지시 번호, 대상이 아닌 개선안 id, obsolete 없음 = 종전 경로 ["apply-failed","apply-failed","apply-failed","apply-failed"]
+PASS 12 AI 편집 1건 있음 = 종전 경로, 편집은 되돌림 apply-failed
+PASS 13 사람이 지시 뒤에 승인한 안 = 자동 반려 안 함(지시 앞에 승인한 안은 반려) ["apply-failed","rejected"]
+ALL PASS

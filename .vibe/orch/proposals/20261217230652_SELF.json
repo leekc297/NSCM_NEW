@@ -1,0 +1,235 @@
+{
+  "id": "20261217230652_SELF",
+  "at": "2026-12-17T23:06:52+09:00",
+  "ms": 1797516412666,
+  "source": "self",
+  "status": "superseded",
+  "sig": "orch dict.js 팩 계약이 vibe/project.json 대신 루트 project.json 을 읽는 결함",
+  "title": "orch-dict.js 팩 계약이 vibe/project.json 대신 루트 project.json 을 읽는 결함",
+  "evidence": "orch-dict.js:21 readJson(path.join(r,'project.json')), 36, 37 같은 식. NSCM 저장소의 project.json 은 vibe/project.json 1개(Glob). REPO_ROOT(17줄) = __dirname 기준이라 VIBE_PROJECT 를 보지 않음. server-service.js:24 포트, S10 BE 로그 폴더가 이 값을 씀",
+  "targets": [
+    "tools/VibeManager/orch-dict.js",
+    "tools/VibeManager/test/t_orch_dict_pack.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_watch_fecpu.js",
+    "tools/VibeManager/test/t_tokwatch.js"
+  ],
+  "before_after": "전: 팩 이름이 언제나 PACK_DEF(NSCM). 후: vibe-ctx loadProject(root) 와 projectRoot() 로 선택한 프로젝트의 packs, tools 값을 읽음. NSCM 값 같음",
+  "verify": "2번째 시험 프로젝트를 VIBE_PROJECT 로 고르고 node -e 로 require('./tools/VibeManager/orch-dict').pack.beLogDir() 출력: 반영 전 미측정 → 반영 뒤 시험 프로젝트 팩 값. NSCM 은 'nscm-be/logs' 그대로",
+  "rollback": ".bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-17T23:18:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T23:19:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10846, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:17:44), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self2318"
+    },
+    {
+      "at": "2026-12-17T23:19:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17 23:26:23",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-17T23:27:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 10개 파일 통과, 시험 6개 통과(43.2초), 문장 규칙 위반 0 · 43.6초(검사별 ms 구문 422, 시험 43168, 문장 규칙 269, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-dict.js"
+    },
+    {
+      "at": "2026-12-17 23:27:08",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261217232708_SELF"
+    },
+    {
+      "at": "2026-12-17T23:27:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-17 23:26. node --check orch-dict.js 통과. node tools/VibeManager/test/run_all.js tools/VibeManager --only t_orch_dict,t_orch_dict_pack,t_orch_hotreload,t_orch_selfapply,t_orch_watch_fecpu,t_tokwatch → 'ALL OK  파일 6/6  PASS 255  FAIL 0'(1차 'FAIL t_orch_watch_fecpu.js ... 팩 포트 5199, 5173 만 up =  · 변경 8개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-batch.js.style.csv, Doc/_doc_style/orch-dict.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-17T23-19-11_20261217230652SELF_claude_orch.log",
+      "sec": 429,
+      "costUsd": 1.4351738000000003,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "Doc/_doc_style/orch-dict.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-dict.js",
+        "tools/VibeManager/test/t_orch_dict_pack.js",
+        "tools/VibeManager/test/t_orch_watch_fecpu.js",
+        "tools/VibeManager/test/t_orch_batch_runms.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T23:30:26+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 7개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-17T23:30:26+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_server_service.js 실패: exit 1 · PASS 15 · FAIL 3 · FAIL 진행 중이던 예전 포트 측정이 상태를 남기지 않음 [[8080,\"BE\"],[5173,\"FE\"],[59214,\"포트 59214\"]] / FAIL 팩 포트로 상태 측정 BE 8080, FE 5173 / FAIL 팩 포트로 로그 구분  / SOME FAIL · AI 편집 되돌림(대상 파일 7개) · 설치 폴더 다시 복사 1개 · 1건씩 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_server_service.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-17T23:56:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T23:56:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 348/348개 파일 통과(PASS 10853, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:56:17), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self2356"
+    },
+    {
+      "at": "2026-12-17T23:57:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T23:57:01+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-17T14:30:26.224Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 7개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-17 23:57:07",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T00:00:18+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_server_service.js 14.2초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-18T00:00:22+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_server_service.js 실패: exit 1 · PASS 15 · FAIL 3 · FAIL 진행 중이던 예전 포트 측정이 상태를 남기지 않음 [[8080,\"BE\"],[5173,\"FE\"],[55571,\"포트 55571\"]] / FAIL 팩 포트로 상태 측정 BE 8080, FE 5173 / FAIL 팩 포트로 로그 구분  / SOME FAIL · 구문 검사 116개 파일 통과, 시험 347/348개 파일 통과(PASS 10853, FAIL 3), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 14.2초(다시 실패 1) · 대상 파일 7개 복원(orch-dict.js AI 편집 2건만 되돌림(반영 전과 같음) / t_orch_dict_pack.js AI 편집 1건만 되돌림(반영 전과 같음) / t_orch_watch_fecpu.js AI 편집 2건만 되돌림(반영 전과 같음))",
+      "kind": "fail",
+      "cause": "게이트 시험",
+      "log": ".vibe\\logs\\2026-12-17T23-19-11_20261217230652SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/orch-dict.js",
+        "tools/VibeManager/test/t_orch_dict_pack.js",
+        "tools/VibeManager/test/t_orch_watch_fecpu.js"
+      ]
+    },
+    {
+      "at": "2026-12-18T00:02:27+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261218000227_SELF 로 다시 올림(자동 반영). 원인 반영 뒤 orch-dict.js packOf(19~21줄)가 <root>/vibe/project.json 을 읽도록 바뀜. server-service.js:41 이 init 루트로 pack.bePort(r), pack.fePort(r) 를 부름. tools/VibeManager/test/t_server_service.js:56 은 임시 루트에 <r2>/project.json 을 만들어 팩 포트를 찾지 못하고 기본값 8080, 5173 으로 돌아감. 그 결과 60, 61, 62줄 3건 FAIL(2026-12-18 00:00:18 게이트, PASS 15 FAIL 3). 반영 전 게이트(23:56:17)는 348/348 통과. 반영 세션이 같은 원인의 t_orch_watch_fecpu.js:64 는 고쳤으나 t_server_service.js 는 targets 에 없었음"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261217_161711",
+  "kind": "fix",
+  "changeKind": "defect",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_watch_fecpu.js",
+    "tools/VibeManager/test/t_tokwatch.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797519398265,
+  "autoFp": "2c778787df",
+  "applyStartMs": 1797519421425,
+  "aiEndMs": 1797519421655,
+  "verifyJudge": {
+    "at": "2026-12-17T23:57:07+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": false,
+    "text": "구문 검사 116개 파일 통과, 시험 347/348개 파일 통과(PASS 10853, FAIL 3), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 14.2초(다시 실패 1)",
+    "newBad": [
+      "S2 t_server_service.js 실패: exit 1 · PASS 15 · FAIL 3 · FAIL 진행 중이던 예전 포트 측정이 상태를 남기지 않음 [[8080,\"BE\"],[5173,\"FE\"],[55571,\"포트 55571\"]] / FAIL 팩 포트로 상태 측정 BE 8080, FE 5173 / FAIL 팩 포트로 로그 구분  / SOME FAIL"
+    ],
+    "pre": []
+  },
+  "selfTag": "20261217_self2318",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-dict.js"
+  ],
+  "reloadFiles": [],
+  "synced": [
+    "orch-dict.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "%TEMP% 임시 프로젝트(vibe/project.json packs.tobeBe=tmp-be, tools/packs/tobe-be/tmp-be/contract.js logDir='srv/logs')를 VIBE_PROJECT 로 고르고 node od_v12.js 로 pack.beLogDir() 출력: 'v1 srv/logs'. 반영 전 미측정(디스크에 vibe/project.json 을 가진 2번째 프로젝트 없음, C:/Projects/SAMWON_PartnerERP/vibe 없음)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "VIBE_PROJECT 없이 같은 스크립트 출력 'v2 nscm-be/logs'. t_orch_dict_pack 'NSCM 그대로' PASS(8080, 5173 포함)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-dict.js",
+      "tools/VibeManager/test/t_orch_dict_pack.js",
+      "tools/VibeManager/test/t_orch_watch_fecpu.js"
+    ],
+    "verify_result": "2026-12-17 23:26. node --check orch-dict.js 통과. node tools/VibeManager/test/run_all.js tools/VibeManager --only t_orch_dict,t_orch_dict_pack,t_orch_hotreload,t_orch_selfapply,t_orch_watch_fecpu,t_tokwatch → 'ALL OK  파일 6/6  PASS 255  FAIL 0'(1차 'FAIL t_orch_watch_fecpu.js ... 팩 포트 5199, 5173 만 up = 재지 않음' 시험이 루트 project.json 을 써서 실패 → vibe/project.json 으로 고친 뒤 통과). v1 반영 전 미측정 → 'v1 srv/logs'. v2 'nscm-be/logs' → 'v2 nscm-be/logs'. python tools/Docs/doc_style.py tools/VibeManager/orch-dict.js --quiet → 'orch-dict.js | 문장 213 | 위반 0'(반영 전 0). 전체 시험은 묶음 마지막 게이트가 실행",
+    "obsolete": null,
+    "note": "packOf, screenSync, checkerScan 이 루트 project.json 대신 vibe-ctx loadProject(root) 를 읽고, root 가 없으면 vibe-ctx projectRoot(VIBE_PROJECT, 작업 폴더)를 씀. 대기 안 20261210203938_INC 는 orch-usercheck.js U3 판정 안이라 이 변경과 관련 없어 also_resolved 에 넣지 않음",
+    "also_resolved": [],
+    "followups": [
+      {
+        "title": "express-mssql 팩 계약에 tobeBe.logDir, port 함수 없음",
+        "evidence": "tools/packs/tobe-be/express-mssql/contract.js:113-125 module.exports 의 tobeBe = { endpoints, spCalls } 뿐. orch-dict pack.beLogDir 가 null 을 받아 NSCM 값 nscm-be/logs 로 돌아감",
+        "targets": [
+          "tools/packs/tobe-be/express-mssql/contract.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: express-mssql 프로젝트의 BE 로그 폴더, 포트 = NSCM 값. 후: 팩 values 의 logDir, port 를 돌려줌",
+        "verify": "express-mssql 팩을 쓰는 프로젝트를 VIBE_PROJECT 로 고르고 require('./tools/VibeManager/orch-dict').pack.beLogDir() 출력. 반영 전 미측정",
+        "rollback": ".bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261217230652_SELF",
+  "earlyClosed": "2026-12-17T23:27:07+09:00",
+  "noWave": true,
+  "restored": true,
+  "repair": {
+    "at": "2026-12-18T00:02:25+09:00",
+    "decision": "revise",
+    "cause": "반영 뒤 orch-dict.js packOf(19~21줄)가 <root>/vibe/project.json 을 읽도록 바뀜. server-service.js:41 이 init 루트로 pack.bePort(r), pack.fePort(r) 를 부름. tools/VibeManager/test/t_server_service.js:56 은 임시 루트에 <r2>/project.json 을 만들어 팩 포트를 찾지 못하고 기본값 8080, 5173 으로 돌아감. 그 결과 60, 61, 62줄 3건 FAIL(2026-12-18 00:00:18 게이트, PASS 15 FAIL 3). 반영 전 게이트(23:56:17)는 348/348 통과. 반영 세션이 같은 원인의 t_orch_watch_fecpu.js:64 는 고쳤으나 t_server_service.js 는 targets 에 없었음",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-18T00-00-39_claude_orch.log",
+    "costUsd": 0.7717215999999998,
+    "sec": 106
+  },
+  "supersededBy": "20261218000227_SELF"
+}

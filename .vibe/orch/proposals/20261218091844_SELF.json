@@ -1,0 +1,38 @@
+{
+  "id": "20261218091844_SELF",
+  "at": "2026-12-18T09:18:44+09:00",
+  "ms": 1797553124869,
+  "source": "self",
+  "status": "pending",
+  "sig": "조회저장 화면에 피벗 행 그룹 기능이 필수로 붙지 않게 조회 저장 패턴 분리 검토",
+  "title": "조회저장 화면에 피벗, 행 그룹 기능이 필수로 붙지 않게 '조회 저장' 패턴 분리 검토",
+  "evidence": "반영 뒤 needsFromSpec([{pattern:'조회저장'}]) needs = grid.bulkEdit, grid.group, pivot (계획 편집 3개 전부)",
+  "targets": [
+    "tools/VibeManager/vm-tobe-propose.js",
+    "tools/VibeManager/test/t_tobe_propose_spec.js",
+    "tools/VibeManager/test/t_tobe_propose.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "조회저장 → 계획 편집(bulkEdit, group, pivot) → PATTERNS '조회 저장': ['grid.bulkEdit', 'excel.io'] 추가 뒤 별칭을 그쪽으로 바꿈",
+  "verify": "node -e needsFromSpec([{pattern:'조회저장'}]) needs id. 지금 grid.bulkEdit, grid.group, pivot → 기대 grid.bulkEdit, excel.io",
+  "rollback": "PATTERNS '조회 저장' 삭제, 별칭을 계획 편집으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216113800_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_tobe_propose.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "autoWaitMs": 1797554674770,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

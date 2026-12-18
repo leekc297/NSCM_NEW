@@ -1,0 +1,31 @@
+{
+  "id": "20261218090327_SELF",
+  "at": "2026-12-18T09:03:27+09:00",
+  "ms": 1797552207661,
+  "source": "self",
+  "status": "pending",
+  "sig": "before_after 기대 방법과 반영 방법 차이 기록",
+  "title": "before_after 기대 방법과 반영 방법 차이 기록",
+  "evidence": "before_after 원문은 'text.split(\"\\n\") 에 \"\\n\" 을 붙여 keepends 로 만듦'. 그대로 적용하면 refs.csv 가 단독 CR 도 한 줄로 세기 때문에 refs 1073(gen_param_map.py 35), 1128(llm_review.py 42)이 '수동'으로 바뀜(Temp 1차 생성에서 확인). 줄 판정은 CR/LF 경계, diff 는 LF 기준으로 반영함. 기대값 v1 은 바꾸지 않음",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py"
+  ],
+  "before_after": "기록만 함",
+  "verify": "없음",
+  "rollback": "없음",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216173746_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797553679475,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

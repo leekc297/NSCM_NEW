@@ -3,7 +3,7 @@
   "at": "2026-12-13T05:43:55+09:00",
   "ms": 1797108235273,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/workbench.js|보고의남은항목을거르지않고추천프롬프트로만들어창다시로드뒤확인항목이그대로추천됨",
   "title": "사용자 지시 R571 같은 문제: tools/VibeManager/workbench.js:3463 보고의 남은 항목을 거르지 않고 추천 프롬프트로 만들어 '창 다시 로드 뒤 확인' 항목이 그대로 추천됨. addItems(3464줄), suggRec 의 미확인 ",
   "evidence": "규칙 R571 \"VM 이 띄운 AI 의 보고와 추천 프롬프트는 VS Code 창 다시 로드 뒤 실제 창 확인을 남은 항목에 넣지 않고 본문에 1줄로만 적음\" (원래 지시 2026-12-10 13:10 \"창을 다시 로드한뒤에 확인을 하는 것은 남은 항목에서 제외해주세요.\") · tools/VibeManager/workbench.js:3463 function remainItems(lines){return secItems(lines,/^남은 (항목|일|작업)(?![은이가]? *(없|0건))/,/남은 (항목|일|작업)(은|이)? *(없|0건)/);}",
@@ -118,7 +118,58 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T12:20:13+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T12:20:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10721, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:19:50), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self1220"
+    },
+    {
+      "at": "2026-12-17T12:20:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17 12:26:51",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-17T12:29:38+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10724, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17 12:29:40",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261217122939_SELF"
+    },
+    {
+      "at": "2026-12-17T12:29:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-17 12:21~12:26. node --check tools/VibeManager/workbench.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. run_all.js --only(113개): 반영 전 'ALL OK 파일 113/113 PASS 5120 FAIL 0' → 반영 뒤 1차 'FAIL t_wb_vma_style.js ⑯ 기본 추천 글'(R571 과 반대인 옛 기대값, 표본 수정) → 2차 'ALL OK 파일 113/113 PASS 5123 FAIL 0 75.1s'. t_sugg_reply.j · 변경 5개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/workbench.js.style.csv, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-17T12-20-36_20261213054355SELF_claude_orch.log",
+      "sec": 372,
+      "costUsd": 1.1346451999999998,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/test/t_sugg_reply.js",
+        "tools/VibeManager/test/t_wb_vma_style.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T12:51:06+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T12:49:55+09:00"
+    }
+  ],
   "plain": {
     "what": "VM 이 띄운 AI 의 보고와 추천 프롬프트는 VS Code 창 다시 로드 뒤 실제 창 확인을 남은 항목에 넣지 않고 본문에 1줄로만 적음 규칙을 tools/VibeManager/workbench.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -230,5 +281,69 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": "앞 차례 대기: 20261204193211_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797477611157,
+  "autoFp": "d7089699cb",
+  "applyStartMs": 1797477636067,
+  "aiEndMs": 1797478008398,
+  "verifyJudge": {
+    "at": "2026-12-17T12:26:53+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10724, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261217_self1220",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1797478176129,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_sugg_reply.js",
+      "tools/VibeManager/test/t_wb_vma_style.js"
+    ],
+    "verify_result": "2026-12-17 12:21~12:26. node --check tools/VibeManager/workbench.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. run_all.js --only(113개): 반영 전 'ALL OK 파일 113/113 PASS 5120 FAIL 0' → 반영 뒤 1차 'FAIL t_wb_vma_style.js ⑯ 기본 추천 글'(R571 과 반대인 옛 기대값, 표본 수정) → 2차 'ALL OK 파일 113/113 PASS 5123 FAIL 0 75.1s'. t_sugg_reply.js: 'PASS ⑩ 창 다시 로드 뒤 확인 판정(R571)', 'PASS ⑪ remainItems, addItems, suggRec 가 다시 로드 확인을 거름(R571)', 'PASS ⑫ 남은 항목이 다시 로드 확인뿐이면 0건, 다른 항목은 유지', 'ALL PASS'. t_webview_syntax.js: 'ALL PASS'. doc_style.py workbench.js --quiet: '위반 2'(반영 전 2 → 반영 뒤 2)",
+    "verify_items": [],
+    "obsolete": null,
+    "resolved_by": null,
+    "also_resolved": [],
+    "followups": [
+      {
+        "title": "VMO 창 추천(orchestra.js sgPick)과 AI 추천(next-prompt.js)에서 '창 다시 로드 뒤 확인' 항목 빼기(R571 남은 부분)",
+        "evidence": "개선안 20261213054355_SELF before_after 에 sgPick, next-prompt.js PROMPT, clean() 이 있으나 targets 에 orchestra.js, next-prompt.js 가 없어 반영하지 않음. orchestra.js:1126 sgItems, 1130 sgPick 에 다시 로드 판정 없음. next-prompt.js 에 '다시 로드' 글 0건(grep), clean 은 17줄",
+        "targets": [
+          "tools/VibeManager/orchestra.js",
+          "tools/VibeManager/next-prompt.js",
+          "tools/VibeManager/test/t_sugg_reply.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: sgPick 결과와 AI 추천 글에 '창 다시 로드 뒤 확인' 항목이 남음. 후: orchestra.js sgPick 이 workbench.js reloadChk 와 같은 판정('다시 로드|리로드|reload' 와 '확인'이 같이 든 줄)으로 항목을 거름. next-prompt.js PROMPT 에 '창 다시 로드 뒤 확인은 추천하지 않음' 1줄을 더하고, clean() 은 같은 판정에 걸리면 null 을 돌려줌",
+        "verify": "node tools/VibeManager/test/t_sugg_reply.js tools/VibeManager: 지금 ALL PASS(⑫까지). sgPick, clean 의 다시 로드 판정 시험을 더하면 반영 전 FAIL, 반영 뒤 ALL PASS 기대(반영 전 미측정). grep -c '다시 ?로드' tools/VibeManager/next-prompt.js 지금 0건 → 반영 뒤 1건 이상",
+        "rollback": "orchestra.js, next-prompt.js 의 .bak 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ],
+    "note": "범위 = workbench.js 와 targets 안 시험. reloadChk(workbench.js:3681)를 더하고 remainItems(3683), addItems(3684), suggRec(3687)에 연결함. t_wb_vma_style.js:92 의 옛 기대값(미확인 '창 다시 로드 필요' 를 추천)이 R571 과 반대라 기대값을 기본 추천 글로 바꾸고, 다시 로드와 무관한 미확인 표본을 더함. workbench.js 는 다른 반영과 같이 쓰는 파일이라 필요한 줄만 Edit 로 고침. 같은 파일 대기 안 10건은 이 변경과 관계가 없어 also_resolved 에 넣지 않음. 설치 폴더 복사와 CHANGELOG 는 VMO 가 함. 창 다시 로드 뒤 실제 창 확인은 본문 1줄로만 둠(A-19)."
+  },
+  "snap": "prop_20261213054355_SELF",
+  "effectiveMs": 1797479395126,
+  "effectiveAt": "2026-12-17T12:49:55+09:00"
 }

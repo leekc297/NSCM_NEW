@@ -1,0 +1,8 @@
+  [0.01s] 1행
+  [0.18s] 1591행
+body_before.sql 102169
+  [0.03s] 46행
+spec_before.sql 1518
+  [0.02s] 2행
+LAST_DDL PACKAGE 2026-11-24 13:53:45 VALID
+LAST_DDL PACKAGE BODY 2026-12-08 13:54:00 VALID

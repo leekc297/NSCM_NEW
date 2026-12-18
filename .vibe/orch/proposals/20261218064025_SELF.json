@@ -1,0 +1,137 @@
+{
+  "id": "20261218064025_SELF",
+  "at": "2026-12-18T06:40:25+09:00",
+  "ms": 1797543625554,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/docs/popup_book.py|팝업화면설계서를저장한뒤문서기준검사설계서용어검사문장규칙검사를돌리지않고위반건",
+  "title": "사용자 지시 R618 같은 문제: tools/Docs/popup_book.py:151 팝업 화면설계서를 저장한 뒤 문서 기준 검사, 설계서 용어 검사, 문장 규칙 검사를 돌리지 않고 위반 건수도 출력하지 않음",
+  "evidence": "규칙 R618 \"문서 생성기는 마지막 단계에서 문서 기준 검사와 문장 규칙 검사를 자동으로 돌려 위반 건수를 출력함\" (원래 지시 2026-12-16 14:08 \"남은 항목 진행해 주세요. 생성기 마지막 단계에 설계서 검사를 자동으로 연결하는 일. 다른 세션의 생성기 작업이 끝난 뒤에 할 수 있습니다.\") · tools/Docs/popup_book.py:151 wb.active = 1; wb.save(out)",
+  "targets": [
+    "tools/Docs/popup_book.py"
+  ],
+  "before_after": "저장 전 design_words.apply(wb), doc_style.before_save(wb)를 부름. 저장 뒤 design_words.check(out), doc_style.after_save(out) 건수를 출력하고 위반이 있으면 종료코드 3을 냄(make_docs.py 1425~1437행과 같음)",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Docs/popup_book.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T09:08:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T09:09:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작 전에 VMO 가 다시 시작됨(창 다시 로드). 다시 대기"
+    },
+    {
+      "at": "2026-12-18T09:11:13+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T09:12:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:06:14), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0912"
+    },
+    {
+      "at": "2026-12-18T09:13:23+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T09:14:46+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18T09:14:46+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 09:13:47 반영 전: python -m py_compile tools/Docs/popup_book.py → compile_ok, design_words/doc_style 호출 줄 0건 → 반영 뒤(09:16): py_compile → compile_ok · python tools/Docs/doc_style.py tools/Docs/popup_book.py → 'popup_book.py | 문장 51 | 위반 0 |' · 기존 팝업 설계서에 design_words.check → 'design_words 0', doc_style. · 변경 11개 파일 · 대상 목록 밖 변경 2개: tools/Docs/test_ui_design.py, Doc/_doc_style/popup_book.py.style.csv",
+      "log": ".vibe\\logs\\2026-12-18T09-13-23_20261218064025SELF_claude_orch.log",
+      "sec": 71,
+      "costUsd": 0.7407815999999999,
+      "files": [
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "Doc/vm_multi_project/p9/patches/_gen/verify_patches.py",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "tools/CloudPkg/cloud_pkg.py",
+        "tools/Docs/test_ui_design.py",
+        "tools/Docs/ui_design.py",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_checkerscan.js",
+        "Doc/_doc_style/popup_book.py.style.csv",
+        "tools/Docs/popup_book.py"
+      ]
+    },
+    {
+      "at": "2026-12-18T09:24:18+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11033, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "deletes": [],
+  "plain": {
+    "what": "문서 생성기는 마지막 단계에서 문서 기준 검사와 문장 규칙 검사를 자동으로 돌려 위반 건수를 출력함 규칙을 tools/Docs/popup_book.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R618|tools/Docs/popup_book.py",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1797552664331,
+  "autoFp": "7021bf53f5",
+  "applyStartMs": 1797552803928,
+  "aiEndMs": 1797552874665,
+  "verifyJudge": {
+    "at": "2026-12-18T09:14:46+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0912",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797552886403,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/Docs/popup_book.py"
+    ],
+    "verify_result": "09:13:47 반영 전: python -m py_compile tools/Docs/popup_book.py → compile_ok, design_words/doc_style 호출 줄 0건 → 반영 뒤(09:16): py_compile → compile_ok · python tools/Docs/doc_style.py tools/Docs/popup_book.py → 'popup_book.py | 문장 51 | 위반 0 |' · 기존 팝업 설계서에 design_words.check → 'design_words 0', doc_style.after_save → '[문장 규칙] 위반 0, 문장 253개, SCP_SSP_팝업_화면설계서_v1.0.xlsx'. 생성기 build 실행과 종료코드 3 경로는 미실행(기존 설계서를 old/ 로 옮기고 다시 만들기 때문). run_all.js 는 묶음 지시로 미실행",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js 는 '전체 시험 실행하지 않음' 묶음 지시로 VMO 게이트가 묶음 끝에 1회 실행. 웹뷰 파일이 아니어서 t_webview_syntax.js 해당 없음. 대신 py_compile 통과, doc_style 소스 위반 0 확인"
+      }
+    ],
+    "obsolete": null,
+    "resolved_by": null,
+    "followups": [],
+    "note": "popup_book.py:151 저장 전 doc_style.before_save(wb), design_words.apply(wb) 호출. 저장 뒤 design_words.check(out), doc_style.after_save(out) 건수 출력. 위반 또는 검사 실패 시 '[FAIL] 팝업 설계서 검사 위반' 출력 후 종료코드 3(make_docs.py save 1419~1439행과 같은 방식). 앞선 반영 20261217210252_SELF 는 옵션 처리(158~164행)만 바꿔 이번 변경과 겹치지 않음"
+  },
+  "snap": "prop_20261218064025_SELF",
+  "earlyClosed": "2026-12-18T09:14:46+09:00"
+}

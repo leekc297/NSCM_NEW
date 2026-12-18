@@ -1,0 +1,26 @@
+diff --git a/tools/packs/tobe-grid/tanstack-table-v8/selftest.js b/tools/packs/tobe-grid/tanstack-table-v8/selftest.js
+--- a/tools/packs/tobe-grid/tanstack-table-v8/selftest.js
++++ b/tools/packs/tobe-grid/tanstack-table-v8/selftest.js
+@@ -11,18 +11,19 @@
+ const path = require('path');
+ const { pathToFileURL } = require('url');
+ 
+-const ROOT = path.resolve(__dirname, '..', '..', '..', '..');
++const ROOT = require(path.join(__dirname, '..', '..', '..', 'tools', 'VibeManager', 'vibe-ctx.js')).projectRoot();
++const PACKS = path.resolve(__dirname, '..', '..'); // 팩 폴더: 이동 전 tools/packs, 이동 뒤 <CORE>/packs (개선안 20261213205500_SELF)
+ const results = [];
+ const T = (name, ok, detail) => { results.push({ name, ok: !!ok }); console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${detail ? ' | ' + detail : ''}`); };
+ const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, ''));
+ const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+ 
+ async function main() {
+   const pack = readJson(path.join(__dirname, 'pack.json'));
+   const C = require('./contract.js');
+-  const cv = readJson(path.join(ROOT, 'tools', 'packs', 'contract_v1.json'));
++  const cv = readJson(path.join(PACKS, 'contract_v1.json'));
+ 
+   // T1
+   try {
+-    const sa = require(path.join(ROOT, 'tools', 'packs', 'selftest_all.js'));
++    const sa = require(path.join(PACKS, 'selftest_all.js'));
+     const ck = sa.checkPack(pack, __dirname, cv, {});

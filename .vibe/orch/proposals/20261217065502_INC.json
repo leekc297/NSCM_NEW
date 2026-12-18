@@ -1,0 +1,48 @@
+{
+  "id": "20261217065502_INC",
+  "at": "2026-12-17T06:55:02+09:00",
+  "ms": 1797458102879,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un 게이트 소요 항목에 표본 시각 lastms 를 넣어 vmo 가 해결한 같은 구간을 다시 올리지 않음",
+  "title": "U49 게이트 소요 항목에 표본 시각 lastMs 를 넣어 VMO 가 해결한 같은 구간을 다시 올리지 않음",
+  "evidence": "orch-usercheck.js:1883 U49 항목은 ms: g.end 만 넣고 lastMs 없음. 사건 evidence 에도 lastMs 없음(20261217_064707_R12_ALL.json). orch-selfcheck.js:1348~1353 userGone, :1361, :1376. 20261216_234913_R12_ALL_3, 20261216_234914_R12_ALL_2 resolved 뒤 06:47 같은 key, 같은 detail 로 재올림 2건",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "전: U49 항목에 lastMs 가 없어 VMO 가 해결한 같은 구간(같은 key, 같은 회차)이 S13 점검마다 새 사건으로 올라오고 에이전트를 다시 부름. 후: gateDurationLong out.push 에 lastMs: g.end 를 더함. 대기 안 20261217043958_INC(resolved 사건도 userGone 비교, lastMs 둘 다 있을 때 항목 lastMs <= 사건 lastMs 면 건너뜀)와 함께 반영되면 같은 구간은 다시 올리지 않음. 새 회차가 묶음에 더해지면 g.end 가 커져 다시 올림",
+  "verify": "t_orch_usercheck.js U49 표본에 'fail 항목 lastMs === 마지막 회차 ms' 검사 추가. node tools/VibeManager/test/run_all.js 통과. 지금 값: U49 같은 구간 재올림 2건(12-17 06:47). 기대: 20261217043958_INC 와 함께 반영 뒤 같은 key 같은 lastMs 재올림 0건",
+  "rollback": "orch-usercheck.js gateDurationLong 의 lastMs: g.end 한 칸과 추가한 시험 줄 삭제",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "U49 감지기의 항목 칸 1개 누락이 원인임. 해결한 사건 재올림이라는 공통 구조는 대기 안 20261217043958_INC 가 다룸. 이 안은 U49 를 그 구조에 맞추는 1건이라 L2",
+  "incident": "20261217_064707_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-17T06:56:38+09:00",
+      "by": "VMO",
+      "what": "이 안과 같다고 적은 안(출처 incident). 새 안 대신 이 안에 붙임: VMO 가 해결한 U49 같은 구간 다시 올림 방지(대기 안 20261217065502_INC, 20261217043958_INC 와 같음) · 근거 orch-usercheck.js:1868, 1883 · orch-selfcheck.js:1349, 1376 · orch-watch.js:101 · 사건 20261216_234914_R12_ALL_2(resolved 05:36), 20261217_064707_R12_ALL_2(detail 같음) · 사건 20261217_064707_R12_ALL_2"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U49|20261213043228_SELF,20261212143721_SELF,20261216074610_SELF,20261216080944_SELF,20261216081135_SELF|1797393269718"
+    ],
+    "funcs": [
+      {
+        "file": "orch-usercheck.js",
+        "fn": "gateDurationLong"
+      },
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "userGone"
+      }
+    ],
+    "events": []
+  },
+  "kind": "detector",
+  "changeKind": "defect",
+  "waitNote": "앞 차례 대기: 20261217043958_INC"
+}

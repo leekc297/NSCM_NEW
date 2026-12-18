@@ -82,9 +82,16 @@ function norm(x) {
 // 개선안 20261210013334_SELF(L4 원장 20261204025953_VISION 단계 2): 넓은 조건 = 효력 뒤 사건 전부를 잡는 조건. 셈에 넣지 않고 broad 에 표시함
 //   R12 단독, 'R12|S숫자' 뒤 칸 없음(자가점검 항목 전체), events type incident(사건 이벤트 전체). 20261202091416_SELF 서명이 U8 과 원인이 다른 R12 사건까지 세어 L4 오판
 const isBroadRule = r => r === 'R12' || /^R12\|S\d+$/.test(r);
+// 개선안 20261217011611_INC: 감지기 단위 사건 규칙. 이벤트 조건과 함께 있으면 증상으로 보고 셈에서 뺌(hits)
+const isSymptomRule = r => /^R12\|S13\|U\d+$/.test(r);
 // 개선안 20261213210557_INC: noRunId, running, where 조건 없는 claude.end, chain.start, chain.end 도 넓은 조건(일상 종료, 체인 이벤트 전부를 셈). 20261211172330_INC 서명 claude.end 효력 뒤 23건 전부 source orch, exit 0
 const BROAD_PLAIN = new Set(['claude.end', 'chain.start', 'chain.end']);
-const isBroadEvent = e => !!e && (e.type === 'incident' || (BROAD_PLAIN.has(e.type) && !e.noRunId && !e.running && !(e.where && Object.keys(e.where).length)));
+// 개선안 20261217112232_INC: selfcheck.autoapply 의 where 칸이 ok, status 뿐이면 넓은 조건. 원인 부류와 상관없이 반영 실패를 다 셈
+//   20261217043754_INC, 20261216235857_INC 효력 뒤 3건이 모두 원인 부류 '검증' 실패인데 S8 재발로 올라감. where 에 id, title, cause 같은 다른 칸이 있으면 그대로 셈
+//   where 없는 조건은 종전대로 셈(t_orch_selfcheck.js 20261210202522_INC 표본이 효력 전후 건수 비교를 기대함)
+const AUTOAPPLY_PLAIN_KEYS = new Set(['ok', 'status']);
+const isBroadAutoapply = e => e.type === 'selfcheck.autoapply' && !!e.where && Object.keys(e.where).length > 0 && Object.keys(e.where).every(k => AUTOAPPLY_PLAIN_KEYS.has(k));
+const isBroadEvent = e => !!e && (e.type === 'incident' || isBroadAutoapply(e) || (BROAD_PLAIN.has(e.type) && !e.noRunId && !e.running && !(e.where && Object.keys(e.where).length)));
 
 /** 그 시각 실행 중 판정용: chain.start, chain.end 를 시각 순으로 보고 (ms, wb, screen) 에 열린 체인이 있는지 */
 function runningAt(events) {
@@ -122,6 +129,9 @@ const msOf = x => Number.isFinite(x.ms) ? x.ms : Date.parse(String(x.at || '').r
 function hits(sig, o) {
   const s0 = norm(sig); const res = { n: 0, rules: {}, events: 0, items: [], base: 0, recur: false }; if (!s0) return res;
   const s = Object.assign({}, s0, { rules: s0.rules.filter(r => !isBroadRule(r)), events: s0.events.filter(e => !isBroadEvent(e)) });
+  // 개선안 20261217011611_INC: 넓지 않은 이벤트 조건이 있으면 감지기 단위 사건 규칙(R12|S13|U숫자)은 증상 규칙. 원인과 상관없이 그 감지기 사건을 다 세므로 셈에서 빼고 symptom 에 표시
+  //   20261216020317_INC 서명(R12|S13|U49 + selfcheck staleWhy plan_state.json)이 plan_state.json 0건인 U49 사건 7건을 재발로 셈. 넷째 칸이 있는 규칙(R12|S13|U49|<id>)과 이벤트 조건 없는 서명은 그대로
+  if (s.events.length) { const sym = s.rules.filter(isSymptomRule); if (sym.length) { s.rules = s.rules.filter(r => !isSymptomRule(r)); res.symptom = sym.map(r => `rule:${r}`); } }
   if (s0.broad) { res.broad = s0.broad; if (!s.rules.length && !s.events.length) { res.unmeasured = true; return res; } }
   if (!s.rules.length && !s.events.length) return res;
   const since = Number.isFinite(o && o.sinceMs) ? o.sinceMs : 0; const until = Number.isFinite(o && o.untilMs) ? o.untilMs : Infinity;

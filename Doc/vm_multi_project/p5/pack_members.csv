@@ -1164,26 +1164,26 @@ P0 분류표 L088(E2E lib JavaScript),tools/E2E/lib/saveerr.selftest.js,csharp-w
 P0 분류표 L093(E2E lib TypeScript),tools/E2E/lib/saveprobe.ts,react18-nscm,"react-fe 1줄(첫 222줄), playwright 5줄(첫 122줄), 화면 ID 36줄(첫 10줄)",react-fe,N,"tobeFacts, genGate",react-fe|playwright
 P0 분류표 L095(E2E lib TypeScript),tools/E2E/lib/scenario.ts,react18-nscm,"react-fe 1줄(첫 4줄), 화면 ID 5줄(첫 8줄)",react-fe,N,"tobeFacts, genGate",react-fe
 P0 분류표 L103(E2E lib TypeScript),tools/E2E/lib/snap.ts,wijmo-flexgrid,"wijmo 2줄(첫 51줄), playwright 3줄(첫 1줄), 화면 ID 4줄(첫 26줄)",wijmo,N,tobeProbe,wijmo|playwright
-P0 분류표 Q001(quick 항목(UI 분석·생성·보완 (ID 필요))),tools/VibeManager/quick.json,csharp-winforms,"quick.json 67줄, S1.packone = C# 파서 Fact Pack 생성",csharp-winforms,N,"asisParser, asisLive(선택)",csharp-winforms
-P0 분류표 Q002(quick 항목(UI 분석·생성·보완 (ID 필요))),tools/VibeManager/quick.json,csharp-winforms,"quick.json 83줄, 런처 구동 실측(S1.liveCheck 등)",csharp-winforms,N,"asisParser, asisLive(선택)",csharp-winforms
-P0 분류표 Q007(quick 항목(UI 분석·생성·보완 (ID 필요))),tools/VibeManager/quick.json,mssql,"quick.json 580줄, AS-IS SP 와 TO-BE PROC 결과 대조",mssql,Y,asisDb,mssql;oracle19c
-P0 분류표 Q007(quick 항목(UI 분석·생성·보완 (ID 필요))),tools/VibeManager/quick.json,oracle19c,"quick.json 580줄, AS-IS SP 와 TO-BE PROC 결과 대조",oracle19c,Y,dbConvert,mssql;oracle19c
-P0 분류표 Q038(quick 항목(UI 분석·생성·보완 (ID 필요))),tools/VibeManager/quick.json,mssql,"quick.json 2443줄, AS-IS SP → TO-BE PKG 변환",mssql,Y,asisDb,mssql;oracle19c
-P0 분류표 Q038(quick 항목(UI 분석·생성·보완 (ID 필요))),tools/VibeManager/quick.json,oracle19c,"quick.json 2443줄, AS-IS SP → TO-BE PKG 변환",oracle19c,Y,dbConvert,mssql;oracle19c
-P0 분류표 Q039(quick 항목(UI 분석·생성·보완 (ID 필요))),tools/VibeManager/quick.json,oracle19c,"quick.json 2462줄, Oracle PKG 보완",oracle19c,N,dbConvert,oracle19c
-P0 분류표 Q058(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,react18-nscm,"quick.json 2634줄, BE 8080·FE 5173 재기동 묶음",react18-nscm,Y,"tobeFacts, genGate",react18-nscm;springboot3
-P0 분류표 Q058(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,springboot35-mybatis,"quick.json 2634줄, BE 8080·FE 5173 재기동 묶음",springboot3,Y,genGate,react18-nscm;springboot3
-P0 분류표 Q059(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,react18-nscm,"quick.json 2649줄, BE 8080·FE 5173 기동 묶음",react18-nscm,Y,"tobeFacts, genGate",react18-nscm;springboot3
-P0 분류표 Q059(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,springboot35-mybatis,"quick.json 2649줄, BE 8080·FE 5173 기동 묶음",springboot3,Y,genGate,react18-nscm;springboot3
-P0 분류표 Q060(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,springboot35-mybatis,"quick.json 2662줄, gradlew bootRun, 명령에 be_sso.init.gradle(NSCM 값) 포함",springboot3,N,genGate,springboot3
-P0 분류표 Q061(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,react18-nscm,"quick.json 2677줄, tools/Env/fe_start.cmd(Vite 기동)",react18-nscm,N,"tobeFacts, genGate",react18-nscm
-P0 분류표 Q062(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,react18-nscm,"quick.json 2692줄, BE 8080·FE 5173 종료 묶음",react18-nscm,Y,"tobeFacts, genGate",react18-nscm;springboot3
-P0 분류표 Q062(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,springboot35-mybatis,"quick.json 2692줄, BE 8080·FE 5173 종료 묶음",springboot3,Y,genGate,react18-nscm;springboot3
-P0 분류표 Q063(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,springboot35-mybatis,"quick.json 2705줄, 8080 java 종료, 이름 NSCM BE",springboot3,N,genGate,springboot3
-P0 분류표 Q064(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,react18-nscm,"quick.json 2717줄, 5173 node 종료, 이름 NSCM FE",react18-nscm,N,"tobeFacts, genGate",react18-nscm
-P0 분류표 Q066(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,csharp-winforms,"quick.json 2739줄, IIS Express 8086 + GSCM.Launcher.exe",csharp-winforms,N,"asisParser, asisLive(선택)",csharp-winforms
-P0 분류표 Q067(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,csharp-winforms,"quick.json 2752줄, asis_iis.cmd(IIS Express)",csharp-winforms,N,"asisParser, asisLive(선택)",csharp-winforms
-P0 분류표 Q068(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,csharp-winforms,"quick.json 2767줄, GSCM.Launcher.exe 실행",csharp-winforms,N,"asisParser, asisLive(선택)",csharp-winforms
-P0 분류표 Q073(quick 항목(Git(Upload/Download))),tools/VibeManager/quick.json,react18-nscm,"quick.json 2826줄, gen:icons → gen:i18n, nscm-fe/public/locales",react18-nscm,N,"tobeFacts, genGate",react18-nscm
-P0 분류표 Q089(quick 항목(환경설정)),tools/VibeManager/quick.json,csharp-winforms,"quick.json 2939줄, S8.asisView AS-IS 런처 실측 화면 방식",csharp-winforms,N,"asisParser, asisLive(선택)",csharp-winforms
+P0 분류표 Q001(quick 항목(UI 분석·생성·보완 (ID 필요))),tools/VibeManager/quick.json,csharp-winforms,"quick.json 68줄, S1.packone = C# 파서 Fact Pack 생성",csharp-winforms,N,"asisParser, asisLive(선택)",csharp-winforms
+P0 분류표 Q002(quick 항목(UI 분석·생성·보완 (ID 필요))),tools/VibeManager/quick.json,csharp-winforms,"quick.json 85줄, 런처 구동 실측(S1.liveCheck 등)",csharp-winforms,N,"asisParser, asisLive(선택)",csharp-winforms
+P0 분류표 Q007(quick 항목(UI 분석·생성·보완 (ID 필요))),tools/VibeManager/quick.json,mssql,"quick.json 631줄, AS-IS SP 와 TO-BE PROC 결과 대조",mssql,Y,asisDb,mssql;oracle19c
+P0 분류표 Q007(quick 항목(UI 분석·생성·보완 (ID 필요))),tools/VibeManager/quick.json,oracle19c,"quick.json 631줄, AS-IS SP 와 TO-BE PROC 결과 대조",oracle19c,Y,dbConvert,mssql;oracle19c
+P0 분류표 Q038(quick 항목(UI 분석·생성·보완 (ID 필요))),tools/VibeManager/quick.json,mssql,"quick.json 2681줄, AS-IS SP → TO-BE PKG 변환",mssql,Y,asisDb,mssql;oracle19c
+P0 분류표 Q038(quick 항목(UI 분석·생성·보완 (ID 필요))),tools/VibeManager/quick.json,oracle19c,"quick.json 2681줄, AS-IS SP → TO-BE PKG 변환",oracle19c,Y,dbConvert,mssql;oracle19c
+P0 분류표 Q039(quick 항목(UI 분석·생성·보완 (ID 필요))),tools/VibeManager/quick.json,oracle19c,"quick.json 2700줄, Oracle PKG 보완",oracle19c,N,dbConvert,oracle19c
+P0 분류표 Q058(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,react18-nscm,"quick.json 2847줄, BE 8080·FE 5173 재기동 묶음",react18-nscm,Y,"tobeFacts, genGate",react18-nscm;springboot3
+P0 분류표 Q058(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,springboot35-mybatis,"quick.json 2847줄, BE 8080·FE 5173 재기동 묶음",springboot3,Y,genGate,react18-nscm;springboot3
+P0 분류표 Q059(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,react18-nscm,"quick.json 2862줄, BE 8080·FE 5173 기동 묶음",react18-nscm,Y,"tobeFacts, genGate",react18-nscm;springboot3
+P0 분류표 Q059(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,springboot35-mybatis,"quick.json 2862줄, BE 8080·FE 5173 기동 묶음",springboot3,Y,genGate,react18-nscm;springboot3
+P0 분류표 Q060(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,springboot35-mybatis,"quick.json 2875줄, gradlew bootRun, 명령에 be_sso.init.gradle(NSCM 값) 포함",springboot3,N,genGate,springboot3
+P0 분류표 Q061(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,react18-nscm,"quick.json 2890줄, tools/Env/fe_start.cmd(Vite 기동)",react18-nscm,N,"tobeFacts, genGate",react18-nscm
+P0 분류표 Q062(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,react18-nscm,"quick.json 2905줄, BE 8080·FE 5173 종료 묶음",react18-nscm,Y,"tobeFacts, genGate",react18-nscm;springboot3
+P0 분류표 Q062(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,springboot35-mybatis,"quick.json 2905줄, BE 8080·FE 5173 종료 묶음",springboot3,Y,genGate,react18-nscm;springboot3
+P0 분류표 Q063(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,springboot35-mybatis,"quick.json 2918줄, 8080 java 종료, 이름 NSCM BE",springboot3,N,genGate,springboot3
+P0 분류표 Q064(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,react18-nscm,"quick.json 2930줄, 5173 node 종료, 이름 NSCM FE",react18-nscm,N,"tobeFacts, genGate",react18-nscm
+P0 분류표 Q066(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,csharp-winforms,"quick.json 2953줄, IIS Express 8086 + GSCM.Launcher.exe",csharp-winforms,N,"asisParser, asisLive(선택)",csharp-winforms
+P0 분류표 Q067(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,csharp-winforms,"quick.json 2967줄, asis_iis.cmd(IIS Express)",csharp-winforms,N,"asisParser, asisLive(선택)",csharp-winforms
+P0 분류표 Q068(quick 항목(Server(Start/Finish))),tools/VibeManager/quick.json,csharp-winforms,"quick.json 2983줄, GSCM.Launcher.exe 실행",csharp-winforms,N,"asisParser, asisLive(선택)",csharp-winforms
+P0 분류표 Q073(quick 항목(Git(Upload/Download))),tools/VibeManager/quick.json,react18-nscm,"quick.json 3042줄, gen:icons → gen:i18n, nscm-fe/public/locales",react18-nscm,N,"tobeFacts, genGate",react18-nscm
+P0 분류표 Q089(quick 항목(환경설정)),tools/VibeManager/quick.json,csharp-winforms,"quick.json 3179줄, S8.asisView AS-IS 런처 실측 화면 방식",csharp-winforms,N,"asisParser, asisLive(선택)",csharp-winforms
 P0 분류표 R16(VMO 감시),tools/VibeManager/orch-watch.js,react18-nscm,"orch-dict.js 36줄, orch-watch.js 23줄 TITLE, 5173 Vite 개발 서버 CPU",react18-nscm,N,"tobeFacts, genGate",react18-nscm

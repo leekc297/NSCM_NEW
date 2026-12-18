@@ -1,0 +1,84 @@
+{
+ "proposal": {
+  "id": "20261218060121_SELF",
+  "title": "t_job_runner.js R589 시험에서 지연 없는 다음 화면(TST0082)이 시간 상한을 받지 않게 해 동시 실행 부하와 무관하게 판정",
+  "evidence": "diag_in.json S2 items S2|flaky|t_job_runner.js: 'FAIL R589 상한 넘은 화면 = 보류(실패 아님), 다음 화면 계속 진행 TST0081:hold TST0082:hold' 2026-12-17T18:04:49, 마지막 19:08:35. 지연 없는 TST0082 까지 보류됨. openIncidents 20261217_021329_R12_ALL(U101 t_job_runner.js) open, S7 미해결 27시간. tools/VibeManager/job-runner.js:288 은 화면마다 시작할 때 loadCfg() 로 holdMin 을 읽고 289행 setInterval 이 경과 시간 >= holdS 면 보류함. tools/VibeManager/test/t_job_runner.js:195 는 두 화면 모두에 jobItemHoldMin 0.05(3초)를 걸고, 17행 doc.js 는 TST0082 를 지연 없이 처리하지만 체인 2단계라 node 를 2번 띄움. 전체 시험 동시 실행 부하에서 이 시간이 3초를 넘으면 TST0082 도 보류됨. open_proposals.md 에 t_job_runner 대상 안 없음(Grep 0건)",
+  "targets": [
+   "tools/VibeManager/test/t_job_runner.js"
+  ],
+  "before_after": "전: R589 블록(195~199행)은 harness.json 에 jobItemHoldMin 0.05 를 써 둔 채 TST0081, TST0082 를 차례로 돌림. TST0082 도 3초 상한을 받아 부하가 크면 보류됨. 후: 17행 doc.js 에 unlimit.txt 처리를 더함. 화면 ID 가 unlimit.txt 에 있으면 시작 때 tools/Harness/harness.json 의 orch.jobItemHoldMin, jobItemSkipMin 을 0 으로 다시 씀. R589 블록에서 unlimit.txt 에 TST0081 을 넣음. TST0081 은 이미 시작 때 3초 상한을 읽었으므로(job-runner.js:288) 보류 판정은 그대로임. TST0082 는 상한 0(끔)을 읽어 부하와 상관없이 done 이 됨. 199~203행 기대값(TST0081 hold, TST0082 done, 요약 '기준 0.05분', slowhold 1, done 1)은 그대로 두고 블록 끝 210행에서 unlimit.txt 를 비움. SKIP 블록(207~209행)은 unlimit.txt 가 비어 있어 바뀌지 않음",
+  "verify": "node tools/VibeManager/test/t_job_runner.js : 반영 전 미측정(이 세션 node 사용 불가). 반영 뒤 기대 = R589 검사 7건 PASS, 검사 수는 반영 전과 같음. 부하 재현: node tools/VibeManager/test/run_all.js tools/VibeManager --only t_job_runner.js,t_orch_wave.js,t_agent_after_result.js,t_job_par.js 를 3번 돌려 'R589 상한 넘은 화면 = 보류' FAIL 0건(반영 전 같은 조합 미측정)",
+  "sig": "t_job_runner rn fast screen unlimited",
+  "check": "S2",
+  "selfKey": "S2|flaky|t_job_runner.js"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "node tools/VibeManager/test/t_job_runner.js tools/VibeManager: 반영 전 PASS 72, ALL PASS (06:02) → 반영 뒤 PASS 72, ALL PASS (06:08). node --check 통과"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "R589 검사 7건 PASS → 7건 PASS. 'R589 상한 넘은 화면 = 보류(실패 아님), 다음 화면 계속 진행 TST0081:hold TST0082:done'. 검사 수 같음"
+   },
+   {
+    "n": 3,
+    "result": "pass",
+    "note": "기대값 바로잡음 인정 안 됨. run_all.js --only t_job_runner,t_orch_wave,t_agent_after_result,t_job_par 3회: 반영 전 3회 'ALL OK 파일 4/4 PASS 189 FAIL 0' → 반영 뒤 3회 'ALL OK 파일 4/4 PASS 189 FAIL 0 77.6s'. 적힌 명령(.js 포함)은 파일 0/0 이라 .js 를 뗌(run_all.js:14). 반영 전에도 FAIL 이 재현되지 않음",
+    "expect": "R589 상한 넘은 화면 = 보류 FAIL 0건(명령은 --only 에 .js 없이)"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/test/t_job_runner.js"
+  ],
+  "verify_result": "2026-12-18 06:02~06:12. t_job_runner.js 단독 PASS 72 → 72 ALL PASS, R589 7건 PASS → 7건 PASS. 부하 조합 3회 PASS 189 FAIL 0 → 3회 PASS 189 FAIL 0. 반영 전 FAIL 재현 안 됨",
+  "obsolete": null,
+  "note": "doc.js 가 unlimit.txt 에 있는 화면 시작 때 harness.json orch.jobItemHoldMin, jobItemSkipMin 을 0 으로 씀(다른 키 유지). R589 묶음에서 TST0081 등록, 묶음 끝에서 비움. job-runner.js:288 이 화면 시작 때 loadCfg 를 1회 읽으므로 TST0081 은 3초 상한 유지, TST0082 는 상한 0",
+  "followups": [
+   {
+    "title": "개선안 verify 의 run_all.js --only 인자를 .js 없는 이름으로 적기",
+    "evidence": "tools/VibeManager/test/run_all.js:14 가 f.replace(/\\.js$/,'') 로 비교함. '--only t_job_runner.js,...' 출력 'ALL OK 파일 0/0 PASS 0'",
+    "targets": [
+     "tools/VibeManager/test/run_all.js"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "전: --only 에 .js 를 붙이면 파일 0개가 돌고 ALL OK. 후: 이름 끝 .js 를 떼고 비교하거나, 잡힌 파일 0개면 FAIL 로 끝냄",
+    "verify": "node tools/VibeManager/test/run_all.js tools/VibeManager --only t_job_runner.js : 지금 '파일 0/0 ALL OK', 반영 뒤 기대 '파일 1/1'",
+    "rollback": "run_all.js 를 반영 전 사본으로 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "06:01:26 VMO 자동(게이트 통과 조건): 승인",
+  "06:01:35 VMO: 반영 전 게이트:구문 검사 117개 파일 통과, 시험 351/351개 파일 통과(PASS 10946, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 04:28:08), 정의 정합 통과 · 백업 태그 20261218_self0601",
+  "06:01:38 VMO: 반영 시작",
+  "06:13:22 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "06:13:22 VMO: 반영 실패. 검증 실패: 실행한 항목 실패 1건(v3). 2026-12-18 06:02~06:12. t_job_runner.js 단독 PASS 72 → 72 ALL PASS, R589 7건 PASS → 7건 PASS. 부하 조합 3회 PASS 189 FAIL 0 → 3회 PASS 189 FAIL 0. 반영 전 FAIL 재현 안 됨 · 대상 파일 1개 복원(t_job_runner.js AI 편집 3건만 되돌림(반영 전과 같음)) · 대상 밖 변경 tools/VibeManager/WORKLOG.md 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261218060121_SELF",
+ "heldFollowups": [
+  {
+   "title": "개선안 verify 의 run_all.js --only 인자를 .js 없는 이름으로 적기",
+   "evidence": "tools/VibeManager/test/run_all.js:14 가 f.replace(/\\.js$/,'') 로 비교함. '--only t_job_runner.js,...' 출력 'ALL OK 파일 0/0 PASS 0'",
+   "targets": [
+    "tools/VibeManager/test/run_all.js"
+   ]
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": [],
+ "relExpect": true,
+ "restart": false
+}

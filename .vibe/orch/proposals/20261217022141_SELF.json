@@ -1,0 +1,140 @@
+{
+  "id": "20261217022141_SELF",
+  "at": "2026-12-17T02:21:41+09:00",
+  "ms": 1797441701585,
+  "source": "self",
+  "status": "rejected",
+  "sig": "un 시험의 orch agent.js slotev 개수 기대값 n 이 n_inc 반영 뒤 n와 맞지 않음",
+  "title": "U3 시험의 orch-agent.js slotEv 개수 기대값(4)이 20261212131316_INC 반영 뒤 5와 맞지 않음",
+  "evidence": "tools/VibeManager/test/t_orch_usercheck.js:2251 출력 'FAIL … take 5 free 5'. git diff tools/VibeManager/orch-agent.js 에서 reserve 와 release 에 side 자리용 slotEv('take'), slotEv('free') 가 1쌍 추가됨",
+  "targets": [
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "지금: take 4, free 4 를 기대함. 새: 20261212131316_INC 반영 결과에 맞춰 take 5, free 5 를 기대하거나 개수 대신 함수별 기록 유무를 봄\n[합친 안 20261217022144_SELF] t_orch_usercheck.js 의 orch-agent.js slotEv take 개수 시험 기대값을 동시 반영 안 뒤 소스에 맞춤: 전: take 4, free 4 를 기대함. 후: 그 안이 넣은 자리 잡기, 놓기 개수에 맞추고, 새 take 마다 free 가 짝지어지는지 검사함 / 검증: node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager. 지금 FAIL 1건(take 5 free 4). 기대 FAIL 0건",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js 의 해당 줄. 지금 FAIL(take 5 free 5), 기대 PASS",
+  "rollback": "기대값을 4로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-17 02:21:53",
+      "by": "VMO",
+      "what": "같은 시험 파일 t_orch_usercheck.js 을 고치는 대기 안 1건을 합침: 20261217022144_SELF"
+    },
+    {
+      "at": "2026-12-17T02:22:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T02:22:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10366, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 02:21:37), 정의 정합 통과 · 백업 태그 20261217_self0222"
+    },
+    {
+      "at": "2026-12-17T02:22:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17 02:23:53",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-17T02:23:53+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 검증 실패: 실행한 항목 실패 1건(v2). 반영 전 2026-12-17 02:22:58: node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 'PASS ... take 4 free 4', ALL PASS → 반영 뒤 2026-12-17 02:23:32: node --check SYNTAX_OK, 같은 시험 'PASS ... tak · 대상 파일 1개 복원(t_orch_usercheck.js AI 편집 1건만 되돌림(반영 전과 같음))",
+      "kind": "fail",
+      "cause": "검증",
+      "log": ".vibe\\logs\\2026-12-17T02-22-16_claude_orch.log",
+      "sec": 91,
+      "costUsd": 0.6962186000000001,
+      "files": [
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T02:24:33+09:00",
+      "by": "VMO 권장안",
+      "what": "반려 — VMO 권장안 반려(사람 판단 없이 진행, 사용자 지시 2026-12-03): 개선안이 고치려던 시험 실패(take 5)는 원인이 된 안이 되돌려지면서 이미 없어졌습니다. 자리 잡기 개수를 다시 바꾸는 일은 고친 안 20261216213338_SELF 가 맡으므로 이 안에서 할 일이 없습니다. 원인 20261212131316_INC 반영이 2026-12-16 21:32:18 게이트 실패로 orch-agent.js 를 복원하고 superseded 됨(proposals/20261212131316_INC.json history). 지금 orch-agent.js slotEv take 4건(743,893,948,955), free 4건(748,906,949,1010)이고 t_orch_usercheck.js:2350 기대값 4/4 와 맞음. 반영 세션 실측 2026-12-17 02:22:58 P"
+    },
+    {
+      "at": "2026-12-17 02:24:34",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261217022434_SELF"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261214050327_SELF",
+  "kind": "detector",
+  "changeKind": "request",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797441719370,
+  "autoFp": "f289ca0c33",
+  "applyStartMs": 1797441736894,
+  "aiEndMs": 1797441828398,
+  "verifyJudge": {
+    "at": "2026-12-17T02:23:53+09:00",
+    "verified": false,
+    "text": "실행 통과 1건, 실패 1건",
+    "why": "실행한 항목 실패 1건(v2)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 실행. 해당 줄 1215 'PASS orch-agent.js reserve, release, withLock, drain, 대화 = ai.slot take/free 기록 take 4 free 4 {drain,대화,withLock,reserve,release 모두 true}', 끝 줄 ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "expect": "PASS(take 4 free 4 또는 take=free 짝 일치)",
+        "note": "기대값 바로잡음 인정 안 됨. 반영 전 측정이 FAIL(take 5 free 5)이 아니고 PASS take 4 free 4 였음(orch-agent.js 작업본에 side 자리 slotEv 없음). 반영 뒤 PASS, ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "반영 전 2026-12-17 02:22:58: node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 'PASS ... take 4 free 4', ALL PASS → 반영 뒤 2026-12-17 02:23:32: node --check SYNTAX_OK, 같은 시험 'PASS ... take 4 free 4 {\"drain\":true,\"대화\":true,\"withLock\":true,\"reserve\":true,\"release\":true}', ALL PASS",
+    "obsolete": null,
+    "note": "개수 4 고정을 함수별 기록 유무와 take=free 짝 검사(take 4 이상)로 바꿈. side 자리 쌍이 다시 들어와 5/5 가 돼도 통과함. 개선안이 적은 반영 전 값 FAIL(take 5 free 5)과 실측 PASS(take 4 free 4)가 다름. orch-agent.js:743,893,948,955 take, 748,906,949,1010 free.",
+    "followups": [
+      {
+        "title": "20261212131316_INC 의 side 자리 slotEv 쌍이 orch-agent.js 작업본에 없음",
+        "evidence": "개선안 근거는 git diff 에 side 자리 slotEv('take'), slotEv('free') 쌍이 추가됐다고 적었으나 2026-12-17 02:22 grep 결과 orch-agent.js 의 take 4건(743,893,948,955), free 4건(748,906,949,1010)뿐임. 시험 기대값 차이: 개선안 FAIL(take 5 free 5) → 실측 PASS(take 4 free 4)",
+        "targets": [
+          "tools/VibeManager/orch-agent.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: side 자리 기록 반영 여부 미확인. 후: 20261212131316_INC 반영 기록과 orch-agent.js 현재 소스를 대조해 되돌려졌는지 확인함",
+        "verify": "grep -c \"slotEv('take'\" tools/VibeManager/orch-agent.js 지금 4. 반영 전 미측정",
+        "rollback": "조사만 하므로 되돌릴 것 없음",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "repair": {
+    "at": "2026-12-17T02:24:33+09:00",
+    "decision": "reject",
+    "cause": "20261212131316_INC 반영이 2026-12-16 21:32:18 게이트 실패로 orch-agent.js 를 복원하고 superseded 됨(proposals/20261212131316_INC.json history). 지금 orch-agent.js slotEv take 4건(743,893,948,955), free 4건(748,906,949,1010)이고 t_orch_usercheck.js:2350 기대값 4/4 와 맞음. 반영 세션 실측 2026-12-17 02:22:58 PASS take 4 free 4, 반영 전 게이트 02:21:37 시험 343/343 통과",
+    "reason": "개선안이 고치려던 시험 실패(take 5)는 원인이 된 안이 되돌려지면서 이미 없어졌습니다. 자리 잡기 개수를 다시 바꾸는 일은 고친 안 20261216213338_SELF 가 맡으므로 이 안에서 할 일이 없습니다.",
+    "log": ".vibe\\logs\\2026-12-17T02-24-07_claude_orch.log",
+    "costUsd": 0.629965,
+    "sec": 26
+  },
+  "reason": "VMO 권장안 반려(사람 판단 없이 진행, 사용자 지시 2026-12-03): 개선안이 고치려던 시험 실패(take 5)는 원인이 된 안이 되돌려지면서 이미 없어졌습니다. 자리 잡기 개수를 다시 바꾸는 일은 고친 안 20261216213338_SELF 가 맡으므로 이 안에서 할 일이 없습니다. 원인 20261212131316_INC 반영이 2026-12-16 21:32:18 게이트 실패로 orch-agent.js 를 복원하고 superseded 됨(proposals/20261212131316_INC.json history). 지금 orch-agent.js slotEv take 4건(743,893,948,955), free 4건(748,906,949,1010)이고 t_orch_usercheck.js:2350 기대값 4/4 와 맞음. 반영 세션 실측 2026-12-17 02:22:58 P"
+}

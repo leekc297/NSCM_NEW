@@ -1,0 +1,31 @@
+{
+  "id": "20261218081139_SELF",
+  "at": "2026-12-18T08:11:39+09:00",
+  "ms": 1797549099649,
+  "source": "self",
+  "status": "pending",
+  "sig": "rn 최대 힙 상한 결정 항목 ngb be_memory ngb 결정 목록에 추가",
+  "title": "R599 최대 힙 상한 결정 항목(1GB, be_memory 4GB) 결정 목록에 추가",
+  "evidence": "user_rules.json R599 rule '최대 힙(1GB)' · tools/CommonSync/be_memory.init.gradle:12-20 bootRun jvmArgs -Xmx4g · 개선안 20261217215331_SELF before_after 의 결정 목록 기록 항목",
+  "targets": [
+    "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+  ],
+  "before_after": "전: 결정 목록에 R599 힙 상한 항목 없음. 후: 항목 'R599 BE 최대 힙 1GB 와 be_memory 4GB 중 선택', 선택 '측정 전까지 be_memory 4GB 유지, be_gc.log 측정 뒤 조정', 근거 be_memory.init.gradle:12-20, 되돌리는 방법 추가",
+  "verify": "grep -c R599 Doc/verify/_TWO_SCREENS_DECISIONS.md 반영 전 미측정, 반영 뒤 1 이상",
+  "rollback": "추가한 항목 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261217215331_SELF",
+  "kind": "fix",
+  "changeKind": "defect",
+  "autoWaitMs": 1797550481374,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

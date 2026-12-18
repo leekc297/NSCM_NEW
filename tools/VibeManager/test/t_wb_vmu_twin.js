@@ -33,5 +33,14 @@ chk('③ VMA meta = 화면 ID 빈 값(종전 그대로)', (vr.loadMeta(P, k2) ||
 const k3 = vr.newKey(); wbm._vma.vmaSaveMeta({ vmaKey: k3, free: false, api: { paths: () => P } });
 chk('③ getState 없는 창 = 오류 없이 저장', !!vr.loadMeta(P, k3));
 chk('③ 창 정보 저장 = 임시 파일에 쓰고 바꿈, 임시 파일 남지 않음(개선안 20261204122137_INC)', !fs.readdirSync(vr.dirOf(P)).some(f => /\.t$/.test(f)) && /writeFileAtomic \|\| fr\.writeFileSyncRetry\)\(metaOf\(p, k\)/.test(fs.readFileSync(path.join(dir, 'vma-restore.js'), 'utf8')));
+{ // 개선안 20261214005031_SELF: 새 VMU 창 = vmu.open 1줄, 2초 안 파일 열기 출처 = from, 되살린 창, VMA, VMO = 기록 없음
+  const ve = wbm._vmuOpenEvent; const t0 = 1000000; const lf = { from: 'menu.file', file: 'a.md', ms: t0 - 1500 };
+  const evs = [ve({}, 'vmu', t0, null), ve({ panel: {} }, 'vmu', t0, lf), ve({ free: true }, 'vma', t0, lf), ve({}, 'vmo', t0, lf)].filter(Boolean);
+  chk('⑤ vmu.open = 새 VMU 창 1개만 1줄(되살린 창, VMA, VMO 0줄)', evs.length === 1 && evs[0].from === '', JSON.stringify(evs));
+  chk('⑤ openPath 뒤 2초 안 VMU 창 = from menu.file', (ve({}, 'vmu', t0, lf) || {}).from === 'menu.file');
+  chk('⑤ 2초 지난 파일 열기 = from 빈 값', (ve({}, 'vmu', t0 + 1000, lf) || {}).from === '');
+  chk('⑤ opts.from 우선', (ve({ from: 'x' }, 'vmu', t0, lf) || {}).from === 'x');
+  chk('⑤ 열기 3곳이 출처를 남기고 open() 이 기록', ext.includes("global.__vmLastFileOpen = { from: 'menu.file'") && fs.readFileSync(path.join(dir, 'vm-settings-panel.js'), 'utf8').split("from: 'settings.file'").length === 3 && src.includes("orchEv.emit('vmu.open'"));
+}
 try { fs.rmSync(root, { recursive: true, force: true }); } catch { /* 정리 실패 무시 */ }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

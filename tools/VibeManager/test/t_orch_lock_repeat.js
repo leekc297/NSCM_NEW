@@ -28,7 +28,8 @@ const put = pid => fs.writeFileSync(lf, JSON.stringify({ pid, started: '2026-11-
   const lf51 = path.join(root, 'Doc', 'e2e', '_run.dbwin.TST0051.lock'); fs.writeFileSync(lf51, JSON.stringify({ pid: 999985, started: '2026-11-20 05:48:44', args: 'TST0051' }));
   const lfAdmit = path.join(root, 'Doc', 'e2e', '_run.admit.lock'); fs.writeFileSync(lfAdmit, JSON.stringify({ pid: 999986, started: '2026-11-20 05:48:44', args: 'TST0051' }));
   watch.tick(); await sleep(500);
-  all = watch.list(); const acts = fs.readFileSync(path.join(vibeDir, 'orch', 'activations.jsonl'), 'utf8').split(/\r?\n/).filter(Boolean).map(s => JSON.parse(s)).filter(a => a.kind === 'lock.stopclean');
+  all = watch.list(); const actN = fs.readdirSync(path.join(vibeDir, 'orch')).filter(n => /^activations/.test(n)); chk('처리 기록은 날짜 파일 activations_<yyyymmdd>.jsonl 에만 씀(개선안 20261213140145_SELF)', actN.length > 0 && actN.every(n => /^activations_\d{8}\.jsonl$/.test(n)), actN.join(','));
+  const acts = actN.map(n => fs.readFileSync(path.join(vibeDir, 'orch', n), 'utf8')).join('').split(/\r?\n/).filter(Boolean).map(s => JSON.parse(s)).filter(a => a.kind === 'lock.stopclean');
   chk('user.stop 뒤 죽은 잠금 = 사건 0건 · 잠금 삭제(파일 화면, 인자 화면)', !fs.existsSync(lf51) && !fs.existsSync(lfAdmit) && !all.some(x => /TST0051|_run\.admit\.lock/.test(`${x.screen}|${x.sig}`)), all.map(x => x.rule + ':' + x.sig).join(','));
   chk('처리 기록 activations 2줄 · ms, pid 없음', acts.length === 2 && acts.every(a => a.ms == null && a.pid == null && a.screen === 'TST0051' && a.stopType === 'user.stop'), JSON.stringify(acts));
   const errs = fs.readFileSync(path.join(vibeDir, 'orch', 'vm_errors.jsonl'), 'utf8'); chk('처리 기록 errlog', /중지 뒤 잠금 정리/.test(errs));

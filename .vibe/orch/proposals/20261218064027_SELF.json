@@ -1,0 +1,151 @@
+{
+  "id": "20261218064027_SELF",
+  "at": "2026-12-18T06:40:27+09:00",
+  "ms": 1797543627001,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/run rule.js|속도요청문구snsn에통계옵티마이저샘플설정sql구조보완먼저인덱스생성과힌트는",
+  "title": "사용자 지시 R622 같은 문제: tools/VibeManager/run-rule.js:33 속도 요청 문구 S1~S4 에 '통계, 옵티마이저 샘플 설정, SQL 구조 보완 먼저, 인덱스 생성과 힌트는 마지막 단계' 순서가 없음. 10_RULES_KEEP",
+  "evidence": "규칙 R622 \"조회 속도 개선은 통계, 옵티마이저 샘플 설정, SQL 구조 보완을 먼저 하고 인덱스 생성과 힌트는 마지막 단계에서 씀\" (원래 지시 2026-12-16 16:55 \"INDEX 생성 과 힌트 사용은 마지막 단계에서 진행해야 합니다.\") · tools/VibeManager/run-rule.js:33 const PERF_NOTE = '[속도 개선 순서, 10_RULES_KEEP.md H24] '",
+  "targets": [
+    "tools/VibeManager/run-rule.js",
+    "tools/VibeManager/test/t_longsess.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_orch_busy.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_tokwatch.js",
+    "tools/VibeManager/test/t_wb_priority.js",
+    "tools/VibeManager/test/t_wb_vma_bgonly.js"
+  ],
+  "before_after": "PERF_NOTE 에 S5) 보완 순서 = 통계, 샘플 설정, SQL 구조 → 인덱스 생성, 힌트(마지막 회차)를 더함. 10_RULES_KEEP.md H24 반영은 룰 변경이라 사용자 승인 대상으로 따로 올림",
+  "verify": "node --check tools/VibeManager/run-rule.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/run-rule.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T07:05:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T07:05:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 352/352개 파일 통과(PASS 10963, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:52:38), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0705"
+    },
+    {
+      "at": "2026-12-18T07:05:56+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 07:07:35",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T07:10:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 117개 파일 통과, 시험 352/352개 파일 통과(PASS 10964, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 run-rule.js"
+    },
+    {
+      "at": "2026-12-18 07:10:54",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218071054_SELF"
+    },
+    {
+      "at": "2026-12-18T07:10:54+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-18 07:1x 실행. node --check tools/VibeManager/run-rule.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. node --check t_longsess.js: CHECK_T_OK. python tools/Docs/doc_style.py tools/VibeManager/run-rule.js --quiet: 반영 전 '문장 21 | 위반 0' → 반영 뒤 '문장 22 | 위반 0'. node tools/VibeManager/test/run_all.js tools/VibeMa · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-18T07-05-56_20261218064027SELF_claude_orch.log",
+      "sec": 90,
+      "costUsd": 0.6001156000000001,
+      "files": [
+        "tools/VibeManager/run-rule.js",
+        "tools/VibeManager/test/t_longsess.js"
+      ]
+    }
+  ],
+  "deletes": [],
+  "plain": {
+    "what": "조회 속도 개선은 통계, 옵티마이저 샘플 설정, SQL 구조 보완을 먼저 하고 인덱스 생성과 힌트는 마지막 단계에서 씀 규칙을 tools/VibeManager/run-rule.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R622|tools/VibeManager/run-rule.js",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "testsAdded": [
+    "tools/VibeManager/test/t_longsess.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_orch_busy.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_tokwatch.js",
+    "tools/VibeManager/test/t_wb_priority.js",
+    "tools/VibeManager/test/t_wb_vma_bgonly.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797545113733,
+  "autoFp": "9acddef4d7",
+  "applyStartMs": 1797545156269,
+  "aiEndMs": 1797545246770,
+  "verifyJudge": {
+    "at": "2026-12-18T07:07:35+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 117개 파일 통과, 시험 352/352개 파일 통과(PASS 10964, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261218_self0705",
+  "needsReload": false,
+  "hotLoaded": [
+    "run-rule.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797545453327,
+  "synced": [
+    "run-rule.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/run-rule.js",
+      "tools/VibeManager/test/t_longsess.js"
+    ],
+    "verify_result": "2026-12-18 07:1x 실행. node --check tools/VibeManager/run-rule.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. node --check t_longsess.js: CHECK_T_OK. python tools/Docs/doc_style.py tools/VibeManager/run-rule.js --quiet: 반영 전 '문장 21 | 위반 0' → 반영 뒤 '문장 22 | 위반 0'. node tools/VibeManager/test/run_all.js tools/VibeManager --only t_longsess,t_model_list,t_orch_busy,t_orch_hotreload,t_orch_proptarget,t_tokwatch,t_wb_priority,t_wb_vma_bgonly: 'ALL OK  파일 8/8  PASS 333  FAIL 0  재실행 0  12.6s'. 추가 시험 줄: 'PASS R622 S5 보완 순서 = 통계, 샘플 설정, SQL 구조 먼저, 인덱스 생성과 힌트 마지막'. 전체 run_all.js 는 VMO 게이트 판정(v1)이라 실행하지 않음.",
+    "verify_items": [],
+    "obsolete": null,
+    "followups": [
+      {
+        "title": "10_RULES_KEEP.md H24 에 속도 보완 순서(통계, 샘플 설정, SQL 구조 → 인덱스 생성, 힌트 마지막) 반영",
+        "evidence": "규칙 R622 원래 지시 2026-12-16 16:55 'INDEX 생성 과 힌트 사용은 마지막 단계에서 진행해야 합니다.' · 개선안 before_after '10_RULES_KEEP.md H24 반영은 룰 변경이라 사용자 승인 대상으로 따로 올림'",
+        "targets": [
+          "tools/VibeManager/rules/10_RULES_KEEP.md"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "H24 항목 끝에 '보완 순서 = 통계, 옵티마이저 샘플 설정, SQL 구조 보완 → 인덱스 생성, 힌트(마지막 회차)' 1줄 추가",
+        "verify": "grep -n '인덱스 생성' tools/VibeManager/rules/10_RULES_KEEP.md · 반영 전 미측정 · 기대: H24 절에 1줄 나옴",
+        "rollback": "추가한 1줄 삭제",
+        "impact": "fix"
+      }
+    ],
+    "note": "Edit 직전에 run-rule.js 를 다시 읽고 PERF_NOTE 의 S4 줄만 고침. 10_RULES_KEEP.md H24 는 룰 변경이라 고치지 않고 followups 에 올림."
+  },
+  "snap": "prop_20261218064027_SELF"
+}

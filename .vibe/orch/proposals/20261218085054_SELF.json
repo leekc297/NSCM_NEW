@@ -1,0 +1,31 @@
+{
+  "id": "20261218085054_SELF",
+  "at": "2026-12-18T08:50:54+09:00",
+  "ms": 1797551454073,
+  "source": "self",
+  "status": "pending",
+  "sig": "all_in_one 의 prompt whenever 줄이 dbeaver 전체 fn 에서 오류 없이 넘어가는지 확인",
+  "title": "ALL_IN_ONE 의 PROMPT, WHENEVER 줄이 DBeaver 전체 F5 에서 오류 없이 넘어가는지 확인",
+  "evidence": "cloud_pkg.py hdr 는 SET 줄만 쓰고 DBeaver Output 창을 안내함. run_sql.split_script(tools/DbConn/run_sql.py:35)는 PROMPT/WHENEVER 를 무시해 사내 리허설로는 DBeaver 동작을 확인할 수 없음",
+  "targets": [
+    "tools/CloudPkg/cloud_pkg.py"
+  ],
+  "before_after": "DBeaver 가 PROMPT, WHENEVER 를 서버로 보내 ORA-00900 이 나면 일괄 파일에서 두 줄을 주석 표지로 바꾸고 DBMS_OUTPUT START/RESULT 줄만 남김",
+  "verify": "클라우드 PC DBeaver 에서 50_<ID>_ALL_IN_ONE.sql 전체 F5 뒤 ORA-00900 건수. 반영 전 미측정",
+  "rollback": "tools/CloudPkg/cloud_pkg.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261217065015_SELF",
+  "kind": "fix",
+  "changeKind": "defect",
+  "autoWaitMs": 1797553679475,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

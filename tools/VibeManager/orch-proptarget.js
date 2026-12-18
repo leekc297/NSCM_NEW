@@ -1,14 +1,15 @@
 // orch-proptarget.js: 개선안 대상 경로 정리와 새 파일, 삭제 판정(개선안 20261130114449_SELF)
 //   종전 = 경로 정리 식과 삭제 판정이 orch-selfcheck.js, orch-improve.js, orch-batch.js 에 따로 있음
-//   개선안 칸 newFiles(새로 만들 파일), deletes(지울 파일)를 먼저 보고, 칸이 없거나 0건이면 종전 글자 판정을 씀(옛 안)
-//   0건을 '칸 없음'으로 보는 이유: 양식 기본값 [] 를 그대로 둔 생성물 삭제 안이 7일 기준(autoDelete) 밖으로 빠지지 않게 함
+//   개선안 칸 newFiles(새로 만들 파일), deletes(지울 파일)를 먼저 봄. deletes 칸이 없는 옛 안만 종전 글자 판정을 씀
+//   개선안 20261218041956_INC: deletes 0건 = 지우는 안 아님(종전 = 0건을 칸 없음으로 보아 제목 글자로 판정)
+//   개선안 20261218042811_SELF: 양식 뜻 1줄에 '지우는 안은 deletes 에 지울 경로를 적어야 삭제로 판정함' 추가(빈 배열 그대로 두면 지우는 안으로 보지 않음)
 //   모듈 안 상태 없음
 'use strict';
 const fs = require('fs');
 const path = require('path');
 
 /** 결과 JSON 양식에 넣는 뜻 1줄 */
-const FIELDS_RULE = 'newFiles = targets 중 새로 만들 파일 경로, deletes = targets 중 지울 파일 경로. 없으면 빈 배열.';
+const FIELDS_RULE = 'newFiles = targets 중 새로 만들 파일 경로, deletes = targets 중 지울 파일 경로. 없으면 빈 배열. 지우는 안은 deletes 에 지울 경로를 적어야 삭제로 판정함(빈 배열이면 지우는 안으로 보지 않음).';
 const fwd = t => String(t == null ? '' : t).split(String.fromCharCode(92)).join('/').trim();
 const TAIL_PAREN = /\s*\([^)]*\)\s*$/;
 /** 경로 정리: 역슬래시, 끝 괄호, 앞 ./ 제거 */
@@ -45,18 +46,43 @@ const deletes = pr => uniq(DEL_KEYS.flatMap(k => { const v = pr && pr[k]; return
 const has = (list, t) => { const k = key(t); return list.some(x => key(x) === k); };
 
 // 생성물(로그, 스냅샷, 백업). 개선안 20261126223019_SELF: 삭제 안의 생성물 대상은 반영 전 사본을 만들지 않음
-const GEN_FILE = [/^(?:\.vibe|nscm-be)\/logs\/(?:[^/]+\/)*[^/]+\.log(?:\.bak_[^/]*)?$/i, /^\.vibe\/orch\/snap\//, /\.bak_\d{8}[^/]*$/];
-const isGen = t => GEN_FILE.some(re => re.test(t));
+// 개선안 20261217230707_SELF: FE, BE 폴더 이름 = 선택한 프로젝트 vibe/project.json paths.fe, paths.be(종전 = nscm 글자 고정).
+//   root 에 project.json 이 없으면 vibe-ctx projectRoot()(VIBE_PROJECT 먼저), 그다음 저장소 루트. 끝내 값이 없으면 빈 값이라 FE, BE 경로를 잡지 않음
+const REPO_ROOT = path.resolve(__dirname, '..', '..');
+const DIRS_CACHE = new Map();
+const cleanDir = v => (typeof v === 'string' ? fwd(v).replace(/^\.\//, '').replace(/\/+$/, '') : '');
+function projDirs(root) {
+  const k = String(root || ''); if (DIRS_CACHE.has(k)) return DIRS_CACHE.get(k);
+  let vc = null; try { vc = require('./vibe-ctx'); } catch { vc = null; }
+  const tries = [root]; try { if (vc && vc.projectRoot) tries.push(vc.projectRoot()); } catch { /* 프로젝트 루트 해석 실패 = 저장소 루트로 */ } tries.push(REPO_ROOT);
+  let out = { fe: '', be: '' };
+  for (const r of tries) {
+    if (!r) continue; let pj = null; try { pj = vc ? vc.loadProject(r) : null; } catch { pj = null; }
+    const pp = pj && !pj.error && pj.data && pj.data.paths; if (pp && typeof pp === 'object') { out = { fe: cleanDir(pp.fe), be: cleanDir(pp.be) }; break; }
+  }
+  DIRS_CACHE.set(k, out); return out;
+}
+const reEsc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** FE, BE 폴더 이름의 정규식 갈래('a|b'). which = 'fe' | 'be' 면 그 하나. 값이 없으면 어떤 글자와도 맞지 않는 갈래 */
+function feBeAlt(root, which) { const d = projDirs(root); const xs = (which ? [d[which]] : [d.fe, d.be]).filter(Boolean).map(reEsc); return xs.length ? xs.join('|') : '(?!)'; }
+const genFiles = root => [new RegExp(`^(?:\\.vibe|${feBeAlt(root, 'be')})\\/logs\\/(?:[^/]+\\/)*[^/]+\\.log(?:\\.bak_[^/]*)?$`, 'i'), /^\.vibe\/orch\/snap\//, /\.bak_\d{8}[^/]*$/];
+const GEN_FILE = genFiles();
+const isGen = t => genFiles().some(re => re.test(t));
 // 2026-11-21 개선안 20261121000933_SELF 사고: 제목의 '근거 삭제로 표시', '로그' 낱말만으로 코드 수정 안이 삭제 승인 대기로 11시간 멈춤 → 제목이 대상 파일 이름을 들어야 삭제 안
 // S-Z 15차(2026-11-27) 20261126223020_SELF_2: 제목이 묶음 표기라도 대상이 전부 생성물이면 삭제 안
 const namesTarget = (pr, ts) => { const title = String(pr.title || ''); return ts.some(t => { const b = t.replace(/\/$/, '').split('/').pop(); return b && title.includes(b); }); };
+// 개선안 20261218041956_INC: 제목의 '인덱스 삭제 금지' 같은 부정 문구로 지시 반영 안(20261217065010_SELF, 065009_SELF)이 지우는 안이 되어 BATCH JOB B20261218_030231 이 창 다시 로드 대기로 멈춤
+//   deletes 칸이 배열이면 그 칸만 봄(0건 = 지우는 안 아님). 칸 없는 옛 안의 제목 판정은 부정 문구를 지운 제목으로 함
+const NEG_DEL = /(?:삭제|지움|지우기|delete|remove)\s*(?:금지|하지\s*않|않|없음|안\s*함)/gi;
+const delTitle = pr => String((pr && pr.title) || '').replace(NEG_DEL, ' ');
+const hasDelField = pr => !!pr && Array.isArray(pr.deletes);
 /** 종전 글자 판정(삭제 칸이 없는 안) */
-const titleDelete = (pr, ts) => /삭제|지움|delete|remove/i.test(String(pr.title || '')) && (namesTarget(pr, ts) || (ts.length > 0 && ts.every(isGen)));
-/** 삭제 안인가: deletes 칸 1건 이상이면 참, 없으면 종전 글자 판정 */
-function isDelete(pr) { return !!pr && (deletes(pr).length > 0 || titleDelete(pr, targets(pr))); }
-const genTitle = pr => /삭제|지움|delete|remove file/i.test(String(pr.title || '')) && /파일|로그|폴더|백업|스냅샷|file|log|backup/i.test(String(pr.title || ''));
-/** 대상 전부를 지우는 안인가(생성물 삭제 판정용). deletes 칸이 있으면 대상이 모두 들어 있을 때만 참, 없으면 종전 제목 판정 */
-function deletesAll(pr) { const d = deletes(pr); return d.length ? targets(pr).every(t => has(d, t)) : genTitle(pr); }
+const titleDelete = (pr, ts) => /삭제|지움|delete|remove/i.test(delTitle(pr)) && (namesTarget(pr, ts) || (ts.length > 0 && ts.every(isGen)));
+/** 삭제 안인가: deletes 칸이 배열이면 1건 이상일 때만 참, 칸이 없으면 옛 칸 이름이나 종전 글자 판정 */
+function isDelete(pr) { if (!pr) return false; if (hasDelField(pr)) return deletes(pr).length > 0; return deletes(pr).length > 0 || titleDelete(pr, targets(pr)); }
+const genTitle = pr => { const t = delTitle(pr); return /삭제|지움|delete|remove file/i.test(t) && /파일|로그|폴더|백업|스냅샷|file|log|backup/i.test(t); };
+/** 대상 전부를 지우는 안인가(생성물 삭제 판정용). deletes 칸이 있으면 대상이 모두 들어 있을 때만 참, 빈 칸이면 거짓, 칸이 없으면 종전 제목 판정 */
+function deletesAll(pr) { const d = deletes(pr); if (d.length) return targets(pr).every(t => has(d, t)); return hasDelField(pr) ? false : genTitle(pr); }
 /** 삭제 안이면 사본을 뺄 생성물 대상 경로. deletes 칸이 있으면 그 안의 생성물만 */
 function noCopy(pr) {
   if (!isDelete(pr)) return []; const d = deletes(pr);
@@ -104,11 +130,11 @@ function missing(pr, root) {
   const newMark = t => /신규|새 파일|new\b/i.test(t) || (() => { const b = base(norm(t)); const ba = String(pr.before_after || '').toLowerCase(); if (!b) return false; let i = ba.indexOf(b); while (i >= 0) { if (/신규|새로 만듦|새 파일/.test(ba.slice(i + b.length, i + b.length + 24))) return true; i = ba.indexOf(b, i + 1); } return false; })();
   return ((pr && pr.targets) || []).map(String).filter(t => { const ab = envAbs(t); if (ab) { if (has(nf, norm(t)) || newMark(t)) return false; try { return !fs.existsSync(ab); } catch { return true; } } const n = norm(t); if (!n || /^\.vibe\//.test(n) || has(nf, n) || newMark(t) || /\s/.test(n)) return false; try { return !fs.existsSync(path.join(root, n)) && !newFileTarget(pr, n, ts, root); } catch { return false; } }).map(norm);
 }
-/** 등록할 때 저장할 칸. newFiles = 저장소에 없고 상위 폴더가 있는 것만, deletes = targets 에 있는 것만. 0건이면 칸을 두지 않음 */
+/** 등록할 때 저장할 칸. newFiles = 저장소에 없고 상위 폴더가 있는 것만(0건이면 칸 없음), deletes = targets 에 있는 것만(입력에 배열이 있으면 0건이어도 저장, 개선안 20261218041956_INC) */
 function fields(o, root) {
   const out = {}; const ts = targets(o);
   const nf = uniq((Array.isArray(o && o.newFiles) ? o.newFiles : []).map(norm)).filter(n => { if (n.split('/').includes('..') || /^[A-Za-z]:|^\//.test(n)) return false; try { return !fs.existsSync(path.join(root, n)) && dirOk(root, n); } catch { return false; } });
   const dl = uniq((Array.isArray(o && o.deletes) ? o.deletes : []).map(norm)).filter(n => has(ts, n));
-  if (nf.length) out.newFiles = nf; if (dl.length) out.deletes = dl; return out;
+  if (nf.length) out.newFiles = nf; if (Array.isArray(o && o.deletes)) out.deletes = dl; return out;
 }
-module.exports = { envAbs, FIELDS_RULE, isDirTarget, under, dirFiles, norm, targets, newFiles, deletes, isDelete, deletesAll, noCopy, isGen, newFileTarget, missing, fields, GEN_FILE };
+module.exports = { envAbs, FIELDS_RULE, isDirTarget, under, dirFiles, norm, targets, newFiles, deletes, isDelete, deletesAll, noCopy, isGen, newFileTarget, missing, fields, GEN_FILE, genFiles, projDirs, feBeAlt, _resetDirs: () => DIRS_CACHE.clear() };

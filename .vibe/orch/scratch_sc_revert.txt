@@ -1,0 +1,133 @@
+PASS S1 구문 오류 1건(bad.js) [{"level":"fail","what":"bad.js 구문 오류","detail":"Unexpected token ';' (bad.js:3)","key":"S1|bad.js","file":"bad.js"}]
+PASS S3 설치본 차이 1건(other.js) {"id":"S3","name":"설치본 차이","status":"fail","count":1,"items":[{"level":"fail","what":"other.js 내용 다름","detail":"저장소 20바이트 2026-12-18 10:05 / 설치본 31바이트 2026-12-18 10:05","key":"S3|other.js","file":"other.js"}],"info":{"compared":8,"diff":1,"missing":0},"note":"","at":"2026-12-18T10:05:16+09:00","ms":51,"fp":"862dd3fd19"}
+PASS S4 없는 작업 · 없는 메뉴 · 등록 안 된 명령 · 없는 모듈 ["S4|task|S9.nope","S4|label|🧪 없는 메뉴","S4|cmd|vibeManager.two","S4|req|extension.js|./missing-mod"]
+PASS 사건 R12 6건(S1 1 · S3 1 · S4 4) · 제목에 항목 이름 VM 자가진단 S4 정의 정합: 없는 모듈 require: ./missing-mod | VM 자가진단 S4 정의 정합: package.json 명령이 등록되지 않음: vibeManager.two | VM 자가진단 S4 정의 정합: 없는 메뉴 참조: 🧪 없는 메뉴 | VM 자가진단 S4 정의 정합: 없는 작업 id 참조: S9.nope | VM 자가진단 S3 설치본 차이: other.js 내용 다름 | VM 자가진단 S1 구문: bad.js 구문 오류
+PASS 같은 실패 다시 점검 = 새 사건 없음 
+PASS 동기화: 다른 파일 2개 복사 · 설치본 백업 {"ok":true,"at":"2026-12-18T10:05:16+09:00","by":"시험","tag":"20261218_selftest","copied":["bad.js","other.js"],"fail":[]}
+PASS 고친 뒤 S1 · S3 통과 · 그 사건 2건 해결 · S4 사건 4건 그대로 S4:open,S4:open,S4:open,S4:open,S3:resolved,S1:resolved
+PASS (가) 장부에 없는 open R12 사건, 이번 결과에 키 없음 = resolved · 문구 같음 ["resolved",{"at":"2026-12-18T10:05:16+09:00","by":"VMO","what":"다시 점검한 결과 S1 항목에서 사라짐","grade":"A"}]
+PASS (나) 같은 키가 이번 결과에 fail 로 있음 = open 유지 open
+PASS (다) 그 점검이 ran 에 없음 = open 유지 open
+PASS (라) handler autoapply 인 acting 사건 = acting 유지 acting
+PASS (마) need-user 사건 = need-user 유지 · raised.json 그대로 need-user
+PASS (차) 담당 autoapply + 안 applied + 항목 없음 = resolved resolved
+PASS (카) 담당 autoapply + 안 superseded, 이어진 안 applied = resolved resolved
+PASS (타) 담당 autoapply + 안 pending = acting 유지 acting
+PASS (파) 안 applied 이고 같은 key 가 이번 결과에 있음 = acting 유지 acting
+PASS (하) 새 사건 401건 뒤의 오래된 acting 사건 + 안 applied = resolved resolved
+PASS (바) 개선안 pending 사건, 항목 사라짐 = 닫지 않음 · 개선안 대기 기록 ["open",true,"다시 점검한 결과 S1 항목에서 사라졌지만 개선안 TP_WAIT 대기라 닫지 않음(개선안 대기)"]
+PASS (사) 다시 점검해도 대기 기록 1번만 1
+PASS (아) 같은 항목 재발 = 새 사건 없이 그 사건 횟수 2 · 대기 표시 풀림 [2,false,"open",[]]
+PASS (자) 개선안 applied 뒤 항목 사라짐 = 종전대로 resolved resolved
+PASS (차) 자기 안 pending(park) + 같은 서명을 고친 안 효력 + 마지막 발생 뒤 25시간 = 닫힘 ["resolved","다시 점검한 결과 S1 항목에서 사라짐"]
+PASS (카) 같은 조건에서 마지막 발생 뒤 23시간 = 닫지 않음(TW_PARK2 대기) ["open","다시 점검한 결과 S1 항목에서 사라졌지만 개선안 TW_PARK2 대기라 닫지 않음(개선안 대기)"]
+PASS (타) 자기 안 applied, 효력이 마지막 발생 뒤 + 담당 안 pending = 닫힘 ["resolved","다시 점검한 결과 S1 항목에서 사라짐"]
+PASS (파) 자기 안 효력 뒤 같은 항목이 다시 남 + 담당 안 pending = 닫지 않음(TW_H 대기) ["open","다시 점검한 결과 S1 항목에서 사라졌지만 개선안 TW_H 대기라 닫지 않음(개선안 대기)"]
+PASS (하) 자기 안 applied, effectiveMs 없음 + 담당 안 pending = 닫지 않음(TW_H 대기) ["open","다시 점검한 결과 S1 항목에서 사라졌지만 개선안 TW_H 대기라 닫지 않음(개선안 대기)"]
+PASS (거) 자기 안 pending, 고친 안 없음 = 종전대로 닫지 않음(TW_OWN6 대기) ["open","다시 점검한 결과 S1 항목에서 사라졌지만 개선안 TW_OWN6 대기라 닫지 않음(개선안 대기)"]
+PASS (U50-1) 감지기 수정 안 대기 + 다른 key = 새 사건 0건, count 2, 새 key 기록, gone 아님 [[],2,false,"open",{"check":"S13","key":"S13|U50|P_OLD","file":"","result":"","keys":["S13|U50|P_OLD","S13|U50|P_NEW"],"lastKey":"S13|U50|P_NEW"},{"S13|U50|P_NEW":"20261218_100517_R12_ALL"}]
+PASS (U50-2) funcs 없는 안 = 새 사건 1건 ["20261218_100517_R12_ALL_2"]
+PASS (U50-3) funcs 의 함수가 다름 = 새 사건 1건 ["20261218_100517_R12_ALL_2"]
+PASS (U50-4) 안 applied = 새 사건 1건 ["20261218_100517_R12_ALL_2"]
+PASS S5 새 오류 서명 = 실패 1건 [{"level":"fail","what":"orch-watch.tick 오류 1회(새 서명)","detail":"boom 12 · at C:\\Projects\\NSCM\\tools\\VibeManager\\test\\t_orch_selfcheck.js:145:37 · 마지막 2026-12-18T10:05:17+09:00","key":"S5|orch-watch.tick | boom N","sig":"orch-watch.tick | boom N"}]
+PASS S5 본 서명 1회 = 통과(3회 미만) 
+PASS (S5-가) 새 서명 = 사건 open(04:18 사건) "open"
+PASS (S5-나) 항목에서 빠졌어도 같은 서명 오류가 사건 뒤 또 기록됨 = resolved 아님 ["open",{"at":"2026-12-18T10:05:17+09:00","by":"VMO","what":"다시 점검한 결과 S5 항목에서 빠졌지만 같은 오류가 2026-12-18T01:05:17.335Z 에 또 기록돼 닫지 않음(새 기록이 없는 다음 점검에서 닫음)","grade":"A"}]
+PASS (S5-다) 그 뒤 새 기록 없음 = resolved resolved
+PASS S6 이력 수집 전 = 건너뜀 
+PASS S6 미확인 3건 · 다시 로드 필요 2건 ["VS Code 실화면 미확인(창 다시 로드 필요).","실제 Claude 응답","VS Code 화면 미확인."]
+PASS 'VS Code 화면 미확인.' 항목 = reload true(2026-11-19 SELF_2) {"key":"CL:2026-11-19:a1k2gg#650baf36a0","id":"CL:2026-11-19:a1k2gg","date":"2026-11-19","time":"10:00","title":"시험 절","text":"VS Code 화면 미확인.","status":"open","by":"","at":"","note":"","reload":true,"loaded":""}
+PASS 창 로드 기록이 절 시각 뒤 = 로드 표시 
+PASS 확인 처리 뒤 열림 2건 
+PASS 반영 뒤 확인: postChecks 전부 닫힘 = confirmed · VMO · 마지막 닫은 시각 · 닫은 근거 {"key":"CL:2026-11-20:wypr24#b1b8d3237f","id":"CL:2026-11-20:wypr24","date":"2026-11-20","time":"11:00","title":"반영 뒤 확인 시험 1","text":"반영 뒤 확인 2건: v1 가 화면 확인 / v2 나 화면 확인","status":"confirmed","by":"VMO","at":"2026-11-21 02:00","note":"근거 1 / 근거 2","reload":false,"loaded":""}
+PASS 반영 뒤 확인: 일부만 닫힘 = open {"key":"CL:2026-11-20:iljbj2#b1b8d3237f","id":"CL:2026-11-20:iljbj2","date":"2026-11-20","time":"12:00","title":"반영 뒤 확인 시험 2","text":"반영 뒤 확인 2건: v1 가 화면 확인 / v2 나 화면 확인","status":"open","by":"","at":"","note":"","reload":false,"loaded":""}
+PASS 반영 뒤 확인: 글의 건수와 postChecks 수 다름 = open {"key":"CL:2026-11-20:48cw00#2168944c5a","id":"CL:2026-11-20:48cw00","date":"2026-11-20","time":"13:00","title":"반영 뒤 확인 시험 3","text":"반영 뒤 확인 3건: v1 가 화면 확인 / v2 나 화면 확인","status":"open","by":"","at":"","note":"","reload":false,"loaded":""}
+PASS 반영 뒤 확인: 개선안 파일 없음 = open {"key":"CL:2026-11-20:1owaig2#b1b8d3237f","id":"CL:2026-11-20:1owaig2","date":"2026-11-20","time":"14:00","title":"반영 뒤 확인 시험 4","text":"반영 뒤 확인 2건: v1 가 화면 확인 / v2 나 화면 확인","status":"open","by":"","at":"","note":"","reload":false,"loaded":""}
+PASS 반영 뒤 확인: 사람이 open 으로 정함 = open(unverified.json 먼저) {"key":"CL:2026-11-20:1aj42x0#b1b8d3237f","id":"CL:2026-11-20:1aj42x0","date":"2026-11-20","time":"15:00","title":"반영 뒤 확인 시험 5","text":"반영 뒤 확인 2건: v1 가 화면 확인 / v2 나 화면 확인","status":"open","by":"사용자","at":"2026-12-18T10:05:17+09:00","note":"사람이 다시 봄","reload":false,"loaded":""}
+PASS S7 감시기 tick 시각 · 규칙별 건수 {"lastTickAt":"2026-12-18T10:05:17+09:00","started":true,"incidents7d":7,"byRule":{"R15":0,"R1":0,"R2":0,"R3":0,"R4":0,"R5":0,"R6":0,"R7":0,"R8":0,"R13":0,"R9":0,"R10":0,"R11":0,"R12":7,"R14":0,"R16":0,"R17":0,"R18":0,"R19":0},"zeroRules":["R15","R1","R2","R3","R4","R5","R6","R7","R8","R13","R9","R10","R11","R14","R16","R17","R18","R19"],"acted":3,"resolved":3,"needUser":0,"needUserOwner":{"user":0,"vmo":0},"stale":0,"staleWaiting":0,"staleNoWait":0,"agent":null,"eventsBytes":17341,"engine":{"state":"none"}}
+PASS (S7-가) 안 pending 사건 12건 = S7|stale|waiting 1줄 ["S7|stale|waiting"]
+PASS (S7-나) 안 applied 인 오래된 사건 1건과 최신 대기 사건 12건 = 오래된 사건이 첫 줄 · 안 상태 적음 ["S7|stale|20261218_100517_R12_ALL_14","S7|stale|20261218_100517_R12_ALL_15","S7|stale|waiting"]
+PASS (S7-다) info.stale = staleWaiting + staleNoWait [14,12,2]
+PASS S12 읽는 코드 없는 설정 3건(hook 에서 읽는 hookOnlyKey, hookPsKey 제외 · .bak_ 사본에만 있는 bakOnlyKey 포함) ["S12|orch|ghostKey","S12|orch|bakOnlyKey","S12|cfg|vibeManager.deadSetting"]
+PASS 게이트: 시험 실행기 없음 = 통과 아님 · S4 실패 표시 구문 검사 4개 파일 통과, 시험 test/run_all.js 없음, 정의 정합 실패 4
+PASS 회차 기록 
+PASS tick 첫 회 = 무거운 점검 · S3 통과 [["S1","S2","S4","S11","S12","S3","S5","S6","S7","S8","S9","S10","S13","S14","S15","S16","S17"],["S10","S6","S9"]]
+FAIL 파일 변경 직후 tick = S3 뺀 가벼운 점검 · R12 사건 수 그대로 · S3 시각 그대로 ["S5","S6","S7","S8","S9","S10","S13","S14","S15","S16","S17"] R12 13→16 S3 2026-12-18T10:05:17+09:00→2026-12-18T10:05:17+09:00
+FAIL selfSettleSec 지난 뒤 tick = 무거운 점검에서 S3 판정 · R12 1건 추가 ["S1","S2","S4","S11","S12","S3","S5","S6","S7","S8","S9","S10","S13","S14","S15","S16","S17"] R12 13→17 ["S3|good.js"]
+FAIL 무거운 점검 뒤 tick = 가벼운 점검에 S3 포함 · 새 사건 없음 ["S3","S5","S6","S7","S8","S9","S10","S13","S14","S15","S16","S17"]
+PASS S8: 건수형 S11 은 판정 안 함 · S1 은 남으면 판정 ["S8|P_S1"]
+PASS S8: S9 누적 건수 key(S9|file|a.js)는 같은 key 가 다시 나와도 판정 안 함 ["S8|P_S1"]
+PASS S8: cause_class env → engine = 0건 ["S8|P_S1","S8|P_CC_SAME","S8|P_CC_NONE"]
+PASS S8: cause_class 같음 = 1건 ["S8|P_S1","S8|P_CC_SAME","S8|P_CC_NONE"]
+PASS S8: cause_class 없음 = 1건(종전대로) ["S8|P_S1","S8|P_CC_SAME","S8|P_CC_NONE"]
+PASS S8: 실제 R12 사건 2건(맨 앞 정체 → 시도 기록 없음) = 0건 ["S8|P_S1","S8|P_R12_SAME","S8|P_CC_SAME","S8|P_CC_NONE"]
+PASS S8: R12 같은 사유 갈래, 숫자만 다름 = 1건 ["S8|P_S1","S8|P_R12_SAME","S8|P_CC_SAME","S8|P_CC_NONE"]
+PASS S8: R5 분류 없음 = 1건(종전대로) ["S8|P_S1","S8|P_R12_SAME","S8|P_CC_SAME","S8|P_CC_NONE"]
+PASS S8: 사유가 달라 뺀 건수 info.diffReason = 1 {"applied":8,"waitingReload":0,"diffReason":1}
+PASS S8: 같은 원 사건 안 20261202092746_INC pending = 744, 745 항목 0건 · info.siblingPending [[],{"applied":10,"waitingReload":0,"diffReason":1,"siblingPending":["20261202092746_INC"]}]
+PASS S8: 20261202092746_INC applied = 종전대로 2건(744, 745) ["S8|20261202092744_INC","S8|20261202092745_INC"]
+PASS S8: recurSig 있는 745 = 효력 07:11 뒤 1건, 기준 구간 2건이라 0건 · 서명 없는 744 = 형제 pending 이라 0건 [[],{"applied":10,"waitingReload":0,"diffReason":1,"siblingPending":["20261202092746_INC"],"bySig":1}]
+PASS S8: recurSig 있는 745 = 효력 07:00 뒤 2건, 기준 구간 1건이라 항목 1건, detail 에 두 건수 [{"level":"fail","what":"개선안 반영 뒤 같은 사건 2건: 작업 모드 대기 경로에서 사람 승인 이력 승인 줄을 남김","detail":"개선안 20261202092745_INC 반영 2026-12-04 02:48 · 효력 뒤 2건, 기준 1건 · 재발 20261204_072239_R12_ALL, 20261204_070355_R12_ALL · 서명 R12|S13|U3|approvedWait","key":"S8|20261202092745_INC","proposal":"20261202092745_INC"}]
+PASS S8: 서명 R12|S13|U32 효력 뒤 24시간 1건, 기준 구간 1건 = 0건 []
+PASS S8: 서명 R12|S13|U32 효력 뒤 24시간 1건, 기준 구간 0건 = 1건, detail 에 두 건수 [{"level":"fail","what":"개선안 반영 뒤 같은 사건 1건: Role 이 멈춰 있으면 정기 컨설팅 타이머를 종전대로 띄움","detail":"개선안 20261210173840_INC 반영 2026-12-12 16:49 · 효력 뒤 1건, 기준 0건 · 재발 20261212_192044_R12_ALL_2 · 서명 R12|S13|U32","key":"S8|20261210173840_INC","proposal":"20261210173840_INC"}]
+PASS S8: selfcheck.autoapply 효력 뒤 12건, 기준 구간 22건 = 0건 []
+PASS S8: selfcheck.autoapply 효력 뒤 23건, 기준 구간 22건 = 실패 항목 1건 [{"level":"fail","what":"개선안 반영 뒤 같은 사건 23건: 반영 실패 원인 분류","detail":"개선안 20261210202522_INC 반영 2026-12-17 23:05 · 효력 뒤 23건, 기준 22건 · 재발 이벤트 23건 · 서명 selfcheck.autoapply","key":"S8|20261210202522_INC","proposal":"20261210202522_INC"}]
+PASS S8: 이벤트 기록이 기준 구간보다 늦게 시작 = 경고 항목 1건, 기준 건수 미확인 [{"level":"warn","what":"개선안 반영 뒤 같은 사건 12건: 반영 실패 원인 분류","detail":"개선안 20261210202522_INC 반영 2026-12-17 23:05 · 효력 뒤 12건, 기준 0건(이벤트 기록 앞부분 없음, 기준 건수 미확인) · 재발 이벤트 12건 · 서명 selfcheck.autoapply","key":"S8|20261210202522_INC","proposal":"20261210202522_INC"}]
+PASS S8: R12 + 조건 없는 claude.end 효력 뒤 23건, 기준 구간 28건 = 0건 []
+PASS S8: R12 + 조건 없는 claude.end 효력 뒤 23건, 기준 구간 0건 = 넓은 조건이라 0건 []
+PASS S8: R7 서명 효력 뒤 2건, 기준 구간 0건 = 항목 1건 [{"level":"fail","what":"개선안 반영 뒤 같은 사건 2건: R7 재발 서명","detail":"개선안 20261205142606_INC 반영 2026-12-17 23:05 · 효력 뒤 2건, 기준 0건 · 재발 20261216_000002_R7_B, 20261216_000001_R7_A · 서명 R7","key":"S8|20261205142606_INC","proposal":"20261205142606_INC"}]
+PASS 동기화 조건 충족 → 동기화 먼저 · S3 통과 · R12 S3 사건 0건 S1 ok S2 ok S3 ok S4 ok sync {"ok":true,"at":"2026-12-18T10:05:20+09:00","by":"VMO 자동","tag":"20261218_sync1005","copied":["a.js"],"fail":[],"hot":[],"reload":["a.js"]} R12 S3 0
+PASS 동기화 조건 미충족(S2 실패) → 동기화 안 함 · R12 S3 사건 1건 S2 fail S3 fail R12 S3 1
+PASS styleTargets: VM .js 만 · 검사기 변경 안은 비교 안 함 
+(node:76992) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS 위반 1건 넣은 가짜 개선안 = 게이트 S11 새로 어긋남 · 반영 실패 · a.js 되돌림 ["apply-failed",{"ok":false,"text":"구문 검사 1개 파일 통과, 시험 1/1개 파일 통과(PASS 1, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 1","newBad":["S11 a.js 문장 규칙 위반 늘어남: 0 → 1(보고 .vibe/orch/selfcheck/doc_style_gate/a.js.style.csv)"],"pre":[]},["반영 시작","반영 실패. 게이트에서 새로 어긋난 항목 1건: S11 a.js 문장 규칙 위반 늘어남: 0 → 1(보고 .vibe/orch/selfcheck/doc_style_gate/a.js.style.csv) · 구문 검사 1개 파일 통과, 시험 1/1개 파일 통과(PASS 1, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 1 · 대상 파일 2개 복원(a.js 사본으로 복원(새 문자열이 비어 위치를 정할 수 없음). 덮기 전 파일 tools/VibeManager/a.js.bak_prerestore_20261218_100523)"]]
+PASS 위반 없는 개선안 = 게이트 통과 · 게이트 기록에 문장 규칙 위반 0 → 0 ["applied",{"ok":true,"text":"구문 검사 1개 파일 통과, 시험 1/1개 파일 통과(PASS 1, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"}]
+PASS S11 위반 1건(기준선 0) = L1 정리 개선안 1건(fix, L1, 대상 a.js, verify 1 → 0) [{"id":"S11","name":"고정 문구","status":"warn","count":1,"items":[{"level":"warn","what":"a.js 문장 규칙 위반 1건","detail":"기호 1","key":"S11|a.js","file":"a.js","n":1}],"info":{"files":1,"violations":1,"report":".vibe/orch/selfcheck/doc_style"},"note":"","at":"2026-12-18T10:05:24+09:00","ms":85,"fp":"c1ad9d9ab1"},{"at":"2026-12-18T10:05:24+09:00","up":["a.js 0 → 1"],"added":"20261218100524_SELF"},[["sn ln|bgopjfpnmk","fix","L1",["tools/VibeManager/a.js","tools/VibeManager/test/t_a.js"],"python tools/Docs/doc_style.py tools/VibeManager/a.js --quiet 문장 위반 1 → 0, exit 0","S11 점검 2026-12-18T10:05:24+09:00 · 기준선 .vibe/orch/selfcheck/style_base.json · 보고 .vibe/orch/selfcheck/doc_style/<파일>.style.csv · a.js: L1 기호"]]]
+PASS L1 정리 안 = 자동 반영 대상(code) {"ok":true,"kind":"code","why":""}
+PASS 처리 중인 안 있음 = 새로 올리지 않음 {"at":"2026-12-18T10:05:24+09:00","up":["a.js 0 → 1"],"open":"20261218100524_SELF"}
+PASS 반려 = 그 건수를 기준선으로 받아들이고 새 안 없음 {"at":"2026-12-18T10:05:24+09:00","up":[]}
+PASS 기준선 1 → 2 늘어남 = 새 L1 안 1건(a.js:2) [{"at":"2026-12-18T10:05:24+09:00","up":["a.js 1 → 2"],"added":"20261218100524_SELF_2"},[["sn ln|opemkkiknd","VM 고정 문구 문장 규칙 위반 정리 2건(a.js)"],["sn ln|bgopjfpnmk","VM 고정 문구 문장 규칙 위반 정리 1건(a.js)"]]]
+PASS 위반 0 = 기준선 0 으로 내리고 새 안 없음 ["ok",{"at":"2026-12-18T10:05:24+09:00","per":{"a.js":0},"raised":[{"id":"20261218100524_SELF","at":"2026-12-18T10:05:24+09:00","per":{"a.js":1},"accepted":"2026-12-18T10:05:24+09:00"},{"id":"20261218100524_SELF_2","at":"2026-12-18T10:05:24+09:00","per":{"a.js":2}}]}]
+PASS 단계 3 counter = 30초 평균, 두 모듈 같은 값과 출처 [{"cpu":42.5,"src":"카운터 평균 1초 값 30개(.vibe/orch/cpu/samples.jsonl)"},{"cpu":42.5,"src":"카운터 평균 1초 값 30개(.vibe/orch/cpu/samples.jsonl)"}]
+PASS 단계 3 기록 멈춤 = 미측정, oscpus = 종전 값, 수집 꺼짐 = 종전 값 [[{"cpu":null,"src":"카운터 기록 멈춤(.vibe/orch/cpu/samples.jsonl)"},{"cpu":null,"src":"카운터 기록 멈춤(.vibe/orch/cpu/samples.jsonl)"}],[{"cpu":33,"src":"os.cpus 2초 값"},{"cpu":33,"src":"os.cpus 2초 값"}],[{"cpu":12,"src":"os.cpus 2초 값"},{"cpu":12,"src":"os.cpus 2초 값"}]]
+PASS 단계 3 CPU_FILE 같음(job-runner, orch-selfcheck) .vibe/orch/cpu/samples.jsonl .vibe/orch/cpu/samples.jsonl
+PASS 단계 3 run_verify 같은 CPU_FILE, 30초 평균 41, 기록 멈춤 = None [".vibe/orch/cpu/samples.jsonl", [41.0, 30], null]
+
+PASS propList: 앞 500개 밖 대기, 반영 실패 안 포함, 반영 완료 안 제외 건수 502 첫 1010ms 둘째 14ms
+PASS known: 대기 안 전부(앞 500개 밖 포함), 제목 160자, 오래된 반려 안 사유 포함 known 3건
+PASS 상태 캐시: 파일이 바뀌면 다시 읽음(반영 완료 → 제외) 
+INFO applyQueue 소요 24ms · propList 첫 1010ms 둘째 14ms · ready 0 blocked 0
+PASS S2 편집 (1) 도중에 바뀌고 재실행 통과 = 항목 0건, 사건 0건, editedDuringRun 1건 ["",0,[{"file":"good.js","at":"2026-12-18T10:05:26+09:00","rerun":{"t_e.js":"통과"}}]]
+PASS S2 편집 (1) 재실행 1번, 실패한 시험만 ["--json --trace C:\\Users\\LG\\AppData\\Local\\Temp\\self-edit-cAAdlW\\.vibe\\orch\\selfcheck\\s2_ext_deps.tmp.json","--json --only t_e"]
+PASS S2 편집 (2) 재실행에서도 실패 = S2|t_e.js 유지, 내용은 다시 잰 것, 재실행 1번 [[{"level":"fail","what":"t_e.js 실패","detail":"exit 1 · PASS 1 · FAIL 1 · FAIL 다시 잰 값","key":"S2|t_e.js","file":"t_e.js"}],[{"file":"good.js","at":"2026-12-18T10:05:27+09:00","rerun":{"t_e.js":"실패"}}]]
+PASS S2 편집 (2) 재실행 결과 없음 = 종전 항목 유지 [[{"level":"fail","what":"t_e.js 실패","detail":"exit 1 · PASS 1 · FAIL 1 · FAIL 첫 값","key":"S2|t_e.js","file":"t_e.js"}],[{"file":"good.js","at":"2026-12-18T10:05:27+09:00","rerun":"결과 없음"}]]
+PASS S2 편집 (3) 수정 시각 그대로 = 재실행 없음, S2|t_e.js 유지, editedDuringRun 없음 ["S2|t_e.js",["--json --trace C:\\Users\\LG\\AppData\\Local\\Temp\\self-edit-cAAdlW\\.vibe\\orch\\selfcheck\\s2_ext_deps.tmp.json"],null]
+PASS 자가진단 지시문 스킬: 선언 없음 = 기본 문구  결과의 개선안마다 level(L1~L4)과 levelWhy 를 적는다.
+PASS 자가진단 지시문 스킬: vmo-diagnose 선언 = 끝 문장에 my-diag hy 를 적는다. 이 프로젝트의 진단 단계 스킬 my-diag 도 Skill 도구로 불러 그 기준을 따른다.
+PASS 12-13 입력: 빠진 함수의 모듈을 먼저 복사(되풀이 포함), 주석과 글 안 이름은 세지 않음 ["orch-base.js","orch-propstate.js","orch-usercheck.js"]
+PASS 12-13 입력: 복사 뒤 호출 오류 0건 true 1 ot.gone
+PASS sync_log deps 에 파일과 이름 [{"file":"orch-base.js","names":["yes"],"by":"orch-propstate.js"},{"file":"orch-propstate.js","names":["isParked"],"by":"orch-usercheck.js"}]
+PASS 12-03 입력: harnessFileOf 를 부르는 파일 복사 = vibe-ctx.js 먼저, 호출 오류 0건 [["vibe-ctx.js","orch-ladder.js"],"7"]
+PASS exports 를 정적으로 못 읽음 = 미확인 기록, 넘겨받은 파일만 복사 [["usedyn.js"],["usedyn.js: dyn.js"]]
+PASS 같이 복사할 모듈에 구문 오류 = 둘 다 복사하지 않고 사유 기록 ["brk.js: Function statements require a function name","usebrk.js: brk.js 복사 실패라 미룸"]
+PASS 12-16 ① 원 사건 20261212_093708_R12_ALL(원장 학습)과 20261213_071453_R12_ALL(U62) = 다른 실패 항목, 재발 0건 diff
+PASS 12-16 ② flaky 줄이 모두 반영 전 = S8|20261215030342_SELF 재발 아님 none
+PASS 12-16 ③ 효력 뒤 FAIL U62 graceSec 10 지정 1건 = 재발 same
+PASS 12-16 ④ t_proc_registry.js 사건 20261209_164752_R12_ALL, 20261211_115744_R12_ALL = 재발 1건(종전 유지) same
+PASS 12-16 ⑤ FAIL 0 구문 오류 사건 2건 = 실패 항목 키 없음, 종전 판정(null) 
+PASS 12-16 표본 1: judge.py 변경 → 다시 실행 t_checkerscan.js, 전체 아님 {"tests":["t_checkerscan.js"],"keys":["tools/Harness/verify/judge.py"]}
+PASS 12-16 표본 2: tools/Docs/_once/x.py(읽는 시험 없음) → 다시 실행 0 {"tests":[],"keys":["tools/Docs/_once/x.py"]}
+PASS 12-16 표본 3: 표 없음 → 전체 {"full":"시험별 VM 밖 읽기 표 없음"}
+PASS 12-16 표 낡음(VM 지문 다름) → 전체 {"full":"읽기 표 낡음(VM 파일 지문 다름)"}
+PASS 12-16 폴더 목록을 읽는 시험의 폴더 안 새 파일 → 전체 {"full":"폴더 목록을 읽는 시험 t_x.js 의 폴더 안 파일 추가 또는 삭제(tools/Docs/list/b.json)","keys":["tools/Docs/list/b.json"]}
+PASS 12-16 표에 없는 항목 → 전체 {"full":"표에 없는 항목 zz/unknown","keys":["zz/unknown"]}
+PASS 12-16 CHANGELOG(cl), 배포 패키지 폴더(pkg/P1) → 읽은 시험 t_x.js, t_y.js {"tests":["t_x.js","t_y.js"],"keys":["cl","pkg/P1"]}
+PASS 12-16 run_all.js --trace: node 읽기 tools/Docs/a.json, python 자식 open tools/Harness/b.txt, 폴더 목록 tools/Docs/L 기록 exit 0 {"files":["tools/Docs/a.json","tools/Harness/b.txt","tools/VibeManager/test/t_a.js"],"dirs":["tools/Docs/L"]} ,"pass":1,"fail":0,"skipped":["t_orch_agent_real.js","t_orch_agent_diag.js"],"rerun":[],"removed":[],"par":8,"parWhy":"기본(남은 메모리 7838MB, 코어 16)","parMax":8,"parUp":[],"parRerun":[],"sec":0.2,"ok":true,"trace":{"out":"C:\\Users\\LG\\AppData\\Local\\Temp\\vmtrace_7nue6i\\deps.json","tests":1,"ms":5}}
+
+PASS 12-16 R595 daily.json: 첫 저장, 같은 값 다시 쓰지 않음, 바뀐 값 저장, 0 은 저장 안 함 {"w1":true,"w2":false,"m1":1797555928095.1924,"m2":1000000000000,"w3":true,"v3":2000,"w4":false}
+PASS 12-16 R583 period.json: 정기 점검 시각, 실패 수를 되살려 60분 간격 지킴, 바뀐 때만 저장, 미래 시각과 빈 파일은 0 {"g":{"light":1797554128106,"heavy":1797548728106,"lightLast":{"fail":3,"prevFail":3,"newInc":0}},"why0":"열린 사건 20261218_100527_R12_ALL","gapOk":"열린 사건 20261218_100527_R12_ALL","w1":false,"w2":true,"v2":{"light":1797554128106,"heavy":1797548728106,"lightLast":{"fail":4,"prevFail":3,"newInc":0}},"g3":{"light":0,"heavy":1797548728106,"lightLast":null},"g4":{"light":0,"heavy":1797548728106,"lightLast":null},"errGap":true}
+PASS 12-18 pathWords NSCM 저장소 = 종전 글자(GSCM/, nscm-fe·nscm-be, nscm-be/logs) {"asis":"GSCM/","fe":"nscm-fe","be":"nscm-be","febe":"nscm-fe·nscm-be","beLog":"nscm-be/logs"}
+PASS 12-18 pathWords 다른 프로젝트 = 그 프로젝트 경로(절대 경로는 상대 경로), BE 로그 빈 값 아님 {"asis":"LEGACY_SRC/","fe":"web-fe","be":"api-be","febe":"web-fe, api-be","beLog":"nscm-be/logs"}
+PASS 12-18 pathWords project.json 없음 = NSCM 값 {"asis":"GSCM/","fe":"nscm-fe","be":"nscm-be","febe":"nscm-fe, nscm-be","beLog":"nscm-be/logs"}
+SOME FAIL

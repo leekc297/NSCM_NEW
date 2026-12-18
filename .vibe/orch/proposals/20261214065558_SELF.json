@@ -3,7 +3,7 @@
   "at": "2026-12-14T06:55:58+09:00",
   "ms": 1797198958452,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "selfcheck failids failtop 기록 및 조치 중 사건 담당 연결 조건 좁힘 rn",
   "title": "자가진단 끝 기록에 실패한 점검 항목 id(failIds)를 남기고 집계에 항목별 실패 수(failTop)를 더하며, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침",
   "evidence": "level L2. levelWhy: 측정 누락 1건과 원인이 확인된 시험 실패 1건. 측정 누락: orch-selfcheck.js:977 selfcheckEv 는 fail 건수만 적고 항목 id 가 없음. orch-improve.js:384, :426 집계도 fail 수만 냄. 원래 안의 집계 '개선안 반영 게이트' S2 포함 n 659, fail 507 에서 어느 항목이 실패했는지 가를 수 없음. 2026-12-14 06:54 무렵 events.jsonl 의 failIds 행 0건, tools/VibeManager 소스와 시험에 failIds, failTop 0건임. 앞 반영(2026-12-14 06:42)은 verified true 였고 게이트의 t_orch_agent.js 때문에 되돌려짐. 앞 반영의 소스 편집 원문은 tools/VibeManager/orch-selfcheck.js.bak_prerestore_20261214_064904(973, 978~979줄)와 orch-improve.js.bak_prerestore_20261214_064904(384, 426~427줄)에 있고 현재 파일과 diff 하면 그 편집만 나옴. 시험 편집 원문은 .vibe/logs/2026-12-14T06-42-00_claude_orch.log 에 있음. 시험 실패 원인은 orch-improve.js:186~197 linkIncidents 임. 조건 1줄을 메모리에서 바꾸면 t_orch_agent.js FAIL 3 → 0, t_orch_improve.js PASS 114 FAIL 0(2026-12-12 21:45)이라는 20261212210900_SELF 이력 값이 20261214061913_SELF 근거에 인용돼 있음. 이번 진단에서는 node 실행이 승인에 막혀 다시 재지 못함. 같은 고침이 든 20261212192641_INC, 20261212210900_SELF 는 대기 중임. 게이트 비교에서 개선안 번호를 빼는 일은 20261212215625_SELF, 20261212210900_SELF 에 있어 넣지 않음 (반영 실패한 20261204193039_REVIEW 를 고친 안 · 원인 failIds, failTop 편집은 검증을 통과했고(반영 세션 2026-12-14 06:42~06:45, failTop 0/8 → 8/8) 되돌린 사유는 t_orch_agent.js 1건임. (1) 이 시험은 반영 전부터 실패함. 이력 06:41:53 '대상 시험 t_orch_agent.js 이 반영 전부터 실패', 전체 시험은 반영 전후 모두 304/306, FAIL 5 이고 PASS 만 8887 → 8890. (2) 실패 문장에 시험이 실행마다 만드는 개선안 번호(01:40 20261214013827_INC, 06:47 20261214064733_INC)가 들어가는데 tools/VibeManager/orch-improve.js:613 gateKey 는 PASS/FAIL 건수, 줄 번호, 초 값만 뺌. gateNewBad(:628)가 같은 실패를 다른 문장으로 보",
@@ -150,6 +150,45 @@
           "tools/vibemanager/test/t_orch_improve.js"
         ]
       }
+    },
+    {
+      "at": "2026-12-16T19:36:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T19:39:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 342/342개 파일 통과(PASS 10137, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1936"
+    },
+    {
+      "at": "2026-12-16T19:39:46+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T19:46:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 126개 파일 통과, 시험 120개 통과(79.8초), 문장 규칙 위반 0 · 89.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js, orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T19:46:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-16 19:42~19:44. node --check 4개 파일 SYNTAX_OK. python ../Docs/doc_style.py orch-selfcheck.js orch-improve.js --quiet: 'orch-selfcheck.js | 문장 523 | 위반 0', 'orch-improve.js | 문장 365 | 위반 0'(반영 전 0, 0 → 반영 뒤 0, 0). t_orch_agent PASS 71 FAIL 0 → PASS 71 FAIL 0. t_orch_improve ALL PASS → PASS 132 · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-16T19-39-46_20261214065558SELF_claude_orch.log",
+      "sec": 294,
+      "costUsd": 1.330629,
+      "files": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_orch_selfcheck_stale.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T19:47:18+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T19:46:22+09:00"
     }
   ],
   "self": true,
@@ -284,5 +323,76 @@
   "waitNote": "",
   "trimmed": [
     "20261212192641_INC"
-  ]
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797417384397,
+  "autoFp": "a05b1ba548",
+  "applyStartMs": 1797417586389,
+  "aiEndMs": 1797417880085,
+  "verifyJudge": {
+    "at": "2026-12-16T19:44:44+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 126개 파일 통과, 시험 120개 통과(79.8초), 문장 규칙 위반 0 · 89.4초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1936",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js",
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1797417976016,
+  "synced": [
+    "orch-improve.js",
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_orch_agent.js . (cwd tools/VibeManager): 반영 전 PASS 71, FAIL 0, ALL PASS → 반영 뒤 PASS 71, FAIL 0, ALL PASS. linkIncidents 고침(20261212192641_INC)이 먼저 반영돼 반영 전부터 PASS 이고 PASS 유지"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node test/t_orch_improve.js .: 반영 전 ALL PASS(건수 미집계) → 반영 뒤 PASS 132, FAIL 0. 'PASS 집계: failTop = S2 2, S5 1, S8 1(옛 기록 제외, 같은 수는 id 순), S2 미포함 행 failTop 빈 배열', 'PASS selfKey S8|X 개선안 = R12|S8|X 사건(open, acting)의 handler.ref 가 그 안 id', 'PASS selfKey S8|X 개선안 = R12|S8|Y, R12|S8|X2, 닫힌 사건은 그대로'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node test/t_orch_selfcheck_stale.js .: 반영 전 ALL PASS, failIds 확인 없음 → 반영 뒤 'PASS failIds 건수 = fail(fail 있는 줄 14줄 중 14줄 일치) []', ALL PASS"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "node %TEMP%/v4_digest.js . ../../.vibe/orch/events.jsonl: 실제 events.jsonl(13194건) 사본을 임시 vibeDir 에 두고 failIds ['S2','S4'] selfcheck 1줄을 더해 digest(7) 실행 → {rows:9, rowsWithFailTop:9, gateRowFailTop:[{S2,1},{S4,1}]}. 반영 전 값은 실행으로 재지 않음. 편집 전 Grep 으로 소스에 failTop 0건, 앞 반영 세션 기록 0/8"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_orch_improve.js",
+      "tools/VibeManager/test/t_orch_selfcheck_stale.js"
+    ],
+    "verify_result": "2026-12-16 19:42~19:44. node --check 4개 파일 SYNTAX_OK. python ../Docs/doc_style.py orch-selfcheck.js orch-improve.js --quiet: 'orch-selfcheck.js | 문장 523 | 위반 0', 'orch-improve.js | 문장 365 | 위반 0'(반영 전 0, 0 → 반영 뒤 0, 0). t_orch_agent PASS 71 FAIL 0 → PASS 71 FAIL 0. t_orch_improve ALL PASS → PASS 132 FAIL 0. t_orch_selfcheck_stale ALL PASS → failIds 확인 14/14 일치 ALL PASS. v4 digest 사본 selfchecks 9행 중 failTop 9행, 더한 줄의 S2, S4 가 게이트 행 failTop 에 나옴. 전체 시험 run_all.js 는 지시대로 실행하지 않음(묶음 끝 VMO 게이트가 실행)",
+    "obsolete": null,
+    "note": "before_after (3), (4)는 20261212192641_INC 로 이미 반영돼 고치지 않음(orch-improve.js:1782 확인 줄 \"if (i.status === 'acting' && !same) continue;\"). t_orch_agent.js 는 실행만 함. 진행 중인 반영 20261214065558_SELF 는 이 안 자신이라 해당 없음. 실제 events.jsonl 에 failIds 가 쌓이는 것은 설치 폴더 복사와 VM 다시 로드 뒤라 판정에 넣지 않음. 임시 검증 스크립트 %TEMP%/v4_digest.js 는 저장소 밖 파일임",
+    "followups": []
+  },
+  "snap": "prop_20261214065558_SELF",
+  "earlyClosed": "2026-12-16T19:46:17+09:00",
+  "effectiveMs": 1797417982531,
+  "effectiveAt": "2026-12-16T19:46:22+09:00"
 }

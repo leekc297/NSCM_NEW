@@ -32,8 +32,14 @@ const fixEvs = [' · 미검증 71건 · 처리 대상 66건', ' · 미검증 127
 const sBase = EK.stepBase || (e => e.stepKey || e.task || e.name); // stepBase 없는 반영 전 코드는 종전 키
 const keys5 = [...new Set(fixEvs.map(sBase))];
 chk('stepBase: 이름 5개 = 키 1개, 끝이 회차만인 이름도 같음, stepKey, task 우선', keys5.length === 1 && keys5[0] === fixName && sBase({ name: '5. CheckList 재수행 · 3회차' }) === '5. CheckList 재수행' && sBase({ stepKey: 'a:--docs', task: 'a', name: 'x · 2회차' }) === 'a:--docs' && sBase({ task: 'a', name: 'x' }) === 'a' && sBase({ name: '1. 2회차 확인 준비' }) === '1. 2회차 확인 준비', `키 ${keys5.length}개`);
+// 실행 끝 판정(개선안 20261213021353_SELF)
+{ const ue = EK.userEnd || (() => undefined); const j = JSON.stringify;
+  chk('userEnd: progress.drop userDrop, jobRemove, ttl, normalEnd = 실행 끝', ['userDrop', 'jobRemove', 'ttl', 'normalEnd'].every(why => j(ue({ type: 'progress.drop', runId: 'r', job: 'J', why })) === j({ runId: 'r', job: 'J' })));
+  chk('userEnd: job.delete, job.autodelete = 작업 전체 끝(runId 빈 값)', ['job.delete', 'job.autodelete'].every(type => j(ue({ type, job: 'J' })) === j({ runId: '', job: 'J' })));
+  chk('userEnd: resume, runId 없는 drop, job 없는 delete, 다른 유형, null = null', [{ type: 'progress.drop', runId: 'r', why: 'resume' }, { type: 'progress.drop', why: 'userDrop' }, { type: 'job.delete' }, { type: 'job.end', job: 'J' }, null].every(e => ue(e) === null)); }
 // 두 사용처가 공용 함수만 씀
 const imp = fs.readFileSync(path.join(dir, 'orch-improve.js'), 'utf8'); const st = fs.readFileSync(path.join(dir, 'orch-state.js'), 'utf8');
 chk("orch-improve.js 에 e.type === 'user.stop|wait.gone|proc.gone|run.cut' 비교 0곳", (imp.match(/e\.type === '(user\.stop|wait\.gone|proc\.gone|run\.cut)'/g) || []).length === 0);
 chk('orch-state.js 가 EK.waitGoneMatch, procGoneMatch, cutMatch 를 씀', /EK\.waitGoneMatch\(v, ev\)/.test(st) && /EK\.procGoneMatch\(v, ev\)/.test(st) && /EK\.cutMatch\(v, r, ev\)/.test(st));
+chk('orch-improve.js, orch-state.js 가 EK.userEnd 를 쓰고 끝 사유 목록을 따로 적지 않음', [imp, st].every(s => /EK\.userEnd\(/.test(s) && !/userDrop\|jobRemove/.test(s)));
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

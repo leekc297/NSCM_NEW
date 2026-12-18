@@ -1,0 +1,51 @@
+{
+  "id": "20261217201053_INC",
+  "at": "2026-12-17T20:10:53+09:00",
+  "ms": 1797505853119,
+  "source": "incident",
+  "status": "pending",
+  "sig": "개선안 효과 재발 셈을 문제가 생긴 시각 기준으로 하고 감지기 판정 요청 사건은 셈에서 뺌",
+  "title": "개선안 효과 재발 셈을 문제가 생긴 시각 기준으로 하고 감지기 판정 요청 사건은 셈에서 뺌",
+  "evidence": "orch-recursig.js:150 count 가 msOf(inc)=올린 시각으로 구간 판정. orch-selfcheck.js:874 rsig.hits(sg,{incidents: incs ...}), :879 cand 가 x.ms > t 로 거름. usercheck/state.json itemMs: S13|U75|20261217_163727_claude 16:37:46, S13|U75|20261217_165901_claude 17:00:02, S13|U75|20261217_184424_claude 18:47:03. 사건 20261217_194023_R12_ALL, 20261217_194023_R12_ALL_2, 20261217_194024_R12_ALL 올린 시각 19:40. 20261217_190940_R12_ALL sig R12|S13|U75|trial",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_orch_s8_evtime.js"
+  ],
+  "before_after": "변경 전: s8() 이 incList() 를 그대로 rsig.hits 와 사건 갈래 cand 에 넘김. 올린 시각으로 효력 전후를 가르고, 서명 끝이 |trial 인 판정 요청도 셈. 변경 후: s8() 안에 const ucEvMs = (readJson(path.join(P().vibeDir, 'orch', 'usercheck', 'state.json'), {}) || {}).itemMs || {}; 를 두고, 사건마다 evidence.key 의 ucEvMs 값이 있고 올린 시각보다 앞서면 ms 를 그 값으로 바꾼 사본(raisedMs 에 원래 값)을 만들고 sig 끝이 |trial 인 사건은 뺌. 이 목록을 874행 hits 의 incidents 와 879행 cand 거름에 씀. watch.get(원 사건 찾기)은 종전 목록을 그대로 씀. itemMs 에 key 가 없는 옛 사건은 종전대로 올린 시각",
+  "verify": "node tools/VibeManager/test/t_orch_s8_evtime.js: 실제 사건 4건(190940 trial, 194023, 194023_2, 194024)과 itemMs 3개, 효력 2026-12-17 17:58:08, 끝 20:07:01 표본으로 hits 결과 n 1, base 2, recur false 확인. itemMs 없는 사건은 올린 시각으로 세는 표본 1건 포함. node tools/VibeManager/test/t_orch_selfcheck.js 기존 표본 통과. 지금 잰 값 = S8|20261217124144_INC fail(효력 뒤 4건, 기준 1건). 반영 뒤 기대 = 다음 자가진단 S8 에 S8|20261217124144_INC 항목 없음",
+  "rollback": "tools/VibeManager/orch-selfcheck.js 를 반영 전 백업으로 되돌리고 test/t_orch_s8_evtime.js 삭제",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "S8|20261217124144_INC 오판 1건. 원인 = 셈 시각 칸 1곳(orch-selfcheck.js s8 가 넘기는 사건 ms). 서명 넓이 묶음(20261216123548_SELF, 20261213190743_VISION)과 원인이 달라 L3 로 올리지 않음",
+  "incident": "20261217_200701_R12_ALL",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_orch_s8_evtime.js"
+  ],
+  "doneProbe": [
+    {
+      "file": "tools/VibeManager/orch-selfcheck.js",
+      "has": "const ucEvMs = (readJson(path.join(P().vibeDir, 'orch', 'usercheck', 'state.json'), {}) || {}).itemMs || {};"
+    },
+    {
+      "file": "tools/VibeManager/test/t_orch_s8_evtime.js",
+      "has": "20261217_190940_R12_ALL"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S8|20261217124144_INC"
+    ],
+    "funcs": [
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "s8"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": "앞 차례 대기: 20261218025036_INC"
+}

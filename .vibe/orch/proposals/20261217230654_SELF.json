@@ -1,0 +1,130 @@
+{
+  "id": "20261217230654_SELF",
+  "at": "2026-12-17T23:06:54+09:00",
+  "ms": 1797516414923,
+  "source": "self",
+  "status": "applied",
+  "sig": "selfcheck sn.js nscm fe node_modules 경로와 harness.json 직접 읽기",
+  "title": "selfcheck-s1.js nscm-fe node_modules 경로와 harness.json 직접 읽기",
+  "evidence": "selfcheck-s1.js:21 path.join(root,'nscm-fe','node_modules'), 93 readText(path.join(root,'tools','Harness','harness.json'))",
+  "targets": [
+    "tools/VibeManager/selfcheck-s1.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_selfcheck_hidden.js"
+  ],
+  "before_after": "전: NSCM 경로 고정. 후: resolve tobeDir, readHarnessOf(root)",
+  "verify": "Grep \"nscm-fe|'Harness', 'harness.json'\" selfcheck-s1.js 실행 줄: 반영 전 2 → 반영 뒤 0",
+  "rollback": ".bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T00:01:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T00:04:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 348/348개 파일 통과(PASS 10853, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0001"
+    },
+    {
+      "at": "2026-12-18T00:05:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T00:07:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 2개 통과(16.4초), 문장 규칙 위반 0 · 16.8초(검사별 ms 구문 409, 시험 16382, 문장 규칙 326, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 selfcheck-s1.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-18T00:07:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-18 00:06~00:08. v1 grep 반영 전 실행 줄 2 → 반영 뒤 count=0. node --check selfcheck-s1.js → CHECK_OK. undefFile(selfcheck-s1.js, 저장소 루트) → {\"hits\":[],\"ms\":152}(feRoot 로 eslint 로드, skip 없음). node tools/VibeManager/test/run_all.js tools/VibeManager --only t_offthread,t_orch_selfcheck_hidden → 'OK t_orc · 변경 10개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-vision.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-18T00-05-13_20261217230654SELF_claude_orch.log",
+      "sec": 99,
+      "costUsd": 0.9688892,
+      "files": [
+        "Doc/_doc_style/orch-vision.js.style.csv",
+        "tools/VibeManager/flow-panel.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/orch-vision.js",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/orch-worklist.js",
+        "tools/VibeManager/selfcheck-s1.js",
+        "tools/VibeManager/vq-route.js"
+      ]
+    },
+    {
+      "at": "2026-12-18T00:10:29+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-18T00:08:08+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261217_161711",
+  "kind": "fix",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_selfcheck_hidden.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797519656273,
+  "autoFp": "2c778787df",
+  "applyStartMs": 1797519913111,
+  "aiEndMs": 1797520011786,
+  "verifyJudge": {
+    "at": "2026-12-18T00:07:06+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 2개 통과(16.4초), 문장 규칙 위반 0 · 16.8초(검사별 ms 구문 409, 시험 16382, 문장 규칙 326, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0001",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "selfcheck-s1.js"
+  ],
+  "appliedMs": 1797520044319,
+  "synced": [
+    "selfcheck-s1.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -cE \"nscm-fe|'Harness', 'harness.json'\" selfcheck-s1.js: 반영 전 실행 줄 2(21줄, 93줄. 15줄 주석 별도) → 반영 뒤 count=0(주석 포함)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/selfcheck-s1.js"
+    ],
+    "verify_result": "2026-12-18 00:06~00:08. v1 grep 반영 전 실행 줄 2 → 반영 뒤 count=0. node --check selfcheck-s1.js → CHECK_OK. undefFile(selfcheck-s1.js, 저장소 루트) → {\"hits\":[],\"ms\":152}(feRoot 로 eslint 로드, skip 없음). node tools/VibeManager/test/run_all.js tools/VibeManager --only t_offthread,t_orch_selfcheck_hidden → 'OK t_orch_selfcheck_hidden.js PASS 21', 'OK t_offthread.js PASS 18', 'ALL OK 파일 2/2 PASS 39 FAIL 0'. python tools/Docs/doc_style.py tools/VibeManager/selfcheck-s1.js --quiet → 'selfcheck-s1.js | 문장 10 | 위반 0 |'(반영 전 0 → 반영 뒤 0). 전체 시험은 지시대로 미실행(VMO 게이트가 실행).",
+    "obsolete": null,
+    "note": "harnessOf(root)=vibe-ctx.readHarnessOf, tobeDirOf(root)=harness feRoot(absHarnessPaths 로 절대 경로) 우선, 없으면 vibe-ctx.resolve({cwd:root}).tobeDir. FE 폴더 못 찾으면 undef 검사 skip 사유 반환. 시험 파일 2개는 수정 없이 통과. followups 없음."
+  },
+  "snap": "prop_20261217230654_SELF",
+  "earlyClosed": "2026-12-18T00:07:24+09:00",
+  "effectiveMs": 1797520088242,
+  "effectiveAt": "2026-12-18T00:08:08+09:00"
+}

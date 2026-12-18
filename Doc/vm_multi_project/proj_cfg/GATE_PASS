@@ -1,0 +1,5 @@
+BATCH JOB B20261217_161711 proj_cfg GATE_PASS
+작성 2026-12-18 02:57, 개선안 20261218025449_SELF
+REPORT.md 작성 뒤 생성(표, 시험 결과, 남은 NSCM 전용 3절)
+t_proj_cfg.js ALL PASS 24/24 (2026-12-18 02:56:22)
+nscm-fe 0줄, nscm-be 0줄, SAMWON BATCH JOB 시작 뒤 수정 0건 (2026-12-18 02:55:57)

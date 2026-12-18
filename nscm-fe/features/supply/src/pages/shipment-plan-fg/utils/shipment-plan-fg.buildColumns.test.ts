@@ -1,5 +1,6 @@
-import type { RawFlexGridColumnConfig } from '@foundation/models';
 import { describe, expect, it } from 'vitest';
+
+import type { RawFlexGridColumnConfig } from '@foundation/models';
 
 import type { MainColumnMeta } from '../shipment-plan-fg.types';
 

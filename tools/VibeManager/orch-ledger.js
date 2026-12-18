@@ -22,7 +22,7 @@ const modeFile = () => path.join(orchDir(), 'rule_mode.json');
 const nowLocal = ms => (orchEv ? orchEv.nowLocal(ms) : new Date(ms || Date.now()).toISOString());
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } };
 function cfg() { let h = {}; try { h = require('./vibe-ctx').readHarnessOf(P()); } catch { h = {}; } return Object.assign({}, DEF, (h && h.orch) || {}); }
-const mod = n => { if (D[n]) return D[n]; try { return require(`./${n}`); } catch (e) { errlog.note('orch-ledger', `require ${n}`, e); return null; } };
+const mod = n => { if (D[n]) return D[n]; try { return require('./mod-load').load('orch-ledger', n); } catch (e) { errlog.note('orch-ledger', `require ${n}`, e); return null; } }; // 옛 판 의존 확인(개선안 20261218040529_SELF)
 const watchM = () => D.watch || mod('orch-watch'); const stateM = () => D.state || mod('orch-state');
 
 function init(o) { if (o.paths) getPaths = o.paths; for (const k of ['watch', 'state', 'improve', 'jobRunner', 'serverSvc', 'events']) if (o[k]) D[k] = o[k]; if (o.reset) D = {}; modeCache = null; modeMt = -1; } // 여러 모듈이 불러도 먼저 준 의존 값은 유지

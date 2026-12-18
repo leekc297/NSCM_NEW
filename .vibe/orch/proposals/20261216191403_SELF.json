@@ -1,0 +1,28 @@
+{
+  "id": "20261216191403_SELF",
+  "at": "2026-12-16T19:14:03+09:00",
+  "ms": 1797416043389,
+  "source": "self",
+  "status": "pending",
+  "sig": "팩 검증 절차에 vibe ctx.js 복사와 pn 적용 명시",
+  "title": "팩 검증 절차에 vibe-ctx.js 복사와 -p2 적용 명시",
+  "evidence": "수동 절 react19, tanstack selftest.js 가 __dirname/../../../tools/VibeManager/vibe-ctx.js 를 require 함. 수동 절 경로 a/tools/packs 는 VibeCore/packs 에 -p2 로만 맞음",
+  "targets": [
+    "Doc/vm_multi_project/p9/rehearsal_env.md"
+  ],
+  "before_after": "사본 갱신 항목에 'VibeCore/tools/VibeManager/vibe-ctx.js 존재 확인', '수동 절은 VibeCore 에서 -p2' 를 적음",
+  "verify": "rehearsal_env.md 에 vibe-ctx.js 1건. 반영 전 미측정",
+  "rollback": "추가 문장 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216185606_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "waitNote": "앞 차례 대기: 20261216145459_SELF"
+}

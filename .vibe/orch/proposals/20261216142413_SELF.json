@@ -3,7 +3,7 @@
   "at": "2026-12-16T14:24:13+09:00",
   "ms": 1797398653972,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "분석 팩 대응표 pack_view.grid 에 handsontable 추가",
   "title": "분석-팩 대응표 PACK_VIEW.grid 에 handsontable 추가",
   "evidence": "t_wizard_panel.js 업무 분야 없음 + tanstack table 8 분석 결과 안 그리드 [\"tanstack-table-v8\",\"handsontable\"](2026-12-16 14:23). handsontable 은 PACK_VIEW.grid 에 없어 fitsPack(vm-tobe-analyze.js:367)이 비교하지 않음",
@@ -21,7 +21,54 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-18T08:55:29+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:57:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:38:47), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0856"
+    },
+    {
+      "at": "2026-12-18T08:58:22+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T09:01:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(43.3초), 문장 규칙 위반 0 · 48초(검사별 ms 구문 4742, 시험 43271, 문장 규칙 3256, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-tobe-analyze.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-18T09:01:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-18 08:58:54 반영 전: t_wizard_panel ALL PASS, 안 그리드 [tanstack-table-v8, handsontable], PACK_VIEW.grid 6. 08:59:12 반영 뒤: node --check 2파일 SYNTAX_OK, t_wizard_panel 'PASS 대응표 그리드 팩 7개(handsontable 포함)', 'PASS 업무 분야 없음 + tanstack 분석 = 안 그리드 전부 tanstack-table-v8 [\"tanstack-table-v8\"]', ALL PASS, PA · 변경 6개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T08-58-22_20261216142413SELF_claude_orch.log",
+      "sec": 70,
+      "costUsd": 0.7793076000000001,
+      "files": [
+        "tools/AsisLive/asis_live_scen_run.py",
+        "tools/E2E/lib/condplan.selftest.js",
+        "tools/E2E/lib/popk3.selftest.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-tobe-analyze.js"
+      ]
+    },
+    {
+      "at": "2026-12-18T09:07:47+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-18T09:10:23+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-18T09:09:01+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261216123739_SELF",
@@ -31,7 +78,66 @@
     "tools/VibeManager/test/t_tobe_analyze.js",
     "tools/VibeManager/test/t_tobe_propose.js"
   ],
-  "autoWaitMs": 1797399927428,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797551728495,
+  "autoFp": "db532fabb5",
+  "applyStartMs": 1797551902218,
+  "aiEndMs": 1797551971934,
+  "verifyJudge": {
+    "at": "2026-12-18T09:00:40+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(43.3초), 문장 규칙 위반 0 · 48초(검사별 ms 구문 4742, 시험 43271, 문장 규칙 3256, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0856",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-tobe-analyze.js"
+  ],
+  "appliedMs": 1797552089123,
+  "synced": [
+    "vm-tobe-analyze.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_wizard_panel.js tools/VibeManager: 반영 전 ALL PASS(PASS 115줄) → 반영 뒤 ALL PASS(PASS 116줄, 시험 1건 추가)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 시험의 '업무 분야 없음 + tanstack 분석' 줄: 반영 전 [\"tanstack-table-v8\",\"handsontable\"] → 반영 뒤 [\"tanstack-table-v8\"]"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node -e Object.keys(PACK_VIEW.grid).length: 6 → 7"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-tobe-analyze.js",
+      "tools/VibeManager/test/t_wizard_panel.js"
+    ],
+    "verify_result": "2026-12-18 08:58:54 반영 전: t_wizard_panel ALL PASS, 안 그리드 [tanstack-table-v8, handsontable], PACK_VIEW.grid 6. 08:59:12 반영 뒤: node --check 2파일 SYNTAX_OK, t_wizard_panel 'PASS 대응표 그리드 팩 7개(handsontable 포함)', 'PASS 업무 분야 없음 + tanstack 분석 = 안 그리드 전부 tanstack-table-v8 [\"tanstack-table-v8\"]', ALL PASS, PACK_VIEW.grid 7. run_all.js --only t_tobe_analyze,t_tobe_propose,t_wizard_panel = 'ALL OK 파일 3/3 PASS 394 FAIL 0'. doc_style.py vm-tobe-analyze.js = '문장 38 | 위반 0'(반영 전 0)",
+    "obsolete": null,
+    "note": "handsontable 대응표 값 = 'handsontable'(vm-tobe-analyze.js:52 analyzeFe 표시값, fitsFixed 340줄 앞부분 비교로 판 번호 붙은 값도 맞음). t_tobe_analyze.js, t_tobe_propose.js 는 고칠 내용 없어 그대로 둠. 전체 시험은 묶음 끝 게이트가 실행."
+  },
+  "snap": "prop_20261216142413_SELF",
+  "earlyClosed": "2026-12-18T09:01:29+09:00",
+  "effectiveMs": 1797552541116,
+  "effectiveAt": "2026-12-18T09:09:01+09:00"
 }

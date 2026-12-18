@@ -60,7 +60,7 @@ const W = (n, lines, ageMin) => { const f = path.join(pd, n + '.jsonl'); fs.writ
   chk('③ 1시간 지나면 다시 올림', r.ids.includes('done'), r);
   // ⑥ 화면, 처리기 문구
   const oc = fs.readFileSync(path.join(dir, 'orchestra.js'), 'utf8'); const wb = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
-  chk('⑥ 단추 3종(보류, 지우기, 새 세션)과 메시지 3종', /b\('snooze','보류'/.test(oc) && /b\('clear','지우기'/.test(oc) && /b\('new','새 세션'/.test(oc) && oc.includes("'orch:longSnooze':act==='clear'?'orch:longClear':'orch:longNew'"));
+  chk('⑥ 단추 3종(보류, 지우기, 새 세션)과 메시지 3종', /snooze:\['보류'/.test(oc) && /clear:\['지우기'/.test(oc) && /new:\['새 세션'/.test(oc) && /return b\('snooze'\)\+b\('clear'\)\+b\('new'\);/.test(oc) && oc.includes("'orch:longSnooze':act==='clear'?'orch:longClear':'orch:longNew'"));
   chk('⑥ 상황판 줄과 ORBIT 팝업 둘 다 단추', oc.includes("longBtns(i,'data-lx')") && oc.includes("longBtns(n,'data-ja')") && oc.includes("if(r.kind==='long'&&/^(snooze|clear|new)$/.test(btn.dataset.act))"));
   chk('⑥ 처리기 3종 + VMA 응답 중 표시', wb.includes("case 'orch:longSnooze': case 'orch:longClear': case 'orch:longNew':") && wb.includes('busy: !!w.claudeProc }))'));
   { const a = wb.indexOf("case 'orch:longSnooze': case 'orch:longClear': case 'orch:longNew':"); const seg = wb.slice(a, wb.indexOf("const ep = m.entrypoint === 'claude-vscode'", a));

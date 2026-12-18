@@ -1,0 +1,164 @@
+{
+  "id": "20261218040738_INC",
+  "at": "2026-12-18T04:07:38+09:00",
+  "ms": 1797534458280,
+  "source": "incident",
+  "status": "applied",
+  "sig": "orch afterwork.js 모듈 불러오기에도 옛 판 의존 확인 적용 n_self 대상 n곳에서 빠짐",
+  "title": "orch-afterwork.js 모듈 불러오기에도 옛 판 의존 확인 적용(20261218040529_SELF 대상 9곳에서 빠짐)",
+  "evidence": "grep 결과 const mod 정의 11곳: afterwork, consult, dict, ladder, ledger, roles, selfcheck, usercheck, userrule, vision, worklist. 20261218040529_SELF 대상에 orch-afterwork.js 없음(open_proposals.md 376행). orch-afterwork.js:15 mod 는 require('./'+n) 만 함",
+  "targets": [
+    "tools/VibeManager/orch-afterwork.js",
+    "tools/VibeManager/test/t_afterwork_joblabel.js",
+    "tools/VibeManager/test/t_fail_step_no.js",
+    "tools/VibeManager/test/t_improve_by_role.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve_prior.js"
+  ],
+  "before_after": "변경 전: orch-afterwork 가 복사 뒤 처음 불러온 모듈이 옛 판 의존 함수를 부르면 실행 오류. 변경 후: 20261218040529_SELF 의 공용 불러오기를 써서 창 로드 대기면 null",
+  "verify": "node tools/VibeManager/test/run_all.js 통과, grep mod-load tools/VibeManager/orch-afterwork.js 1건. 지금 값 = 0건(반영 전)",
+  "rollback": "orch-afterwork.js 를 .bak 판으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "L3 안의 대상 누락 1곳. 이 파일로 난 오류 기록은 0건",
+  "incident": "20261218_040311_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T08:01:25+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:01:25+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 8개 더함: tools/VibeManager/test/t_afterwork_joblabel.js, tools/VibeManager/test/t_fail_step_no.js, tools/VibeManager/test/t_improve_by_role.js, tools/VibeManager/test/t_improve_link.js, tools/VibeManager/test/t_orch_afterwork.js, tools/VibeManager/test/t_orch_consult_roles.js"
+    },
+    {
+      "at": "2026-12-18T08:02:05+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 352/352개 파일 통과(PASS 10967, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:47:29), 정의 정합 통과 · 백업 태그 20261218_self0801"
+    },
+    {
+      "at": "2026-12-18T08:02:41+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T08:08:34+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 10개 파일 통과, 시험 8개 통과(228.3초), 문장 규칙 위반 0 · 228.7초(검사별 ms 구문 380, 시험 228346, 문장 규칙 136, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-afterwork.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-18T08:08:34+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-18 08:0x. node --check tools/VibeManager/orch-afterwork.js → CHECK_OK. grep -c mod-load: 0 → 1. 고친 모듈 시험 8개: 반영 전 'ALL OK 파일 8/8 PASS 205 FAIL 0' → 반영 뒤 'ALL OK 파일 8/8 PASS 205 FAIL 0'(t_orch_afterwork 12, t_afterwork_joblabel 7, t_orch_hotreload 49, t_improve_link 73 등). python tools/Docs/d · 변경 6개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T08-02-41_20261218040738INC_claude_orch.log",
+      "sec": 80,
+      "costUsd": 0.6331378000000001,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-afterwork.js",
+        "tools/VibeManager/orch-proptarget.js",
+        "tools/VibeManager/orch-userrule.js",
+        "tools/VibeManager/test/t_orch_proptarget.js",
+        "tools/VibeManager/test/t_orch_userrule.js"
+      ]
+    },
+    {
+      "at": "2026-12-18T08:14:38+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-18T08:13:32+09:00"
+    }
+  ],
+  "doneProbe": [
+    {
+      "file": "tools/VibeManager/orch-afterwork.js",
+      "has": "mod-load"
+    }
+  ],
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-afterwork.js",
+        "fn": "mod"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797548484993,
+  "autoFp": "cfd0a08ecd",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_afterwork_joblabel.js",
+    "tools/VibeManager/test/t_fail_step_no.js",
+    "tools/VibeManager/test/t_improve_by_role.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve_prior.js"
+  ],
+  "applyStartMs": 1797548561645,
+  "aiEndMs": 1797548641687,
+  "verifyJudge": {
+    "at": "2026-12-18T08:04:45+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 10개 파일 통과, 시험 8개 통과(228.3초), 문장 규칙 위반 0 · 228.7초(검사별 ms 구문 380, 시험 228346, 문장 규칙 136, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0801",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-afterwork.js"
+  ],
+  "appliedMs": 1797548914806,
+  "synced": [
+    "orch-afterwork.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/run_all.js tools/VibeManager --only t_afterwork_joblabel,t_fail_step_no,t_improve_by_role,t_improve_link,t_orch_afterwork,t_orch_consult_roles,t_orch_hotreload,t_orch_improve_prior: 반영 전 'ALL OK 파일 8/8 PASS 205 FAIL 0' → 반영 뒤 'ALL OK 파일 8/8 PASS 205 FAIL 0'. 인자 없는 전체 run_all.js 는 묶음 지시로 미실행, 게이트가 실행. grep -c mod-load orch-afterwork.js 반영 전 0 → 반영 뒤 1"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "grep -c mod-load tools/VibeManager/orch-afterwork.js: 0(반영 전) → 1(반영 뒤)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-afterwork.js"
+    ],
+    "verify_result": "2026-12-18 08:0x. node --check tools/VibeManager/orch-afterwork.js → CHECK_OK. grep -c mod-load: 0 → 1. 고친 모듈 시험 8개: 반영 전 'ALL OK 파일 8/8 PASS 205 FAIL 0' → 반영 뒤 'ALL OK 파일 8/8 PASS 205 FAIL 0'(t_orch_afterwork 12, t_afterwork_joblabel 7, t_orch_hotreload 49, t_improve_link 73 등). python tools/Docs/doc_style.py tools/VibeManager/orch-afterwork.js --quiet → 'orch-afterwork.js | 문장 8 | 위반 0' (반영 전 0 → 0)",
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [],
+    "note": "orch-afterwork.js:15 mod() 를 require('./'+n) 에서 require('./mod-load').load('orch-afterwork', n) 으로 바꿈(opts.mods 주입 경로와 catch 는 그대로). 시험 파일 targets 는 바꿀 필요 없어 고치지 않음. 대기 안 20261216092022_SELF, 20261216095310_SELF 는 orch-afterwork.js:34 '사람 확인 필요' 가 남아 미해결, 20261217172147_SELF 는 proc-registry.js 대상이라 이번 안과 무관해 also_resolved 에 넣지 않음."
+  },
+  "snap": "prop_20261218040738_INC",
+  "earlyClosed": "2026-12-18T08:08:34+09:00",
+  "effectiveMs": 1797549212341,
+  "effectiveAt": "2026-12-18T08:13:32+09:00"
+}

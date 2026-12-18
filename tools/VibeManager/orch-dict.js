@@ -1,3 +1,4 @@
+// vm-hot: plain
 // 2026-11-20 VMO Dictionary 탭 — 사용자 지시: "VM, VMO 가 사용하는 각 규칙의 약자를 전체 정리 ... R1, R2 가 무엇을 의미하는지? D1, D2가 무엇을 의미하는지 전체 코드에 대해서 설명자료"
 //   원천을 읽어 만든다(코드가 바뀌면 사전도 바뀜): orch-watch TITLE · orch-selfcheck NAMES · user_checks.json · tools/Harness/verify/mapping_checkdefs.csv
 //   · Doc/_rules_consolidation/TOBE_RULES_DIFF.md(CR) · TRIGGER_ROUTER.md(T). 플랜 약자(P, Q, 속도 개선 A~G·R0~R5, H)와 상태값은 이 파일의 고정 표(출처 적음)
@@ -7,7 +8,7 @@ const path = require('path');
 let errlog = { note() { return null; } }; try { errlog = require('./orch-errlog'); } catch { /* 오류 기록 모듈 없음 */ }
 const readText = f => { try { return fs.readFileSync(f, 'utf8').replace(/^﻿/, ''); } catch { return ''; } };
 const readJson = (f, d) => { try { return JSON.parse(readText(f)); } catch { return d; } };
-const mod = n => { try { return require(`./${n}`); } catch (e) { errlog.note('orch-dict', `require ${n}`, e); return null; } };
+const mod = n => { try { return require('./mod-load').load('orch-dict', n); } catch (e) { errlog.note('orch-dict', `require ${n}`, e); return null; } }; // 옛 판 의존 확인(개선안 20261218040529_SELF)
 // 팩 계약 값(개선안 20261204105005_SELF, 2026-12-04). S10, S16, R6, R13 이 쓰는 프로젝트 값을 팩 계약 함수에서 읽음.
 //   팩 폴더 = <root>/tools/packs 먼저, 설치 폴더 기준 ../packs 다음. 팩 이름 = project.json packs(없으면 NSCM 팩 이름).
 //   팩이 없거나 함수가 null 이면 NSCM 값(nscm-be/logs, 8080, 5173, tools/CommonSync/screen_sync.py, tools/Harness/verify/checker_defect_scan.py)
@@ -15,9 +16,13 @@ const PACK_DEF = { tobeBe: 'springboot35-mybatis', tobeFe: 'react18-nscm' };
 const NSCM_VAL = { beLogDir: 'nscm-be/logs', bePort: 8080, fePort: 5173, screenSync: 'tools/CommonSync/screen_sync.py', checkerScan: 'tools/Harness/verify/checker_defect_scan.py' };
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 const packCache = new Map();
+// 개선안 20261218000227_SELF: 프로젝트 파일 = <root>/vibe/project.json(vibe-ctx loadProject). root 가 없으면 vibe-ctx projectRoot()(VIBE_PROJECT 먼저)
+const vctx = mod('vibe-ctx');
+const rootOf = root => { if (root) return root; try { return (vctx && vctx.projectRoot()) || REPO_ROOT; } catch (e) { errlog.note('orch-dict', 'projectRoot', e); return REPO_ROOT; } };
+const projOf = root => { try { const pj = vctx && vctx.loadProject(rootOf(root)); return pj && !pj.error && pj.data && typeof pj.data === 'object' ? pj.data : null; } catch (e) { errlog.note('orch-dict', 'loadProject', e); return null; } };
 function packOf(axis, root) {
-  const r = root || REPO_ROOT; const key = `${r}|${axis}`; if (packCache.has(key)) return packCache.get(key);
-  const pj = readJson(path.join(r, 'project.json'), null); const pv = pj && pj.packs && pj.packs[axis];
+  const r = rootOf(root); const key = `${r}|${axis}`; if (packCache.has(key)) return packCache.get(key);
+  const pj = projOf(r); const pv = pj && pj.packs && pj.packs[axis];
   const name = (typeof pv === 'string' && pv) || (pv && typeof pv.name === 'string' && pv.name) || PACK_DEF[axis];
   const dir = String(axis).replace(/[A-Z]/g, m => '-' + m.toLowerCase());
   let c = null;
@@ -32,8 +37,8 @@ const pack = {
   beLogDir: root => callPack('tobeBe', 'logDir', root) || NSCM_VAL.beLogDir,
   bePort: root => callPack('tobeBe', 'port', root) || NSCM_VAL.bePort,
   fePort: root => callPack('tobeFe', 'port', root) || NSCM_VAL.fePort,
-  screenSync: root => { const pj = readJson(path.join(root || REPO_ROOT, 'project.json'), null); const t = pj && pj.tools && pj.tools.screenSync; return (typeof t === 'string' && t) || NSCM_VAL.screenSync; },
-  checkerScan: root => { const pj = readJson(path.join(root || REPO_ROOT, 'project.json'), null); const t = pj && pj.tools && pj.tools.checkerScan; return (typeof t === 'string' && t) || NSCM_VAL.checkerScan; },
+  screenSync: root => { const pj = projOf(root); const t = pj && pj.tools && pj.tools.screenSync; return (typeof t === 'string' && t) || NSCM_VAL.screenSync; },
+  checkerScan: root => { const pj = projOf(root); const t = pj && pj.tools && pj.tools.checkerScan; return (typeof t === 'string' && t) || NSCM_VAL.checkerScan; },
   _reset() { packCache.clear(); },
   NSCM_VAL,
 };
@@ -104,9 +109,9 @@ const STATIC = [
   { id: 'G', title: '에이전트 조치 등급', src: '.claude/agents/vm-orchestra.md · orch-agent.js', items: [
     ['A', '진단, 단독 재실행. 자동'], ['B', 'tools/Harness, tools/E2E, tools/Docs 수정. 자동 + 보고(수정 전 스냅샷, 되돌리기 가능)'], ['C', 'FE, BE, DB 객체, VM, 룰 수정. 개선안만(승인 뒤 반영)'], ['D', '금지(운영 DB, 파괴적 Git 등)']] },
   { id: 'NM', title: '창 이름', src: '2026-11-20 사용자 지정', items: [
-    ['VIMAESTRO', '솔루션 이름(2026-12-14 사용자 지시, 읽기 비마에스트로). VI + MAESTRO 합성어, 약어 VM. 예전 이름 VIBEMATE(12-08~12-14), VIMOBIT(12-07~12-08), Vibe_Manager'], ['VM', 'VIMAESTRO 약어. 전체 = VMO, VMW, VMU, VMA(2026-12-03 사용자 지시. VM 이라고 하면 네 창 전체)'], ['VMO', 'Vimaestro Orchestra(비마에스트로 오케스트라). 감시, 자가 복구, 자가진단, 개선안, 에이전트, 공통 기능 창(orchestra.js, orch-*.js)'], ['VMW', 'Vimaestro Work. 업무 1개(문서 생성, CheckList 등)를 화면 여러 개에 실행하는 창(jobs.js, job-runner.js)'], ['VMU', 'Vimaestro UI. 작업 창. 화면 ID 1개를 두고 AI Agent, 체인을 돌리는 창(workbench.js). 창 제목 VMU#번호, VMU-화면ID. 예전 이름 Workbench'], ['VMA', 'Vimaestro Agent. 화면 ID 없이 BATCH JOB, VM, VMO, 도구 작업을 하는 창(workbench.js free). 창 제목 VMA - 간단명칭'], ['PULSE 모드', 'VMO 보기 방식. 상단 Pulse 단추로 전환, 객체 15개를 3D 로 배치하고 고른 객체만 상세 창으로 보임. 부하는 하단 띠. 상세 창 불투명도 조절(기본 35%). 마이크 단추 = 음성 명령(Windows 음성 인식 언어 필요, 없으면 입력칸). Normal 단추로 복귀(orch-orbit.js, orch-voice.js). 단추 글자 Pulse, Normal 은 언어 설정과 관계없이 영문(2026-12-02 사용자 지시). 2026-12-08 사용자 지시로 ORBIT 에서 이름 바꿈(내부 이름 orch-orbit.js, jv* 그대로). 그 전 이름 JARVIS(자비스) 모드']] },
+    ['VibeManager', '솔루션 이름(2026-12-18 사용자 지시로 되돌림, 읽기 바이브매니저). 폴더 이름 tools/VibeManager 와 같음, 약어 VM. 예전 이름 VIMAESTRO(12-14~12-18), VIBEMATE(12-08~12-14), VIMOBIT(12-07~12-08), Vibe_Manager(~12-07)'], ['VM', 'VibeManager 약어. 전체 = VMO, VMW, VMU, VMA(2026-12-03 사용자 지시. VM 이라고 하면 네 창 전체)'], ['VMO', 'VibeManager Orchestra(바이브매니저 오케스트라). 감시, 자가 복구, 자가진단, 개선안, 에이전트, 공통 기능 창(orchestra.js, orch-*.js)'], ['VMW', 'VibeManager Work. 업무 1개(문서 생성, CheckList 등)를 화면 여러 개에 실행하는 창(jobs.js, job-runner.js)'], ['VMU', 'VibeManager UI. 작업 창. 화면 ID 1개를 두고 AI Agent, 체인을 돌리는 창(workbench.js). 창 제목 VMU#번호, VMU-화면ID. 예전 이름 Workbench'], ['VMA', 'VibeManager Agent. 화면 ID 없이 BATCH JOB, VM, VMO, 도구 작업을 하는 창(workbench.js free). 창 제목 VMA - 간단명칭'], ['PULSE 모드', 'VMO 보기 방식. 상단 Pulse 단추로 전환, 객체 15개를 3D 로 배치하고 고른 객체만 상세 창으로 보임. 부하는 하단 띠. 상세 창 불투명도 조절(기본 35%). 마이크 단추 = 음성 명령(Windows 음성 인식 언어 필요, 없으면 입력칸). Normal 단추로 복귀(orch-orbit.js, orch-voice.js). 단추 글자 Pulse, Normal 은 언어 설정과 관계없이 영문(2026-12-02 사용자 지시). 2026-12-08 사용자 지시로 ORBIT 에서 이름 바꿈(내부 이름 orch-orbit.js, jv* 그대로). 그 전 이름 JARVIS(자비스) 모드']] },
   { id: 'RL', title: 'VMO 역할 담당자(2026-12-08)', src: 'orch-roles.js · orch-skills.js', items: [
-    ['consultant', '컨설턴트. VM(VIMAESTRO) 솔루션 안 역할, 방향, 문서. 큰 그림 점검(Overall Review)을 이어받음'], ['pm', 'PM(2026-12-08 추가). 여러 Role 에 걸친 작업을 먼저 읽고 Role 별로 나눠 넣음(앞 작업 after 지정). 나눈 작업이 모두 끝나면 완료, 하나라도 끝나지 못하면 실패. 상태 split = 나눔, hold = 앞 작업 실패로 보류'], ['dba', 'DBA. DB 개선, 튜닝, 보완'], ['solution', 'Solution 엔지니어. FE, BE 프레임워크 설계, 보완'], ['fe', 'FE 엔지니어. FE 화면 상세 개발, 보완'], ['4gl', '4GL 엔지니어(4GL Engineer, 2026-12-08). PowerBuilder, C#.NET WinForms(AS-IS GSCM), VB 개발, 보완. 쓰기 = GSCM/_asis_local, GSCM/tools/AsisLocal, GSCM/_build_logs, Doc/VMO_ROLES/4gl. AS-IS 원본 소스는 가이드만'], ['roleUse', '설정 VMO 묶음 \'VMO 사용할 Role\'(여러 개 고름, 2026-12-08). harness orch.roleUse = 쓸 Role 키 목록, 없으면 전부. 안 쓰는 Role 은 Role 탭, 스스로 점검, 배정, 실행에서 빠짐. 저장 tools/Harness/verify/set_role_use.py'], ['dbeng', 'DB 엔지니어. DB 배치(Oracle 스케줄러 JOB, 배치 PKG) 개발, 보완'], ['security', 'Security Specialist(보안전문가, 2026-12-08 추가). 비밀값 노출, 권한, SQL 주입, XSS, 의존 패키지 취약점, Claude 실행 권한, 받은 스킬 파일 점검. 쓰기는 Doc/VMO_ROLES/security/ 보고서, 조치 가이드만'],
+    ['consultant', '컨설턴트. VM(VibeManager) 솔루션 안 역할, 방향, 문서. 큰 그림 점검(Overall Review)을 이어받음'], ['pm', 'PM(2026-12-08 추가). 여러 Role 에 걸친 작업을 먼저 읽고 Role 별로 나눠 넣음(앞 작업 after 지정). 나눈 작업이 다 끝나면 완료, 하나라도 끝나지 못하면 실패. 상태 split = 나눔, hold = 앞 작업 실패로 보류'], ['dba', 'DBA. DB 개선, 튜닝, 보완'], ['solution', 'Solution 엔지니어. FE, BE 프레임워크 설계, 보완'], ['fe', 'FE 엔지니어. FE 화면 상세 개발, 보완'], ['4gl', '4GL 엔지니어(4GL Engineer, 2026-12-08). PowerBuilder, C#.NET WinForms(AS-IS GSCM), VB 개발, 보완. 쓰기 = GSCM/_asis_local, GSCM/tools/AsisLocal, GSCM/_build_logs, Doc/VMO_ROLES/4gl. AS-IS 원본 소스는 가이드만'], ['roleUse', '설정 VMO 묶음 \'VMO 사용할 Role\'(여러 개 고름, 2026-12-08). harness orch.roleUse = 쓸 Role 키 목록, 없으면 전부. 안 쓰는 Role 은 Role 탭, 스스로 점검, 배정, 실행에서 빠짐. 저장 tools/Harness/verify/set_role_use.py'], ['dbeng', 'DB 엔지니어. DB 배치(Oracle 스케줄러 JOB, 배치 PKG) 개발, 보완'], ['security', 'Security Specialist(보안전문가, 2026-12-08 추가). 비밀값 노출, 권한, SQL 주입, XSS, 의존 패키지 취약점, Claude 실행 권한, 받은 스킬 파일 점검. 쓰기는 Doc/VMO_ROLES/security/ 보고서, 조치 가이드만'],
     ['RT', '역할 작업 ID 앞머리. 상태 wait(대기), classify(분류), run(진행), done(완료), fail(실패), stop(중지), batch(BATCH JOB 이관)'], ['role_<id>_c / role_<id>_x', '역할 작업 Claude 실행 이름(c = 읽기 전용 분류, x = 수행). 에이전트 중지로 멈추지 않음'],
     ['roleMaxTotal', '역할 작업 동시 실행 전체 상한(기본 4)'], ['roleWorkerMax', '역할별 담당자 수 상한(기본 4). 담당자 수는 시작할 수 있는 작업 수만큼 자동(2026-12-08). 역할 멈춤 = orch.roles.<역할>.workers 0'], ['roleSelfScan', 'Role 스스로 점검 켜기(기본 켜짐, 2026-12-08). 자기 영역을 읽기 전용으로 점검해 문제를 찾고 자기 큐에 넣음(from self)'], ['roleScanMin', '스스로 점검 간격(분, 기본 240, 최소 10)'], ['roleScanSkipOpen', '열린 자기 작업이 이 건수 이상이면 점검 미룸(기본 3)'], ['Role 기능 점검', '스스로 점검 때 맡는 일에 필요한 도구, 스킬이 있는지 확인하고, 없으면 만드는 작업([기능], from self-cap, 2건 이하)을 자기 큐에 넣음(2026-12-08). 만든 기능 원장 = .vibe/orch/roles/<역할>/caps.json. 새 도구 자리 = tools/Role/<역할>/, 역할 스킬 = .claude/skills/role-<역할>-<주제>/'], ['ERD(DA#)', 'DBA 기능. tools/Erd/erd_da.py export = DB 구조를 DA# 가져오기용 DDL, 표 CSV, 스냅샷으로 만듦. diff = DA# 에서 내보낸 .sql/.csv/.xlsx 와 DB 차이 15종(erd_diff.md). DBA 스스로 점검 앞에 Doc/VMO_ROLES/dba/erd/model/ 의 최근 파일로 자동 비교. 설정 orch.roles.dba.erd {model, conn, owner, like, dbSnapshot, enabled}. DA# 화면 반영은 사람'], ['Consulting(Role 탭)', '컨설팅 단추, 진행, 결과, 보고서 = Role 탭 Consultant 블록(2026-12-08 Overview 에서 옮김)'], ['scan.json', '.vibe/orch/roles/<역할>/scan.json 스스로 점검 원장(마지막 시각, 찾은 건수, 요약, 7일 키)'], ['skills.json', '.vibe/orch/roles/<역할>/skills.json 역할 스킬 원장(have 사용 기록, need 부족 지식, cand git 후보)'], ['role-<역할>-<주제>', '역할이 직접 쓴 프로젝트 스킬(.claude/skills)'],
     ['Issues 탭', '사건(Events), 개선안(Fixes), 자가진단(Health), 작업 이력(History) 4개 하위 탭 묶음(2026-12-08 사용자 지시)'], ['VMO 탭 순서', 'Overview, Role, Issues, Agent, Dictionary, Log. 탭 글자는 언어 설정과 관계없이 영문(2026-12-08 사용자 지시)']] },

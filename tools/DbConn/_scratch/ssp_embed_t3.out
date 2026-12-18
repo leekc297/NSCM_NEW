@@ -1,0 +1,20 @@
+== C certutil 없음, UTF-8 CSV
+[1] SQL output folder : C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t_c\src
+[2] saved data : DB ZIOUI1, 20261110 - 20261210, saved 2026-12-18 09:30:00
+    certutil is not available. The CSV text is put in the page as it is.
+[3] data put in the page. Either file can be copied to another PC and opened alone.
+    C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t_c\SSP_사용현황_DASHBOARD.html
+    C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t_c\SSP_USAGE_ZIOUI1_20261110_20261210_20261218093000.html
+[4] saved results in history : 1
+  DASHBOARD blocks,size (1, 255801)
+  DASHBOARD 만 복사 | sets ['ZIOUI1 20261110 ~ 20261210 (저장 12-18 09:30)'] | tiles ['65명', '17 / 20개', '764건'] | 각 2026-12-18 09:30:00, 이 HTML 에 들어 있는 자료 | warn:  | err []
+== C certutil 없음, EUC-KR CSV
+[1] SQL output folder : C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t_c\src
+[2] saved data : DB ZIOUI1, 20261110 - 20261210, saved 2026-12-18 09:30:00
+    certutil is not available. The CSV text is put in the page as it is.
+[3] data put in the page. Either file can be copied to another PC and opened alone.
+    C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t_c\SSP_사용현황_DASHBOARD.html
+    C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t_c\SSP_USAGE_ZIOUI1_20261110_20261210_20261218093000.html
+[4] saved results in history : 1
+  DASHBOARD blocks,size (1, 256485)
+  DASHBOARD 만 복사 | sets ['ZIOUI1 20261110 ~ 20261210 (저장 12-18 09:30)'] | tiles ['65명', '17 / 20개', '764건'] | 각 2026-12-18 09:30:00, 이 HTML 에 들어 있는 자료 | warn: HTML 에 넣은 자료의 한글이 깨짐. 이 PC 는 certutil 이 막혀 CSV 를 그대로 넣었고 CSV 가 UTF-8 이 아님 | err []

@@ -24,7 +24,12 @@ api.vmFzTick(n + 4000); chk('4초 답 없음 = 칩에 VM 대기 표시(12-10 VM 
 api.vmAlive({ type: 'hb' }); chk('12-10 살아 있음 신호(hb)는 칩을 지우지 않음', !chip.removed && api.get().PEND !== null);
 api.setHB(n + 5900); api.vmFzTick(n + 6000); chk('12-10 hb 가 계속 와도(VM 살아 있음) 응답이 없으면 VM 대기 표시', /보내는 중 · VM 대기 6초/.test(chip.textContent), chip.textContent);
 api.vmAlive({ type: 'ctxUse' }); chk('응답 아닌 메시지(맥락 사용량)는 칩을 지우지 않음', !chip.removed);
-api.vmAlive({ type: 'chat' }); chk('응답(chat) 옴 = 칩 지움', chip.removed && api.get().PEND === null);
+for (const [nm, m] of [['작업 출력(out)', { type: 'out' }], ['상태 갱신(busy)', { type: 'busy' }], ['실행 결과(run)', { type: 'run', state: 'done' }], ['다른 안내(meta)', { type: 'chat', role: 'meta', text: '체인 단계 2/5' }], ['역할 없는 chat', { type: 'chat' }], ['첨부 목록(attached)', { type: 'attached', files: [] }]]) { api.vmAlive(m); chk('12-17 R577 전송 응답 전 ' + nm + ' = 칩 그대로', !chip.removed && api.get().PEND !== null && !api.get().PEND.ai, chip.textContent); }
+api.vmAlive({ type: 'chat', role: 'meta', pend: 1, text: '대기열에 넣음(1번째)' }); chk('12-17 R577 대기열 안내(전송 응답) = 칩 지움', chip.removed && api.get().PEND === null);
+{ api.vmPend('보내는 중'); const c = chat.kids[chat.kids.length - 1]; api.vmAlive({ type: 'chat', role: 'meta', inject: '추가' }); chk('12-17 R577 추가 지시 반영(inject) = 칩 지움', c.removed && api.get().PEND === null); }
+{ api.vmPend('보내는 중'); const c = chat.kids[chat.kids.length - 1]; api.vmAlive({ type: 'pendEnd' }); chk('12-17 R577 전송 거절 응답(pendEnd) = 칩 지움', c.removed && api.get().PEND === null); }
+{ api.vmPend('이미지 붙이는 중'); const c = chat.kids[chat.kids.length - 1]; api.vmAlive({ type: 'chat', role: 'user' }); api.vmAlive({ type: 'pq' }); chk('12-17 R577 붙여넣기 칩은 chat, pq 로 지우지 않음', !c.removed); api.vmAlive({ type: 'prefill', text: 'x' }); chk('12-17 R577 붙여넣기 칩 prefill = 지움', c.removed && api.get().PEND === null); }
+chk('12-17 R577 확장: 전송 거절 경로 pendEnd, 대기열 안내 pend', src.includes("authLogin(wb, p, null); wb.post({ type: 'pendEnd' })") && src.includes("if (r == null) wb.post({ type: 'pendEnd' })") && src.includes("role: 'meta', pend: 1, text: `⏳ 대기열에 넣음"));
 api.vmPend('첨부 창 여는 중'); const c2 = chat.kids[chat.kids.length - 1]; api.vmAlive({ type: 'attached' }); chk('첨부 응답(attached) = 칩 지움', c2.removed);
 api.vmPend('보내는 중'); const c3 = chat.kids[chat.kids.length - 1]; const n3 = Date.now(); api.vmFzTick(n3 + 301000); chk('300초 넘게 응답 없음 = 칩 지움', c3.removed && api.get().PEND === null);
 doc.visibilityState = 'hidden'; api.setHB(n); api.vmFzTick(n + 60000); chk('창이 가려진 동안 = 판정 안 함', banner.hidden, banner.textContent); doc.visibilityState = 'visible';
@@ -48,7 +53,7 @@ chk('전송, 첨부, 이미지 붙여넣기 = 즉시 칩', /vmPend\('보내는 �
   }
   api.vmPend('보내는 중'); const c5 = chat.kids[chat.kids.length - 1]; api.vmAlive({ type: 'chat', role: 'meta', text: '맥락 400,000 토큰 … 먼저 압축합니다(/compact)' }); chk('12-15 자동 압축 안내 = 칩 남김', !c5.removed && api.get().PEND.ai === true);
   const t5 = api.get().PEND.t0; api.vmFzTick(t5 + 1801000); chk('12-15 AI 응답 대기 30분 넘음 = 칩 지움', c5.removed && api.get().PEND === null);
-  api.vmPend('첨부 창 여는 중'); const c6 = chat.kids[chat.kids.length - 1]; api.vmAlive({ type: 'busy' }); chk('12-15 첨부 칩은 종전대로 busy 에서 지움', c6.removed);
+  api.vmPend('첨부 창 여는 중'); const c6 = chat.kids[chat.kids.length - 1]; api.vmAlive({ type: 'busy' }); chk('12-17 R577 첨부 칩은 busy 로 지우지 않음', !c6.removed); api.vmAlive({ type: 'attached', files: [] }); chk('12-17 R577 첨부 칩 attached = 지움', c6.removed);
   chk('12-15 웹뷰 템플릿 안 정규식 역슬래시 2개', src.includes("/\\\\/compact/.test("));
   fin();
 })();

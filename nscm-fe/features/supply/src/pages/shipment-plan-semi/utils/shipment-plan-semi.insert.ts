@@ -19,8 +19,9 @@ export const isInsertedRow = (r: Row): boolean => r.CRUD_TYPE === CRUD_TYPE.INSE
 
 // 셀 클릭으로 BOD 팝업을 여는 조건(.cs:4683-4706) 중 행 단위 조건. 시트 잠금·Bucket·편집모드·수정 행 여부는 호출부가 본다.
 export const BOD_CLICK_COLUMNS = new Set(['TRANSPORT_MODE', 'T0_SITE_DESCRIPTION']);
+//   컬럼 binding 대소문자가 섞여 있어(Trans Mode = 'transport_mode') 대문자로 맞춰 비교한다.
 export const canOpenBodPopup = (row: Row, binding: string): boolean =>
-  BOD_CLICK_COLUMNS.has(binding) &&
+  BOD_CLICK_COLUMNS.has(binding.toUpperCase()) &&
   pf(row, binding).length > 2 &&
   !isInsertedRow(row) &&
   s(row.CRUD_TYPE) !== CRUD_TYPE.DELETE;

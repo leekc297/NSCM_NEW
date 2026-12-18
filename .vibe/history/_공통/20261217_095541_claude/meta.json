@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-17T09:55:41+09:00",
+  "end": "2026-12-17T11:23:41+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "SSP, SCP 화면 설계서 에 대해서 전체적으로 수정의견이 있어  수정 내용에 대해서 먼저 정리한 후 SSP, SCP 전체 화면설계서에 대한 재작성 요청 합니다. 수정 의견은 다운로드 폴더에 화면설계서보완_20261217.xlsx 파일입니다. 전체 보완/재작성에 대한 플랜 수립 후 재생성 해주세요. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-17T09-55-41_claude_wb2.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

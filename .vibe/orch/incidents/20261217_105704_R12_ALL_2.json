@@ -1,0 +1,130 @@
+{
+  "id": "20261217_105704_R12_ALL_2",
+  "at": "2026-12-17T10:57:04+09:00",
+  "ms": 1797472624435,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S8 개선안 효과: 개선안 반영 뒤 같은 사건 3건: 반영 세션이 고친 VM 모듈을 부르는 시험(targets 안)을 마치기 전에 돌리고, 실패하면 같은 반영에서",
+  "screen": "",
+  "sig": "R12|S8|20261216235857_INC",
+  "count": 1,
+  "repeat": null,
+  "detail": "개선안 20261216235857_INC 반영 2026-12-17 00:07 · 효력 뒤 3건, 기준 2건 · 재발 이벤트 3건 · 서명 R12|S13|U21|게이트 시험, selfcheck.autoapply",
+  "evidence": {
+    "check": "S8",
+    "key": "S8|20261216235857_INC",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T11:22:40+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T11:24:16+09:00",
+      "what": "같은 문제를 다루는 개선안 20261217112232_INC 에 붙임"
+    },
+    {
+      "at": "2026-12-17T11:24:17+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: S8 오판. 개선안 20261216235857_INC 의 재발 서명 이벤트 조건 {type:selfcheck.autoapply, where:{ok:false,status:apply-failed}} 이 원인 부류와 상관없이 반영 실패를 다 셈(orch-recursig.js:89 isBroadEvent 는 이 조건을 넓은 조건으로 보지 않음). 효력(2026-12-17 07:01:55) 뒤 실패 3건(20261213092014_SELF, 20261214110718_SELF, 20261212184305_SELF)은 applyFailKin · 수정 1개 파일 · 다른 작업(VMA2 대화)이 바꾼 파일 1개: Doc/화면설계서/SCP_SSP_팝업_화면설계서_v1.0.xlsx · 허용 범위 밖 파일 변경 1개: Doc/화면설계서/old/SCP_SSP_팝업_화면설계서_v1.0_20261217_1123.xlsx · 같은 개선안이 이미 있음 20261217112232_INC(pending, 자동 반영 순서 대기)",
+      "grade": "B",
+      "log": ".vibe\\logs\\2026-12-17T11-22-48_inc20261217105704R12ALL2_claude_orch.log",
+      "sec": 80,
+      "turns": 12,
+      "costUsd": 0.9421904,
+      "files": [
+        "tools/Harness/plan_state.json"
+      ]
+    },
+    {
+      "at": "2026-12-17T11:24:22+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261217112232_INC 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-17T12:37:22+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S8 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217112232_INC",
+    "at": "2026-12-17T11:24:22+09:00"
+  },
+  "progressAt": "2026-12-17T11:24:22+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "S8 오판. 개선안 20261216235857_INC 의 재발 서명 이벤트 조건 {type:selfcheck.autoapply, where:{ok:false,status:apply-failed}} 이 원인 부류와 상관없이 반영 실패를 다 셈(orch-recursig.js:89 isBroadEvent 는 이 조건을 넓은 조건으로 보지 않음). 효력(2026-12-17 07:01:55) 뒤 실패 3건(20261213092014_SELF, 20261214110718_SELF, 20261212184305_SELF)은 applyFailKind 실행 결과 3건 cause '검증'이고, 고친 모듈의 시험(run_all.js --only 112/113/134개)은 통과함. 실패 이벤트 칸은 id, ok, status, title 뿐임(orch-selfcheck.js:2329, :2350, :2374).",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "proposals/20261216235857_INC.json, 20261217043754_INC.json 의 효력 시각, recurSig 조회",
+        "result": "두 안 효력 2026-12-17T07:01:55, recurSig events = selfcheck.autoapply ok false status apply-failed"
+      },
+      {
+        "grade": "A",
+        "what": "events.jsonl 에서 효력 전후 같은 길이 구간 selfcheck.autoapply 실패 줄 조회",
+        "result": "효력 뒤 3건(07:35:41, 08:39:32, 10:02:11), 기준 구간 1건 이상"
+      },
+      {
+        "grade": "A",
+        "what": "실패 3건 history, repair 조회",
+        "result": "3건 모두 고정 숫자 기대값으로 v 항목 실패. 고친 모듈의 시험은 통과"
+      },
+      {
+        "grade": "A",
+        "what": "node 로 orch-usercheck.js applyFailKind 를 실패 3건 마지막 '반영 실패' 이력에 실행",
+        "result": "3건 {kind:fail, cause:'검증'}"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 대조",
+        "result": "20261217112232_INC(orch-recursig.js), 20261217112234_INC(orch-selfcheck.js), 20261216170404_SELF(기대값 상대값 규칙)가 pending"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 파일을 고치지 않음. 원인 판정은 2026-12-17 11:2x node applyFailKind 실행 출력(3건 cause '검증')으로 확인함",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "재발 서명의 selfcheck.autoapply 실패 조건을 원인 부류로 좁히지 못하면 셈에서 뺌",
+      "dupOf": "20261217112232_INC",
+      "evidence": "효력 뒤 3건 applyFailKind cause '검증'(20261213092014_SELF, 20261214110718_SELF, 20261212184305_SELF), 서명 규칙 R12|S13|U21|게이트 시험 사건 0건. orch-recursig.js:89 isBroadEvent, orch-selfcheck.js:2329/2350/2374 emit 칸 id, ok, status, title",
+      "targets": [
+        "tools/VibeManager/orch-recursig.js"
+      ],
+      "before_after": "20261217112232_INC 와 같음",
+      "verify": "20261217112232_INC 와 같음",
+      "rollback": "20261217112232_INC 와 같음",
+      "level": "L3",
+      "levelWhy": "같은 넓은 이벤트 조건을 쓴 개선안 7건(20261217112232_INC evidence). 이번 S8 오판 2건(S8|20261216235857_INC, S8|20261217043754_INC)",
+      "recurSig": {
+        "rules": [
+          "R12|S8|20261216235857_INC",
+          "R12|S8|20261217043754_INC"
+        ],
+        "funcs": [
+          {
+            "file": "orch-recursig.js",
+            "fn": "isBroadEvent"
+          }
+        ],
+        "events": []
+      }
+    },
+    "followups": [],
+    "summary": "개선안 20261216235857_INC 는 효과가 있음(효력 뒤 게이트 시험 원인 실패 0건). S8 재발 판정은 서명 조건이 원인 부류를 거르지 못해 생긴 오판이고, 같은 원인, 같은 대상 안 20261217112232_INC 가 대기 중이라 dupOf 로 묶음. 실패 이벤트에 원인 부류 칸을 남기는 20261217112234_INC 는 orch-selfcheck.js 를 반영 20261217110854_SELF 가 고치는 중이라 그 뒤 진행. 실패 3건의 실제 원인(검증 기대값 고정 숫자)은 20261216170404_SELF 대상"
+  },
+  "proposal": "20261217112232_INC",
+  "snap": "20261217_105704_R12_ALL_2",
+  "autoRec": "2026-12-17T11:24:22+09:00"
+}

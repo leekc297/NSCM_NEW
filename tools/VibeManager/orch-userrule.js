@@ -18,7 +18,7 @@ const stDir = () => path.join(P().vibeDir, 'orch', 'userrule');
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } };
 const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); require('./fs-retry').writeFileSyncRetry(f + '.t', JSON.stringify(v, null, 1), 'utf8'); require('./fs-retry').renameSyncRetry(f + '.t', f); return true; } catch (e) { errlog.note('orch-userrule', 'writeJson', e); return false; } }; // 2026-11-26 개선안 20261126164445_VISION: 쓰기와 바꾸기 일시 실패 재시도(fs-retry.js)
 const nowLocal = ms => (orchEv ? orchEv.nowLocal(ms) : new Date(ms || Date.now()).toISOString());
-const mod = n => { if (opts.mods && opts.mods[n]) return opts.mods[n]; try { return require(`./${n}`); } catch (e) { errlog.note('orch-userrule', `require ${n}`, e); return null; } };
+const mod = n => { if (opts.mods && opts.mods[n]) return opts.mods[n]; try { return require('./mod-load').load('orch-userrule', n); } catch (e) { errlog.note('orch-userrule', `require ${n}`, e); return null; } }; // 옛 판 의존 확인(개선안 20261218040529_SELF)
 function cfg() { const h = require('./vibe-ctx').readHarnessOf(P()); return Object.assign({ userRuleEnabled: true, userRuleEveryHours: 24 }, (h && h.orch) || {}); }
 const ledger = () => readJson(ledgerFile(), { about: '', items: [] });
 const norm = s => String(s || '').toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
@@ -63,7 +63,7 @@ function buildPrompt(rules) {
   const cats = Object.fromEntries((ledger().categories || []).map(c => [c.key, c]));
   return [
     '.claude/agents/vm-orchestra.md 의 지킬 것을 따른다. 이번 일은 사용자 지시 규칙 점검이다. 파일을 고치지 않는다(읽기만).',
-    '아래 [규칙] 은 사용자가 VM(VIMAESTRO), VMO, VMW 의 화면이나 동작을 고치라고 지시해 한 곳을 고친 뒤 일반화한 것이다.',
+    '아래 [규칙] 은 사용자가 VM(VibeManager), VMO, VMW 의 화면이나 동작을 고치라고 지시해 한 곳을 고친 뒤 일반화한 것이다.',
     '사용자가 지정하지 않은 다른 화면, 입력칸, 단추, 기능에 같은 문제가 남아 있는지 tools/VibeManager 소스에서 찾는다.',
     `대상 파일 = 규칙 scope 와 유형 점검 범위에 적힌 파일, 없으면 tools/VibeManager/ 의 ${SCOPE_FILES.join(', ')}. 웹뷰 화면은 이 파일들이 만드는 HTML, CSS, 스크립트다.`,
     '찾는 기준: 같은 원인으로 같은 증상이 날 곳만. 근거 = 파일, 줄, 그 줄의 코드 인용. 이미 고친 곳(fixedIn)과 규칙을 지키는 곳은 적지 않는다. 추측으로 적지 않는다.',
@@ -95,11 +95,15 @@ async function sweep(manual) {
     if (!out || !Array.isArray(out.items)) { meta.lastResult = !r || !r.ok ? `점검 실패 exit ${r && r.code}` : '결과 JSON 없음'; writeJson(sf, meta); agent.say('end', { id: 'userrule', ok: false, text: meta.lastResult }); return { ok: false, why: meta.lastResult }; }
     const imp = mod('orch-improve'); let added = 0, dup = 0; const found = []; const skipped = [];
     const byId = Object.fromEntries((ledger().items || []).map(x => [x.id, x]));
+    // 개선안 20261218060120_SELF: FE, BE 폴더 정규식을 반복문 밖에서 1번 만듦. orch-proptarget 이 옛 판이라 feBeAlt 가 없거나 예외면 '(?!)' 로 진행
+    const pt = mod('orch-proptarget'); let fb = '(?!)';
+    try { if (pt && typeof pt.feBeAlt === 'function') fb = pt.feBeAlt(P().root); } catch (e) { errlog.note('orch-userrule', 'feBeAlt', e); }
+    const repoRe = new RegExp(`^(tools|Doc|${fb}|\\.claude|scripts)/`);
     for (const it of out.items) {
       const rule = byId[it.rule]; const raw = String(it.file || '').replace(/\\/g, '/').replace(/^\.\//, '');
       if (!rule || !raw || raw.includes('..') || /^[A-Za-z]:|^\//.test(raw)) continue;
       // 경로: 저장소 기준(tools/DbConn/... 등 유형 범위가 VM 밖일 수 있음) · 파일 이름만 오면 tools/VibeManager/
-      const repoPath = /^(tools|Doc|nscm-fe|nscm-be|\.claude|scripts)\//.test(raw);
+      const repoPath = repoRe.test(raw); // 개선안 20261217230707_SELF: FE, BE 폴더 = 선택한 프로젝트 paths.fe, paths.be
       const rel = repoPath ? raw : `tools/VibeManager/${raw}`;
       // 2026-11-25 개선안 20261125080629_SELF: 없는 파일(예: 루트 CLAUDE.md 를 file "CLAUDE.md" 로 받아 tools/VibeManager/CLAUDE.md)은 개선안에 넣지 않고 skipped 에 남김
       const abs = repoPath ? path.join(P().root, raw) : path.join(vmDir(), raw);
@@ -108,7 +112,7 @@ async function sweep(manual) {
       if (!imp) continue;
       const a = imp.add({ title: `사용자 지시 ${it.rule} 같은 문제: ${rel}:${it.line || ''} ${String(it.what || '').slice(0, 90)}`,
         evidence: `규칙 ${it.rule} "${rule.rule}" (원래 지시 ${rule.at} "${String(rule.quote || '').replace(/\s+/g, ' ').slice(0, 160)}") · ${rel}:${it.line || ''} ${String(it.quote || '').slice(0, 200)}`,
-        targets: [rel], before_after: String(it.fix || '').slice(0, 800),
+        targets: [rel], deletes: [], before_after: String(it.fix || '').slice(0, 800), // 개선안 20261218041956_INC: 지시 반영 안은 지울 파일 없음
         verify: `${/\.js$/.test(rel) ? `node --check ${rel} · ` : ''}node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js`,
         rollback: `${rel}.bak_<날짜>_self<시각>`, impact: 'fix',
         plain: { what: `${rule.rule} 규칙을 ${rel} 에도 적용`, risk: '화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영', undo: 'VMO Fixes 탭 되돌리기' },

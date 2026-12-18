@@ -3,7 +3,7 @@
   "at": "2026-12-04T19:32:11+09:00",
   "ms": 1796380331037,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/workbench.js|결론의남은항목추가조치목록을거르지않고남은항목진행해주세요추천글로넣음클라우드적",
   "title": "사용자 지시 R407 같은 문제: tools/VibeManager/workbench.js:3319 결론의 남은 항목, 추가 조치 목록을 거르지 않고 '남은 항목 진행해 주세요.' 추천 글로 넣음. 클라우드 적용, 실행, 회신 준비처럼 사용자가 할 일도 AI 에",
   "evidence": "규칙 R407 \"추천 프롬프트에 사용자가 직접 할 일(제공한 SQL, 이관 파일의 클라우드 실행, 적용, 회신 준비)을 AI 에게 시키는 지시문이나 되묻는 글로 넣지 않음. 남은 항목이 사용자 몫뿐이면 AI 가 할 다음 작업을 추천함\" (원래 지시 2026-12-04 18:09 \"프롬프트 추천에 제가 해야할 일은 굳이 넣지 않아도 됩니다. 제공해주신 쿼리를 클라우드에 적용하는 것은 제가 해야 할 일입니다.\") · tools/VibeManager/workbench.js:3319 let it=remainItems(L);if(it.length){suggSet(it);return;}\n  it=addItems(L);if(it.length){suggSet(it,'추가 조치 진행해 주세요. ');return;}",
@@ -90,7 +90,53 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T12:03:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T12:03:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10710, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:02:51), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self1203"
+    },
+    {
+      "at": "2026-12-17T12:03:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T12:07:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 75개 파일 통과, 시험 72개 통과(30.2초), 문장 규칙 위반 2 · 31.7초(검사별 ms 구문 1490, 시험 30246, 문장 규칙 829, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T12:07:20+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 12:04:03 반영 전: node --check workbench.js = CHECK_OK, t_sugg_reply.js = ALL PASS(⑦까지 7건), doc_style.py workbench.js --quiet = '위반 2'. 12:04:34 반영 뒤: node --check = CHECK_OK, t_sugg_reply.js = 'PASS ⑧ 사용자 몫 판정(R407)', 'PASS ⑨ remainItems, addItems 가 사용자 몫을 거름(R407)', 'ALL PASS', t_webview_syntax.js =  · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T12-03-44_20261204193211SELF_claude_orch.log",
+      "sec": 175,
+      "costUsd": 0.9871251999999999,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/orch-recursig.js",
+        "tools/VibeManager/test/t_orch_recursig.js",
+        "tools/VibeManager/test/t_sugg_reply.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T12:10:58+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10718, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+    },
+    {
+      "at": "2026-12-17T12:51:06+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T12:49:55+09:00"
+    }
+  ],
   "plain": {
     "what": "추천 프롬프트에 사용자가 직접 할 일(제공한 SQL, 이관 파일의 클라우드 실행, 적용, 회신 준비)을 AI 에게 시키는 지시문이나 되묻는 글로 넣지 않음. 남은 항목이 사용자 몫뿐이면 AI 가 할 다음 작업을 추천함 규칙을 tools/VibeManager/workbench.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -174,5 +220,59 @@
     "tools/VibeManager/test/t_webview_syntax.js",
     "tools/VibeManager/test/t_webview_theme_sel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797476590167,
+  "autoFp": "5b83c5845b",
+  "applyStartMs": 1797476624022,
+  "aiEndMs": 1797476798748,
+  "verifyJudge": {
+    "at": "2026-12-17T12:06:46+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 75개 파일 통과, 시험 72개 통과(30.2초), 문장 규칙 위반 2 · 31.7초(검사별 ms 구문 1490, 시험 30246, 문장 규칙 829, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261217_self1203",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1797476838323,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_sugg_reply.js"
+    ],
+    "verify_result": "12:04:03 반영 전: node --check workbench.js = CHECK_OK, t_sugg_reply.js = ALL PASS(⑦까지 7건), doc_style.py workbench.js --quiet = '위반 2'. 12:04:34 반영 뒤: node --check = CHECK_OK, t_sugg_reply.js = 'PASS ⑧ 사용자 몫 판정(R407)', 'PASS ⑨ remainItems, addItems 가 사용자 몫을 거름(R407)', 'ALL PASS', t_webview_syntax.js = FAIL 0줄, 'ALL PASS', doc_style = 'workbench.js | 문장 845 | 위반 2'(2 → 2, 늘지 않음). 12:06 고친 모듈 시험 113개: 'ALL OK  파일 113/113  PASS 5117  FAIL 0  재실행 0  76.6s'. 전체 run_all.js 는 지시대로 미실행(VMO 게이트가 실행)",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "v1 = VMO 게이트가 반영 전후로 판정하는 항목. 부분 확인: node --check workbench.js CHECK_OK, t_webview_syntax.js ALL PASS, 고친 모듈 시험 113/113 PASS 5117 FAIL 0. 전체 run_all.js 는 묶음 다른 안의 편집이 섞여 지시대로 미실행"
+      }
+    ],
+    "obsolete": null,
+    "resolved_by": null,
+    "also_resolved": [],
+    "followups": [],
+    "note": "workbench.js:3679 에 userOwn(s) 추가(정규식 = before_after 예시와 같음). remainItems, addItems 가 !exHit(x)&&!userOwn(x) 로 거름. 걸러서 0건이면 suggFromRun(3702~3703)이 그대로 다음 단계로 넘어가 suggRec 와 sugg:ask(next-prompt.js)를 부름. replyWait 의 '점검 결과 회신합니다.'(3694)는 remainItems 앞에서 판정해 바꾸지 않음. 대기 안 10건은 이번 변경으로 풀리지 않아 also_resolved 에 넣지 않음(20261209235052_SELF 는 3703 else suggSet([]) 그대로). 설치 폴더, CHANGELOG.md 는 건드리지 않음."
+  },
+  "snap": "prop_20261204193211_SELF",
+  "earlyClosed": "2026-12-17T12:07:20+09:00",
+  "effectiveMs": 1797479395126,
+  "effectiveAt": "2026-12-17T12:49:55+09:00"
 }

@@ -1,0 +1,35 @@
+{
+ "name": "ShipmentLotSizeBatchModal",
+ "screen": "SCP0028",
+ "trigger": "입력 버튼",
+ "components": [
+  "ShipmentLotSizeBatchModal"
+ ],
+ "title": "SSP Lot Size - 입력",
+ "labels": [
+  "Div",
+  "From Site",
+  "To Site",
+  "Model/Nickname",
+  "Operation group",
+  "​"
+ ],
+ "buttons": [
+  "Search(F5)",
+  "OK",
+  "Close"
+ ],
+ "grids": [
+  [
+   "No",
+   "Div",
+   "Operation group",
+   "From Site",
+   "To Site",
+   "Model",
+   "Nick Name"
+  ]
+ ],
+ "text": "SSP Lot Size - 입력Div​From Site​To Site​Model/Nickname​Operation group​Search(F5) NoDivOperation groupFrom SiteTo SiteModelNick Name​0OKClose",
+ "at": "2026-12-17T02:17:42.179Z"
+}

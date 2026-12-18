@@ -1,5 +1,5 @@
 'use strict';
-// VIMAESTRO 1.3 — Claude 프롬프트 패널 (Webview) + Claude Code 세션 터미널 + 빠른 실행
+// VibeManager 1.3 — Claude 프롬프트 패널 (Webview) + Claude Code 세션 터미널 + 빠른 실행
 //   Claude Code 기능은 그대로: 사이드바 입력 → 전용 터미널에서 실행 중인 `claude`(대화형)에 그대로 전달한다.
 //   (slash 명령 /clear /model /compact 등도 그대로 통과. 권한 프롬프트는 터미널에서 응답)
 const vscode = require('vscode');
@@ -55,7 +55,7 @@ function sendToClaude(p, text, opts = {}) {
   setTimeout(() => { term.sendText(text.replace(/\r?\n/g, ' '), true); }, wait);
 }
 function startServer(p, item) {
-  const name = item.name || item.label; const cwd = subst(item.cwd, { root: p.root });
+  const name = item.name || item.label; const cwd = subst(item.cwd, p);
   if (!fs.existsSync(cwd)) { vscode.window.showErrorMessage(`폴더 없음: ${cwd}`); return; }
   const alive = servers[name] && vscode.window.terminals.includes(servers[name]);
   if (alive) { servers[name].show(true); vscode.window.showInformationMessage(`${name} 터미널이 이미 열려 있습니다(재기동은 그 터미널에서 Ctrl+C 후 ↑ Enter).`); return; }
@@ -70,18 +70,12 @@ function gitTerm(p, cwd) {
   t.show(true); t.sendText(`cd /d "${cwd}"`); return t;
 }
 async function gitAction(p, item) {
-  const cwd = subst(item.cwd, { root: p.root }); if (!fs.existsSync(path.join(cwd, '.git'))) { vscode.window.showErrorMessage(`git 저장소 아님: ${cwd}`); return; }
+  const cwd = subst(item.cwd, p); if (!fs.existsSync(path.join(cwd, '.git'))) { vscode.window.showErrorMessage(`git 저장소 아님: ${cwd}`); return; }
   // 개선안 20261204185543_SELF: Source Backup 은 workbench.js 한 곳에서만 실행(vmBackupTarget 이 계정 leekc297 과 URL 확인). 터미널에서 원격 이름으로 push 하지 않음
-  if (item.kind === 'git-upload') { await vscode.commands.executeCommand('vibeManager.runQuick', item); return; }
+  // 개선안 20261214093810_SELF(R10): git-fetch, git-merge 도 workbench.js 의 gitRemoteTarget 경로(계정, URL 명시)로 실행. 터미널에서 원격 이름만으로 보내지 않음
+  if (/^git-(upload|fetch|merge)$/.test(item.kind)) { await vscode.commands.executeCommand('vibeManager.runQuick', item); return; }
   const t = gitTerm(p, cwd);
   if (item.kind === 'git-status') { t.sendText('git status -s && git log --oneline -5'); return; }
-  if (item.kind === 'git-fetch') { t.sendText(`git fetch ${item.remote} && git branch -r --list "${item.remote}/*" && git log --oneline HEAD..${item.remote}/main -20`); return; }
-  if (item.kind === 'git-merge') {
-    const br = await require('./vm-popup').showInputBox({ prompt: `${item.remote} 의 어느 브랜치를 현재 브랜치에 병합할까요?`, value: item.branch || 'main', ignoreFocusOut: true }); if (!br) return;
-    const ok = await vscode.window.showWarningMessage(`git merge ${item.remote}/${br}. 충돌 시 터미널에서 해결(공용 패키지 foundation/shared 는 Hard Boundary: 로컬 수정분이 있으면 되돌아볼 것).`, { modal: true }, '병합');
-    if (ok !== '병합') return;
-    t.sendText(`git fetch ${item.remote} && git merge --no-ff ${item.remote}/${br}`);
-  }
 }
 
 // NOTE: 1.6 부터 사이드바 PromptViewProvider 는 제거되었다 — 워크벤치가 첫 화면이자 유일한 입력 UI.
@@ -136,7 +130,7 @@ class _LegacyPromptViewProvider {
           if (NID) this.ctx.workspaceState.update(skey(this.api, 'vibeManager.lastId'), NID);
           if (this.view) this.view.webview.postMessage({ type: 'setId', id: NID });
           try { await vscode.commands.executeCommand('vibeManager.refresh'); } catch (_) { }
-          vscode.window.setStatusBarMessage(NID ? `VIMAESTRO: 화면 ${NID} 로 전환` : 'VIMAESTRO: 화면ID 해제', 4000);
+          vscode.window.setStatusBarMessage(NID ? `VibeManager: 화면 ${NID} 로 전환` : 'VibeManager: 화면ID 해제', 4000);
           break;
         }
       }
@@ -166,7 +160,7 @@ button.sec{background:var(--vscode-button-secondaryBackground);color:var(--vscod
 .qb.nid::after{content:' ·ID';opacity:.5}
 label{user-select:none}.hint{opacity:.6;font-size:11px;margin-top:4px}
 </style></head><body>
-<div class="row"><b>VIMAESTRO</b><span class="hint">입력은 VMU(에디터) 패널로 전달됩니다. 터미널 없음</span></div>
+<div class="row"><b>VibeManager</b><span class="hint">입력은 VMU(에디터) 패널로 전달됩니다. 터미널 없음</span></div>
 <div class="glass box"><textarea id="t" placeholder="프롬프트 입력. Enter 전송, Shift+Enter 줄바꿈"></textarea></div>
 <div class="row glass"><button id="send">전송 (Enter)</button><button class="sec" id="new">VMU 열기</button><button class="sec" id="newScr" title="화면ID 를 새로 입력합니다. 이전 화면 컨텍스트가 자동 prefix 로 섞이지 않도록 리셋합니다.">새 화면</button><button class="sec" id="cont" style="display:none"></button></div>
 <div class="row">화면ID <input id="id" type="text" value="${esc(st.id || '')}" placeholder="DMF0052"><label title="화면ID 가 있으면 자동으로 컨텍스트 prefix 가 붙습니다. 체크를 꺼도 ID 가 있으면 자동 적용. 체크는 ID 없이 강제할 때."><input id="ctx" type="checkbox" ${st.ctx ? 'checked' : ''}> 컨텍스트(자동)</label><label title="신규 UI 생성·GAP 분석/보완 작업은 자동으로 하네스 모드가 됩니다. 체크 안 해도 자동. 체크는 다른 Claude 지시에도 강제할 때."><input id="harness" type="checkbox" ${st.harness ? 'checked' : ''}> 하네스(자동)</label></div>
@@ -190,4 +184,4 @@ document.querySelectorAll('.qb').forEach(b=>b.onclick=()=>{const g=Q.groups.find
 }
 // R399: 화면 ID 없는 AI 작업은 VMA 창, 화면 ID 있는 작업은 VMU 창
 function wbTarget(id) { const free = !String(id || '').trim(); return { free, command: free ? 'vibeManager.openWorkbenchFree' : 'vibeManager.openWorkbench' }; }
-module.exports = { sendToClaude, ensureClaude, startServer, loadQuick, gitAction, wbTarget, _LegacyPromptViewProvider };
+module.exports = { sendToClaude, ensureClaude, startServer, loadQuick, gitAction, wbTarget, _LegacyPromptViewProvider, _subst: subst }; // _subst = 시험용(test/t_path_vars_subst.js)

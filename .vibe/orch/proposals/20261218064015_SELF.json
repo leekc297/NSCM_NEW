@@ -1,0 +1,154 @@
+{
+  "id": "20261218064015_SELF",
+  "at": "2026-12-18T06:40:15+09:00",
+  "ms": 1797543615123,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/analysis/ssp_flow.py|ssp흐름추출기sspflowpysspbatchflowpy에엔진sp패키지취",
+  "title": "사용자 지시 R607 같은 문제: tools/Analysis/ssp_flow.py:624 SSP 흐름 추출기(ssp_flow.py, ssp_batch_flow.py)에 엔진(SP 패키지) 취합이 없음. AS-IS 에는 SSP_ENG_* 객체가 있음(d",
+  "evidence": "규칙 R607 \"운영 문서 입력 자료 취합은 모듈마다 UI 화면, BATCH JOB, 엔진(SP 패키지) 흐름을 모두 포함함\" (원래 지시 2026-12-15 21:26 \"ui, batch job , 엔진까지 모두 취합해주세요\") · tools/Analysis/ssp_flow.py:624 ('배치 흐름', 'SSP_BATCH_FLOW.md'), ('배치 분석서', 'SSP_BATCH_ANALYSIS.md'), ('Shipment Plan 산출 흐름', 'SSP_SHIPPLAN_FLOW.md'), ('화면별 상세', 'SSP_DATA_FLOW_DETAIL.md')]",
+  "targets": [
+    "tools/Analysis/ssp_flow.py"
+  ],
+  "before_after": "scp_flow.py ENGINES, batch_chain_<엔진> 읽기와 같은 방식으로 SSP 엔진 진입 SP 목록과 SSP_ENGINE_FLOW.md, ssp_engine_steps.csv 를 만듦. 엔진 진입 SP 이름은 사내 DB 조회로 확정하고 추측으로 넣지 않음",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Analysis/ssp_flow.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T08:40:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:42:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:38:47), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0841"
+    },
+    {
+      "at": "2026-12-18T08:42:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 08:49:12",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T08:49:12+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18 08:49:13",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218084913_SELF"
+    },
+    {
+      "at": "2026-12-18T08:49:13+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전: SSP 엔진 산출 파일 0개(ssp_flow.py 에 engine 취합 없음, TAB_ORDER 624줄에 엔진 없음) → 반영 뒤: (1) 2026-12-18 08:45 python -m py_compile tools/Analysis/ssp_flow.py, scp_flow.py → COMPILE_OK, SCP_COMPILE_OK (2) 08:45:42 engine_flow 단독 실행 → {'engines': 0, 'steps': 0, 'objects': 6, 'users': 5} 2.02 s, SSP_ENGINE_FLO · 변경 20개 파일 · 대상 목록 밖 변경 5개: Doc/_doc_style/orchestra.js.style.csv, tools/Harness/README.md, tools/VibeManager/CHANGELOG.md, _artifacts/_gate_reports/COMBO_CALLSITE_PARITY_X_20261218_0843.md, _artifacts/_gate_reports/X_20261218_0843.md",
+      "log": ".vibe\\logs\\2026-12-18T08-42-58_20261218064015SELF_claude_orch.log",
+      "sec": 313,
+      "costUsd": 1.5213431999999998,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "_artifacts/_diagnostics/ui_gate_runner.py",
+        "tools/Analysis/ssp_flow.py",
+        "tools/CloudPkg/cloud_pkg.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/ui_design.py",
+        "tools/Harness/README.md",
+        "tools/TobeFacts/verify/crosscheck.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_job_runner.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_sugg_reply.js",
+        "_artifacts/_gate_reports/COMBO_CALLSITE_PARITY_X_20261218_0843.md",
+        "_artifacts/_gate_reports/X_20261218_0843.md",
+        "tools/Docs/popup_book.py",
+        "tools/Harness/verify/test_ui_gate_page_arg.py"
+      ]
+    },
+    {
+      "at": "2026-12-18T09:07:47+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "deletes": [],
+  "plain": {
+    "what": "운영 문서 입력 자료 취합은 모듈마다 UI 화면, BATCH JOB, 엔진(SP 패키지) 흐름을 모두 포함함 규칙을 tools/Analysis/ssp_flow.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R607|tools/Analysis/ssp_flow.py",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797550824610,
+  "autoFp": "ded1f47446",
+  "applyStartMs": 1797550978928,
+  "aiEndMs": 1797551291930,
+  "verifyJudge": {
+    "at": "2026-12-18T08:49:12+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0841",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797551352484,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/Analysis/ssp_flow.py"
+    ],
+    "verify_result": "반영 전: SSP 엔진 산출 파일 0개(ssp_flow.py 에 engine 취합 없음, TAB_ORDER 624줄에 엔진 없음) → 반영 뒤: (1) 2026-12-18 08:45 python -m py_compile tools/Analysis/ssp_flow.py, scp_flow.py → COMPILE_OK, SCP_COMPILE_OK (2) 08:45:42 engine_flow 단독 실행 → {'engines': 0, 'steps': 0, 'objects': 6, 'users': 5} 2.02 s, SSP_ENGINE_FLOW.md 에 AS-IS 엔진 객체 6건 표 (3) 08:46:09 가짜 체인 파일 시험 → ['PR_SSP_ENG_X'] 20261218 판만 선택, SCP 파일 제외, steps 2, SELFTEST PASS (4) 08:47:09 python tools/Analysis/ssp_flow.py --out %TEMP%\\ssp_flow_t → EXIT 0 27.4 s, stderr 없음, SSP_ENGINE_FLOW.md(1664B), ssp_engine_steps.csv 생성, README '엔진(2026-12-18 R607) ... 진입 SP 0건 ... AS-IS 엔진 객체 6건 ... 연결 5건'. v1(node tools/VibeManager/test/run_all.js)은 VMO 게이트 판정 항목이고 지시대로 미실행. 고친 파일이 웹뷰가 아니라 t_webview_syntax.js 해당 없음",
+    "verify_items": [],
+    "obsolete": null,
+    "note": "엔진 진입 SP 이름은 2026-12-18 08:44 사내 ZIOUI1 SCM_MGR ALL_OBJECTS(PROCEDURE, PACKAGE, 이름 %SSP%ENG%) 조회 0건이라 코드에 적지 않음. batch_chain_<PR|PKG_SSP_..ENG..>_<일자>.csv 에서만 읽음. AS-IS SSP_ENG_ 객체는 시노님 5개([ENG_SCP] 엔진 DB 결과 표)와 뷰 1개(SSP_ENG_PEGGING_INFO_WO_V)이고 엔진 실행 SP 는 AS-IS 카탈로그에 없음. HTML 탭은 ssp_shell.py(대상 밖) FILE_KEY 에 키가 없으면 KeyError 라 넣지 않고 followups 로 올림. 실제 산출 폴더 Doc/화면분석서/SSP_FLOW 는 다시 만들지 않음(임시 폴더로만 확인).",
+    "followups": [
+      {
+        "title": "SSP_FLOW.html 에 엔진 흐름 탭 추가",
+        "evidence": "tools/Analysis/ssp_shell.py:12 FILE_KEY 에 SSP_ENGINE_FLOW.md 키 없음. tools/Analysis/ssp_flow.py TAB_ORDER(배치 흐름 줄)에 엔진 탭 없음. 지금 탭을 넣으면 ssp_shell.FILE_KEY[fn] 에서 KeyError 남",
+        "targets": [
+          "tools/Analysis/ssp_shell.py",
+          "tools/Analysis/ssp_flow.py"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "FILE_KEY 에 'SSP_ENGINE_FLOW.md': 'ENG' 추가와 NAV 묶음 '배치' 에 엔진 항목 추가. ssp_flow.py TAB_ORDER 에 ('엔진 흐름', 'SSP_ENGINE_FLOW.md') 를 배치 분석서 뒤에 추가",
+        "verify": "python tools/Analysis/ssp_flow.py --out %TEMP%\\t 실행 뒤 SSP_FLOW.html 에 data-file=\"SSP_ENGINE_FLOW.md\" 1건. 반영 전 0건(2026-12-18 08:47 임시 폴더 실행 기준 탭 없음)",
+        "rollback": "두 파일 .bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261218064015_SELF",
+  "earlyClosed": "2026-12-18T08:49:12+09:00"
+}

@@ -1,0 +1,4 @@
+ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR;
+@C:/Projects/NSCM/_artifacts/_deploy_packages/SCP0031_PERF_CLOUD_20261217_V3/A_DB/00_PRECHECK.sql
+@C:/Projects/NSCM/_artifacts/_deploy_packages/SCP0031_PERF_CLOUD_20261217_V3/A_DB/10_PATCH.sql
+EXIT

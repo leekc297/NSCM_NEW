@@ -54,5 +54,10 @@
  "orch-improve.restore | N_SELF workbench.js 복원 실패: UNKNOWN: unknown error, copyfile '<path>' -> '<path>'": "2026-12-14T13:32:23+09:00",
  "orch-slow.writeSt | UNKNOWN: unknown error, open '<path>'": "2026-12-14T17:31:39+09:00",
  "orch-selfcheck.engine S1 | 엔진 멈춤": "2026-12-14T20:17:47+09:00",
- "orch-selfcheck.engine S16 | 엔진 멈춤": "2026-12-15T23:47:28+09:00"
+ "orch-selfcheck.engine S16 | 엔진 멈춤": "2026-12-15T23:47:28+09:00",
+ "orch-usercheck.reloadResumeMissing | EK.userEnd is not a function": "2026-12-16T23:48:35+09:00",
+ "webview:orchestra.error | Uncaught ReferenceError: kitDp is not defined": "2026-12-17T10:18:15+09:00",
+ "orch-improve.restore | N_SELF vq-route.js 복원 실패: UNKNOWN: unknown error, copyfile '<path>' -> '<path>' / jobs.js 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 tools/VibeManager/jobs.js.bak_prerestore_N_N / flow-panel.js 사본으로 복원(실행 기록 경로 없음": "2026-12-18T00:08:27+09:00",
+ "orch-selfcheck.require orch-userrule | 창 로드 대기: orch-userrule.js: orch-proptarget.js.feBeAlt 없음": "2026-12-18T02:05:44+09:00",
+ "orch-userrule.sweep | require(...).feBeAlt is not a function": "2026-12-18T03:05:19+09:00"
 }

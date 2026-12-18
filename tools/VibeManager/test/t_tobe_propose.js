@@ -344,6 +344,12 @@ for (const [label, key] of [['ERP(영업·구매·재고·회계)', 'ERP'], ['HR
   chk('프로젝트 후보 4축 팩 폴더 있음 = 팩 있음', a.pack === true && a.reasons.includes('팩 있음'), JSON.stringify({ pack: a.pack, miss: a.packMissing }));
   const b = px('no-such-fe');
   chk('프로젝트 후보 팩 폴더 없는 fe = 팩 없음과 그 값 이름', b.pack === false && (b.packMissing || []).join() === 'no-such-fe' && b.reasons.some(r => r.includes('팩 없음(no-such-fe)')), JSON.stringify({ pack: b.pack, miss: b.packMissing }));
+  // 2026-12-18 20261216111811_SELF: 프로젝트를 바탕으로 만든 변형 후보도 4축 팩 폴더 확인
+  const pv = (fe) => tp.propose({ needs: [] }, { projects: mk(fe), packStacks: [] }).plans.find(p => p.id === 'PX+tanstack-table-v8') || {};
+  const va = pv('react18-nscm');
+  chk('프로젝트 바탕 변형 후보 4축 팩 폴더 있음 = 팩 있음', va.pack === true, JSON.stringify({ id: va.id, pack: va.pack, miss: va.packMissing }));
+  const vb = pv('no-such-fe');
+  chk('프로젝트 바탕 변형 후보 팩 폴더 없는 fe = 팩 없음과 그 값 이름', vb.pack === false && (vb.packMissing || []).join() === 'no-such-fe', JSON.stringify({ id: vb.id, pack: vb.pack, miss: vb.packMissing }));
 }
 // 2026-12-16 20261213121159_SELF: 도메인 팩 기본 폴더 = vm-wizard-model basePaths().packsDir 아래 domain(설치 폴더 사본에서도 같은 결과)
 {

@@ -1,0 +1,159 @@
+{
+  "id": "20261217011611_INC",
+  "at": "2026-12-17T01:16:11+09:00",
+  "ms": 1797437771942,
+  "source": "incident",
+  "status": "applied",
+  "sig": "재발 서명에 원인 이벤트 조건이 있으면 감지기 단위 사건 규칙 rn|sn|u숫자 은 증상 규칙으로 보고 재발 셈에서 뺌",
+  "title": "재발 서명에 원인 이벤트 조건이 있으면 감지기 단위 사건 규칙(R12|S13|U숫자)은 증상 규칙으로 보고 재발 셈에서 뺌",
+  "evidence": "S8 사건 20261217_010538_R12_ALL_2(20261216020317_INC)와 20261217_010538_R12_ALL(20261216020630_INC)이 같은 U49 사건 7건(20261216_234913_R12_ALL_2 ~ 20261216_234915_R12_ALL_2)을 재발로 셈. 7건 detail 에 plan_state.json 0건. 이벤트 조건만으로 세면 020317 n0, 020630 n1(기준 2)로 둘 다 재발 아님. orch-recursig.js:14 ruleHit(sig 앞부분 비교), :140 count(사건 규칙 또는 이벤트 조건), :84 isBroadRule(R12, R12|S숫자만 넓은 조건). 대기 안 20261216123548_SELF 는 표본 없는 이벤트 조건만 다루고 좁은 사건 규칙 셈은 그대로 둠(원인 일부만 같아 dupOf 안 씀)",
+  "targets": [
+    "tools/VibeManager/orch-recursig.js",
+    "tools/VibeManager/test/t_orch_recursig.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "before_after": "변경 전: hits 가 rules 'R12|S13|U49' 와 events selfcheck staleWhy 조건을 함께 셈. U49 감지기 사건은 원인과 상관없이 재발 1건이 됨. 변경 후: norm 또는 hits 에서 넓지 않은 이벤트 조건(isBroadEvent 아님)이 1개 이상이면, /^R12\\|S13\\|U\\d+$/ 사건 규칙을 s.rules 에서 빼고 res.symptom 에 'rule:R12|S13|U49' 로 남김. 이벤트 조건이 없는 서명과 넷째 칸이 있는 규칙(R12|S13|U49|<id>)의 셈은 그대로 둠. selfcheck.js sigCountable 은 변경 없음(남은 이벤트 조건으로 셈)",
+  "verify": "1) node tools/VibeManager/test/t_orch_recursig.js: 서명 {rules:['R12|S13|U49'], events:[{type:'selfcheck',where:{stale:true,staleWhy:'plan_state.json'}}]} 과 U49 사건 7건, staleWhy 'tools/Docs/make_docs.py' selfcheck 줄을 넣으면 n0 recur false, symptom 표시. 같은 서명에 plan_state.json 줄이 효력 뒤 3건이고 기준 0건이면 recur true. 이벤트 없이 rules 'R12|S13|U49' 만 있는 서명은 종전처럼 U49 사건을 셈. 지금 값 ALL PASS 47건. 2) 실제 기록 재셈(%TEMP%/s8chk.js 와 같은 방법): 지금 020317 n7 recur true, 020630 n8 recur true. 이 안만으로 기대값 020317 n0 recur false, 020630 n1 base2 recur false(반영 전 미측정). 3) node tools/VibeManager/test/run_all.js 통과",
+  "rollback": "orch-recursig.js 의 증상 규칙 제외 줄과 symptom 표시를 지우고, t_orch_recursig.js 에 더한 시험 사례를 지움",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 규칙 오판 2건(S8|20261216020317_INC, S8|20261216020630_INC)이 같은 U49 사건 7건을 셈. 서명에 R12|S13|U## 사건 규칙만 있는 개선안 24건이 같은 셈 경로(orch-recursig.js count)를 씀",
+  "incident": "20261217_010538_R12_ALL_2",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-17T01:21:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T01:21:02+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 1개 더함: tools/VibeManager/test/t_run_end.js"
+    },
+    {
+      "at": "2026-12-17T01:21:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10302, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 01:16:49), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self0121"
+    },
+    {
+      "at": "2026-12-17T01:22:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T01:23:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(5초), 문장 규칙 위반 0 · 5.5초(검사별 ms 구문 499, 시험 5035, 문장 규칙 183, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-recursig.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T01:23:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 게이트 판정 1건. 2026-12-17 01:23:18 측정. node --check orch-recursig.js: CHECK_OK. t_orch_recursig.js: 46 PASS ALL PASS → 51 PASS ALL PASS. 실제 기록 재셈: 020317 n7 recur true → n0 base2 recur false, 020630 n8 recur true → n1 base2 recur false. t_run_end.js(대상, 변경 없음): 65 PASS ALL PASS. python tools/Docs/doc_style.py tool · 변경 5개 파일",
+      "log": ".vibe\\logs\\2026-12-17T01-22-11_20261217011611INC_claude_orch.log",
+      "sec": 84,
+      "costUsd": 0.8708834000000001,
+      "files": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-recursig.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_recursig.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    },
+    {
+      "at": "2026-12-17T01:32:44+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10321, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S8|20261216020317_INC",
+      "R12|S8|20261216020630_INC"
+    ],
+    "funcs": [
+      {
+        "file": "orch-recursig.js",
+        "fn": "hits"
+      },
+      {
+        "file": "orch-recursig.js",
+        "fn": "count"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "changeKind": "defect",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797438059903,
+  "autoFp": "3bebbbbcda",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "applyStartMs": 1797438131735,
+  "aiEndMs": 1797438215389,
+  "verifyJudge": {
+    "at": "2026-12-17T01:23:41+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(5초), 문장 규칙 위반 0 · 5.5초(검사별 ms 구문 499, 시험 5035, 문장 규칙 183, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261217_self0121",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-recursig.js"
+  ],
+  "appliedMs": 1797438227827,
+  "synced": [
+    "orch-recursig.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_recursig.js: 반영 전 PASS 46줄 ALL PASS → 반영 뒤 PASS 51줄 ALL PASS. 새 사례: U49 사건 7건+staleWhy make_docs.py 줄 = n0 recur false symptom rule:R12|S13|U49, plan_state.json 줄 효력 뒤 3건 기준 0 = n3 recur true, 이벤트 없는 R12|S13|U49 서명 = 7건(종전), 넷째 칸 규칙 = 7건, 넓은 이벤트(incident)뿐 = 7건. 개선안에 적힌 반영 전 47건과 측정값 46건이 다름(판정 영향 없음)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node %TEMP%/s8chk.js <id>: 020317 반영 전 n 7 base 4 rules {R12|S13|U49:7} recur true → 반영 뒤 n 0 base 2 rules {} recur false. 020630 반영 전 n 8 base 4 recur true → 반영 뒤 n 1 base 2 rules {} events 1 recur false"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "run_all.js 전체 시험은 같은 묶음 다른 안 편집이 섞여 실행하지 않음. 묶음 끝 VMO 게이트가 판정"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-recursig.js",
+      "tools/VibeManager/test/t_orch_recursig.js"
+    ],
+    "verify_result": "2026-12-17 01:23:18 측정. node --check orch-recursig.js: CHECK_OK. t_orch_recursig.js: 46 PASS ALL PASS → 51 PASS ALL PASS. 실제 기록 재셈: 020317 n7 recur true → n0 base2 recur false, 020630 n8 recur true → n1 base2 recur false. t_run_end.js(대상, 변경 없음): 65 PASS ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-recursig.js --quiet: 'orch-recursig.js | 문장 1 | 위반 0' (반영 전 0 → 0)",
+    "obsolete": null,
+    "note": "t_run_end.js 는 targets 에 있으나 서명이 R14, R11, R5|gone 만 써서 증상 규칙과 무관하므로 고치지 않음. 편집 직후 PostToolUse 훅의 '정의 안 된 이름 isSymptomRule' 경고는 두 Edit 사이 시점 경고이며 node --check, 시험 통과로 해소 확인. followups 없음"
+  },
+  "snap": "prop_20261217011611_INC",
+  "earlyClosed": "2026-12-17T01:23:47+09:00",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
+}

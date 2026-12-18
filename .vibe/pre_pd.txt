@@ -1,0 +1,20 @@
+PASS 자리 잡기 
+PASS 사전 진단 1건 시작(사건 2건 중 앞 사건) 1 prediag_20261216_222004_R1_SSP0005
+PASS 쓰기 도구 0개(Read, Glob, Grep 만, 편집 자동 허용 아님) Read,Glob,Grep default
+PASS 읽기 전용 지시문 
+PASS 사건에 반영 중 진단 시작 기록 
+PASS 자리를 쥔 동안 조치 0건 
+PASS 사전 진단 결과 저장 {"status":"done","at":"2026-12-16T22:20:04+09:00","sec":1,"log":".vibe/logs/x.log","cause_class":"engine","cause":"smoke 결과 파일 경로 결함","evidence":["tools/Harness/verify/smoke.py:10"],"fix_files":["tools/Harness/verify/smoke.py"]}
+PASS 같은 자리에서 두 번째 사전 진단 없음 
+(node:119896) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS release 뒤 claudeAction 사건마다 1회 pd 20261216_222004_R1_SSP0005,np 20261216_222004_R1_DMF0051
+PASS 조치 지시문에 사전 진단 결과(진단한 사건만) pd 20261216_222004_R1_SSP0005,np 20261216_222004_R1_DMF0051
+PASS 사전 진단은 조치 실행을 바꿔 끼운 쪽으로만 감(조치는 가짜 claude) 
+PASS 두 번째 자리에서 사전 진단 시작 
+PASS 사전 진단이 도는 동안 조치 시작 안 함 pd 20261216_222004_R1_SSP0005,np 20261216_222004_R1_DMF0051
+PASS 사전 진단 실패 = 기록만, 종전 조치 pd 20261216_222004_R1_SSP0005,np 20261216_222004_R1_DMF0051,np 20261216_222006_R1_DMF0051
+PASS agentRules 밖(R12) 사전 진단 0건 0
+PASS held 없음 = 종전 순서 pd 20261216_222004_R1_SSP0005,np 20261216_222004_R1_DMF0051,np 20261216_222006_R1_DMF0051,np 20261216_222010_R1_DMF0051
+PASS 사전 진단 글(없음, 실패 = 빈 글) 
+ALL PASS

@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSP 화면 사용현황</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--line:rgba(11,11,11,.1);--s1:#257de0;--wash:#f1f6fd;--good:#006c10;--bad:#b3261e;
+--h1:#cce3fd;--h2:#9dc8f7;--h3:#519ced;--h4:#2370cd;--h5:#0f4a96}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--line:rgba(255,255,255,.1);--s1:#338ced;--wash:#1d2836;--good:#53c556;--bad:#eb6263;
+--h1:#0e3d7e;--h2:#1757ac;--h3:#2370cd;--h4:#519ced;--h5:#9dc8f7}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+main{max-width:1440px;margin:0 auto;padding:20px 24px 40px}
+h1{font-size:20px;margin:0}
+h2{font-size:14px;margin:0 0 2px}
+.sub{color:var(--ink2);font-size:12px}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-bottom:14px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;margin-bottom:14px}
+.filters label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--ink2)}
+.filters label.ex{flex-direction:row;align-items:center;gap:6px;height:32px;font-size:13px;color:var(--ink)}
+.filters label.ex input{height:16px;width:16px;padding:0;margin:0}
+select,input,button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:5px 8px;height:32px}
+select{max-width:270px}
+button{cursor:pointer}
+button:hover{background:var(--wash)}
+button[aria-pressed=true],button[aria-selected=true]{border-color:var(--s1);box-shadow:inset 0 0 0 1px var(--s1);font-weight:600}
+:focus-visible{outline:2px solid var(--s1);outline-offset:1px}
+.btns{display:flex;gap:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:12px}
+.tile b{display:block;font-size:26px;font-weight:600;line-height:1.25}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(2,1fr)}main{padding:14px}}
+.chart{margin-top:10px}
+svg{display:block;width:100%}
+svg text{fill:var(--ink2);font-size:11px;font-variant-numeric:tabular-nums}
+.col{fill:var(--s1)}.hit{fill:transparent}.hit:hover+.col,.hit:focus+.col{opacity:.75}.hit:focus{outline:none}
+.row{display:grid;grid-template-columns:minmax(120px,270px) 1fr;gap:10px;align-items:center;width:100%;height:24px;padding:0 4px;border:0;border-radius:4px;background:none;text-align:left}
+.row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.row .tr{display:flex;align-items:center;gap:6px;border-left:1px solid var(--axis);height:24px;padding-right:56px}
+.row i{display:block;height:14px;background:var(--s1);border-radius:0 4px 4px 0;flex:none}
+.row .v{font-size:12px;font-variant-numeric:tabular-nums;margin-right:-56px}
+.row.on .nm{font-weight:700}
+.scroll{overflow:auto}
+.heat{border-collapse:separate;border-spacing:2px;font-size:12px}
+.heat th{font-weight:400;color:var(--ink2);white-space:nowrap;padding:0 4px;text-align:left}
+.heat thead th{text-align:center;font-size:11px}
+.heat td{width:46px;min-width:46px;height:22px;border-radius:3px;background:var(--page)}
+.heat td:hover,.heat td:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--ink2);margin-top:8px}
+.lg i{display:inline-block;width:14px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tbl{max-height:460px}
+.tbl table{border-collapse:collapse;width:100%;font-size:12px}
+.tbl th,.tbl td{padding:5px 8px;border-bottom:1px solid var(--grid);white-space:nowrap;text-align:left}
+.tbl th{position:sticky;top:0;background:var(--surface);color:var(--ink2);font-weight:600;padding:0}
+.tbl th button{border:0;background:none;color:inherit;font-weight:inherit;width:100%;text-align:inherit}
+.tbl .n{text-align:right;font-variant-numeric:tabular-nums}
+.empty{color:var(--ink2);padding:24px 0;text-align:center}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:6px;padding:6px 9px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.18);display:none;max-width:320px}
+#tip b{font-size:14px}#tip div{color:var(--ink2)}
+dialog{width:min(900px,92vw);border:1px solid var(--axis);border-radius:10px;background:var(--surface);color:var(--ink);padding:16px}
+#ptxt{width:100%;height:46vh;margin:10px 0 0;font:12px/1.4 Consolas,monospace;color:var(--ink);background:var(--page);border:1px solid var(--axis);border-radius:6px;padding:8px}
+#perr{margin:6px 0;min-height:20px}
+.ok{color:var(--good)}.ng{color:var(--bad)}
+#warn{border:1px solid var(--bad);border-radius:8px;background:var(--surface);color:var(--ink);padding:8px 12px;margin:0 0 12px;white-space:pre-line}
+</style>
+</head>
+<body>
+<main>
+<header><h1>SSP 화면 사용현황</h1><span class="sub" id="src"></span></header>
+<p id="warn" role="alert" hidden></p>
+<section class="filters" aria-label="조회 조건">
+ <label>저장 결과<select id="fSet"></select></label>
+ <label>시작일<input type="date" id="fFrom"></label>
+ <label>종료일<input type="date" id="fTo"></label>
+ <div class="btns" id="presets"></div>
+ <label>횟수 기준<select id="fMs"></select></label>
+ <label>화면<select id="fScr"></select></label>
+ <label>부서코드<select id="fDept"></select></label>
+ <label>사용자<select id="fUser"></select></label>
+ <label class="ex" title="체크하면 두 사용자의 사용 기록을 빼고 집계함"><input type="checkbox" id="fEx" checked>minyonglee1, attackgo 제외</label>
+ <button id="reset">조건 지우기</button>
+ <button id="paste">SQL 출력 붙여넣기</button><button id="unpaste" hidden>붙여넣은 자료 삭제</button><button id="pick">저장 폴더 읽기</button><button id="savehtml" title="지금 고른 저장 결과를 넣은 HTML 파일 1개를 내려받음">데이터 넣은 HTML 저장</button><input type="file" id="dir" webkitdirectory multiple hidden>
+</section>
+<section class="tiles" id="tiles"></section>
+<section class="grid">
+ <div class="card"><h2 id="t1"></h2><div class="sub" id="t1s"></div><div class="chart" id="c1"></div></div>
+ <div class="card"><h2 id="t2"></h2><div class="sub" id="t2s"></div><div class="chart" id="c2"></div></div>
+ <div class="card"><h2>화면별 사용자 수</h2><div class="sub">누르면 그 화면만 조회</div><div class="chart" id="c3"></div></div>
+ <div class="card"><h2 id="t4"></h2><div class="sub">누르면 그 화면만 조회</div><div class="chart" id="c4"></div></div>
+</section>
+<section class="card" style="margin-bottom:12px"><h2 id="t5"></h2><div class="sub" id="t5s"></div><div class="chart scroll" id="c5"></div></section>
+<section class="card"><div class="tabs" id="tabs" role="tablist"></div><div class="sub" id="tinfo"></div><div class="tbl scroll" id="tbl"></div></section>
+<p class="sub" id="chk"></p>
+<p class="sub">화면 판 V6. 조회, 저장은 서버 호출 수. 조회를 한 번 눌러 시트 2개를 읽으면 2건. 기타에는 화면이 자동으로 부르는 호출이 들어감. 시각은 로그가 저장된 DB 시각.</p>
+</main>
+<dialog id="dlg" aria-labelledby="dlgt"><h2 id="dlgt">SQL 출력 붙여넣기</h2><div class="sub">SQL Developer 스크립트 출력 전체를 복사해 아래 칸에 Ctrl+V. 이 PC 브라우저에만 보관</div>
+<textarea id="ptxt" spellcheck="false" aria-label="SQL 출력"></textarea><p class="ng" id="perr" role="alert"></p><div class="btns"><button id="pok">조회</button><button id="pno">닫기</button></div></dialog>
+<div id="tip" role="status"></div>
+<script>
+'use strict';
+/* 데이터 넣은 HTML 저장용 화면 원본. 이 줄이 실행될 때는 파일 끝에 붙은 데이터 블록을 아직 읽지 않은 상태 */
+const SRC='<!doctype html>\n'+document.documentElement.outerHTML;
+const COLS={"U0": ["DB_NAME", "D_FROM", "D_TO", "SAVED_AT"], "U1": ["PERIOD", "SCREEN_ID", "SCREEN_NAME", "USER_CNT", "OPEN_CNT", "SEARCH_CNT", "SAVE_CNT", "UPLOAD_CNT", "ETC_CNT", "TOTAL_CNT", "USE_DAYS", "FIRST_TIME", "LAST_TIME"], "U2": ["SCREEN_ID", "SCREEN_NAME", "USER_ID", "USER_NM", "DEPT_ID", "OPEN_CNT", "SEARCH_CNT", "SAVE_CNT", "UPLOAD_CNT", "ETC_CNT", "TOTAL_CNT", "USE_DAYS", "FIRST_TIME", "LAST_TIME"], "U3": ["PERIOD", "USER_ID", "USER_NM", "DEPT_ID", "SCREEN_CNT", "OPEN_CNT", "SEARCH_CNT", "SAVE_CNT", "UPLOAD_CNT", "ETC_CNT", "TOTAL_CNT", "USE_DAYS", "FIRST_TIME", "LAST_TIME"], "U4": ["USER_ID", "USER_NM", "DEPT_ID", "SCREEN_ID", "SCREEN_NAME", "OPEN_CNT", "SEARCH_CNT", "SAVE_CNT", "UPLOAD_CNT", "ETC_CNT", "TOTAL_CNT", "USE_DAYS", "FIRST_TIME", "LAST_TIME"], "U5": ["USE_DATE", "USE_HOUR", "SCREEN_ID", "USER_ID", "OPEN_CNT", "SEARCH_CNT", "SAVE_CNT", "UPLOAD_CNT", "ETC_CNT", "TOTAL_CNT", "USE_DAYS", "FIRST_TIME", "LAST_TIME"]};
+const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('ko-KR');
+const MS={OPEN_CNT:'화면 열기',SEARCH_CNT:'조회',SAVE_CNT:'저장',UPLOAD_CNT:'엑셀 업로드',ETC_CNT:'기타',TOTAL_CNT:'전체 호출'};
+const CNTS=Object.keys(MS);
+const KO={SCREEN_ID:'화면ID',SCREEN_NAME:'화면명',USER_ID:'사용자ID',USER_NM:'이름',DEPT_ID:'부서코드',USER_CNT:'사용자 수',SCREEN_CNT:'사용 화면 수',USE_DAYS:'사용 일수',FIRST_TIME:'처음 사용',LAST_TIME:'마지막 사용',...MS};
+const st={set:0,from:'',to:'',ms:'OPEN_CNT',scr:'',dept:'',user:'',tab:'U1',sort:null,ex:true};
+/* 조회에서 뺄 사용자. 체크박스 fEx 기본 체크. 대소문자 구분 없이 비교 */
+const EXU=new Set(['minyonglee1','attackgo']),exu=id=>EXU.has(String(id).toLowerCase());
+let SETS=[],D=null,RUN='',OLD=false,CUR='';
+function warn(a){const w=$('warn');w.textContent=a.join('\n');w.hidden=!a.length;}
+function el(tag,at,...kids){const e=document.createElement(tag);for(const k in at||{}){if(k==='class')e.className=at[k];else if(k.startsWith('on'))e[k]=at[k];else e.setAttribute(k,at[k]);}for(const c of kids)if(c!=null)e.append(c);return e;}
+function sv(tag,at){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)e.setAttribute(k,at[k]);return e;}
+const iso=d=>d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6), raw=d=>d.replace(/-/g,'');
+function days(a,b){const r=[];for(let t=Date.parse(iso(a));t<=Date.parse(iso(b));t+=864e5)r.push(new Date(t).toISOString().slice(0,10).replace(/-/g,''));return r;}
+const shift=(d,n)=>new Date(Date.parse(iso(d))+n*864e5).toISOString().slice(0,10).replace(/-/g,'');
+
+function load(s){
+  const o={};
+  for(const t in COLS)o[t]=s[t].map(r=>{const x={};COLS[t].forEach((c,i)=>x[c]=/_CNT$|_DAYS$/.test(c)?+r[i]:r[i]);return x;});
+  o.err=[];
+  for(const t in COLS){const n=s[t].filter(r=>r.length!==COLS[t].length).length;if(n)o.err.push(`SSP_USAGE_${t}.csv 칸 수가 다른 행 ${n}건. 결과 저장 SQL 을 다시 실행`);}
+  const tot=['U2','U3','U4','U5'].map(t=>o[t].reduce((a,r)=>a+r.TOTAL_CNT,0));
+  if(new Set(tot).size>1)o.err.push(`파일별 전체 호출 합계가 다름(U2 ${tot[0]}, U3 ${tot[1]}, U4 ${tot[2]}, U5 ${tot[3]}). 저장 파일이 잘렸거나 실행 회차가 섞임. 결과 저장 SQL 을 다시 실행`);
+  o.meta=o.U0[0]; o.scr=new Map(); o.usr=new Map();
+  for(const r of o.U1)o.scr.set(r.SCREEN_ID,r.SCREEN_NAME);
+  for(const r of o.U2)if(!o.scr.has(r.SCREEN_ID))o.scr.set(r.SCREEN_ID,r.SCREEN_NAME);
+  for(const r of o.U3)o.usr.set(r.USER_ID,{nm:r.USER_NM,dept:r.DEPT_ID});
+  return o;
+}
+function agg(rows,key){
+  const m=new Map();
+  for(const r of rows){const k=key(r);let a=m.get(k);
+    if(!a){a={k,r,us:new Set(),sc:new Set(),dy:new Set(),FIRST_TIME:r.FIRST_TIME,LAST_TIME:r.LAST_TIME};for(const c of CNTS)a[c]=0;m.set(k,a);}
+    for(const c of CNTS)a[c]+=r[c];
+    a.us.add(r.USER_ID);a.sc.add(r.SCREEN_ID);a.dy.add(r.USE_DATE);
+    if(r.FIRST_TIME<a.FIRST_TIME)a.FIRST_TIME=r.FIRST_TIME;if(r.LAST_TIME>a.LAST_TIME)a.LAST_TIME=r.LAST_TIME;}
+  return m;
+}
+const tail=a=>({...Object.fromEntries(CNTS.map(c=>[c,a?a[c]:0])),USE_DAYS:a?a.dy.size:0,FIRST_TIME:a?a.FIRST_TIME:'',LAST_TIME:a?a.LAST_TIME:''});
+const uinfo=id=>{const u=D.usr.get(id)||{nm:'',dept:''};return {USER_ID:id,USER_NM:u.nm,DEPT_ID:u.dept};};
+const sinfo=id=>({SCREEN_ID:id,SCREEN_NAME:D.scr.get(id)||''});
+function table(t,rows,scr){
+  const by=(a,b)=>b.TOTAL_CNT-a.TOTAL_CNT;
+  if(t==='U1'){const m=agg(rows,r=>r.SCREEN_ID);return [...D.scr.keys()].filter(s=>!scr||s===scr).map(s=>({...sinfo(s),USER_CNT:m.has(s)?m.get(s).us.size:0,...tail(m.get(s))})).sort((a,b)=>b.USER_CNT-a.USER_CNT||by(a,b));}
+  if(t==='U3')return [...agg(rows,r=>r.USER_ID).values()].map(a=>({...uinfo(a.k),SCREEN_CNT:a.sc.size,...tail(a)})).sort(by);
+  const p=[...agg(rows,r=>r.SCREEN_ID+'\t'+r.USER_ID).values()];
+  return t==='U2'?p.map(a=>({...sinfo(a.r.SCREEN_ID),...uinfo(a.r.USER_ID),...tail(a)})).sort((a,b)=>a.SCREEN_ID.localeCompare(b.SCREEN_ID)||by(a,b))
+                 :p.map(a=>({...uinfo(a.r.USER_ID),...sinfo(a.r.SCREEN_ID),...tail(a)})).sort((a,b)=>a.USER_ID.localeCompare(b.USER_ID)||by(a,b));
+}
+/* 시간별 자료로 다시 계산한 표와 저장된 U1 ~ U4 를 칸 단위로 대조 */
+function verify(){
+  const res=[];let bad=0;
+  for(const t of ['U1','U2','U3','U4']){
+    const id=t==='U1'?r=>r.SCREEN_ID:t==='U3'?r=>r.USER_ID:r=>r.SCREEN_ID+'\t'+r.USER_ID;
+    const calc=new Map(table(t,D.U5,'').map(r=>[id(r),r])); let n=0;
+    for(const r of D[t]){const c=calc.get(id(r));if(!c||COLS[t].some(k=>k!=='PERIOD'&&c[k]!==r[k]))n++;}
+    if(t!=='U1'&&calc.size!==D[t].length)n+=Math.abs(calc.size-D[t].length);
+    bad+=n;res.push(`${t} ${D[t].length}행${n?' 중 차이 '+n+'행':''}`);
+  }
+  const c=$('chk');c.textContent='';c.append(el('b',{class:bad?'ng':'ok'},bad?'✕ 저장 결과 대조 차이 있음':'✓ 저장 결과 대조 일치'),' '+res.join(', '));
+  c.dataset.bad=bad;
+}
+function tip(e,v,lines){const t=$('tip');t.textContent='';t.append(el('b',{},v));for(const l of lines)t.append(el('div',{},l));t.style.display='block';
+  const b=e.type==='focus'?e.target.getBoundingClientRect():null,x=b?b.right:e.clientX,y=b?b.top:e.clientY;
+  t.style.left=Math.max(4,Math.min(x+12,innerWidth-t.offsetWidth-8))+'px';t.style.top=Math.max(4,Math.min(y+12,innerHeight-t.offsetHeight-8))+'px';}
+const untip=()=>{$('tip').style.display='none';};
+function hov(e,v,lines){e.addEventListener('pointermove',x=>tip(x,v,lines));e.addEventListener('focus',x=>tip(x,v,lines));e.addEventListener('pointerleave',untip);e.addEventListener('blur',untip);}
+function nice(m){if(m<=4)return {max:Math.max(m,1),n:Math.max(m,1)};const p=10**Math.floor(Math.log10(m/4));const s=[1,2,5,10].map(x=>x*p).find(x=>x*4>=m)||10*p;return {max:s*Math.ceil(m/s),n:Math.ceil(m/s)};}
+function columns(box,pts,unit){
+  box.textContent='';
+  if(!pts.some(p=>p.v)){box.append(el('div',{class:'empty'},'조건에 맞는 사용 기록 없음'));return;}
+  const W=Math.max(box.clientWidth,280),H=210,L=46,B=22,T=16,pw=W-L-4,ph=H-B-T,mx=Math.max(...pts.map(p=>p.v)),nc=nice(mx);
+  const s=sv('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'group'}),y=v=>T+ph-v/nc.max*ph,bw=pw/pts.length,w=Math.min(24,Math.max(1,bw-2));
+  for(let i=0;i<=nc.n;i++){const v=nc.max*i/nc.n;s.append(sv('line',{x1:L,x2:W-4,y1:y(v),y2:y(v),stroke:i?'var(--grid)':'var(--axis)'}));const t=sv('text',{x:L-6,y:y(v)+4,'text-anchor':'end'});t.textContent=fmt(v);s.append(t);}
+  const step=Math.ceil(pts.length/Math.max(1,Math.floor(pw/48)));let topDone=false;
+  pts.forEach((p,i)=>{const cx=L+bw*(i+.5),h=sv('rect',{x:L+bw*i,y:T,width:bw,height:ph,class:'hit',tabindex:0,role:'img','aria-label':`${p.full} ${fmt(p.v)}${unit}`});hov(h,fmt(p.v)+unit,[p.full]);s.append(h);
+    if(p.v){const t=y(p.v),r=Math.min(4,w/2,T+ph-t),x=cx-w/2,b=T+ph;s.append(sv('path',{class:'col','pointer-events':'none',d:`M${x},${b}V${t+r}Q${x},${t} ${x+r},${t}H${x+w-r}Q${x+w},${t} ${x+w},${t+r}V${b}Z`}));}
+    if(p.v===mx&&!topDone){topDone=true;const t=sv('text',{x:cx,y:y(p.v)-4,'text-anchor':'middle'});t.textContent=fmt(p.v);s.append(t);}
+    if(i%step===0){const t=sv('text',{x:cx,y:H-6,'text-anchor':'middle'});t.textContent=p.lab;s.append(t);}});
+  box.append(s);
+}
+function hbars(box,items,unit,on){
+  box.textContent='';const mx=Math.max(1,...items.map(i=>i.v));
+  for(const i of items){const b=el('i',{});b.style.width=(i.v/mx*100)+'%';
+    const r=el('button',{class:'row'+(i.on?' on':''),'aria-pressed':!!i.on,onclick:()=>on(i.id)},el('span',{class:'nm'},i.nm),el('span',{class:'tr'},i.v?b:null,el('span',{class:'v'},fmt(i.v))));
+    r.style.boxShadow='none';hov(r,fmt(i.v)+unit,[i.nm,...i.more]);box.append(r);}
+}
+function heat(box,rows){
+  box.textContent='';const us=[...agg(rows,r=>r.USER_ID).values()].filter(a=>a[st.ms]).sort((a,b)=>b[st.ms]-a[st.ms]),top=us.slice(0,20);
+  $('t5').textContent=`사용자별 화면 사용 (${MS[st.ms]})`;$('t5s').textContent=`${MS[st.ms]} 많은 순 ${top.length}명 표시, 대상 ${us.length}명. 전체는 아래 표에 있음. 이름을 누르면 그 사용자만 조회`;
+  if(!top.length){box.append(el('div',{class:'empty'},'조건에 맞는 사용 기록 없음'));return;}
+  const m=agg(rows,r=>r.USER_ID+'\t'+r.SCREEN_ID),scr=[...D.scr.keys()].filter(s=>!st.scr||s===st.scr).sort();
+  const vals=[];for(const u of top)for(const s of scr){const a=m.get(u.k+'\t'+s);if(a&&a[st.ms])vals.push(a[st.ms]);}
+  const mx=Math.max(...vals),cut=[...new Set([1,2,3,4,5].map(i=>i===5?mx:Math.max(1,Math.round(mx**(i/5)))))];
+  const bin=v=>cut.findIndex(c=>v<=c),col=i=>`var(--h${cut.length===1?5:1+Math.round(i*4/(cut.length-1))})`;
+  const tb=el('tbody',{});
+  for(const u of top){const inf=uinfo(u.k),nm=`${inf.USER_NM||u.k} (${u.k})`,h=el('button',{onclick:()=>{st.user=st.user===u.k?'':u.k;draw();}},nm);h.style.cssText='border:0;background:none;height:22px;padding:0 2px;font-size:12px';
+    const tr=el('tr',{},el('th',{scope:'row'},h));
+    for(const s of scr){const a=m.get(u.k+'\t'+s),v=a?a[st.ms]:0,td=el('td',{tabindex:v?0:-1,'aria-label':`${nm} ${s} ${v}건`});if(v)td.style.background=col(bin(v));
+      hov(td,fmt(v)+'건',[nm,s+' '+D.scr.get(s)]);tr.append(td);}
+    tb.append(tr);}
+  box.append(el('table',{class:'heat'},el('thead',{},el('tr',{},el('th',{},''),...scr.map(s=>el('th',{title:D.scr.get(s)},s)))),tb));
+  const lg=el('div',{class:'lg'});cut.forEach((c,i)=>{const k=el('i',{});k.style.background=col(i);const lo=i?cut[i-1]+1:1;lg.append(el('span',{},k,(lo===c?fmt(c):fmt(lo)+' ~ '+fmt(c))+'건'));});
+  box.append(lg);
+}
+const TABS={U1:'화면별 요약',U2:'화면별 사용자',U3:'사용자별 요약',U4:'사용자별 화면'};
+function drawTable(rows){
+  const tabs=$('tabs');tabs.textContent='';for(const t in TABS)tabs.append(el('button',{role:'tab','aria-selected':st.tab===t,onclick:()=>{st.tab=t;st.sort=null;draw();}},TABS[t]));
+  let r=table(st.tab,rows,st.scr);const cols=COLS[st.tab].filter(c=>c!=='PERIOD');
+  if(st.sort){const [c,d]=st.sort;r=[...r].sort((a,b)=>(typeof a[c]==='number'?a[c]-b[c]:String(a[c]).localeCompare(String(b[c]),'ko'))*d);}
+  const LIM=1000;$('tinfo').textContent=`${fmt(r.length)}행${r.length>LIM?` 중 ${fmt(LIM)}행 표시. 전체는 history 폴더 SSP_USAGE_${st.tab}.csv 에 있음`:''}. 제목을 누르면 정렬`;
+  const num=c=>/_CNT$|_DAYS$/.test(c);
+  const hd=el('tr',{},...cols.map(c=>el('th',{class:num(c)?'n':'','aria-sort':st.sort&&st.sort[0]===c?(st.sort[1]>0?'ascending':'descending'):'none'},el('button',{onclick:()=>{st.sort=[c,st.sort&&st.sort[0]===c?-st.sort[1]:num(c)?-1:1];draw();}},KO[c]+(st.sort&&st.sort[0]===c?(st.sort[1]>0?' ▲':' ▼'):'')))));
+  $('tbl').textContent='';$('tbl').append(el('table',{},el('thead',{},hd),el('tbody',{},...r.slice(0,LIM).map(x=>el('tr',{},...cols.map(c=>el('td',{class:num(c)?'n':''},num(c)?fmt(x[c]):x[c])))))));
+  if(!r.length)$('tbl').append(el('div',{class:'empty'},'조건에 맞는 사용 기록 없음'));
+}
+function opts(s,list,v){s.textContent='';for(const [a,b] of list)s.append(el('option',{value:a},b));s.value=v;}
+const today=()=>{const d=new Date();return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');};
+function draw(){
+  if(!D)return;
+  const m=D.meta,F=D.U5.filter(r=>r.USE_DATE>=st.from&&r.USE_DATE<=st.to&&(!st.scr||r.SCREEN_ID===st.scr)&&(!st.user||r.USER_ID===st.user)&&(!st.ex||!exu(r.USER_ID))&&(!st.dept||(D.usr.get(r.USER_ID)||{}).dept===st.dept));
+  $('src').textContent=`DB ${m.DB_NAME}, 저장 기간 ${iso(m.D_FROM)} ~ ${iso(m.D_TO)}, 저장 시각 ${m.SAVED_AT}`+(D.paste?', 붙여넣은 자료':D.embed?', 이 HTML 에 들어 있는 자료':RUN?`, bat 실행 ${RUN}`:'');
+  warn([...D.err,...(m.D_TO<today()&&(!D.embed||RUN)?[`오늘(${iso(today())}) 자료 없음. 이 자료는 ${iso(m.D_TO)} 까지 저장됨. 결과 저장 SQL 을 종료일 TODAY 로 실행한 뒤 bat 을 다시 실행`]:[]),...(!D.embed?['지금 보는 자료는 이 HTML 파일 안에 없음. 다른 PC 로 옮길 때는 [데이터 넣은 HTML 저장] 으로 받은 파일을 옮김']:[]),...(OLD&&!D.paste?[`이번 bat 실행 때 새로 저장된 자료 없음. 마지막 저장 시각 ${m.SAVED_AT}. 결과 저장 SQL 출력의 오류와 OUT_DIR 확인`]:[])]);
+  $('fFrom').value=iso(st.from);$('fTo').value=iso(st.to);$('fMs').value=st.ms;$('fScr').value=st.scr;$('fDept').value=st.dept;$('fUser').value=st.user;$('fEx').checked=st.ex;
+  for(const b of $('presets').children)b.setAttribute('aria-pressed',b.dataset.f===st.from&&b.dataset.t===st.to);
+  const all=agg(F,()=>1).get(1),tl=$('tiles');tl.textContent='';
+  for(const [n,v] of [['사용자',fmt(all?all.us.size:0)+'명'],['사용 화면',`${all?all.sc.size:0} / ${D.scr.size}개`],['화면 열기',fmt(all?all.OPEN_CNT:0)+'건'],['조회',fmt(all?all.SEARCH_CNT:0)+'건'],['저장',fmt(all?all.SAVE_CNT:0)+'건'],['엑셀 업로드',fmt(all?all.UPLOAD_CNT:0)+'건']])tl.append(el('div',{class:'card tile'},el('span',{class:'sub'},n),el('b',{},v)));
+  const one=st.from===st.to,g=agg(F,r=>one?r.USE_HOUR:r.USE_DATE),keys=one?[...Array(24).keys()].map(h=>String(h).padStart(2,'0')):days(st.from,st.to);
+  const pts=f=>keys.map(k=>({v:g.has(k)?f(g.get(k)):0,lab:one?k+'시':+k.slice(4,6)+'/'+ +k.slice(6),full:one?`${iso(st.from)} ${k}시`:iso(k)}));
+  const un=one?'시간별':'일자별';$('t1').textContent=`${un} ${MS[st.ms]} 건수`;$('t2').textContent=`${un} 사용자 수`;$('t1s').textContent=$('t2s').textContent=one?iso(st.from):`${iso(st.from)} ~ ${iso(st.to)}`;
+  columns($('c1'),pts(a=>a[st.ms]),'건');columns($('c2'),pts(a=>a.us.size),'명');
+  const u1=table('U1',F,st.scr),pick=id=>{st.scr=st.scr===id?'':id;draw();};
+  const it=(c)=>[...u1].sort((a,b)=>b[c]-a[c]||a.SCREEN_ID.localeCompare(b.SCREEN_ID)).map(r=>({id:r.SCREEN_ID,nm:r.SCREEN_ID+' '+r.SCREEN_NAME,v:r[c],on:st.scr===r.SCREEN_ID,more:['사용자 '+r.USER_CNT+'명',`화면 열기 ${fmt(r.OPEN_CNT)}, 조회 ${fmt(r.SEARCH_CNT)}, 저장 ${fmt(r.SAVE_CNT)}`]}));
+  hbars($('c3'),it('USER_CNT'),'명',pick);$('t4').textContent=`화면별 ${MS[st.ms]} 건수`;hbars($('c4'),it(st.ms),'건',pick);
+  heat($('c5'),F);drawTable(F);untip();
+}
+function openSet(i){
+  st.set=i;D=SETS[i];$('unpaste').hidden=!D.paste;const m=D.meta;Object.assign(st,{from:m.D_FROM,to:m.D_TO,scr:'',dept:'',user:'',sort:null});
+  opts($('fSet'),SETS.map((s,j)=>[j,`${s.meta.DB_NAME} ${s.meta.D_FROM} ~ ${s.meta.D_TO} (저장 ${s.meta.SAVED_AT.slice(5,16)}${s.paste?', 붙여넣음':''})`]),i);
+  opts($('fMs'),CNTS.map(c=>[c,MS[c]]),st.ms);
+  opts($('fScr'),[['','전체'],...[...D.scr].sort((a,b)=>a[0].localeCompare(b[0])).map(([a,b])=>[a,a+' '+b])],'');
+  opts($('fDept'),[['','전체'],...[...new Set([...D.usr.values()].map(u=>u.dept).filter(Boolean))].sort().map(d=>[d,d])],'');
+  opts($('fUser'),[['','전체'],...[...D.usr].sort((a,b)=>a[1].nm.localeCompare(b[1].nm,'ko')).map(([a,u])=>[a,`${u.nm||a} (${a})`])],'');
+  for(const f of ['fFrom','fTo']){$(f).min=iso(m.D_FROM);$(f).max=iso(m.D_TO);}
+  const p=$('presets');p.textContent='';const mk=(n,f)=>{p.append(el('button',{'data-f':f,'data-t':m.D_TO,onclick:()=>{st.from=f;st.to=m.D_TO;draw();}},n));};
+  mk('전체',m.D_FROM);if(m.D_FROM!==m.D_TO){mk('마지막 날',m.D_TO);if(days(m.D_FROM,m.D_TO).length>7)mk('마지막 7일',shift(m.D_TO,-6));}
+  verify();draw();
+}
+function parseCsv(t){const out=[];let r=[],v='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){v+='"';i++;}else q=false;}else v+=c;}else if(c==='"')q=true;else if(c===','){r.push(v);v='';}else if(c==='\n'){r.push(v);out.push(r);r=[];v='';}else if(c!=='\r')v+=c;}if(v||r.length){r.push(v);out.push(r);}return out;}
+async function readDir(files){
+  const g=new Map();for(const f of files){const m=/^SSP_USAGE_(U\d)\.csv$/.exec(f.name);if(!m)continue;const d=f.webkitRelativePath.replace(/[^/]*$/,'');if(!g.has(d))g.set(d,{});
+    const b=await f.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(b);}catch(e){t=new TextDecoder('euc-kr').decode(b);}
+    g.get(d)[m[1]]=parseCsv(t).filter(r=>r[0]===m[1]).map(r=>r.slice(1));}
+  const ok=[...g.values()].filter(s=>Object.keys(COLS).every(t=>s[t])&&s.U0.length===1).map(load);
+  if(!ok.length){alert('SSP_USAGE_U0 ~ U5.csv 6개가 있는 폴더가 없습니다.');return;}
+  const seen=new Set();RUN='';OLD=false;SETS=ok.sort((a,b)=>b.meta.SAVED_AT.localeCompare(a.meta.SAVED_AT)).filter(s=>{const k=JSON.stringify(s.meta);return !seen.has(k)&&seen.add(k);}).concat(SETS.filter(s=>s.paste&&!seen.has(key(s))));openSet(0);
+}
+/* 파일로 저장되지 않는 PC 용. F5 출력에서 "U0" ~ "U5" 로 시작하는 줄만 읽고 "U0" 줄마다 저장 결과 1건으로 나눈다 */
+const PK='SSP_USAGE_PASTE',stored=()=>{try{return JSON.parse(localStorage.getItem(PK))||[];}catch(e){return [];}},store=a=>{try{localStorage.setItem(PK,JSON.stringify(a));}catch(e){warn(['브라우저에 보관하지 못함. 화면을 닫으면 붙여넣은 자료가 사라짐']);}};
+function readText(t){
+  const out=[];let cur=null;
+  for(const line of t.split(/\r?\n/)){const m=/^\s*"(U[0-5])",/.exec(line);if(!m)continue;
+    if(m[1]==='U0')out.push(cur={L:[],x:Object.fromEntries(Object.keys(COLS).map(k=>[k,[]]))});
+    if(cur){cur.L.push(line.trim());cur.x[m[1]].push(parseCsv(line.trim())[0].slice(1));}}
+  return out.filter(c=>c.x.U0[0].length===COLS.U0.length&&c.x.U1.length).map(c=>{const d=load(c.x);d.paste=c.L.join('\n');return d;});
+}
+const key=s=>JSON.stringify(s.meta);
+function takeText(t){
+  const n=readText(t);if(!n.length)return false;
+  const ks=new Set(n.map(key)),old=SETS.filter(s=>!(s.paste&&ks.has(key(s))));SETS=[...n.reverse(),...old];openSet(0);store(SETS.filter(s=>s.paste).map(s=>s.paste));return true;
+}
+const NOROW='조회 결과 줄이 없음. "U0" 줄부터 "U5" 줄까지 출력 전체를 복사해 붙여넣기';
+$('paste').onclick=()=>{$('ptxt').value='';$('perr').textContent='';$('dlg').showModal();$('ptxt').focus();};$('pno').onclick=()=>$('dlg').close();
+$('pok').onclick=()=>{if(takeText($('ptxt').value))$('dlg').close();else $('perr').textContent=NOROW;};
+addEventListener('paste',e=>{if($('dlg').open||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))return;const t=e.clipboardData.getData('text');if(t&&!takeText(t))warn([NOROW]);});
+$('unpaste').onclick=()=>{SETS.splice(st.set,1);store(SETS.filter(s=>s.paste).map(s=>s.paste));if(SETS.length)openSet(0);else location.reload();};
+$('fSet').onchange=e=>openSet(+e.target.value);
+const clamp=v=>v<D.meta.D_FROM?D.meta.D_FROM:v>D.meta.D_TO?D.meta.D_TO:v;
+$('fFrom').onchange=e=>{const v=raw(e.target.value);if(v){st.from=clamp(v);if(st.to<st.from)st.to=st.from;}draw();};
+$('fTo').onchange=e=>{const v=raw(e.target.value);if(v){st.to=clamp(v);if(st.from>st.to)st.from=st.to;}draw();};
+$('fMs').onchange=e=>{st.ms=e.target.value;draw();};$('fScr').onchange=e=>{st.scr=e.target.value;draw();};$('fDept').onchange=e=>{st.dept=e.target.value;draw();};$('fUser').onchange=e=>{st.user=e.target.value;if(exu(st.user))st.ex=false;draw();};
+$('reset').onclick=()=>{Object.assign(st,{from:D.meta.D_FROM,to:D.meta.D_TO,scr:'',dept:'',user:'',sort:null,ex:true});draw();};
+$('fEx').onchange=e=>{st.ex=e.target.checked;if(st.ex&&exu(st.user))st.user='';draw();};
+$('pick').onclick=()=>$('dir').click();$('dir').onchange=e=>{readDir([...e.target.files]);e.target.value='';};
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(draw,150);});
+/* history/list.js 와 저장 결과별 set.js 를 읽는다. set.js 는 주석 안에 CSV 6개를 이어 붙인 파일. 한글이 깨지면 EUC-KR 로 다시 읽는다 */
+const LIST=[];let GOT=null;
+window.SSP_LIST=n=>LIST.push(n);window.SSP_RUN=(d,c,o)=>{RUN=d;CUR=c;OLD=o;};
+window.SSP_SET=f=>{const t=f.toString();GOT=t.slice(t.indexOf('/*')+2,t.lastIndexOf('*/'));};
+const js=(u,cs)=>new Promise(ok=>{const e=document.createElement('script');if(cs)e.charset=cs;e.onload=()=>ok(true);e.onerror=()=>ok(false);e.src=u+'?t='+Date.now();document.head.append(e);});
+/* CSV 6개를 이은 글을 저장 결과 1건으로 바꾼다. U0 행이 1건이 아니면 null */
+function fromText(t,n){
+  const err=/(?:ORA|SP2)-\d+[^\n]*/.exec(t),rows=parseCsv(t.replace(/\uFEFF/g,'')),x={};
+  for(const k in COLS)x[k]=rows.filter(r=>r[0]===k).map(r=>r.slice(1));
+  if(x.U0.length!==1)return null;
+  const d=load(x);d.name=n;if(err)d.err.push('저장 파일에 DB 오류가 있음: '+err[0]);return d;
+}
+/* 파일 끝 데이터 블록(script.ssp-data) 읽기. 내용은 CSV 6개를 이은 글의 base64(bat 은 certutil 머리줄 ----- 을 같이 넣으므로 뺀다).
+   certutil 이 막힌 PC 에서 bat 이 CSV 글자를 그대로 넣은 블록은 "U0", 줄이 보이므로 그대로 읽는다 */
+const EMBAD=[];
+function embedded(){
+  const out=[];
+  for(const e of document.querySelectorAll('script.ssp-data')){
+    let t;const c=e.textContent;
+    if(/^\s*"U0",/m.test(c))t=c;
+    else{try{const s=atob(c.split(/\r?\n/).filter(l=>!/^-----/.test(l)).join('').replace(/\s/g,'')),b=new Uint8Array(s.length);
+      for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);
+      try{t=new TextDecoder('utf-8',{fatal:true}).decode(b);}catch(x){t=new TextDecoder('euc-kr').decode(b);}}catch(x){t='';}}
+    const d=t?fromText(t,e.dataset.name||''):null;
+    if(d){d.embed=true;if(t.includes('\uFFFD'))d.err.push('HTML 에 넣은 자료의 한글이 깨짐. 이 PC 는 certutil 이 막혀 CSV 를 그대로 넣었고 CSV 가 UTF-8 이 아님');out.push(d);}
+    else EMBAD.push(e.dataset.name||'이름 없음');
+  }
+  return out;
+}
+/* 지금 고른 저장 결과를 CSV 줄로 다시 만들어 화면 원본 끝에 붙인 HTML 을 내려받는다 */
+function saveHtml(){
+  if(!D)return;
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',L=[];
+  for(const t in COLS)for(const r of D[t])L.push([q(t),...COLS[t].map(c=>q(r[c]))].join(','));
+  const u=new TextEncoder().encode(L.join('\r\n')+'\r\n');let s='';
+  for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));
+  const m=D.meta,n=`${m.DB_NAME}_${m.D_FROM}_${m.D_TO}_${m.SAVED_AT.replace(/\D/g,'')}`;
+  const html=SRC+`\n<!--SSP_DATA-->\n<script type="text/plain" class="ssp-data" data-name="${n}">\n`+btoa(s).replace(/.{76}/g,'$&\n')+'\n<\/script>\n';
+  const a=el('a',{href:URL.createObjectURL(new Blob([html],{type:'text/html'})),download:`SSP_USAGE_${n}.html`});
+  document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+}
+$('savehtml').onclick=saveHtml;
+async function boot(){
+  const got=embedded(),bad=[...EMBAD],emb=got.length>0;
+  /* HTML 에 들어 있는 자료를 먼저 보이고, 같은 폴더에 history 가 있으면(bat 을 돌린 PC) 지난 저장 결과도 같이 읽는다. 다른 PC 에서는 history 를 못 읽어 들어 있는 자료만 보임 */
+  await js('history/list.js','utf-8');
+  for(const n of LIST){
+    if(got.some(s=>s.name===n))continue;
+    GOT=null;await js(`history/${n}/set.js`,'utf-8');
+    if(GOT&&GOT.includes('\uFFFD')){GOT=null;await js(`history/${n}/set.js`,'euc-kr');}
+    const d=GOT?fromText(GOT,n):null;
+    if(!d){bad.push(n);continue;}
+    got.push(d);
+  }
+  const seen=new Set(got.map(key));got.push(...stored().flatMap(readText).filter(s=>!seen.has(key(s))));
+  SETS=got.sort((a,b)=>(!!b.embed-!!a.embed)||(b.name===CUR)-(a.name===CUR)||b.meta.SAVED_AT.localeCompare(a.meta.SAVED_AT));
+  /* 같은 DB 에서 bat 결과보다 늦게 저장된 붙여넣은 자료가 있으면 먼저 보인다. 데이터가 들어 있는 HTML 은 그 자료가 먼저 */
+  const p=SETS.findIndex(s=>s.paste);if(!emb&&p>0&&SETS[p].meta.DB_NAME===SETS[0].meta.DB_NAME&&SETS[p].meta.SAVED_AT>SETS[0].meta.SAVED_AT)SETS.unshift(...SETS.splice(p,1));
+  if(SETS.length)openSet(0);
+  else warn([bad.length?'읽지 못한 저장 결과: '+bad.join(', '):RUN?`저장 결과 없음. 결과 저장 SQL 을 F5 로 실행한 뒤 대시보드_만들기.bat 실행. SQL 출력에 SP2-0556 이 있으면 출력 전체를 복사해 이 화면에 Ctrl+V. 마지막 bat 실행 ${RUN}`
+    :'이 HTML 파일 안에 데이터가 없음(화면 판 V6). 대시보드_만들기.bat 실행 창에 "[3] data put in the page" 줄이 나온 뒤의 SSP_사용현황_DASHBOARD.html 또는 SSP_USAGE_ 로 시작하는 HTML 을 복사해야 함. 실행 창 첫 줄이 [V6] 이 아니면 예전 bat 이고, [3] 줄 대신 [STOP] 줄이 있으면 그 줄을 담당자에게 전달. SQL 출력을 붙여넣어 본 PC 는 [데이터 넣은 HTML 저장] 으로 받은 파일을 옮김']);
+  document.body.dataset.ready=1;
+}
+/* 데이터 블록은 이 script 뒤(파일 끝)에 붙으므로 문서를 끝까지 읽은 뒤 시작한다 */
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();
+</script>
+</body>
+</html>

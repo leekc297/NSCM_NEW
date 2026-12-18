@@ -12,7 +12,7 @@ const errlog = require('./orch-errlog');
 const DEF = { afterWorkEnabled: true, afterWorkDelaySec: 90, afterWorkDiagGapMin: 30, afterWorkConsultGapMin: 60 };
 let getPaths = null, opts = {}, unsub = null, timer = null, pending = [], running = null;
 const P = () => getPaths();
-const mod = n => { if (opts.mods && opts.mods[n]) return opts.mods[n]; try { return require('./' + n); } catch (e) { errlog.note('orch-afterwork', `require ${n}`, e); return null; } };
+const mod = n => { if (opts.mods && opts.mods[n]) return opts.mods[n]; try { return require('./mod-load').load('orch-afterwork', n); } catch (e) { errlog.note('orch-afterwork', `require ${n}`, e); return null; } }; // 옛 판 의존 확인(개선안 20261218040738_INC)
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 const dir = () => path.join(P().vibeDir, 'orch', 'afterwork');
 const nowLocal = () => { const d = new Date(); const z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`; };

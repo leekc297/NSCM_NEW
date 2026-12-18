@@ -46,6 +46,16 @@ sc.init({ paths: () => p, timer: false, autoSync: false, inventory: false, docSt
   chk('⑪ 중지 안 한 다른 화면 사건 = 종전대로 자동 진행', g(i11).status === 'open' && !!g(i11).autoRec && !g(i11).cancelHold, g(i11));
   const src = fs.readFileSync(path.join(dir, 'orch-agent.js'), 'utf8');
   chk('⑨ 조치 결과가 사람 확인이면 바로 다시 판정, 창이 열린 동안 1분마다 판정, 닫으면 멈춤', src.includes("if (patch.status === 'need-user') setTimeout(autoNeedUser, 100);") && src.includes('needTimer = setInterval(() => { autoNeedUser();') && src.includes('opts.needAutoMs || 60000)') && src.includes('if (needTimer) { clearInterval(needTimer); needTimer = null; }'));
+  // 개선안 20261217230705_SELF: AS-IS 원본 보호 접두 = 선택한 프로젝트 paths.asisSrc. 없으면 GSCM(NSCM 판정 같음)
+  HJ();
+  chk('⑫ project.json 없음 = GSCM 접두', sc.asisPrefix(root) === 'GSCM' && sc.isAsisPath('GSCM/a.cs') && !sc.isAsisPath('LEGACY/a.pbl') && sc.autoEligible({ targets: ['GSCM/a.cs'], before_after: '전 후' }).ok === false);
+  fs.mkdirSync(path.join(root, 'vibe'), { recursive: true }); fs.writeFileSync(path.join(root, 'vibe', 'project.json'), JSON.stringify({ id: 'T', kind: 'conversion', paths: { asisSrc: 'LEGACY' } }));
+  const eL = sc.autoEligible({ targets: ['LEGACY/a.pbl'], before_after: '전 후' }); const eG = sc.autoEligible({ targets: ['GSCM/a.cs'], before_after: '전 후' });
+  chk('⑬ asisSrc LEGACY = LEGACY/a.pbl 승인 대상, GSCM/a.cs 는 보호 대상 아님', sc.asisPrefix() === 'LEGACY' && eL.ok === false && /AS-IS 소스 LEGACY\/a\.pbl/.test(eL.why) && eG.ok === true, { eL, eG });
+  chk('⑭ asisSrc LEGACY = 권장안 문구, 승인 문장도 LEGACY', agent.recDenied('LEGACY/a.pbl 수정') === 'AS-IS 소스' && agent.recDenied('LEGACY\\b.pbl 확인') === 'AS-IS 소스' && agent.recDenied('GSCM/x.cs 확인') === '' && sc.approvalNote({ autoApplyAll: true, coreAutoApply: true, scope: 'DB_ONLY', denyKeys: ['asisSource'] }).includes('AS-IS 소스(LEGACY/)'));
+  fs.writeFileSync(path.join(root, 'vibe', 'project.json'), JSON.stringify({ id: 'T', kind: 'conversion', paths: { asisSrc: path.join(root, 'src', 'asis') } }));
+  chk('⑮ asisSrc 가 프로젝트 안 절대 경로 = 상대 접두 src/asis', sc.asisPrefix() === 'src/asis' && sc.isAsisPath('src/asis/w.pbl') && sc.isAsisPath('SRC/ASIS/w.pbl', { ci: true }) && !sc.isAsisPath('SRC/ASIS/w.pbl'));
+  fs.rmSync(path.join(root, 'vibe'), { recursive: true, force: true });
   agent.stop('시험'); if (release) release({ ok: true }); await hold; await new Promise(r2 => setTimeout(r2, 200)); agent.stop('시험');
   try { agent.dispose(); } catch { } try { sc.dispose(); } catch { } try { im.dispose(); } catch { }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }

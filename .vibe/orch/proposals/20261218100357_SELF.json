@@ -1,0 +1,31 @@
+{
+  "id": "20261218100357_SELF",
+  "at": "2026-12-18T10:03:57+09:00",
+  "ms": 1797555837824,
+  "source": "self",
+  "status": "pending",
+  "sig": "eol_scoped.py ctx_core_root 패치가 지금 t_vibe_ctx.js 에 적용되지 않음 apply_rc n",
+  "title": "eol_scoped.py ctx_core_root 패치가 지금 t_vibe_ctx.js 에 적용되지 않음(apply_rc 1)",
+  "evidence": "2026-12-18 10:01~10:02 eol_scoped.py plain, lf 출력 첫 줄 'ctx_core_root apply_rc 1 error: patch failed: tools/VibeManager/test/t_vibe_ctx.js:360'",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches"
+  ],
+  "before_after": "ctx_core_root 패치를 지금 tools/VibeManager/test/t_vibe_ctx.js 기준으로 다시 만듦",
+  "verify": "eol_scoped.py 출력 첫 줄 ctx_core_root apply_rc: 지금 1 → 기대 0",
+  "rollback": "다시 만든 패치를 이전 판으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261218094221_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797558591248,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-12T19:40:53+09:00",
   "ms": 1797072053276,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "확장 멈춤 n건이 un un un 로 n건 올라가는 중복 제거",
   "title": "확장 멈춤 1건이 U62, U63, U64 로 3건 올라가는 중복 제거",
   "evidence": "t_orch_usercheck.js 임시 사본으로 멈춤 20초 표본 1건에 check() 를 실행한 결과 3건: S13|U62|1797071382525, S13|U63|1797071382525, S13|U64|1797071382525 (2026-12-12 19:39:42). 같은 감지기 중복은 U53 이 status closed, dupOf U51 로 처리한 선례가 있음(tools/VibeManager/user_checks.json:657-658)",
@@ -19,10 +19,105 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T19:00:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T19:00:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 341/341개 파일 통과(PASS 10107, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:00:20), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1900"
+    },
+    {
+      "at": "2026-12-16T19:01:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T19:03:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(12.9초) · 13.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T19:03:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 19:02:53 · node --check t_orch_usercheck.js 통과 · 원장 U62 active, U63 closed dupOf U62, U64 closed dupOf U62 · t_orch_usercheck.js ALL PASS(반영 전 ALL PASS → 반영 뒤 ALL PASS) · 멈춤 표본 1건 check() 항목 3건 → 1건. run_all.js 전체 시험은 묶음 지시로 미실행(VMO 게이트가 실행) · 변경 8개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T19-01-11_20261212194053SELF_claude_orch.log",
+      "sec": 117,
+      "costUsd": 0.9008910000000001,
+      "files": [
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_batch_yield.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    },
+    {
+      "at": "2026-12-16T19:09:28+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 115개 파일 통과, 시험 341/341개 파일 통과(PASS 10113, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209210449_SELF",
   "kind": "detector",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797415236965,
+  "autoFp": "45f834d0d9",
+  "applyStartMs": 1797415271699,
+  "aiEndMs": 1797415388390,
+  "verifyJudge": {
+    "at": "2026-12-16T19:03:10+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(12.9초) · 13.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1900",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797415404322,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager · 반영 전 ALL PASS → 반영 뒤 ALL PASS(1144줄), 'PASS 원장 U63 extHostBlock closed + dupOf U62', 'PASS 원장 U64 extHostBlock closed + dupOf U62'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "멈춤 20초 표본 1건 check() 의 S13|U62~U64 항목 수 · 반영 전 시험 사본 출력 'PRE_COUNT 3 S13|U62|…,S13|U63|…,S13|U64|…' → 반영 뒤 'PASS U62 멈춤 표본 1건 = check() 항목 1건(U63, U64 겹침 없음) [\"S13|U62|1797414766662\"]'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-16 19:02:53 · node --check t_orch_usercheck.js 통과 · 원장 U62 active, U63 closed dupOf U62, U64 closed dupOf U62 · t_orch_usercheck.js ALL PASS(반영 전 ALL PASS → 반영 뒤 ALL PASS) · 멈춤 표본 1건 check() 항목 3건 → 1건. run_all.js 전체 시험은 묶음 지시로 미실행(VMO 게이트가 실행)",
+    "obsolete": null,
+    "note": "check() 는 status active 항목만 감지기를 돌림(tools/VibeManager/orch-usercheck.js:2875). U63, U64 를 closed 로 바꾼 변경만으로 기대값 1건이 나옴. 같은 감지기 중복 처리 선례 U53~U58 dupOf U51 과 같은 형식. 반영 전 측정은 %TEMP%/uc_pre_t.js(시험 사본 + 항목 수 출력 줄)로 함. followups 없음",
+    "followups": []
+  },
+  "snap": "prop_20261212194053_SELF",
+  "earlyClosed": "2026-12-16T19:03:24+09:00"
 }

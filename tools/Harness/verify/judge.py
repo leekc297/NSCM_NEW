@@ -43,14 +43,22 @@ NEW_PROJECT_TAG = '[대상 아님 · 신규 프로젝트]'
 _JCTX = {}
 
 
-def _judge_ctx():
-    if ROOT in _JCTX:
-        return _JCTX[ROOT]
+_JMID = ''  # 판정 대상 화면ID(main 이 채움). 전환 프로젝트 안 신규 화면 판정에 씀(개선안 20261216063143_SELF)
+
+
+def _judge_ctx(mid=None):
+    """판정 맥락. mid = 판정 대상 화면ID(빈 값이면 main 이 정한 _JMID). 전환 프로젝트 안 신규 화면(screens.greenfield, 요구 원장 확정 행)은
+    stage_applies(…, 2, mid) 가 대상 아님이면 new True, 기대값 원천 = 요구 원장 폴더(spec_ledger_dir_of)"""
+    mid = ((mid if mid is not None else _JMID) or '').strip().upper()
+    key = (ROOT, mid)
+    if key in _JCTX:
+        return _JCTX[key]
     v = {'kind': 'conversion', 'new': False, 'expectDir': os.path.join(ROOT, 'Doc', 'asisfacts'), 'stage2': {'applies': True, 'reason': ''}}
     if ROOT == _ROOT0:
         try:
             import vibe_ctx as _VC
-            pj = _VC._lite_pick()['project'] or {}
+            lp = _VC._lite_pick()
+            pj = lp['project'] or {}
             kind = pj.get('kind') or 'conversion'
             if kind in _VC.NEW_KINDS:
                 try:
@@ -58,9 +66,14 @@ def _judge_ctx():
                 except Exception:
                     ex = ''
                 v = {'kind': kind, 'new': True, 'expectDir': ex or os.path.join(ROOT, 'Doc', 'spec'), 'stage2': _VC.stage_applies({'project': pj}, 2)}
+            elif mid:
+                proot = lp.get('root') or ROOT
+                st = _VC.stage_applies({'root': proot, 'project': pj}, 2, mid)
+                if not st.get('applies', True):
+                    v = {'kind': kind, 'new': True, 'screen': mid, 'expectDir': _VC.spec_ledger_dir_of(proot, pj), 'stage2': st}
         except Exception as _e:
             print(f'  [WARN] 맥락 해석기 읽기 실패, Doc/asisfacts 기준으로 진행: {type(_e).__name__} {_e}')
-    _JCTX[ROOT] = v
+    _JCTX[key] = v
     return v
 
 
@@ -1128,6 +1141,23 @@ def selftest():
     n = new_project_na(rows, stat, ctx={'new': True, 'stage2': {'applies': False, 'reason': 'r'}})
     ck('new_project_na(신규) 바꾼 행, 첫 행, stat', (n, rows[0].get('result'), rows[1].get('result'), stat.get('NEW_PROJECT_NA')), (1, 'NA', None, 1))
     ck('new_project_na(전환)', new_project_na([{'source': 'ASIS_DIFF'}], {}, ctx={'new': False}), 0)
+    # 전환 프로젝트 안 신규 화면(개선안 20261216063143_SELF). 맥락 해석기 _lite_pick 을 잠시 바꾸고 되돌림, 파일 쓰기 없음
+    try:
+        import vibe_ctx as _VC
+        _orig, _saved = _VC._lite_pick, dict(_JCTX)
+        _VC._lite_pick = lambda *a, **k: {'root': os.path.join(ROOT, '__no_such_dir__'), 'source': 'selftest',
+                                          'project': {'kind': 'conversion', 'screens': {'greenfield': ['NEW001']}}}
+        try:
+            _JCTX.clear()
+            c1, c2 = _judge_ctx('new001'), _judge_ctx('SCP0001')
+            nr = [{'source': 'ASIS_DIFF'}, {'row_id': 'AD-1'}, {'source': 'E2E'}]
+            ck('전환 안 신규 화면 NEW001 new, 기대값 원천 spec, 바꾼 행', (c1['new'], os.path.basename(c1['expectDir']), new_project_na(nr, {}, ctx=c1)), (True, 'spec', 2))
+            ck('전환 안 기존 화면 SCP0001 new, 바꾼 행', (c2['new'], new_project_na([{'source': 'ASIS_DIFF'}], {}, ctx=c2)), (False, 0))
+        finally:
+            _VC._lite_pick = _orig
+            _JCTX.clear(); _JCTX.update(_saved)
+    except ImportError as _e:
+        ck('vibe_ctx 읽기', str(_e), '')
     ck("g8_kind_tag({},'manual',신규)", g8_kind_tag({}, 'manual', ctx={'new': True}), True)
     ck("g8_kind_tag(applicable N,'manual',신규)", g8_kind_tag({'applicable': 'N'}, 'manual', ctx={'new': True}), False)
     ck("g8_kind_tag({},'manual',전환)", g8_kind_tag({}, 'manual', ctx={'new': False}), False)
@@ -1153,6 +1183,8 @@ def main():
             return 2
         MSG_CSV = os.path.abspath(a.msg_csv)
     mid = a.menu_id.upper()
+    global _JMID
+    _JMID = mid  # 개선안 20261216063143_SELF: XP, new_project_na 가 화면 단위 신규 여부로 판정
     asis_id = next((m['asis_id'].upper() for m in read_csv(P('tools', 'Harness', 'rules', 'map_screen.csv')) if m.get('tobe_id', '').upper() == mid), mid)
     led_p = P('Doc', 'verify', mid, 'verify_ledger.csv')
     rows = read_csv(led_p)

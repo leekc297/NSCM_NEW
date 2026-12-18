@@ -19,6 +19,13 @@ for (const f of ['orch-events.js', 'workbench.js', 'extension.js']) {
   // 2026-12-04 P6 연결(개선안 20261204194552_SELF): 새 프로젝트 명령, 선택 목록 항목, 생성 뒤 목록 추가와 전환 묻기, 판 3.0.0
   chk('P6 newProject 등록(extension.js) + 선언(package.json)', /registerCommand\('vibeManager\.newProject', newProject\)/.test(src) && (pkg.contributes.commands || []).some(c => c.command === 'vibeManager.newProject'));
   chk("P6 선택 목록 '새 프로젝트 만들기' → newProject, '다음 판(P6)' 안내 없음", /새 프로젝트 만들기', description: '생성 마법사', create: true/.test(src) && /if \(pick\.create\) \{ newProject\(\); return; \}/.test(src) && !src.includes('다음 판(P6)'));
+  // 2026-12-17 개선안 20261216005304_SELF(R595): 파일 감시 이벤트는 모아 1번만 다시 그림, 같은 HTML 이면 webview.html 다시 넣지 않음
+  chk('R595 감시 이벤트 = watchRefreshSoon(400ms 모음), 이벤트마다 바로 refreshDashboard 없음', /const h = watchRefreshSoon;/.test(src) && /function watchRefreshSoon\(\) \{ if \(watchRefreshT\) clearTimeout\(watchRefreshT\); watchRefreshT = setTimeout\(/.test(src) && !/const h = \(\) => \{ tree\.refresh\(\); refreshDashboard\(\); \}/.test(src));
+  chk('R595 refreshDashboard = 직전 HTML 과 같으면 넣지 않음, 새 패널과 닫힘 때 비움', /if \(raw !== lastDashHtml\) \{ lastDashHtml = raw; dashboard\.webview\.html = require\('\.\/tiptheme'\)\.inject\(raw\); \}/.test(src) && /dashboard = null; lastDashHtml = '';/.test(src));
+  // 2026-12-17 개선안 20261213170837_SELF(R573): 처리한 같은 건, 비슷한 건은 새 사건 알림, 에이전트 확인 필요 알림을 다시 띄우지 않음
+  chk('R573 새 사건 알림 = handledOf 있으면 띄우지 않음(60초 간격 시각도 그대로)', /if \(!isNew \|\| inc\.notice \|\| Date\.now\(\) - lastNote < 60000\) return;\s*try \{ if \(watch\.handledOf\(inc\)\) return; \} catch \{ \}[^\n]*\n\s*lastNote = Date\.now\(\);/.test(src));
+  chk('R573 에이전트 notify = 저장된 최신 사건이 need-user 이고 handledOf 있으면 보내지 않음', /notify: \(inc, what\) => \{ try \{ const cur = \(inc && inc\.id && watch\.get\(inc\.id\)\) \|\| inc; if \(cur && cur\.status === 'need-user' && watch\.handledOf\(cur\)\) return; \} catch \{ \}/.test(src));
+  { const w = require(path.join(dir, 'orch-watch.js')); chk('R573 유사 건 = 숫자, 날짜만 다른 제목은 같은 키', w.simKey({ rule: 'R1', title: 'SCP0028 실패 3회 2026-12-10 14:03' }) === w.simKey({ rule: 'R1', title: 'SCP0029 실패 5회 2026-12-17 04:40' })); }
   // 2026-12-14 개선안 20261204211457_SELF: project.json 없는 폴더 추가 = 마법사 열기, 1번 루트 폴더 = 고른 폴더
   chk('P6 폴더 추가에 project.json 없음 → newProject(dir), 종전 경고 없음', /'vibe', 'project\.json'\)\)\) \{ [^\n]*newProject\(dir\); return; \}/.test(src) && !src.includes('이 없어 추가하지 않았습니다'));
   {
@@ -73,6 +80,17 @@ for (const f of ['orch-events.js', 'workbench.js', 'extension.js']) {
   _extRun.end(k1); const k4 = _extRun.begin(task, { inputs: { id: 'SCP0028' } });
   chk('R319 끝난 뒤 = 다시 시작', k4 === 'S5.check|SCP0028', String(k4)); _extRun.end(k4); _extRun.end(k3);
   chk('R319 extension.js 연결(작업 터미널 실행, onTaskEnd, claude 터미널, 터미널 닫힘)', /const runKey = extRunBegin\(task, vars\); if \(!runKey\) return;[^\n]*\n  const so = /.test(src) && /extRunEnd\(def\.runKey\)/.test(src) && /extRunning\.set\(runKey, term\)/.test(src) && /onDidCloseTerminal\(term => \{ for \(const \[k, v\] of extRunning\) if \(v === term\) extRunEnd\(k\); \}\)/.test(src));
+  // 개선안 20261214110721_SELF: 작업 터미널 실행 = ProcessExecution(프로파일 -NoExit 셸로 감싸지 않음). 스크립트가 끝나면 작업이 끝나 실행 중 키가 풀림
+  {
+    const body = (src.match(/function taskExecOf\(kind, p, script, args, so\) \{[\s\S]*?\r?\n\}/) || [''])[0];
+    const made = []; const fake = { ProcessExecution: function (c, a, o) { made.push({ k: 'P', c, a, o }); }, ShellExecution: function () { made.push({ k: 'S' }); } };
+    const f = body ? new Function('vscode', 'process', body + '\nreturn taskExecOf;')(fake, { env: { ComSpec: 'C:\\Windows\\cmd.exe' } }) : null;
+    const p = { node: 'node.exe', python: 'py.exe', powershell: 'pwsh.exe' }; const so = { cwd: 'C:/x', env: { A: '1' } };
+    if (f) for (const kind of ['node', 'python', 'cmd', 'ps1']) f(kind, p, 's.x', ['a1'], so);
+    const want = [['node.exe', 's.x'], ['py.exe', 's.x'], ['C:\\Windows\\cmd.exe', '/c'], ['pwsh.exe', '-NoProfile']];
+    chk('작업 터미널 실행 4종 = ProcessExecution, -NoExit 없음, cwd/env 전달', made.length === 4 && made.every((m, i) => m.k === 'P' && m.c === want[i][0] && m.a[0] === want[i][1] && m.a.includes('a1') && !m.a.includes('-NoExit') && m.o === so), JSON.stringify(made));
+    chk('runShell 에 ShellExecution 없음, taskExecOf 사용', !/new vscode\.ShellExecution\(/.test(src) && /const exec = taskExecOf\(task\.kind, p, script, args, so\);/.test(src) && typeof _extRun.execOf === 'function');
+  }
   chk('R319 VMU 창 경로는 workbench.runShell 이 검사(extension 은 그 뒤에만 검사)', src.indexOf('if (await workbench.runShell(task, vars, args)) return;') < src.indexOf('const runKey = extRunBegin(task, vars); if (!runKey) return; // 개선안 20261201090237_SELF_2(R319): VMU'));
   chk('R319 대시보드 패널 실행 단추 = 누르면 잠금, runDone 수신 때 풂', /if\(b\.disabled\)return;b\.disabled=true;/.test(src) && /m\.type==='runDone'/.test(src) && /postMessage\(\{ type: 'runDone', id: m\.id \}\)/.test(src));
   // 개선안 20261210171308_SELF: 실행 중 목록 = workbench.runningTasks 하나. 양쪽 방향 막음, 끝날 때 자기가 넣은 키만 뺌
@@ -87,6 +105,12 @@ for (const f of ['orch-events.js', 'workbench.js', 'extension.js']) {
     run(r1).then(() => { _extRun.end(b2); const freed = !set.has(key); return run(r2).then(() => {
       chk('R319 작업 터미널에서 실행 중 = VMU 창 실행 막음, 알림 1번', b2 === key && held && !r1.ran && !!r1.note && r1.note[1] === true, JSON.stringify(r1));
       chk('R319 작업 터미널이 끝난 뒤 = VMU 창 실행 시작, 끝나면 목록 빔', freed && r2.ran === true && !r2.note && set.size === 0, JSON.stringify([freed, r2, [...set]]));
+      // 개선안 20261217084040_SELF: 확장으로 넘기는 작업은 runShell 이 키를 잡으므로 runTaskStreaming 은 잡지 않음
+      const run2 = (kind, tid, r) => wb._WB.prototype.runTaskStreaming.call({ api: { findTask: () => ({ id: tid, kind }) }, runNotice: (t, w) => { r.note = [t, w]; }, _runTaskStreaming: async () => { r.ran = true; r.held = set.has(wb.taskRunKey(tid, 'SCP0028')); return 0; } }, {}, tid, 'SCP0028');
+      const r3 = {}, r4 = {};
+      return run2('agentBatch', 'S3.batch', r3).then(() => run2('node', 'S5.check', r4)).then(() => {
+        chk('S3.batch runTaskStreaming → runShell 경로 = 키 안 잡음, node 작업 = 키 잡음, 끝나면 목록 빔', r3.ran === true && r3.held === false && !r3.note && r4.ran === true && r4.held === true && set.size === 0, JSON.stringify([r3, r4, [...set]]));
+      });
     }); }).catch(e => chk('R319 양쪽 막음 시험 예외', false, e.message));
   }
 }

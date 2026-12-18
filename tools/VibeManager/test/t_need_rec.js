@@ -41,7 +41,7 @@ ev.init(vibeDir); watch.init(p, {}); agent.init({ paths: () => p, serverSvc: nul
   const src = fs.readFileSync(path.join(dir, 'orch-agent.js'), 'utf8');
   const direct = (src.match(/status: 'need-user'/g) || []).length;
   chk('④ 사람 확인으로 넘기는 곳 = needUser 도우미 1곳만(직접 쓰는 곳 0), 호출 11곳', direct === 1 && (src.match(/needUser\(/g) || []).length >= 12, { direct, calls: (src.match(/needUser\(/g) || []).length });
-  chk('④ 권장안 진행, 열린 일 장부 다시 넘김은 코드 조치를 다시 돌리지 않고 권장안은 조치 상한을 보지 않음', src.includes("if (!job.manual && !recJob && !handJob && await codeAction(inc)) continue;") && src.includes("const handJob = !job.manual && !!String(job.extra || '').trim();") && src.includes("job.manual || (recJob ? 'rec' : false)") && src.includes("if (manual !== 'rec' && n >= cfg.agentMaxAttempts)"));
+  chk('④ 권장안 진행, 열린 일 장부 다시 넘김은 코드 조치를 다시 돌리지 않고 권장안은 조치 상한을 보지 않음', src.includes("if (!String(job.extra || '').trim() && QUICK_RULES.test(inc.rule)) return R('code', 'quick');") && src.includes("job.manual ? true : String(job.extra || '').startsWith(REC_PFX) ? 'rec' : false") && src.includes('claudeAction(inc2, job.extra, gateManual(job), ro)') && src.includes("if (manual !== 'rec' && n >= cfg.agentMaxAttempts)"));
   chk('④ 에이전트 결과가 사람 확인인데 다음 행동이 비면 권장안(허용 범위 밖 파일 변경은 빼고 사람 확인 그대로)', src.includes("if (patch.status === 'need-user' && !propId && !outMine && !String(out.next_for_user || '').trim()) patch.rec =") && src.includes('outMine = jo.mine.length;'));
   agent.stop('시험'); if (release) release({ ok: true }); await hold; await new Promise(r2 => setTimeout(r2, 200)); agent.stop('시험');
   try { agent.dispose(); } catch { } try { watch.dispose(); } catch { }

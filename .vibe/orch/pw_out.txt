@@ -1,0 +1,23 @@
+(node:68512) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS 다른 작업과 겹침 보류 = 사람 승인 남음 
+PASS 다른 작업과 겹침 보류 = 승인 이력 1줄, 승인 시각 유지 
+PASS 10분 대기 중 = 승인 대기열이 고르지 않음, 다음 시도 시각 10분 뒤 이후 
+PASS 동시 건수 줄임 = 사람 승인 남음 
+PASS 줄이지 않은 안은 반영 완료, 들고 있던 승인 지움 
+PASS 병렬 불합격 = 사람 승인 남음 
+PASS 병렬 합격 안 = 반영 완료 
+PASS 먼저 종료 되돌림 = 사람 승인 남음 
+PASS 창 종료 끊김(사람 시작) = 사람 승인 남음 
+PASS 창 종료 끊김(자동 시작, 승인 시각 유지) = 사람 승인 남음 
+PASS 사용자 되돌리기 = 대기, 승인 안 남음, 시도 표시 그대로 
+PASS 준비 확인 막힘 = 승인 이력 1줄, 막힘 이력 1줄 
+PASS 세션 전용 = 승인 이력 1줄, 사유 이력 1줄 
+PASS 같은 사유 + 다음 시도 시각 지남 = 시각만 다시 적음 
+PASS 창 다시 로드 대기 = 승인 이력 1줄, 대기 이력 1줄 
+PASS 반영 시작 전 창 다시 로드 = 대기, 사람 승인 남음, 승인 시각 유지 
+PASS 자동 승인 = 승인 대기 안 만듦, 시도 1번 되돌림, 이력 1줄 
+PASS 반영 실패 유지, 확정된 실패의 옛 승인은 되살리지 않음, undefined 칸 지움 
+PASS 대기 안에 남은 옛 applyBy = 승인 안 만듦 
+PASS 19 FAIL 0
+ALL PASS

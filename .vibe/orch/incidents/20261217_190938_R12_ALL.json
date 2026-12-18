@@ -1,0 +1,117 @@
+{
+  "id": "20261217_190938_R12_ALL",
+  "at": "2026-12-17T19:09:38+09:00",
+  "ms": 1797502178598,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U8 VMO inc 화면 표시 누락",
+  "screen": "",
+  "sig": "R12|S13|U8|inc",
+  "count": 1,
+  "repeat": null,
+  "detail": "2026-12-17 18:58 화면이 받은 최신 활동 2026-12-17T18:20:00+09:00 · 원본 최신 2026-12-17T18:58:23+09:00 (20261217_185823_R5_ALL) · 받은 186건 / 원본 2286건 · 원인 종류 time(보냈지만 화면 시각 다름)",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U8|inc",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T19:09:50+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T19:13:13+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: U8 감지기 오판. orch-usercheck.js:3565 noteUi 가 gapMs = 원본 최신 활동 − 화면이 보고한 최신 활동으로 계산하고, uiShown(orch-usercheck.js:482~485)이 gapMs 10분 초과면 실패로 셈. 18:58:25 보고 시점 원본 최신 20261217_185823_R5_ALL 은 18:58:23 에 생겨 같은 초에 resolved. 18:20:00 ~ 18:58:23 사이 활동 사건 0건이라 화면이 놓친 시간은 2초인데 차이 38분 23초가 실패로 잡힘. ui.json miss  · 감지기 판정 오판(detectorVerdict false) · 다른 작업(VMA1 대화)이 바꾼 파일 4개: Doc/PERF_점검/UI/SCP0031/UI_속도점검_SCP0031_20261217_1915.sql, _artifacts/_apply_corporate/SCP0031_PERF_20261217/gen1915.py, _artifacts/_apply_corporate/SCP0031_PERF_20261217/gen1915_body.sql, _artifacts/_apply_corporate/SCP0031_PERF_20261217/vq1915/run.py · 같이 도는 반영이 바꾼 파일 3개: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js · 허용 범위 밖 파일 변경 2개: _artifacts/_apply_corporate/SCP0031_PERF_20261217/vq1915/r.sql, _artifacts/_apply_corporate/SCP0031_PERF_20261217/vq1915/run.out · 개선안 등록 20261217191313_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T19-10-04_inc20261217190938R12ALL_claude_orch.log",
+      "sec": 180,
+      "turns": 20,
+      "costUsd": 1.3067272000000003,
+      "files": []
+    },
+    {
+      "at": "2026-12-17T19:13:16+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261217191313_INC 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-17T19:40:25+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U8 감지기 오판. orch-usercheck.js:3565 noteUi 가 gapMs = 원본 최신 활동 − 화면이 보고한 최신 활동으로 계산하고, uiShown(orch-usercheck.js:482~485)이 gapMs 10분 초과면 실패로 셈. 18:58:25 보고 시점 원본 최신 20261217_185823_R5_ALL 은 18:58:23 에 생겨 같은 초에 resolved. 18:20:00 ~ 18:58:23 사이 활동 사건 0건이라 화면이 놓친 시간은 2초인데 차이 38분 23초가 실패로 잡힘. ui.json miss 50건 중 49건이 원본 활동 뒤 2~27초 안에 기록됐고 19:10:01 last.inc gapMs 0.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "ui.json miss, last 조회, 18:10~19:05 사건 lastMsOf 목록, orchestra.js:834 uiStat, workbench.js:4786 postIncidents, orch-viewlist.js lastMsOf 대조",
+        "result": "누락 1건 = 활동 2초 뒤 보고. 19:10:01 화면 보고 gapMs 0, 받은 188건"
+      },
+      {
+        "grade": "A",
+        "what": "현재 ui.json 에 고친 기준(늦게 보인 시간 60초 초과) 모의 적용",
+        "result": "U8 실패 후보 1건 → 0건 (2026-12-17 19:12:31)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "node -e 모의 판정(2026-12-17 19:12:31): 실패 후보 1건(inc 20261217_185823_R5_ALL lag2s) → 0건. 코드 수정 전이라 test/t_orch_usercheck.js 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "false",
+    "proposal": {
+      "title": "U8 화면 표시 누락 판정을 '안 보인 활동이 생긴 뒤 지난 시간' 기준으로 바꿈(보고 순서 차이로 생긴 몇 초 지연 오판 제거)",
+      "level": "L3",
+      "levelWhy": "U8 감지기가 앞선 개선안 4건(20261120184003_SELF, 20261202091416_SELF, 20261202091417_SELF, 20261210165322_INC) 반영 뒤 다시 오판. ui.json miss 50건 중 49건이 원본 활동 뒤 2~27초 안에 기록됨. 공통 원인 = 보고 한 번의 시각 차이만 보고 활동이 안 보인 시간을 재지 않음",
+      "evidence": "orch-usercheck.js:3565 gapMs = top.ms - shown · :485 m.gapMs > gapMs 만 판정 · 사건 20261217_185823_R5_ALL at 18:58:23, 누락 기록 18:58:25(ms 1797501505397), 화면 최신 18:20:00(20261217_105706_R12_ALL) · ui.json last.inc 19:10:01 gapMs 0",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "전: noteUi 가 gapMs(원본 최신 − 화면 최신)만 기록, uiShown 은 gapMs > 10분이면 실패. 후: noteUi 가 src 중 ms > shown 인 행의 가장 이른 시각 firstUnshown 을 구해 miss 에 lagMs = Date.now() - firstUnshown 을 더함. uiShown 은 gapMs > gapMin 이고 lagMs > (u.params.lagSec || 60) * 1000 일 때만 실패. lagMs 없는 옛 기록은 m.ms - tsOf(m.srcAt) 로 대신함. detail 에 '안 보인 시간 N초' 를 더함",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js: 기존 U8 표본(늦게 보인 시간 2~5분) 실패 유지 + 새 표본 2건 추가(① shown = now-40분, 원본 최신 = now-5초, 보낸 목록에 있음 → 실패 없음 ② shown = now-40분, 원본 최신 = now-15분 → 실패). node tools/VibeManager/test/run_all.js 통과. 지금 잰 값: 실패 후보 1건 → 기대 0건",
+      "rollback": "orch-usercheck.js, t_orch_usercheck.js 를 반영 전 백업으로 되돌림. lagSec 를 0 으로 두면 종전 판정과 같음",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U8|inc",
+          "R12|S13|U8|prop"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-usercheck.js:noteUi",
+          "tools/VibeManager/orch-usercheck.js:uiShown"
+        ],
+        "events": []
+      },
+      "doneProbe": [
+        {
+          "file": "tools/VibeManager/orch-usercheck.js",
+          "has": "lagMs"
+        },
+        {
+          "file": "tools/VibeManager/test/t_orch_usercheck.js",
+          "has": "U8 ⑤"
+        }
+      ]
+    },
+    "followups": []
+  },
+  "proposal": "20261217191313_INC",
+  "autoRec": "2026-12-17T19:13:16+09:00",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217191313_INC",
+    "at": "2026-12-17T19:13:16+09:00"
+  },
+  "progressAt": "2026-12-17T19:13:16+09:00"
+}

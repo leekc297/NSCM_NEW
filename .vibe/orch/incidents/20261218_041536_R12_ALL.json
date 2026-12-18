@@ -1,0 +1,119 @@
+{
+  "id": "20261218_041536_R12_ALL",
+  "at": "2026-12-18T04:15:36+09:00",
+  "ms": 1797534936902,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 14분 B20261218_030231",
+  "screen": "",
+  "sig": "R12|S13|U43|B20261218_030231",
+  "count": 1,
+  "repeat": null,
+  "detail": "BATCH JOB B20261218_030231 단계 run, 끝 5/6, 마지막 끝 또는 시작 2026-12-18 03:59, 멈춤 1분 뺌, 기준 5분 · 다음 항목 20261217065010_SELF 상태 pending · 대기 사유 창 다시 로드 대기 · 남은 안 1건 중 사유 없는 안 0건 · 자가진단 2026-12-18 04:14 개선안 반영 게이트 · 기록 .vibe/orch/batches/B20261218_030231.md",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U43|B20261218_030231",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-18T04:15:40+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-18T04:19:56+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: orch-proptarget.js:74 titleDelete 가 제목의 '삭제' 글자와 대상 파일 이름(run-rule.js)으로 20261217065010_SELF 를 지우는 안으로 판정함(pt.isDelete = true, 지울 파일 목록 없음). 지우는 안 + 반영 코드 바뀜이라 orch-selfcheck.js:2310-2311, 2392 가 '창 다시 로드 대기'로 건너뛰어 BATCH JOB 5/6 에서 멈춤. 제목의 '삭제'는 '인덱스 삭제 금지' 문구임 · 감지기 판정 맞음(detectorVerdict real) · 개선안 등록 20261218041956_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-18T04-15-44_claude_orch.log",
+      "sec": 248,
+      "turns": 25,
+      "costUsd": 1.1768501999999998,
+      "files": []
+    },
+    {
+      "at": "2026-12-18T06:36:58+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "orch-proptarget.js:74 titleDelete 가 제목의 '삭제' 글자와 대상 파일 이름(run-rule.js)으로 20261217065010_SELF 를 지우는 안으로 판정함(pt.isDelete = true, 지울 파일 목록 없음). 지우는 안 + 반영 코드 바뀜이라 orch-selfcheck.js:2310-2311, 2392 가 '창 다시 로드 대기'로 건너뛰어 BATCH JOB 5/6 에서 멈춤. 제목의 '삭제'는 '인덱스 삭제 금지' 문구임",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "개선안 20261217065010_SELF 상태와 대상 조회, pt.isDelete 실행",
+        "result": "status pending, waitNote 창 다시 로드 대기, 대상 코드와 시험 7개, deletes 없음, isDelete true"
+      },
+      {
+        "grade": "A",
+        "what": "진행 중인 개선안 373건에 같은 오판 검사(제목 '삭제 금지/않/없음' + isDelete true + deletes 없음)",
+        "result": "20261217065009_SELF, 20261217065010_SELF 2건"
+      },
+      {
+        "grade": "A",
+        "what": "CHANGELOG.md 의 지우는 안 판정 오판 이력 대조",
+        "result": "11-21 20261121000933_SELF(CHANGELOG:22020), 11-30 20261130114449_SELF(orch-improve.js:1260) 와 같은 함수 영역"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-18 04:1x node -e pt.isDelete(20261217065010_SELF) = true(오판 재현). 코드 수정 없음이라 시험 미실행. staleApplyCode 는 창 밖 node 실행 결과 [](창을 연 시각 없음), 창 안 값은 미확인",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "proposal": {
+      "title": "지우는 안 판정이 제목의 '삭제 금지' 문구를 지우는 안으로 봐서 BATCH JOB 항목이 창 다시 로드 대기로 멈춤: 지울 파일 칸을 판정 기준으로 하고 부정 문구는 제목 판정에서 뺌",
+      "level": "L3",
+      "levelWhy": "제목 글자로 지우는 안을 판정해 생긴 오판이 고친 뒤 3번 남(11-21 20261121000933_SELF, 11-30 20261130114449_SELF, 12-18 20261217065010_SELF). 이번에 같은 원인으로 걸린 진행 중 안 2건(20261217065009_SELF, 20261217065010_SELF). 공통 원인 = fields() 가 0건짜리 지울 파일 칸을 버려 지울 파일 없음과 미기재를 구분 못 함",
+      "evidence": "orch-proptarget.js:74 titleDelete, :76 isDelete, :132 fields 가 0건 deletes 를 버림. orch-userrule.js:109-111 이 지시 반영 안을 만들 때 deletes 칸 없음. orch-selfcheck.js:2310-2311, 2392 지우는 안 + 반영 코드 바뀜 = 창 다시 로드 대기. 사건 20261218_041536_R12_ALL BATCH JOB B20261218_030231 5/6 정지",
+      "targets": [
+        "tools/VibeManager/orch-proptarget.js",
+        "tools/VibeManager/orch-userrule.js",
+        "tools/VibeManager/test/t_orch_proptarget.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "orch-proptarget.js: 전 = 지울 파일 0건이면 칸을 저장하지 않고, 판정할 때 제목 글자를 봄. 후 = ① fields() 는 입력에 deletes 배열이 있으면 0건이어도 저장(out.deletes = dl). ② isDelete 는 Array.isArray(pr.deletes) 면 deletes(pr).length > 0 만 보고 제목은 보지 않음. ③ 옛 안이 쓰는 제목 판정(titleDelete, genTitle)은 const NEG_DEL = /(?:삭제|지움|지우기|delete|remove)\\s*(?:금지|하지\\s*않|않|없음|안\\s*함)/gi; 로 부정 문구를 지운 제목으로 판정. ④ deletesAll 은 deletes 칸이 빈 배열이면 false. orch-userrule.js:111: 전 targets: [rel], before_after: ... 후 targets: [rel], deletes: [], before_after: ... (지시 반영 안은 지울 파일 없음). t_orch_proptarget.js: 20261217065010_SELF 제목 + run-rule.js 대상 = false, deletes: [] + 제목 'x.js 파일 삭제' = false, deletes 칸 없음 + 'x.js 파일 삭제' = true(종전 유지), fields({deletes: []}) 결과에 deletes 칸 있음",
+      "verify": "node tools/VibeManager/test/t_orch_proptarget.js, node tools/VibeManager/test/t_apply_stale_code.js, node tools/VibeManager/test/run_all.js. 지금 값(04:1x 실측) pt.isDelete(20261217065010_SELF) = true, pt.isDelete(20261217065009_SELF) = true. 이 변경만으로 기대값 둘 다 false, t_apply_stale_code.js 의 'x.js 파일 삭제' = true 유지",
+      "rollback": "tools/VibeManager/orch-proptarget.js, orch-userrule.js, test/t_orch_proptarget.js 를 .bak_<날짜>_self<시각> 로 되돌림",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [],
+        "funcs": [
+          "tools/VibeManager/orch-proptarget.js:isDelete",
+          "tools/VibeManager/orch-proptarget.js:fields",
+          "tools/VibeManager/orch-userrule.js:scan"
+        ],
+        "events": []
+      },
+      "doneProbe": [
+        {
+          "file": "tools/VibeManager/orch-proptarget.js",
+          "has": "const NEG_DEL = /(?:삭제|지움|지우기|delete|remove)\\s*(?:금지|하지\\s*않|않|없음|안\\s*함)/gi;"
+        },
+        {
+          "file": "tools/VibeManager/orch-userrule.js",
+          "has": "targets: [rel], deletes: [], before_after: String(it.fix || '').slice(0, 800),"
+        },
+        {
+          "file": "tools/VibeManager/test/t_orch_proptarget.js",
+          "has": "R602 제목 인덱스 삭제 금지 = 삭제 안 아님"
+        }
+      ]
+    },
+    "followups": []
+  },
+  "proposal": "20261218041956_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261218041956_INC",
+    "at": "2026-12-18T04:19:56+09:00"
+  },
+  "progressAt": "2026-12-18T04:19:56+09:00"
+}

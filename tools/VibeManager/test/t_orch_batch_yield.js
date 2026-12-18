@@ -3,6 +3,8 @@
 const fs = require('fs'); const os = require('os'); const path = require('path');
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, c ? '' : (x === undefined ? '' : JSON.stringify(x))); if (!c) ok = false; };
+// 개선안 20261216093158_SELF: 고정 300ms 대기 대신 조건이 맞을 때까지 20ms 간격 확인(최대 ms). 넘으면 뒤 단언이 종전처럼 실패함
+const waitFor = async (fn, ms = 20000) => { const t0 = Date.now(); while (!fn() && Date.now() - t0 < ms) await new Promise(r => setTimeout(r, 20)); };
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'byield-')); const vibeDir = path.join(root, '.vibe'); fs.mkdirSync(path.join(vibeDir, 'orch'), { recursive: true });
 const HJ = path.join(root, 'tools', 'Harness', 'harness.json'); fs.mkdirSync(path.dirname(HJ), { recursive: true }); fs.writeFileSync(HJ, JSON.stringify({ orch: { busyCheck: false, needUserAuto: false } })); // 2026-12-04 사람 확인 권장안 자동 진행(t_need_rec.js)은 끔. 이 시험은 대기열 양보만 봄
 const p = { root, vibeDir, extDir: path.join(root, 'ext'), claude: 'none', claudeModel: '' };
@@ -122,7 +124,7 @@ const setBatch = o => fs.writeFileSync(BF, JSON.stringify(Object.assign({ id: 'B
       chk('양보 기록: 첫 양보 waitWhy, waitAt 1건, 두 번째 양보 추가 0건', /BATCH JOB/.test(String(w1.waitWhy || '')) && !!w1.waitAt && w2.waitAt === w1.waitAt && (w2.actions || []).length === (w1.actions || []).length, { w1: [w1.waitWhy, w1.waitAt, (w1.actions || []).length], w2: [w2.waitAt, (w2.actions || []).length] });
       watch.update(i2.id, { status: 'closed' }, { by: 'VMO', what: '시험 정리' }); }
     fs.writeFileSync(HJ, JSON.stringify({ orch: { busyCheck: false, needUserAuto: false } })); agent.loadCfg();
-    fs.unlinkSync(BF); agent.kick(); await new Promise(r => setTimeout(r, 300));
+    fs.unlinkSync(BF); agent.kick(); await waitFor(() => agent.status().queued === 0 && !agent.status().busy);
     chk('BATCH JOB 없음 + kick = R12 대기열에서 꺼냄', agent.status().queued === 0, agent.status());
     agent.stop('시험'); }
   // 개선안 20261204030244_SELF: AI 를 쓰지 않는 사건 처리(R6~R9 코드 조치, agentRules 밖 담당 기록)는 BATCH JOB 반영이 자리를 잡은 동안에도 바로. agentRules 안(R5)은 종전처럼 대기열
@@ -147,7 +149,7 @@ const setBatch = o => fs.writeFileSync(BF, JSON.stringify(Object.assign({ id: 'B
     chk('agentRules 안 R5 = 대기열에 남음(조치 안 함)', watch.get(i5.id).status === 'open' && !(watch.get(i5.id).actions || []).length, watch.get(i5.id));
     watch.update(i5.id, { status: 'closed' }, { by: 'VMO', what: '시험 정리' }); // release 뒤 drain 이 열림 아님으로 넘김
     fs.writeFileSync(HJ, JSON.stringify({ orch: { busyCheck: false, needUserAuto: false } })); try { fs.unlinkSync(BF); } catch { } // BATCH JOB 을 먼저 끝내야 drain 이 R5 를 양보하지 않고 꺼냄
-    agent.release(tok); await new Promise(r => setTimeout(r, 300));
+    agent.release(tok); await waitFor(() => agent.status().queued === 0 && !agent.status().busy);
     chk('자리 놓은 뒤 대기열 0건', agent.status().queued === 0, agent.status()); }
   // tick 순서: BATCH JOB 에 지금 반영할 항목이 있으면 정기 점검(run '정기', 'VM 파일 변경')보다 자동 반영 먼저
   fs.writeFileSync(HJ, JSON.stringify({ orch: { busyCheck: false, enabled: true, selfEnabled: true, selfAutoApply: true, selfRepairEnabled: false, worklistEnabled: false, checkerScanEnabled: false, historyEnabled: false, batchMode: true } }));

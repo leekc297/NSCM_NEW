@@ -3,7 +3,7 @@
   "at": "2026-12-16T09:38:01+09:00",
   "ms": 1797381481181,
   "source": "incident",
-  "status": "pending",
+  "status": "superseded",
   "sig": "묶음 끝 되돌림 wavefinal.revert 에서 대상 밖 ai 편집도 되돌림",
   "title": "묶음 끝 되돌림(waveFinal.revert)에서 대상 밖 AI 편집도 되돌림",
   "evidence": "tools/VibeManager/orch-improve.js:1351 revert = restoreTargets 만 부름. 같은 파일 1512, 1521, 1569, 1596, 1599, 1601줄 = restoreTargets + revertOutside. 20261212130856_SELF 이력 09:28:08 'AI 편집 되돌림(대상 파일 1개)' 뒤 t_task_pick.js 에 R555 시험 줄이 남아 사건 20261216_093557_R12_ALL(S2 t_task_pick.js FAIL 2) 발생",
@@ -19,7 +19,13 @@
   "levelWhy": "같은 서명 과거 사건 0건. 묶음 끝 되돌림 1건(20261212130856_SELF 09:28:08)의 대상 밖 파일 누락. 다른 묶음 끝 되돌림에서도 대상 밖 파일이 남았는지는 미확인",
   "incident": "20261216_093557_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T12:02:55+09:00",
+      "by": "VMO",
+      "what": "같은 파일 안 20261217111245_SELF 의 반영 세션이 함께 확인: 20261217111245_SELF 반영으로 해결됨(반영 완료 확정 뒤 대체). 확인 node tools/VibeManager/test/t_orch_improve.js tools/VibeManager → 'PASS undoApply: 대상 + 대상 밖 AI 편집(t_task_pick.js R555 줄) 되돌림 · waveFinal.revert 가 undoApply 를 부르고 ro.undone 을 설치 폴더 복사에 더함', ALL PASS. run_all --only 86개 ALL OK(t_wave_early_close 포함) PASS 4428 FAIL 0 · 근거 orch-improve.js waveFinal.revert 가 restoreTargets 대신 undoApply(c, e.files, { rsOpt: e.rsOpt, snap: bf, log: af.log }) 를 부르고 ro.undone 을 syncInstalled 대상과 logWhat 에 더함"
+    }
+  ],
   "recurSig": {
     "rules": [
       "R12|S2|t_task_pick.js"
@@ -34,7 +40,6 @@
   },
   "kind": "fix",
   "changeKind": "defect",
-  "autoWaitMs": 1797382874150,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "supersededBy": "20261217111245_SELF"
 }

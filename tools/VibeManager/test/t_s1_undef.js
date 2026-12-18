@@ -39,6 +39,11 @@ sc.run(['S1'], '시험').then(r => {
   }).then(g => {
     chk("설정 꺼짐 + 반영 게이트 = 주석에 묻힌 const 의 'cwd' 가 S1 실패", g.bad.includes('S1') && g.detailKeys.includes('S1|undef|e.js|cwd'), JSON.stringify(g.detailKeys));
     chk('게이트 검사 목록 S1 문구에 정의 안 된 이름 검사', /정의 안 된 이름/.test(sc.gateSpec([])[0].what));
+    // 개선안 20261218001919_INC: 구문 오류 파일 1개 = S1|<파일> 키 1개(eslint '해석 실패' 항목 중복 없음), 구문 오류 없는 파일의 정의 안 된 이름은 종전대로
+    const vs = path.join(tmp, 'vms'); mk(path.join(vs, 'again.js'), 'function again( {' + NL); mk(path.join(vs, 'fine.js'), 'module.exports = () => zz;' + NL);
+    const r = require(path.join(dir, 'selfcheck-s1')).scan({ vmDir: vs, root: realRoot, undef: true });
+    const ka = r.items.filter(i => i.file === 'again.js').map(i => i.key);
+    chk("'function again( {' 파일 1개 = 키 S1|again.js 1개", ka.length === 1 && ka[0] === 'S1|again.js' && r.items.some(i => i.key === 'S1|undef|fine.js|zz'), JSON.stringify(r.items.map(i => i.key)));
   });
 }).then(() => {
   try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { }

@@ -1,0 +1,31 @@
+{
+  "id": "20261218090119_SELF",
+  "at": "2026-12-18T09:01:19+09:00",
+  "ms": 1797552079234,
+  "source": "self",
+  "status": "pending",
+  "sig": "scpn btnexcelimport 가 화면을 여는 메뉴 dll 사본에 있는지 확인",
+  "title": "SCP0050 btnExcelImport 가 화면을 여는 메뉴 DLL 사본에 있는지 확인",
+  "evidence": "screen_src_file('SCP0050') = GSCM.SCP.Forms.UIL/Master 사본이고 btnExcelImport 없음. 시나리오 원장은 GSCM.FP.Forms.UIL/CAPA 사본 기준(SCP0050_CAPA_PIC.cs:1147)",
+  "targets": [
+    "tools/AsisLive/asis_live_scen_run.py"
+  ],
+  "before_after": "메인 원문 사본과 시나리오 원장 사본이 다르면 --plan 에 사본 불일치 경고 출력 → 실행 전 확인",
+  "verify": "python tools/AsisLive/asis_live_scen_run.py SCP0050 --plan. 지금 경고 0건, 기대 사본 불일치 1건 출력. 반영 전 미측정",
+  "rollback": ".bak 으로 asis_live_scen_run.py 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216062701_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797553679475,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

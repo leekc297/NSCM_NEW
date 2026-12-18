@@ -1,0 +1,231 @@
+{
+  "id": "20261217191313_INC",
+  "at": "2026-12-17T19:13:13+09:00",
+  "ms": 1797502393575,
+  "source": "incident",
+  "status": "applied",
+  "sig": "un 화면 표시 누락 판정을 안 보인 활동이 생긴 뒤 지난 시간 기준으로 바꿈 보고 순서 차이로 생긴 몇 초 지연 오판 제거",
+  "title": "U8 화면 표시 누락 판정을 '안 보인 활동이 생긴 뒤 지난 시간' 기준으로 바꿈(보고 순서 차이로 생긴 몇 초 지연 오판 제거)",
+  "evidence": "orch-usercheck.js:3565 gapMs = top.ms - shown · :485 m.gapMs > gapMs 만 판정 · 사건 20261217_185823_R5_ALL at 18:58:23, 누락 기록 18:58:25(ms 1797501505397), 화면 최신 18:20:00(20261217_105706_R12_ALL) · ui.json last.inc 19:10:01 gapMs 0",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_agent_bind_pending.js",
+    "tools/VibeManager/test/t_applyfail_cause_gone.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_engine_hotreload.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_joblist_engine.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve_prior.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck_trial.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_task_pick.js",
+    "tools/VibeManager/test/t_trim_done_fix.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "전: noteUi 가 gapMs(원본 최신 − 화면 최신)만 기록, uiShown 은 gapMs > 10분이면 실패. 후: noteUi 가 src 중 ms > shown 인 행의 가장 이른 시각 firstUnshown 을 구해 miss 에 lagMs = Date.now() - firstUnshown 을 더함. uiShown 은 gapMs > gapMin 이고 lagMs > (u.params.lagSec || 60) * 1000 일 때만 실패. lagMs 없는 옛 기록은 m.ms - tsOf(m.srcAt) 로 대신함. detail 에 '안 보인 시간 N초' 를 더함",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js: 기존 U8 표본(늦게 보인 시간 2~5분) 실패 유지 + 새 표본 2건 추가(① shown = now-40분, 원본 최신 = now-5초, 보낸 목록에 있음 → 실패 없음 ② shown = now-40분, 원본 최신 = now-15분 → 실패). node tools/VibeManager/test/run_all.js 통과. 지금 잰 값: 실패 후보 1건 → 기대 0건",
+  "rollback": "orch-usercheck.js, t_orch_usercheck.js 를 반영 전 백업으로 되돌림. lagSec 를 0 으로 두면 종전 판정과 같음",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "U8 감지기가 앞선 개선안 4건(20261120184003_SELF, 20261202091416_SELF, 20261202091417_SELF, 20261210165322_INC) 반영 뒤 다시 오판. ui.json miss 50건 중 49건이 원본 활동 뒤 2~27초 안에 기록됨. 공통 원인 = 보고 한 번의 시각 차이만 보고 활동이 안 보인 시간을 재지 않음",
+  "incident": "20261217_190938_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-17T19:24:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T19:24:40+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 36개 더함: tools/VibeManager/test/t_agent_bind_pending.js, tools/VibeManager/test/t_applyfail_cause_gone.js, tools/VibeManager/test/t_batch_close_release.js, tools/VibeManager/test/t_end_after_running.js, tools/VibeManager/test/t_engine_hotreload.js, tools/VibeManager/test/t_fs_retry.js"
+    },
+    {
+      "at": "2026-12-17T19:24:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10817, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:23:28), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self1924"
+    },
+    {
+      "at": "2026-12-17T19:25:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T19:32:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10820, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-17T19:32:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-17 19:3x. 반영 전 → 반영 뒤: t_orch_usercheck.js ALL PASS → ALL PASS(U8 ⑤⑥⑦ 추가 PASS). 실제 ui.json U8 실패 후보 1건 → 0건. node tools/VibeManager/test/run_all.js tools/VibeManager --only <37개> → 'ALL OK  파일 37/37  PASS 2869  FAIL 0  재실행 0  삭제 0  동시 8  동시실패 단독통과 1  101.9s'(동시 실패 1건 = U3 ② slotIdle 표본, 혼자 다 · 변경 14개 파일 · 대상 목록 밖 변경 12개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_llm_usage.csv, Doc/verify/_vq/INDEX.csv, Doc/verify/_vq/runs.jsonl, tools/Harness/gate_baseline.tsv",
+      "log": ".vibe\\logs\\2026-12-17T19-25-06_claude_orch.log",
+      "sec": 245,
+      "costUsd": 1.1481696000000003,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_llm_usage.csv",
+        "Doc/verify/_vq/INDEX.csv",
+        "Doc/verify/_vq/runs.jsonl",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "Doc/PERF_점검/UI/SCP0031/UI_속도점검_SCP0031_20261217_1915_클라우드분석.md",
+        "Doc/PERF_점검/UI/SCP0031/UI_속도점검_SCP0031_20261217_1935.sql",
+        "Doc/_doc_style/UI_속도점검_SCP0031_20261217_1915_클라우드분석.md.style.csv",
+        "Doc/verify/SCP0031/VQ_REPLY_SCP0031_20261217_192910.xlsx",
+        "_artifacts/_apply_corporate/SCP0031_PERF_20261217/vq1935/r.sql",
+        "_artifacts/_apply_corporate/SCP0031_PERF_20261217/vq1935/run.out"
+      ]
+    }
+  ],
+  "doneProbe": [
+    {
+      "file": "tools/VibeManager/orch-usercheck.js",
+      "has": "lagMs"
+    },
+    {
+      "file": "tools/VibeManager/test/t_orch_usercheck.js",
+      "has": "U8 ⑤"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U8|inc",
+      "R12|S13|U8|prop"
+    ],
+    "funcs": [
+      {
+        "file": "orch-usercheck.js",
+        "fn": "noteUi"
+      },
+      {
+        "file": "orch-usercheck.js",
+        "fn": "uiShown"
+      }
+    ],
+    "events": []
+  },
+  "kind": "detector",
+  "changeKind": "defect",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797503077835,
+  "autoFp": "fbc98e177a",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_agent_bind_pending.js",
+    "tools/VibeManager/test/t_applyfail_cause_gone.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_engine_hotreload.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_joblist_engine.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve_prior.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck_trial.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_task_pick.js",
+    "tools/VibeManager/test/t_trim_done_fix.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "applyStartMs": 1797503106027,
+  "aiEndMs": 1797503350751,
+  "verifyJudge": {
+    "at": "2026-12-17T19:29:20+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10820, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261217_self1924",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797503527683,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager: 반영 전 ALL PASS → 반영 뒤 ALL PASS. 기존 U8 표본(늦게 보인 시간 2~5분) 실패 유지(U8 ①②③④ PASS), 새 표본 'U8 ⑤ 화면 최신 40분 전, 원본 최신 5초 전(보낸 목록에 있음) = 안 보인 시간 5초, 실패 없음' PASS, 'U8 ⑦ lagMs 없는 옛 기록 = 실패 없음, lagSec 0 = 실패' PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "'U8 ⑥ 화면 최신 40분 전, 원본 최신 15분 전 = 실패, 안 보인 시간 900초 표시' PASS. 실제 ui.json 기준 실패 후보 반영 전 1건(20261217_185823_R5_ALL, 안 보인 시간 2397ms) → 반영 뒤 0건. run_all --only 37개: ALL OK 파일 37/37 PASS 2869 FAIL 0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-17 19:3x. 반영 전 → 반영 뒤: t_orch_usercheck.js ALL PASS → ALL PASS(U8 ⑤⑥⑦ 추가 PASS). 실제 ui.json U8 실패 후보 1건 → 0건. node tools/VibeManager/test/run_all.js tools/VibeManager --only <37개> → 'ALL OK  파일 37/37  PASS 2869  FAIL 0  재실행 0  삭제 0  동시 8  동시실패 단독통과 1  101.9s'(동시 실패 1건 = U3 ② slotIdle 표본, 혼자 다시 돌려 통과, U8 과 관계없음). node --check 두 파일 통과. python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet → 'orch-usercheck.js | 문장 664 | 위반 0'(반영 전 0)",
+    "obsolete": null,
+    "note": "noteUi 가 원본 행 중 화면 최신보다 늦은 행의 가장 이른 시각(5분 넘는 미래 행 제외)으로 lagMs 를 계산해 miss 에 기록함. uiShown 은 lagMs > lagSec(기본 60초, 0 = 종전 판정)일 때만 실패로 세고, lagMs 없는 옛 기록은 m.ms - Date.parse(m.srcAt) 로 대신함. detail 에 '안 보인 시간 N초' 추가. 같은 파일의 대기 안 9건(U32, U43, U49, 학습 양보 등)은 원인이 달라 이번 변경으로 해결되지 않아 also_resolved 에 적지 않음. 전체 run_all 은 게이트가 돌림",
+    "followups": []
+  },
+  "snap": "prop_20261217191313_INC"
+}

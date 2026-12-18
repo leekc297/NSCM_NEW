@@ -1,0 +1,170 @@
+{
+  "id": "20261218064028_SELF",
+  "at": "2026-12-18T06:40:28+09:00",
+  "ms": 1797543628201,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/docs/ui_design.py|doc화면설계서에쓰는ui설계서가designdocwordsjson용어변환과",
+  "title": "사용자 지시 R624 같은 문제: tools/Docs/ui_design.py:1306 Doc/화면설계서 에 쓰는 UI설계서가 design_doc_words.json 용어 변환과 design_words.check 를 거치지 않음. doc_basis_",
+  "evidence": "규칙 R624 \"화면설계서 문장은 design_doc_words.json 용어(SP 배선→SP 호출 관계, 게이트→실행 조건, 잠근다→비활성화 등)로 쓰고 근거(파일:줄), 사용위치 열과 '(SP 배선 없음)', '(미배선)' 문구를 넣지 않음\" (원래 지시 2026-12-16 17:43 \"SSP, SCP 화면 설계서 관련 아래와 같이 수정 반영하도록 해주세요. (SP 배선 없음) , (미배선) --> 문구 제거 6.EVENT : 근거(파일.줄) --> 제거 7.VALIDATION : 사용위치 --> 제거 8.API·SP : 근거(파일:줄) --> 제거 SP 배선 --> \") · tools/Docs/ui_design.py:1306 f = os.path.join(folder, f'{prefix}_v{v}.0.xlsx'); wb.save(f)",
+  "targets": [
+    "tools/Docs/ui_design.py"
+  ],
+  "before_after": "part == 'design' 이면 저장 전 design_words.apply(wb), 저장 뒤 design_words.check(f) 를 부름. 남은 표현이 있으면 _검사실패 로 옮기고 종료코드 5를 냄(1312~1318행 흐름에 붙임)",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Docs/ui_design.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T08:40:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:42:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:38:47), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0841"
+    },
+    {
+      "at": "2026-12-18T08:43:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 08:47:06",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T08:47:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18 08:47:08",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261218084707_SELF, 20261218084708_SELF"
+    },
+    {
+      "at": "2026-12-18T08:47:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-18 반영 전 → 반영 뒤. python tools/Docs/ui_design.py selftest: 출력 63줄 'ALL PASS' → 66줄 'ALL PASS'(늘어난 3줄 = '[경고] 용어 검사: 개정이력 A4 0행 | 개정이력 = 최초 작성 1행'). python -m py_compile tools/Docs/ui_design.py → compile_ok. python tools/Docs/doc_style.py tools/Docs/ui_design.py → '위반 2 | 번역투 1 추상어 1', 둘 다 기존 줄 · 변경 16개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orchestra.js.style.csv, _artifacts/_gate_reports/COMBO_CALLSITE_PARITY_X_20261218_0843.md, _artifacts/_gate_reports/X_20261218_0843.md",
+      "log": ".vibe\\logs\\2026-12-18T08-43-10_20261218064028SELF_claude_orch.log",
+      "sec": 93,
+      "costUsd": 0.7563819999999999,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "_artifacts/_diagnostics/ui_gate_runner.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/ui_design.py",
+        "tools/TobeFacts/verify/crosscheck.py",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_job_runner.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_sugg_reply.js",
+        "_artifacts/_gate_reports/COMBO_CALLSITE_PARITY_X_20261218_0843.md",
+        "_artifacts/_gate_reports/X_20261218_0843.md",
+        "tools/Docs/popup_book.py",
+        "tools/Harness/verify/test_ui_gate_page_arg.py"
+      ]
+    },
+    {
+      "at": "2026-12-18T09:07:47+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "deletes": [],
+  "plain": {
+    "what": "화면설계서 문장은 design_doc_words.json 용어(SP 배선→SP 호출 관계, 게이트→실행 조건, 잠근다→비활성화 등)로 쓰고 근거(파일:줄), 사용위치 열과 '(SP 배선 없음)', '(미배선)' 문구를 넣지 않음 규칙을 tools/Docs/ui_design.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R624|tools/Docs/ui_design.py",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797550824607,
+  "autoFp": "ded1f47446",
+  "applyStartMs": 1797550990492,
+  "aiEndMs": 1797551083210,
+  "verifyJudge": {
+    "at": "2026-12-18T08:47:06+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0841",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797551226132,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/Docs/ui_design.py"
+    ],
+    "verify_result": "2026-12-18 반영 전 → 반영 뒤. python tools/Docs/ui_design.py selftest: 출력 63줄 'ALL PASS' → 66줄 'ALL PASS'(늘어난 3줄 = '[경고] 용어 검사: 개정이력 A4 0행 | 개정이력 = 최초 작성 1행'). python -m py_compile tools/Docs/ui_design.py → compile_ok. python tools/Docs/doc_style.py tools/Docs/ui_design.py → '위반 2 | 번역투 1 추상어 1', 둘 다 기존 줄이고 이번 추가 줄 아님. git diff --stat → 1 file, 12 insertions. node tools/VibeManager/test/run_all.js 는 묶음 지시에 따라 실행 안 함(VMO 게이트가 묶음 끝에 1회).",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "v1 run_all.js 는 VMO 게이트 판정 항목이고 묶음 지시로 전체 시험 실행 금지. 대신 ui_design.py selftest ALL PASS(63→66줄), py_compile 통과. 웹뷰 파일 아님"
+      }
+    ],
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [
+      {
+        "title": "design_words.check 개정이력 행 검사가 ui_design.py 설계서 서식에서 0행으로 읽힘",
+        "evidence": "tools/Docs/design_words.py:92~95 개정이력을 min_row=4, r[0] 기준으로 셈. ui_design.py selftest 설계서 v1~v3 에서 '[경고] 용어 검사: 개정이력 A4 0행' 3번 나옴. ui_design.py rev_sheet 행 배치와 다름",
+        "targets": [
+          "tools/Docs/design_words.py",
+          "tools/Docs/ui_design.py"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "개정이력 검사가 ui_design.py rev_sheet 의 시작 행, 버전 열 위치를 읽게 맞추고, R615 대기 안(20261218064022_SELF) 반영 뒤 ui_design.py 의 개정이력 경고 걸러 내기를 지우고 실패로 셈",
+        "verify": "python tools/Docs/ui_design.py selftest. 지금 '[경고] 용어 검사: 개정이력 A4 0행' 3줄, 기대 0줄",
+        "rollback": "두 파일 .bak 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "ui_design.py 설계서 용어 검사 실패(종료코드 5) 시험 추가",
+        "evidence": "tools/Docs/test_ui_design.py 에 설계서 본문에 '(미배선)' 또는 'SP 배선' 이 남을 때 cmd_build(sid,'design')==5 를 보는 시험 없음",
+        "targets": [
+          "tools/Docs/test_ui_design.py"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "design_words.apply 를 그대로 두는 경우와, 바꾸지 못하는 표현(지운 열 머리글)이 남는 경우 각 1건 시험 추가",
+        "verify": "python tools/Docs/ui_design.py selftest. 지금 ALL PASS, 기대 ALL PASS + 시험 2건 늘어남",
+        "rollback": "test_ui_design.py .bak 복원",
+        "impact": "fix"
+      }
+    ],
+    "note": "범위 = before_after 의 apply(저장 전), check(저장 뒤), 실패 시 _검사실패 이동과 종료코드 5. 개정이력 시트 결과는 R615 대기 안 범위라 실패로 세지 않고 [경고]로만 냄. 대기 안 20261218064022_SELF 는 이번 반영으로 해결되지 않음(ui_design.py:1305 개정이력 이어 붙이기 그대로)."
+  },
+  "snap": "prop_20261218064028_SELF",
+  "earlyClosed": "2026-12-18T08:47:06+09:00"
+}

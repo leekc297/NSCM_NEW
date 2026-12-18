@@ -1,0 +1,190 @@
+{
+  "id": "20261216_234912_R12_ALL",
+  "at": "2026-12-16T23:49:12+09:00",
+  "ms": 1797432552288,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S7 VMO 자기 상태: 확장 멈춤 합계 13.3%",
+  "screen": "",
+  "sig": "R12|S7|hostBlock",
+  "count": 8,
+  "repeat": null,
+  "detail": "최근 60분 중 멈춤 합계 480초(13.3%), 57건, 최대 41000ms. 작업 이름별 화면 전송 개선안 40건, 화면 전송 상황판 25건, 화면 전송 BATCH JOB 25건, 화면 전송 역할 23건, VMO 감시 tick 8건, 엔진 대기 자가진단 S2 5건. 이름 없음 8건. 최근 프로파일 exthost-80185b.cpuprofile",
+  "evidence": {
+    "check": "S7",
+    "key": "S7|hostBlock",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-16T23:49:35+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-16T23:55:58+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 개선안 목록 전송(workbench.js:4724 postProposals)이 1회에 개선안 파일 2,990개를 두 번 읽음(orch-improve.js:37 list, orch-improve.js:1772 meta 안의 list). 보낼 459건마다 autoEligible(orch-selfcheck.js:1805)이 cfg()(orch-selfcheck.js:153)를 여러 번 부르고, 부를 때마다 vibe/project.json과 harness.json을 다시 읽음(각 2,305번). 확장 밖 실측 1회 1.75초이고 60분 합 · 문장 검사 보고 파일 1개: Doc/_doc_style/orchestra.js.style.csv · 같이 도는 반영이 바꾼 파일 5개: tools/VibeManager/orch-state.js, tools/VibeManager/orchestra.js, tools/VibeManager/test/t_orch_bjrun.js, tools/VibeManager/test/t_vma_win_label.js, tools/VibeManager/workbench.js · 개선안 등록 20261216235558_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-16T23-50-04_inc20261216234912R12ALL_claude_orch.log",
+      "sec": 346,
+      "turns": 46,
+      "costUsd": 1.5981636,
+      "files": []
+    },
+    {
+      "at": "2026-12-17T06:47:07+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S7 항목에서 사라졌지만 개선안 20261216235558_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-17T17:53:46+09:00",
+      "by": "VMO",
+      "what": "S7 항목 다시 나옴. 개선안 20261216235558_INC 처리 전이라 새 사건 없이 횟수만 올림",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-17T19:09:40+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S7 항목에서 사라졌지만 개선안 20261216235558_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-17T19:40:22+09:00",
+      "by": "VMO",
+      "what": "S7 항목 다시 나옴. 개선안 20261216235558_INC 처리 전이라 새 사건 없이 횟수만 올림",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-17T21:37:12+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S7 항목에서 사라졌지만 개선안 20261216235558_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-17T22:39:13+09:00",
+      "by": "VMO",
+      "what": "S7 항목 다시 나옴. 개선안 20261216235558_INC 처리 전이라 새 사건 없이 횟수만 올림",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-17T23:07:20+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S7 항목에서 사라졌지만 개선안 20261216235558_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-17T23:11:58+09:00",
+      "by": "VMO",
+      "what": "S7 항목 다시 나옴. 개선안 20261216235558_INC 처리 전이라 새 사건 없이 횟수만 올림",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-18T02:06:08+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S7 항목에서 사라졌지만 개선안 20261216235558_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-18T05:30:54+09:00",
+      "by": "VMO",
+      "what": "S7 항목 다시 나옴. 개선안 20261216235558_INC 처리 전이라 새 사건 없이 횟수만 올림",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-18T05:40:55+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S7 항목에서 사라졌지만 개선안 20261216235558_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-18T06:57:17+09:00",
+      "by": "VMO",
+      "what": "S7 항목 다시 나옴. 개선안 20261216235558_INC 처리 전이라 새 사건 없이 횟수만 올림",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-18T07:34:13+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S7 항목에서 사라졌지만 개선안 20261216235558_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-18T07:48:17+09:00",
+      "by": "VMO",
+      "what": "S7 항목 다시 나옴. 개선안 20261216235558_INC 처리 전이라 새 사건 없이 횟수만 올림",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "개선안 목록 전송(workbench.js:4724 postProposals)이 1회에 개선안 파일 2,990개를 두 번 읽음(orch-improve.js:37 list, orch-improve.js:1772 meta 안의 list). 보낼 459건마다 autoEligible(orch-selfcheck.js:1805)이 cfg()(orch-selfcheck.js:153)를 여러 번 부르고, 부를 때마다 vibe/project.json과 harness.json을 다시 읽음(각 2,305번). 확장 밖 실측 1회 1.75초이고 60분 합계 95,051ms로 이름 있는 멈춤 중 가장 큼. 이름 없는 멈춤 124,264ms(8건)는 원인 미확인이며 20261211172335_INC 범위임",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "host_block.jsonl 22:48~23:48 59행을 작업 이름별로 합산",
+        "result": "합계 494,472ms, 개선안 목록 전송 95,051, 엔진 대기 S2 19,124, BATCH JOB 카드 13,150, 이름 없음 124,264(8건)"
+      },
+      {
+        "grade": "A",
+        "what": "postProposals 단계를 확장 밖에서 같은 순서로 실행하고 fs.readFileSync 호출 수를 셈(t_pp2.js)",
+        "result": "목록 읽기 614ms, 자동 반영 판정 668ms, meta 467ms. proposals/*.json 5,980번, vibe/project.json 2,305번, harness.json 2,305번 읽음"
+      },
+      {
+        "grade": "A",
+        "what": "exthost-80185b.cpuprofile self time 상위 함수 집계",
+        "result": "477ms 중 vibe-ctx.js:40 readJson 230ms, readFileUtf8 53ms, orch-proptarget.js fwd·norm 81ms"
+      }
+    ],
+    "changed_files": [],
+    "verify": "수정이 없어서 하지 않음. 반영 전 기준값: node C:/Users/LG/AppData/Local/Temp/t_pp2.js (2026-12-16 23:5x) 출력 = listAll+pick 614ms, autoEligible 668ms, meta 467ms, 읽기 proposals 5,980, project.json 2,305, harness.json 2,305",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "개선안 목록 전송 1회에 개선안 파일 2,990개를 두 번 읽고 설정 파일을 2,305번 다시 읽어 확장이 1~3.6초씩 멈춤",
+      "evidence": "workbench.js:4724 postProposals, orch-improve.js:37 list와 1772 meta(list 재호출), orch-selfcheck.js:153 cfg(매번 readHarnessOf), orch-selfcheck.js:1805~1811 autoEligible(cfg 3~4번과 denyKeys 호출). 실측 t_pp2.js: 1회 1.75초, 읽기 proposals 5,980, project.json 2,305, harness.json 2,305. host_block.jsonl 60분 합계 '화면 전송 개선안' 95,051ms. 프로파일 exthost-80185b readJson(vibe-ctx.js:40) 230/477ms",
+      "targets": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/workbench.js",
+        "tools/VibeManager/test/t_post_proposals_reads.js"
+      ],
+      "newFiles": [
+        "tools/VibeManager/test/t_post_proposals_reads.js"
+      ],
+      "deletes": [],
+      "before_after": "(1) orch-improve.js list(): 파일마다 mtimeMs와 size를 기억해 바뀐 파일만 다시 읽음. 목록이 그대로면 기억한 객체의 사본을 돌려줌. (2) meta(rows) 인자를 받아 postProposals가 이미 읽은 목록을 넘김. 인자가 없으면 종전대로 list() 호출. (3) orch-selfcheck.js cfg(): vibe/project.json과 harness.json의 mtimeMs, size가 같으면 직전 결과를 씀. 반환값은 종전처럼 Object.assign 사본. 전: 전송 1회에 파일 읽기 10,590번, 1.75초. 후: 파일이 바뀌지 않았으면 개선안 파일 읽기 0번, 설정 파일 읽기 2번 이하",
+      "verify": "node C:/Users/LG/AppData/Local/Temp/t_pp2.js 를 두 번 연속 실행. 현재 값: proposals 5,980, project.json 2,305, harness.json 2,305, 합계 1.75초. 기대: 두 번째 호출에서 proposals 0, 설정 파일 2 이하, 합계 300ms 이하. 새 시험 t_post_proposals_reads.js 는 개선안 1건 수정 뒤 list() 결과에 새 값이 나오는지, harness.json 수정 뒤 cfg()가 새 값을 돌려주는지 확인함. node tools/VibeManager/test/run_all.js 와 t_webview_syntax.js 를 통과해야 함. 반영 뒤 60분 host_block.jsonl '화면 전송 개선안' 합계는 지금 95,051ms보다 줄어야 함(반영 전 미측정)",
+      "rollback": "대상 3개 파일을 .bak 사본으로 되돌리고 새 시험 파일을 지움",
+      "level": "L2",
+      "levelWhy": "같은 서명 R12|S7|hostBlock 과거 사건 0건. postProposals의 1회 소요 결함 1건임. 2026-12-14 호출 빈도 수정(workbench.js:4725 주석)과 원인이 다름(호출 1회 안의 반복 읽기)",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12|S7|hostBlock"
+        ],
+        "funcs": [
+          "tools/VibeManager/workbench.js:postProposals",
+          "tools/VibeManager/orch-improve.js:list",
+          "tools/VibeManager/orch-selfcheck.js:cfg"
+        ],
+        "events": []
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261216235558_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261216235558_INC",
+    "at": "2026-12-16T23:55:58+09:00"
+  },
+  "progressAt": "2026-12-16T23:55:58+09:00",
+  "gone": false,
+  "lastAt": "2026-12-17T22:48:17.223Z",
+  "lastMs": 1797547697223
+}

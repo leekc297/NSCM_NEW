@@ -26,7 +26,9 @@ chk('3 지시문 = 바뀐 파일부터 확인, resolved_by 안내 유지', lines
 // 결과 JSON 이 없는 안 = 대상 파일로 적음
 mk('20261209060000_SELF', t0 + 15100000, { status: 'applied', appliedMs: t0 + 16300000 });
 chk('4 결과 기록 없는 안 = 바뀐 파일 미확인과 대상', prior(me).some(s => s.includes('20261209060000_SELF: 바뀐 파일 미확인, 대상 ')));
-chk('5 다른 파일 안, 이 안보다 먼저 반영된 안은 없음', lines(mk('X1', t0, { targets: ['tools/Docs/a.py'] })).length === 0 && lines(mk('X2', t0 + 17000000, {})).length === 0);
+// 개선안 20261217012016_INC: 앞선 반영이 없어도 같은 파일 대기 안 줄은 붙음. 앞선 반영 줄만 0
+{ const x2 = lines(mk('X2', t0 + 17000000, {}));
+  chk('5 다른 파일 안, 이 안보다 먼저 반영된 안은 없음(앞선 반영 줄 0, 같은 파일 대기 안 줄은 있음)', lines(mk('X1', t0, { targets: ['tools/Docs/a.py'] })).length === 0 && x2.filter(s => /^- 앞선 반영 /.test(s)).length === 0 && x2.some(s => s.startsWith('- 대기 안 20261209013439_SELF')), x2.join(' / ').slice(0, 300)); }
 // 개선안 20261213193322_SELF: 8건 상한은 표시에만 씀. 안 10건의 id, 대상, ms, appliedMs 는 실제 기록 값(시각은 간격을 유지하고 오늘로 옮김)
 { const V = n => `tools/VibeManager/${n}.js`; const UCK = V('orch-usercheck'), FIX = '20261210173840_INC'; const sh = Date.now() - 3600000 - 1797154034704;
   const R9 = [[FIX, 1797061785862, [V('orch-vision'), V('orch-afterwork'), UCK]], ['20261209191635_SELF', 1797064750250, [UCK]], ['20261210174431_INC', 1797067926789, [V('orch-improve'), UCK]], ['20261210165322_INC', 1797070014090, [V('orch-viewlist'), V('orchestra'), UCK]], ['20261210202522_INC', 1797072727057, [UCK, V('orch-improve')]],

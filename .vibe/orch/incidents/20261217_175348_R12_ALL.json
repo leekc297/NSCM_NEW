@@ -1,0 +1,122 @@
+{
+  "id": "20261217_175348_R12_ALL",
+  "at": "2026-12-17T17:53:48+09:00",
+  "ms": 1797497628071,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U93 AI 답변 1건이 영문 2026-12-17 16:37",
+  "screen": "",
+  "sig": "R12|S13|U93|_공통|20261217_163727_claude",
+  "count": 1,
+  "repeat": null,
+  "detail": "_공통\\20261217_163727_claude console.jsonl, 답변 11건 중 1건, 마지막 'The rerun script already exists. Let me check its contents a' 한글 0자, 영문 59자. 기준 한글 30% 미만",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U93|_공통|20261217_163727_claude",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T17:58:54+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T18:01:32+09:00",
+      "by": "VMO",
+      "what": "창 다시 로드 뒤 에이전트 대기열 되살림(조치 중이던 사건 다시 진단)"
+    },
+    {
+      "at": "2026-12-17T18:01:32+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T18:04:26+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 16:37 VMA 실행(_공통/20261217_163727_claude) console.jsonl:16 답변 'The rerun script already exists. Let me check its contents and README run order.' 1건이 영문임. 실행 로그 2026-12-17T16-37-27_claude_wb3.log:1 에 --append-system-prompt 한국어 지시(workbench.js:530 KO_SYS_PROMPT)가 들어 있었고, workbench.js:1749 정정 장치가 5ms 뒤  · 감지기 판정 맞음(detectorVerdict real) · 개선안 등록 20261217180426_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T18-01-45_claude_orch.log",
+      "sec": 147,
+      "turns": 26,
+      "costUsd": 1.1660796,
+      "files": []
+    },
+    {
+      "at": "2026-12-17T19:09:41+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "16:37 VMA 실행(_공통/20261217_163727_claude) console.jsonl:16 답변 'The rerun script already exists. Let me check its contents and README run order.' 1건이 영문임. 실행 로그 2026-12-17T16-37-27_claude_wb3.log:1 에 --append-system-prompt 한국어 지시(workbench.js:530 KO_SYS_PROMPT)가 들어 있었고, workbench.js:1749 정정 장치가 5ms 뒤 KO_FIX_MSG 를 1번 넣었으며(console.jsonl:17-18) 뒤 답변 10건은 한글임. 01:36 반영안 20261217012823_INC 가 남는다고 인정한 '실행당 정정 전 1건'을 감지기(orch-usercheck.js:2245-2258 answerLangKo)가 실행마다 실패로 올려 사건이 됨.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "console.jsonl, meta.json, 실행 로그 1행, user_checks.json U93, orch-usercheck.js answerLangKo, alRecs, workbench.js KO_SYS_PROMPT, KO_FIX_MSG, CHANGELOG.md:744-749 읽음",
+        "result": "시스템 지시 있음, 정정 1번 들어감, 뒤 답변 10건 한글 확인"
+      },
+      {
+        "grade": "A",
+        "what": "반영 뒤 효과 측정 스크립트 %TEMP%/u93_after_20261217.js 작성, 실행(18:03:14). 01:36:02 이후 바뀐 실행 기록 집계 + answerLangKo 실행",
+        "result": "실행 29건 중 영문 있는 실행 4건(12:52, 16:00, 16:37, 16:59), 실행마다 영문 1건, 정정 1번. 반영 전 34건 중 8건, 영문 14건(CHANGELOG.md:747)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-17 18:03:14 node %TEMP%/u93_after_20261217.js → runs 29, runsWithFix 4, detectorNow 3(16:24, 16:37, 17:00 실행마다 '답변 n건 중 1건'). 저장소 파일 변경 없음",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "proposal": {
+      "title": "U93 answerLangKo: 정정 장치가 1번에 고친 실행은 24시간 비율로 판정하고, 정정 뒤 영문, 정정 없는 영문, 실행당 2건 이상만 실행별 실패로 올림",
+      "evidence": "console.jsonl:16-18(16:37 영문 1건 → 정정 1번 → 뒤 10건 한글). 실행 로그 1행 --append-system-prompt 있음. 18:03:14 측정: 01:36 반영 뒤 실행 29건 중 4건, 실행마다 1건, 정정 1번. 반영 전 34건 중 8건(23.5%), 영문 14건(CHANGELOG.md:747). 반영안 기대값 '실행당 영문 답변 최대 1건(정정 전 1건)'(CHANGELOG.md:748). 감지기 orch-usercheck.js:2255 는 1건만 있어도 실패",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "전: 영문 답변 1건만 있어도 실행마다 S13 U93 실패, 사건 1건, Claude 진단 1번(12-17 01:36 이후 4건). 후: alRecs 가 '한국어 정정 지시 1번 넣음' meta 줄 시각을 { t, fix:true } 로 함께 남김. 실행별 실패 = 정정 시각 뒤 영문 답변 있음, 정정 meta 없이 영문 답변 있음, 영문 답변 2건 이상. 정정된 첫 1건뿐인 실행은 24시간 안 실행 수 대비 비율이 params.maxFixedRunPct(기본 20, 반영 전 23.5%와 반영 뒤 13.8% 사이) 초과일 때 key S13|U93|rate|<날짜> 1건으로 실패",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 표본 4개 추가: 영문 1건 + 정정 meta + 뒤 한글 = 0, 정정 meta 뒤 영문 1건 = 1, 정정 meta 없는 영문 1건 = 1, 정정된 실행 비율 기준 초과 = rate 1건. 기존 U93 표본(2054-2066줄)은 정정 meta 없음이라 결과 같아야 함. 지금 값(18:03:14 반영 전): detectorNow 3. 이 변경만으로 기대값: 같은 기록에서 실행별 실패 0, 비율 4/29 = 13.8% 로 rate 실패 0",
+      "rollback": "tools/VibeManager/orch-usercheck.js, test/t_orch_usercheck.js 반영 전 사본으로 되돌림(VMO 개선안 탭 되돌리기)",
+      "level": "L3",
+      "levelWhy": "같은 사용자 지적 감지기 U93 이 해결(12-17 01:36 반영안 20261217012823_INC) 뒤 실행 4건에서 다시 걸림. 4건 모두 반영안이 인정한 정정 전 1건이고 정정 뒤 영문 0건이라, 공통 원인은 감지기 판정 기준이 반영안 기대값과 다른 것",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U93"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-usercheck.js:answerLangKo",
+          "tools/VibeManager/orch-usercheck.js:alRecs"
+        ],
+        "events": []
+      },
+      "doneProbe": [
+        {
+          "file": "tools/VibeManager/orch-usercheck.js",
+          "has": "maxFixedRunPct"
+        },
+        {
+          "file": "tools/VibeManager/test/t_orch_usercheck.js",
+          "has": "U93 통과 표본: 정정 1번 뒤 한글 = 0"
+        }
+      ]
+    },
+    "followups": []
+  },
+  "proposal": "20261217180426_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217180426_INC",
+    "at": "2026-12-17T18:04:26+09:00"
+  },
+  "progressAt": "2026-12-17T18:04:26+09:00"
+}

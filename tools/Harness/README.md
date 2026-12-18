@@ -147,7 +147,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 ### 도구 등록부
 
 <!-- TOOL-REGISTRY:BEGIN -->
-> 자동 생성 — `python scripts/rules/inventory_check.py --write-registry` (2026-12-16 13:55 · 도구 315개 · 손 실행 49개). 직접 고치지 말고 다시 생성한다.
+> 자동 생성 — `python scripts/rules/inventory_check.py --write-registry` (2026-12-18 08:46 · 도구 319개 · 손 실행 49개). 직접 고치지 말고 다시 생성한다.
 > 진입 열: `체인 <단계>` = `run_verify.py`(CheckList) 가 그 단계에서 실행 · `VM <작업 id>` = `tools/VibeManager/steps.json` 작업 · `다른 도구가 사용` = import·호출만 · `손 실행` = 어떤 진입점에도 연결 없음(명령줄에서 직접).
 
 
@@ -230,17 +230,20 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 
 | 도구 | 진입 | 머리말 첫 줄 |
 |---|---|---|
+| `design_words.py` | 다른 도구가 사용: make_docs.py, ui_design.py | design_words: 화면설계서 용어 정리와 검사(2026-12-16 사용자 지시, SCP, SSP 화면설계서 용어). |
 | `doc_archive.py` | 다른 도구가 사용: judge.py, make_docs.py, make_test_report.py 외 3 | 버전 문서 공용 — 다음 버전 번호 · 이전 버전 old/ 이동 (2026-10-28 사용자 요청) |
-| `doc_basis_check.py` | 손 실행(진입점 연결 없음) | doc_basis_check: 사용자 매뉴얼 캡처와 화면설계서의 기준 검사(2026-12-16 사용자 지적) |
+| `doc_basis_check.py` | 다른 도구가 사용: make_docs.py, ui_design.py | doc_basis_check: 사용자 매뉴얼 캡처와 화면설계서의 기준 검사(2026-12-16 사용자 지적) |
 | `doc_inputs.py` | 손 실행(진입점 연결 없음) | doc_inputs: 화면설계서, 운영자 매뉴얼, 사용자 매뉴얼을 만들 원천이 화면마다 있는지 대조한다(2026-12-15 사용자 요청: SCP, SSP 문서 생성 자료 취합). |
-| `doc_style.py` | 다른 도구가 사용: llm_desc.py, make_docs.py, make_test_report.py 외 13 | 문서 문장 규칙 검사 — 사용자 상시 지시 2026-11-13 |
-| `make_docs.py` | VM S3.xlsx | make_docs — 화면 ID 하나로 사람이 보는 Excel 문서 4종을 팀 양식(hook #105 · TestCases4)으로 생성한다. |
+| `doc_style.py` | 다른 도구가 사용: llm_desc.py, make_docs.py, make_test_report.py 외 13 | 문서 문장 규칙 검사: 사용자 상시 지시 2026-11-13 |
+| `make_docs.py` | VM S3.xlsx | make_docs: 화면 ID 하나로 사람이 보는 Excel 문서 4종을 팀 양식(hook #105, TestCases4)으로 생성한다. |
 | `make_testcases.py` | 다른 도구가 사용: doc_archive.py, make_docs.py | make_testcases — 단위테스트(TestCases4) 를 '실제 사용자 흐름' 으로 재구성해 생성한다 (2026-10-27 사용자 지시). |
 | `md2xlsx.py` | 다른 도구가 사용: agent.ps1 | md2xlsx — 화면 문서(MD) + Fact Pack CSV + GAP CSV 를 사용자가 보는 Excel 1권으로 묶는다. |
 | `ops_draw.py` | 다른 도구가 사용: ops_manual.py, vm_intro.py | 운영자 매뉴얼 그림, 표 그리기(2026-11-24 사용자 지적 반영). ops_manual.py 가 부름. |
 | `ops_manual.py` | VM OM.prep·OM.check·OM.build | 운영자 매뉴얼 생성기(VMW 업무 '🛠 운영자 매뉴얼'). 2026-11-24 사용자 지시. |
 | `ops_struct.py` | 다른 도구가 사용: ops_manual.py, ops_tobe.py, test_ops_struct.py | 운영자 매뉴얼 구성 규칙(2026-11-24 사용자 확정). ops_manual.py 가 부름. |
 | `ops_tobe.py` | 다른 도구가 사용: ops_manual.py, ops_struct.py, test_ops_struct.py 외 1 | 운영자 매뉴얼 TO-BE 사실 수집(2026-11-24 사용자 지시). ops_manual.py prep 이 부름. |
+| `popup_book.py` | 다른 도구가 사용: make_docs.py, popup_doc.py | popup_book: SCP, SSP 팝업 화면설계서 생성(2026-12-17 사용자 지시 '화면설계서에 각 화면에서 사용하는 팝업을 추가하는 것은 반대합니다. 팝업에 대해서 모아서 SSP, SCP 팝업 화면 설계서로 생성'). |
+| `popup_doc.py` | 다른 도구가 사용: popup_book.py | popup_doc: SCP, SSP 화면이 쓰는 팝업 목록과 팝업 소스 정보를 모음(2026-12-17 사용자 지시 '팝업 캡처, 설명 추가. 화면별이 아닌 팝업 단위'). |
 | `screen_status.py` | 다른 도구가 사용: make_verify_docs.py, workbench.js | 화면 건수 현황판 생성 (샘플 2026-11-18). |
 | `test_ops_struct.py` | 손 실행(진입점 연결 없음) | ops_struct.py, ops_tobe.py 규칙 시험(2026-11-24 운영자 매뉴얼 확정 구성, 배치 = TO-BE). 실제 DB, PPT 생성 없음. 출력 줄 = PASS/FAIL, 끝 = ALL PASS/SOME FAIL |
 | `test_ui_design.py` | 다른 도구가 사용: ui_design.py | ui_design 자기 시험: 임시 폴더에 작은 화면 자료를 만들어 검사, Excel 생성, 결과 확인. DB 와 공용 폴더를 쓰지 않음 |
@@ -455,7 +458,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `row_probe.py` | 다른 도구가 사용: checklist_run.py, session_work_scan.py | 미검증 행 확인 재측정(2026-11-25 사용자: 검사기 보완이 고친 행을 바로 확인 · 🧪 미검증 해소가 묶음마다 부름) |
 | `row_run.py` | VM S8.rowRegress | 행 단위 측정기(2026-11-25 사용자 승인 플랜 '행 단위 해소' P1). CheckList 측정 1회 뒤 미검증 행을 그 행만 다시 재서 닫는다 |
 | `run_docs_batch.py` | 손 실행(진입점 연결 없음) | 3개 문서가 지목한 메뉴 전체에 정합검증 실행(2026-10-31) — 문서 행 많은 메뉴부터 · 동시 상한 3(BE 풀 · 메모리 기록) |
-| `run_verify.py` | 체인 진입점 / VM S8.verify·S8.verifyStatic | 화면 정합검증 한 번에 실행 — VIMAESTRO '🔎 화면 정합검증' 이 부르는 진입점 |
+| `run_verify.py` | 체인 진입점 / VM S8.verify·S8.verifyStatic | 화면 정합검증 한 번에 실행 — VibeManager '🔎 화면 정합검증' 이 부르는 진입점 |
 | `safe_io.py` | 다른 도구가 사용: diff_ingest.py, e2e_suite_ingest.py, eg_ingest.py | 공용 결과 파일 안전 읽기·쓰기(2026-11-13 엔진 점검 · T284) |
 | `save_audit.py` | 체인 post(run_verify) | F8 감사 필드 · F7 저장 연계 테이블 정적 판정 — CRUD 실제 저장(E2E) 이 남긴 행의 정리 백업으로 판정 (2026-10-27) |
 | `save_diff.py` | 손 실행(진입점 연결 없음) | save_diff.py — EN-02 ③ 저장 SP 실행 대조 (2026-11-11 · 플랜 '추측 대신 실행' M1 · 사용자 승인 2026-11-11 "AS-IS DEV 저장 SP 트랜잭션+ROLLBACK 대조 허용") |
@@ -492,6 +495,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `syn_check.py` | 체인 static(run_verify) | 화면이 BE 계정(SCMP_APP)으로 접근하는 DB 객체의 시노님·권한 정적 검사 (읽기 전용 — 고치지 않는다) |
 | `syn_fix.py` | 체인 static(run_verify) | 앱 계정(SCMP_APP) 시노님 누락 자동 보완 + 이력 (2026-10-29 사용자 지시: "시노님이 없어서 실행이 안되는 경우에는 시노님 추가하고, 시노님 없어서 오류발생한 이력 남겨주세요") |
 | `test_decide_reapply.py` | 손 실행(진입점 연결 없음) | decide_apply.reapply 시험(2026-12-03 VMO 20261202043219_VISION) |
+| `test_ui_gate_page_arg.py` | 손 실행(진입점 연결 없음) | ui_gate_runner.py --page 인자 확인 시험(2026-12-18 VMO 20261217011027_VISION). |
 | `test_unverified_gate.py` | 손 실행(진입점 연결 없음) | 2026-11-25 미검증 해소 게이트 시험(checklist_run.py settle_state, gate) · 사용: py tools/Harness/verify/test_unverified_gate.py |
 | `timing_report.py` | 손 실행(진입점 연결 없음) | CheckList 소요 시간 집계 (2026-11-06 속도 개선 ① 계측) — 측정값만 읽어 요약한다(추정 없음). |
 | `titleset_check.py` | 체인 post(run_verify) | 사용자 칸·Measure 설정(SCM_MST_TITLESET_USER) 정합(2026-11-02 엔진 갭 EG025·EG399) |

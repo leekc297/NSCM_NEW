@@ -430,7 +430,8 @@ W('tools/VibeManager/user_checks.json', { items: [1, 2, 3].map(k => ({ id: `U${3
     fs.writeFileSync(actF, JSON.stringify({ ms: T('2026-11-25T20:55:34+09:00'), pid: 1 }) + '\n');
     let pl = L.purposeLedger(); let c = pl.checklistTime;
     chk('목적 원장: 창 로드 기록이 reload 출처보다 앞 = 효력 전(effMs null) · 남은 항목 D2, D3(done 제외)', c && c.effMs === null && c.effAt === '' && c.remainingN === 2 && c.remaining.join() === 'D2,D3', JSON.stringify(c));
-    fs.appendFileSync(actF, JSON.stringify({ ms: T('2026-11-26T16:29:09+09:00'), pid: 2 }) + '\n' + JSON.stringify({ kind: 'reload-mark', ms: T('2026-11-26T11:00:00+09:00') }) + '\n');
+    const actD = path.join(od, 'activations_20261126.jsonl'); // 개선안 20261213140145_SELF: 뒤 창 로드는 날짜 파일에만 있음
+    fs.writeFileSync(actD, JSON.stringify({ ms: T('2026-11-26T16:29:09+09:00'), pid: 2 }) + '\n' + JSON.stringify({ kind: 'reload-mark', ms: T('2026-11-26T11:00:00+09:00') }) + '\n');
     c = L.purposeLedger().checklistTime;
     chk('목적 원장: reload 출처 뒤 첫 창 로드(16:29:09) = 효력 시각 · kind 있는 줄 제외', c.effMs === T('2026-11-26T16:29:09+09:00') && /^2026-11-26T16:29:09/.test(c.effAt) && c.sources[1].effMs === c.effMs && c.sources[0].effMs === T('2026-11-25T19:00:27+09:00'), JSON.stringify(c.sources));
     W('tools/Harness/plan_state.json', { plan: '시간 단축', purpose: 'checklistTime', items: [{ name: 'D2a', status: 'todo' }, { name: 'D2b', status: 'done' }] });
@@ -440,7 +441,7 @@ W('tools/VibeManager/user_checks.json', { items: [1, 2, 3].map(k => ({ id: `U${3
     chk('목적 원장: 다른 목적 키 계획은 세지 않음', L.purposeLedger().checklistTime.remainingN === 2);
     W('tools/Harness/harness.json', { orch: { ladderMaxPerDay: 10, purposeLedger: false } }); chk('목적 원장: orch.purposeLedger false = 빈 원장', Object.keys(L.purposeLedger()).length === 0);
     W('tools/Harness/harness.json', { orch: { ladderMaxPerDay: 10 } }); fs.rmSync(path.join(od, 'purpose_ledger.json')); chk('목적 원장 파일 없음 = 빈 원장', Object.keys(L.purposeLedger()).length === 0);
-    if (act0 == null) fs.rmSync(actF, { force: true }); else fs.writeFileSync(actF, act0); fs.rmSync(path.join(root, 'tools', 'Harness', 'plan_state.json'), { force: true }); }
+    if (act0 == null) fs.rmSync(actF, { force: true }); else fs.writeFileSync(actF, act0); fs.rmSync(actD, { force: true }); fs.rmSync(path.join(root, 'tools', 'Harness', 'plan_state.json'), { force: true }); }
   try { sc.dispose(); } catch { } try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

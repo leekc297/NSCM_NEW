@@ -1,0 +1,38 @@
+{
+  "id": "20261218105932_SELF",
+  "at": "2026-12-18T10:59:32+09:00",
+  "ms": 1797559172417,
+  "source": "self",
+  "status": "approved",
+  "sig": "게이트 n 기준선 자산 파일 n개 해시 반영 상대 기대값 rn",
+  "title": "게이트 6 기준선에 12-14~12-16 에 수정된 자산 파일 9개의 해시 반영(검증 기대값을 반영 직전 측정값 기준 상대값으로 바꿈)",
+  "evidence": "20261216084420_SELF 반영(2026-12-18 09:45~09:51) 결과: 9개 파일 출처 확인됨. CSV 4개(confirmed_requirements.csv, design_decisions.csv, diff_rule_map.csv, tobe_rule_registry.csv)는 .bak_20261216_style 해시 = 종전 기준선 값이고, 그 백업에 ssp0020_style_fix_20261216.py COMMON 치환표를 다시 적용한 해시 = 디스크 값(4건 일치). tobe_catalog.csv 는 .vibe/logs/2026-12-15T21-53-00_claude_wb5.log:177 run.ps1 실행 때 생성됨. improve_discover_ignore.csv → 20261216043608_SELF, vmo_work_areas.csv → 20261216075715_SELF, attach-context.sh → 20261214153222_SELF, check-vm-doc-style.py → 20261210200115_SELF. 반영 뒤 hash_diff_by_p3 13 → 4, hash_diff_p1_known 1 → 0. 불합격 원인은 고정 기대값 0(repair_20261216084420_SELF.json:24) (반영 실패한 20261216084420_SELF 를 고친 안 · 원인 검증 기대값을 고정 숫자 0 으로 적은 것이 원인임. repair_20261216084420_SELF.json:24 verify_items v1 기록 = 반영 전 09:4x hash_diff_by_p3 13(rt_dry_pre_20261218.txt:3), 반영 뒤 2026-12-18 09:50:42 hash_diff_by_p3 4, hash_diff_p1_known 1 → 0(rt_dry_post_20261218.txt:3). 남은 4건은 안 작성(12-16 08:44) 뒤 수정된 대상 밖 파일임(screen-analysis-workbook-standard.md 12-17 10:17, 03-analysis-docs.md 12-17 10:51, vmo_generators.csv 12-18 03:53, toolhealth_t6_ok.csv 12-18 08:31). 9개 파일의 출처 확인은 끝났음(repair 파일 33행 note). history 09:51:20 에 고정 기대값 불일치로 불합격 처리되고 편집이 되돌려짐)",
+  "targets": [
+    "Doc/vm_multi_project/p0/baseline.json"
+  ],
+  "before_after": "baseline.json assets items 중 9개 파일의 sha256 을 지금 디스크 값으로 바꿈: tools/Harness/rules/confirmed_requirements.csv, design_decisions.csv, diff_rule_map.csv, tobe_rule_registry.csv, improve_discover_ignore.csv, tobe_catalog.csv, vmo_work_areas.csv, .claude/hooks/attach-context.sh, .claude/hooks/check-vm-doc-style.py. assets.updates 에 1건(id 20261216084420_SELF, 파일별 before/after/last_applied)을 더함. 서식이 섞인 JSON 이라 json.dump 로 다시 쓰지 않고 해당 줄만 Edit 로 고침. 반영 직전에 9개 파일 중 디스크 해시가 위 출처 기록 뒤 다시 바뀐 파일이 있으면 그 파일은 바꾸지 않고 followups 에 적음",
+  "verify": "python -u %TEMP%/rt_build_20261203123304/rt_build.py C:/Projects/NSCM --dry 의 gate6 verdict. 반영 전 미측정(이번 진단에서 실행 권한에 막힘. 참고 값 2026-12-18 09:4x 13). 반영 직전 hash_diff_by_p3 N → 반영 뒤 N-K, K = 반영 직전 기준선과 해시가 다른 9개 대상 파일 수. hash_diff_p1_known 은 반영 직전 값 - 1(tobe_catalog.csv 가 반영 직전에도 차이일 때). name_diff, resolver_vs_disk_mismatch, roundtrip_diff 는 반영 직전 값과 같음. python -c \"import json;json.load(open('Doc/vm_multi_project/p0/baseline.json',encoding='utf-8'))\" 오류 없음",
+  "rollback": "baseline.json 을 반영 전 백업(VMO 백업 태그)으로 복원",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T11:20:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    }
+  ],
+  "deletes": [],
+  "doneProbe": [
+    {
+      "file": "Doc/vm_multi_project/p0/baseline.json",
+      "has": "\"id\": \"20261216084420_SELF\""
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213214002_SELF",
+  "kind":

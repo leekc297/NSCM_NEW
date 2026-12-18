@@ -2,7 +2,8 @@ import { useCallback } from 'react';
 
 import { useMessageStore } from '@shared/stores';
 
-import { BUCKET_TYPE, MSG, QTY_MAX, QTY_MAX_LABEL, QTY_MIN } from '../production-plan-line.constants';
+import type { BUCKET_TYPE } from '../production-plan-line.constants';
+import { MSG, QTY_MAX, QTY_MAX_LABEL, QTY_MIN } from '../production-plan-line.constants';
 import type { SearchCondition } from '../production-plan-line.types';
 import { toNum } from '../utils/productionPlanLineDerive';
 import { editablePivotKindForBucket, pivotKind } from '../utils/productionPlanLineEditLock';
@@ -12,7 +13,8 @@ interface Result {
   ok: boolean;
 }
 
-const s = (v: unknown): string => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '');
+const s = (v: unknown): string =>
+  typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '';
 
 // SCP0013 조회/저장 전 검증 (design 03 §3 파생 white-list / design 00 §4-D 31건 중 셀검증).
 export const useProductionPlanLineValidation = () => {

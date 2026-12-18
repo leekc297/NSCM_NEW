@@ -1,0 +1,140 @@
+{
+  "id": "20261217230656_SELF",
+  "at": "2026-12-17T23:06:56+09:00",
+  "ms": 1797516416063,
+  "source": "self",
+  "status": "applied",
+  "sig": "log retention.js be 로그 폴더 nscm be/logs 고정",
+  "title": "log-retention.js BE 로그 폴더 nscm-be/logs 고정",
+  "evidence": "log-retention.js:42 path.join(root,'nscm-be','logs'), 46 `nscm-be/logs/${n}`",
+  "targets": [
+    "tools/VibeManager/log-retention.js",
+    "tools/VibeManager/test/t_log_retention.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_runs_log.js"
+  ],
+  "before_after": "전: nscm-be/logs. 후: orch-dict pack.beLogDir(root). 항목 3 뒤 진행",
+  "verify": "node tools/VibeManager/test/t_log_retention.js PASS 수 유지(반영 전 미측정), 시험 프로젝트 beLogDir 로 대상 경로가 바뀌는 시험 1건 추가",
+  "rollback": ".bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T01:11:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T01:11:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 348/348개 파일 통과(PASS 10857, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 01:11:07), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0111"
+    },
+    {
+      "at": "2026-12-18T01:12:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T01:13:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(6.2초), 문장 규칙 위반 0 · 6.5초(검사별 ms 구문 335, 시험 6205, 문장 규칙 150, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 log-retention.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-18T01:13:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-18 01:13:26. node --check log-retention.js, t_log_retention.js = SYNTAX_OK. node tools/VibeManager/test/run_all.js tools/VibeManager --only t_log_retention,t_orch_hotreload,t_runs_log: 반영 전 'ALL OK 파일 3/3 PASS 78 FAIL 0' → 반영 뒤 'ALL OK 파일 3/3 PASS 79 FAIL 0'(t_log_retention PASS 18 → 19, t_o · 변경 11개 파일",
+      "log": ".vibe\\logs\\2026-12-18T01-12-26_20261217230656SELF_claude_orch.log",
+      "sec": 74,
+      "costUsd": 0.7529842000000001,
+      "files": [
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/log-retention.js",
+        "tools/VibeManager/orch-agent.js",
+        "tools/VibeManager/orch-checkerscan.js",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-sessionwork.js",
+        "tools/VibeManager/prompt-panel.js",
+        "tools/VibeManager/server-service.js",
+        "tools/VibeManager/test/t_log_retention.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-18T01:22:59+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 116개 파일 통과, 시험 349/349개 파일 통과(PASS 10871, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-18T06:24:27+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-18T06:23:35+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261217_161711",
+  "kind": "fix",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_log_retention.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_runs_log.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797523884729,
+  "autoFp": "3fdc25dffe",
+  "applyStartMs": 1797523946682,
+  "aiEndMs": 1797524021150,
+  "verifyJudge": {
+    "at": "2026-12-18T01:13:50+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(6.2초), 문장 규칙 위반 0 · 6.5초(검사별 ms 구문 335, 시험 6205, 문장 규칙 150, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0111",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "log-retention.js"
+  ],
+  "appliedMs": 1797524036903,
+  "synced": [
+    "log-retention.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_log_retention.js tools/VibeManager: 반영 전 PASS 18 → 반영 뒤 PASS 19, ALL PASS. 새 시험 'PASS 시험 프로젝트 beLogDir = app-be/logs 만 대상, nscm-be/logs 는 대상 아님'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/log-retention.js",
+      "tools/VibeManager/test/t_log_retention.js"
+    ],
+    "verify_result": "2026-12-18 01:13:26. node --check log-retention.js, t_log_retention.js = SYNTAX_OK. node tools/VibeManager/test/run_all.js tools/VibeManager --only t_log_retention,t_orch_hotreload,t_runs_log: 반영 전 'ALL OK 파일 3/3 PASS 78 FAIL 0' → 반영 뒤 'ALL OK 파일 3/3 PASS 79 FAIL 0'(t_log_retention PASS 18 → 19, t_orch_hotreload PASS 49, t_runs_log PASS 11). python tools/Docs/doc_style.py tools/VibeManager/log-retention.js --quiet: 'log-retention.js | 문장 8 | 위반 0'(반영 전 0 → 0)",
+    "obsolete": null,
+    "note": "log-retention.js:31 beLogRel(root) = orch-dict pack.beLogDir(root), 실패 시 nscm-be/logs. candidates 43~48줄 BE 폴더와 file 표시 이름이 이 값을 따름. 절대 경로면 root 기준 상대 표시. t_orch_hotreload.js, t_runs_log.js 는 고칠 필요가 없어 그대로 둠. 고치기 전 코드로 새 시험이 실패하는지는 미확인. 대기 안 20261213133424_SELF(원장 날짜 파일 읽기)는 이 안과 내용이 달라 해결되지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261217230656_SELF",
+  "earlyClosed": "2026-12-18T01:13:56+09:00",
+  "effectiveMs": 1797542615215,
+  "effectiveAt": "2026-12-18T06:23:35+09:00"
+}

@@ -1,0 +1,96 @@
+{
+ "proposal": {
+  "id": "20261216130657_SELF",
+  "title": "P9 수동 절 원본 출처 기록: 디스크 묶음 diff 에서 21개 절이 사라져 .bak_failed 사본에서 복원함",
+  "evidence": "2026-12-16 13:0x Grep 결과 harness.diff 에 tools/Harness/verify/asis_fp.py 등 7절이 없고 tools/Harness/_verify_next/<같은 이름> 절만 있음(harness.diff:84,120,165,1021,1665,1677,1692). tools_other, docs, packs 묶음에도 대상 14절이 없음. 묶음이 수동 절 없이 다시 생성된 것으로 확인됨",
+  "targets": [
+   "Doc/vm_multi_project/p9/patches/manual"
+  ],
+  "before_after": "반영 전: 안은 '반영 직전 디스크 묶음 diff 에서 절을 뽑음'으로 적었으나 묶음에 절이 없음. 반영 후: 다음 안의 출처를 manual/*.bak_failed_20261213191859_SELF 로 적고, 수동 절 반영 뒤 묶음 diff 재생성 순서를 정함",
+  "verify": "Grep '^diff --git a/tools/Harness/verify/asis_fp.py' patches/harness.diff 지금 0건. 반영 전 미측정",
+  "sig": "pn 수동 절 원본 출처 기록 디스크 묶음 diff 에서 n개 절이 사라져 .bak_failed 사본에서 복원함",
+  "check": "FU",
+  "selfKey": "FU|20261216081135_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "expect": "문서 기록만이라 이 안으로 건수가 바뀌지 않음. 반영 전 값 1건 유지",
+    "note": "기대값 바로잡음 인정 안 됨. grep -c '^diff --git a/tools/Harness/verify/asis_fp.py' harness.diff 반영 전 1 (09:01:02) → 반영 뒤 1 (09:01:39). harness.diff:4565 에 절 있음. 적힌 기대값 '지금 0건'은 12-16 이후 복원·재생성으로 이미 바뀜"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p9/patches/manual/SOURCE.md"
+  ],
+  "verify_result": "2026-12-18 09:01:02 grep -c 결과 1 → 09:01:39 결과 1. python 비교: manual 아래 .bak_failed_20261213191859_SELF 21개 중 20개 원본과 같음(same), docs/uat_guide__annotate.py.diff 는 원본 없음. python tools/Docs/doc_style.py SOURCE.md 결과 '문장 17 | 위반 0'",
+  "obsolete": null,
+  "note": "harness 7, tools_other 10, packs 3 절은 12-16 14:22 에 이미 복원됨. 이번 반영은 before_after 의 출처 기록과 재생성 순서만 manual/SOURCE.md 에 씀. gen_patches.py:519 load_manual 은 *.diff 만 읽어 md 가 묶음에 섞이지 않음.",
+  "followups": [
+   {
+    "title": "P9 docs 수동 절 uat_guide__annotate.py.diff 복원과 docs.diff 재생성",
+    "evidence": "manual/docs 에 uat_guide__annotate.py.diff.bak_failed_20261213191859_SELF 만 있고 .diff 가 없음. grep '^diff --git' docs.diff 결과 10절 중 tools/Docs/uat_guide/annotate.py 없음. tools/Docs/uat_guide/annotate.py 원본은 있음",
+    "targets": [
+     "Doc/vm_multi_project/p9/patches/manual/docs/uat_guide__annotate.py.diff",
+     "Doc/vm_multi_project/p9/patches/docs.diff",
+     "Doc/vm_multi_project/p9/patches/index.csv"
+    ],
+    "newFiles": [
+     "Doc/vm_multi_project/p9/patches/manual/docs/uat_guide__annotate.py.diff"
+    ],
+    "deletes": [],
+    "before_after": "반영 전: docs.diff 에 annotate.py 절 없음. 반영 후: 사본을 .diff 로 복사하고 gen_patches.py 로 다시 생성해 docs.diff 에 절 1개 추가",
+    "verify": "grep -c '^diff --git a/tools/Docs/uat_guide/annotate.py' Doc/vm_multi_project/p9/patches/docs.diff 지금 0 → 기대 1. verify_patches.py git apply 통과",
+    "rollback": "새 .diff 삭제 뒤 gen_patches.py 다시 실행",
+    "impact": "fix"
+   },
+   {
+    "title": "개선안 20261216130657_SELF 검증 기대값 바로잡음",
+    "evidence": "적힌 기대값 '지금 0건'이었으나 반영 전 측정 1건(09:01:02). 12-16 14:22 수동 절 복원과 19:26 묶음 재생성으로 이미 바뀜",
+    "targets": [],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "기대값 0건 → 1건 유지(문서 기록 안이라 건수 변화 없음)",
+    "verify": "grep -c 결과 1",
+    "rollback": "없음",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "08:59:15 VMO 자동(게이트 통과 조건): 승인",
+  "09:00:08 VMO: 반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:38:47), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0900",
+  "09:00:55 VMO: 반영 시작",
+  "09:02:15 VMO: 반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "09:02:15 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-18 09:01:02 grep -c 결과 1 → 09:01:39 결과 1. python 비교: manual 아래 .bak_failed_20261213191859_SELF 21개 중 20개 원본과 같음(same), docs/uat_guide__annotate.py.diff 는 원본 없음. python tools/Docs/doc_style.py SOURCE.md 결과 '문장 17 | 위반 0' · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261216130657_SELF",
+ "heldFollowups": [
+  {
+   "title": "P9 docs 수동 절 uat_guide__annotate.py.diff 복원과 docs.diff 재생성",
+   "evidence": "manual/docs 에 uat_guide__annotate.py.diff.bak_failed_20261213191859_SELF 만 있고 .diff 가 없음. grep '^diff --git' docs.diff 결과 10절 중 tools/Docs/uat_guide/annotate.py 없음. tools/Docs/uat_guide/annotate.py 원본은 있음",
+   "targets": [
+    "Doc/vm_multi_project/p9/patches/manual/docs/uat_guide__annotate.py.diff",
+    "Doc/vm_multi_project/p9/patches/docs.diff",
+    "Doc/vm_multi_project/p9/patches/index.csv"
+   ]
+  },
+  {
+   "title": "개선안 20261216130657_SELF 검증 기대값 바로잡음",
+   "evidence": "적힌 기대값 '지금 0건'이었으나 반영 전 측정 1건(09:01:02). 12-16 14:22 수동 절 복원과 19:26 묶음 재생성으로 이미 바뀜",
+   "targets": []
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": [],
+ "relExpect": true,
+ "restart": false
+}

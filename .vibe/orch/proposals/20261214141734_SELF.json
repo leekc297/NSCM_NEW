@@ -3,7 +3,7 @@
   "at": "2026-12-14T14:17:34+09:00",
   "ms": 1797225454193,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "orch state.js 체인 기록이 창 종류 win 와 창 이름 title 을 남기지 않아 vma 창 체인이 vmo 카드와 표에 vmu n 으로 표시됨",
   "title": "orch-state.js 체인 기록이 창 종류(win)와 창 이름(title)을 남기지 않아 VMA 창 체인이 VMO 카드와 표에 VMU#n 으로 표시됨",
   "evidence": "workbench.js:1935 evCh 는 win 'vma' 를 넣음. orch-state.js:42 chains.set 과 245 snapshot chains 에는 win, title 이 없음. orchestra.js:660, 1359 는 c.win 을 읽으므로 빈 값이면 VMU#n 이 됨. 당일 events.jsonl 에 win 'vma' 체인 사건은 0건이라 실제 발생은 미확인. 개선안 20261204092417_SELF 의 before_after 에 chains win 저장이 있으나 현재 소스에 없음",
@@ -174,7 +174,49 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T23:49:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T23:50:10+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10282, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:48:09), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self2350"
+    },
+    {
+      "at": "2026-12-16T23:50:43+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T00:01:23+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10285, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 3개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-state.js, orchestra.js, workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T00:01:23+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 23:5x. 반영 전 → 반영 뒤: 체인 상황 title 없음 → 'VMA - 체인 제목'. win 은 반영 전부터 'vma'. node test/t_vma_win_label.js = ALL PASS(14건). node --check orch-state.js, workbench.js, orchestra.js, test/t_vma_win_label.js, test/t_orch_bjrun.js = CHECK_OK. node test/t_webview_syntax.js tools/VibeManager = ALL PAS · 변경 6개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orchestra.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-16T23-50-43_20261214141734SELF_claude_orch.log",
+      "sec": 458,
+      "costUsd": 1.1993498000000002,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_bjrun.js",
+        "tools/VibeManager/test/t_vma_win_label.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204092414_SELF",
@@ -335,5 +377,68 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": "앞 차례 대기: 20261214132701_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797432573679,
+  "autoFp": "ea12a9f432",
+  "applyStartMs": 1797432643943,
+  "aiEndMs": 1797433102070,
+  "verifyJudge": {
+    "at": "2026-12-16T23:58:27+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10285, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261216_self2350",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-state.js",
+    "orchestra.js",
+    "workbench.js"
+  ],
+  "appliedMs": 1797433279432,
+  "synced": [
+    "orch-state.js",
+    "orchestra.js",
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_vma_win_label.js . → '⑦ 상황 chains[].win, title = 넣은 값 {\"win\":\"vma\",\"title\":\"VMA - 체인 제목\"}', '⑦ vma.title = 같은 창 체인 제목만 갱신 {\"k4\":\"VMA - 바뀐 제목\",\"k5\":\"\"}', 'ALL PASS'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전: 시험 ⑥ k1.win 'vma'(앞선 반영 20261214132701_SELF 로 win 은 있었음), title 은 orch-state.js:42 chains.set 과 285 snapshot 에 없음(소스 확인). 반영 뒤: win 'vma', title 'VMA - 체인 제목'(넣은 값)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-state.js",
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_vma_win_label.js",
+      "tools/VibeManager/test/t_orch_bjrun.js"
+    ],
+    "verify_result": "2026-12-16 23:5x. 반영 전 → 반영 뒤: 체인 상황 title 없음 → 'VMA - 체인 제목'. win 은 반영 전부터 'vma'. node test/t_vma_win_label.js = ALL PASS(14건). node --check orch-state.js, workbench.js, orchestra.js, test/t_vma_win_label.js, test/t_orch_bjrun.js = CHECK_OK. node test/t_webview_syntax.js tools/VibeManager = ALL PASS. 문장 규칙 doc_style.py --quiet: orch-state.js 위반 0, workbench.js 위반 2, orchestra.js 위반 0(반영 전 0, 2, 0 과 같음). run_all.js 1차 = 'FAIL t_orch_bjrun.js FAIL R586 체인 카드 이름 뒤 칩, 경과' (이번 변경으로 카드 머리글 원문이 바뀌어 정규식이 어긋남) → 시험 정규식을 새 원문에 맞춤 → 23:58:02 run_all.js 2차 = 'ALL OK 파일 343/343 PASS 10285 FAIL 0 155.1s'",
+    "obsolete": null,
+    "note": "win 저장, 전달은 앞선 반영 20261214132701_SELF 로 이미 들어 있었음(orch-state.js:42, 285, 시험 ⑥ PASS). 이번에는 title 만 더함. orch-state.js: chain.start 에 title, snapshot chains 에 title, vma.title 처리 대상에 chains 추가. workbench.js:1962 evCh 에 title: this.free ? freeLabel(this) : ''. orchestra.js:670 체인 표 화면 칸 = win 'vma' 면 scr(c)(VMA - 제목), orchestra.js:1409 체인 카드 머리글 = 화면 ID 없고 win 'vma' 면 title||'VMA'. t_vma_win_label.js 에 ⑦ 3건 추가, ① 문자열을 새 evCh 원문에 맞춤. t_orch_bjrun.js R586 정규식을 새 카드 머리글 원문에 맞춤(검사 내용은 이름 뒤 칩, 경과 그대로). 대기 안 9건의 verify 는 마감 시각(00:19:33) 때문에 실행하지 않았고 also_resolved 는 비움.",
+    "followups": []
+  },
+  "snap": "prop_20261214141734_SELF",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

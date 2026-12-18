@@ -3,7 +3,7 @@
   "at": "2026-12-13T21:30:47+09:00",
   "ms": 1797165047087,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "un 카드 완료 수 shownn endedn 셈 기준 shownended linkincidents acting selfkey rn",
   "title": "U37 완료 수 비교를 카드와 같은 셈(shownN)으로 맞추고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침",
   "evidence": "level L2. 카드는 orch-batch.js:461 에서 대체된 안을 마지막 안(propState.lastOf)으로 바꿔 끝을 세고, endedN 은 :551 에서 ended(x.get(id)) 로 세어 셈 기준이 다름. orch-usercheck.js:1332 U37 은 카드 done 을 endedN 과 비교함. 처음 본 차이는 카드 44, endedN 41(2026-12-04 19:17). 앞 반영(20261204191841_INC, 2026-12-13 21:20~21:28)의 편집은 관련 시험 28개 PASS 1397, FAIL 0 이었고, 되돌린 사유는 반영 전부터 있던 t_orch_agent.js FAIL 3 임. 앞 반영 때 저장소 코드로 센 실제 자료는 두 셈 282/481 로 같아 지금 자료에는 차이가 없고, 대체된 안의 마지막 안이 보류일 때 차이가 나는 것은 시험 표본으로 확인함. t_orch_agent.js 실패 원인은 orch-improve.js:190~193 linkIncidents 의 acting 조건이고 이번 진단 때 소스에 그대로 있음. 앞 반영의 편집 글은 .vibe/logs/2026-12-13T21-20-34_20261204191841INC_claude_orch.log 128, 130, 132, 134, 136, 138, 148줄에 있음. 같은 acting 고침이 20261212192641_INC, 20261213180801_SELF 등 대기 안에도 있으나 원인 일부만 같아 dupOf 를 쓰지 않음. 게이트 비교에서 실행마다 바뀌는 값을 빼는 일은 대기 안 20261212215625_SELF 에 있어 넣지 않음 (반영 실패한 20261204191841_INC 를 고친 안 · 원인 안의 편집과 무관한 기존 시험 실패를 게이트가 새 실패로 셈. (1) 반영 전 게이트(2026-12-13 21:20:27 기록, 시험 잰 시각 21:12:00)도 시험 303/305, FAIL 5, 이미 어긋난 항목 2건임. 반영 뒤(21:28:30)도 303/305, FAIL 5 이고 PASS 만 8616 → 8619 로 늘어남. 관련 시험 28개는 반영 중 PASS 1397, FAIL 0 임. (2) t_orch_agent.js 실패 문장에 시험이 실행마다 만드는 개선안 번호(20261213212617_INC)가 들어감. tools/VibeManager/orch-improve.js:586 gateKey 는 PASS/FAIL 건수, 줄 번호, 초 값만 빼므로 :601 gateNewBad 가 반영 전 문장과 다르다고 봄. 다시 실행(84.3초)에서도 실패해 :1192 에서 되돌림. (3) 시험이 깨진 원인은 orch-improve.js:186~197 linkIncidents 가 조치 중(acting) 사건에도 pr.incident 일치만으로 handler 를 붙이는 것임. t_orch_agent.js:79, :99, :113 은 담당 없음을 기대함. 이번 진)",
@@ -95,6 +95,47 @@
           "tools/vibemanager/test/t_orch_improve.js"
         ]
       }
+    },
+    {
+      "at": "2026-12-17T00:55:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T00:58:12+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10296, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self0055"
+    },
+    {
+      "at": "2026-12-17T00:58:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T01:04:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10299, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js, orch-usercheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T01:04:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-17 00:50~01:01. node --check orch-batch.js, orch-usercheck.js 통과. t_orch_agent PASS 75→75 FAIL 0→0, t_orch_usercheck PASS 1151→1153 FAIL 0→0, t_orch_batch_park PASS 35→36 ALL PASS, t_orch_improve PASS 136→136 FAIL 0. doc_style: 'orch-batch.js | 문장 213 | 위반 2', 'orch-usercheck.js | 문장 560 | 위 · 변경 6개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-batch.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T00-58-51_20261213213047SELF_claude_orch.log",
+      "sec": 186,
+      "costUsd": 1.3776077999999998,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_batch_park.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
     }
   ],
   "self": true,
@@ -172,5 +213,75 @@
   "waitNote": "",
   "trimmed": [
     "20261212192641_INC"
-  ]
+  ],
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797436512360,
+  "autoFp": "1a14132d0b",
+  "applyStartMs": 1797436731272,
+  "aiEndMs": 1797436917653,
+  "verifyJudge": {
+    "at": "2026-12-17T01:02:04+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10299, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261217_self0055",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-batch.js",
+    "orch-usercheck.js"
+  ],
+  "appliedMs": 1797437094800,
+  "synced": [
+    "orch-batch.js",
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_agent.js tools/VibeManager : 반영 전 PASS 75 FAIL 0 ALL PASS → 반영 뒤 PASS 75 FAIL 0 ALL PASS. acting 고침이 20261212192641_INC 로 먼저 반영돼 반영 직전 이미 PASS, PASS 유지"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager : 반영 전 PASS 1151 FAIL 0 → 반영 뒤 PASS 1153 FAIL 0 ALL PASS. 'PASS U37 카드 2, shownN 2, endedN 1 = 경고 없음', 'PASS U37 카드 1, shownN 2 = 경고, 상태 파일 2/2', 기존 U37 확인 PASS 유지"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_batch_park.js tools/VibeManager : 반영 전 PASS 35 → 반영 뒤 PASS 36 ALL PASS. 'PASS 대체한 안이 보류 = 카드 셈 shownN 3/4, endedN 2'"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_improve.js tools/VibeManager : 반영 전 PASS 136 FAIL 0 → 반영 뒤 PASS 136 FAIL 0 ALL PASS. acting, S8|X 확인은 앞 반영으로 이미 시험 파일에 있음(grep 9건)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js",
+      "tools/VibeManager/test/t_orch_batch_park.js"
+    ],
+    "verify_result": "2026-12-17 00:50~01:01. node --check orch-batch.js, orch-usercheck.js 통과. t_orch_agent PASS 75→75 FAIL 0→0, t_orch_usercheck PASS 1151→1153 FAIL 0→0, t_orch_batch_park PASS 35→36 ALL PASS, t_orch_improve PASS 136→136 FAIL 0. doc_style: 'orch-batch.js | 문장 213 | 위반 2', 'orch-usercheck.js | 문장 560 | 위반 0' (반영 전 2, 0 과 같음)",
+    "obsolete": null,
+    "followups": [],
+    "note": "(1)(2) acting 고침은 before_after 대로 20261212192641_INC 반영분이라 고치지 않음. (3) orch-batch.js shownEnded 추가(mdWrite 앞), row 가 사용, run tick 에서 endedN 계산 뒤 st.shownN 기록, 시험용 _shownEnded 내보냄. (4) orch-usercheck.js batchRunShown 비교값 = shownN → endedN → md 진행 순서, 주석 고침. (5) 시험 3건 추가. 대기 안 also_resolved 는 확인하지 못해 적지 않음."
+  },
+  "snap": "prop_20261213213047_SELF",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

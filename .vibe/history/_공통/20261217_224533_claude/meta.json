@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-17T22:45:33+09:00",
+  "end": "2026-12-17T22:58:10+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "orch-batch.js:67 조건에서 검증 실패 뒤 다시 세운 안 20261217200632_SELF에 사건 번호 20261217_194022_R12_ALL이 빠진 경로를 찾아 VMO 개선안으로 정리해 주세요.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-17T22-45-33_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

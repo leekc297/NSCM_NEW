@@ -1,0 +1,31 @@
+{
+  "id": "20261218085232_SELF",
+  "at": "2026-12-18T08:52:32+09:00",
+  "ms": 1797551552783,
+  "source": "self",
+  "status": "pending",
+  "sig": "t_job_runner.js waitend 가 reload 뒤에도 옛 모듈 jr 로 작업을 읽음",
+  "title": "t_job_runner.js waitEnd 가 reload 뒤에도 옛 모듈 jr 로 작업을 읽음",
+  "evidence": "test/t_job_runner.js:29 waitEnd 는 jr.get 을 씀. reload(:66) 뒤 jr2 가 실행하는 작업을 jr 가 디스크에서 running 으로 읽으면 job-runner.js:194 가 interrupted 로 바꿔 저장함. 이번 추가 사례 첫 실행에서 'TST0092:wait interrupted' 가 나옴",
+  "targets": [
+    "tools/VibeManager/test/t_job_runner.js"
+  ],
+  "before_after": "waitEnd 가 jr 대신 지금 모듈(reload 뒤 jr2)을 쓰도록 바꿈. 이번 사례의 지역 wait2 는 지움",
+  "verify": "node tools/VibeManager/test/t_job_runner.js tools/VibeManager: 지금 ALL PASS(PASS 75) → 기대 ALL PASS, 같은 건수",
+  "rollback": "대상 파일 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261217064624_SELF",
+  "kind": "detector",
+  "changeKind": "request",
+  "autoWaitMs": 1797553679475,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

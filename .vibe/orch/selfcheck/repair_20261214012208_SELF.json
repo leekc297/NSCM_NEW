@@ -1,0 +1,223 @@
+{
+ "proposal": {
+  "id": "20261214012208_SELF",
+  "title": "VMO 웹뷰가 그린 긴 대화 안내 건수를 보고해 U86 판정을 송신에서 표시까지 넓힘",
+  "evidence": "orchestra.js paintLong 은 bLong 칸을 그리고 보고를 보내지 않음. U86 은 noteWv out longSess(송신)까지만 봄. PULSE 모드는 bLong 대신 jvAsk 팝업으로 보임(orchestra.js:708 주석)",
+  "targets": [
+   "tools/VibeManager/orchestra.js",
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_ai_gate.js",
+   "tools/VibeManager/test/t_batch_slow.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_claude_usage.js",
+   "tools/VibeManager/test/t_dblscroll_orbit.js",
+   "tools/VibeManager/test/t_end_after_running.js",
+   "tools/VibeManager/test/t_engine_block.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_gate_background.js",
+   "tools/VibeManager/test/t_job_list.js",
+   "tools/VibeManager/test/t_json_retry.js",
+   "tools/VibeManager/test/t_load_rings.js",
+   "tools/VibeManager/test/t_longsess.js",
+   "tools/VibeManager/test/t_longsess_hold.js",
+   "tools/VibeManager/test/t_need_act.js",
+   "tools/VibeManager/test/t_offthread.js",
+   "tools/VibeManager/test/t_orbit_ask.js",
+   "tools/VibeManager/test/t_orbit_board_cover.js",
+   "tools/VibeManager/test/t_orbit_runidle.js",
+   "tools/VibeManager/test/t_orch_applyfail.js",
+   "tools/VibeManager/test/t_orch_batch.js",
+   "tools/VibeManager/test/t_orch_batch_aiend.js",
+   "tools/VibeManager/test/t_orch_batch_closeidle.js",
+   "tools/VibeManager/test/t_orch_batch_park.js",
+   "tools/VibeManager/test/t_orch_batch_stuck.js",
+   "tools/VibeManager/test/t_orch_bjrun.js",
+   "tools/VibeManager/test/t_orch_ccwork.js",
+   "tools/VibeManager/test/t_orch_errlog.js",
+   "tools/VibeManager/test/t_orch_history.js",
+   "tools/VibeManager/test/t_orch_history_kind.js",
+   "tools/VibeManager/test/t_orch_hotreload.js",
+   "tools/VibeManager/test/t_orch_inc_time.js",
+   "tools/VibeManager/test/t_orch_ladder.js",
+   "tools/VibeManager/test/t_orch_ladder_card.js",
+   "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+   "tools/VibeManager/test/t_orch_ledger.js",
+   "tools/VibeManager/test/t_orch_orbit.js",
+   "tools/VibeManager/test/t_orch_plans.js",
+   "tools/VibeManager/test/t_orch_propstate.js",
+   "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+   "tools/VibeManager/test/t_orch_selfcheck_hidden.js",
+   "tools/VibeManager/test/t_orch_unv.js",
+   "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+   "tools/VibeManager/test/t_orch_userrule.js",
+   "tools/VibeManager/test/t_orch_viewlist.js",
+   "tools/VibeManager/test/t_orch_vision.js",
+   "tools/VibeManager/test/t_task_pick.js",
+   "tools/VibeManager/test/t_u33_consult.js",
+   "tools/VibeManager/test/t_usercheck_u17_u28.js",
+   "tools/VibeManager/test/t_vision_history.js",
+   "tools/VibeManager/test/t_vma_vmo_label.js",
+   "tools/VibeManager/test/t_vma_win_label.js",
+   "tools/VibeManager/test/t_wave_own_fail.js",
+   "tools/VibeManager/test/t_webview_kit.js",
+   "tools/VibeManager/test/t_webview_syntax.js",
+   "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "paintLong 표시 보고 없음 → 그린 뒤 orch:uiStat tab long(받은 건수, bLong 표시 여부, PULSE 팝업 여부) 보고. noteUi 가 받아 LN 에 남기고, 받은 건수가 1건 이상인데 bLong 과 팝업이 둘 다 안 보이면 longSessNoticeShown 실패",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 지금 ALL PASS(PASS 886), 반영 뒤 ALL PASS 와 표시 보고 표본 추가. orchestra.js 의 tab long 송출 줄 지금 0건, 반영 뒤 1건",
+  "sig": "vmo 웹뷰가 그린 긴 대화 안내 건수를 보고해 un 판정을 송신에서 표시까지 넓힘",
+  "check": "FU",
+  "selfKey": "FU|20261212032011_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager. 반영 전 ALL PASS(PASS 줄 수 미측정. 개선안의 886은 이번에 잰 값 아님) → 반영 뒤 ALL PASS, PASS 1253줄. 새 표본 'U86 표시 실패 표본: 받은 2건이 10분 동안 bLong, 팝업 둘 다 안 보임 = 실패 1' 등 10개 PASS, 생산자 검사 longSessNoticeShown → tab long PASS"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "grep -c \"tab:'long'\" tools/VibeManager/orchestra.js. 반영 전 0 → 반영 뒤 1"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/orchestra.js",
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "verify_result": "2026-12-17 03:5x. node --check orchestra.js, orch-usercheck.js, t_orch_usercheck.js 통과(SYNTAX_OK). t_orch_usercheck.js: 반영 전 ALL PASS → 반영 뒤 ALL PASS, PASS 1253줄. tab long 송출 줄: 0 → 1. t_webview_syntax.js ALL PASS. doc_style.py: orchestra.js 위반 0, orch-usercheck.js 위반 0(반영 전 0, 0). run_all.js 전체 시험은 VMO 게이트가 돌리므로 실행하지 않음",
+  "obsolete": null,
+  "note": "orchestra.js paintLong 끝 두 곳(빈 목록, 그린 뒤)에서 jvAsk() 다음에 longShownReport() 호출. 보고 내용 {type:'orch:uiStat', tab:'long', received, shown(bLong 보임), popup(jvAsk on), visible}, 같은 값은 60초에 1번. workbench.js 핸들러는 ai, batch, self 에만 visible 을 채우고 이 파일은 대상 밖이라 고치지 않음. visible 은 웹뷰가 document.visibilityState 로 채움. orch-usercheck.js: LN.disp 추가, noteUi tab long 이 가려진 창 보고를 빼고 기록, longSessNoticeShown 이 받은 건수 1건 이상인데 bLong, 팝업 둘 다 안 보인 보고 구간이 graceSec(180초) 넘으면 fail(key S13|U86|disp|시각). UI_SOURCES 에 longSessNoticeShown: 'long' 추가, wvClear 가 LN.disp 도 비움. R592(일반 모드 상단 부하 표시), R595(상태 파일 저장)와 겹치는 부분 없음. 대기 안 9건은 대상(U32, U43, U49, learn, applyQueue 등)이 이번 변경과 다르고 먼저 반영된 안으로 해결된 것을 확인하지 못해 also_resolved 에 적지 않음",
+  "also_resolved": [],
+  "followups": []
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 116개 파일 통과, 시험 342/343개 파일 통과(PASS 10459, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 1.4초(다시 실패 1)",
+  "newBad": [
+   "S2 t_orbit_ask.js 실패: exit 1 · PASS 48 · FAIL 1 · FAIL paintLong, paintNeed 끝과 빈 목록 때 jvAsk 부름  / SOME FAIL"
+  ],
+  "pre": []
+ },
+ "history": [
+  "03:39:47 VMO: AI 편집 결과 보관(다시 반영 때 대상 파일 59개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)",
+  "03:39:47 VMO: 병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_orbit_ask.js 실패: exit 1 · PASS 34 · FAIL 1 · FAIL paintLong, paintNeed 끝과 빈 목록 때 jvAsk 부름  / SOME FAIL · AI 편집만 되돌림(대상 파일 59개) · 1건씩 다시(실패로 세지 않음)",
+  "03:48:28 VMO 자동(게이트 통과 조건): 승인",
+  "03:48:40 VMO: 반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10451, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 03:48:09), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self0348",
+  "03:49:13 VMO: 반영 시작",
+  "03:49:13 VMO: AI 편집 결과 다시 쓰지 않음: 대상 파일이 보관 뒤 바뀜(tools/VibeManager/test/t_need_act.js)",
+  "03:55:29 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_orbit_ask.js 1.4초 · 다시 실패 1건",
+  "03:55:35 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_orbit_ask.js 실패: exit 1 · PASS 48 · FAIL 1 · FAIL paintLong, paintNeed 끝과 빈 목록 때 jvAsk 부름  / SOME FAIL · 구문 검사 116개 파일 통과, 시험 342/343개 파일 통과(PASS 10459, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 1.4초(다시 실패 1) · 대상 파일 59개 복원(orchestra.js AI 편집 2건만 되돌림(반영 전과 같음) / orch-usercheck.js AI 편집 6건만 되돌림(반영 전과 같음) / t_orch_usercheck.js AI 편집 1건만 되돌림(반영 전과 같음)) · 대상 밖 변경 Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261214012208_SELF",
+ "heldFollowups": [],
+ "followups": [],
+ "openFixes": [
+  {
+   "id": "20261216090245_SELF",
+   "title": "vibemanager.diff 를 현재 소스에 맞게 다시 만들기",
+   "targets": [
+    "Doc/vm_multi_project/p9/patches/vibemanager.diff"
+   ],
+   "repairOf": false
+  },
+  {
+   "id": "20261216134906_SELF",
+   "title": "v1 기대값 14 와 새 생성 결과 20 의 차이(저장소 index.csv 가 지금 refs.csv 보다 오래됨)",
+   "targets": [
+    "Doc/vm_multi_project/p9/patches/index.csv"
+   ],
+   "repairOf": false
+  }
+ ],
+ "blockers": [
+  {
+   "id": "20261211172335_INC",
+   "title": "확장 호스트(VM 확장 pid 32432)가 15~20분 간격으로 300초 안팎 멈춤. VMA 입력 닫기, 대기열, 사용자 입력이 그만큼 늦어짐",
+   "status": "pending"
+  },
+  {
+   "id": "20261212143510_SELF",
+   "title": "BATCH JOB 카드에 깨어 있기 도우미 상태와 1시간 멈춤 횟수 상시 표시",
+   "status": "pending"
+  },
+  {
+   "id": "20261212181548_SELF",
+   "title": "glassCss 를 쓰지 않는 웹뷰 6개 파일의 초록 고정값 14줄을 파랑 회색으로 바꿈",
+   "status": "pending"
+  },
+  {
+   "id": "20261212184305_SELF",
+   "title": "이중 진자 그림과 운동 계산을 webview-kit.js 공용 함수로 옮겨 workbench.js, orchestra.js 복사본 제거",
+   "status": "pending"
+  },
+  {
+   "id": "20261212203205_SELF",
+   "title": "권장 글 고르기와 Tab, → 입력 함수를 webview-kit.js 로 옮겨 VMA, VMU, VMO 가 같이 쓰기",
+   "status": "pending"
+  },
+  {
+   "id": "20261214081532_SELF",
+   "title": "VMU, VMA Console, 로그 칸, 파일 탭, VMO 로그, 이력 창에서 webview-kit kitZoom 을 부르고(R408), 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침",
+   "status": "pending"
+  },
+  {
+   "id": "20261214082427_SELF",
+   "title": "이중 진자 계산과 그리기 중복을 webview-kit.js 공용 함수로 묶음",
+   "status": "pending"
+  },
+  {
+   "id": "20261216090245_SELF",
+   "title": "vibemanager.diff 를 현재 소스에 맞게 다시 만들기",
+   "status": "pending"
+  },
+  {
+   "id": "20261216092022_SELF",
+   "title": "VMW 실행기, 알림, 자가진단의 '사람 확인 필요' 문구를 '확인 필요' 로 맞춤(R573 나머지)",
+   "status": "pending"
+  },
+  {
+   "id": "20261216113934_SELF",
+   "title": "Role 화면 칩에 시간 초과 보류 건수 표시",
+   "status": "pending"
+  },
+  {
+   "id": "20261216134906_SELF",
+   "title": "v1 기대값 14 와 새 생성 결과 20 의 차이(저장소 index.csv 가 지금 refs.csv 보다 오래됨)",
+   "status": "pending"
+  },
+  {
+   "id": "20261216201339_SELF",
+   "title": "개선안 보류(1시간)를 VM 쪽 원장에 남겨 창 다시 로드와 다른 창에서도 유지",
+   "status": "pending"
+  },
+  {
+   "id": "20261217001442_SELF",
+   "title": "VMO 상황판 VMW 작업 카드, 감시 표 완료 수에서 보류, 건너뜀, 실패를 빼고 0이 아닌 건수를 뒤에 붙임(R590)",
+   "status": "pending"
+  },
+  {
+   "id": "20261217003536_SELF",
+   "title": "지난 BATCH JOB 줄(orchestra.js:1006)에 마무리 이력 held 보류 건수 표시",
+   "status": "pending"
+  },
+  {
+   "id": "20261217011654_SELF",
+   "title": "VMO 창 BATCH JOB 이름 줄에 넘긴 항목 진행 문구 표시",
+   "status": "pending"
+  },
+  {
+   "id": "20261217023606_SELF",
+   "title": "R590 BATCH JOB 카드 완료 수에서 보류, SKIP 빼기(bjShow)와 t_orch_bjrun.js 실행 공간에 bjShow 넣기(대상 3개, 기대값 115 바로잡음)",
+   "status": "pending"
+  }
+ ]
+}

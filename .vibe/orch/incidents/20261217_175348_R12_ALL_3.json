@@ -1,0 +1,100 @@
+{
+  "id": "20261217_175348_R12_ALL_3",
+  "at": "2026-12-17T17:53:48+09:00",
+  "ms": 1797497628777,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U101 VM 시험 t_claude_login.js 전체 실행에서만 실패 1번",
+  "screen": "",
+  "sig": "R12|S13|U101|t_claude_login.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "최근 24시간 · 2026-12-17 16:32 자가진단 'FAIL ③ 로그인된 채로 /login = 새 로그인(만료 시각 바뀜)까지 기다림' · 단독 실행은 통과 · 기준 1번",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U101|t_claude_login.js",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T18:04:31+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T18:07:05+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: tools/VibeManager/test/t_claude_login.js:29 가 상태 조회 3번(조회마다 setImmediate 1번과 5ms 타이머 1번, 시험 13줄과 claude-login.js:74-84)이 끝나기를 60ms 고정 대기로 기다린 뒤 ③을 판정한다. 전체 실행은 시험 4개를 함께 돌리고(run_all.js:5 VM_TEST_PAR 기본 4) 사건 시각 CPU 는 77%였다. 60ms 안에 3번째 조회가 끝나지 못하면 d3 가 null 이라 FAIL 이 난다(flaky_tests.jsonl:33, 2026-12 · 감지기 판정 맞음(detectorVerdict real) · 개선안 등록 20261217180705_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T18-04-54_claude_orch.log",
+      "sec": 102,
+      "turns": 14,
+      "costUsd": 0.6630685999999999,
+      "files": []
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "tools/VibeManager/test/t_claude_login.js:29 가 상태 조회 3번(조회마다 setImmediate 1번과 5ms 타이머 1번, 시험 13줄과 claude-login.js:74-84)이 끝나기를 60ms 고정 대기로 기다린 뒤 ③을 판정한다. 전체 실행은 시험 4개를 함께 돌리고(run_all.js:5 VM_TEST_PAR 기본 4) 사건 시각 CPU 는 77%였다. 60ms 안에 3번째 조회가 끝나지 못하면 d3 가 null 이라 FAIL 이 난다(flaky_tests.jsonl:33, 2026-12-17 16:32). 18:06 단독 실행 2번은 통과했다. 같은 형태의 200ms 고정 대기가 20줄 ②에도 있다. 로그인 처리 코드(claude-login.js) 결함은 없다.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "flaky_tests.jsonl, selfcheck result.json, t_claude_login.js, claude-login.js, run_all.js 동시 실행 설정 읽기",
+        "result": "③ 60ms 고정 대기, ② 200ms 고정 대기, 기본 동시 실행 4개 확인"
+      },
+      {
+        "grade": "A",
+        "what": "node tools/VibeManager/test/t_claude_login.js tools/VibeManager 단독 실행 2번(2026-12-17 18:06)",
+        "result": "2번 ALL PASS, ③ PASS"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-17 18:06 단독 실행 2번 ALL PASS. 고친 뒤 전체 실행 시험은 반영 단계 게이트(test/run_all.js)에서 돌림",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "proposal": {
+      "title": "t_claude_login.js ②③ 고정 대기를 조건 대기(최대 3초)로 바꿈",
+      "level": "L2",
+      "levelWhy": "같은 서명 과거 사건 0건, 이 시험의 전체 실행 실패 1번(flaky_tests.jsonl:33). 시험 1개의 타이밍 오판이라 L2. 같은 U101 의 다른 시험 3개(t_job_runner, t_proc_list, t_orch_usercheck)는 원인 미확인이라 L3 묶음으로 올리지 않음",
+      "evidence": "tools/VibeManager/test/t_claude_login.js:20 setTimeout 200, :29 setTimeout 60 고정 대기. claude-login.js:74-84 조회 3번이 지나야 onDone. .vibe/orch/selfcheck/flaky_tests.jsonl:33 16:32 FAIL ③. 18:06 단독 2번 PASS",
+      "targets": [
+        "tools/VibeManager/test/t_claude_login.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "변경 전 = 20줄 await new Promise(r => setTimeout(r, 200)); 29줄 await new Promise(r => setTimeout(r, 60)); 변경 후 = 15줄 아래에 const until = async (f, ms) => { const t0 = Date.now(); while (!f() && Date.now() - t0 < ms) await new Promise(r => setTimeout(r, 10)); }; 를 두고 20줄 await until(() => doneOk !== null, 3000); 29줄 await until(() => d3 !== null, 3000); 로 바꿈. 판정 조건(d3 === true, cl._st.on === false 등)은 그대로 둠",
+      "verify": "node tools/VibeManager/test/t_claude_login.js tools/VibeManager (지금 단독 ALL PASS 2/2). VM_TEST_PAR=4 로 node tools/VibeManager/test/run_all.js 실행 시 t_claude_login.js OK, parRerun 에 t_claude_login.js 없음(반영 전 전체 실행 값 미측정)",
+      "rollback": "t_claude_login.js 를 반영 전 사본으로 되돌림",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U101|t_claude_login.js"
+        ],
+        "funcs": [
+          "tools/VibeManager/test/t_claude_login.js:③"
+        ],
+        "events": []
+      },
+      "doneProbe": [
+        {
+          "file": "tools/VibeManager/test/t_claude_login.js",
+          "has": "await until(() => d3 !== null, 3000);"
+        }
+      ]
+    },
+    "followups": []
+  },
+  "proposal": "20261217180705_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217180705_INC",
+    "at": "2026-12-17T18:07:05+09:00"
+  },
+  "progressAt": "2026-12-17T18:07:05+09:00"
+}

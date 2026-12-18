@@ -1,0 +1,7 @@
+PASS ① 사용자 삭제(job.delete) = 작업, 체인, 프로세스 지움 {"ids":["R_RESUME","R_LIVE"],"jobs":[]}
+PASS ② 중단 작업 자동 삭제(job.autodelete) = 작업, 체인 지움 
+PASS ③ 재개 기록 사용자 삭제(progress.drop userDrop) = 체인 지움 
+PASS ④ 재개(progress.drop resume) = 남김 
+PASS ⑤ 삭제 안 한 작업 = 남김 
+PASS ⑥ digest 끝 기록 없는 체인 = 재개(R_RESUME), 삭제 안 함(R_LIVE) 2건만 2
+ALL PASS

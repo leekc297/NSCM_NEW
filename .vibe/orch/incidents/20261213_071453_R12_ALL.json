@@ -16,7 +16,7 @@
     "file": "t_orch_usercheck.js",
     "result": ".vibe/orch/selfcheck/result.json"
   },
-  "status": "acting",
+  "status": "resolved",
   "notice": false,
   "actions": [
     {
@@ -44,6 +44,12 @@
       "at": "2026-12-13T08:12:47+09:00",
       "by": "VMO",
       "what": "다시 점검한 결과 S2 항목에서 사라졌지만 개선안 20261213072011_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-16T21:13:18+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
       "grade": "A"
     }
   ],

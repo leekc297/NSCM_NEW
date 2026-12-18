@@ -639,9 +639,23 @@ def main():
     ap.add_argument("--page", required=True)
     ap.add_argument("--analysis")
     args = ap.parse_args()
-    page_dir = pathlib.Path(args.page)
+    # 2026-12-18 VMO 20261217011027_VISION: 빈 값, 저장소 루트, nscm-fe 페이지 밖 경로를 받으면
+    # 저장소 루트를 화면 폴더로 검사하지 않고 멈춘다(체인 dir = pageDirOf(id), register.json 없으면 빈 값).
+    if not (args.page or "").strip():
+        print("[error] 화면 폴더 값 없음: Doc/gen/<ID>/register.json 확인", flush=True)
+        sys.exit(1)
+    page_dir = pathlib.Path(args.page.strip())
     if not page_dir.is_absolute():
         page_dir = ROOT / page_dir
+    page_dir = page_dir.resolve()
+    fe_root = (ROOT / "nscm-fe").resolve()
+    try:
+        rel_parts = page_dir.relative_to(fe_root).parts
+    except ValueError:
+        rel_parts = None
+    if page_dir == ROOT.resolve() or rel_parts is None or "pages" not in rel_parts:
+        print(f"[error] nscm-fe 페이지 폴더가 아님: {page_dir}", flush=True)
+        sys.exit(1)
     if not page_dir.is_dir():
         sys.exit(f"[error] 페이지 폴더 없음: {page_dir}")
 

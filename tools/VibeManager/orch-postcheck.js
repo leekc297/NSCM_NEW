@@ -20,13 +20,20 @@ const msOf = s => { const t = Date.parse(String(s || '').replace(' ', 'T')); ret
 const readJson = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return null; } };
 const mtime = f => { try { return fs.statSync(f).mtimeMs; } catch { return 0; } };
 
-/** 근거 파일을 한 번 읽어 둔다. o = { orchDir, root, get } */
+// 2026-12-18 개선안 20261217230704_SELF: AS-IS 사실 폴더 = o.outDir, 없으면 vibe-ctx resolve 의 outDir(프로젝트 layout), 해석 실패면 NSCM 종전 폴더
+function factsOut(o) {
+  if (o.outDir) return o.outDir;
+  let d = ''; try { d = require('./vibe-ctx').resolve({ cfg: { projectRoot: o.root }, env: {} }).outDir || ''; } catch (ex) { errlog.note('orch-postcheck', 'factsOut', ex); d = ''; }
+  return d || path.join(o.root || '', 'Doc/asisfacts');
+}
+
+/** 근거 파일을 한 번 읽어 둔다. o = { orchDir, root, get, outDir } */
 function context(o) {
   const self = path.join(o.orchDir, 'selfcheck'); let rows = null; let facts; let csvMs = null;
   return {
     get: o.get, fmt: o.fmt || (ms => new Date(ms).toISOString()),
     facts() { if (facts === undefined) facts = readJson(path.join(self, 'work_FACTS.json')); return facts; },
-    factsCsvMs() { if (csvMs == null) csvMs = mtime(path.join(o.root, 'Doc', 'asisfacts', 'endpoint_usage.csv')); return csvMs; },
+    factsCsvMs() { if (csvMs == null) csvMs = mtime(path.join(factsOut(o), 'endpoint_usage.csv')); return csvMs; },
     gates() {
       if (rows) return rows;
       let t = ''; try { t = fs.readFileSync(path.join(self, 'history.jsonl'), 'utf8'); } catch { }

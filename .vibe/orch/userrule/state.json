@@ -1,8 +1,8 @@
 {
- "lastMs": 1797349980201,
- "lastAt": "2026-12-16T00:53:00+09:00",
- "log": ".vibe\\logs\\2026-12-16T00-51-28_claude_orch.log",
- "sec": 92,
+ "lastMs": 1797543613026,
+ "lastAt": "2026-12-18T06:40:13+09:00",
+ "log": ".vibe\\logs\\2026-12-18T06-36-39_claude_orch.log",
+ "sec": 214,
  "rules": [
   "R1",
   "R2",
@@ -599,64 +599,105 @@
   "R593",
   "R594",
   "R595",
-  "R596"
+  "R596",
+  "R597",
+  "R598",
+  "R599",
+  "R600",
+  "R601",
+  "R602",
+  "R603",
+  "R604",
+  "R605",
+  "R606",
+  "R607",
+  "R608",
+  "R609",
+  "R610",
+  "R611",
+  "R612",
+  "R613",
+  "R614",
+  "R615",
+  "R616",
+  "R617",
+  "R618",
+  "R619",
+  "R620",
+  "R621",
+  "R622",
+  "R623",
+  "R624",
+  "R625"
  ],
  "found": [
   {
-   "rule": "R593",
-   "file": "tools/DbConn/_scratch/gen_ssp0200_err.py",
-   "line": 15,
-   "what": "일자가 고정값 20261211 이고 화면ID SSP0200 이 쿼리 본문에 문자열로 박혀 있어 머리 변수로 바꿀 수 없음. 108~112행도 ('20261211','SSP0200') 조합을 문자열 치환으로 만듦"
+   "rule": "R607",
+   "file": "tools/Docs/doc_inputs.py",
+   "line": 53,
+   "what": "모듈별 수집이 화면 행(screen_inventory.csv)만 대조함. BATCH JOB(<mod>_batch_inventory.csv)과 엔진(scp_engine_steps.csv) 원천 유무는 운영 문서 입력 현황에 없음"
   },
   {
-   "rule": "R595",
-   "file": "tools/VibeManager/orch-selfcheck.js",
-   "line": 2165,
-   "what": "lastDaily 값이 그대로여도 1분마다 daily.json 을 다시 저장함"
+   "rule": "R607",
+   "file": "tools/Analysis/ssp_flow.py",
+   "line": 624,
+   "what": "SSP 흐름 추출기(ssp_flow.py, ssp_batch_flow.py)에 엔진(SP 패키지) 취합이 없음. AS-IS 에는 SSP_ENG_* 객체가 있음(db_objects.csv 590행 SSP_ENG_PEGGING_INFO_WO_V 외 5개)"
   },
   {
-   "rule": "R595",
-   "file": "tools/VibeManager/extension.js",
-   "line": 765,
-   "what": "WATCH_GLOBS 감시 이벤트마다 지연 모음 없이 refreshDashboard 가 webview.html 전체를 다시 만듦(897행). 파일 여러 개가 연달아 바뀌면 같은 횟수만큼 다시 그림"
+   "rule": "R608",
+   "file": "tools/Docs/ops_tobe.py",
+   "line": 257,
+   "what": "운영자 매뉴얼 배치 그룹을 모든 모듈에서 SSP 규칙(ssp_batch_flow.GROUPS)으로 나누고 글자만 모듈 이름으로 바꿈. SCP 는 scp_flow.py 에 따로 그룹 규칙이 있음"
   },
   {
-   "rule": "R595",
+   "rule": "R609",
+   "file": "tools/VibeManager/orch-agent.js",
+   "line": 918,
+   "what": "에이전트 대화(ask)가 자리를 놓을 때 agent_queue.json 을 다시 쓰지 않음. 대화 중 enqueue 가 saveQueue 를 부르면 '대화' running:true 가 파일에 남음"
+  },
+  {
+   "rule": "R613",
    "file": "tools/VibeManager/workbench.js",
-   "line": 4733,
-   "what": "4725행 postBatch, 4733행 postRoles 가 5초마다 내용 비교 없이 보내고, 받는 쪽 orchestra.js 1473~1474행(paintRoles, paintBatch)이 바뀐 것이 없어도 목록 전체를 다시 그림"
+   "line": 3588,
+   "what": "작업 고르기 POPUP 입력칸이 한글 조합 중 Enter 와 구분 글자 입력에도 tfEnter, tfInput → tfRender 로 .tpbody innerHTML 을 다시 써서 조합 중간 글자가 남음"
   },
   {
-   "rule": "R596",
-   "file": "tools/DbConn/_scratch/gen_ssp_usage_save.py",
-   "line": 23,
-   "what": "생성기의 SPOOL 폴더가 클라우드 PC 에 없는 로컬 경로이고 &변수 결합 경로임. 배포본 Doc/SSP_USAGE/SSP_사용현황_결과저장_ORACLE_V4.sql 24행은 손으로 C:\\TRANFILE\\RECEIVE\\SSP_USAGE 로 바꿨는데 생성기를 다시 돌리면 옛 경로가 돌아옴"
+   "rule": "R615",
+   "file": "tools/Docs/make_docs.py",
+   "line": 445,
+   "what": "화면설계서 개정이력이 --first-only 를 줄 때만 1행이고, 기본 실행은 앞 판 행에 새 판 행을 이어 붙임"
   },
   {
-   "rule": "R596",
-   "file": "tools/Analysis/verify_query/verify_query.py",
-   "line": 954,
-   "what": "클라우드 점검 쿼리의 SPOOL 경로가 드라이브 없는 상대 경로라서 SQL Developer F5 의 작업 폴더에 따라 저장 위치가 달라짐"
+   "rule": "R615",
+   "file": "tools/Docs/ui_design.py",
+   "line": 1305,
+   "what": "Doc/화면설계서 에 쓰는 UI설계서도 다시 만들 때마다 개정이력 행을 더함"
   },
   {
-   "rule": "R596",
-   "file": "tools/Analysis/perf_check/perf_check.py",
-   "line": 150,
-   "what": "일괄 실행 파일의 SPOOL 이 드라이브 없는 상대 경로임"
+   "rule": "R616",
+   "file": "tools/VibeManager/extension.js",
+   "line": 1145,
+   "what": "1.5초 뒤 자동 열기가 panels(되살린 창)만 보고 판단함. 아직 되살리지 않은 저장 VMU 탭이 있어도 새 VMU 창을 만들어 다시 로드마다 탭이 늘어남. VMO 에서 고친 것과 원인이 같음"
   },
   {
-   "rule": "R596",
-   "file": "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
-   "line": 124,
-   "what": "검증쿼리 일괄 실행의 결과와 진행 기록 SPOOL 이 상대 경로임. @{done} 도 같은 상대 경로를 읽어 작업 폴더가 바뀌면 건너뛰기 판단이 틀어짐"
+   "rule": "R618",
+   "file": "tools/Docs/popup_book.py",
+   "line": 151,
+   "what": "팝업 화면설계서를 저장한 뒤 문서 기준 검사, 설계서 용어 검사, 문장 규칙 검사를 돌리지 않고 위반 건수도 출력하지 않음"
   },
   {
-   "rule": "R596",
-   "file": "tools/Analysis/ssp_batch_vt/gen_run.py",
-   "line": 58,
-   "what": "클라우드에서 실행하는 배치 시험 파일 3곳의 SPOOL 이 상대 경로이고, 155행은 치환 변수로 만든 파일 이름이라 SPOOL 이 열리는지 확인한 기록이 없음"
+   "rule": "R622",
+   "file": "tools/VibeManager/run-rule.js",
+   "line": 33,
+   "what": "속도 요청 문구 S1~S4 에 '통계, 옵티마이저 샘플 설정, SQL 구조 보완 먼저, 인덱스 생성과 힌트는 마지막 단계' 순서가 없음. 10_RULES_KEEP.md 에도 이 문장이 0건임"
+  },
+  {
+   "rule": "R624",
+   "file": "tools/Docs/ui_design.py",
+   "line": 1306,
+   "what": "Doc/화면설계서 에 쓰는 UI설계서가 design_doc_words.json 용어 변환과 design_words.check 를 거치지 않음. doc_basis_check 만 돎"
   }
  ],
- "lastResult": "규칙 4개 점검: 남은 곳 9, 개선안 9, 이미 올라간 안 0",
+ "lastResult": "규칙 19개 점검: 남은 곳 11, 개선안 11, 이미 올라간 안 0",
  "skipped": []
 }

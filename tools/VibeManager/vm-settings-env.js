@@ -124,6 +124,8 @@ function saveOrchFlag(p, row, value) {
   } catch (e) { return { ok: false, code: 3, out: `harness.json 쓰기 실패: ${e.message}` }; }
 }
 
+/** 하네스 스크립트 경로(개선안 20261217230704_SELF_2). p.harnessDir = 도구 폴더(verify). 값 파일(harness.json)은 non-legacy 면 <root>/vibe 라 스크립트가 없음. harnessDir 없을 때만 값 파일 폴더 */
+function scriptOf(p, name) { return path.join(p.harnessDir || path.dirname(require('./vibe-ctx').harnessFileOf(p)), 'verify', name); }
 /** 고른 값으로 그 항목 작업을 바로 실행. 반환 Promise<{ ok, code, out }> */
 function runOption(api, row, value) {
   const p = api.paths();
@@ -134,11 +136,11 @@ function runOption(api, row, value) {
   }
   return new Promise(resolve => {
     let file, args;
-    if (row.kind === 'work-mode') { const code = value === 'DB_FE' ? 'DB_FE' : 'DB_ONLY'; file = path.join(path.dirname(require('./vibe-ctx').harnessFileOf(p)), 'verify', 'set_scope.py'); args = [code]; }
+    if (row.kind === 'work-mode') { const code = value === 'DB_FE' ? 'DB_FE' : 'DB_ONLY'; file = scriptOf(p, 'set_scope.py'); args = [code]; }
     else if (row.kind === 'role-use') { // 여러 개 = 쉼표 목록. 전부 고르면 ALL(키 지움 = 기본)
       const ks = String(value || '').split(',').map(s => s.trim()).filter(Boolean); const all = row.options.map(o => o.value);
       if (!ks.length || ks.some(k => !all.includes(k))) return resolve({ ok: false, code: -1, out: !ks.length ? 'Role 을 1개 이상 고름' : '고를 수 없는 값' });
-      file = path.join(path.dirname(require('./vibe-ctx').harnessFileOf(p)), 'verify', 'set_role_use.py'); args = [all.every(k => ks.includes(k)) ? 'ALL' : all.filter(k => ks.includes(k)).join(',')];
+      file = scriptOf(p, 'set_role_use.py'); args = [all.every(k => ks.includes(k)) ? 'ALL' : all.filter(k => ks.includes(k)).join(',')];
     }
     else {
       const t = api.findTask(row.task); if (!t || !row.input || !row.options.some(o => o.value === value)) return resolve({ ok: false, code: -1, out: '고를 수 없는 값' });
@@ -153,4 +155,4 @@ function runOption(api, row, value) {
     });
   });
 }
-module.exports = { rows, runOption, CATS, VALUES, flagDefaults, catOf, orchFlagText, quickByKind, projectKind };
+module.exports = { rows, runOption, scriptOf, CATS, VALUES, flagDefaults, catOf, orchFlagText, quickByKind, projectKind };

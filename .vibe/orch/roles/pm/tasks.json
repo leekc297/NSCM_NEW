@@ -215,5 +215,17 @@
   "result": "나눈 작업 끝 1/1",
   "logFile": ".vibe\\logs\\2026-12-09T07-04-27_roleRT20261209070241pm43c_claude_orch.log",
   "endAt": "2026-12-09 07:08:09"
+ },
+ {
+  "id": "RT20261217_011027_pm_1",
+  "role": "pm",
+  "title": "UI/DB MODE 전환 전 FE, BE 금지 규칙 위반과 계층 방향 위반 기준값 측정",
+  "text": "할 일: role-solution-forbidden-scan, role-solution-layer-scan 스킬 도구를 1회 돌려 규칙별 건수 CSV 를 Doc/VMO_ROLES/solution/ 에 남김. 근거 파일: harness.json:15 repairScope DB_ONLY, quick.json:1733~1742 새 화면 체인 S8.feGate, S8.uiGate. 끝난 기준: 규칙 11종과 R12(계층)의 건수가 측정 시각과 함께 CSV 에 있고, 전환 뒤 같은 도구로 다시 재서 늘어난 행을 구분할 수 있음",
+  "from": "consult",
+  "ref": "consult_2026-12-17 01:10:21#0",
+  "status": "wait",
+  "at": "2026-12-17 01:10:27",
+  "files": [],
+  "log": []
  }
 ]

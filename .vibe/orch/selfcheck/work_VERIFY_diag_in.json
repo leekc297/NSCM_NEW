@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16 04:41:10",
+ "at": "2026-12-18 03:11:01",
  "area": {
   "area": "VERIFY",
   "name": "검증 도구(그 밖)",
@@ -12,7 +12,7 @@
   "since": "2026-11-30 10:40",
   "kinds": ""
  },
- "scanAt": "2026-12-16 04:23:39",
+ "scanAt": "2026-12-18 02:46:45",
  "totals": {
   "T6": 43
  },
@@ -27,120 +27,119 @@
   "결함 아님 tools/Harness/verify/facts_popup.py: 화면 폴더 아님(361행 isdir) None으로 끝남, 쓰기 전 막힘": 1,
   "결함 아님 tools/Harness/verify/facts_prereq.py: actions.csv 없음(63행) return으로 끝남, 쓰기 전 막힘": 1,
   "결함 아님 tools/Harness/verify/facts_sortrules.py: 화면 폴더 없음(244행) SKIP으로 끝남, 223행 쓰기는 자체 시험 _selftest_popup_owner 안": 1,
-  "결함 아님 tools/Harness/verify/feature_inventory.py: '--' 인자 제외 뒤 화면 ID 없음 rc 3, '-h'는 actions.csv 없음 rc 3으로 끝남, 쓰기 전 막힘": 1,
-  "결함 아님 tools/Harness/verify/gen_param_map.py: '--' 인자 제외 뒤 화면 ID 없음 rc 2, '-h'는 화면 ID 형식 아님(584행) rc 2로 끝남, 쓰기 전 막힘": 1
+  "결함 아님 tools/Harness/verify/feature_inventory.py: '--' 인자 제외 뒤 화면 ID 없음 rc 3, '-h'는 actions.csv 없음 rc 3으로 끝남, 쓰기 전 막힘": 1
  },
  "items": [
   {
-   "key": "T6|tools/Docs/_once/ssp0020_style_fix_20261216.py|argv",
-   "what": "옵션 이름 검사 없음: tools/Docs/_once/ssp0020_style_fix_20261216.py 모르는 옵션을 막는 분기 없이 쓰기",
-   "kind": "T6",
-   "count": 1,
-   "screens": [],
-   "area": "DOCS_TOOL",
-   "refs": [
-    "tools/Docs/_once/ssp0020_style_fix_20261216.py:7"
-   ],
-   "samples": [
-    "argv tools/Docs/_once/ssp0020_style_fix_20261216.py:7, 쓰기 tools/Docs/_once/ssp0020_style_fix_20261216.py:86"
-   ]
-  },
-  {
-   "key": "T6|tools/Harness/verify/precision.py|argv",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/precision.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "key": "T6|tools/Harness/verify/snap_expect.py|argv",
+   "what": "옵션 이름 검사 없음: tools/Harness/verify/snap_expect.py 모르는 옵션을 막는 분기 없이 쓰기",
    "kind": "T6",
    "count": 1,
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/precision.py:102"
+    "tools/Harness/verify/snap_expect.py:78"
    ],
    "samples": [
-    "argv tools/Harness/verify/precision.py:102, 쓰기 tools/Harness/verify/precision.py:96"
+    "argv tools/Harness/verify/snap_expect.py:78, 쓰기 tools/Harness/verify/snap_expect.py:83"
    ]
   },
   {
-   "key": "T6|tools/Harness/verify/repair_apply.py|argv",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/repair_apply.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "key": "T6|tools/Harness/verify/snap_parallel.py|argv",
+   "what": "옵션 이름 검사 없음: tools/Harness/verify/snap_parallel.py 모르는 옵션을 막는 분기 없이 쓰기",
    "kind": "T6",
    "count": 1,
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/repair_apply.py:119"
+    "tools/Harness/verify/snap_parallel.py:24"
    ],
    "samples": [
-    "argv tools/Harness/verify/repair_apply.py:119, 쓰기 tools/Harness/verify/repair_apply.py:104"
+    "argv tools/Harness/verify/snap_parallel.py:24, 쓰기 tools/Harness/verify/snap_parallel.py:43"
    ]
   },
   {
-   "key": "T6|tools/Harness/verify/repair_plan.py|argv",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/repair_plan.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "key": "T6|tools/Harness/verify/snap_validate.py|argv",
+   "what": "옵션 이름 검사 없음: tools/Harness/verify/snap_validate.py 모르는 옵션을 막는 분기 없이 쓰기",
    "kind": "T6",
    "count": 1,
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/repair_plan.py:64"
+    "tools/Harness/verify/snap_validate.py:134"
    ],
    "samples": [
-    "argv tools/Harness/verify/repair_plan.py:64, 쓰기 tools/Harness/verify/repair_plan.py:58"
+    "argv tools/Harness/verify/snap_validate.py:134, 쓰기 tools/Harness/verify/snap_validate.py:159"
    ]
   },
   {
-   "key": "T6|tools/Harness/verify/row_run.py|argv",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/row_run.py 모르는 옵션을 막는 분기 없이 쓰기",
-   "kind": "T6",
-   "count": 1,
-   "screens": [],
-   "area": "CHECKER",
-   "refs": [
-    "tools/Harness/verify/row_run.py:732"
-   ],
-   "samples": [
-    "argv tools/Harness/verify/row_run.py:732, 쓰기 tools/Harness/verify/row_run.py:439"
-   ]
-  },
-  {
-   "key": "T6|tools/Harness/verify/save_audit.py|argv",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/save_audit.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "key": "T6|tools/Harness/verify/sort_ci_check.py|argv",
+   "what": "옵션 이름 검사 없음: tools/Harness/verify/sort_ci_check.py 모르는 옵션을 막는 분기 없이 쓰기",
    "kind": "T6",
    "count": 1,
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/save_audit.py:144"
+    "tools/Harness/verify/sort_ci_check.py:603"
    ],
    "samples": [
-    "argv tools/Harness/verify/save_audit.py:144, 쓰기 tools/Harness/verify/save_audit.py:181"
+    "argv tools/Harness/verify/sort_ci_check.py:603, 쓰기 tools/Harness/verify/sort_ci_check.py:396"
    ]
   },
   {
-   "key": "T6|tools/Harness/verify/save_diff_targets.py|argv",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/save_diff_targets.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "key": "T6|tools/Harness/verify/static_gate.py|argv",
+   "what": "옵션 이름 검사 없음: tools/Harness/verify/static_gate.py 모르는 옵션을 막는 분기 없이 쓰기",
    "kind": "T6",
    "count": 1,
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/save_diff_targets.py:244"
+    "tools/Harness/verify/static_gate.py:58"
    ],
    "samples": [
-    "argv tools/Harness/verify/save_diff_targets.py:244, 쓰기 tools/Harness/verify/save_diff_targets.py:275"
+    "argv tools/Harness/verify/static_gate.py:58, 쓰기 tools/Harness/verify/static_gate.py:42"
    ]
   },
   {
-   "key": "T6|tools/Harness/verify/scenario_env.py|argv",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/scenario_env.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "key": "T6|tools/Harness/verify/titleset_check.py|argv",
+   "what": "옵션 이름 검사 없음: tools/Harness/verify/titleset_check.py 모르는 옵션을 막는 분기 없이 쓰기",
    "kind": "T6",
    "count": 1,
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/scenario_env.py:151"
+    "tools/Harness/verify/titleset_check.py:163"
    ],
    "samples": [
-    "argv tools/Harness/verify/scenario_env.py:151, 쓰기 tools/Harness/verify/scenario_env.py:134"
+    "argv tools/Harness/verify/titleset_check.py:163, 쓰기 tools/Harness/verify/titleset_check.py:155"
+   ]
+  },
+  {
+   "key": "T6|tools/Harness/verify/titleset_guard.py|argv",
+   "what": "옵션 이름 검사 없음: tools/Harness/verify/titleset_guard.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "kind": "T6",
+   "count": 1,
+   "screens": [],
+   "area": "VERIFY",
+   "refs": [
+    "tools/Harness/verify/titleset_guard.py:64"
+   ],
+   "samples": [
+    "argv tools/Harness/verify/titleset_guard.py:64, 쓰기 tools/Harness/verify/titleset_guard.py:37"
+   ]
+  },
+  {
+   "key": "T6|tools/Harness/verify/xlsx_probe.py|argv",
+   "what": "옵션 이름 검사 없음: tools/Harness/verify/xlsx_probe.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "kind": "T6",
+   "count": 1,
+   "screens": [],
+   "area": "VERIFY",
+   "refs": [
+    "tools/Harness/verify/xlsx_probe.py:102"
+   ],
+   "samples": [
+    "argv tools/Harness/verify/xlsx_probe.py:102, 쓰기 tools/Harness/verify/xlsx_probe.py:65"
    ]
   }
  ]

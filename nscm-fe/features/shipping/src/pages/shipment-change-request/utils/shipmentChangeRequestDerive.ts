@@ -115,6 +115,24 @@ export const shipmentDateDerivedOf = (
   };
 };
 
+/**
+ * 고른 날짜를 'YYYY-MM-DD' 문자열로 정규화한다(파싱 실패 시 '').
+ *   FPDate 에디터는 **Date 객체**를, 조회·붙여넣기는 문자열을 커밋한다. 저장(toSpDateTime→safeString)은
+ *   Date 를 '' 로 떨어뜨리므로, 편집 직후 이 함수로 문자열화해 보존해야 Date 가 빈값으로 새지 않는다
+ *   (New 행은 NEW_LT_DAY 가 없어 파생이 없어도 날짜 자체는 보존돼야 한다 — 자매 SSP0200 과 동일 축,
+ *   사용자 신고 2026-12-14). 이 화면은 SSP0200 과 달리 날짜 포맷 핀이 없어 Date 커밋이 항상 일어난다.
+ */
+export const normalizeShipmentDate = (v: unknown): string => {
+  if (v instanceof Date) {
+    const d = dayjs(v);
+    return d.isValid() ? d.format(DISPLAY_DATE_FORMAT) : '';
+  }
+  const digits = str(v).replace(/\D/g, '').slice(0, 8);
+  if (digits.length !== 8) return '';
+  const d = dayjs(digits, 'YYYYMMDD');
+  return d.isValid() ? d.format(DISPLAY_DATE_FORMAT) : '';
+};
+
 /** 파생값을 한 행에 기록 — AS-IS 는 SHIPMENT_DATE 자신도 정규화 문자열로 덮어쓴다(cs:5541). */
 export const writeShipmentDateDerived = (
   row: GridRowData,

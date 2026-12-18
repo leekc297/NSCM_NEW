@@ -91,6 +91,23 @@ function fakePre() {
     setTimeout(() => { out({ type: 'assistant', message: { content: [{ type: 'text', text: '재개 보고' }] } }); res(3, '재개 보고'); }, 600);
   }
 }
+// ⑩ 가짜 claude: 개선안 20261216001003_INC. 전경으로 띄운 Bash 가 120초를 넘겨 자동으로 배경에 넘어감(task_started is_backgrounded false → task_updated patch is_backgrounded true).
+//   보고 뒤 1초에 작업 멈춤 알림(stopped) + 2턴 보고. 입력이 닫히면 종료
+function fakeAuto() {
+  const fs = require('fs'), path = require('path'); let buf = '';
+  const out = o => process.stdout.write(JSON.stringify(o) + '\n');
+  process.stdin.on('data', d => { buf += d; let i; while ((i = buf.indexOf('\n')) >= 0) { const ln = buf.slice(0, i); buf = buf.slice(i + 1); if (ln.trim()) turn(ln); } });
+  process.stdin.on('end', () => { fs.appendFileSync(path.join('.vibe', 'fake_in.txt'), '<END>\n'); setTimeout(() => process.exit(0), 30); });
+  function turn(ln) {
+    fs.appendFileSync(path.join('.vibe', 'fake_in.txt'), ln + '\n');
+    out({ type: 'system', subtype: 'init', session_id: 'sa' });
+    out({ type: 'assistant', message: { content: [{ type: 'tool_use', id: 'ta1', name: 'Bash', input: { command: 'python measure.py SMALL 40', timeout: 600000 } }] } });
+    out({ type: 'system', subtype: 'task_started', task_id: 'bgT', tool_use_id: 'ta1', description: 'Run SMALL 40 MA measure', task_type: 'local_bash', is_backgrounded: false });
+    out({ type: 'system', subtype: 'task_updated', task_id: 'bgT', patch: { is_backgrounded: true } });
+    out({ type: 'assistant', message: { content: [{ type: 'text', text: '측정 배경 전환 보고' }] } }); out({ type: 'result', subtype: 'success', is_error: false, num_turns: 3, duration_ms: 5, session_id: 'sa' });
+    setTimeout(() => { out({ type: 'system', subtype: 'task_notification', task_id: 'bgT', status: 'stopped' }); out({ type: 'assistant', message: { content: [{ type: 'text', text: '자동 배경 최종 보고' }] } }); out({ type: 'result', subtype: 'success', is_error: false, num_turns: 2, duration_ms: 5, session_id: 'sa' }); }, 1000);
+  }
+}
 const fake = W('.vibe/fake_claude.js', `(${fakeMain.toString()})();\n`);
 const fakeCmd = W('.vibe/fake_claude.cmd', `@node "${fake}" %*\r\n`);
 const p = { root, vibeDir, extDir: dir, genDir: path.join(root, 'Doc', 'gen'), outDir: path.join(root, 'Doc', 'asisfacts'), node: 'node', python: 'python', claude: fakeCmd, claudeModel: '', permissionMode: 'bypassPermissions', language: 'ko' };
@@ -174,6 +191,16 @@ const inLines = () => { try { return fs.readFileSync(path.join(vibeDir, 'fake_in
   const c9 = mk(9, true); const r9 = await Promise.race([c9.askClaudeCore(pp, '/compact', false, { source: 'autocompact', noCompact: true }), sleep(9000).then(() => null)]);
   const e9 = evs().filter(e => e.wb === 9);
   chk('⑧ /compact 0턴 빈 결과 = 종전대로 claude.result 1건, 완료 마감 1회', !!r9 && cnt(e9, 'claude.preResult') === 0 && cnt(e9, 'claude.result') === 1 && dones(c9).length === 1, JSON.stringify(e9.map(e => e.type)) + JSON.stringify(dones(c9)));
+  // ⑩ 개선안 20261216001003_INC: 자동 배경 전환(task_updated patch is_backgrounded true) 작업도 배경 작업으로 등록. 첫 보고 = 중간 보고, 알림 턴 보고 = 최종 보고 1회
+  {
+    fs.rmSync(path.join(vibeDir, 'fake_in.txt'), { force: true });
+    const fa = W('.vibe/fake_auto.js', `(${fakeAuto.toString()})();\n`); const pa = Object.assign({}, p, { claude: W('.vibe/fake_auto.cmd', `@node "${fa}" %*\r\n`) });
+    const a = mk(13, true); const ra = await Promise.race([a.askClaudeCore(pa, 'SMALL 40 MA 측정', false, { source: 'prompt' }), sleep(9000).then(() => null)]);
+    const ea = evs().filter(e => e.wb === 13); const seqA = ea.map(e => e.type).filter(t => /^claude\.(result|midResult|label)$/.test(t));
+    let first = false, lab = false, noInput = 0; for (const t of seqA) { if (t === 'claude.label') { if (first) lab = true; } else if (t === 'claude.result') { if (first && !lab) noInput++; first = true; lab = false; } } // orch-usercheck.js postReportNoInput 와 같은 셈
+    chk('⑩ 자동 배경 전환 작업 = 첫 보고 claude.midResult 1건, 둘째 보고 claude.result 1건', cnt(ea, 'claude.midResult') === 1 && cnt(ea, 'claude.result') === 1 && a.posts.some(m => m.type === 'chat' && m.role === 'assistant' && m.text === '자동 배경 최종 보고'), JSON.stringify(ea.map(e => e.type)));
+    chk('⑩ 보고 뒤 사용자 입력 없는 결과 0회(postReportNoInput 셈), 완료 마감 1회, 프로세스 정상 종료', noInput === 0 && dones(a).length === 1 && !!ra && ra.code === 0, `noInput ${noInput} ` + JSON.stringify(ra) + JSON.stringify(dones(a)));
+  }
   // ⑨ 개선안 20261210164852_INC: 보고 뒤 후속 프로세스 조회 = 비동기, 시간 초과면 1번 다시 조회한 뒤 '확인 불가'. 그동안 이벤트 루프가 멈추지 않음
   //   조회 명령(powershell)만 가짜로 바꿈: slow = 60초 자는 node(시한 초과), none = 자식 없음. 시한은 시험용 1초(VM_TEST_DESC_FULL=1 이면 코드 값 8초 그대로)
   {
@@ -211,6 +238,7 @@ const inLines = () => { try { return fs.readFileSync(path.join(vibeDir, 'fake_in
   // ⑦ 규칙 문장
   const NOTE = require(path.join(dir, 'run-rule')).NOTE;
   chk('⑦ 실행 룰 16) 이 요청 작업 끝난 뒤 보고 1회, 감시는 Start-Process', NOTE.includes('16) 보고는 이 요청에 필요한 작업') && NOTE.includes('PowerShell Start-Process 로 따로 띄운 뒤'));
+  chk('⑦ 실행 룰 5) find -prune, timeout, 백그라운드로 넘어간 명령 보고 전 종료', NOTE.includes('find 는 -prune 으로 node_modules 를 빼고 timeout 을 검') && NOTE.includes('보고 전에 끝내거나 TaskStop 으로 멈춤'));
   // 웹뷰 표시
   const src = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
   chk('웹뷰 busy = bg 표시 문구', src.includes("if(m.bg)parts.push('AI 백그라운드 작업 계속(프롬프트 바로 입력 가능)')") && src.includes('m.claude||!!m.bg||'));

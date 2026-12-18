@@ -1,0 +1,14 @@
+{
+ "name": "CustomDialog",
+ "screen": "SCP0009",
+ "trigger": "New 버튼",
+ "components": [],
+ "title": "",
+ "labels": [],
+ "buttons": [
+  "Confirm"
+ ],
+ "grids": [],
+ "text": "수정할 수 없는 플랜입니다.Confirm",
+ "at": "2026-12-17T01:52:14.258Z"
+}

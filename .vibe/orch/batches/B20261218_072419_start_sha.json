@@ -1,0 +1,15 @@
+{
+ "id": "B20261218_072419",
+ "at": "2026-12-18 07:34:48",
+ "targets": 1,
+ "n": 1,
+ "cut": false,
+ "rows": [
+  {
+   "path": "tools/VibeManager/rules/10_RULES_KEEP.md",
+   "exists": true,
+   "bytes": 86209,
+   "sha256": "adf60e0abd8e99d41851b956fd6cd11c6f11833baeb3c4cfcaa87fb06fbf26c5"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "20261218085501_SELF",
+  "at": "2026-12-18T08:55:01+09:00",
+  "ms": 1797551701060,
+  "source": "self",
+  "status": "pending",
+  "sig": "cloud_pkg.py 가 patchgen 기준본 설명의 클라우드 원문 미대조 를 보면 수정본 대신 덤프 쿼리 patchgen.dump_query 를 먼저 내도록 연결",
+  "title": "cloud_pkg.py 가 patchgen 기준본 설명의 '클라우드 원문 미대조'를 보면 수정본 대신 덤프 쿼리(patchgen.dump_query)를 먼저 내도록 연결",
+  "evidence": "tools/CloudPkg/cloud_pkg.py:1816 find_base 결과를 그대로 hunk 생성에 씀. 덤프 쿼리 출력 경로 없음. patchgen.NO_DUMP, dump_query, import-dump 명령은 이번에 추가함",
+  "targets": [
+    "tools/CloudPkg/cloud_pkg.py"
+  ],
+  "before_after": "전: 덤프 없이 사내 기준본으로 수정본 생성 → 후: label 에 NO_DUMP 가 있으면 A_DB 에 덤프 쿼리 파일을 먼저 만들고 수정본 생성은 덤프 회신(import-dump) 뒤로 미룸",
+  "verify": "python tools/CloudPkg/patchgen.py --selftest(지금 7/7) 와 덤프 없는 화면 ID 로 cloud_pkg 생성 시 덤프 쿼리 파일 생성 여부 확인. 반영 전 미측정",
+  "rollback": "cloud_pkg.py 백업 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261217021540_SELF",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "autoWaitMs": 1797553679475,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

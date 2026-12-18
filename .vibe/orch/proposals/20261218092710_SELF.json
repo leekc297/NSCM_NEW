@@ -1,0 +1,36 @@
+{
+  "id": "20261218092710_SELF",
+  "at": "2026-12-18T09:27:10+09:00",
+  "ms": 1797553630902,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn docs 수동 절 uat_guide__annotate.py.diff 복원과 docs.diff 재생성",
+  "title": "P9 docs 수동 절 uat_guide__annotate.py.diff 복원과 docs.diff 재생성",
+  "evidence": "manual/docs 에 uat_guide__annotate.py.diff.bak_failed_20261213191859_SELF 만 있고 .diff 가 없음. grep '^diff --git' docs.diff 결과 10절 중 tools/Docs/uat_guide/annotate.py 없음. tools/Docs/uat_guide/annotate.py 원본은 있음",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/manual/docs/uat_guide__annotate.py.diff",
+    "Doc/vm_multi_project/p9/patches/docs.diff",
+    "Doc/vm_multi_project/p9/patches/index.csv"
+  ],
+  "before_after": "반영 전: docs.diff 에 annotate.py 절 없음. 반영 후: 사본을 .diff 로 복사하고 gen_patches.py 로 다시 생성해 docs.diff 에 절 1개 추가",
+  "verify": "grep -c '^diff --git a/tools/Docs/uat_guide/annotate.py' Doc/vm_multi_project/p9/patches/docs.diff 지금 0 → 기대 1. verify_patches.py git apply 통과",
+  "rollback": "새 .diff 삭제 뒤 gen_patches.py 다시 실행",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "Doc/vm_multi_project/p9/patches/manual/docs/uat_guide__annotate.py.diff"
+  ],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216130657_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797555684710,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

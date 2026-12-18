@@ -11,12 +11,12 @@
 
 | diff | 파일 수 | 변경 행 | 그대로 행 | 수동 행 | 보류 행 |
 |---|---|---|---|---|---|
-| [vibemanager.diff](vibemanager.diff) | 17 | 21 | 15 | 50 | 0 |
-| [harness.diff](harness.diff) | 344 | 482 | 418 | 33 | 0 |
-| [e2e.diff](e2e.diff) | 13 | 13 | 49 | 9 | 0 |
-| [docs.diff](docs.diff) | 13 | 15 | 45 | 2 | 0 |
+| [vibemanager.diff](vibemanager.diff) | 21 | 21 | 15 | 50 | 0 |
+| [harness.diff](harness.diff) | 347 | 482 | 418 | 33 | 0 |
+| [e2e.diff](e2e.diff) | 18 | 13 | 49 | 9 | 0 |
+| [docs.diff](docs.diff) | 10 | 15 | 45 | 2 | 0 |
 | [packs.diff](packs.diff) | 20 | 23 | 12 | 2 | 0 |
-| [tools_other.diff](tools_other.diff) | 57 | 66 | 223 | 26 | 0 |
+| [tools_other.diff](tools_other.diff) | 49 | 66 | 223 | 26 | 0 |
 | 설정(json, diff 없음) | 0 | 0 | 15 | 0 | 50 |
 
 행 대응은 [index.csv](index.csv)에 있음. 칸: refs 번호, 파일, 줄, 묶음, diff 파일, 처리, 사유, 파일 이동(판정), refs 바꿀 식.
@@ -28,7 +28,9 @@
 - CORE 로 이동하는 파일이 프로젝트 자료(Doc, nscm-fe, GSCM, 프로젝트 루트)를 `__file__` 기준으로 가리키면 `vibe_ctx.project_root()` 또는 `vibe-ctx.js projectRoot()` 로 바꿈.
 - 프로젝트 루트 변수 기준으로 CORE 도구(tools/DbConn 등)를 가리키면 `tools_root()` 로 바꿈.
 - 대체값 줄(refs '프로젝트 루트(종전 대체값)') 181행은 파일이 이동이면 `RuntimeError` 로 바꿈.
-- move_list 에 없는 파일 = 가장 가까운 상위 폴더에 이동 파일이 있으면 이동으로 봄. index '파일 이동(판정)' 칸에 근거 폴더를 적음.
+- diff 절은 move_list 구분 '이동' 행 파일만 만듦. 바꿀 줄이 있어도 구분 '제외' 파일은 그대로, 목록 없음과 '남김' 파일은 수동으로 남김.
+- move_list 에 없는 파일 = 가장 가까운 상위 폴더에 이동 파일이 있으면 이동으로 봄. 이 판정은 index '파일 이동(판정)' 칸 근거로만 쓰고 diff 절을 만들지 않음. 칸에 근거 폴더를 적음.
+- 묶음 표 파일 수 = 각 diff 의 `diff --git` 줄 수(2026-12-16 측정).
 - 문자열, 주석, 사용법 문구 안 경로는 그대로 둠.
 - 해석하지 못한 식(함수 인자, 명령줄 인자, 다른 모듈 변수, 여러 줄 식)은 수동으로 남김.
 

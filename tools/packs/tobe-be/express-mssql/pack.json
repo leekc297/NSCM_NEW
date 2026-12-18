@@ -7,7 +7,7 @@
   "proposal": "20261204233642_SELF",
   "entry": { "js": "contract.js" },
   "selftest": "selftest.js",
-  "provides": ["tobeBe.endpoints", "tobeBe.spCalls"],
+  "provides": ["tobeBe.endpoints", "tobeBe.spCalls", "tobeBe.logDir", "tobeBe.port"],
   "contracts": {
     "genGate": {
       "scaffold": null,
@@ -25,12 +25,15 @@
     "apiIndex": "packages/api/src/index.ts",
     "routesDir": "packages/api/src/routes",
     "directSqlFns": ["dbQuery", "dbQueryOne", "dbExecute"],
-    "spFn": "dbExecSP"
+    "spFn": "dbExecSP",
+    "port": 4000
   },
   "valueSources": {
     "framework": "SAMWON_PartnerERP/packages/api/package.json express ^5, mssql ^11",
     "directSqlFns": "SAMWON_PartnerERP/packages/api/src/routes/*.routes.ts 2줄 import { dbQuery, dbQueryOne, dbExecute, dbExecSP } from '../db.js'",
-    "mount": "SAMWON_PartnerERP/packages/api/src/index.ts 30~35줄 app.use('/api/auth' 등)"
+    "mount": "SAMWON_PartnerERP/packages/api/src/index.ts 30~35줄 app.use('/api/auth' 등)",
+    "port": "SAMWON_PartnerERP/packages/api/src/index.ts 19줄 API_PORT 기본 4000, .env 9줄",
+    "logDir": "파일 로그 없음. index.ts 24줄 morgan short 표준 출력 → null"
   },
   "writes": []
 }

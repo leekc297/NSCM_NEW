@@ -91,7 +91,8 @@ function menuIds() {
 /** 개선안 20261201195806_SELF: ui_design_split.csv 의 화면 ID → meta_id(사내 메뉴 ID). ui_design.py asis_id_of 와 같은 규칙. 파일이나 열이 없으면 빈 Map */
 function metaIds() {
   const out = new Map(); let L = [];
-  try { L = fs.readFileSync(path.join(P().root, 'tools', 'Harness', 'rules', 'ui_design_split.csv'), 'utf8').replace(/^﻿/, '').split(/\r?\n/).filter(Boolean); } catch { return out; }
+  // 개선안 20261217230708_SELF: 규칙 폴더 = paths().rulesDir(없으면 harness.json 위치의 rules)
+  try { const p = P(); const rd = (p && p.rulesDir) || path.join(path.dirname(require('./vibe-ctx').harnessFileOf(p)), 'rules'); L = fs.readFileSync(path.join(rd, 'ui_design_split.csv'), 'utf8').replace(/^﻿/, '').split(/\r?\n/).filter(Boolean); } catch { return out; }
   const cells = x => (x.match(/("(?:[^"]|"")*"|[^,]*)(,|$)/g) || []).map(c => c.replace(/,$/, '').replace(/^"|"$/g, '').trim());
   const h = cells(L[0] || '').map(c => c.toLowerCase()); const ki = h.indexOf('id'), km = h.indexOf('meta_id'); if (ki < 0 || km < 0) return out;
   for (const x of L.slice(1)) { const c = cells(x); const id = normId(c[ki]), m = normId(c[km]); if (id && m) out.set(id, m); }
@@ -564,7 +565,7 @@ async function setPar(id, opts) {
   return { ok: true, text, mode, maxPar: want, eff, started, running: runN(), why };
 }
 /** 중지: 실행 중 화면도 중지 */
-function stop(id) { const h = jobs.get(id); if (!h) return false; if (!h.loop) { if (/^(idle|paused|interrupted)$/.test(h.job.status)) { h.job.status = 'stopped'; save(h.job); } return true; } h.job.status = 'stopped'; h.job.note = '사용자 중지'; for (const [, r] of h.runners) { try { r.stop({ by: '작업 목록 중지', why: 'job.stop' }); } catch (e) { errlog.note('job-runner', 'stop', e); } } /* 2026-11-20 감시기에 사용자 중지를 알려 R1, R11 사건을 만들지 않음 · 개선안 20261122000646_SELF: user.stop(runId, by) 은 workbench.endRun 이 1줄 */ save(h.job); return true; }
+function stop(id) { const h = jobs.get(id); if (!h) return false; if (!h.loop) { if (/^(idle|paused|interrupted)$/.test(h.job.status)) { h.job.status = 'stopped'; save(h.job); } return true; } h.job.status = 'stopped'; h.job.note = '사용자 중지'; for (const [, r] of h.runners) { try { r.stop({ by: '작업 목록 중지', why: 'job.stop' }); } catch (e) { errlog.note('job-runner', 'stop', e); } } if (h.job.id) { try { require('./proc-registry').killAll({ job: h.job.id, why: 'job.stop' }); /* 개선안 20261217064624_SELF: 창 stop 뒤 이 작업 ID 로 등록된 프로세스만 정리. 빈 ID 면 전체가 끝나므로 부르지 않음 */ } catch (e) { errlog.note('job-runner', 'stop.killAll', e); } } /* 2026-11-20 감시기에 사용자 중지를 알려 R1, R11 사건을 만들지 않음 · 개선안 20261122000646_SELF: user.stop(runId, by) 은 workbench.endRun 이 1줄 */ save(h.job); return true; }
 /** VMO가 공통 원인(서버 이상 · TCP 연결 수)으로 작업을 잠시 멈출 때 — 실행 중 화면은 끝까지, 새 화면은 시작 안 함 */
 function pauseAll(why, incId) { let n = 0; for (const h of jobs.values()) if (h.loop && h.job.status === 'running') { h.job.status = 'pausing'; h.job.pausedBy = 'orch'; h.job.pausedInc = incId || ''; h.job.note = `VMO 일시 중지: ${why}`; save(h.job); n++; } return n; }
 /** VMO가 멈춘 작업을 다시 진행(원인 사건이 해결됐을 때). incId 를 주면 그 사건으로 멈춘 작업만 */

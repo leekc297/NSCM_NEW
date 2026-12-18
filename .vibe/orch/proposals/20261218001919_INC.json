@@ -1,0 +1,163 @@
+{
+  "id": "20261218001919_INC",
+  "at": "2026-12-18T00:19:19+09:00",
+  "ms": 1797520759379,
+  "source": "incident",
+  "status": "applied",
+  "sig": "sn 검사 구문 오류 파일의 eslint 해석 실패 항목 중복 제거",
+  "title": "S1 검사: 구문 오류 파일의 eslint 해석 실패 항목 중복 제거",
+  "evidence": "selfcheck-s1.js:27 fatal 메시지를 '해석 실패' 항목으로 추가, selfcheck-s1.js:81 같은 파일을 S1|<파일> 로 추가, selfcheck-s1.js:88 두 항목을 모두 add. 재현: scan undef 켬 = 키 2개, 끔 = 1개. t_orch_selfcheck_stale.js:60 ② FAIL {byBase:2}",
+  "targets": [
+    "tools/VibeManager/selfcheck-s1.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_selfcheck_hidden.js"
+  ],
+  "before_after": "전: 구문 오류 파일 1개 = S1 키 2개, R12 사건 2건, 반영 게이트 새 실패 2건. 후: selfcheck-s1.js scan 의 undef 항목 반복 앞에 const synBad = new Set(items.filter(i => i.key === `S1|${i.file}`).map(i => i.file)); 를 두고 반복 안에서 if (/^해석 실패: /.test(h.name) && synBad.has(h.file)) continue; 로 건너뜀. 구문 오류 없는 파일의 해석 실패와 정의 안 된 이름 항목은 종전대로 올림. t_s1_undef.js 에 'function again( {' 파일 1개 = 키 S1|<파일> 1개 시험 추가",
+  "verify": "node test/t_orch_selfcheck_stale.js 지금 PASS 45 FAIL 1, 기대 PASS 46 FAIL 0. node test/t_s1_undef.js 지금 PASS 11 ALL PASS, 기대 PASS 12 ALL PASS. scan 재현 undef 켬 지금 키 2개, 기대 1개. node test/run_all.js 통과",
+  "rollback": "selfcheck-s1.js 의 synBad 2줄과 t_s1_undef.js 추가 시험을 지움",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "결함 1건. 같은 서명 과거 사건 0건, events.jsonl 에 해석 실패 키 0건, open_proposals 에 같은 안 0건이라 L3 올림 조건 없음",
+  "incident": "20261218_001530_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T00:30:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T00:30:20+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 2개 더함: tools/VibeManager/test/t_offthread.js, tools/VibeManager/test/t_orch_selfcheck_hidden.js"
+    },
+    {
+      "at": "2026-12-18T00:30:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 347/348개 파일 통과(PASS 10852, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 00:29:56), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261218_self0030"
+    },
+    {
+      "at": "2026-12-18T00:30:59+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T00:34:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(8.6초), 문장 규칙 위반 0 · 8.7초(검사별 ms 구문 128, 시험 8619, 문장 규칙 92, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 selfcheck-s1.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-18T00:34:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 게이트 판정 1건. 2026-12-18 00:31~00:40. node --check selfcheck-s1.js, test/t_s1_undef.js 오류 없음. t_orch_selfcheck_stale.js PASS 45 FAIL 1 → PASS 46 FAIL 0 ALL PASS. t_s1_undef.js PASS 11 → PASS 12 ALL PASS. 재현 S1 키 2개 → 1개. run_all.js --only t_offthread,t_orch_selfcheck_hidden: 'ALL OK  파일 2/2  PASS 39  FAIL 0'. doc · 변경 5개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/extension.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T00-31-00_20261218001919INC_claude_orch.log",
+      "sec": 214,
+      "costUsd": 0.8391072,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/selfcheck-s1.js",
+        "tools/VibeManager/test/t_s1_undef.js"
+      ]
+    },
+    {
+      "at": "2026-12-18T00:37:33+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 116개 파일 통과, 시험 348/348개 파일 통과(PASS 10854, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-18T01:01:33+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-18T00:59:58+09:00"
+    }
+  ],
+  "doneProbe": [
+    {
+      "file": "tools/VibeManager/selfcheck-s1.js",
+      "has": "if (/^해석 실패: /.test(h.name) && synBad.has(h.file)) continue;"
+    },
+    {
+      "file": "tools/VibeManager/test/t_s1_undef.js",
+      "has": "function again( {"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S2|t_orch_selfcheck_stale.js",
+      "R12|S1|undef"
+    ],
+    "funcs": [
+      {
+        "file": "selfcheck-s1.js",
+        "fn": "scan"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "changeKind": "defect",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797521418329,
+  "autoFp": "2e41d0a6d5",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_selfcheck_hidden.js"
+  ],
+  "applyStartMs": 1797521459980,
+  "aiEndMs": 1797521674428,
+  "verifyJudge": {
+    "at": "2026-12-18T00:34:38+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(8.6초), 문장 규칙 위반 0 · 8.7초(검사별 ms 구문 128, 시험 8619, 문장 규칙 92, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0030",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "selfcheck-s1.js"
+  ],
+  "appliedMs": 1797521687227,
+  "synced": [
+    "selfcheck-s1.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_orch_selfcheck_stale.js . : 반영 전 PASS 45 FAIL 1(② byBase 2) → 반영 뒤 PASS 46 FAIL 0, 'PASS ② ... {\"byBase\":1,\"keysBase\":[\"S1|good.js\"],\"keysRun\":[\"S1|good.js\"]}', ALL PASS. node test/t_s1_undef.js . : 반영 전 PASS 11 ALL PASS → 반영 뒤 PASS 12 ALL PASS(추가 줄 \"PASS 'function again( {' 파일 1개 = 키 S1|again.js 1개 [\\\"S1|again.js\\\",\\\"S1|undef|fine.js|zz\\\"]\")"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "임시 재현 스크립트(구문 오류 good.js + 정상 ok.js, scan undef:true): 반영 전 'good.js 키 2 [\"S1|good.js\",\"S1|undef|good.js|해석 실패: Parsing error: Unexpected token\"]' → 반영 뒤 'good.js 키 1 [\"S1|good.js\"]'. ok.js 는 전후 모두 [\"S1|undef|ok.js|zz\"]"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/selfcheck-s1.js",
+      "tools/VibeManager/test/t_s1_undef.js"
+    ],
+    "verify_result": "2026-12-18 00:31~00:40. node --check selfcheck-s1.js, test/t_s1_undef.js 오류 없음. t_orch_selfcheck_stale.js PASS 45 FAIL 1 → PASS 46 FAIL 0 ALL PASS. t_s1_undef.js PASS 11 → PASS 12 ALL PASS. 재현 S1 키 2개 → 1개. run_all.js --only t_offthread,t_orch_selfcheck_hidden: 'ALL OK  파일 2/2  PASS 39  FAIL 0'. doc_style.py selfcheck-s1.js --quiet: '문장 10 | 위반 0'(반영 전 0). v3 전체 run_all.js 는 묶음 마지막 VMO 게이트가 실행(이번 미실행).",
+    "obsolete": null,
+    "note": "targets 중 t_offthread.js, t_orch_selfcheck_hidden.js 는 고칠 것이 없어 그대로 둠(지정 시험 2개 PASS 39 FAIL 0). 같은 파일의 대기 안 20261218001922_INC(tobeDirOf 프로젝트 root 비교)는 이번 변경에 들어 있지 않아 also_resolved 에 적지 않음. JSON 오류 키 S1|package.json 등도 synBad 에 들어가지만 eslint 대상(.js)이 아니라 영향 없음.",
+    "followups": []
+  },
+  "snap": "prop_20261218001919_INC",
+  "earlyClosed": "2026-12-18T00:34:47+09:00",
+  "effectiveMs": 1797523198080,
+  "effectiveAt": "2026-12-18T00:59:58+09:00"
+}

@@ -1,0 +1,159 @@
+{
+  "id": "20261217230711_SELF",
+  "at": "2026-12-17T23:07:11+09:00",
+  "ms": 1797516431387,
+  "source": "self",
+  "status": "superseded",
+  "sig": "quick.json steps.json nscm 경로 변수",
+  "title": "quick.json, steps.json NSCM 경로 → 변수",
+  "evidence": "quick.json:38,53,229,343,353,358,396,511,521,526,558,1749,2021,2268,2606 \"${root}/Doc/verify…\", 2881,3022 cwd ${root}\\\\nscm-be, 2896,3014,3031 cwd ${root}\\\\nscm-fe. steps.json:1830,1849,1875,1895,1922 default C:\\\\Projects\\\\NSCM\\\\nscm-fe\\\\…. extension.js:115 subst 가 paths 키를 그대로 씀",
+  "targets": [
+    "tools/VibeManager/quick.json",
+    "tools/VibeManager/steps.json"
+  ],
+  "before_after": "전: NSCM 경로 25줄. 후: ${verifyDir}, ${tobeDir}, ${beDir}. 해당 줄만 Edit. 항목 2 뒤 진행",
+  "verify": "Grep 'Doc/verify|nscm-fe|nscm-be|Projects\\\\\\\\NSCM' 의 file, cwd, default 줄: 반영 전 25 → 반영 뒤 0. JSON 구문 검사 통과",
+  "rollback": ".bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T00:32:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T00:32:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 347/348개 파일 통과(PASS 10852, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 00:29:56), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261218_self0032"
+    },
+    {
+      "at": "2026-12-18T00:33:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 00:34:15",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T00:34:15+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 반영 안 됨: 범위 밖 결함: targets(quick.json, steps.json)만 바꾸면 ${verifyDir}, ${tobeDir}, ${beDir} 가 치환되지 않은 채 남음. 근거 workbench.js:2103 ifJsonGt file 은 id, root 만 치환, workbench.js:2063 while.file 같음, workbench.js:712-723 verify file 은 id, root, genDir 만 치환, orch-agent.js:274 cwd 는 root 만 치환, prompt-panel.js:5 · AI 편집만 되돌림(대상 파일 2개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-18T00-33-04_20261217230711SELF_claude_orch.log",
+      "sec": 67,
+      "costUsd": 0.7572266000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-18T00:52:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T00:52:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 348/348개 파일 통과(PASS 10854, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 00:52:17), 정의 정합 통과 · 백업 태그 20261218_self0052"
+    },
+    {
+      "at": "2026-12-18T00:52:53+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 00:54:20",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T00:54:20+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 반영 안 됨: 새 변수를 쓰는 곳에서 치환하지 않아 반영하지 않음: workbench.js:2107 ifJsonGt 경로 = .replace(${id}).replace(${root}). workbench.js:1449,5456,5468,5586,5763,5779와 prompt-panel.js:58,73 의 cwd = substQ/subst(item.cwd, { root  · 대상 파일 2개 복원",
+      "kind": "fail",
+      "cause": "반영 안 됨",
+      "log": ".vibe\\logs\\2026-12-18T00-52-53_claude_orch.log",
+      "sec": 82,
+      "costUsd": 0.8782375999999997,
+      "files": []
+    },
+    {
+      "at": "2026-12-18T00:55:19+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261218005519_SELF 로 다시 올림(자동 반영). 원인 quick.json, steps.json 을 읽는 코드가 ${root}, ${id}, ${genDir} 만 치환해 새 변수(verifyDir, tobeDir, beDir)가 남음. workbench.js:716,717,727,2067,2107 replace 사슬, workbench.js:1449,5456,5468,5586,5763,5779 substQ(cwd,{root}), prompt-panel.js:58,73 subst(cwd,{root}), orch-agent.js:274 replace(${root}), extension.js:218 inp.default 치환 없음. 반영 세션이 2026-12-18 00:53:56 에 확인하고 편집하지 않음. 반영 전 게이트는 00:52:45 통과"
+    },
+    {
+      "at": "2026-12-18 00:55:19",
+      "by": "VMO",
+      "what": "보관한 추가 항목 2건은 고친 안 20261218005519_SELF 에 포함됨(등록 안 함): quick.json, steps.json 경로 변수를 읽는 쪽 치환 확대(verifyDir, tobeDir, beDir) 뒤 20261217230711_SELF 재반영 / quick.json, steps.json 을 읽는 곳에서 경로 변수(verifyDir, tobeDir, beDir) 치환"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261217_161711",
+  "kind": "fix",
+  "changeKind": "request",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797522752094,
+  "autoFp": "c0f41ca114",
+  "applyStartMs": 1797522773486,
+  "aiEndMs": 1797522855487,
+  "verifyJudge": {
+    "at": "2026-12-18T00:54:20+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "noWave": true,
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "fail",
+        "note": "node -e JSON.parse + 줄 세기(2026-12-18 00:53:56): quick.json JSON OK 대상 줄 20, steps.json JSON OK 대상 줄 5. 반영 전 25 → 반영 뒤 25(반영 안 함). 반영하면 workbench.js:2107, workbench.js:1449/5456/5468/5586/5763/5779, prompt-panel.js:58/73, extension.js:218 이 ${root}(와 ${id})만 치환해 실행 조건 판정, BE·FE 기동, 공통소스 동기화가 깨져 반영을 멈춤"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-18 00:53:56 node -e JSON 구문 검사 + Grep 기준 줄 세기: quick.json JSON OK 20줄, steps.json JSON OK 5줄, 합계 25 → 반영하지 않아 25 그대로. 반영하지 않아 S1, S2 게이트는 실행하지 않음",
+    "obsolete": null,
+    "note": "새 변수를 쓰는 곳에서 치환하지 않아 반영하지 않음: workbench.js:2107 ifJsonGt 경로 = .replace(${id}).replace(${root}). workbench.js:1449,5456,5468,5586,5763,5779와 prompt-panel.js:58,73 의 cwd = substQ/subst(item.cwd, { root }). extension.js:218 입력 기본값 inp.default = 치환 없음. extension.js:113-115 와 vibe-ctx.js:263-265 의 paths 에는 verifyDir, beDir 가 있음. 대기 안 20261217021543_SELF(BE 힙 상한)는 quick.json:2882 에 -Xmx 가 없어 해결되지 않음",
+    "followups": [
+      {
+        "title": "quick.json, steps.json 을 읽는 곳에서 경로 변수(verifyDir, tobeDir, beDir) 치환",
+        "evidence": "workbench.js:2107 String(c.file).replace(/\\$\\{id\\}/g,id).replace(/\\$\\{root\\}/g,p.root). workbench.js:1449,5456,5468,5586,5763,5779 substQ(it.cwd, { root: p.root }). prompt-panel.js:58,73 subst(item.cwd, { root: p.root }). extension.js:218 value: inp.default (치환 없음)",
+        "targets": [
+          "tools/VibeManager/workbench.js",
+          "tools/VibeManager/prompt-panel.js",
+          "tools/VibeManager/extension.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: ${root}, ${id} 만 치환. 후: 9곳 모두 paths() 전체(p)를 치환 변수로 넘김(Object.assign({}, p, { id })), extension.js:218 은 subst(inp.default, vars). 이 안 반영 뒤 20261217230711_SELF 를 다시 반영",
+        "verify": "node tools/VibeManager/test/run_all.js tools/VibeManager. 반영 전 미측정. 기대 = ${verifyDir}/${id}/x.json 이 <root>/Doc/verify/<ID>/x.json, ${beDir} 이 <root>/nscm-be 로 바뀌는 시험 추가 통과",
+        "rollback": ".bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "repair": {
+    "at": "2026-12-18T00:55:18+09:00",
+    "decision": "revise",
+    "cause": "quick.json, steps.json 을 읽는 코드가 ${root}, ${id}, ${genDir} 만 치환해 새 변수(verifyDir, tobeDir, beDir)가 남음. workbench.js:716,717,727,2067,2107 replace 사슬, workbench.js:1449,5456,5468,5586,5763,5779 substQ(cwd,{root}), prompt-panel.js:58,73 subst(cwd,{root}), orch-agent.js:274 replace(${root}), extension.js:218 inp.default 치환 없음. 반영 세션이 2026-12-18 00:53:56 에 확인하고 편집하지 않음. 반영 전 게이트는 00:52:45 통과",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-18T00-54-34_claude_orch.log",
+    "costUsd": 0.5260676000000001,
+    "sec": 44
+  },
+  "supersededBy": "20261218005519_SELF"
+}

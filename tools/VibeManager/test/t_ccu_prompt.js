@@ -18,4 +18,21 @@ const fn = (src.split('\n').findIndex(l => l.startsWith('function ccUserBox(')))
 const body = src.split('\n').slice(fn, fn + 6).join('\n');
 chk('넘칠 때만 Show more 단추, 누르면 Show less', /scrollHeight<=u\.clientHeight\+2/.test(body) && /'Show more'/.test(body) && /'Show less'/.test(body), body.slice(0, 200));
 chk('넘치지 않는 상자는 눌러도 펼침 없음', /if\(!d\.querySelector\('\.ccux'\)\)return;/.test(body));
+// 2026-12-17 R567: '/명령 + 4줄' 글도 .ccut 안에 들어가야 3줄 접기와 Show more 가 붙음
+{
+  const mk = (tag) => { const n = { tag, cls: new Set(), kids: [], text: '', appendChild(c) { this.kids.push(c); return c; }, querySelector(s) { const k = s.replace(/^\./, ''); const f = x => { for (const c of x.kids || []) { if (c.cls && c.cls.has(k)) return c; const r = f(c); if (r) return r; } return null; }; return f(this); } };
+    n.classList = { add: (...a) => a.forEach(x => n.cls.add(x)), toggle: x => (n.cls.has(x) ? (n.cls.delete(x), false) : (n.cls.add(x), true)) };
+    Object.defineProperty(n, 'className', { set(v) { String(v).split(/\s+/).filter(Boolean).forEach(x => n.cls.add(x)); } });
+    Object.defineProperty(n, 'textContent', { set(v) { n.text = String(v); }, get() { return n.text + n.kids.map(c => c.textContent || '').join(''); } });
+    return n; };
+  const document = { createElement: mk, createTextNode: v => ({ textContent: String(v) }) };
+  const elLine = src.split('\n').find(l => l.startsWith('function el(')) || '';
+  const ubLines = src.split('\n').slice(fn, fn + 5).join('\n');
+  const make = new Function('document', 'requestAnimationFrame', 'getSelection', 'ccFile', (elLine + '\n' + ubLines).replace(/\\\\/g, '\\') + '\n; return ccUserBox;');
+  const ccUserBox = make(document, () => {}, () => ({ toString: () => '' }), () => mk('a'));
+  const d = ccUserBox('/review 첫째 줄\n둘째 줄\n셋째 줄\n넷째 줄');
+  const u = d.querySelector('.ccut');
+  chk("'/명령 + 4줄' 글 = .ccut 안에 명령 이름과 본문", !!u && !!u.querySelector('.ccslash') && /넷째 줄/.test(u.textContent) && d.cls.has('slash'), u && u.textContent);
+  chk("'/명령 + 4줄' 글 = 상자 바로 아래 글자 없음(본문 전부 .ccut 안)", d.kids.every(c => c.cls && c.cls.has('ccut')), d.kids.map(c => c.cls ? [...c.cls] : c.textContent));
+}
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

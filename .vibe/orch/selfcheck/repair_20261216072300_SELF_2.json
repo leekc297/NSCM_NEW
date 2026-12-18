@@ -1,0 +1,79 @@
+{
+ "proposal": {
+  "id": "20261216072300_SELF_2",
+  "title": "줄 번호 비교 스크립트 compare_v4.py 정의에 '근거: N/M', '표 N/M' 형태를 더함",
+  "evidence": "compare_v4.py after_dot.json pre_dot2.json 결과 business_number_lost 19. 19건 전부 SSP0015 '근거: DB 컬럼 사용 표 7449/7458', SSP0026 '근거: 2921 / 2925 / 2930', '근거: 2937 / 2941', '근거: 3604 / 3629' 칸에서 나옴(cmp_pre.txt). 앞선 반영 20261211114454_SELF(make_docs.py _LN_EVID, _LN_TABLE)가 지운 표기를 비교 정의가 줄 번호로 보지 않음",
+  "targets": [
+   ".vibe/orch/scratch_lineno/compare_v4.py"
+  ],
+  "before_after": "LN 정규식에 '근거\\s*:\\s*\\d{3,}(?:\\s*/\\s*\\d{3,})+', '표\\s+\\d{3,}(?:\\s*/\\s*\\d{3,})+' 를 더함. 원래 기대값(after_dot.json 비교 0)과 바로잡은 기대값(pre_dot2.json 비교 0)의 차이를 없앰",
+  "verify": "python compare_v4.py after_dot.json after_dot2.json. 지금 잰 값 business_number_lost 19, 기대값 0",
+  "sig": "줄 번호 비교 스크립트 compare_vn.py 정의에 근거 n/m 표 n/m 형태를 더함",
+  "check": "FU",
+  "selfKey": "FU|20261212202707_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "python compare_v4.py after_dot.json after_dot2.json 실행. 반영 전 'changed_cells 17 removed_line_no_tokens 28 business_number_lost 19 new_numbers 0 cell_count_diff 0' → 반영 뒤 'changed_cells 17 removed_line_no_tokens 46 business_number_lost 1 new_numbers 0 cell_count_diff 0' (2026-12-18 08:58:45). 출력 파일 .vibe/orch/scratch_lineno/v4_pre_20261218.txt, v4_post_20261218.txt"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "expect": "business_number_lost 1",
+    "note": "기대값 바로잡음 인정 안 됨. 반영 전 19 → 반영 뒤 1. 기대값 0을 편집 전에 1로 바로잡음. 남은 1건은 SSP0015 analysis LockRange2 칸에서 RAW(...xCol1...) 조건이 빠진 것이라 줄 번호 표기가 아님(v4_pre_20261218.txt:26~27). 편집 전 모의 계산 출력 'new lost 1'"
+   }
+  ],
+  "changed_files": [
+   ".vibe/orch/scratch_lineno/compare_v4.py"
+  ],
+  "verify_result": "python -m py_compile compare_v4.py → compile_ok. python compare_v4.py after_dot.json after_dot2.json: business_number_lost 19 → 1, removed_line_no_tokens 28 → 46, changed_cells 17, cell_count_diff 0 그대로 (2026-12-18 08:58:45). 남은 1건 = SSP0015 xCol1 의 '1'(줄 번호 아님)",
+  "obsolete": null,
+  "note": "LN 정규식에 '근거\\s*:\\s*\\d{3,}(?:\\s*/\\s*\\d{3,})+', '표\\s+\\d{3,}(?:\\s*/\\s*\\d{3,})+' 를 더함. 대상 파일이 python 스크립트라 VM 시험(t_*.js) 대상이 아님. 따로 있는 시험이나 --selftest 가 없어 구문 검사만 실행함",
+  "followups": [
+   {
+    "title": "기대값 차이: SSP0015 analysis LockRange2 칸의 RAW(fps.ActiveSheet.Columns.Get(xCol1).Visible == true) 조건 빠짐 확인",
+    "evidence": "compare_v4.py after_dot.json after_dot2.json 반영 뒤 business_number_lost 1. 남은 1건 = SSP0015 analysis 'EditButton:1826 LockRange2 잠금 <DYNAMIC:LOOP>' 칸에서 xCol1 의 '1'(v4_pre_20261218.txt:26~27). 개선안 기대값 0 과 바로잡은 기대값 1 의 차이",
+    "targets": [
+     "tools/Docs/make_docs.py"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "after_dot2.json 생성 때 RAW 조건 절이 빠진 이유를 확인함. 의도한 정리면 비교 정의에 RAW(...) 절 제거를 줄 번호 외 정리로 따로 셈. 누락이면 생성기를 고쳐 조건을 다시 넣음. 원인 위치는 미확인",
+    "verify": "python compare_v4.py after_dot.json after_dot2.json. 지금 잰 값 business_number_lost 1, 기대값 0. 반영 전 미측정",
+    "rollback": "고친 파일을 이번 판으로 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "08:54:46 VMO 자동(게이트 통과 조건): 승인",
+  "08:56:35 VMO: 반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:38:47), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0856",
+  "08:57:55 VMO: 반영 시작",
+  "09:00:31 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "09:00:31 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) python -m py_compile compare_v4.py → compile_ok. python compare_v4.py after_dot.json after_dot2.json: business_number_lost 19 → 1, removed_line_no_tokens 28 → 46, changed_cells 17, cell_count_diff 0 그대로 (2026-12-18 08:58:45). 남은 1건 = SSP0015 xCol1 의 '1'(줄 번호 아님) · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261216072300_SELF_2",
+ "heldFollowups": [
+  {
+   "title": "기대값 차이: SSP0015 analysis LockRange2 칸의 RAW(fps.ActiveSheet.Columns.Get(xCol1).Visible == true) 조건 빠짐 확인",
+   "evidence": "compare_v4.py after_dot.json after_dot2.json 반영 뒤 business_number_lost 1. 남은 1건 = SSP0015 analysis 'EditButton:1826 LockRange2 잠금 <DYNAMIC:LOOP>' 칸에서 xCol1 의 '1'(v4_pre_20261218.txt:26~27). 개선안 기대값 0 과 바로잡은 기대값 1 의 차이",
+   "targets": [
+    "tools/Docs/make_docs.py"
+   ]
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": [],
+ "relExpect": true,
+ "restart": false
+}

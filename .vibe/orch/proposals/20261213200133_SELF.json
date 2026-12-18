@@ -3,7 +3,7 @@
   "at": "2026-12-13T20:01:33+09:00",
   "ms": 1797159693911,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "batch job 진행 없음 경고 n분 가 시작 대기 사유 getwaitwhy 를 읽지 않음",
   "title": "BATCH JOB 진행 없음 경고(60분)가 시작 대기 사유(getWaitWhy)를 읽지 않음",
   "evidence": "tools/VibeManager/orch-usercheck.js:1344 why 는 waitNote, approvedWait.why, claimedBy 만 읽고 1346 에서 '대기 사유 기록 없음' 경고를 냄. 소스로 확인했고 발생 사례는 미확인",
@@ -43,7 +43,48 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T22:10:14+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T22:10:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 342/342개 파일 통과(PASS 10181, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 22:09:49), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self2210"
+    },
+    {
+      "at": "2026-12-16T22:11:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T22:13:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 28개 파일 통과, 시험 25개 통과(21.2초), 문장 규칙 위반 0 · 22초(검사별 ms 구문 774, 시험 21228, 문장 규칙 250, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-16T22:13:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 22:12:29 반영 전 t_orch_usercheck.js ALL PASS(PASS 1133줄) → 22:13:00 반영 뒤 ALL PASS(PASS 1136줄), U37 새 표본 3개 PASS. node --check orch-usercheck.js, t_orch_usercheck.js = SYNTAX_OK. python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet = '문장 560 | 위반 0'(반영 전 0 → 반영 뒤 0). run_all.js 는  · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-16T22-11-16_20261213200133SELF_claude_orch.log",
+      "sec": 128,
+      "costUsd": 0.9966333999999999,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-agent.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_agent_bind_pending.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T22:18:08+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 116개 파일 통과, 시험 342/342개 파일 통과(PASS 10186, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204090824_INC",
@@ -75,5 +116,60 @@
     "tools/VibeManager/test/t_usercheck_u17_u28.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797426611330,
+  "autoFp": "cd20399927",
+  "applyStartMs": 1797426676890,
+  "aiEndMs": 1797426804715,
+  "verifyJudge": {
+    "at": "2026-12-16T22:13:32+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 28개 파일 통과, 시험 25개 통과(21.2초), 문장 규칙 위반 0 · 22초(검사별 ms 구문 774, 시험 21228, 문장 규칙 250, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self2210",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797426836023,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager. 진행 없음 70분과 setWaitWhy 표본 3개(사유 있음, 11분 지남, 사유 없음)를 추가함. 반영 전 ALL PASS(PASS 1133줄, 22:12:29) → 반영 뒤 ALL PASS(PASS 1136줄, 22:13:00)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "새 표본 출력 'PASS U37 진행 없음 + waitWhy 있음 = 경고, 대기 사유 AI 가 다른 일 중'. 상세 설명 '... 반영 중 항목 0건, 대기 사유 AI 가 다른 일 중 · 다음 a2'. 반영 전 코드에서는 상세 설명이 언제나 '대기 사유 기록 없음'임(orch-usercheck.js:1453 원문)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "22:12:29 반영 전 t_orch_usercheck.js ALL PASS(PASS 1133줄) → 22:13:00 반영 뒤 ALL PASS(PASS 1136줄), U37 새 표본 3개 PASS. node --check orch-usercheck.js, t_orch_usercheck.js = SYNTAX_OK. python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet = '문장 560 | 위반 0'(반영 전 0 → 반영 뒤 0). run_all.js 는 지시대로 실행하지 않음(묶음 끝에 VMO 게이트가 실행)",
+    "obsolete": null,
+    "note": "진행 없음 경고 조건(!why 등)은 그대로 두고 상세 설명 문구만 바꿈. 다음 항목 시작 안 됨 경고(orch-usercheck.js:1521)와 같은 방식으로 mod('orch-batch').getWaitWhy(x.now) 를 80자까지 읽음. targets 의 다른 시험 파일 24개는 이번 변경과 관계없어 고치지 않음. 같은 대상 파일의 대기 안 9건 중 앞선 반영으로 해결됐다고 확인한 안이 없어 also_resolved 는 적지 않음. 새 시험을 고치기 전 코드에서 돌려 실패하는지는 실행하지 않음.",
+    "followups": []
+  },
+  "snap": "prop_20261213200133_SELF",
+  "earlyClosed": "2026-12-16T22:13:56+09:00"
 }

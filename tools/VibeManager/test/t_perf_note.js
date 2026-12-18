@@ -12,6 +12,9 @@ try {
   const a = typeof f === 'function' ? f('조회 속도 개선 요청') : '';
   chk("'조회 속도 개선 요청' = 생성기 안내 붙음", /tools\/Gen\/pkg_perf_bench\.py/.test(a), a.slice(0, 60));
   chk('plan 과 run 새 옵션 안내(개선안 20261212085717_SELF)', /diff, plan/.test(a) && /--repeat/.test(a) && /--arraysize/.test(a) && /--session/.test(a), a.slice(0, 80));
+  // 개선안 20261217205732_SELF: 배치 SP 속도 개선 요청에 batch_perf_bench.py 안내
+  const c = typeof f === 'function' ? f('시간소요량을 보면 ANL_PSI_GLOBAL_SMALL 의 경우에도 속도개선이 필요해 보이는데, 개선 요청 드립니다.') : '';
+  chk('ANL_PSI_GLOBAL_SMALL 속도개선 요청 = batch_perf_bench.py 안내 붙음', /tools\/Gen\/batch_perf_bench\.py fetch, hist, run, diff/.test(c), c.slice(-80));
   const b = typeof f === 'function' ? f('SSP0046 버튼 오류') : 'x';
   chk("'SSP0046 버튼 오류' = 안내 없음", b === '', JSON.stringify(b));
   // 개선안 20261216043948_SELF: VMA 창(wb.free)과 화면 ID 없는 경로도 안내를 붙임

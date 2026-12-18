@@ -1,0 +1,34 @@
+{
+  "id": "20261217120812_SELF",
+  "at": "2026-12-17T12:08:12+09:00",
+  "ms": 1797476892699,
+  "source": "self",
+  "status": "pending",
+  "sig": "where 없는 selfcheck.autoapply 재발 조건을 넓은 조건으로 볼지 결정하고 t_orch_selfcheck.js 표본을 맞춤",
+  "title": "where 없는 selfcheck.autoapply 재발 조건을 넓은 조건으로 볼지 결정하고 t_orch_selfcheck.js 표본을 맞춤",
+  "evidence": "20261217112232_INC before_after 는 'where 없음 포함' 이었음. 그대로 반영하면 t_orch_selfcheck.js:279-284(20261210202522_INC 표본, recurSig events [{type:'selfcheck.autoapply'}]) 2건이 FAIL(2026-12-17 12:06 'FAIL t_orch_selfcheck.js PASS 122 FAIL 2'). 이 시험이 이번 안 대상 밖이라 where 칸이 ok, status 뿐인 조건만 넓은 조건으로 반영함(orch-recursig.js:89-94)",
+  "targets": [
+    "tools/VibeManager/orch-recursig.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_recursig.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "before_after": "전: where 없는 selfcheck.autoapply 조건은 반영 시도 이벤트 전부(성공 포함)를 셈. t_orch_selfcheck.js:279-284 가 그 셈을 기대함. 후: isBroadAutoapply 가 where 없음도 넓은 조건으로 봄. t_orch_selfcheck.js 표본을 where {ok:false, cause:'게이트'} 처럼 원인 칸 있는 조건으로 바꿔 효력 전후 비교 시험을 유지함. t_orch_recursig.js 'where 없는 selfcheck.autoapply 는 종전대로 broad 아님' 시험을 broad 로 바꿈",
+  "verify": "node tools/VibeManager/test/run_all.js tools/VibeManager --only t_orch_recursig,t_orch_selfcheck. 지금 값(12:07): PASS 57, PASS 124, FAIL 0. 기대값: FAIL 0, rs.norm({events:[{type:'selfcheck.autoapply'}]}).broad = ['event:selfcheck.autoapply']",
+  "rollback": "orch-recursig.js isBroadAutoapply 의 '!!e.where && length > 0' 조건을 되돌리고 시험 표본을 원래대로 둠",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261217112232_INC",
+  "kind": "fix",
+  "changeKind": "defect",
+  "testsAdded": [
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "waitNote": "앞 차례 대기: 20261217112234_INC"
+}

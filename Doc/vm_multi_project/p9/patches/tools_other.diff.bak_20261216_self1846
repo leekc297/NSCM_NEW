@@ -1,0 +1,662 @@
+diff --git a/tools/Analysis/asis_batch_facts.py b/tools/Analysis/asis_batch_facts.py
+--- a/tools/Analysis/asis_batch_facts.py
++++ b/tools/Analysis/asis_batch_facts.py
+@@ -16,7 +16,7 @@
+     ROOT = _vc.project_root()
+     TOOLS = _vc.tools_root()
+ except Exception:
+-    ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
++    raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
+     TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__)))
+ OUT = os.path.join(ROOT, 'Doc', 'asisfacts', 'db', 'batch')
+ os.makedirs(OUT, exist_ok=True)
+diff --git a/tools/Analysis/lookup_migrate/lookup_migrate.py b/tools/Analysis/lookup_migrate/lookup_migrate.py
+--- a/tools/Analysis/lookup_migrate/lookup_migrate.py
++++ b/tools/Analysis/lookup_migrate/lookup_migrate.py
+@@ -22,7 +22,7 @@
+     ROOT = _vc.project_root()
+     TOOLS = _vc.tools_root()
+ except Exception:
+-    ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
++    raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
+     TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__))))
+ CHAIN_ID = 'lookupmig'
+ GROUPS = ['COMMON', 'DM', 'SCP', 'SSP']
+diff --git a/tools/Analysis/perf_check/perf_check.py b/tools/Analysis/perf_check/perf_check.py
+--- a/tools/Analysis/perf_check/perf_check.py
++++ b/tools/Analysis/perf_check/perf_check.py
+@@ -22,7 +22,7 @@
+     ROOT = _vc.project_root()
+     TOOLS = _vc.tools_root()
+ except Exception:
+-    ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
++    raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
+     TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__))))
+ OWNER = 'SCM_MGR'
+ LINE = '-- ' + '=' * 110
+diff --git a/tools/Analysis/verify_query/verify_query.py b/tools/Analysis/verify_query/verify_query.py
+--- a/tools/Analysis/verify_query/verify_query.py
++++ b/tools/Analysis/verify_query/verify_query.py
+@@ -26,7 +26,7 @@
+     ROOT = _vc.project_root()
+     TOOLS = _vc.tools_root()
+ except Exception:
+-    ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
++    ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness'))
+     TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__))))
+ OWNER = 'SCM_MGR'
+ APP_USERS = ('SCMP_APP', 'SCMD_APP')
+diff --git a/tools/AsisFacts/datasets.py b/tools/AsisFacts/datasets.py
+--- a/tools/AsisFacts/datasets.py
++++ b/tools/AsisFacts/datasets.py
+@@ -31,7 +31,7 @@
+     import vibe_ctx as _vc
+     ROOT = _vc.project_root()
+ except Exception:
+-    ROOT = r'C:\Projects\NSCM'
++    ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness'))
+ OUT =os.path.join(ROOT, r'Doc\asisfacts')
+ DS = os.path.join(OUT, 'datasets')
+ DBS = (('LGCE_SCMDEV', 'db'), ('LGCE_FPDEV_TR', '_fpdb/db'))
+diff --git a/tools/AsisFacts/links.py b/tools/AsisFacts/links.py
+--- a/tools/AsisFacts/links.py
++++ b/tools/AsisFacts/links.py
+@@ -20,7 +20,7 @@
+ import csv, os, re, sys, collections
+ 
+ csv.field_size_limit(10 ** 9)
+-OUT = r'C:\Projects\NSCM\Doc\asisfacts'
++OUT = os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness')), 'Doc', 'asisfacts')
+ R = lambda f: csv.DictReader(open(os.path.join(OUT, f), encoding='utf-8-sig'))
+ norm = lambda s: re.sub(r'^\[?dbo\]?\.', '', (s or '').strip(), flags=re.I).strip('[]').upper()
+ 
+diff --git a/tools/AsisLive/asis_live_datafind.py b/tools/AsisLive/asis_live_datafind.py
+--- a/tools/AsisLive/asis_live_datafind.py
++++ b/tools/AsisLive/asis_live_datafind.py
+@@ -24,7 +24,7 @@
+ import vibe_ctx  # noqa: E402
+ ROOT = vibe_ctx.project_root()
+ P = lambda *a: os.path.join(ROOT, *a)
+-sys.path.insert(0, HERE); sys.path.insert(0, P('tools', 'DbConn'))
++sys.path.insert(0, HERE); sys.path.insert(0, __import__('os').path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness')), 'DbConn'))
+ 
+ DIV_KEY = re.compile(r'(^|_)division(_id)?$', re.I)
+ DIV_DEP = re.compile(r'^p_(site|plant|factory|line|item|sub_line|team|model)', re.I)
+diff --git a/tools/AsisLive/asis_live_rule_map.py b/tools/AsisLive/asis_live_rule_map.py
+--- a/tools/AsisLive/asis_live_rule_map.py
++++ b/tools/AsisLive/asis_live_rule_map.py
+@@ -35,7 +35,7 @@
+ def messages():
+     f = P("Doc", "asislive", "_asis_messages.json")
+     try:
+-        sys.path.insert(0, P("tools", "DbConn")); import dbconn
++        sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness')), 'DbConn')); import dbconn
+         cur = dbconn.connect("asis").cursor(); cur.execute("exec UP_FX_GetMessageInfoList @Search=?", None)
+         cols = [d[0] for d in cur.description]; M = {str(r[0]).strip(): {c: ("" if v is None else str(v)) for c, v in zip(cols, r)} for r in cur.fetchall()}
+         json.dump(M, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=0); return M, "DB"
+diff --git a/tools/AsisLive/asis_live_save.py b/tools/AsisLive/asis_live_save.py
+--- a/tools/AsisLive/asis_live_save.py
++++ b/tools/AsisLive/asis_live_save.py
+@@ -30,7 +30,7 @@
+ sys.path.append(os.path.join(HERE, "..", "Harness"))  # 2026-12-03 VMO 20261202234727_SELF_2: 프로젝트 루트 = tools/Harness/vibe_ctx.py(NSCM = 종전 tools/AsisLive/../.. 값)
+ import vibe_ctx  # noqa: E402
+ ROOT = vibe_ctx.project_root()
+-sys.path.insert(0, os.path.join(ROOT, "tools", "DbConn"))
++sys.path.insert(0, __import__('os').path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness')), 'DbConn'))
+ import asis_live_run as R
+ import asis_live_fill as F
+ import asis_live_scen_run as SR
+diff --git a/tools/AsisLive/asis_live_save_draft.py b/tools/AsisLive/asis_live_save_draft.py
+--- a/tools/AsisLive/asis_live_save_draft.py
++++ b/tools/AsisLive/asis_live_save_draft.py
+@@ -24,7 +24,7 @@
+ for _s in (sys.stdout, sys.stderr):
+     try: _s.reconfigure(encoding="utf-8", errors="replace")
+     except Exception: pass
+-sys.path.insert(0, P("tools", "DbConn"))
++sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness')), 'DbConn'))
+ SAVE = re.compile(r"save|delete|insert|upload|confirm|copy|create|apply|release|approve|reject|import|update|merge|set_", re.I)
+ DML = re.compile(r"\b(MERGE\s+INTO|MERGE|UPDATE|INSERT\s+INTO|INSERT|DELETE\s+FROM|DELETE)\s+(?:\[?dbo\]?\.)?\[?([A-Za-z_][A-Za-z0-9_]*)\]?", re.I)
+ EXEC = re.compile(r"\bEXEC(?:UTE)?\s+(?:\[?dbo\]?\.)?\[?([A-Za-z_][A-Za-z0-9_]*)\]?", re.I)
+diff --git a/tools/AsisLive/asis_live_scen_unreached.py b/tools/AsisLive/asis_live_scen_unreached.py
+--- a/tools/AsisLive/asis_live_scen_unreached.py
++++ b/tools/AsisLive/asis_live_scen_unreached.py
+@@ -22,7 +22,7 @@
+ import vibe_ctx  # noqa: E402
+ ROOT = vibe_ctx.project_root()
+ P = lambda *a: os.path.join(ROOT, *a)
+-sys.path.insert(0, P("tools", "Harness", "verify"))
++sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness')), 'Harness', 'verify'))
+ import asis_variant as V
+ csv.field_size_limit(10 ** 8)
+ for _s in (sys.stdout, sys.stderr):
+diff --git a/tools/AsisLive/asis_live_screen.py b/tools/AsisLive/asis_live_screen.py
+--- a/tools/AsisLive/asis_live_screen.py
++++ b/tools/AsisLive/asis_live_screen.py
+@@ -299,7 +299,7 @@
+         try: b_age = (time.time() - time.mktime(time.strptime(str(old.get("at"))[:19], "%Y-%m-%d %H:%M:%S"))) / 3600
+         except Exception: b_age = 1e9
+         # 2026-11-20 사용자 지시: 나이(24시간) 대신 원장 지문(tools/Harness/verify/asis_fp.py) — 원장이 같으면 오래돼도 재사용. VERIFY_ASIS_LIVE_MAX_AGE_H 를 지정했을 때만 나이도 본다
+-        sys.path.insert(0, P("tools", "Harness", "verify")); import asis_fp
++        sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness')), 'Harness', 'verify')); import asis_fp
+         fp_ok, fp_why = asis_fp.same(mid, "bundle")
+         age_ok = (b_age <= max_age) if os.environ.get("VERIFY_ASIS_LIVE_MAX_AGE_H") else True
+         if not (old.get("status") == "OK" and fp_ok and age_ok) and old.get("status") == "OK": print("[새로 실측] %s 직전 묶음(%s)을 쓰지 않음 — %s" % (mid, old.get("at"), fp_why if not fp_ok else "지정한 나이 기준 %s시간 초과" % max_age))
+@@ -387,7 +387,7 @@
+         out["status"] = "OK" if not bad else "PARTIAL"; out["end"] = now()
+         if out["status"] == "OK":  # 2026-11-20 이 묶음이 어느 원장 기준인지 남김(다음 실행 재사용 판단 · asis_fp.py)
+             try:
+-                sys.path.insert(0, P("tools", "Harness", "verify")); import asis_fp; asis_fp.record(mid, "bundle", "screen_bundle")
++                sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness')), 'Harness', 'verify')); import asis_fp; asis_fp.record(mid, "bundle", "screen_bundle")
+             except Exception as _e: print("[원장 지문 기록 실패] %s" % _e)
+         save(mid, out)
+         print("\n[%s] %s AS-IS 런처 실측 묶음 · 단계 %d · 실패 %d%s · %ds" % (out["status"], mid, len(st), len(bad), (" (" + ", ".join("%s rc=%s" % (s["step"][:14], s["rc"]) for s in bad) + ")") if bad else "", sum(s["sec"] for s in st)))
+diff --git a/tools/AsisLive/asis_live_sheet_nav.py b/tools/AsisLive/asis_live_sheet_nav.py
+--- a/tools/AsisLive/asis_live_sheet_nav.py
++++ b/tools/AsisLive/asis_live_sheet_nav.py
+@@ -17,7 +17,7 @@
+ import vibe_ctx  # noqa: E402
+ ROOT = vibe_ctx.project_root()
+ P = lambda *a: os.path.join(ROOT, *a)
+-sys.path.insert(0, P('tools', 'Harness', 'verify'))
++sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness')), 'Harness', 'verify'))
+ import asis_variant as AV  # noqa: E402
+ 
+ csv.field_size_limit(10 ** 8)
+diff --git a/tools/AsisLocal/asis_env_check.py b/tools/AsisLocal/asis_env_check.py
+--- a/tools/AsisLocal/asis_env_check.py
++++ b/tools/AsisLocal/asis_env_check.py
+@@ -19,7 +19,7 @@
+     ROOT = _vc.project_root()
+     TOOLS = _vc.tools_root()
+ except Exception:
+-    ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
++    raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
+     TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__)))
+ GSCM = os.path.join(ROOT, "GSCM")
+ LAUNCH_DIR = os.path.join(GSCM, "02.Launcher", "GSCM.Launcher", "bin", "Debug")
+diff --git a/tools/AsisLocal/audit_foxquery.py b/tools/AsisLocal/audit_foxquery.py
+--- a/tools/AsisLocal/audit_foxquery.py
++++ b/tools/AsisLocal/audit_foxquery.py
+@@ -12,7 +12,7 @@
+     import vibe_ctx as _vc
+     ROOT = _vc.project_root()
+ except Exception:
+-    ROOT = r"C:\Projects\NSCM"
++    ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness'))
+ SRC = os.path.join(ROOT, "GSCM")
+ FQ = os.path.join(SRC, "_asis_local", "04.WSL", "FoxQuery")
+ OUT = os.path.join(SRC, "_build_logs", "foxquery_missing.csv")
+diff --git a/tools/AsisLocal/force_asis_mssql.py b/tools/AsisLocal/force_asis_mssql.py
+--- a/tools/AsisLocal/force_asis_mssql.py
++++ b/tools/AsisLocal/force_asis_mssql.py
+@@ -12,7 +12,7 @@
+     import vibe_ctx as _vc
+     ROOT = _vc.project_root()
+ except Exception:
+-    ROOT = r"C:\Projects\NSCM"
++    ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness'))
+ DST = os.path.join(ROOT, "GSCM", "_asis_local", "04.WSL")
+ env = {}
+ for line in open(os.path.join(ROOT, ".env.asis"), encoding="utf-8-sig"):
+diff --git a/tools/AsisLocal/gen_foxquery_supplement.py b/tools/AsisLocal/gen_foxquery_supplement.py
+--- a/tools/AsisLocal/gen_foxquery_supplement.py
++++ b/tools/AsisLocal/gen_foxquery_supplement.py
+@@ -13,7 +13,7 @@
+     import vibe_ctx as _vc
+     ROOT = _vc.project_root()
+ except Exception:
+-    ROOT = r"C:\Projects\NSCM"
++    ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness'))
+ SRC = os.path.join(ROOT, "GSCM")
+ FQ = os.path.join(SRC, "_asis_local", "04.WSL", "FoxQuery")
+ APPLY = "--apply" in sys.argv
+diff --git a/tools/AsisLocal/make_local_wsl.py b/tools/AsisLocal/make_local_wsl.py
+--- a/tools/AsisLocal/make_local_wsl.py
++++ b/tools/AsisLocal/make_local_wsl.py
+@@ -11,7 +11,7 @@
+     import vibe_ctx as _vc
+     ROOT = _vc.project_root()
+ except Exception:
+-    ROOT = r"C:\Projects\NSCM"
++    ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness'))
+ SRC = os.path.join(ROOT, "GSCM", "04.WSL")
+ DST = os.path.join(ROOT, "GSCM", "_asis_local", "04.WSL")
+ 
+diff --git a/tools/CommonSync/common_sync.py b/tools/CommonSync/common_sync.py
+--- a/tools/CommonSync/common_sync.py
++++ b/tools/CommonSync/common_sync.py
+@@ -40,7 +40,7 @@
+     ROOT = _vc.project_root()
+     TOOLS = _vc.tools_root()
+ except Exception:
+-    ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
++    ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness'))
+     TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__)))
+-STATE = os.path.join(HERE, 'state.json')
++STATE = os.path.join(ROOT, 'tools', 'CommonSync', 'state.json')
+ SCOPE = ['apps', 'features', 'packages', 'public', 'configs']
+@@ -57,7 +57,7 @@
+ BE_GIT_READONLY = {'status', 'diff', 'config', 'rev-parse'}
+ def be_local_keep():
+     """be_local_keep.txt — 환경 파일과 한 쌍으로 동작해 로컬에 그대로 둬야 하는 BE 소스(작업 모드 무관)"""
+-    p = os.path.join(HERE, 'be_local_keep.txt')
++    p = os.path.join(ROOT, 'tools', 'CommonSync', 'be_local_keep.txt')
+     if not os.path.exists(p): return ()
+     return tuple(l.strip() for l in open(p, encoding='utf-8-sig') if l.strip() and not l.strip().startswith('#'))
+ def keep_match(rel, pats):
+diff --git a/tools/CommonSync/screen_sync.py b/tools/CommonSync/screen_sync.py
+--- a/tools/CommonSync/screen_sync.py
++++ b/tools/CommonSync/screen_sync.py
+@@ -26,7 +26,7 @@
+     TOOLS = _vc.tools_root()
+     HARNESS_FILE = _vc.harness_file()
+ except Exception:
+-    ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
++    ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness'))
+     TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__)))
+     HARNESS_FILE = _vc_os.path.join(TOOLS, 'Harness', 'harness.json')
+ sys.path.insert(0, os.path.join(TOOLS, 'Harness', 'verify'))
+diff --git a/tools/DbConn/dbconn.py b/tools/DbConn/dbconn.py
+--- a/tools/DbConn/dbconn.py
++++ b/tools/DbConn/dbconn.py
+@@ -23,7 +23,7 @@
+     ROOT = _vc.project_root()
+     TOOLS = _vc.tools_root()
+ except Exception:
+-    ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
++    ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness'))
+     TOOLS = os.path.dirname(HERE)
+ CFG_PATH = os.environ.get('DBCONN_JSON', os.path.join(TOOLS, 'DbConn', 'dbconn.json'))
+ 
+diff --git a/tools/Env/fe_gen_i18n.py b/tools/Env/fe_gen_i18n.py
+--- a/tools/Env/fe_gen_i18n.py
++++ b/tools/Env/fe_gen_i18n.py
+@@ -20,7 +20,7 @@
+     ROOT = _vc.project_root()
+     TOOLS = _vc.tools_root()
+ except Exception:
+-    ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
++    raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
+     TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__)))
+ FE = os.path.join(ROOT, 'nscm-fe')
+ LOCAL = 'http://127.0.0.1:8080/admin/message'
+diff --git a/tools/Role/4gl/asis_build.py b/tools/Role/4gl/asis_build.py
+--- a/tools/Role/4gl/asis_build.py
++++ b/tools/Role/4gl/asis_build.py
+@@ -22,7 +22,7 @@
+ import sys
+ import time
+ 
+-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
++ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness'))
+ GSCM = os.path.join(ROOT, 'GSCM')
+ UIL = os.path.join(GSCM, '06.UIL')
+ LOG_DIR = os.path.join(GSCM, '_build_logs')
+diff --git a/tools/Role/4gl/asis_measure_fail.py b/tools/Role/4gl/asis_measure_fail.py
+--- a/tools/Role/4gl/asis_measure_fail.py
++++ b/tools/Role/4gl/asis_measure_fail.py
+@@ -29,7 +29,7 @@
+ import re
+ import sys
+ 
+-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
++ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness'))
+ OUT_REL = "Doc/VMO_ROLES/4gl/asis_measure_fail.csv"
+ CATS = ["서버 미기동", "IIS 미등록 앱", "FoxQuery 미정의", "DB 연결", "기타"]
+ SCREEN_RX = re.compile(r"(?<![A-Z0-9])((?:DMF|SCP|SSP|SCM|COM|DM|FP)\d{4,5}[A-Z]?)(?![0-9])")
+diff --git a/tools/Role/4gl/test_asis_build.py b/tools/Role/4gl/test_asis_build.py
+--- a/tools/Role/4gl/test_asis_build.py
++++ b/tools/Role/4gl/test_asis_build.py
+@@ -12,7 +12,7 @@
+ import sys
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
++ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness'))
+ TOOL = os.path.join(HERE, 'asis_build.py')
+ LOGS = os.path.join(ROOT, 'GSCM', '_build_logs')
+ BASE = {'SCP0041': ('build12_scp0041.log', 228), 'SCP0112': ('build10_scp0112.log', 280)}
+diff --git a/tools/Role/4gl/test_skill_asis_local.py b/tools/Role/4gl/test_skill_asis_local.py
+--- a/tools/Role/4gl/test_skill_asis_local.py
++++ b/tools/Role/4gl/test_skill_asis_local.py
+@@ -8,7 +8,7 @@
+ """
+ import os, re, sys
+ 
+-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
++ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness'))
+ for s in (sys.stdout, sys.stderr):
+     try: s.reconfigure(encoding="utf-8", errors="replace")
+     except Exception: pass
+diff --git a/tools/Role/consultant/test_noop_apply.js b/tools/Role/consultant/test_noop_apply.js
+--- a/tools/Role/consultant/test_noop_apply.js
++++ b/tools/Role/consultant/test_noop_apply.js
+@@ -16,7 +16,7 @@
+ ok('T2 --selftest ALL PASS 3', /ALL PASS 3/.test(st), st);
+ 
+ const { run } = require(tool);
+-const rows = run({ root: path.resolve(__dirname, '..', '..', '..'), date: '20261209', all: false });
++const rows = run({ root: require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot(), date: '20261209', all: false });
+ const want = ['20261209012340_SELF', '20261209013439_SELF'];
+ for (const id of want) {
+   const r = rows.find(x => x.id === id);
+diff --git a/tools/Role/dba/combo_sql_lint.py b/tools/Role/dba/combo_sql_lint.py
+--- a/tools/Role/dba/combo_sql_lint.py
++++ b/tools/Role/dba/combo_sql_lint.py
+@@ -21,7 +21,7 @@
+     pass
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
++ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness'))
+ BE_MAX = 4000
+ KEY_RE = re.compile(r'@(\w+)', re.ASCII)  # Java Pattern \w 기본 = [a-zA-Z_0-9]
+ ALLOWED_CTRL = {9, 10, 13}
+@@ -204,7 +204,7 @@
+     ap.add_argument('--like', default=None, help='SQL_ID LIKE 조건')
+     ap.add_argument('--out', default=os.path.join(ROOT, 'Doc', 'VMO_ROLES', 'dba', 'combo_sql_lint.csv'))
+     a = ap.parse_args()
+-    sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
++    sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness')), 'DbConn'))
+     from dbconn import connect
+     t0 = time.time()
+     try:
+diff --git a/tools/Role/dbeng/batch_chain.py b/tools/Role/dbeng/batch_chain.py
+--- a/tools/Role/dbeng/batch_chain.py
++++ b/tools/Role/dbeng/batch_chain.py
+@@ -31,7 +31,7 @@
+ import sys, os, io, re, csv, json, argparse, datetime, glob
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
++ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness'))
+ OUT_DIR = os.path.join(ROOT, 'Doc', 'VMO_ROLES', 'dbeng')
+ 
+ LOG_SP = 'PR_SCM_SYS_LOG_BATCH'
+diff --git a/tools/Role/dbeng/batch_orphan_check.py b/tools/Role/dbeng/batch_orphan_check.py
+--- a/tools/Role/dbeng/batch_orphan_check.py
++++ b/tools/Role/dbeng/batch_orphan_check.py
+@@ -54,8 +54,8 @@
+ import sys, os, io, re, json, argparse, datetime, subprocess, tempfile, time
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+-sys.path.insert(0, os.path.join(ROOT, 'tools', 'Analysis', 'perf_check'))
++ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness'))
++sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness')), 'Analysis', 'perf_check'))
+ import perf_check as pc   # block, batch_text, tag_of, q, inlist, LINE 공용(일괄 실행 파일 표지를 perf_check reply 와 같게 둠)
+ 
+ OBJ_TYPES = "('PROCEDURE', 'FUNCTION', 'PACKAGE', 'PACKAGE BODY')"
+@@ -68,7 +68,7 @@
+ 
+ 
+ def connect():
+-    sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
++    sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness')), 'DbConn'))
+     import dbconn
+     t = dbconn.connect('tobe')
+     t.autocommit = False
+@@ -293,7 +293,7 @@
+ 
+ def sqlplus_run(meta, d):
+     """_일괄.sql 을 SQL*Plus 로 통째 실행. 접속 문자열은 BOM 없는 러너 파일 안에 둠(argv 에 비밀번호 안 남김)"""
+-    sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
++    sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness')), 'DbConn'))
+     import dbconn
+     r = dbconn.resolve('tobe')
+     tmp = tempfile.mkdtemp(prefix='bo_sqlplus_')
+diff --git a/tools/Role/fe/fe_backlog.py b/tools/Role/fe/fe_backlog.py
+--- a/tools/Role/fe/fe_backlog.py
++++ b/tools/Role/fe/fe_backlog.py
+@@ -33,7 +33,7 @@
+ import sys
+ from collections import Counter, OrderedDict
+ 
+-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
++ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness'))
+ VERIFY = os.path.join(ROOT, 'Doc', 'verify')
+ DEFAULT_OUT = os.path.join(ROOT, 'Doc', 'VMO_ROLES', 'fe', 'fe_backlog.csv')
+ FILES_CSV = os.path.join(ROOT, 'Doc', 'tobefacts', 'files.csv')
+diff --git a/tools/Role/fe/test_fe_guide.py b/tools/Role/fe/test_fe_guide.py
+--- a/tools/Role/fe/test_fe_guide.py
++++ b/tools/Role/fe/test_fe_guide.py
+@@ -12,7 +12,7 @@
+ import subprocess
+ import sys
+ 
+-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
++ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness'))
+ REFS = [
+     'Doc/verify/SCP0104/FE_GUIDE_20261118_1030.md',
+     'Doc/verify/SCP0111/FE_GUIDE_20261119_1340.md',
+diff --git a/tools/Role/pm/skills/role-pm-resplit/resplit_check.test.js b/tools/Role/pm/skills/role-pm-resplit/resplit_check.test.js
+--- a/tools/Role/pm/skills/role-pm-resplit/resplit_check.test.js
++++ b/tools/Role/pm/skills/role-pm-resplit/resplit_check.test.js
+@@ -2,7 +2,7 @@
+ // 1) SKILL.md 머리 2) orch-roles.js 줄 값 3) 근거 경로 존재 4) 2026-12-09 PM 점검 16건 배정 대조. DB 안 씀, 읽기만 함.
+ 'use strict';
+ const fs = require('fs'); const path = require('path');
+-const ROOT = path.resolve(__dirname, '..', '..', '..', '..', '..');
++const ROOT = require(path.join(__dirname, '..', '..', '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const rd = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
+ let pass = 0, fail = 0; const bad = [];
+ function ok(name, cond, why) { if (cond) pass++; else { fail++; bad.push(`${name}${why ? ` : ${why}` : ''}`); } }
+diff --git a/tools/Role/security/api_authz.py b/tools/Role/security/api_authz.py
+--- a/tools/Role/security/api_authz.py
++++ b/tools/Role/security/api_authz.py
+@@ -23,7 +23,7 @@
+ import re
+ import sys
+ 
+-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
++ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness'))
+ DEF_SRC = os.path.join(ROOT, "nscm-be", "src", "main", "java")
+ DEF_YML = os.path.join(ROOT, "nscm-be", "src", "main", "resources")
+ DEF_OUT = os.path.join(ROOT, "Doc", "VMO_ROLES", "security", "api_authz.csv")
+diff --git a/tools/Role/security/claude_perm.py b/tools/Role/security/claude_perm.py
+--- a/tools/Role/security/claude_perm.py
++++ b/tools/Role/security/claude_perm.py
+@@ -224,7 +224,7 @@
+ def main(argv=None):
+     ap = argparse.ArgumentParser()
+     here = os.path.dirname(os.path.abspath(__file__))
+-    ap.add_argument("--root", default=os.path.abspath(os.path.join(here, "..", "..", "..")))
++    ap.add_argument("--root", default=(lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness')))
+     ap.add_argument("--out", default=None)
+     a = ap.parse_args(argv)
+     out = a.out or os.path.join(a.root, "Doc", "VMO_ROLES", "security", "claude_perm.csv")
+diff --git a/tools/Role/security/dep_audit.py b/tools/Role/security/dep_audit.py
+--- a/tools/Role/security/dep_audit.py
++++ b/tools/Role/security/dep_audit.py
+@@ -29,7 +29,7 @@
+ import zipfile
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-DEFAULT_ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
++DEFAULT_ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness'))
+ 
+ AUDIT_COLS = ["source", "ecosystem", "package", "version", "vuln_id", "aliases",
+               "severity", "fixed_version", "status", "line", "note"]
+diff --git a/tools/Role/security/inject_scan.py b/tools/Role/security/inject_scan.py
+--- a/tools/Role/security/inject_scan.py
++++ b/tools/Role/security/inject_scan.py
+@@ -26,7 +26,7 @@
+ import re
+ import sys
+ 
+-ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
++ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness'))
+ SKIP_DIRS = {"node_modules", "dist", "build", ".git", "coverage", ".turbo", "target", "bin", "out"}
+ PRIORITY = ["request", "meta", "server-built", "static"]
+ JAVA_WORDS = {"new", "null", "true", "false", "this", "super", "return", "String", "Integer", "int",
+diff --git a/tools/Role/security/secret_scan.py b/tools/Role/security/secret_scan.py
+--- a/tools/Role/security/secret_scan.py
++++ b/tools/Role/security/secret_scan.py
+@@ -27,7 +27,7 @@
+ import sys
+ import time
+ 
+-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
++ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness'))
+ DEFAULT_FOLDERS = ["tools", "nscm-fe", "nscm-be", "Doc", ".claude", ".vibe/logs"]
+ DEFAULT_OUT = "Doc/VMO_ROLES/security/secret_scan.csv"
+ DEFAULT_FOLDERS_OUT = "Doc/VMO_ROLES/security/secret_scan_folders.csv"
+diff --git a/tools/Role/solution/forbidden_scan.py b/tools/Role/solution/forbidden_scan.py
+--- a/tools/Role/solution/forbidden_scan.py
++++ b/tools/Role/solution/forbidden_scan.py
+@@ -42,7 +42,7 @@
+ import sys
+ import time
+ 
+-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
++ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness'))
+ DEFAULT_TARGETS = [
+     "nscm-fe/packages/foundation",
+     "nscm-fe/packages/shared",
+diff --git a/tools/AsisLive/asis_live_fill.py b/tools/AsisLive/asis_live_fill.py
+--- a/tools/AsisLive/asis_live_fill.py
++++ b/tools/AsisLive/asis_live_fill.py
+@@ -49,7 +49,7 @@
+     """그 Plan Group 에 계획이 있는 날짜 — 최근 순 n개 (AS-IS DB 읽기 전용)"""
+     k = ("dates", instance)
+     if k in _FP_DATE: return _FP_DATE[k]
+-    sys.path.insert(0, os.path.join(R.ROOT, "tools", "DbConn"))
++    sys.path.insert(0, os.path.join(R.vibe_ctx.tools_root(), "DbConn"))
+     from dbconn import connect
+     with connect("asis") as cx:
+         cur = cx.cursor()
+@@ -90,7 +90,7 @@
+ 
+ def fp_latest_date(instance):
+     if instance in _FP_DATE: return _FP_DATE[instance]
+-    sys.path.insert(0, os.path.join(R.ROOT, "tools", "DbConn"))
++    sys.path.insert(0, os.path.join(R.vibe_ctx.tools_root(), "DbConn"))
+     from dbconn import connect
+     with connect("asis") as cx:
+         cur = cx.cursor()
+diff --git a/tools/CloudPkg/cloud_pkg.py b/tools/CloudPkg/cloud_pkg.py
+--- a/tools/CloudPkg/cloud_pkg.py
++++ b/tools/CloudPkg/cloud_pkg.py
+@@ -69,7 +69,7 @@
+     TOOLS = _vc.tools_root()
+     HARNESS_FILE = _vc.harness_file()
+ except Exception:
+-    ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
++    ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness'))
+     TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__)))
+     HARNESS_FILE = _vc_os.path.join(TOOLS, 'Harness', 'harness.json')
+ sys.path.insert(0, os.path.join(TOOLS, 'DbConn'))
+diff --git a/tools/DbConn/golden.py b/tools/DbConn/golden.py
+--- a/tools/DbConn/golden.py
++++ b/tools/DbConn/golden.py
+@@ -777,7 +777,7 @@
+         # 2026-11-18 미검증 해소(SCP0096 A7 3행 '파라미터 값 미정'): 빈 값은 ① AS-IS SP 선언 기본값으로 채우고 ② 본문이 '@인자 = ''' 로 빈 값을 전체로 다루면 의도된 빈 값으로 본다
+         _blank_ok = set()
+         try:
+-            sys.path.insert(0, os.path.join(HARNESS_DIR, 'verify'))
++            sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'Harness', 'verify'))
+             import asis_sp_src as _src
+             _dd = _src.sp_declared_defaults(sp)
+             for _k, _v in list(params.items()):
+diff --git a/tools/Role/consultant/consult_followup.js b/tools/Role/consultant/consult_followup.js
+--- a/tools/Role/consultant/consult_followup.js
++++ b/tools/Role/consultant/consult_followup.js
+@@ -211,7 +211,7 @@
+   const a = process.argv.slice(2);
+   if (a.includes('--selftest')) return selftest();
+   const arg = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
+-  const root = path.resolve(arg('--root') || path.join(__dirname, '../../..'));
++  const root = path.resolve(arg('--root') || require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot());
+   const date = arg('--date') || ymd(new Date());
+   const out = path.resolve(arg('--out') || path.join(root, 'Doc/VMO_ROLES/consultant'));
+   const res = run({ root });
+diff --git a/tools/Role/consultant/doc_drift.js b/tools/Role/consultant/doc_drift.js
+--- a/tools/Role/consultant/doc_drift.js
++++ b/tools/Role/consultant/doc_drift.js
+@@ -134,9 +134,9 @@
+ }
+ 
+ function run(o) {
+-  const root = path.resolve(o.root || path.join(__dirname, '..', '..', '..'));
+-  const rolesF = o.roles || path.join(root, 'tools', 'VibeManager', 'orch-roles.js');
+-  const brandF = o.brand || path.join(root, 'tools', 'VibeManager', 'BRAND.md');
++  const ctx = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')); const root = path.resolve(o.root || ctx.projectRoot()); const toolsDir = root === path.resolve(ctx.projectRoot()) ? ctx.toolsRoot() : path.join(root, 'tools');
++  const rolesF = o.roles || path.join(toolsDir, 'VibeManager', 'orch-roles.js');
++  const brandF = o.brand || path.join(toolsDir, 'VibeManager', 'BRAND.md');
+   const docFiles = o.docs ? String(o.docs).split(',').map(s => path.resolve(root, s.trim())) : defaultDocs(root);
+   const roles = loadRoles(rolesF);
+   const oldNames = oldNamesOf(readText(brandF));
+diff --git a/tools/Role/consultant/noop_apply.js b/tools/Role/consultant/noop_apply.js
+--- a/tools/Role/consultant/noop_apply.js
++++ b/tools/Role/consultant/noop_apply.js
+@@ -90,10 +90,10 @@
+ }
+ 
+ function run(opt) {
+-  const root = opt.root;
++  const root = opt.root; const ctx = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')); const toolsDir = path.resolve(root) === path.resolve(ctx.projectRoot()) ? ctx.toolsRoot() : path.join(root, 'tools');
+   const recs = readJsonl(path.join(root, '.vibe/orch/history/cl_records.jsonl'));
+   const times = applyTimes(path.join(root, '.vibe/orch/events.jsonl'));
+-  const rb = rollbackLines(path.join(root, 'tools/VibeManager/CHANGELOG.md'));
++  const rb = rollbackLines(path.join(toolsDir, 'VibeManager/CHANGELOG.md'));
+   const propDir = path.join(root, '.vibe/orch/proposals');
+ 
+   // id 별 반영 기록과 되돌림 여부
+@@ -196,7 +196,7 @@
+   const a = process.argv.slice(2);
+   if (a.includes('--selftest')) process.exit(selftest());
+   const get = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
+-  const root = path.resolve(get('--root') || path.join(__dirname, '..', '..', '..'));
++  const root = path.resolve(get('--root') || require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot());
+   const rows = run({ root, date: get('--date'), all: a.includes('--all') });
+   const txt = rows.map(r => JSON.stringify(r)).join('\n') + (rows.length ? '\n' : '');
+   const out = get('--out');
+diff --git a/tools/Role/dba/pivot_col_limit.py b/tools/Role/dba/pivot_col_limit.py
+--- a/tools/Role/dba/pivot_col_limit.py
++++ b/tools/Role/dba/pivot_col_limit.py
+@@ -18,7 +18,7 @@
+ """
+ import argparse, csv, datetime, pathlib, re, sys, time
+ 
+-ROOT = pathlib.Path(__file__).resolve().parents[3]
++ROOT = pathlib.Path((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness')))
+ LIMIT = 1000
+ 
+ # ---------------------------------------------------------------- 원문 가리기
+diff --git a/tools/Role/dba/test_combo_sql_lint.py b/tools/Role/dba/test_combo_sql_lint.py
+--- a/tools/Role/dba/test_combo_sql_lint.py
++++ b/tools/Role/dba/test_combo_sql_lint.py
+@@ -45,7 +45,7 @@
+ 
+ 
+ def test_db():
+-    sys.path.insert(0, os.path.join(L.ROOT, 'tools', 'DbConn'))
++    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), 'DbConn'))
+     from dbconn import connect
+     with connect('tobe') as cx:
+         cx.call_timeout = 30000
+diff --git a/tools/Role/dba/test_pivot_col_limit.py b/tools/Role/dba/test_pivot_col_limit.py
+--- a/tools/Role/dba/test_pivot_col_limit.py
++++ b/tools/Role/dba/test_pivot_col_limit.py
+@@ -3,7 +3,7 @@
+ import pathlib, sys, tempfile, unittest
+ 
+ HERE = pathlib.Path(__file__).resolve().parent
+-ROOT = HERE.parents[2]
++ROOT = pathlib.Path((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness')))
+ sys.path.insert(0, str(HERE))
+ import pivot_col_limit as pcl  # noqa: E402
+ 
+diff --git a/tools/Role/dbeng/batch_duration_rank.py b/tools/Role/dbeng/batch_duration_rank.py
+--- a/tools/Role/dbeng/batch_duration_rank.py
++++ b/tools/Role/dbeng/batch_duration_rank.py
+@@ -35,7 +35,7 @@
+ from decimal import Decimal, ROUND_HALF_UP
+ from pathlib import Path
+ 
+-ROOT = Path(__file__).resolve().parents[3]
++ROOT = Path((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness')))
+ BRACKET_MMSS = re.compile(r"\[(\d{1,4}):(\d{2})\]")
+ # 호출 1번에 START 를 2번 남기는 SP(진행순서_20261204.md 25, 36행). --double-start 를 주면 이 목록 대신 씀
+ KNOWN_DOUBLE_START = ("PR_SCP_XLS_PSI_GLOBAL_S", "PR_SCP_RPT_GLOBAL_PSI_STD_DIO")

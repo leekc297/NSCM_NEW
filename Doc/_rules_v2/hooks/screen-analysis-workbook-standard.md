@@ -17,6 +17,8 @@
 > 4. AS-IS 는 개요의 AS-IS 폼 1줄, 머리글에 AS-IS 가 들어간 대조 칸, 대조 시트에만 둠. AS-IS 컨트롤 이름(cbo, txt, lbl 같은 접두어 이름), 화면 클래스 이름, AS-IS 소스 경로(06.UIL, .Designer.cs), AS-IS SP 이름은 본문에 쓰지 않음
 > 5. AS-IS 에만 있고 TO-BE 화면에 없는 항목은 본문에 넣지 않고 대조 칸에 제외, 미구현 사유와 함께 적음
 > 6. 생성 뒤 보고 전에 python tools/Docs/doc_basis_check.py design <화면ID> <설계서 파일> 종료코드 0 확인(규칙 10_RULES_KEEP.md H25)
+> 7. 용어 = tools/Docs/design_doc_words.json(사용자 지시 2026-12-16). SP 배선 → SP 호출 관계, 게이트 → 실행 조건, 잠김 → 비활성화, 누르면 → 클릭하면 등 24개. (SP 배선 없음), (미배선) 문구와 6.EVENT, 8.API·SP 근거(파일:줄) 열, 7.VALIDATION 사용 위치 열은 넣지 않음. 보고 전 python tools/Docs/design_words.py check <설계서> 종료코드 0 확인(규칙 10_RULES_KEEP.md H26)
+> 8. 설계서 구성(사용자 지시 2026-12-17 화면설계서보완_20261217.xlsx). 근거, 건수, 캡처 시점 값, AS-IS 대조 조건, 사용 위치 열과 '메타에 등록됐고 캡처 시점 화면에 없는 버튼', '화면 소스에 정의한 열' 구역을 넣지 않음. 5.GRID = 그리드마다 컬럼 스펙 표. 팝업은 화면별 설계서에 넣지 않고 SCP_SSP_팝업_화면설계서(popup_book.py)에 모음(규칙 10_RULES_KEEP.md H27)
 >
 > 짝: anti-simplification(전수·누락0) / #101 ui-work-entry-playbook / oracle-db-workflow(SP·메타 실측) / figma-layout-parity-mandatory(§1.5)
 

@@ -48,6 +48,7 @@ Git 설정 core.autocrlf 가 true 라서 `git apply` 를 그대로 쓰면 패치
 - 확인: `git -c core.autocrlf=false apply --check <패치>`
 - 적용: `git -c core.autocrlf=false apply <패치>`
 - 되돌림 확인: `git -c core.autocrlf=false apply --check -R <패치>`
+- 팩 시험 전 사본 갱신: 원본 tools/packs 를 %TEMP%/p9_rehearsal/VibeCore/packs 로 다시 복사한 뒤 packs.diff(또는 수동 절 patches/manual/packs/tobe-*.diff 4개, VibeCore 에서 `-p2`)를 적용함. NSCM 사본의 tools/packs 는 지운 뒤 팩 selftest 를 잼. 2026-12-16 18:54 반영 실패 원인 = 사본 oracle19c pack.json 이 12-04 판(799B)이라 tobeDb.compile 키 없음(원본 8466B)
 
 %TEMP%/p9_tools/p9_rehearsal_apply.py, apply_1515.py 는 `git apply` 를 조건 없이 부름. 이 두 스크립트로 적용하면 아래 줄바꿈 확인에서 0건이 아님.
 

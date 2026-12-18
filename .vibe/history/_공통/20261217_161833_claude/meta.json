@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-17T16:18:33+09:00",
+  "end": "2026-12-17T16:19:10+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "남은 항목 진행해 주세요. 1) BATCH JOB B20261216_051801 마무리: 남은 30건이 VMO에서 진행 중입니다. 2) 요청 BQ20261217_161711 진행: BATCH JOB이 끝난 뒤 VMO가 시작합니다.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-17T16-18-33_claude_wb2.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

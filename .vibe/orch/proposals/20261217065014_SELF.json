@@ -1,0 +1,119 @@
+{
+  "id": "20261217065014_SELF",
+  "at": "2026-12-17T06:50:14+09:00",
+  "ms": 1797457814199,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/analysis/perf_check/perf_check.py|un원문판대조는줄수해시가사내와같은지sameascorp만봄n일때어느회차변",
+  "title": "사용자 지시 R604 같은 문제: tools/Analysis/perf_check/perf_check.py:109 [U0-1] 원문 판 대조는 줄 수, 해시가 사내와 같은지(SAME_AS_CORP)만 봄. N 일 때 어느 회차 변경이 빠졌는지 알 수 없음",
+  "evidence": "규칙 R604 \"클라우드 패키지를 여러 회차 나눠 준 속도 보완은 다음 보완 전에 회차별 변경 표시 건수, LAST_DDL, 본문 길이를 한 번에 조회하는 적용 단계 점검 쿼리를 주고, 회신 결과로 빠진 회차만 다시 넣음\" (원래 지시 2026-12-15 17:59 \"현현재 클라우드에 적용된 부분에 어디부터 어디까지 인지 점검하는 쿼리 생성하고, 쿼리의 결과 회신 후 누락된 보완 필요분 보완할 수 있도록 해주세요.\") · tools/Analysis/perf_check/perf_check.py:109 def version_sql(vers):",
+  "targets": [
+    "tools/Analysis/perf_check/perf_check.py"
+  ],
+  "before_after": "사내 원문에서 [E20\\d{6}-…] 표시를 모아 표시별 사내 건수와 클라우드 건수를 비교하는 [U0-2] 블록과 LAST_DDL 칸을 추가함. selftest 에 표시 2종 표본을 더함",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Analysis/perf_check/perf_check.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T08:47:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:48:18+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:38:47), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0848"
+    },
+    {
+      "at": "2026-12-18T08:49:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T08:54:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18T08:54:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전 → 반영 뒤: python perf_check.py --selftest 08:50:43 ALL PASS(20건) → 08:52:21 ALL PASS(23건, 추가 3건 PASS: '변경 표시 취합: 2종, 줄 수(같은 줄 2번 = 1줄), 형식 아닌 글 제외', '회차별 대조 쿼리: 표시 2종, 사내 줄 수, 클라우드 줄 수, LAST_DDL 칸', '배치: 표시 있으면 [L0-2] 가 [L0-1] 다음, 없으면 생략'). py_compile COMPILE_OK. 사내 ZIOUI1 08:52 src_tags = 4건(PKG · 변경 5개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T08-49-33_20261217065014SELF_claude_orch.log",
+      "sec": 209,
+      "costUsd": 1.3906430000000003,
+      "files": [
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/CloudPkg/patchgen.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/rules/10_RULES_KEEP.md"
+      ]
+    },
+    {
+      "at": "2026-12-18T09:07:47+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "plain": {
+    "what": "클라우드 패키지를 여러 회차 나눠 준 속도 보완은 다음 보완 전에 회차별 변경 표시 건수, LAST_DDL, 본문 길이를 한 번에 조회하는 적용 단계 점검 쿼리를 주고, 회신 결과로 빠진 회차만 다시 넣음 규칙을 tools/Analysis/perf_check/perf_check.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R604|tools/Analysis/perf_check/perf_check.py",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797551232212,
+  "autoFp": "db532fabb5",
+  "applyStartMs": 1797551373294,
+  "aiEndMs": 1797551582634,
+  "verifyJudge": {
+    "at": "2026-12-18T08:54:43+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0848",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797551683079,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/Analysis/perf_check/perf_check.py"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: python perf_check.py --selftest 08:50:43 ALL PASS(20건) → 08:52:21 ALL PASS(23건, 추가 3건 PASS: '변경 표시 취합: 2종, 줄 수(같은 줄 2번 = 1줄), 형식 아닌 글 제외', '회차별 대조 쿼리: 표시 2종, 사내 줄 수, 클라우드 줄 수, LAST_DDL 칸', '배치: 표시 있으면 [L0-2] 가 [L0-1] 다음, 없으면 생략'). py_compile COMPILE_OK. 사내 ZIOUI1 08:52 src_tags = 4건(PKG_SCP0009 [E20261216-SCP0009WKUPD] 4줄, PKG_SCP0027 [E20261209-SCP0027NICK] 4줄, SCP0027DS 1줄, SCP0027HINT 1줄), tag_sql 실행 08:52:37 오류 없이 4행(사내=클라우드 줄 수 일치). run_all.js 는 묶음 끝 VMO 게이트가 실행(이번 미실행).",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js = 전체 시험. 지시상 묶음 마지막 안 뒤 VMO 게이트가 1회 실행. perf_check.py 는 웹뷰 파일 아님. 대신 고친 파일의 --selftest 23건 ALL PASS"
+      }
+    ],
+    "obsolete": null,
+    "note": "승인 범위 안의 같은 문제여서 배치 점검 파일에도 [L0-2](batch_statements tags 인자, gen_batch src_tags)를 같이 넣음. 표시 형식 = [E + 8자리 일자 + - + 영문·숫자·밑줄], 한 줄에 여러 번 있어도 1줄로 셈(클라우드 INSTR 기준과 같음). 본문 길이(CHARS) 칸은 before_after 범위 밖이라 넣지 않음.",
+    "followups": []
+  },
+  "snap": "prop_20261217065014_SELF",
+  "earlyClosed": "2026-12-18T08:54:43+09:00"
+}

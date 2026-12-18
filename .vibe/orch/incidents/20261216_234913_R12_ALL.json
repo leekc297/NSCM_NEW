@@ -1,0 +1,125 @@
+{
+  "id": "20261216_234913_R12_ALL",
+  "at": "2026-12-16T23:49:13+09:00",
+  "ms": 1797432553075,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 게이트 시험 2건",
+  "screen": "",
+  "sig": "R12|S13|U21|게이트 시험|20261213133422_SELF|1797428719000",
+  "count": 1,
+  "repeat": null,
+  "detail": "원인 부류 게이트 시험 2건 · 다른 부류(부류마다 2건 미만이면 따로 올리지 않음) 검증 1, 실행 끊김 1 · 고친 안 반영 완료 40건 제외 · 할 일 없음 반려 1건 제외 · 원인이 없어진 공통 시험 실패 23건 제외 · 개선안 2개 · 마지막 2026-12-16 22:45 20261213133422_SELF '반영 실패. 게이트에서 새로 어긋난 항목 2건: S2 t_orch_selfapply.js 실패: exit 2 · PASS 19 · FAIL 0 ' · 20261212131316_INC 2026-12-16 21:32, 20261213133422_SELF 2026-12-16 22:45",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U21|게이트 시험|20261213133422_SELF|1797428719000",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-16T23:56:02+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-16T23:58:59+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 반영 지시문 tools/VibeManager/orch-improve.js:1515 가 반영 세션에 'verify 에 적힌 확인만 실행한다'고 지시해, 세션이 고친 모듈(orch-agent.js, orch-selfcheck.js)을 부르는 시험을 돌리지 않고 끝냄. 깨진 시험 4개(t_ai_gate.js, t_orch_usercheck.js, t_orch_selfapply.js, t_orch_selfcheck.js)는 모두 targets 에 있었으나 게이트(2026-12-16 21:32:18, 22:45:19)에서 처음 드러나 반영이 · 감지기 판정 맞음(detectorVerdict real) · 개선안 등록 20261216235857_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216235859_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-16T23-56-20_inc20261216234913R12ALL_claude_orch.log",
+      "sec": 149,
+      "turns": 29,
+      "costUsd": 1.3886658000000005,
+      "files": []
+    },
+    {
+      "at": "2026-12-17T01:05:40+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "반영 지시문 tools/VibeManager/orch-improve.js:1515 가 반영 세션에 'verify 에 적힌 확인만 실행한다'고 지시해, 세션이 고친 모듈(orch-agent.js, orch-selfcheck.js)을 부르는 시험을 돌리지 않고 끝냄. 깨진 시험 4개(t_ai_gate.js, t_orch_usercheck.js, t_orch_selfapply.js, t_orch_selfcheck.js)는 모두 targets 에 있었으나 게이트(2026-12-16 21:32:18, 22:45:19)에서 처음 드러나 반영이 되돌려짐. gatePromptLines(1202~1213)는 문장 규칙만 '마치기 전 확인'을 시키고 시험에는 같은 줄이 없음.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "proposals/20261212131316_INC.json, 20261213133422_SELF.json 의 gate, repair, targets, result.verify_items 와 반영 로그 2개(2026-12-16T21-24-54, 22-37-02_claude_orch.log)의 시험 이름 출현 대조",
+        "result": "깨진 시험 4개가 targets 에 있었고 반영 세션이 돌리지 않음. 21-24-54 로그 출현 0회, 22-37-02 로그 t_orch_selfcheck.js 0회, t_orch_selfapply.js 는 88줄에 이름만 2번(시험 실행 아님)"
+      },
+      {
+        "grade": "A",
+        "what": "orch-improve.js 1500~1524 반영 지시문과 gatePromptLines, testTargetsFor(87~103) 읽기",
+        "result": "1515 'verify 에 적힌 확인만 실행한다' 확인. 모듈별 시험 목록을 지시문에 주는 줄 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 진단만 했고 고친 파일 없음(2026-12-16 23:5x)",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "proposal": {
+      "title": "반영 세션이 고친 VM 모듈을 부르는 시험(targets 안)을 마치기 전에 돌리고, 실패하면 같은 반영에서 고치게 지시문 보완",
+      "evidence": "orch-improve.js:1515 'verify 에 적힌 확인만 실행한다'. 20261212131316_INC: orch-agent.js reserve 변경 → t_ai_gate.js:47, t_orch_usercheck.js:2260 FAIL(게이트 21:32:18). 20261213133422_SELF: orch-selfcheck.js:376, :1865 날짜 파일 변경 → t_orch_selfapply.js:84, t_orch_selfcheck.js:422 ENOENT(게이트 22:45:19). 시험 4개 모두 targets 에 있음. 반영 실패 1건당 반영 285초·238초, 실패 진단 98초·66초, 비용 2.08+0.58, 1.31+0.94 USD(history, repair 기록)",
+      "targets": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_improve.js"
+      ],
+      "before_after": "전: 1515 가 verify 확인만 실행하게 하고, 고친 모듈의 시험을 돌리라는 줄이 없음. 후: gatePromptLines 에 [고친 모듈의 시험] 줄을 더함. targets 중 tools/VibeManager/<이름>.js 마다 testTargetsFor 로 그 모듈을 부르는 test/t_*.js 목록을 붙임(모듈당 앞 12개, 나머지는 개수). '고친 모듈의 시험을 마치기 전에 node <시험> tools/VibeManager 로 돌리고, 실패하면 targets 안 시험이나 소스를 고친 뒤 verify_result 에 PASS/FAIL 줄을 인용한다. 고치지 않은 모듈의 시험은 돌리지 않는다' 문장도 넣음. 1515 의 'verify 에 적힌 확인만 실행한다'를 'verify 에 적힌 확인과 [고친 모듈의 시험]을 실행한다'로 바꿈. 묶음 반영(1246 note)의 '그 파일의 시험' 지시와 같은 범위이고, 전체 시험(run_all)은 계속 게이트만 돌림",
+      "verify": "node tools/VibeManager/test/t_orch_improve.js tools/VibeManager: 반영 전 PASS 134 FAIL 0(20261213133422_SELF 기록값, 이번 미재측정) → 반영 뒤 기대 PASS 136 이상 FAIL 0. 새 확인 ① targets [orch-agent.js] 인 안의 지시문에 '[고친 모듈의 시험]' 과 t_ai_gate.js 가 있음 ② targets 에 VM .js 가 없으면 그 줄이 없음. node --check tools/VibeManager/orch-improve.js 통과",
+      "rollback": "tools/VibeManager/orch-improve.js, test/t_orch_improve.js 를 .bak_<태그> 사본으로 되돌림",
+      "impact": "fix",
+      "level": "L3",
+      "levelWhy": "같은 원인(반영 세션이 고친 모듈의 시험을 돌리지 않음) 반영 실패 2건(20261212131316_INC, 20261213133422_SELF), 24시간 안. 사례별 재반영 안 2건(20261216213338_SELF, 20261216224924_SELF)은 각 사례만 막고 지시문은 그대로라 L3 로 올림",
+      "u21Causes": [
+        "게이트 시험"
+      ],
+      "recurSig": {
+        "rules": [
+          "R12|S13|U21|게이트 시험"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-improve.js:gatePromptLines"
+        ],
+        "events": [
+          {
+            "type": "selfcheck.autoapply",
+            "where": {
+              "ok": false,
+              "status": "apply-failed"
+            }
+          }
+        ]
+      },
+      "dupOf": ""
+    },
+    "followups": [
+      {
+        "title": "반영 실패 진단(repair)이 깨진 시험의 targets 포함 여부를 proposals json 으로 확인하게 보완",
+        "evidence": "20261213133422_SELF repair.cause 는 't_orch_selfcheck.js 처음 안 targets 에 없음', 20261212131316_INC repair.cause 는 't_orch_usercheck.js 이 파일은 targets 에 없었음'으로 적음. proposals json targets 에는 두 파일이 들어 있음(testsAdded 로 자동 추가, 각 109개, 146개)",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: 실패 진단 지시문에 깨진 시험이 targets 또는 testsAdded 에 있는지 주지 않음. 후: 깨진 시험 파일마다 '직접 대상, 자동 추가 시험(testsAdded), 대상 밖' 중 하나를 진단 입력에 넣음",
+        "verify": "반영 전 미측정. 반영 뒤 기대: 게이트 시험 실패 진단 입력에 깨진 시험별 대상 구분 줄이 있음(t_orch_selfapply.js 표본 시험)",
+        "rollback": ".bak_ 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261216235857_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261216235857_INC",
+    "at": "2026-12-16T23:58:59+09:00"
+  },
+  "progressAt": "2026-12-16T23:58:59+09:00"
+}

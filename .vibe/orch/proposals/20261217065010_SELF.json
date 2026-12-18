@@ -1,0 +1,156 @@
+{
+  "id": "20261217065010_SELF",
+  "at": "2026-12-17T06:50:10+09:00",
+  "ms": 1797457810538,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/run rule.js|모든ai호출앞문구에속도개선순서구간별실측먼저로컬먼저클라우드n회미감소면멈춤인",
+  "title": "사용자 지시 R602 같은 문제: tools/VibeManager/run-rule.js:18 모든 AI 호출 앞 문구에 속도 개선 순서(구간별 실측 먼저, 로컬 먼저 → 클라우드, 2회 미감소면 멈춤, 인덱스 삭제 금지)가 없음. H24 는 적용 위치를 ",
+  "evidence": "규칙 R602 \"속도 개선은 고치기 전에 구간별 실측 소요(화면→서버, DB 프로시저 안 단계별 문장, 결과 읽기, 화면 그리기)로 병목 구간을 먼저 보이고 그 구간부터 보완함\" (원래 지시 2026-12-15 16:49 \"그리고 작업 하기 전에 실제 어디에서 시간이 많이 소요되는지에 대해서 먼저 알려주세요.\") · tools/VibeManager/run-rule.js:18 + '6) 100만 행 넘는 테이블은 인덱스 범위, 5초 넘는 쿼리는 EXPLAIN PLAN, 힌트에 기대지 않음 7) 같은 방법 재시도 금지, 원인 확인 뒤 1회 '",
+  "targets": [
+    "tools/VibeManager/run-rule.js",
+    "tools/VibeManager/test/t_longsess.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_orch_busy.js",
+    "tools/VibeManager/test/t_tokwatch.js",
+    "tools/VibeManager/test/t_wb_priority.js",
+    "tools/VibeManager/test/t_wb_vma_bgonly.js"
+  ],
+  "before_after": "요청 글에 속도, 느림, PERF, 조회 시간 낱말이 있을 때만 붙는 속도 문구를 더함. 문구는 '고치기 전 구간별 소요 표(화면→서버, 프로시저 문장, 결과 읽기, 그리기) 먼저, 로컬 목표 달성 뒤 클라우드 패키지(H24), 같은 계열 2회 미감소면 멈추고 구간 재측정, 클라우드 인덱스 삭제 금지(NO_INDEX)'로 함. 6) 은 '점검 쿼리는 힌트에 기대지 않음'으로 범위를 적음. test/t_run_rule*.js 에 문구 포함 시험 추가",
+  "verify": "node --check tools/VibeManager/run-rule.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/run-rule.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T06:25:06+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T06:26:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 351/351개 파일 통과(PASS 10946, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:19:21), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0625"
+    },
+    {
+      "at": "2026-12-18T06:26:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 06:30:34",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T06:33:30+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 117개 파일 통과, 시험 351/351개 파일 통과(PASS 10950, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 run-rule.js"
+    },
+    {
+      "at": "2026-12-18 06:33:32",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218063331_SELF"
+    },
+    {
+      "at": "2026-12-18T06:33:32+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-18 06:29:54~06:30:07. node --check tools/VibeManager/run-rule.js, node --check tools/VibeManager/test/t_longsess.js 오류 0건. node tools/VibeManager/test/run_all.js tools/VibeManager --only t_longsess,t_model_list,t_orch_busy,t_orch_hotreload,t_orch_proptarget,t_tokwatch,t_wb_priority,t_wb_vma_ · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-18T06-26-33_20261217065010SELF_claude_orch.log",
+      "sec": 236,
+      "costUsd": 0.8138996000000002,
+      "files": [
+        "tools/VibeManager/run-rule.js",
+        "tools/VibeManager/test/t_longsess.js"
+      ]
+    }
+  ],
+  "plain": {
+    "what": "속도 개선은 고치기 전에 구간별 실측 소요(화면→서버, DB 프로시저 안 단계별 문장, 결과 읽기, 화면 그리기)로 병목 구간을 먼저 보이고 그 구간부터 보완함 규칙을 tools/VibeManager/run-rule.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R602|tools/VibeManager/run-rule.js",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "testsAdded": [
+    "tools/VibeManager/test/t_longsess.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_orch_busy.js",
+    "tools/VibeManager/test/t_tokwatch.js",
+    "tools/VibeManager/test/t_wb_priority.js",
+    "tools/VibeManager/test/t_wb_vma_bgonly.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797542700999,
+  "autoFp": "7d540727b3",
+  "applyStartMs": 1797542793406,
+  "aiEndMs": 1797543029824,
+  "verifyJudge": {
+    "at": "2026-12-18T06:30:34+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 117개 파일 통과, 시험 351/351개 파일 통과(PASS 10950, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261218_self0625",
+  "needsReload": false,
+  "hotLoaded": [
+    "run-rule.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797543210263,
+  "synced": [
+    "run-rule.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/run-rule.js",
+      "tools/VibeManager/test/t_longsess.js"
+    ],
+    "verify_result": "2026-12-18 06:29:54~06:30:07. node --check tools/VibeManager/run-rule.js, node --check tools/VibeManager/test/t_longsess.js 오류 0건. node tools/VibeManager/test/run_all.js tools/VibeManager --only t_longsess,t_model_list,t_orch_busy,t_orch_hotreload,t_orch_proptarget,t_tokwatch,t_wb_priority,t_wb_vma_bgonly: 반영 전 'ALL OK  파일 8/8  PASS 328  FAIL 0' → 반영 뒤 'ALL OK  파일 8/8  PASS 332  FAIL 0' (t_longsess.js PASS 70 → 74). python tools/Docs/doc_style.py tools/VibeManager/run-rule.js --quiet: 반영 전 위반 0 → 반영 뒤 'run-rule.js | 문장 21 | 위반 0'. 전체 run_all.js 는 VMO 게이트가 돌림",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check run-rule.js 오류 0건. 대상 시험 8개 PASS 332 FAIL 0. 웹뷰 파일 아님이라 t_webview_syntax 해당 없음. 전체 run_all.js 는 VMO 게이트 판정 항목이라 실행하지 않음"
+      }
+    ],
+    "obsolete": null,
+    "note": "NOTE 의 6) 구를 '점검 쿼리는 힌트에 기대지 않음'으로 좁힘(run-rule.js:21). PERF_RE, PERF_NOTE, perfNote(text), noteFor(text) 를 더함(run-rule.js:33-42). 속도 낱말이 있을 때만 붙고 기존 NOTE 는 6) 구 말고는 같음. 시험 파일은 개선안의 t_run_rule*.js 대신 targets 안에 있는 t_longsess.js 에 4건 더함. 호출 쪽(workbench.js:1570, 1834, orch-agent.js:520, extension.js:353)은 targets 밖이라 고치지 않고 followups 에 적음. open_proposals.md 는 읽지 않아 followups 중복 여부 미확인",
+    "followups": [
+      {
+        "title": "AI 호출 앞 문구를 run-rule.noteFor(요청 글)로 바꿔 속도 요청에만 속도 개선 순서 문구가 붙게 함",
+        "evidence": "run-rule.js:42 noteFor 추가. 호출 쪽 4곳이 아직 NOTE 만 씀: workbench.js:1570, workbench.js:1834, orch-agent.js:520, extension.js:353",
+        "targets": [
+          "tools/VibeManager/workbench.js",
+          "tools/VibeManager/orch-agent.js",
+          "tools/VibeManager/extension.js",
+          "tools/VibeManager/test/t_longsess.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "require('./run-rule').NOTE → require('./run-rule').noteFor(<그 호출의 요청 글>). 속도 낱말이 없는 요청은 붙는 문구가 지금과 같음",
+        "verify": "node --check 3개 파일. node tools/VibeManager/test/run_all.js tools/VibeManager. 반영 전 미측정. 기대값: '조회 속도' 요청 머리글에 '[속도 개선 순서, 10_RULES_KEEP.md H24]' 포함, 다른 요청은 머리글 길이 변화 0",
+        "rollback": "세 파일의 noteFor(...) 를 NOTE 로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261217065010_SELF"
+}

@@ -18,6 +18,8 @@ const dp = cs.diagPrompt('.vibe/orch/selfcheck/checker_diag_in.json');
 chk('③ 지시문 = 읽기 전용 · 사용자 결정 예외 · 미검증 원칙 · engine_selfcheck', /고치지 않는다/.test(dp) && /checker_scan_ignore\.csv/.test(dp) && /미검증\(ERROR\)/.test(dp) && /engine_selfcheck\.py/.test(dp));
 // 개선안 20261201162150_SELF: verify 작성 규칙 1줄 추가, engine_selfcheck 지시 줄은 그대로
 { const VR = require(path.join(dir, 'orch-improve')).VERIFY_RULE; chk('VERIFY_RULE 검사기 진단 지시문에 포함(반영 전 N → 반영 뒤 기대 M), engine_selfcheck 줄 유지', dp.includes(`- ${VR}`) && dp.includes('반영 전 N → 반영 뒤 기대 M') && /--selftest ALL PASS/.test(dp)); }
+// 개선안 20261217160307_SELF: 시험 PASS 줄 수 기대값은 반영 직전 수 기준 상대값(20261216195823_SELF 기대 132 → 134, 반영 전 실측 150)
+{ const VR = require(path.join(dir, 'orch-improve')).VERIFY_RULE; chk('VERIFY_RULE 시험 PASS 줄 수 = 반영 직전 PASS 수 +추가 시험 수 상대값', VR.includes('반영 직전 PASS 수 +이 안이 더하는 시험 수') && VR.includes('N+2') && /반영 직전/.test(VR)); }
 
 // 2026-11-29 개선안 20261129210410_VISION: 재측정 대기 화면 순서 1줄
 const jr = Object.assign({}, j, { rerun_order: Array.from({ length: 10 }, (_, i) => ({ screen: 'S' + i, rows: 20 - i, defects: { T652: 15 - i, T657: 5 }, kind: i ? '다시 잼' : '판정만 다시', measured_at: '2026-11-14 23:43', judged_at: '2026-11-15 08:58' })) });

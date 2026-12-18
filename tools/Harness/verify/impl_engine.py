@@ -188,5 +188,80 @@ def main():
     return 0
 
 
+_ST_FLIP = False  # True = 자기 시험의 PASS 표본을 FAIL 로 바꿔 시험이 실패하는지 확인(뒤집기 확인용)
+
+
+def selftest():
+    """작업 원장 유형 판정(W1~W9) 자가 시험(개선안 20261217210009_SELF). 임시 폴더로 ROOT, DOC 를 바꿔 표본 11행을 넣고 main() 을 부름"""
+    import shutil, tempfile
+    flip = _ST_FLIP
+    global ROOT, DOC
+    r0, d0, a0 = ROOT, DOC, sys.argv
+    tmp = tempfile.mkdtemp(prefix='impl_engine_st_')
+    ok = True
+
+    def chk(name, cond):
+        nonlocal ok
+        ok &= bool(cond); print(('PASS ' if cond else 'FAIL ') + name)
+
+    def wcsv(p, cols, rows):
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, 'w', encoding='utf-8-sig', newline='') as fp:
+            w = csv.writer(fp); w.writerow(cols); [w.writerow(r) for r in rows]
+    try:
+        ROOT = tmp; DOC = os.path.join(tmp, 'Doc')
+        od = os.path.join(DOC, 'verify', 'ZZTEST')
+        os.makedirs(os.path.join(tmp, 'tools', 'Harness'), exist_ok=True)
+        json.dump({'repairScope': 'DB_ONLY'}, open(os.path.join(tmp, 'tools', 'Harness', 'harness.json'), 'w', encoding='utf-8'))
+        ic = ['key', 'result', 'check', 'et', 'name', 'display', 'why', 'layer', 'cs', 'trace_row']
+        wcsv(os.path.join(od, 'mapping_trace_instances.csv'), ic, [
+            ['k01', 'FAIL' if flip else 'PASS', 'X-COL', 'COL', 'A', 'A', '', 'L', '', ''],
+            ['k02', 'NA', 'X-COL', 'COL', 'B', 'B', '', 'L', '', ''],
+            ['k03', 'FAIL', 'X-NOTIMPL', 'ROW', 'R1', 'R1', '', 'L', '', ''],
+            ['k04', 'FAIL', 'X-LOC', 'ROW', 'R2', 'R2', '위치 없음', 'L', '', ''],
+            ['k05', 'FAIL', 'X-COL', 'COL', 'C', 'C', '값 다름 V-0000000a', 'L', '', ''],
+            ['k06', 'TODO', 'X-COL', 'COL', 'PLAN_QTY', 'PLAN_QTY', '', 'L', '', ''],
+            ['k07', 'NOPATH', 'X-MSG', 'MSG', 'M001', 'M001', '', 'L', '', ''],
+            ['k08', 'NOT_RUN', 'X-COL', 'COL', 'D', 'D', '', 'L', '', ''],
+            ['k09', 'REVIEW', 'X-REASON', 'ROW', 'R1', 'R1', '', 'L', '', ''],
+            ['k10', 'BLOCKED', 'X-COL', 'COL', 'E', 'E', '', 'L', '', ''],
+            ['k11', 'ERROR', 'X-COL', 'COL', 'F', 'F', '도구 오류', 'L', '', '']])
+        wcsv(os.path.join(od, 'mapping_trace.csv'), ['row_id', 'summary', 'verdict'], [['R1', 'SCM_ADM_ 메타 행', '미구현']])
+        wcsv(os.path.join(od, 'mapping_trace_checks.csv'), ['instance', 'row_id'], [['k03', 'R1'], ['k10', 'R1']])
+        json.dump({'fe_page': ''}, open(os.path.join(od, 'mapping_trace_summary.json'), 'w', encoding='utf-8'))
+        wcsv(os.path.join(od, 'fixlist.csv'), ['fix_id', 'row_id', 'layer_name', 'apply'], [['FX-1', 'V-0000000a', 'DB', '적용']])
+        wcsv(os.path.join(DOC, 'asisfacts', 'db', 'meta', 'dbo.TB_FX_MessageInfo.csv'), ['MessageID', 'Ko', 'En'], [['M001', '저장 하시겠습니까?', '']])
+        wcsv(os.path.join(DOC, 'tobefacts', 'db', 'msg_master.csv'), ['msg_id', 'lang_cd', 'msg_nm', 'use_yn'], [['MSG0001', 'KO', '저장하시겠습니까', 'Y']])
+        wcsv(os.path.join(DOC, 'tobefacts', 'db', 'sheet_columns.csv'), ['column_name'], [])
+        wcsv(os.path.join(DOC, 'tobefacts', 'db', 'proc_meta.csv'), ['proc'], [])
+        wcsv(os.path.join(od, 'impl_queue.csv'), ['x'], [])
+        sys.argv = ['impl_engine.py', 'zztest']
+        rc = main()
+        chk('rc 0', rc == 0)
+        led = rdcsv(os.path.join(od, 'work_ledger.csv'))
+        by = {x['type']: x for x in led}
+        chk('유형 W1~W9 각 1, 이 순서', [x['type'] for x in led] == list(WNAME))
+        chk('첫 work_id WK-ZZTEST-0001', bool(led) and led[0]['work_id'] == 'WK-ZZTEST-0001')
+        chk("W1 owner 'DB(' 시작(RX_DB SCM_ADM_)", by.get('W1', {}).get('owner', '').startswith('DB('))
+        chk("W3 owner 'DB(적용)'(fixlist FX-1)", by.get('W3', {}).get('owner') == 'DB(적용)')
+        chk("W4 tobe_trace '없음'", by.get('W4', {}).get('tobe_trace') == '없음')
+        chk('W5 tobe_trace MSG0001 발생 지점 없음', 'MSG0001 발생 지점이 화면 소스에 없음' in by.get('W5', {}).get('tobe_trace', ''))
+        chk('W8 what 에 R1', 'R1' in by.get('W8', {}).get('what', ''))
+        sm = json.load(open(os.path.join(od, 'work_ledger_summary.json'), encoding='utf-8'))
+        chk('summary open 9, done 2, 구현 의심 2', (sm.get('open'), sm.get('done'), sm.get('suspect_not_implemented')) == (9, 2, 2))
+        chk('impl_queue.csv 지워짐', not os.path.exists(os.path.join(od, 'impl_queue.csv')))
+        mm = msg_mapper()
+        chk("msg_mapper('m001') == ('MSG0001','저장 하시겠습니까?')", mm('m001') == ('MSG0001', '저장 하시겠습니까?'))
+        chk("msg_mapper('NONE') == ('','')", mm('NONE') == ('', ''))
+    except Exception as e:
+        chk(f'예외 없음({type(e).__name__}: {e})', False)
+    finally:
+        ROOT, DOC, sys.argv = r0, d0, a0
+        shutil.rmtree(tmp, ignore_errors=True)
+    print('ALL PASS' if ok else 'SOME FAIL')
+    return 0 if ok else 1
+
+
 if __name__ == '__main__':
+    if '--selftest' in sys.argv: sys.exit(selftest())
     sys.exit(main())

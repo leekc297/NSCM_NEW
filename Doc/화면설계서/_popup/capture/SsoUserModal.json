@@ -1,0 +1,27 @@
+{
+ "name": "SsoUserModal",
+ "screen": "SSP0015",
+ "trigger": "조회조건 Requestor 찾기 버튼",
+ "components": [
+  "SsoUserModal"
+ ],
+ "title": "User Popup",
+ "labels": [
+  "User ID(Name)"
+ ],
+ "buttons": [
+  "Search",
+  "Close",
+  "OK"
+ ],
+ "grids": [
+  [
+   "User ID",
+   "User Name",
+   "English Name",
+   "Dept Name"
+  ]
+ ],
+ "text": "User PopupUser ID(Name)​Search User IDUser NameEnglish NameDept NamedkulakowskiDAMIAN KUŁAKOWSKIDAMIAN KUŁAKOWSKICell/Module.Cell Prod1.Dep.Cell Assembly T3.P1mpalicaMICHAL PALICAMICHAL PALICAQA.Cell/Module QA D.Cell QA Team 2jiangguoping강국평Guoping Jiang品质副担当,Cell QA Team,OQC Partjinhuiyang김혜양HuiYan",
+ "at": "2026-12-17T01:06:44.816Z"
+}

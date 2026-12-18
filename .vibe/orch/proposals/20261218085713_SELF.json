@@ -1,0 +1,31 @@
+{
+  "id": "20261218085713_SELF",
+  "at": "2026-12-18T08:57:13+09:00",
+  "ms": 1797551833663,
+  "source": "self",
+  "status": "pending",
+  "sig": "test_ops_struct.py 에 모듈별 배치 그룹 시험 추가",
+  "title": "test_ops_struct.py 에 모듈별 배치 그룹 시험 추가",
+  "evidence": "tools/Docs/ops_tobe.py group_fn 신설. tools/Docs/test_ops_struct.py 에 group/grp 시험 없음(grep 결과 71행 화면 group 만)",
+  "targets": [
+    "tools/Docs/test_ops_struct.py"
+  ],
+  "before_after": "SCP 이름 → scp_flow 그룹, SSP 이름 → ssp_batch_flow 그룹, DM → '기타' 를 확인하는 시험 3건 추가",
+  "verify": "python tools/Docs/test_ops_struct.py · 지금 ALL PASS, 추가 뒤 ALL PASS 와 시험 3건 PASS 줄",
+  "rollback": "추가한 시험 함수 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261218064016_SELF",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "autoWaitMs": 1797553679475,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

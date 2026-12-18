@@ -47,7 +47,7 @@ interface Props {
   planType: string;
   planSeq: string;
   onFocus: () => void;
-  onBodCellClick?: (row: MainRow) => void; // BOD Master 팝업 열기(TRANSPORT_MODE/FROM_SITE_NAME 셀 클릭)
+  onBodCellClick?: (row: MainRow) => void; // BOD Master 팝업 열기(TRANSPORT_MODE/FROM_SITE_NAME 셀 더블클릭)
   /** 헤더 드래그 폭 변경 시 titleset 자동 저장 키 — ColumnLayoutModal 과 같은 키를 넘긴다. */
   columnWidthAutoSave?: ColumnWidthAutoSave;
 }
@@ -99,6 +99,19 @@ export const ShipmentPlanFgGrid = ({
     });
   }, [division]);
   const staticColumns = useMemo(() => buildColumns(infoColumns, adminColumns), [infoColumns, adminColumns]);
+
+  // 개인화 Cell/Text Color(ColumnLayoutModal → titleset → /column) — 정보컬럼(static)에만 적용된다.
+  //   동적 pivot(D_/W_/M_)은 titleset 대상이 아니라 맵에 없다. formatItem 이 binding 으로 조회해 칠한다.
+  //   종전에는 formatItem 이 이 색을 아예 반영하지 않아 "컬럼 설정 색 변경이 그리드에 안 먹는다"(2026-12-15 신고).
+  const colorByBinding = useMemo(() => {
+    const m = new Map<string, { cellColor?: string; textColor?: string }>();
+    (adminColumns ?? []).forEach(c => {
+      if (c.cellColor || c.textColor) m.set(c.colNm, { cellColor: c.cellColor || undefined, textColor: c.textColor || undefined });
+    });
+    return m;
+  }, [adminColumns]);
+  const colorByBindingRef = useRef(colorByBinding);
+  colorByBindingRef.current = colorByBinding;
 
   // 동적 D_/W_/M_ pivot 컬럼 — 헤더구조는 spreadTitle(calendar SP, Bucket 무관 항상 전체) 기준(design 03 §2.1~§2.3)
   // 주 시작일: calendar SP(P_SCP0009_GET_SHEET_CALENDAR_3SPAN)는 BASIS_START_DATE 를 반환하지 않으므로,
@@ -374,7 +387,10 @@ export const ShipmentPlanFgGrid = ({
         //   Wijmo Globalize.format(n,'#,##0') 은 **소수부를 반올림/절삭하지 않고 그대로 붙인다**(컬럼 포맷도
         //   동일). 그래서 비-ENERGY 는 Math.round 로 먼저 정수화한 뒤 포맷해야 소수가 사라진다. 값이 문자열로
         //   와도 toGridNumber 가 콤마 제거+숫자화한다. 빈 셀은 미변경(AS-IS CheckDataEmpty).
-        if (kind) {
+        //   편집 중인 셀은 건너뛴다 — wijmo 가 셀에 삽입한 편집 <input> 을 textContent 로 덮으면 에디터가
+        //   사라져 포커스가 셀 div 로 떨어지고 키입력이 input 에 도달하지 못한다(타이핑 먹통·붙여넣기만 됨,
+        //   2026-12-03 소수제거 textContent 도입 이후 회귀 — 2026-12-15 실측 확인).
+        if (kind && !e.cell.querySelector('input')) {
           const raw = dataItem[binding];
           if (raw !== null && raw !== undefined && raw !== '') {
             const n = toGridNumber(raw);
@@ -383,6 +399,16 @@ export const ShipmentPlanFgGrid = ({
               : Globalize.format(Math.round(n), '#,##0');
           }
         }
+      }
+      // 개인화 Cell/Text Color(ColumnLayoutModal) — 정보컬럼(static)만 대상. 동적 pivot 은 아래 Fix/편집색이
+      //   관리하므로 건드리지 않는다. cellColor 는 인라인 배경(선택/편집 !important 규칙에 지도록 priority 없이),
+      //   textColor 는 !important(잠금/편집 클래스의 color !important 를 넘기 위해). DOM 재사용 대비 미지정 시 제거.
+      if (e.panel?.cellType === CellType.Cell && !kind) {
+        const pers = colorByBindingRef.current.get(binding);
+        if (pers?.cellColor) e.cell.style.setProperty('background-color', pers.cellColor);
+        else e.cell.style.removeProperty('background-color');
+        if (pers?.textColor) e.cell.style.setProperty('color', pers.textColor, 'important');
+        // textColor 미지정 시 color 제거는 위 paintNegativeText 가 처리(음수=빨강 유지, 그 외 removeProperty).
       }
       if (!dataItem || s(dataItem.MEASURE) !== MEASURE.SHIP_PLAN_AMEND || !kind) return;
       if ((kind === 'D' || (kind === 'W' && bucketType === BUCKET_TYPE.WEEKLY)) && isCellFixed(fixedCells, dataItem, binding)) {
@@ -469,9 +495,13 @@ export const ShipmentPlanFgGrid = ({
     };
     g.hostElement.addEventListener('dblclick', dblClickHandler);
 
-    // TRANSPORT_MODE / FROM_SITE_NAME 셀 클릭 -> BOD Master 팝업(AS-IS SpdMain_CellClick .cs:1185-1209).
+    // TRANSPORT_MODE / FROM_SITE_NAME 셀 더블클릭 -> BOD Master 팝업(AS-IS SpdMain_CellClick .cs:1185-1209,
+    //   사용자 지시(2026-12-16)로 SEMI 와 같이 더블클릭으로 변경).
     //   Plan 편집가능 + Bucket != Monthly 일 때만. 시트 잠금(FN/TE·최신 SEQ 아님)은 부모가 본다.
+    //   주의: dblclick 이벤트를 쓰지 않는다 — 좌측 고정열은 첫 클릭 때 wijmo 가 셀을 다시 그려 브라우저가
+    //   dblclick 을 보내지 않는다. 그래서 click 의 클릭 횟수(detail === 2)로 더블클릭을 판정한다.
     const clickHandler = (ev: MouseEvent) => {
+      if (ev.detail !== 2) return;
       const ht = g.hitTest(ev);
       if (ht.cellType !== CellType.Cell) return;
       const binding = g.columns[ht.col]?.binding ?? '';

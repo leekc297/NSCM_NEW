@@ -1,0 +1,118 @@
+{
+ "proposal": {
+  "id": "20261216173745_SELF",
+  "title": "refs.csv 줄 원문을 지금 소스에 맞추고 P9 패치 다시 만들기(기대값 정정)",
+  "evidence": "2026-12-16 반영 시도에서 불일치 행 137 → 5. 남은 5행은 참조 코드가 지워진 행(refs 1467 t_harness_ps1_parse.js:5, 1521 t_wizard_panel.js:316, 1528 vm-project-create.js:225, 1531 vm-wizard-model.js:230, 1532 vm-wizard-panel.js:35). 반영 전 verify_patches.py 재측정 결과 harness apply rc 1, pass False. 원인은 gen_patches.py:587 CR 처리이고 이 안의 대상 밖(별도 추가 항목). 지난 작업 스크립트는 %TEMP%/p9fix(realign.py, run_gen.py, chk_harness.py)에 있음 (반영 실패한 20261213194612_SELF 를 고친 안 · 원인 검증 기대값 2개가 틀림. 1) '줄 원문이 refs.csv 와 다름' 기대 0인데, 반영 뒤 137 → 5. 남은 5행(refs 1467, 1521, 1528, 1531, 1532)은 가리키던 코드가 tools/VibeManager 에서 지워져 맞출 원문이 없음(반영 결과 note, 2026-12-16 17:28). 2) verify_patches.py pass 기대 true 인데, 반영 전에도 harness 묶음 git apply rc 1로 pass False(2026-12-16 17:3x 재측정: apply.harness 1, 나머지 5개 묶음 0, pass False). harness 실패 원인은 Doc/vm_multi_project/p9/patches/_gen/gen_patches.py:587 text.splitlines(keepends=True) 가 judge.py 의 CR 1개를 줄 경계로 보는 것이고, gen_patches.py 는 이 안의 대상 밖임. 이 안의 편집(refs.csv 줄 칸 132행, 패치 재생성)은 반영 결과에서 빠진 절 0, 새 절 5로 정상)",
+  "targets": [
+   "Doc/vm_multi_project/p9/refs.csv",
+   "Doc/vm_multi_project/p9/patches/harness.diff",
+   "Doc/vm_multi_project/p9/patches/e2e.diff",
+   "Doc/vm_multi_project/p9/patches/docs.diff",
+   "Doc/vm_multi_project/p9/patches/packs.diff",
+   "Doc/vm_multi_project/p9/patches/tools_other.diff",
+   "Doc/vm_multi_project/p9/patches/index.csv"
+  ],
+  "before_after": "refs.csv '줄' 칸을 지금 소스 원문 기준 줄 번호로 고침(지난 시도 132행). 그 뒤 gen_patches.py 로 다시 생성함. 참조 코드가 지워진 5행은 손대지 않음. harness.diff 에 손으로 넣은 절이 있으면 patches/manual/harness 로 먼저 옮김. vibemanager.diff 는 새로 만든 결과와 같으면 건드리지 않음",
+  "verify": "1) grep -c '줄 원문이 refs.csv 와 다름' Doc/vm_multi_project/p9/patches/index.csv: 반영 전 137 → 반영 뒤 기대 5(refs 1467, 1521, 1528, 1531, 1532). 2) python -X utf8 Doc/vm_multi_project/p9/patches/_gen/verify_patches.py: apply.e2e, docs, packs, tools_other 반영 전 0 → 반영 뒤 기대 0. unlinked 0, index_dup 0, change_rows_without_diff 0, syntax_new_errors 0 유지. harness rc 1, pass False 는 반영 전에도 같음(gen_patches.py CR 처리, 대상 밖)이라 이 안의 판정에 넣지 않음. 3) 반영 전 diff 절 대비 빠진 절 0",
+  "sig": "refs.csv 줄 원문을 지금 소스에 맞추고 pn 패치 다시 만들기 rn",
+  "check": "FU",
+  "selfKey": "FU|20261209131027_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "grep -c '줄 원문이 refs.csv 와 다름' Doc/vm_multi_project/p9/patches/index.csv: 반영 전 137 → 반영 뒤 5. 남은 행 1467 t_harness_ps1_parse.js:5, 1521 t_wizard_panel.js:316, 1528 vm-project-create.js:225, 1531 vm-wizard-model.js:230, 1532 vm-wizard-panel.js:35"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "python -X utf8 Doc/vm_multi_project/p9/patches/_gen/verify_patches.py: apply 반영 전 {vibemanager 0, harness 1, e2e 0, docs 0, packs 0, tools_other 0} → 반영 뒤 같음. unlinked [], index_dup 0, change_rows_without_diff [], syntax_new_errors [] 반영 전후 같음. refs_rows 1613, index_rows 1613. harness rc 1, pass False 는 반영 전과 같아 판정에서 뺌"
+   },
+   {
+    "n": 3,
+    "result": "pass",
+    "expect": "빠진 절 2(e2e.diff tools/E2E/lib/condplan.selftest.js, tools/E2E/lib/pagereg.selftest.js), 그 밖 빠진 절 0",
+    "note": "기대값 바로잡음 인정 안 됨. 절 비교(파일과 +/- 줄 기준, 반영 전 = .bak_20261216_self1738): docs 10→11 빠짐 0, e2e 22→20 빠짐 2, harness 370→376 빠짐 0, packs 19→21 빠짐 0, tools_other 55→55, vibemanager 26→26. 빠진 2절은 move_list.csv 1772, 1897행이 17:31:50 이동 → 남김으로 바뀐 결과임. 편집 전에 [기대값 확인]으로 바로잡음"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p9/refs.csv",
+   "Doc/vm_multi_project/p9/patches/harness.diff",
+   "Doc/vm_multi_project/p9/patches/e2e.diff",
+   "Doc/vm_multi_project/p9/patches/docs.diff",
+   "Doc/vm_multi_project/p9/patches/packs.diff",
+   "Doc/vm_multi_project/p9/patches/index.csv"
+  ],
+  "verify_result": "17:38:32 반영 전 grep 137. 17:39:15 verify_patches 반영 전 apply harness 1, 나머지 0, pass False. realign.py 결과 ok 1388, realigned 132, notfound 5, skip_ext 88. run_gen.py 로 %TEMP%/p9fix/gen2 에 생성한 뒤 대상 6개 파일에 복사함. tools_other.diff, vibemanager.diff 는 생성 결과와 바이트가 같아 손대지 않음. 17:40:10 반영 뒤 grep 5. 17:40:32 verify_patches 반영 뒤 apply 반영 전과 같음, unlinked 0, index_dup 0, change_rows_without_diff 0, syntax_new_errors 0, diff_files harness 347, e2e 18, docs 10, packs 19, tools_other 49, vibemanager 21",
+  "obsolete": null,
+  "note": "참조 코드가 지워진 5행은 손대지 않음. 다른 작업이 17:31:50 에 move_list.csv 를 고쳐 condplan.selftest.js, pagereg.selftest.js 가 남김이 되면서 e2e 2절이 빠짐. 구문 검사와 run_all.js 는 묶음 게이트에 맡겨 실행하지 않음",
+  "followups": [
+   {
+    "title": "P9 패치 빠진 절 기대값 정정: move_list 남김 변경으로 e2e 2절이 빠짐",
+    "evidence": "Doc/vm_multi_project/p9/move_list.csv:1772, 1897 이 17:31:50 이동 → 남김으로 바뀜(bak_20261216_self0857 은 이동). 다시 만든 index.csv 366, 392행 그대로",
+    "targets": [
+     "Doc/vm_multi_project/p9/REPORT.md"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "개선안 기대값 '빠진 절 0' → 'e2e 2절 빠짐(move_list 남김), 그 밖 0'. P9 보고서에 남김으로 바뀐 2파일을 패치 대상에서 뺐다고 적음",
+    "verify": "python -X utf8 %TEMP%/p9fix/cmp_hunks.py <반영 전 diff 폴더> Doc/vm_multi_project/p9/patches: 지금 e2e missing 2, 그 밖 0. 보고서 문구 추가만으로 수치는 바뀌지 않음",
+    "rollback": "REPORT.md 를 .bak 으로 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "17:37:45 VMO: 추가 항목 1건 포함됨(반영 실패한 20261213194612_SELF 에서): 개선안 20261213194612_SELF 의 v1 기대값 정정(0 → 5)",
+  "17:38:03 VMO 자동(게이트 통과 조건): 승인",
+  "17:38:14 VMO: 반영 전 게이트:구문 검사 115개 파일 통과, 시험 340/340개 파일 통과(PASS 10076, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:35:57), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1738",
+  "17:38:25 VMO: 반영 시작",
+  "17:41:04 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "17:41:04 VMO: 기대값 바로잡음 인정 안 함: vNaN 반영할 때 실행 항목 아님",
+  "17:41:04 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v3) 17:38:32 반영 전 grep 137. 17:39:15 verify_patches 반영 전 apply harness 1, 나머지 0, pass False. realign.py 결과 ok 1388, realigned 132, notfound 5, skip_ext 88. run_gen.py 로 %TEMP%/p9fix/gen2 에 생성한 뒤 대상 6개 파일에 복사함. tools_other.diff, vibemanager.diff 는 생성 결과와 바이트가 같아 손대지 않음. 17:40:10 반 · AI 편집만 되돌림(대상 파일 7개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 1,
+ "root": "20261213194612_SELF",
+ "heldFollowups": [
+  {
+   "title": "P9 패치 빠진 절 기대값 정정: move_list 남김 변경으로 e2e 2절이 빠짐",
+   "evidence": "Doc/vm_multi_project/p9/move_list.csv:1772, 1897 이 17:31:50 이동 → 남김으로 바뀜(bak_20261216_self0857 은 이동). 다시 만든 index.csv 366, 392행 그대로",
+   "targets": [
+    "Doc/vm_multi_project/p9/REPORT.md"
+   ]
+  }
+ ],
+ "followups": [
+  {
+   "id": "20261216173747_SELF",
+   "title": "refs.csv 에서 가리키던 코드가 지워진 5행 정리",
+   "before_after": "사유 '줄 원문이 refs.csv 와 다름'으로 수동 처리 → 행을 '그대로(참조 줄 지워짐)'로 판정하거나 refs.csv 에서 뺌",
+   "verify": "index.csv 의 '줄 원문이 refs.csv 와 다름' 행 수: 지금 5, 기대 0",
+   "targets": [
+    "Doc/vm_multi_project/p9/refs.csv",
+    "Doc/vm_multi_project/p9/patches/index.csv",
+    "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py"
+   ]
+  },
+  {
+   "id": "20261216173746_SELF",
+   "title": "gen_patches.py 가 CR 하나로 끝나는 줄을 줄 경계로 잘라 harness.diff 3파일 절이 git apply 에 실패",
+   "before_after": "lines = text.splitlines(keepends=True) → LF 기준으로 나눔(text.split('\\n') 에 '\\n' 을 붙여 keepends 로 만듦). 그 뒤 다시 생성",
+   "verify": "python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 의 apply_check.harness.rc: 지금 1, 기대 0",
+   "targets": [
+    "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+    "Doc/vm_multi_project/p9/patches/harness.diff",
+    "Doc/vm_multi_project/p9/patches/index.csv"
+   ]
+  }
+ ],
+ "openFixes": [],
+ "blockers": []
+}

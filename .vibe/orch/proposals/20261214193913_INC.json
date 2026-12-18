@@ -135,7 +135,9 @@
     }
   ],
   "recurSig": {
-    "rules": [],
+    "rules": [
+      "R12|S13|U21|실행 끊김"
+    ],
     "funcs": [
       {
         "file": "orch-improve.js",

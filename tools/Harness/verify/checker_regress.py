@@ -5,6 +5,7 @@
   python tools/Harness/verify/checker_regress.py <ID> --baseline [--only 문자열]   # 현재 원장을 기준으로 저장(--only: target 에 문자열이 있는 행만 갱신 · 나머지 기준 행 보존)
   python tools/Harness/verify/checker_regress.py <ID> --approve [--by 이름]       # 차이가 났던 received(.received.csv) 를 기준으로 승격(ApprovalTests 규약 차용)
   python tools/Harness/verify/checker_regress.py <ID> --strict                    # 악화 ≥1 이면 exit 2(기본은 경고만)
+  python tools/Harness/verify/checker_regress.py --selftest                       # 자가 시험(임시 폴더, 저장소 쓰기 없음) ALL PASS 0 · SOME FAIL 1
 종료코드: 기본 0(경고) · --strict 악화 → 2 · 기준이 승인된 스냅샷 행(target '스냅샷' · 기준 PASS)이 FAIL 로 바뀌면 항상 2(run_verify GATE_WARN)
 자동 승인: 사용자 판정 행(tobe_ref '수동 사용자판정' 또는 _user_verdicts_direct.csv) 은 대조 때 기준을 그 값으로 갱신한다(approved_by=사용자) — '사용자 판정 = 승인'
 """
@@ -52,7 +53,81 @@ def arg_guard(av, allow=(), takes=()):
     return None
 
 
+def selftest():
+    return _selftest()
+
+
+def _selftest(expect_snap_rc=2):
+    """2026-12-18 자가 시험: 임시 폴더를 ROOT 로 두고 원장 표본 R1~R4 로 대조, --strict, 승인 스냅샷 악화, 사용자 판정 자동 승인, --approve, --baseline --only, snap_row 를 확인한다. DB, 네트워크, 저장소 쓰기 없음.
+    expect_snap_rc 는 뒤집기 확인용(0 을 주면 SOME FAIL 이 나와야 함)"""
+    import contextlib, io, shutil, tempfile
+    global ROOT, GOLD
+    o_root, o_gold, o_argv = ROOT, GOLD, sys.argv
+    tmp = tempfile.mkdtemp(prefix='checker_regress_st_')
+    res = []
+    def chk(name, ok, got=''):
+        res.append(bool(ok)); print(('PASS ' if ok else 'FAIL ') + name + ('' if ok else f'  got={got}'))
+    def put_csv(p, cols, rows):
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, 'w', encoding='utf-8-sig', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(rows)
+    def run(*args):
+        sys.argv = ['checker_regress.py'] + list(args)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf): rc = main()
+        return rc, buf.getvalue()
+    LCOL = ['row_id', 'rule_id', 'target', 'result', 'evidence', 'tobe_ref']
+    try:
+        ROOT = tmp; GOLD = os.path.join(tmp, 'Doc', 'verify', '_checker_golden')
+        mid = 'ZZT01'; led = os.path.join(tmp, 'Doc', 'verify', mid, 'verify_ledger.csv')
+        gp = os.path.join(GOLD, f'{mid}.csv'); rp = os.path.join(GOLD, f'{mid}.received.csv'); md = os.path.join(tmp, 'Doc', 'verify', mid, '_checker_regress.md')
+        cur = [{'row_id': 'R1', 'rule_id': 'K1', 'target': '조회 버튼', 'result': 'FAIL', 'evidence': 'e1', 'tobe_ref': ''},
+               {'row_id': 'R2', 'rule_id': 'K2', 'target': '저장 버튼', 'result': 'PASS', 'evidence': 'e2', 'tobe_ref': ''},
+               {'row_id': 'R4', 'rule_id': 'K4', 'target': '그리드 X 열', 'result': 'FAIL', 'evidence': 'e4', 'tobe_ref': '수동 사용자판정 2026-12-18'}]
+        r3 = {'row_id': 'R3', 'rule_id': 'K3', 'target': '스냅샷 A', 'result': 'FAIL', 'evidence': 'e3', 'tobe_ref': ''}
+        gold = [{'row_id': 'R1', 'rule_id': 'K1', 'target': '조회 버튼', 'result': 'PASS'}, {'row_id': 'R2', 'rule_id': 'K2', 'target': '저장 버튼', 'result': 'FAIL'},
+                {'row_id': 'R4', 'rule_id': 'K4', 'target': '그리드 X 열', 'result': 'PASS'}]
+        g3 = {'row_id': 'R3', 'rule_id': 'K3', 'target': '스냅샷 A', 'result': 'PASS'}
+        # (1) R3 없음: 악화 1, 개선 1, 자동 승인 1 → rc 0
+        put_csv(led, LCOL, cur); put_csv(gp, COLS, gold)
+        rc, _ = run(mid)
+        recv = [r['row_id'] for r in rd(rp)]; mdt = open(md, encoding='utf-8').read() if os.path.exists(md) else ''
+        chk('(1) 대조 rc 0, received R1 R2, 악화 1', rc == 0 and sorted(recv) == ['R1', 'R2'] and '악화(기준 비FAIL → 현재 FAIL): **1**' in mdt, (rc, recv))
+        # (4) 사용자 판정 R4 는 기준이 FAIL, 사용자(CheckList) 로 갱신되고 received 에 없음
+        b4 = {r['row_id']: r for r in rd(gp)}.get('R4', {})
+        chk('(4) 사용자 판정 자동 승인', b4.get('result') == 'FAIL' and b4.get('approved_by') == '사용자(CheckList)' and 'R4' not in recv, (b4.get('result'), b4.get('approved_by')))
+        # (2) 같은 자료 --strict → rc 2
+        rc, _ = run(mid, '--strict')
+        chk('(2) --strict 악화 rc 2', rc == 2, rc)
+        # (3) 승인 스냅샷 R3 PASS → FAIL 이면 --strict 없이 rc 2
+        put_csv(led, LCOL, cur + [r3]); put_csv(gp, COLS, gold + [g3])
+        rc, _ = run(mid)
+        chk(f'(3) 승인 스냅샷 악화 rc {expect_snap_rc}', rc == expect_snap_rc, rc)
+        # (5) --approve --by T → 기준 R1 approved_by T, received 삭제
+        rc, _ = run(mid, '--approve', '--by', 'T')
+        b1 = {r['row_id']: r for r in rd(gp)}.get('R1', {})
+        chk('(5) --approve 승격, received 삭제', rc == 0 and b1.get('approved_by') == 'T' and b1.get('result') == 'FAIL' and not os.path.exists(rp), (rc, b1.get('approved_by'), os.path.exists(rp)))
+        # (6) --baseline --only 버튼 → target 에 '버튼' 없는 기준 행(R3, R4) 보존
+        put_csv(gp, COLS, gold + [g3])
+        rc, _ = run(mid, '--baseline', '--only', '버튼')
+        bb = {r['row_id']: r for r in rd(gp)}
+        chk('(6) --baseline --only 나머지 행 보존', rc == 0 and set(bb) == {'R1', 'R2', 'R3', 'R4'} and bb['R3']['result'] == 'PASS' and bb['R4']['result'] == 'PASS' and bb['R1']['result'] == 'FAIL', (rc, sorted(bb)))
+        # (7) snap_row evidence_head 80자 이하, 줄바꿈 없음
+        sr = snap_row({'row_id': 'R9', 'rule_id': 'K9', 'target': 't', 'result': 'PASS', 'evidence': ('가\n' * 100)}, '2026-12-18 00:00')
+        chk('(7) snap_row evidence_head 80자, 줄바꿈 없음', len(sr['evidence_head']) <= 80 and '\n' not in sr['evidence_head'], repr(sr['evidence_head'][:20]))
+    except Exception as e:
+        chk('예외 없이 끝남', False, repr(e))
+    finally:
+        ROOT, GOLD, sys.argv = o_root, o_gold, o_argv
+        shutil.rmtree(tmp, ignore_errors=True)
+    ok = bool(res) and all(res)
+    print('ALL PASS' if ok else 'SOME FAIL')
+    return 0 if ok else 1
+
+
 def main():
+    if '--selftest' in sys.argv:
+        return selftest()
     rc = arg_guard(sys.argv[1:], ('--baseline', '--only', '--approve', '--by', '--strict'), ('--only', '--by'))
     if rc is not None:
         return rc

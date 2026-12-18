@@ -13,28 +13,50 @@
 const fs = require('fs'); const path = require('path');
 let errlog = { note() { } }; try { errlog = require('./orch-errlog'); } catch { /* 없음 */ }
 
-const ROLES = [ // 2026-12-08 사용자 지시 화면 순서: 컨설턴트, DBA, DB 엔지니어, 보안전문가, Solution 엔지니어, FE 엔지니어
+// 개선안 20261217230708_SELF_2: 역할 쓰기 범위, 맡는 일, 배정 정규식, 점검 문구의 경로와 DB 별칭 = 선택한 프로젝트 값
+//   fe, be, asisSrc = vibe/project.json paths(harness.json project.feDir, beDir 먼저), dbAlias = harness project.dbAlias → project.json dbAlias → db.alias
+//   값이 없으면 NSCM 값(nscm-fe, nscm-be, GSCM, ZIOUI1). NSCM 결과 글자는 종전과 같음
+const PROJ_DEF = { fe: 'nscm-fe', be: 'nscm-be', asisSrc: 'GSCM', dbAlias: 'ZIOUI1' };
+const reEsc = s => String(s).replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+function relDir(v, root) {
+  let s = String(v || '').trim(); if (!s) return '';
+  if (root && path.isAbsolute(s)) { const rel = path.relative(root, s); if (rel && !rel.startsWith('..') && !path.isAbsolute(rel)) s = rel; }
+  return s.replace(/\\/g, '/').replace(/^\.\//, '').replace(/\/+$/, '');
+}
+/** 선택한 프로젝트의 fe, be, asisSrc, dbAlias. 프로젝트를 모르면(init 전) NSCM 값 */
+function proj() {
+  const isO = x => !!x && typeof x === 'object' && !Array.isArray(x); let root = ''; try { root = (getPaths && getPaths() || {}).root || ''; } catch { root = ''; }
+  if (!root) return Object.assign({}, PROJ_DEF);
+  let pj = {}, hp = {}; const vc = (() => { try { return require('./vibe-ctx'); } catch { return null; } })();
+  try { const r = vc && vc.loadProject(root); if (r && !r.error && isO(r.data)) pj = r.data; } catch { pj = {}; }
+  try { const h = vc && vc.readHarnessOf(getPaths()); if (h && isO(h.project)) hp = h.project; } catch { hp = {}; }
+  const pp = isO(pj.paths) ? pj.paths : {};
+  return { fe: relDir(hp.feDir || pp.fe, root) || PROJ_DEF.fe, be: relDir(hp.beDir || pp.be, root) || PROJ_DEF.be, asisSrc: relDir(pp.asisSrc, root) || PROJ_DEF.asisSrc,
+    dbAlias: String(hp.dbAlias || pj.dbAlias || (isO(pj.db) ? pj.db.alias : '') || '').trim() || PROJ_DEF.dbAlias };
+}
+const mkRoles = ({ fe, be, asisSrc: as, dbAlias: db }) => [ // 2026-12-08 사용자 지시 화면 순서: 컨설턴트, DBA, DB 엔지니어, 보안전문가, Solution 엔지니어, FE 엔지니어
   // 2026-12-10 사용자 지시 'ROLE 의 순서를 PM 을 제일먼저': PM 을 맨 앞으로(종전 = 컨설턴트 다음)
   // 2026-12-08 사용자 'PM Role 을 추가하고 여러 Role 에 걸친 작업이면 PM이 먼저 읽고 Role 별로 나눠 넣게', '컨설턴트 다음에 배치'
   { k: 'pm', ko: 'PM', en: 'PM', duty: '여러 Role 에 걸친 작업을 먼저 읽고 Role 별 작업으로 나눔. 나눈 작업마다 맡을 Role, 할 일, 근거 파일, 끝난 기준, 앞 작업(선행 관계)을 정함. 나눈 작업의 진행을 모아 끝, 실패를 판정함. 직접 소스를 고치지 않음',
     write: ['Doc/VMO_ROLES/pm/'], skills: ['writing-plans'], scope: 'doc' },
-  { k: 'consultant', ko: '컨설턴트', en: 'Consultant', duty: 'VM(VIMAESTRO) 솔루션 컨설팅. VMO 와 VM 네 창(VMO, VMW, VMU, VMA)의 역할, 전체 그림, 컨셉, 방향을 VM 소스(tools/VibeManager, tools/Harness)와 VMO 기록(.vibe/orch)을 근거로 정함. VM 과 관계없는 일반론, 업계 동향, VM 밖 제안은 쓰지 않음. VM 솔루션 문서(플랜, 소개 자료, 매뉴얼, 구조도)를 작성함. 다른 역할이 할 과제를 나눔. 큰 그림 점검(orch-vision)은 2026-12-08 부터 이 역할이 맡음',
+  { k: 'consultant', ko: '컨설턴트', en: 'Consultant', duty: 'VM(VibeManager) 솔루션 컨설팅. VMO 와 VM 네 창(VMO, VMW, VMU, VMA)의 역할, 전체 그림, 컨셉, 방향을 VM 소스(tools/VibeManager, tools/Harness)와 VMO 기록(.vibe/orch)을 근거로 정함. VM 과 관계없는 일반론, 업계 동향, VM 밖 제안은 쓰지 않음. VM 솔루션 문서(플랜, 소개 자료, 매뉴얼, 구조도)를 작성함. 다른 역할이 할 과제를 나눔. 큰 그림 점검(orch-vision)은 2026-12-08 부터 이 역할이 맡음',
     write: ['Doc/VMO_ROLES/', 'Doc/'], skills: ['writing-plans', 'baoyu-diagram', 'drawio'], scope: 'doc' },
-  { k: 'dba', ko: 'DBA', en: 'DBA', duty: 'DB 개선, 튜닝, 보완. 실행 계획, 인덱스, 통계, 잠금과 대기, PKG, SP 구조, MSSQL → Oracle 변환 함정. 사내 ZIOUI1 적용, 클라우드 이관 .sql 작성. ERD(도구 DA#) 생성 자료와 ERD 보완 점검(tools/Erd/erd_da.py)',
+  { k: 'dba', ko: 'DBA', en: 'DBA', duty: `DB 개선, 튜닝, 보완. 실행 계획, 인덱스, 통계, 잠금과 대기, PKG, SP 구조, MSSQL → Oracle 변환 함정. 사내 ${db} 적용, 클라우드 이관 .sql 작성. ERD(도구 DA#) 생성 자료와 ERD 보완 점검(tools/Erd/erd_da.py)`,
     write: ['_apply_corporate/', 'Doc/_analysis/', 'Doc/PERF_점검/', 'Doc/VMO_ROLES/dba/'], skills: ['db', 'systematic-debugging'], scope: 'db' },
   { k: 'dbeng', ko: 'DB 엔지니어', en: 'DB Engineer', duty: 'DB 배치 프로그램(Oracle 스케줄러 JOB, 배치 PKG, 배치 SQL) 개발, 보완. 배치 실행 시각, 선후 관계, 실패 재처리, 소요 시간',
     write: ['_apply_corporate/', 'Doc/_batch/', 'Doc/VMO_ROLES/dbeng/'], skills: ['db'], scope: 'db' },
   // 2026-12-08 사용자 '보안전문가 role 도 추가': 점검과 조치 가이드만 씀. 소스, 설정, hook 수정은 해당 역할이나 개선안(승인)으로 넘김
   { k: 'security', ko: '보안전문가', en: 'Security Specialist', duty: 'VM 과 NSCM 보안 점검. 비밀값(비밀번호, 토큰, .env, 접속 정보)이 소스, 로그, 웹뷰, 문서, 커밋에 드러나는지, 권한 확인(메뉴 권한, URL 직접 접근, 저장 권한), SQL 주입, XSS, 입력 검증, 의존 패키지 취약점, Claude 실행 권한(permissionMode, 허용 도구), hook, settings 우회, git 에서 받는 스킬 파일 검사. 결과는 근거 파일:라인, 위험도, 조치 가이드로 Doc/VMO_ROLES/security/ 에 씀. 비밀값 원문은 결과에 옮기지 않음',
     write: ['Doc/VMO_ROLES/security/'], skills: ['security-review', 'systematic-debugging'], scope: 'doc' },
-  { k: 'solution', ko: 'Solution 엔지니어', en: 'Solution Engineer', duty: 'BE, FE 프레임워크 설계, 보완, 관리. nscm-fe foundation, shared, 공통 컴포넌트, nscm-be BaseService, 공통 규약, 계층 의존 방향',
-    write: ['nscm-fe/packages/foundation/', 'nscm-fe/packages/shared/', 'nscm-be/', 'Doc/VMO_ROLES/solution/'], skills: ['java-springboot', 'vercel-react-best-practices'], scope: 'febe' }, // 2026-12-08 쓰기 범위 = 실제 폴더(nscm-fe/src 없음)
-  { k: 'fe', ko: 'FE 엔지니어', en: 'FE Engineer', duty: 'FE 화면 상세 개발, 보완. nscm-fe features 화면, 조회 조건, 그리드, 팝업, 버튼 동작, AS-IS 대비 누락',
-    write: ['nscm-fe/features/', 'nscm-fe/apps/web/', 'Doc/VMO_ROLES/fe/'], skills: ['vercel-react-best-practices', 'frontend-design', 'webapp-testing'], scope: 'febe' },
+  { k: 'solution', ko: 'Solution 엔지니어', en: 'Solution Engineer', duty: `BE, FE 프레임워크 설계, 보완, 관리. ${fe} foundation, shared, 공통 컴포넌트, ${be} BaseService, 공통 규약, 계층 의존 방향`,
+    write: [`${fe}/packages/foundation/`, `${fe}/packages/shared/`, `${be}/`, 'Doc/VMO_ROLES/solution/'], skills: ['java-springboot', 'vercel-react-best-practices'], scope: 'febe' }, // 2026-12-08 쓰기 범위 = 실제 폴더(nscm-fe/src 없음)
+  { k: 'fe', ko: 'FE 엔지니어', en: 'FE Engineer', duty: `FE 화면 상세 개발, 보완. ${fe} features 화면, 조회 조건, 그리드, 팝업, 버튼 동작, AS-IS 대비 누락`,
+    write: [`${fe}/features/`, `${fe}/apps/web/`, 'Doc/VMO_ROLES/fe/'], skills: ['vercel-react-best-practices', 'frontend-design', 'webapp-testing'], scope: 'febe' },
   // 2026-12-08 사용자 지시 '4GL Role 도 별도로 생성'. FE 엔지니어(웹)와 쓰기 폴더, 스킬, 점검 범위가 달라 따로 둠. AS-IS 원본 소스 직접 수정 여부는 사용자 결정 전 = 가이드만
-  { k: '4gl', ko: '4GL 엔지니어', en: '4GL Engineer', duty: '4GL 개발, 보완. PowerBuilder, C#.NET WinForms(AS-IS GSCM), Visual Basic. AS-IS 빌드(MSBuild), 로컬 실행(IIS Express, 런처), 화면 동작 확인. AS-IS 원본 소스(GSCM 01~06 폴더)는 직접 고치지 않고 가이드(파일:라인, 변경 전, 변경 후, 이유, 검증법)만 씀',
-    write: ['GSCM/_asis_local/', 'GSCM/tools/AsisLocal/', 'GSCM/_build_logs/', 'Doc/VMO_ROLES/4gl/'], skills: ['winforms-expert', 'csharp-expert', 'systematic-debugging'], scope: '4gl' },
+  { k: '4gl', ko: '4GL 엔지니어', en: '4GL Engineer', duty: `4GL 개발, 보완. PowerBuilder, C#.NET WinForms(AS-IS ${as}), Visual Basic. AS-IS 빌드(MSBuild), 로컬 실행(IIS Express, 런처), 화면 동작 확인. AS-IS 원본 소스(${as} 01~06 폴더)는 직접 고치지 않고 가이드(파일:라인, 변경 전, 변경 후, 이유, 검증법)만 씀`,
+    write: [`${as}/_asis_local/`, `${as}/tools/AsisLocal/`, `${as}/_build_logs/`, 'Doc/VMO_ROLES/4gl/'], skills: ['winforms-expert', 'csharp-expert', 'systematic-debugging'], scope: '4gl' },
 ];
+const ROLES = mkRoles(PROJ_DEF); // 내보내기(이름, 순서, 키) 호환용 NSCM 값. 실행 중 값은 roles()
 const KEYS = ROLES.map(r => r.k);
 /** 쓸 Role 키(Set). 설정이 없거나 맞는 키가 없으면 null = 전부 */
 function useSet(c) { const u = Array.isArray(c && c.roleUse) ? c.roleUse.map(String).filter(k => KEYS.includes(k)) : []; return u.length ? new Set(u) : null; }
@@ -53,7 +75,7 @@ const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: t
 const rDir = () => path.join(P().vibeDir, 'orch', 'roles');
 const taskF = k => path.join(rDir(), k, 'tasks.json');
 const workF = () => path.join(rDir(), 'workers.json');
-const mod = n => { if (opts.mods && opts.mods[n]) return opts.mods[n]; try { return require(`./${n}`); } catch (e) { errlog.note('orch-roles', `require ${n}`, e); return null; } };
+const mod = n => { if (opts.mods && opts.mods[n]) return opts.mods[n]; try { return require('./mod-load').load('orch-roles', n); } catch (e) { errlog.note('orch-roles', `require ${n}`, e); return null; } }; // 옛 판 의존 확인(개선안 20261218040529_SELF)
 const slash = s => String(s || '').replace(/\\/g, '/');
 
 function cfg() {
@@ -66,7 +88,7 @@ function roles() {
   const c = cfg(); const ov = (c.roles && typeof c.roles === 'object') ? c.roles : {}; const wm = Math.max(1, Number(c.roleWorkerMax) || 4);
   // 2026-12-08 사용자 지시 '설정에서 사용할 Role 을 멀티로 선택': harness orch.roleUse = 쓸 Role 키 목록(없으면 전부). 안 쓰는 Role = 화면, 점검, 배정, 실행에서 빠짐
   const us = useSet(c);
-  return ROLES.filter(r => !us || us.has(r.k)).map(r => { const o = ov[r.k] || {}; const paused = o.workers != null && Number(o.workers) === 0; const busy = [...running.values()].filter(x => x.role === r.k).length;
+  return mkRoles(proj()).filter(r => !us || us.has(r.k)).map(r => { const o = ov[r.k] || {}; const paused = o.workers != null && Number(o.workers) === 0; const busy = [...running.values()].filter(x => x.role === r.k).length;
     return Object.assign({}, r, { workers: paused ? 0 : busy, workerMax: paused ? 0 : wm, paused, write: Array.isArray(o.write) && o.write.length ? o.write.map(String) : r.write, skills: Array.isArray(o.skills) && o.skills.length ? o.skills.map(String) : r.skills }); });
 }
 const roleOf = k => roles().find(r => r.k === k) || null;
@@ -106,23 +128,28 @@ const stopped = (k, id) => { const t = tasks(k).find(x => x.id === id); return !
 function retry(k, id) { return upd(k, id, { status: 'wait', result: '', endAt: '' }); }
 
 // ── R8 역할 배정 ──
-const ROUTE = [
+// 개선안 20261217230708_SELF_2: 경로, DB 별칭 낱말 = 선택한 프로젝트 값(mkRoute). ROUTE = NSCM 값(내보내기 호환)
+const mkRoute = ({ fe: feP, be: beP, asisSrc: asP, dbAlias: dbP }) => { const fe = reEsc(feP), be = reEsc(beP), as = reEsc(asP), db = reEsc(dbP); return [
   ['security', /보안|취약|비밀번호|비밀값|password|secret|토큰|token|\.env(?![A-Za-z])|자격 ?증명|credential|인증|권한 ?우회|XSS|CSRF|SQL ?인젝션|SQL ?주입|injection|CVE-\d+|암호화|유출/i], // 2026-12-08 보안전문가. SQL 주입이 DBA 로 가지 않게 맨 앞
   ['dbeng', /배치 ?PKG|배치|스케줄러|(?<![A-Za-z])JOB(?![A-Za-z])|DBMS_SCHEDULER|BATCH_/i],
-  ['dba', /(?<![A-Za-z0-9])(SQL|PL\/?SQL|SP|PKG|DDL|DML|Oracle|MSSQL|ORA-\d+|PLS-\d+|INDEX|GTT|ERD|DA#)(?![A-Za-z0-9])|오라클|엔터티|데이터 ?모델|프로시저|패키지|테이블|인덱스|쿼리|실행 ?계획|튜닝|잠금|통계|ZIOUI1|_apply_corporate/i],
-  ['4gl', /GSCM\/|_asis_local\/|AsisLocal\/|(?<![A-Za-z0-9])(4GL|PowerBuilder|WinForms|Windows ?Forms|VB6?|VB\.NET|C#|\.NET|csproj|sln|MSBuild|IIS ?Express|DevExpress|FarPoint)(?![A-Za-z0-9])(?: ?화면)?|Visual ?Basic|\.(?:pbl|srw|srd|pbt|cs|vb|frm|bas|resx)(?![A-Za-z0-9])|파워빌더|비주얼 ?베이직|AS-IS ?(?:소스|화면|빌드|런처)|런처/i], // 2026-12-08 4GL 엔지니어
-  ['solution', /nscm-be\/|nscm-fe\/(?:src\/|packages\/)?(foundation|shared)\/|프레임워크|공통 ?컴포넌트|BaseService|@shared|@foundation|Spring|MyBatis|Controller|ServiceImpl|아키텍처|계층/i],
-  ['fe', /nscm-fe\/|(?<![A-Za-z])(React|TSX|FE)(?![A-Za-z])|화면|그리드|조회 ?조건|팝업|버튼|컴포넌트/i],
+  ['dba', new RegExp(String.raw`(?<![A-Za-z0-9])(SQL|PL\/?SQL|SP|PKG|DDL|DML|Oracle|MSSQL|ORA-\d+|PLS-\d+|INDEX|GTT|ERD|DA#)(?![A-Za-z0-9])|오라클|엔터티|데이터 ?모델|프로시저|패키지|테이블|인덱스|쿼리|실행 ?계획|튜닝|잠금|통계|${db}|_apply_corporate`, 'i')],
+  ['4gl', new RegExp(String.raw`${as}\/|_asis_local\/|AsisLocal\/|(?<![A-Za-z0-9])(4GL|PowerBuilder|WinForms|Windows ?Forms|VB6?|VB\.NET|C#|\.NET|csproj|sln|MSBuild|IIS ?Express|DevExpress|FarPoint)(?![A-Za-z0-9])(?: ?화면)?|Visual ?Basic|\.(?:pbl|srw|srd|pbt|cs|vb|frm|bas|resx)(?![A-Za-z0-9])|파워빌더|비주얼 ?베이직|AS-IS ?(?:소스|화면|빌드|런처)|런처`, 'i')], // 2026-12-08 4GL 엔지니어
+  ['solution', new RegExp(String.raw`${be}\/|${fe}\/(?:src\/|packages\/)?(foundation|shared)\/|프레임워크|공통 ?컴포넌트|BaseService|@shared|@foundation|Spring|MyBatis|Controller|ServiceImpl|아키텍처|계층`, 'i')],
+  ['fe', new RegExp(String.raw`${fe}\/|(?<![A-Za-z])(React|TSX|FE)(?![A-Za-z])|화면|그리드|조회 ?조건|팝업|버튼|컴포넌트`, 'i')],
   ['consultant', /컨셉|방향|로드맵|문서|플랜|소개 ?자료|매뉴얼|구조도|전체 ?그림|컨설팅/i],
-];
+]; };
+const ROUTE = mkRoute(PROJ_DEF);
+/** 웹 표지(FE 경로, React, TSX, FE, TO-BE). 4GL 과 FE 가 같이 걸릴 때 FE 를 남길지 봄 */
+const webMark = fe => new RegExp(String.raw`${reEsc(fe)}\/|(?<![A-Za-z])(React|TSX|FE)(?![A-Za-z])|TO-BE`, 'i');
 /** 글과 경로에 걸리는 실행 역할 목록(컨설턴트 제외, ROUTE 순서) */
 //   ROUTE 순서대로 맞추고, 맞춘 낱말은 지운 뒤 다음 역할을 봄('SQL 인젝션' 은 보안만, 'nscm-fe/src/shared/' 는 Solution 만). 경로가 걸리면 경로만 봄
 function routeAll(text, files) {
-  const one = src => { let s = String(src || ''); const out = []; for (const [k, re] of ROUTE) { if (k === 'consultant') continue; const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g'); if (g.test(s)) { out.push(k); s = s.replace(new RegExp(re.source, g.flags), ' '); } } return out; };
+  const pv = proj(); const RT = mkRoute(pv);
+  const one = src => { let s = String(src || ''); const out = []; for (const [k, re] of RT) { if (k === 'consultant') continue; const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g'); if (g.test(s)) { out.push(k); s = s.replace(new RegExp(re.source, g.flags), ' '); } } return out; };
   const byPath = []; for (const f of (Array.isArray(files) ? files : [])) { const k = one(slash(f))[0]; if (k && !byPath.includes(k)) byPath.push(k); } // 파일 하나 = 역할 하나(처음 맞는 역할)
-  if (byPath.length) return ROUTE.map(x => x[0]).filter(k => byPath.includes(k));
+  if (byPath.length) return RT.map(x => x[0]).filter(k => byPath.includes(k));
   // 2026-12-08 4GL: 화면, 버튼, 그리드, 팝업 같은 UI 낱말은 4GL 에도 씀. 4GL 이 걸렸고 웹 표지(nscm-fe/, React, TSX, FE, TO-BE)가 없으면 FE 는 뺌
-  const ks = one(text); return ks.includes('4gl') && ks.includes('fe') && !/nscm-fe\/|(?<![A-Za-z])(React|TSX|FE)(?![A-Za-z])|TO-BE/i.test(String(text || '')) ? ks.filter(k => k !== 'fe') : ks;
+  const ks = one(text); return ks.includes('4gl') && ks.includes('fe') && !webMark(pv.fe).test(String(text || '')) ? ks.filter(k => k !== 'fe') : ks;
 }
 /** 글과 경로로 역할 고르기. 실행 역할 2개 이상에 걸리면 PM(2026-12-08 사용자 지시), 1개면 그 역할, 없으면 컨설턴트 */
 function route(text, files) {
@@ -140,13 +167,35 @@ function addFromConsult(out, ref) {
 
 // ── 프롬프트 ──
 function workMode() { try { const h = require('./vibe-ctx').readHarnessOf(P()) || {}; return String(h.repairScope || ''); } catch { return ''; } }
-function modeNote(r) { return r.scope === 'febe' && workMode() === 'DB_ONLY' ? '작업 모드 = DB MODE. nscm-fe, nscm-be 파일은 고치지 않고 가이드(파일:라인, 변경 전, 변경 후, 이유, 검증법)만 Doc/VMO_ROLES/' + r.k + '/ 에 씀.' : ''; }
+function modeNote(r) { const pv = proj(); return r.scope === 'febe' && workMode() === 'DB_ONLY' ? `작업 모드 = DB MODE. ${pv.fe}, ${pv.be}` + ' 파일은 고치지 않고 가이드(파일:라인, 변경 전, 변경 후, 이유, 검증법)만 Doc/VMO_ROLES/' + r.k + '/ 에 씀.' : ''; }
 function skillLine(r) { let s = ''; try { const sk = mod('orch-skills'); if (sk && sk.promptNote) s = sk.promptNote(r.k, r.skills); } catch (e) { errlog.note('orch-roles', 'skillNote', e); } return s || (r.skills.length ? `쓸 수 있는 스킬: ${r.skills.join(', ')} (Skill 도구로 불러 씀)` : ''); }
 // 2026-12-08 사용자 지시: DBA 역할에 ERD(DA#) 생성, 보완. DB 는 사전 뷰만 읽음. DA# 화면 가져오기, 내보내기는 사람이 함(DA# 명령줄, API 미확인)
 const ERD_DIR = 'Doc/VMO_ROLES/dba/erd';
 function erdNote(r) { return r.k !== 'dba' ? '' : [`ERD(DA#): 생성 자료 = python tools/Erd/erd_da.py export --conn tobe --owner SCM_MGR [--like TB_DM_%] --name <업무 영역> --out ${ERD_DIR}/<yyyymmdd> (DDL, 표 CSV, 스냅샷).`,
   `보완 점검 = python tools/Erd/erd_da.py diff --model <DA# 에서 내보낸 .sql/.csv/.xlsx> --out ${ERD_DIR}/diff. DA# 모델 파일 자리 = ${ERD_DIR}/model/. DB 에 쓰지 않음. DA# 반영은 사람이 하므로 결과에 반영할 파일과 순서를 적음.`].join('\n'); }
-function persona(r) { return [`역할: 너는 VIMAESTRO VMO 의 ${r.ko}(${r.en})다. 맡는 일: ${r.duty}.`, `프로젝트: LG Energy Solution NSCM(C:\\Projects\\NSCM). AS-IS C#.NET WinForms → TO-BE React 18 + Spring Boot 3.5 + Oracle 19c. 규칙은 CLAUDE.md 를 따름.`, `쓰기 범위: ${r.write.join(', ')}, 역할 도구 tools/Role/${r.k}/, 역할 스킬 tools/Role/${r.k}/skills/role-${r.k}-<주제>/SKILL.md(.claude/ 는 Claude Code 가 쓰기를 막으므로 직접 쓰지 않음. 작업이 끝나면 VM 이 .claude/skills/ 로 복사함). 범위 밖 파일은 고치지 않고 결과에 '범위 밖 필요'로 적음.`, modeNote(r), erdNote(r), skillLine(r)].filter(Boolean).join('\n'); }
+/** 개선안 20261216042709_INC: 역할 스킬 SKILL.md 경로 목록(tools/Role/<역할>/skills/role-<역할>-<주제>/SKILL.md). .claude/skills 로 복사하지 않고 Role 프롬프트에만 넣어 Read 로 읽게 함 */
+function roleSkillFiles(k) { let ds = []; try { ds = fs.readdirSync(path.join(P().root, 'tools', 'Role', k, 'skills'), { withFileTypes: true }); } catch { return []; } return ds.filter(d => d.isDirectory() && d.name.toLowerCase().startsWith(`role-${k}-`) && fs.existsSync(path.join(P().root, 'tools', 'Role', k, 'skills', d.name, 'SKILL.md'))).map(d => `tools/Role/${k}/skills/${d.name}/SKILL.md`).sort(); }
+function ownSkillLine(r) { const fl = roleSkillFiles(r.k); return fl.length ? `역할 스킬(Skill 도구 목록에 없음. 주제가 맞으면 Read 로 읽고 따름): ${fl.join(', ')}` : ''; }
+// 개선안 20261218021158_SELF: persona 프로젝트 소개 줄 = 선택한 프로젝트 vibe/project.json name, root, packs(asisLang, tobeFe, tobeBe, tobeDb)
+//   NSCM 프로젝트(이름에 NSCM 또는 이름 없음, 팩이 NSCM 팩과 같음)와 값이 없을 때 = 종전 글자
+const PROJ_LINE_DEF = 'LG Energy Solution NSCM(C:\\Projects\\NSCM). AS-IS C#.NET WinForms → TO-BE React 18 + Spring Boot 3.5 + Oracle 19c';
+const PACK_NSCM = { asisLang: 'csharp-winforms', tobeFe: 'react18-nscm', tobeBe: 'springboot35-mybatis', tobeDb: 'oracle19c' };
+const PACK_LABEL = { 'csharp-winforms': 'C#.NET WinForms', powerbuilder: 'PowerBuilder', 'react18-nscm': 'React 18', 'springboot35-mybatis': 'Spring Boot 3.5', oracle19c: 'Oracle 19c', mssql: 'MSSQL' };
+function projLine() {
+  const isO = x => !!x && typeof x === 'object' && !Array.isArray(x); let root = ''; try { root = (getPaths && getPaths() || {}).root || ''; } catch { root = ''; }
+  if (!root) return PROJ_LINE_DEF;
+  let pj = {}; try { const r = require('./vibe-ctx').loadProject(root); if (r && !r.error && isO(r.data)) pj = r.data; } catch { pj = {}; }
+  const pk = isO(pj.packs) ? pj.packs : {}; const name = String(pj.name || '').trim();
+  const has = Object.keys(PACK_NSCM).some(k => pk[k]);
+  if (!name && !has) return PROJ_LINE_DEF;
+  if ((!name || /NSCM/.test(name)) && Object.keys(PACK_NSCM).every(k => !pk[k] || pk[k] === PACK_NSCM[k])) return PROJ_LINE_DEF;
+  const lb = k => pk[k] ? (PACK_LABEL[pk[k]] || String(pk[k])) : '';
+  const tobe = ['tobeFe', 'tobeBe', 'tobeDb'].map(lb).filter(Boolean).join(' + ');
+  const head = `${name || pj.id || path.basename(root)}(${String(pj.root || root)})`;
+  const as = lb('asisLang');
+  return [head, as || tobe ? `${as ? `AS-IS ${as}` : ''}${as && tobe ? ' → ' : ''}${tobe ? `TO-BE ${tobe}` : ''}` : ''].filter(Boolean).join('. ');
+}
+function persona(r) { return [`역할: 너는 VibeManager VMO 의 ${r.ko}(${r.en})다. 맡는 일: ${r.duty}.`, `프로젝트: ${projLine()}. 규칙은 CLAUDE.md 를 따름.`, `쓰기 범위: ${r.write.join(', ')}, 역할 도구 tools/Role/${r.k}/, 역할 스킬 tools/Role/${r.k}/skills/role-${r.k}-<주제>/SKILL.md(.claude/ 는 Claude Code 가 쓰기를 막으므로 직접 쓰지 않음. .claude/skills/ 로 복사하지 않음). 범위 밖 파일은 고치지 않고 결과에 '범위 밖 필요'로 적음.`, modeNote(r), erdNote(r), skillLine(r), ownSkillLine(r)].filter(Boolean).join('\n'); }
 function classifyPrompt(r, t) {
   return [persona(r), '', `[작업 ${t.id}] ${t.title}`, t.text, '',
     '이번 실행은 읽기 전용 분류임. 파일을 고치지 않음. Read, Glob, Grep, Skill 만 씀.',
@@ -204,17 +253,8 @@ function schedule() {
   }
   return started;
 }
-/** 2026-12-08 역할 스킬 게시: tools/Role/<역할>/skills/role-<역할>-<주제> 폴더 → .claude/skills/ 복사. Claude Code acceptEdits 가 .claude/ 쓰기를 승인 대기로 막아 역할 실행이 SKILL.md 를 못 쓰던 결함 보완. 반환 = 복사한 저장소 기준 경로 */
-function publishSkills(k) {
-  const out = []; const src = path.join(P().root, 'tools', 'Role', k, 'skills'); let ds = []; try { ds = fs.readdirSync(src, { withFileTypes: true }).filter(d => d.isDirectory() && d.name.toLowerCase().startsWith(`role-${k}-`)); } catch { return out; }
-  for (const d of ds) {
-    const from = path.join(src, d.name); const to = path.join(P().root, '.claude', 'skills', d.name);
-    try { if (!fs.existsSync(path.join(from, 'SKILL.md'))) continue; fs.mkdirSync(to, { recursive: true });
-      for (const f of fs.readdirSync(from)) { const a = path.join(from, f); if (!fs.statSync(a).isFile()) continue; const b = path.join(to, f); const buf = fs.readFileSync(a); let same = false; try { same = fs.readFileSync(b).equals(buf); } catch { same = false; } if (!same) { fs.writeFileSync(b, buf); out.push(`.claude/skills/${d.name}/${f}`); } }
-    } catch (e) { errlog.note('orch-roles', 'publishSkills', e); }
-  }
-  return out;
-}
+/** 2026-12-08 역할 스킬 게시. 개선안 20261216042709_INC: .claude/skills 로 복사하면 VMO, VMA, VMU 모든 세션 스킬 목록에 들어가므로 복사하지 않음. Role 프롬프트가 ownSkillLine 으로 tools/Role 경로를 넣음. 반환 = 빈 목록(호환용) */
+function publishSkills(k) { void k; return []; }
 function logAdd(t, s) { t.log = (t.log || []).concat([`${nowLocal()} ${s}`]).slice(-30); }
 
 // ── 개선안 20261209071023_INC: Role 작업이 VM 코드(tools/VibeManager, Harness, E2E, Docs)를 고쳤을 때 ──
@@ -292,9 +332,12 @@ async function work(r, t0) {
   let c = t.cls || null;
   if (!c) {
     const wave = `role_${t.id}_c`; running.get(t.id).wave = wave;
+    const cAt = Date.now();
     const res = await run(classifyPrompt(r, t), { wave, label: `${r.en} classify ${t.title}`.slice(0, 120), allowedTools: RO_TOOLS, permissionMode: 'default' });
     if (stopped(k, t.id)) { running.delete(t.id); changed(); return; }
     if (res && res.limited) { upd(k, t.id, { status: 'wait', result: `멈춤: ${res.why || 'AI 한도'}` }); running.delete(t.id); holdWhy = res.why || ''; changed(); return; }
+    // 개선안 20261216113935_SELF: 분류 실행 시간 초과도 실행 단계와 같이 보류(합 기준 넘으면 SKIP). system 실패로 남기지 않음
+    if (res && res.timedOut) { const cSec = Math.round((Date.now() - cAt) / 1000); const tm = timeoutMark(t.spentSec, cSec); t = tasks(k).find(x => x.id === t.id) || t; logAdd(t, `분류 ${tm.result}`); upd(k, t.id, Object.assign(tm, { endAt: nowLocal(), sec: cSec, log: t.log, logFile: res.log || '' })); running.delete(t.id); changed(); setTimeout(kick, 50); return; }
     let jo = { out: null }; try { jo = ag && ag.jsonOrRetry ? await ag.jsonOrRetry(res, { runner: run, wave: `${wave}r`, allowedTools: RO_TOOLS }) : { out: (ag && ag.lastJsonBlock ? ag.lastJsonBlock(res && res.text) : null) }; } catch (e) { jo = { out: null }; }
     c = jo.out; t = tasks(k).find(x => x.id === t.id) || t;
     if (!c || !/^(small|batch)$/.test(String(c.size))) { failTask(k, t.id, 'system', `분류 결과 JSON 없음(${res && res.ok ? '응답 있음' : '실행 실패'})`, { result: `분류 결과 JSON 없음(${res && res.ok ? '응답 있음' : '실행 실패'})`, endAt: nowLocal(), log: (t.log || []).concat([`${nowLocal()} 분류 실패`]) }); running.delete(t.id); changed(); return; }
@@ -322,7 +365,6 @@ async function work(r, t0) {
   const rel = writes.map(w => { const l = w.toLowerCase(); return l.startsWith(root + '/') ? w.slice(root.length + 1) : w; });
   const own = [k].concat(t.from === 'pm' && t.parent ? ['pm'] : []); // 2026-12-08 PM 이 나눈 작업은 PM 도구, 스킬 자리도 범위 안(PM 은 나누기만 하고 직접 수행하지 않음)
   const outside = rel.filter(w => !r.write.some(p => w.toLowerCase().startsWith(slash(p).toLowerCase())) && !/^\.vibe\//i.test(w) && !own.some(o => w.toLowerCase().startsWith(`.claude/skills/role-${o}-`) || w.toLowerCase().startsWith(`tools/role/${o}/`))); // 역할 자체 스킬(R6), 역할 도구(기능 구현)는 범위 안
-  for (const o of own) { const cp = publishSkills(o); if (cp.length) rel.push(...cp); } // 2026-12-08 역할 스킬 게시
   let ok = !!(res && res.ok) && !!(out && out.done !== false);
   const vmOut = cfg().roleVmGate !== false ? vmCode(outside) : []; let vg = null; // 개선안 20261209071023_INC: 범위 밖 VM 코드 = 반영 게이트
   if (vmOut.length) { /* 게이트 동안 rr.stage 는 run 유지(같은 파일 작업 대기) */ try { vg = await vmGate(r, t, vmOut, snap); } catch (e) { vg = { ok: false, why: `게이트 예외: ${e.message}`, reverted: [], none: vmOut, copied: [] }; } if (!vg.ok) ok = false; }
@@ -377,16 +419,18 @@ function syncPm() {
 //   역할마다 orch.roleScanMin(기본 240분)에 1번, 읽기 전용으로 자기 영역을 점검해 문제를 찾고 자기 큐에 넣음(from self).
 //   찾은 문제는 같은 키(key)로 7일 안에 다시 넣지 않음. 큐에 열린 자기 작업이 roleScanSkipOpen(기본 3)건 이상이면 점검을 미룸.
 //   VMO 가 이미 다루는 열린 사건, 승인 대기 개선안은 목록으로 주고 겹치면 넣지 않게 함(사건 조치는 종전대로 에이전트)
-const SCAN = {
-  consultant: 'VM(VIMAESTRO) 목적, 방향 점검(종전 큰 그림 점검, 컨설팅을 맡음): 사용자 지시 메모리(~/.claude/projects/C--Projects-NSCM/memory/MEMORY.md), Doc/VM_*_PLAN_*.md 의 목적과 지금 동작이 어긋난 곳. VM(VIMAESTRO) 기능과 문서 점검. tools/VibeManager/CHANGELOG.md 최근 절, Doc/VMO_ROLES_PLAN_*.md, .vibe/orch/consult/ 지난 컨설팅 보고서의 할 일 중 반영되지 않은 것, VM 기능끼리 겹치거나 끊긴 흐름, 문서와 코드가 다른 곳',
+// 개선안 20261217230708_SELF_2: 점검 문구의 FE, BE, AS-IS 경로 = 선택한 프로젝트 값(mkScan). SCAN = NSCM 값(내보내기 호환)
+const mkScan = ({ fe, be, asisSrc: as }) => ({
+  consultant: 'VM(VibeManager) 목적, 방향 점검(종전 큰 그림 점검, 컨설팅을 맡음): 사용자 지시 메모리(~/.claude/projects/C--Projects-NSCM/memory/MEMORY.md), Doc/VM_*_PLAN_*.md 의 목적과 지금 동작이 어긋난 곳. VM(VibeManager) 기능과 문서 점검. tools/VibeManager/CHANGELOG.md 최근 절, Doc/VMO_ROLES_PLAN_*.md, .vibe/orch/consult/ 지난 컨설팅 보고서의 할 일 중 반영되지 않은 것, VM 기능끼리 겹치거나 끊긴 흐름, 문서와 코드가 다른 곳',
   pm: 'Role 작업 흐름 점검. .vibe/orch/roles/*/tasks.json 에서 실패(fail), 보류(hold), 24시간 넘게 대기한 작업, 같은 원인으로 여러 Role 이 실패한 작업. 여러 Role 로 다시 나눠야 할 일만 찾음',
   dba: 'DB 점검. Doc/PERF_점검/UI 조회 속도 결과, Doc/verify/<화면>/ CheckList 결과 중 DB 원인(ORA-, PLS-, Sql Error, TIMEOUT, 5분 넘는 조회), .vibe/logs 최근 BE 로그의 ORA- 오류, _apply_corporate 적용 대기 SQL, ERD(DA#) 모델과 DB 차이(아래 ERD 보완 점검 결과)',
   dbeng: 'DB 배치 점검. Doc/PERF_점검/BATCH, Doc/_batch 로그, .vibe/logs 의 배치, 스케줄러 JOB 실패와 오래 걸린 배치',
-  security: '보안 점검. 소스, 설정, 문서(tools, nscm-fe, nscm-be, Doc, .claude)와 .vibe/logs 에 비밀값(비밀번호, 토큰, 접속 문자열) 원문, nscm-be MyBatis ${} 문자열 연결, nscm-fe dangerouslySetInnerHTML, 권한 확인 없는 저장 API, tools/VibeManager 의 Claude 실행 권한(bypassPermissions)과 허용 도구. 비밀값 원문은 결과에 쓰지 않고 파일:라인만 씀',
-  solution: 'FE, BE 프레임워크 점검. nscm-fe/packages/foundation, nscm-fe/packages/shared, nscm-be 에서 CLAUDE.md 절대 금지 11종(상대경로 import, feature 간 직접 import, console.log, any, inline style, Controller SQL, @Autowired 필드 주입, 하드코딩 SQL ID, ResponseEntity 직접, MSSQL 키워드) 위반과 계층 의존 방향 위반',
-  '4gl': '4GL 점검. GSCM/_build_logs/build*.log 빌드 오류, GSCM/_asis_local 사본 WSL 설정, AS-IS 실측(런처) 실패 기록(.vibe/logs, Doc/verify/<화면>/ 의 AS-IS 측정 실패 행), FoxQuery 미정의(tools/AsisLocal/audit_foxquery.py 결과), Launcher ClientConfig.xml 주소가 localhost:8086 이 아닌 경우',
-  fe: 'FE 화면 점검. Doc/UI_CHECKLIST 와 Doc/verify/<화면>/fixlist.csv 의 action_needed 행(TO-BE FAIL), 미검증 행, nscm-fe/features 화면의 AS-IS 대비 누락',
-};
+  security: `보안 점검. 소스, 설정, 문서(tools, ${fe}, ${be}, Doc, .claude)와 .vibe/logs 에 비밀값(비밀번호, 토큰, 접속 문자열) 원문, ${be} MyBatis ` + '${} 문자열 연결, ' + `${fe} dangerouslySetInnerHTML, 권한 확인 없는 저장 API, tools/VibeManager 의 Claude 실행 권한(bypassPermissions)과 허용 도구. 비밀값 원문은 결과에 쓰지 않고 파일:라인만 씀`,
+  solution: `FE, BE 프레임워크 점검. ${fe}/packages/foundation, ${fe}/packages/shared, ${be} 에서 CLAUDE.md` + ' 절대 금지 11종(상대경로 import, feature 간 직접 import, console.log, any, inline style, Controller SQL, @Autowired 필드 주입, 하드코딩 SQL ID, ResponseEntity 직접, MSSQL 키워드) 위반과 계층 의존 방향 위반',
+  '4gl': `4GL 점검. ${as}/_build_logs/build*.log 빌드 오류, ${as}/_asis_local 사본 WSL 설정,` + ' AS-IS 실측(런처) 실패 기록(.vibe/logs, Doc/verify/<화면>/ 의 AS-IS 측정 실패 행), FoxQuery 미정의(tools/AsisLocal/audit_foxquery.py 결과), Launcher ClientConfig.xml 주소가 localhost:8086 이 아닌 경우',
+  fe: 'FE 화면 점검. Doc/UI_CHECKLIST 와 Doc/verify/<화면>/fixlist.csv 의 action_needed 행(TO-BE FAIL), 미검증 행, ' + `${fe}/features 화면의 AS-IS 대비 누락`,
+});
+const SCAN = mkScan(PROJ_DEF);
 // 2026-12-10 사용자 지시 'ROLE 별 작업은 오류 보완에 더해 지금 기능 보완, 새 기능 추가, 새 기술 적용도': 감시, 자가진단은 오류 보완이 기본이고 그 밖은 Role 이 맡음
 const ROLE_GROW = '오류 보완 밖 후보(kind 로 나눔): improve = 지금 기능의 느림, 반복 수작업, 빠진 경우를 보완, feature = 맡은 영역에 없는 기능 추가, tech = 지금 쓰는 도구보다 나은 기술, 라이브러리, Oracle, Claude 기능 적용. 후보마다 근거 파일:라인 또는 측정값, 기대 효과를 잴 방법, 끝난 기준을 적음. 근거 없는 일반론은 넣지 않음.';
 const scanF = k => path.join(rDir(), k, 'scan.json');
@@ -416,7 +460,7 @@ async function erdScan() {
   return `[ERD 보완 점검] ${nowLocal()} 실행. 모델 ${rel} 테이블 ${j.modelTables}, DB 테이블 ${j.dbTables}, 같은 테이블 ${j.bothTables}. 차이 ${j.total}건(${cnt || '없음'}). 전체 목록 = ${ERD_DIR}/diff/erd_diff.md, erd_diff.json. 차이가 있으면 종류별로 묶어 finding 으로 적음(key 예 erd:COL_ONLY_DB). 고칠 방향 = DB 적용 SQL 또는 DA# 반영 목록.`;
 }
 // 2026-12-08 사용자 지시: Role 이 맡는 일에 필요한 기능(도구, 스킬)을 스스로 확인하고, 없으면 만드는 작업을 자기 큐에 넣음(사용자 지시 없이).
-// 만든 기능 원장 = roles/<역할>/caps.json. 새 도구 자리 = tools/Role/<역할>/, 역할 스킬 = .claude/skills/role-<역할>-<주제>/
+// 만든 기능 원장 = roles/<역할>/caps.json. 새 도구 자리 = tools/Role/<역할>/, 역할 스킬 = tools/Role/<역할>/skills/role-<역할>-<주제>/
 const CAPS_BUILTIN = { dba: [{ topic: 'erd', name: 'ERD(DA#) 생성 자료, ERD 보완 점검', files: ['tools/Erd/erd_da.py', 'tools/Erd/test_erd_da.py'], at: '2026-12-08' }] };
 const capF = k => path.join(rDir(), k, 'caps.json');
 function capsOf(k) { const l = readJson(capF(k), {}) || {}; const own = Array.isArray(l.items) ? l.items : []; const b = CAPS_BUILTIN[k] || []; return b.concat(own.filter(x => x && !b.some(y => y.topic === x.topic))); }
@@ -424,14 +468,14 @@ function capAdd(k, it) { const l = readJson(capF(k), {}) || {}; const a = Array.
 const capTopic = s => String(s || '').toLowerCase().replace(/[^a-z0-9가-힣_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'cap';
 function capPrompt(r) {
   const have = capsOf(r.k).map(x => `- ${x.topic}: ${x.name}${x.files && x.files.length ? ` (${x.files.slice(0, 4).join(', ')})` : ''}`);
-  return ['[Role 기능 점검] 맡는 일 항목마다 지금 쓸 수 있는 도구, 스크립트, 스킬, VM 기능이 있는지 Glob, Read 로 확인함(tools/, .claude/skills/, 역할 스킬 목록).',
+  return ['[Role 기능 점검] 맡는 일 항목마다 지금 쓸 수 있는 도구, 스크립트, 스킬, VM 기능이 있는지 Glob, Read 로 확인함(tools/, tools/Role/<역할>/skills/, 역할 스킬 목록).',
     `이미 만든 기능(다시 넣지 않음):\n${have.join('\n') || '- 없음'}`,
-    `없거나 모자라서 맡은 일을 못 하는 항목만 capabilities 에 2건 이하로 적음. 만들 자리 = tools/Role/${r.k}/<도구> 또는 tools/Role/${r.k}/skills/role-${r.k}-<주제>/SKILL.md(VM 이 .claude/skills/ 로 복사). text 에 만들 것, 입력과 출력, 시험 방법, 끝난 기준을 적음. 외부 스킬이 필요하면 need_skills 에 이름을 적음.`].join('\n');
+    `없거나 모자라서 맡은 일을 못 하는 항목만 capabilities 에 2건 이하로 적음. 만들 자리 = tools/Role/${r.k}/<도구> 또는 tools/Role/${r.k}/skills/role-${r.k}-<주제>/SKILL.md(.claude/skills/ 로 복사하지 않음. Role 프롬프트에 경로가 들어감). text 에 만들 것, 입력과 출력, 시험 방법, 끝난 기준을 적음. 외부 스킬이 필요하면 need_skills 에 이름을 적음.`].join('\n');
 }
 function scanPrompt(r, extra) {
   const open = tasks(r.k).filter(t => !/^(done|fail|stop)$/.test(t.status)).map(t => `- ${t.title}`).slice(-30);
   const recent = Object.entries(scanLed(r.k).keys).slice(-60).map(([key, v]) => `- ${key}: ${v.title || ''}`);
-  return [persona(r), '', '[스스로 점검] 자기 영역에서 지금 고쳐야 할 오류, 결함을 찾고, 그에 더해 지금 기능 보완, 새 기능 추가, 새 기술 적용 후보를 찾음. 사용자가 넣은 작업이 아님.', `점검 범위: ${SCAN[r.k] || r.duty}`, ROLE_GROW, ...(extra ? [extra] : []), '',
+  return [persona(r), '', '[스스로 점검] 자기 영역에서 지금 고쳐야 할 오류, 결함을 찾고, 그에 더해 지금 기능 보완, 새 기능 추가, 새 기술 적용 후보를 찾음. 사용자가 넣은 작업이 아님.', `점검 범위: ${mkScan(proj())[r.k] || r.duty}`, ROLE_GROW, ...(extra ? [extra] : []), '',
     '이번 실행은 읽기 전용임. 파일을 고치지 않음. Read, Glob, Grep, Skill 만 씀. 근거 파일을 직접 읽고 파일:라인, 값으로 확인한 문제만 적음. 감, 예측으로 적지 않음.',
     `이미 자기 큐에 있는 작업(다시 넣지 않음):\n${open.join('\n') || '- 없음'}`, `최근 7일에 찾은 문제 키(다시 넣지 않음):\n${recent.join('\n') || '- 없음'}`,
     `VMO 가 이미 다루는 열린 사건, 승인 대기 개선안(겹치면 넣지 않음):\n${vmoOpen().map(x => `- ${x}`).join('\n') || '- 없음'}`, '',
@@ -472,7 +516,7 @@ async function scanOne(r) {
   const have = new Set(capsOf(k).map(x => x.topic)); let nc = 0;
   for (const f of (Array.isArray(out.capabilities) ? out.capabilities : []).slice(0, 2)) { // 기능 점검: 없는 기능 = 만드는 작업(from self-cap)
     if (!f || !(f.text || f.title)) continue; const topic = capTopic(f.topic || f.title); const key = `cap:${k}:${topic}`; if (have.has(topic) || l.keys[key]) continue;
-    const t = add({ role: k, title: `[기능] ${f.title || topic}`.slice(0, 100), text: `${f.text || f.title}\n\n[Role 기능 구현 ${k} · 주제 ${topic}] 쓰기 범위에 tools/Role/${k}/ 포함. 스킬은 tools/Role/${k}/skills/role-${k}-${topic}/SKILL.md 에 씀(VM 이 끝난 뒤 .claude/skills/role-${k}-${topic}/ 로 복사함). 시험 파일을 같이 만들고 돌림. DB 는 읽기만 함. 끝나면 쓰는 법을 결과 summary 에 적음.`, files: f.files, from: 'self-cap', ref: key, noKick: true });
+    const t = add({ role: k, title: `[기능] ${f.title || topic}`.slice(0, 100), text: `${f.text || f.title}\n\n[Role 기능 구현 ${k} · 주제 ${topic}] 쓰기 범위에 tools/Role/${k}/ 포함. 스킬은 tools/Role/${k}/skills/role-${k}-${topic}/SKILL.md 에 씀(.claude/skills/ 로 복사하지 않음. Role 프롬프트에 경로가 들어감). 시험 파일을 같이 만들고 돌림. DB 는 읽기만 함. 끝나면 쓰는 법을 결과 summary 에 적음.`, files: f.files, from: 'self-cap', ref: key, noKick: true });
     if (t && t.id) { l.keys[key] = { ms: Date.now(), at: nowLocal(), title: String(f.title || topic).slice(0, 100), task: t.id }; nc++; n++; }
     try { const sk = mod('orch-skills'); if (sk && sk.noteNeed && Array.isArray(f.need_skills) && f.need_skills.length) sk.noteNeed(k, f.need_skills.map(String), (t && t.id) || key, `기능 ${topic}`); } catch (e) { errlog.note('orch-roles', 'capSkill', e); }
   }
@@ -513,4 +557,4 @@ function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 function kick() { if (!disposed && getPaths) setTimeout(() => { try { syncBatch(); syncPm(); schedule(); if (!opts.noScan) scanDue(); } catch (e) { errlog.note('orch-roles', 'kick', e); } }, 10); }
 function init(o) { opts = o || {}; getPaths = o.paths; disposed = false; if (!(opts.mods && opts.mods['orch-skills'])) { try { require('./orch-skills').init({ paths: o.paths }); } catch (e) { errlog.note('orch-roles', 'skillsInit', e); } } for (const k of KEYS) { const a = tasks(k); let ch = false; for (const t of a) if (/^(classify|run)$/.test(t.status)) { t.status = 'wait'; t.result = '창 다시 로드로 끊김. 다시 대기'; ch = true; } if (ch) saveTasks(k, a); } if (timer) clearInterval(timer); if (o.tickMs !== 0) timer = setInterval(kick, o.tickMs || 30000); kick(); }
 function dispose() { disposed = true; if (timer) clearInterval(timer); timer = null; listeners.clear(); }
-module.exports = { publishSkills, CAPS_BUILTIN, capsOf, capAdd, capTopic, erdScan, erdModel, ROLES, KEYS, STATUS_KO, roles, roleOf, setWorkers, tasks, add, stopTask, retry, route, routeAll, splitPrompt, syncPm, SCAN, scanDue, scanPrompt, scanLed, addFromConsult, schedule, syncBatch, view, on, kick, init, dispose, persona, classifyPrompt, execPrompt, _running: running, _cfg: cfg, vmCode, _preFail: preFail, failMark, inheritKind, timeoutMark };
+module.exports = { publishSkills, roleSkillFiles, ownSkillLine, CAPS_BUILTIN, capsOf, capAdd, capTopic, erdScan, erdModel, ROLES, KEYS, STATUS_KO, roles, roleOf, setWorkers, tasks, add, stopTask, retry, route, routeAll, splitPrompt, syncPm, SCAN, scanDue, scanPrompt, scanLed, addFromConsult, schedule, syncBatch, view, on, kick, init, dispose, persona, classifyPrompt, execPrompt, _running: running, _cfg: cfg, vmCode, _preFail: preFail, failMark, inheritKind, timeoutMark };

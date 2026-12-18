@@ -163,6 +163,36 @@ const tick = () => new Promise(r => setImmediate(r)); const cp = require('child_
   mod(d7.id, { ms: Date.now() - 60000 }); await im.approve(d7.id, '시험'); chk('37 check BQ 안은 반영 때도 대체하지 않음(Claude 호출 1번)', calls === 1 && im.get(d7.id).status !== 'superseded', JSON.stringify([calls, im.get(d7.id).status]));
   const o9 = '20261210999903_INC'; put(o9, '먼저 반영된 뒤 다시 올린 안', UC); mod(o9, { dupOf: O1, ms: Date.now() + 60000 }); await im.approve(o9, '시험'); chk('38 원래 안이 이 안을 만들기 전에 applied = 종전대로 반영 진행', calls === 2 && im.get(o9).status !== 'superseded', JSON.stringify([calls, im.get(o9).status]));
   Object.assign(sc, { gate: keep.gate, preflight: keep.pre }); agent.runClaude = keep.run;
+  // 개선안 20261212120854_INC: 같은 대상 파일 대기 안을 반영 세션이 함께 확인(also_resolved). 조건이 맞는 안만 superseded
+  { const ZZ = 'tools/VibeManager/zz-co.js', R = '20261216990001_INC', F = '20261216990002_SELF', P1 = '20261216990003_SELF', P2 = '20261216990004_SELF', P3 = '20261216990005_SELF', P4 = '20261216990006_SELF', Q = '20261216990007_SELF';
+    const t0 = Date.now() - 100000; for (const id of [R, F, P1, P2, P3, P4]) { put(id, '함께 닫기 ' + id, ZZ); mod(id, { ms: t0 }); }
+    put(Q, '함께 닫기 다른 앞선 안', 'tools/VibeManager/zz-other.js'); setSt(Q, 'applied', Date.now()); setSt(F, 'applied', Date.now()); setSt(P4, 'applying');
+    const co = im._coPending(im.get(R)).map(x => x.id); chk('39 대기 안 목록 = 같은 파일 pending 만(진행 중 안, 반영된 안 제외)', co.length === 3 && [P1, P2, P3].every(i => co.includes(i)) && !co.includes(P4) && !co.includes(F), co.join());
+    const pl = im._priorLines(im.get(R)).join('\n'); chk('40 지시문에 대기 안과 also_resolved 형식', pl.includes('대기 안 ' + P1) && pl.includes('also_resolved') && pl.includes('먼저 반영된 안 ' + F), pl.slice(-400));
+    const out = { also_resolved: [{ id: P1, resolved_by: F, verify_result: 'node t.js ALL PASS', note: 'zz-co.js:10' }, { id: P2, resolved_by: F, verify_result: '', note: 'zz-co.js:11' },
+      { id: '20200101000000_SELF', resolved_by: F, verify_result: 'x', note: 'y' }, { id: P4, resolved_by: F, verify_result: 'x', note: 'y' }, { id: P3, resolved_by: Q, verify_result: 'x', note: 'y' }] };
+    const done = im._alsoResolve(im.get(R), out, [P1, P2, P3, P4]);
+    chk('41 조건 맞는 안 = superseded, 이력에 근거', done.length === 1 && done[0] === P1 && im.get(P1).status === 'superseded' && im.get(P1).supersededBy === F && hist(P1).pop().what.includes('zz-co.js:10'), JSON.stringify(done));
+    chk('42 verify_result 빈 안 = 대기 그대로', im.get(P2).status === 'pending');
+    chk('43 목록 밖 id = 무시, 진행 중 안 = 상태 그대로', !im.get('20200101000000_SELF') && im.get(P4).status === 'applying');
+    chk('44 resolved_by 가 그 안의 앞선 반영 목록에 없음 = 대기 그대로', im.get(P3).status === 'pending');
+    chk('45 반영 처리에서 also_resolved 호출', /alsoResolve\(pr, out\)/.test(S)); }
+  // 개선안 20261217012016_INC: 앞선 반영 없는 대기 안 X(a.js)와 반영 안 P(a.js). X 는 P 가 applied 로 확정될 때만 대체
+  { const AJ = 'tools/VibeManager/zz-a.js', X = '20261217990001_INC', P = '20261217990002_SELF', X2 = '20261217990003_INC';
+    for (const id of [X, P, X2]) { put(id, '앞선 반영 없음 ' + id, AJ); mod(id, { ms: Date.now() - 50000 }); }
+    const pl = im._priorLines(im.get(P)).join('\n');
+    chk('46 ① 앞선 반영 없어도 P 지시문에 대기 안 X 줄과 resolved_by 이 안 id 문구', pl.includes('대기 안 ' + X) && pl.includes('먼저 반영된 안 없음') && pl.includes(`resolved_by 에 이 안 id(${P})`), pl.slice(0, 600));
+    const pP = im.get(P); const out = { applied: true, also_resolved: [{ id: X, resolved_by: P, verify_result: 'node t.js PASS', note: 'zz-a.js:3' }] };
+    const d0 = im._alsoResolve(pP, out, [X]);
+    chk('47 ② P 확정 전에는 X 대기 그대로, P 에 보관', d0.length === 0 && im.get(X).status === 'pending' && (pP.coResolveWait || []).length === 1, JSON.stringify(pP.coResolveWait));
+    pP.status = 'applied'; const d1 = im._coSettle(pP, true);
+    chk('48 ② P applied 확정 = X superseded, supersededBy P, 이력에 근거', d1.join() === X && im.get(X).status === 'superseded' && im.get(X).supersededBy === P && hist(X).pop().what.includes('zz-a.js:3') && !pP.coResolveWait, JSON.stringify(d1));
+    const pQ = im.get(X2); const outQ = { applied: true, also_resolved: [{ id: P, resolved_by: X2, verify_result: 'x', note: 'y' }] }; mod(P, { status: 'pending' });
+    im._alsoResolve(pQ, outQ, [P]); const d2 = im._coSettle(pQ, false);
+    chk('49 ③ 묶음 끝 되돌림(확정 아님) = 대기 안 pending 유지, 보관 버림', d2.length === 0 && im.get(P).status === 'pending' && !pQ.coResolveWait, JSON.stringify(d2));
+    const pR = im.get(X2); im._alsoResolve(pR, { applied: false, also_resolved: [{ id: P, resolved_by: X2, verify_result: 'x', note: 'y' }] }, [P]);
+    chk('50 applied false 결과 = 보관 안 함', !(pR.coResolveWait || []).length && im.get(P).status === 'pending');
+    chk('51 반영 완료, 묶음 끝 통과, 되돌림에서 coSettle 호출', /else if \(!\(early && early\.ok\)\) coSettle\(cur, true\)/.test(S) && /coSettle\(c, true\)/.test(S) && /coSettle\(c, false\)/.test(S)); }
 })().catch(e => chk('예외 없음', false, e.stack)).then(() => {
 try { agent.dispose && agent.dispose(); watch.dispose && watch.dispose(); im.dispose && im.dispose(); } catch { }
 try { fs.rmSync(root, { recursive: true, force: true }); } catch { }

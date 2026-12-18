@@ -3,7 +3,7 @@
   "at": "2026-12-13T10:48:17+09:00",
   "ms": 1797126497894,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "자가진단 회차 기록 msby 추가와 gatedurationlong 읽기 rn",
   "title": "자가진단 회차 기록에 검사별 소요(msBy)를 남기고 U49 감지기가 그 값을 읽음",
   "evidence": "tools/VibeManager/orch-selfcheck.js:974-978 selfcheckEv 반환값과 :1015 history.jsonl 줄에 검사별 ms 칸 없음. 검사별 ms 는 :992 res.checks[id].ms 에만 있고 :1014 result.json 은 다음 점검이 덮어씀. tools/VibeManager/orch-usercheck.js:1572-1576 gateDurationLong 은 result.json 만 읽고, 구간 안 값이 없으면 '검사별 소요 기록 없음'으로 표시함. 앞 안 20261209200659_SELF 는 orch-usercheck.js 가 targets 에 없어 검증 v3 에서 불합격(2026-12-13 10:31). level L2, levelWhy: 대상 파일 누락 1건 (반영 실패한 20261209200659_SELF 를 고친 안 · 원인 안의 before_after 는 gateDurationLong 이 msBy 를 쓰게 하라고 적었으나 그 함수가 있는 tools/VibeManager/orch-usercheck.js(1565행)가 targets 67개에 없음. 함수는 1572행과 1575행에서 selfcheck/result.json 의 checks[].ms 만 읽음. 2026-12-13 10:28~10:31 반영 세션은 orch-selfcheck.js 와 t_orch_selfcheck_stale.js 만 고쳤고, msBy 표본 확인(v3)이 '검사별 소요 기록 없음' 1건(기대 0건)으로 불합격. 10:32:39 에 AI 편집을 되돌림. 현재 orch-*.js 에 msBy 0건(Grep). .vibe/logs 로그는 미확인)",
@@ -112,6 +112,54 @@
       "at": "2026-12-13 10:48:22",
       "by": "VMO",
       "what": "추가 항목 1건 포함됨(반영 실패한 20261209200659_SELF 에서): U49 감지기 gateDurationLong 이 회차 기록의 msBy 를 읽어 검사별 소요 상위를 표시"
+    },
+    {
+      "at": "2026-12-16T19:11:25+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T19:11:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 341/341개 파일 통과(PASS 10113, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:09:26), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1911"
+    },
+    {
+      "at": "2026-12-16T19:11:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T19:18:31+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 94개 파일 통과, 시험 88개 통과(82.2초), 문장 규칙 위반 0 · 89.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T19:18:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-16 19:12~19:18. node --check 4개 파일 통과. t_orch_usercheck.js 반영 전 ALL PASS → 반영 뒤 ALL PASS(새 U49 4건 PASS, FAIL 줄 0). t_orch_selfcheck_stale.js 반영 전 ALL PASS → 반영 뒤 ALL PASS(새 ⑥ 2건 PASS, FAIL 줄 0). msBy 검색 0 → 8, 3. python tools/Docs/doc_style.py orch-selfcheck.js orch-usercheck.js --quiet: 반영  · 변경 13개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-16T19-11-38_20261213104817SELF_claude_orch.log",
+      "sec": 317,
+      "costUsd": 1.3780492,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/vm_multi_project/p9/patches/packs.diff",
+        "Doc/vm_multi_project/p9/rehearsal_env.md",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "Doc/vm_multi_project/p9/patches/manual/packs/tobe-db__oracle19c__contract.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/packs/tobe-db__oracle19c__selftest.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/packs/tobe-fe__react19-vite-tailwind__selftest.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/packs/tobe-grid__tanstack-table-v8__selftest.js.diff"
+      ]
+    },
+    {
+      "at": "2026-12-16T19:21:22+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T19:20:26+09:00"
     }
   ],
   "self": true,
@@ -209,5 +257,71 @@
   "repairOf": "20261209200659_SELF",
   "repairRoot": "20261209200659_SELF",
   "repairDepth": 1,
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797415885186,
+  "autoFp": "d279256ee1",
+  "applyStartMs": 1797415898941,
+  "aiEndMs": 1797416215697,
+  "verifyJudge": {
+    "at": "2026-12-16T19:16:59+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 94개 파일 통과, 시험 88개 통과(82.2초), 문장 규칙 위반 0 · 89.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1911",
+  "needsReload": true,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1797416311281,
+  "synced": [
+    "orch-selfcheck.js",
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js 반영 전 ALL PASS(msBy 시험 없음, 632초 게이트 상세 '검사별 소요 기록 없음') → 반영 뒤 ALL PASS. 'U49 msBy 있는 632초 게이트' 상세 '검사별 소요 상위 S2 610초, S1 2.7초, S4 0.5초(events.jsonl msBy)', 기록 없음 0건. 'U49 msBy 없는 632초 게이트 = 검사별 소요 기록 없음 유지' PASS. 합산(S2 300초, S1 4초, S4 1.5초) PASS, msBy 우선 PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_selfcheck_stale.js 반영 전 ALL PASS(msBy 시험 없음) → 반영 뒤 ALL PASS. '⑥ gate 뒤 events.jsonl, history.jsonl 줄 msBy 키 = 그 회차에 잰 검사' PASS {ev:{S1:1,S2:137,S4:1}, ran:[S1,S2,S4], hist 같음}. '재사용해서 재지 않은 S2 는 msBy 에 없음' PASS"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "Grep msBy 반영 전 0건 → 반영 뒤 orch-selfcheck.js 8건, orch-usercheck.js 3건"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-16 19:12~19:18. node --check 4개 파일 통과. t_orch_usercheck.js 반영 전 ALL PASS → 반영 뒤 ALL PASS(새 U49 4건 PASS, FAIL 줄 0). t_orch_selfcheck_stale.js 반영 전 ALL PASS → 반영 뒤 ALL PASS(새 ⑥ 2건 PASS, FAIL 줄 0). msBy 검색 0 → 8, 3. python tools/Docs/doc_style.py orch-selfcheck.js orch-usercheck.js --quiet: 반영 전 0, 0 → 반영 뒤 'orch-selfcheck.js | 문장 519 | 위반 0', 'orch-usercheck.js | 문장 556 | 위반 0 | 제외 1'. run_all.js 전체 시험은 지시대로 미실행(묶음 끝 VMO 게이트가 실행)",
+    "obsolete": null,
+    "note": "selfcheckEv 반환과 history.jsonl 줄에 msBy 를 넣음(run() 안 msBy 에 회차마다 잰 r.ms, msByOf 가 ids 안이고 res.reused 아닌 것만 고름). result.json msBy 는 회차마다 덮어씀. gateDurationLong 우선순위: 묶음 msBy 합 → result.json → 기록 없음. 앞선 반영 20261211184040_INC 등이 바꾼 같은 파일에 msBy 변경 없음 확인(Grep 0건) 뒤 반영. R594 와 충돌 없음. followups 없음"
+  },
+  "snap": "prop_20261213104817_SELF",
+  "earlyClosed": "2026-12-16T19:18:31+09:00",
+  "effectiveMs": 1797416426787,
+  "effectiveAt": "2026-12-16T19:20:26+09:00"
 }

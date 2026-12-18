@@ -1281,7 +1281,78 @@ SELECT MNU_ID, USE_YN FROM {OWNER}.SCM_ADM_MNU_M WHERE MNU_ID = {lit(up)};
             continue
         cond = m['cond'].replace(':id', lit(ctx['ID']))
         L.append(f"SELECT '{m['table']}' AS TBL, {lit(m['desc'])} AS AREA, COUNT(*) AS CLOUD_ROWS, {len(m['rows'])} AS CORP_ROWS FROM {OWNER}.{m['table']} WHERE {cond};")
+    blk = _round_marker_block(ctx, D)
+    if blk:
+        L.append(blk)
     return '\n'.join(L) + '\n'
+
+
+ROUND_MARK_RE = re.compile(r'\[E\d{8}-[A-Za-z0-9_]+\]')
+
+
+def _round_marker_block(ctx, D):
+    """R604(2026-12-15): 회차별 변경 표시([E2026xxxx-이름]) 건수, LAST_DDL, 줄 수/글자 수를 한 SELECT 로 대조.
+    표시 = 지금 사내 원문 + _cloud_state/<ID>/built_src 의 앞 패키지 원문에서 모음. 표시가 없으면 줄 수/해시 대조만 냄."""
+    code = D.get('code') or {}
+    if not code:
+        return ''
+    srchash = D.get('srchash') or {}
+    prev = {}  # (name, type) → 앞 패키지들에 있던 표시 집합
+    bdir = os.path.join(STATE_ROOT, ctx['ID'], 'built_src')
+    if os.path.isdir(bdir):
+        for pk in sorted(os.listdir(bdir)):
+            pd = os.path.join(bdir, pk)
+            if not os.path.isdir(pd):
+                continue
+            for f in os.listdir(pd):
+                if not f.endswith('.sql') or '__' not in f:
+                    continue
+                n, t = f[:-4].split('__', 1)
+                try:
+                    txt = open(os.path.join(pd, f), encoding='utf-8', errors='replace').read()
+                except Exception:
+                    continue
+                prev.setdefault((n, t.replace('_', ' ')), set()).update(ROUND_MARK_RE.findall(txt))
+    rows = []
+    for (n, t), src in sorted(code.items()):
+        lines = src.splitlines(keepends=True)
+        marks = set(ROUND_MARK_RE.findall(src)) | prev.get((n, t), set())
+        h, ln = srchash.get((n, t), (None, len(lines)))
+        lc = f"{ln}/{len(src)}"
+        for m in sorted(marks):
+            cnt = sum(1 for x in lines if m in x)
+            rows.append((m, n, t, cnt, lc, h))
+    if rows:
+        ex = '\n'.join(('    UNION ALL ' if i else '    ') +
+                       f"SELECT {lit(m)} M, {lit(n)} N, {lit(t)} T, {cnt} X, {lit(lc)} LC FROM DUAL"
+                       for i, (m, n, t, cnt, lc, h) in enumerate(rows))
+        return f"""/* 7) 회차별 변경 표시 적용 점검(R604) — RESULT '누락' 행 = 그 회차가 클라우드에 안 들어감 → 그 회차만 다시 넣음.
+ *    CORP_CNT = 사내 원문에서 표시가 있는 줄 수(0 = 사내에서 뺀 표시, 클라우드도 0 이어야 정상). CORP_LINES_CHARS = 사내 줄 수/글자 수 */
+SELECT E.M AS MARK, E.N AS OBJECT_NAME, E.T AS OBJECT_TYPE, E.X AS CORP_CNT,
+       (SELECT COUNT(*) FROM ALL_SOURCE S WHERE S.OWNER = '{OWNER}' AND S.NAME = E.N AND S.TYPE = E.T AND INSTR(S.TEXT, E.M) > 0) AS CLOUD_CNT,
+       CASE WHEN (SELECT COUNT(*) FROM ALL_SOURCE S WHERE S.OWNER = '{OWNER}' AND S.NAME = E.N AND S.TYPE = E.T AND INSTR(S.TEXT, E.M) > 0) = E.X THEN '일치'
+            WHEN E.X > 0 AND (SELECT COUNT(*) FROM ALL_SOURCE S WHERE S.OWNER = '{OWNER}' AND S.NAME = E.N AND S.TYPE = E.T AND INSTR(S.TEXT, E.M) > 0) = 0 THEN '누락'
+            ELSE '건수 다름' END AS RESULT,
+       TO_CHAR(O.LAST_DDL_TIME, 'YYYY-MM-DD HH24:MI') AS CLOUD_LAST_DDL,
+       E.LC AS CORP_LINES_CHARS,
+       (SELECT COUNT(*) || '/' || NVL(SUM(LENGTH(S.TEXT)), 0) FROM ALL_SOURCE S WHERE S.OWNER = '{OWNER}' AND S.NAME = E.N AND S.TYPE = E.T) AS CLOUD_LINES_CHARS
+  FROM ({ex}) E
+  LEFT JOIN ALL_OBJECTS O ON O.OWNER = '{OWNER}' AND O.OBJECT_NAME = E.N AND O.OBJECT_TYPE = E.T
+ ORDER BY 6, 1, 2, 3;
+"""
+    ex = '\n'.join(('    UNION ALL ' if i else '    ') +
+                   f"SELECT {lit(n)} N, {lit(t)} T, {srchash.get((n, t), (0, 0))[1]} L, {srchash.get((n, t), (0, 0))[0]} H FROM DUAL"
+                   for i, (n, t) in enumerate(sorted(code)))
+    return f"""/* 7) 변경 표시 없음 — 줄 수/해시 대조. RESULT '다름' 행 = 클라우드 원문이 사내와 다름(어느 회차까지 들어갔는지는 줄 수로 봄) */
+SELECT E.N AS OBJECT_NAME, E.T AS OBJECT_TYPE, E.L AS CORP_LINES, E.H AS CORP_HASH,
+       (SELECT COUNT(*) FROM ALL_SOURCE S WHERE S.OWNER = '{OWNER}' AND S.NAME = E.N AND S.TYPE = E.T) AS CLOUD_LINES,
+       (SELECT NVL(SUM(ORA_HASH(S.LINE || '~' || S.TEXT)), 0) FROM ALL_SOURCE S WHERE S.OWNER = '{OWNER}' AND S.NAME = E.N AND S.TYPE = E.T) AS CLOUD_HASH,
+       CASE WHEN (SELECT NVL(SUM(ORA_HASH(S.LINE || '~' || S.TEXT)), 0) FROM ALL_SOURCE S WHERE S.OWNER = '{OWNER}' AND S.NAME = E.N AND S.TYPE = E.T) = E.H THEN '같음' ELSE '다름' END AS RESULT,
+       TO_CHAR(O.LAST_DDL_TIME, 'YYYY-MM-DD HH24:MI') AS CLOUD_LAST_DDL
+  FROM ({ex}) E
+  LEFT JOIN ALL_OBJECTS O ON O.OWNER = '{OWNER}' AND O.OBJECT_NAME = E.N AND O.OBJECT_TYPE = E.T
+ ORDER BY 7, 1, 2;
+"""
 
 
 def zb(tag, suffix):
@@ -1486,6 +1557,44 @@ class _Conn:
     pass
 
 
+ALL_IN_ONE_SKIP = ('00_README', '50_', '99_')   # 일괄 파일에 넣지 않음(설명·자기 자신·원복)
+
+
+def build_all_in_one(ctx, adb_dir):
+    """R606(2026-12-15 19:28 사용자 '한번만 수행하면 되도록'): A_DB 의 단계 파일을 순서대로 1번에 실행하는 50_<ID>_ALL_IN_ONE.sql.
+    단계마다 시작/끝 표지, WHENEVER SQLERROR CONTINUE(한 단계 오류여도 다음 단계 진행), 단계 결과 한 줄.
+    이미 반영된 변경 건너뜀 = 각 단계 파일 자체 판정(20 지문·원문 같으면 SKIP, 05 이미 백업 SKIP, 10 없을 때만 생성, 30 MERGE 멱등)."""
+    names = [f for f in sorted(os.listdir(adb_dir)) if f.endswith('.sql') and not f.startswith(ALL_IN_ONE_SKIP)]
+    N = len(names)
+    L = [hdr(f"50_ALL_IN_ONE {ctx['ID']} — 아래 {N}개 단계 파일을 순서대로 1번 실행(전체 F5 1회)", ctx,
+             '\n * 단계: ' + ', '.join(names) +
+             '\n * 단계마다 WHENEVER SQLERROR CONTINUE: 한 단계 오류여도 다음 단계로 진행. 단계 끝에 RESULT 줄 1개 출력'
+             '\n * 이미 반영된 변경은 단계 파일이 건너뜀(SKIP 줄): 20 지문·원문 같음, 05 이미 백업, 10 이미 있음, 30 MERGE 같은 값'
+             '\n * 99_ROLLBACK 은 넣지 않음(문제 시에만 따로 실행)',
+             stop=False)]
+    for n, f in enumerate(names, 1):
+        body = open(os.path.join(adb_dir, f), encoding='utf-8').read()
+        body = re.sub(r'(?im)^\s*WHENEVER\s+SQLERROR\s+EXIT\b.*$', 'WHENEVER SQLERROR CONTINUE', body)
+        L += ['', f"PROMPT ===== [{n}/{N}] 시작 {f} =====", 'WHENEVER SQLERROR CONTINUE',
+              f"BEGIN DBMS_OUTPUT.PUT_LINE('START   [{n}/{N}] {f}'); END;", '/', body.rstrip('\n'), '']
+        objs = []
+        m = re.match(r'^20_PKG_(.+)\.sql$', f)
+        if m:
+            objs = [m.group(1).upper()]
+        if objs:
+            inl = ', '.join(f"'{o}'" for o in objs)
+            L += ['DECLARE', '    v_inv NUMBER; v_err NUMBER;', 'BEGIN',
+                  f"    SELECT COUNT(*) INTO v_inv FROM USER_OBJECTS WHERE OBJECT_NAME IN ({inl}) AND STATUS <> 'VALID';",
+                  f"    SELECT COUNT(*) INTO v_err FROM USER_ERRORS WHERE NAME IN ({inl});",
+                  f"    DBMS_OUTPUT.PUT_LINE(CASE WHEN v_inv + v_err = 0 THEN 'RESULT  OK    ' ELSE 'RESULT  ERROR ' END || '[{n}/{N}] {f} · INVALID ' || v_inv || ' · 컴파일 오류 ' || v_err);",
+                  'END;', '/']
+        else:
+            L += [f"BEGIN DBMS_OUTPUT.PUT_LINE('RESULT  DONE  [{n}/{N}] {f} · 이 단계 오류는 위 ORA- 줄, STOP 줄 확인'); END;", '/']
+        L.append(f"PROMPT ===== [{n}/{N}] 끝 {f} =====")
+    L += ['', f"BEGIN DBMS_OUTPUT.PUT_LINE('ALL_IN_ONE 끝 · 단계 {N}개 · RESULT 줄 {N}개를 확인'); END;", '/', '']
+    return '\n'.join(L)
+
+
 def owner_conn():
     """리허설 = 패키지 소유 계정(SCM_MGR)으로 접속 — 생성 SQL 이 USER_* 뷰를 쓰므로(system 접속이면 USER_* 가 SYSTEM 기준)"""
     import oracledb
@@ -1562,6 +1671,10 @@ def rehearse(c0, pkg_dir, ctx, files):
                 r['fail'] += 1
                 r['notes'].insert(0, 'FAIL 사내 지문 불일치 — 빌드 후 사내 원문이 바뀜(다시 생성)')
             out.append(r)
+        elif f.startswith('50_'):
+            # R606: 일괄 파일 1회 리허설(DRY · COMMIT → ROLLBACK). 25_ 공용 패치 구간은 아래 25_ 처리와 같게 컴파일하지 않으려고 뺌
+            no25 = lambda t: re.sub(r'(?ms)^PROMPT ===== \[\d+/\d+\] 시작 25_.*?^PROMPT ===== \[\d+/\d+\] 끝 25_[^\n]*\n?', '', t)
+            out.append(run_file(f, transform=lambda t: dry(no25(t))))
         elif f.startswith('25_'):
             # 컴파일하지 않음(사내 현행 원문 그대로 · 세션 상태 무효화 방지) — 문장 분할만 점검
             import run_sql as rs
@@ -1686,6 +1799,8 @@ def emit_links(pkg_dir):
             if fn == '00_README.md' and dp == pkg_dir:
                 continue
             files.append(os.path.join(dp, fn))
+    # R606: 일괄 실행 파일을 이관 목록 맨 앞에
+    files.sort(key=lambda p: 0 if os.path.basename(p).endswith('_ALL_IN_ONE.sql') else 1)
     for n, f in enumerate(files, 1):
         rel = os.path.relpath(f, pkg_dir).replace(os.sep, '/')
         print(f"@@LINK 📄 이관 {n}. {rel}|{os.path.relpath(f, ROOT)}")
@@ -1992,6 +2107,9 @@ def main():
         W('90_VERIFY.sql', build_90(ctx, D, inc_code, inc_tabs, D['meta']))
         if db_changed:
             W('99_ROLLBACK.sql', r99)
+        # R606: 실행 파일이 2개 넘으면 전체를 1번에 실행하는 일괄 파일(리허설에도 1회 포함)
+        if sum(1 for f in os.listdir(os.path.join(dst, 'A_DB')) if not f.startswith(ALL_IN_ONE_SKIP)) > 1:
+            W(f'50_{ID}_ALL_IN_ONE.sql', build_all_in_one(ctx, os.path.join(dst, 'A_DB')))
 
         # 공용 객체 변경 감지(기준선 이후 LAST_DDL) — 패치 파일 없으면 경고
         since = (state or {}).get('built_at')
@@ -2120,7 +2238,7 @@ def build_readme(ctx, D, mode, inc_code, inc_tabs, inc_seq, shared_files, shared
          '', '## 실행 순서 (클라우드, SCM_MGR, 파일마다 전체 F5)', '']
     desc = {'00': '사전 확인(읽기 전용) — 공용 객체 누락·컬럼 누락이 있으면 멈추고 전달', '05': '현재 상태 백업(ZB_* 표) — 원복 대비',
             '10': 'GTT 구조 동기화·테이블/SEQUENCE 생성·영구 테이블 컬럼 속성 맞춤(Output 의 MANUAL 줄은 그대로 전달)', '20': 'PKG/코드 — 수정본: 바뀐 구간만 패치(클라우드 USER_SOURCE 치환) · 전체: 지문 다른 SPEC·BODY 만 교체 · Output 창에서 SKIP/APPLY 확인', '25': '공용 객체 이 화면 몫 패치', '30': 'META·문구·콤보',
-            '40': '권한·시노님', '90': '확인(읽기 전용)', '99': '원복(문제 시에만)'}
+            '40': '권한·시노님', '50': '일괄 실행 — 위 단계 파일 전부를 순서대로 1번에 실행(이 파일 하나만 실행해도 됨 · 단계마다 RESULT 줄)', '90': '확인(읽기 전용)', '99': '원복(문제 시에만)'}
     for f in sorted(adb):
         L.append(f"1. `A_DB/{f}` — {desc.get(f[:2], '')}")
     if mode == 'all':

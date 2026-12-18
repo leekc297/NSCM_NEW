@@ -1,16 +1,15 @@
 import type { FlexGrid } from '@mescius/wijmo.grid';
 import { type MutableRefObject, useRef, useState } from 'react';
 
-import { apiClient } from '@foundation/apis';
 import { BUTTON_TYPE, CRUD_TYPE } from '@foundation/constants';
 import type { RawFlexGridColumnConfig } from '@foundation/models';
 import type { EditTracker } from '@foundation/utils';
 import { useSaveWithValidation } from '@shared/hooks';
 import { useMessageStore } from '@shared/stores';
 
-import { MENU_ID, MSG, SHEETS } from '../sales-price-scheme.constants';
-import type { SalesPriceSchemeRow, SavePayload } from '../sales-price-scheme.types';
-import { showAlert, toSavePayload } from '../utils/sales-price-scheme.util';
+import { MSG } from '../sales-price-scheme.constants';
+import type { SalesPriceSchemeRow } from '../sales-price-scheme.types';
+import { postMainProc, showAlert, toSavePayload } from '../utils/sales-price-scheme.util';
 
 interface Params {
   gridRef: MutableRefObject<FlexGrid<SalesPriceSchemeRow> | null>;
@@ -21,29 +20,12 @@ interface Params {
   onSaved: () => void;
 }
 
-type SaveResult = { ok: true } | { ok: false; message: string };
-
-// main / SAVE 직접 호출 — 저장 인자가 CLOB 이라 공용 useProcMutation({ data: rows })로는 값이 실리지 않는다
-//   (BE 는 DATA_TP_CD=JVARCHAR 인자만 행 배열을 '^' 로 접는다). STR-07 예외라 실패 분기를 바로 둔다.
-//   프로시저 저장 검사(-1)는 responseInterceptor 가 MSG 로 Error 를 던지고, HTTP 500/403 은 status 로 잡는다.
-const postSave = async (payload: SavePayload, fallbackMessage: string): Promise<SaveResult> => {
-  try {
-    const res = await apiClient.post<Record<string, unknown>, SavePayload>(
-      `/${MENU_ID}/${SHEETS.MAIN}/${BUTTON_TYPE.SAVE}/call-proc`,
-      payload
-    );
-    if (res.status >= 400 || Number(res.data?.code)) {
-      return { ok: false, message: res.data?.message?.trim() || fallbackMessage };
-    }
-    return { ok: true };
-  } catch (e) {
-    return { ok: false, message: e instanceof Error && e.message ? e.message : fallbackMessage };
-  }
-};
+// main / SAVE 는 직접 호출한다(utils postMainProc) — 저장 인자가 CLOB 이라 공용 useProcMutation({ data: rows })로는
+//   값이 실리지 않는다(BE 는 DATA_TP_CD=JVARCHAR 인자만 행 배열을 '^' 로 접는다). STR-07 예외라 실패 분기를 바로 둔다.
 
 // 그리드 Save (설계서 [개요] grid-1 수정 · 저장). 고친 행만 보내고, 값 검사(82 · Current · 숫자 · 사유 200자 · 키)는
 //   프로시저가 한다 — 하나라도 걸리면 한 행도 저장하지 않는다(설계서 [메시지 · 검증]).
-//   계산 칸(PRICE · Match · Difference)은 프로시저가 저장 때 다시 계산해 기록한다.
+//   저장은 PRICE 를 바꾸지 않고, 저장된 PRICE 로 Match · Difference 만 다시 계산해 기록한다(설계서 v3 [테스트 기준]).
 export const useSalesPriceSchemeSave = ({
   gridRef,
   editTrackerRef,
@@ -65,7 +47,8 @@ export const useSalesPriceSchemeSave = ({
     savingRef.current = true;
     setSaving(true);
     try {
-      const result = await postSave(
+      const result = await postMainProc(
+        BUTTON_TYPE.SAVE,
         toSavePayload(rows, versionNo),
         t(MSG.SAVE_FAIL, '_저장에 실패하였습니다.')
       );

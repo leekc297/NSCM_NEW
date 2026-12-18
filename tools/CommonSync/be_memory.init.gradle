@@ -1,0 +1,23 @@
+// 로컬 BE(nscm-be) bootRun 메모리 설정 (2026-12-17).
+// 연결: ~/.gradle/init.d/nscm_be_memory.gradle 이 이 파일을 apply 한다. 어떤 명령으로 bootRun 해도 적용된다(VM ☕ BE Start, rules/env.json, 터미널 직접 실행).
+// 배경: 기본 최대 힙 = PC 메모리 1/4(8,084MB). JDK 17 G1 은 Full GC 때만 빈 힙을 돌려줘서 12-14 01:13 기동 BE 가 12-17 까지 커밋 8.7GB 를 유지함.
+//   -Xmx4g                      최대 힙 상한. 무거운 조회 최대 사용량은 미측정 → GC 로그(be_gc.log)로 측정 뒤 조정.
+//   -XX:G1PeriodicGCInterval    20초마다 검사해 그동안 GC 가 없었으면 GC 1회, 빈 힙을 Windows 에 반환.
+//                               12-17 시험(JDK 17.0.10, 1GB 할당 뒤 해제): 20초 = 유휴 40초에 커밋 2,012MB -> 256MB. 60초 = 유휴 180초까지 반환 없음.
+//   -XX:MaxHeapFreeRatio=30     GC 뒤 빈 힙이 30% 를 넘으면 줄임. MinHeapFreeRatio=10 은 10% 아래면 늘림.
+//   -Xlog:gc                    GC 마다 '사용 전->후(커밋)' 1줄. 5MB x 3개 순환.
+// nscm-be 의 build.gradle 은 고치지 않는다. 끄려면 init.d 파일을 지운다.
+allprojects { p ->
+    if (p.rootDir.name != 'nscm-be') return
+    p.tasks.matching { it.name == 'bootRun' }.configureEach { t ->
+        t.jvmArgs(
+            '-Xms256m',
+            '-Xmx4g',
+            '-XX:G1PeriodicGCInterval=20000',
+            '-XX:MinHeapFreeRatio=10',
+            '-XX:MaxHeapFreeRatio=30',
+            '-Xlog:gc:file=../_artifacts/_diagnostics/be_gc.log:time,uptime:filecount=3,filesize=5m'
+        )
+        println "[init] be memory -> ${p.name}.bootRun (Xmx4g, G1 periodic 20s, MaxHeapFreeRatio 30)"
+    }
+}

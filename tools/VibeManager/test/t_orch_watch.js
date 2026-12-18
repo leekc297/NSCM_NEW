@@ -105,6 +105,14 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     st.apply({ ms: Date.now() - 5000, type: 'wait.start', src: 'py', pid: me, kind: 'admit', screen: 'TST0014', why: 'CPU 95%' });
     w.tick(); const r4b = got.find(x => x.rule === 'R4' && x.screen === 'TST0014');
     chk('R4 사유 그대로: detail = 첫 사유, 바뀐 0번', r4b && r4b.detail === 'CPU 95%' && r4b.evidence.why_last === 'CPU 95%' && r4b.evidence.why_changes === 0, r4b && r4b.detail);
+    // 개선안 20261214055503_SELF: VM 다시 로드 뒤 기록 재생(quiet)은 구독자 알림이 없어 waitWhy 가 비어 있음. 마지막 사유는 orch-state 대기 항목에서 읽음
+    const tq = Date.now() - 20000;
+    st.apply({ ms: tq, type: 'wait.start', src: 'py', pid: me, kind: 'admit', screen: 'TST0015', why: '다른 화면(SSP0005)이 방금 시작해 부하 상승 대기 중(65초 남음)' }, true);
+    st.apply({ ms: tq + 5000, type: 'wait.update', src: 'py', pid: me, kind: 'admit', screen: 'TST0015', why: '실행 중 3개 · CPU 92%' }, true);
+    st.apply({ ms: tq + 9000, type: 'wait.update', src: 'py', pid: me, kind: 'admit', screen: 'TST0015', why: '실행 중 2개 · 여유 메모리 1012MB(기준 ≥3072)' }, true);
+    w.tick(); const r4q = got.filter(x => x.rule === 'R4' && x.screen === 'TST0015'); const eq = r4q[0] && r4q[0].evidence;
+    chk('기록 재생 뒤 R4 detail = 마지막 사유', r4q.length === 1 && /여유 메모리 1012MB\(기준 ≥3072\)/.test(r4q[0].detail), r4q[0] && r4q[0].detail);
+    chk('기록 재생 뒤 evidence why_first 첫 사유 유지, why_changes 2', eq && /부하 상승 대기 중\(65초 남음\)/.test(eq.why_first) && /1012MB/.test(eq.why_last) && eq.why_changes === 2, JSON.stringify(eq && { f: eq.why_first, l: eq.why_last, n: eq.why_changes }));
   }
   // R5: 로그 무출력 12분이어도 E2E 추적 파일이 30초 전에 바뀌었으면 사건 없음 · 추적 파일도 13분 전이면 사건 (개선안 20261119205920_INC)
   {
@@ -347,6 +355,14 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     const before = r4('SCP0086').length; CE('SSP0014', 'ef14'); w.tick();
     chk('v4 주인 체인 진행 중 0건 → 체인 끝난 뒤 tick = R4 1건', before === 0 && r4('SCP0086').length === 1, `${before} → ${r4('SCP0086').length}`); WE('SCP0086');
     try { fs.unlinkSync(lf); } catch { } }
+  // 개선안 20261209230924_SELF: tick 의 로그 읽기를 VMO 엔진에서. fileFacts 는 root 인자로 읽고, 엔진 호출 결과가 확장에서 읽은 값과 같음
+  { const fd = path.join(root, 'ff_logs'); fs.mkdirSync(fd, { recursive: true }); fs.writeFileSync(path.join(fd, 'a.log'), '화면 진입 실패로 처리\n화면 진입 실패로 처리\n화면 진입 실패로 처리\n');
+    const loc = w.fileFacts({ root, logs: ['ff_logs/a.log', 'ff_logs/none.log'], screens: ['TST0001'] });
+    chk('fileFacts 진입 실패 3회, 없는 로그 0회, 수정 시각 null', loc.open['ff_logs/a.log'] === 3 && loc.open['ff_logs/none.log'] === 0 && loc.mtime['ff_logs/a.log'] > 0 && loc.mtime['ff_logs/none.log'] === null && loc.trace.TST0001 === 0, JSON.stringify(loc));
+    const eng = require(path.join(dir, 'vmo-engine.js')); eng.enable(true);
+    let fv = null; try { fv = await eng.call({ module: 'orch-watch.js', fn: 'fileFacts', args: [{ root, logs: ['ff_logs/a.log'], screens: [] }] }, { timeoutMs: 30000 }); } catch (e) { fv = { err: e.message }; }
+    eng.enable(false);
+    chk('엔진 fileFacts = 확장 값과 같음(3회)', fv && fv.open && fv.open['ff_logs/a.log'] === 3 && fv.mtime['ff_logs/a.log'] === loc.mtime['ff_logs/a.log'], JSON.stringify(fv)); }
   console.log('사건 목록:'); for (const x of w.list().reverse()) console.log('  ', x.rule, x.screen || '-', '|', x.title);
   w.dispose(); st.dispose(); await sleep(50);
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }

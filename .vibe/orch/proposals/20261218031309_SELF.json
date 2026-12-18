@@ -1,0 +1,167 @@
+{
+  "id": "20261218031309_SELF",
+  "at": "2026-12-18T03:13:09+09:00",
+  "ms": 1797531189436,
+  "source": "self",
+  "status": "applied",
+  "sig": "tn 결함 아님 n개 도구 snap_parallel snap_validate sort_ci_check static_gate titleset_guard xlsx_probe 를 toolhealth_tn_ok.csv 에 등록",
+  "title": "T6 결함 아님 6개 도구(snap_parallel, snap_validate, sort_ci_check, static_gate, titleset_guard, xlsx_probe)를 toolhealth_t6_ok.csv 에 등록",
+  "evidence": "입력 key T6|snap_parallel.py, T6|snap_validate.py, T6|sort_ci_check.py, T6|static_gate.py, T6|titleset_guard.py, T6|xlsx_probe.py. 원문 확인: snap_parallel.py:26-30 화면 ID '--HELP' 원장 없음 → snaps 0 → return 0, 쓰기 43행 닿지 않음. snap_validate.py:139-141 results.json 없음 return 2, 쓰기 159행. sort_ci_check.py:437-440 sort_check.csv 없음 return 0, 탐지 쓰기 396행은 selftest 안 SQL 문자열. static_gate.py:21-23 원장 없음 return 3, 쓰기 42행. titleset_guard.py:64 main(*sys.argv[1:5]) 인자 4개 미만이면 TypeError → 63-66행 rc 1, act 가 backup/restore 밖이면 59행 rc 2(명령 이름 분기). xlsx_probe.py:104 명령 이름 dict 분기 KeyError rc 1. 표 대조 규칙 toolhealth_scan.py:445-449(줄 번호와 strip 원문 둘 다 같을 때만 뺌). 같은 표 대상 대기 안 20261212033656_SELF, 20261212102807_SELF, 20261217210254_SELF 는 다른 도구라 dupOf 아님",
+  "targets": [
+    "tools/Harness/rules/toolhealth_t6_ok.csv"
+  ],
+  "before_after": "전: 표 11행, 6개 도구가 스캔마다 T6 묶음으로 올라옴. 후: 표 끝에 6행 추가(tool,argv_line,write_line,reason). 값 = snap_parallel.py '24: if len(sys.argv) < 2:' / '43: with open(os.path.join(sd, '_parallel.csv'), 'w', encoding='utf-8-sig', newline='') as f:' / '원장 스냅샷 행 없음(30행) rc 0으로 끝남, 쓰기 전 막힘'; snap_validate.py '134: if len(sys.argv) < 2:' / '159: with open(out, 'w', encoding='utf-8-sig', newline='') as f:' / 'snap/results.json 없음(141행) rc 2로 끝남, 쓰기 전 막힘'; sort_ci_check.py '603: sys.exit(selftest() if sys.argv[1] == '--selftest' else main(sys.argv[1].upper()))' / 396행 원문 그대로 / 'sort_check.csv 없음(440행) rc 0으로 끝남, 396행은 selftest SQL 문자열'; static_gate.py '58: if len(sys.argv) < 2:' / '42: json.dump(out, io.open(...)' 원문 그대로 / '원장 없음(23행) rc 3으로 끝남, 쓰기 전 막힘'; titleset_guard.py '64: sys.exit(main(*sys.argv[1:5]))' / '37:' 원문 그대로 / '인자 4개 미만 TypeError rc 1, act 이름 분기(59행) rc 2, 쓰기 전 막힘'; xlsx_probe.py '102: if sys.argv[1] == 'blankreq':' / '65:' 원문 그대로 / '명령 이름 dict 분기(104행) KeyError rc 1, 쓰기 전 막힘'. 원문 칸은 줄 strip 값을 CSV 따옴표로 감쌈. 다른 대기 안과 같은 파일이라 반영 직전 표를 다시 읽고 줄만 붙임",
+  "verify": "python tools/Harness/verify/toolhealth_scan.py --selftest ALL PASS(반영 전 미측정). python tools/Harness/verify/toolhealth_scan.py 결과 T6 묶음: 6개 도구 반영 전 6건(입력 scanAt 2026-12-18 02:46:45 기준) → 반영 뒤 기대 0건, ignored '결함 아님' 항목 6건 늘어남",
+  "rollback": "toolhealth_t6_ok.csv 에서 추가한 6행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T08:06:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:08:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 352/352개 파일 통과(PASS 10967, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:47:29), 정의 정합 통과 · 백업 태그 20261218_self0807"
+    },
+    {
+      "at": "2026-12-18T08:09:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T08:11:14+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/rules/toolhealth_t6_ok.csv, tools/harness/rules/toolhealth_t6_ok.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-18T08:13:44+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 1개(toolhealth_t6_ok.csv AI 편집 1건만 되돌림(반영 전과 같음)) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-18T08:15:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:20:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 353/353개 파일 통과(PASS 10989, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0815"
+    },
+    {
+      "at": "2026-12-18T08:20:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 08:22:32",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T08:22:32+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/rules/toolhealth_t6_ok.csv, tools/harness/rules/toolhealth_t6_ok.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-18T08:27:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 117개 파일 통과, 시험 353/353개 파일 통과(PASS 10989, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18 08:27:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218082722_SELF"
+    },
+    {
+      "at": "2026-12-18T08:27:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-18 08:2x. selftest 반영 전 ALL PASS → 반영 뒤 ALL PASS. 전체 스캔 T6 대상 6건 → 0건, 예외 12 → 18. 스캐너 기록 줄(snap_parallel 24/43, snap_validate 134/159, sort_ci_check 603/396, static_gate 58/42, titleset_guard 64/37, xlsx_probe 102/65)과 표 행 일치. 전체 묶음 7개 감소 중 1개는 titleset_check.py(함께 반영 중인 다른 안 대상, 원인 미확인). r · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-18T08-20-48_20261218031309SELF_claude_orch.log",
+      "sec": 95,
+      "costUsd": 0.8777753999999999,
+      "files": [
+        "tools/Harness/rules/toolhealth_t6_ok.csv",
+        "tools/Harness/verify/snap_expect.py",
+        "tools/Harness/verify/titleset_check.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "T6|tools/Harness/verify/snap_parallel.py|argv",
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797549312942,
+  "autoFp": "6138f59f29",
+  "applyStartMs": 1797549648876,
+  "aiEndMs": 1797549743831,
+  "verifyJudge": {
+    "at": "2026-12-18T08:22:32+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "interrupted": true,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 117개 파일 통과, 시험 353/353개 파일 통과(PASS 10989, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261218_self0815",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797550041893,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/toolhealth_scan.py --selftest: 반영 전 ALL PASS → 반영 뒤 ALL PASS. 결함 아님 표 관련 시험 3건 PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/toolhealth_scan.py: 반영 전 '묶음 42개 · T6 42 · 예외 12', 대상 6개 도구 6건(.vibe/orch/th_pre.txt 33~39행) → 반영 뒤 '묶음 35개 · T6 35 · 예외 18', 대상 6개 도구 0건(.vibe/orch/th_post.txt). work_VERIFY.json 512~517행에 '결함 아님 <도구>: <사유>' 6종 1건씩, '표 읽기 실패' 0건"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/toolhealth_t6_ok.csv"
+    ],
+    "verify_result": "2026-12-18 08:2x. selftest 반영 전 ALL PASS → 반영 뒤 ALL PASS. 전체 스캔 T6 대상 6건 → 0건, 예외 12 → 18. 스캐너 기록 줄(snap_parallel 24/43, snap_validate 134/159, sort_ci_check 603/396, static_gate 58/42, titleset_guard 64/37, xlsx_probe 102/65)과 표 행 일치. 전체 묶음 7개 감소 중 1개는 titleset_check.py(함께 반영 중인 다른 안 대상, 원인 미확인). run_all.js, engine_selfcheck.py 전체는 지시대로 미실행, VMO 게이트가 묶음 끝에 실행",
+    "obsolete": null,
+    "note": "표 11행 끝에 6행 추가. CSV 원문 칸 strip 값, 큰따옴표 이스케이프(sort_ci_check 396행) 적용. 대기 안 20261212033656_SELF, 20261212102807_SELF, 20261217210254_SELF 는 다른 도구라 해결되지 않아 also_resolved 에 적지 않음(반영 뒤 스캔에 10개 도구 남음)",
+    "also_resolved": [],
+    "followups": [
+      {
+        "title": "gen_param_map.py 가 결함 아님 표에 있는데도 T6 묶음에 남는 원인 확인",
+        "evidence": "toolhealth_t6_ok.csv 12행에 gen_param_map.py(579/207) 등록. 반영 전후 스캔 모두 T6 묶음에 gen_param_map.py 있음(.vibe/orch/th_pre.txt 12행, th_post.txt). 줄 번호나 원문 차이 추정, 미확인",
+        "targets": [
+          "tools/Harness/rules/toolhealth_t6_ok.csv"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: 표 행과 스캔 기록 줄이 맞지 않아 묶음에 남음(미확인). 후: 스캔 기록 argv, 쓰기 줄 원문으로 표 행 갱신",
+        "verify": "python tools/Harness/verify/toolhealth_scan.py 결과 gen_param_map.py T6 1건 → 기대 0건. 반영 전 1건(2026-12-18 측정)",
+        "rollback": "표 행을 종전 값으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261218031309_SELF"
+}

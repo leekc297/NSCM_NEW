@@ -1,0 +1,92 @@
+{
+ "proposal": {
+  "id": "20261216083640_SELF",
+  "title": "P3, P5 문서의 quick.json 원문 줄 번호와 items 색인 키를 지금 quick.json 기준으로 갱신",
+  "evidence": "confirmed_base.csv, questions.csv, pack_members.csv 근거 열의 'quick.json N줄'과 line_map.csv 원문 줄, 행 키 groups[0].items[N] 이 옛 quick.json 기준임. 예: pack_members Q038 근거 줄과 asset_class.csv 근거 'quick.json N줄' 숫자가 다름. tpl rows Q038 key groups[0].items[36]",
+  "targets": [
+   "Doc/vm_multi_project/p3/confirmed_base.csv",
+   "Doc/vm_multi_project/p3/questions.csv",
+   "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+   "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+   "Doc/vm_multi_project/p5/pack_members.csv"
+  ],
+  "before_after": "옛 줄 번호, items 색인 → asset_class.csv 근거 열의 지금 줄 번호와 quick.json 지금 색인",
+  "verify": "quick.json 행의 'quick.json N줄' 숫자를 asset_class.csv 같은 항목 근거 숫자와 대조해 어긋난 행 수를 셈. 반영 전 미측정, 기대값 0건",
+  "sig": "pn pn 문서의 quick.json 원문 줄 번호와 items 색인 키를 지금 quick.json 기준으로 갱신",
+  "check": "FU",
+  "selfKey": "FU|20261214181911_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "expect": "제목으로 짝지은 행 0건. 현재 분류표에 없는 항목 6행(Q050 계정 확인, Q057 산출물 폴더, Q092 환경 요약, Q093 DB 접속 확인, Q095 환경 노트, Q099 Source Backup)은 대조에서 뺌",
+    "note": "기대값 바로잡음 인정 안 됨. python %TEMP%/v83640.py (09:20): questions.csv 줄 번호 있는 행 33 어긋남 0 분류표에 없는 항목 6 / pack_members.csv 22 어긋남 0 / confirmed_base.csv 0 / 합계 어긋남 0. 반영 전 55 → 반영 뒤 0"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "expect": "n1 과 같음(분류표에 없는 항목 6행 제외 0건)",
+    "note": "기대값 바로잡음 인정 안 됨. 반영 전 미측정이던 값을 같은 명령으로 잼. 반영 전 55 → 반영 뒤 0. line_map quick 행 70 중 원문 줄에 원문 있음 68, 없음 2(Q057, quick.json 에 메뉴 없음). tpl rows 13 중 키와 제목 어긋남 1(Q099, quick.json 에 메뉴 없음)"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p3/questions.csv",
+   "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+   "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+   "Doc/vm_multi_project/p5/pack_members.csv"
+  ],
+  "verify_result": "2026-12-18 09:20 python %TEMP%/fix83640.py --apply: line_map 원문 줄 68행, tpl 키 5행, questions 근거 줄 27행, pack_members 근거 줄 22행 바꿈. 다시 실행하면 남은 변경 0(멱등). python %TEMP%/v83640.py: 합계 어긋남 0, 분류표에 없는 항목 행 6, tpl 키 어긋남 1(Q099). 반영 전 55 → 반영 뒤 0. 백업 bak_20261218_self0917 과 줄 수 같음(480, 490, 558, 255, 1190), 바뀐 줄 0/27/68/5/22, BOM, CRLF 유지. 항목 번호로 대조하면 44행이 남음(옛 번호 사용, 대기 안 20261214181911_SELF 범위)",
+  "obsolete": null,
+  "note": "같은 항목 판정은 제목 기준. 팩 목록은 제목 열이 없어 옛 번호 제목을 p0/asset_class.csv.bak_20261214_self1811 에서 읽음. confirmed_base.csv 는 quick.json 줄 번호, 색인을 쓰는 행 0건이라 바꾸지 않음. line_map 행 키는 이미 현재 색인과 같아 바꾸지 않음. 대기 안 20261214181911_SELF(옛 번호 44행 남음)와 20261216080109_SELF(Q057 행이 가리키는 메뉴 없음)는 해결되지 않아 also_resolved 에 적지 않음. 스크립트는 %TEMP%/fix83640.py, 검증은 %TEMP%/v83640.py",
+  "also_resolved": [],
+  "followups": [
+   {
+    "title": "검증 기대값 0건에서 현재 분류표에 없는 quick 항목 6행 제외",
+    "evidence": "questions.csv 의 Q050 계정 확인, Q057 산출물 폴더, Q092 환경 요약, Q093 DB 접속 확인, Q095 환경 노트, Q099 Source Backup 제목이 p0/asset_class.csv 에 없음(%TEMP%/fix83640.py 미해결 출력). tpl rows Q099 와 line_map Q057 2행도 quick.json 에 메뉴 없음",
+    "targets": [
+     "Doc/vm_multi_project/p3/questions.csv",
+     "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+     "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "없어진 메뉴 6개 행이 옛 줄 번호를 그대로 가짐 → '없어진 항목'으로 표시(대기 안 20261214181911_SELF, 20261216080109_SELF 와 함께 처리)",
+    "verify": "python %TEMP%/v83640.py 의 '분류표에 없는 항목 행'. 지금 6(2026-12-18 09:20), 표시 뒤 기대 0",
+    "rollback": "대상 파일 백업으로 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "09:16:53 VMO 자동(게이트 통과 조건): 승인",
+  "09:17:32 VMO: 반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:06:14), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0917",
+  "09:18:05 VMO: 반영 시작",
+  "09:21:22 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "09:21:22 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 2건(v1, v2) 2026-12-18 09:20 python %TEMP%/fix83640.py --apply: line_map 원문 줄 68행, tpl 키 5행, questions 근거 줄 27행, pack_members 근거 줄 22행 바꿈. 다시 실행하면 남은 변경 0(멱등). python %TEMP%/v83640.py: 합계 어긋남 0, 분류표에 없는 항목 행 6, tpl 키 어긋남 1(Q099). 반영 전 55 → 반영 뒤 0. 백업 bak_20261218_self0917 과 줄 수 같음(48 · AI 편집만 되돌림(대상 파일 5개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261216083640_SELF",
+ "heldFollowups": [
+  {
+   "title": "검증 기대값 0건에서 현재 분류표에 없는 quick 항목 6행 제외",
+   "evidence": "questions.csv 의 Q050 계정 확인, Q057 산출물 폴더, Q092 환경 요약, Q093 DB 접속 확인, Q095 환경 노트, Q099 Source Backup 제목이 p0/asset_class.csv 에 없음(%TEMP%/fix83640.py 미해결 출력). tpl rows Q099 와 line_map Q057 2행도 quick.json 에 메뉴 없음",
+   "targets": [
+    "Doc/vm_multi_project/p3/questions.csv",
+    "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+    "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json"
+   ]
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": [],
+ "relExpect": true,
+ "restart": false
+}

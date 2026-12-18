@@ -1,0 +1,200 @@
+[
+ {
+  "args": [
+   "202610",
+   "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+   "ALL",
+   "",
+   "",
+   "",
+   "F"
+  ],
+  "rows": 132159,
+  "hash": "d42d8cc59401a536d579721da1c63297",
+  "shash": "d605dfdc29b6a393378474420539c64c",
+  "res": [
+   [
+    "0",
+    "SUCCESS"
+   ]
+  ],
+  "proc": 1.0,
+  "fetch": 4.65,
+  "sql": [
+   {
+    "sec": 2.81,
+    "execs": 1,
+    "gets": 76596,
+    "sql_id": "3477jqv36v5u3",
+    "phv": 456269280,
+    "where": "PKG_SCP0085:410 SELECT SA.YYYYMM , SA.DIVISION_ID , SA.COMPANY_ID , SA.PLANT_ID , SA.PLANT_NAME "
+   },
+   {
+    "sec": 0.99,
+    "execs": 1,
+    "gets": 58483,
+    "sql_id": "19v8gwtz3md3z",
+    "phv": 0,
+    "where": "-:0 begin PKG_SCP0085.P_SCP0085_GET_ENDING_INVENTORY(:1,:2,:3,:4,:5,:6,:7,:8,:9); en"
+   },
+   {
+    "sec": 0.32,
+    "execs": 1,
+    "gets": 40029,
+    "sql_id": "b9w06vpb99n5w",
+    "phv": 3922934610,
+    "where": "PKG_SCP0085:214 INSERT INTO GT_SCP0085_SI ( ITEM_ID , ITEM_TYPE , PROCESS_GROUP , PROCESS_DETAIL"
+   },
+   {
+    "sec": 0.29,
+    "execs": 1,
+    "gets": 7956,
+    "sql_id": "bm0kycn4hmb2t",
+    "phv": 453204075,
+    "where": "PKG_SCP0085:103 INSERT INTO GT_SCP0085_CELL_CF ( TARGET_CELL , ITEM_ID , CELL_CF , RANK_NO) SELE"
+   }
+  ],
+  "runs": [
+   [
+    1.01,
+    4.67
+   ],
+   [
+    1.0,
+    4.65
+   ]
+  ]
+ },
+ {
+  "args": [
+   "202610",
+   "",
+   "ALL",
+   "",
+   "",
+   "",
+   "F"
+  ],
+  "rows": 133302,
+  "hash": "d01588db45ffa7ec7639ec4f031c471b",
+  "shash": "b8ecdab1f6e5793ff1c2eaf718e5af13",
+  "res": [
+   [
+    "0",
+    "SUCCESS"
+   ]
+  ],
+  "proc": 0.67,
+  "fetch": 4.66,
+  "sql": [
+   {
+    "sec": 2.47,
+    "execs": 1,
+    "gets": 75639,
+    "sql_id": "3477jqv36v5u3",
+    "phv": 456269280,
+    "where": "PKG_SCP0085:410 SELECT SA.YYYYMM , SA.DIVISION_ID , SA.COMPANY_ID , SA.PLANT_ID , SA.PLANT_NAME "
+   },
+   {
+    "sec": 0.66,
+    "execs": 1,
+    "gets": 57522,
+    "sql_id": "19v8gwtz3md3z",
+    "phv": 0,
+    "where": "-:0 begin PKG_SCP0085.P_SCP0085_GET_ENDING_INVENTORY(:1,:2,:3,:4,:5,:6,:7,:8,:9); en"
+   },
+   {
+    "sec": 0.31,
+    "execs": 1,
+    "gets": 40028,
+    "sql_id": "b9w06vpb99n5w",
+    "phv": 3922934610,
+    "where": "PKG_SCP0085:214 INSERT INTO GT_SCP0085_SI ( ITEM_ID , ITEM_TYPE , PROCESS_GROUP , PROCESS_DETAIL"
+   },
+   {
+    "sec": 0.29,
+    "execs": 1,
+    "gets": 7956,
+    "sql_id": "bm0kycn4hmb2t",
+    "phv": 453204075,
+    "where": "PKG_SCP0085:103 INSERT INTO GT_SCP0085_CELL_CF ( TARGET_CELL , ITEM_ID , CELL_CF , RANK_NO) SELE"
+   }
+  ],
+  "runs": [
+   [
+    0.67,
+    4.57
+   ],
+   [
+    0.67,
+    4.66
+   ]
+  ]
+ },
+ {
+  "args": [
+   "202609",
+   "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+   "ALL",
+   "",
+   "",
+   "",
+   "F"
+  ],
+  "rows": 131782,
+  "hash": "2591d81aafb942dd88efed44a965b14a",
+  "shash": "0350a957ce017246b024e78afe889ff7",
+  "res": [
+   [
+    "0",
+    "SUCCESS"
+   ]
+  ],
+  "proc": 0.66,
+  "fetch": 4.71,
+  "sql": [
+   {
+    "sec": 2.43,
+    "execs": 1,
+    "gets": 76319,
+    "sql_id": "3477jqv36v5u3",
+    "phv": 456269280,
+    "where": "PKG_SCP0085:410 SELECT SA.YYYYMM , SA.DIVISION_ID , SA.COMPANY_ID , SA.PLANT_ID , SA.PLANT_NAME "
+   },
+   {
+    "sec": 0.65,
+    "execs": 1,
+    "gets": 59665,
+    "sql_id": "19v8gwtz3md3z",
+    "phv": 0,
+    "where": "-:0 begin PKG_SCP0085.P_SCP0085_GET_ENDING_INVENTORY(:1,:2,:3,:4,:5,:6,:7,:8,:9); en"
+   },
+   {
+    "sec": 0.31,
+    "execs": 1,
+    "gets": 40758,
+    "sql_id": "b9w06vpb99n5w",
+    "phv": 3922934610,
+    "where": "PKG_SCP0085:214 INSERT INTO GT_SCP0085_SI ( ITEM_ID , ITEM_TYPE , PROCESS_GROUP , PROCESS_DETAIL"
+   },
+   {
+    "sec": 0.28,
+    "execs": 1,
+    "gets": 8666,
+    "sql_id": "bm0kycn4hmb2t",
+    "phv": 453204075,
+    "where": "PKG_SCP0085:103 INSERT INTO GT_SCP0085_CELL_CF ( TARGET_CELL , ITEM_ID , CELL_CF , RANK_NO) SELE"
+   }
+  ],
+  "runs": [
+   [
+    0.69,
+    4.62
+   ],
+   [
+    0.66,
+    4.71
+   ]
+  ]
+ }
+]

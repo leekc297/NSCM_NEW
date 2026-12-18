@@ -1,0 +1,104 @@
+PLAN_TABLE_OUTPUT                                                                                                                  
+-----------------------------------------------------------------------------------------------------------------------------------
+SQL_ID  7znvt5q9p5vvg, child number 0                                                                                              
+-------------------------------------                                                                                              
+INSERT INTO GT_0006_CNT ( DIVISION_ID , SCM_SITE_ID , PROJECT_CODE ,                                                               
+MODEL_ID , PLANT_PER_ITEM , CMPLTD_STATUS ) SELECT IB.DIVISION_ID ,                                                                
+IB.SCM_SITE_ID , IB.PROJECT_CODE , IB.MODEL_ID ,                                                                                   
+TO_CHAR(SUM(IB.PLANT_CNT)) || '/' || TO_CHAR(IB.TOT_CNT) AS                                                                        
+PLANT_PER_ITEM , CASE WHEN SUM(IB.PLANT_CNT) = IB.TOT_CNT THEN 'Y' ELSE                                                            
+'N' END AS CMPLTD_STATUS FROM (SELECT IA.DIVISION_ID , IA.SCM_SITE_ID ,                                                            
+IA.PROJECT_CODE , IA.MODEL_ID , COUNT(*) OVER (PARTITION BY                                                                        
+IA.DIVISION_ID, IA.SCM_SITE_ID, IA.PROJECT_CODE, IA.MODEL_ID) AS                                                                   
+TOT_CNT , CASE WHEN IA.PRIMARY_PLANT IS NOT NULL THEN 1 ELSE 0 END AS                                                              
+PLANT_CNT FROM (SELECT /*+ INDEX(A IDX_DM_PLN_MKT_FCST_N1)                                                                         
+INDEX(B.SCM_MST_MODEL_BOM IX03_SCM_MST_MODEL_BOM) */ DISTINCT CASE WHEN                                                            
+(SELECT FN_GET_ITEM_OPERATION_GROUP(A.DIVISION_ID, A.ITEM_ID) FROM                                                                 
+DUAL) = 'E' THEN C.ITEM_ID ELSE B.MODEL_ID END AS MODEL_ID , CASE WHEN                                                             
+D.OPERATION_GROUP_ID = 'A' THEN 'Cell' WHEN D.OPERATION_GROUP_ID = 'P'                                                             
+THEN 'Pack' END AS OPERATION_GROUP_ID , D.ELECTRODE_TYPE ,                                                                         
+B.CHILD_ITEM_ID                                                                                                                    
+                                                                                                                                   
+Plan hash value: 2825415689                                                                                                        
+                                                                                                                                   
+------------------------------------------------------------------------------------------------------------------------------     
+| Id  | Operation                                           | Name                       | E-Rows |  OMem |  1Mem | Used-Mem |     
+------------------------------------------------------------------------------------------------------------------------------     
+|   0 | INSERT STATEMENT                                    |                            |        |       |       |          |     
+|   1 |  LOAD TABLE CONVENTIONAL                            | GT_0006_CNT                |        |       |       |          |     
+|   2 |   FAST DUAL                                         |                            |      1 |       |       |          |     
+|   3 |   HASH GROUP BY                                     |                            |     46 |   871K|   871K| 1513K (0)|     
+|   4 |    VIEW                                             |                            |     46 |       |       |          |     
+|   5 |     WINDOW SORT                                     |                            |     46 | 74752 | 74752 |65536  (0)|     
+|*  6 |      FILTER                                         |                            |        |       |       |          |     
+|   7 |       VIEW                                          |                            |    921 |       |       |          |     
+|   8 |        HASH UNIQUE                                  |                            |    921 |   869K|   869K| 1512K (0)|     
+|*  9 |         FILTER                                      |                            |        |       |       |          |     
+|* 10 |          FILTER                                     |                            |        |       |       |          |     
+|* 11 |           HASH JOIN RIGHT OUTER                     |                            |    260K|  1732K|  1320K| 1853K (0)|     
+|* 12 |            TABLE ACCESS FULL                        | SCM_MST_SITE_ITEM_PRIORITY |   8453 |       |       |          |     
+|* 13 |            FILTER                                   |                            |        |       |       |          |     
+|* 14 |             HASH JOIN RIGHT OUTER                   |                            |    260K|  1376K|  1376K| 1389K (0)|     
+|  15 |              VIEW                                   |                            |     14 |       |       |          |     
+|* 16 |               TABLE ACCESS FULL                     | SCM_MST_SITE               |     14 |       |       |          |     
+|* 17 |              HASH JOIN                              |                            |    260K|    12M|  2094K|   23M (0)|     
+|* 18 |               HASH JOIN                             |                            |    395K|  2630K|  1754K| 2325K (0)|     
+|* 19 |                TABLE ACCESS FULL                    | GT_0006_FINAL_ITEM         |  23177 |       |       |          |     
+|  20 |                NESTED LOOPS                         |                            |   1262K|       |       |          |     
+|  21 |                 INLIST ITERATOR                     |                            |        |       |       |          |     
+|* 22 |                  TABLE ACCESS BY INDEX ROWID BATCHED| DM_PLN_MKT_FCST            |  10681 |       |       |          |     
+|* 23 |                   INDEX RANGE SCAN                  | IDX_DM_PLN_MKT_FCST_N1     |  14773 |       |       |          |     
+|* 24 |                 INDEX RANGE SCAN                    | IX03_SCM_MST_MODEL_BOM     |    118 |       |       |          |     
+|* 25 |               INDEX FAST FULL SCAN                  | PK_SCM_ITEM_M              |    223K|       |       |          |     
+|* 26 |          COLLECTION ITERATOR PICKLER FETCH          |                            |     82 |       |       |          |     
+|* 27 |          COLLECTION ITERATOR PICKLER FETCH          |                            |     82 |       |       |          |     
+|* 28 |       TABLE ACCESS BY INDEX ROWID BATCHED           | SCM_BOM_M                  |      1 |       |       |          |     
+|* 29 |        INDEX RANGE SCAN                             | PK_SCM_BOM_M               |      1 |       |       |          |     
+|  30 |         SORT AGGREGATE                              |                            |      1 |       |       |          |     
+|* 31 |          INDEX RANGE SCAN                           | PK_SCM_BOM_M               |      9 |       |       |          |     
+------------------------------------------------------------------------------------------------------------------------------     
+                                                                                                                                   
+Predicate Information (identified by operation id):                                                                                
+---------------------------------------------------                                                                                
+                                                                                                                                   
+   6 - filter( IS NOT NULL)                                                                                                        
+   9 - filter(((:B3='Y' OR  IS NOT NULL) AND (:B2='Y' OR  IS NOT NULL)))                                                           
+  10 - filter(:B4>=:B5)                                                                                                            
+  11 - access("XA"."DIVISION_ID"="DIVISION_ID" AND "XA"."ITEM_ID"="CHILD_ITEM_ID" AND                                              
+              "XA"."PROJECT_CODE"="A"."PROJECT_CODE" AND "XA"."SALES_SITE_ID"="A"."SCM_SITE_ID")                                   
+  12 - filter(("XA"."DIVISION_ID"=:B1 AND "XA"."DIVISION_ID"=:B1 AND "XA"."PRIORITY"=1 AND "XA"."VALID_YN"='Y' AND                 
+              "XA"."TO_YYYYMMDD">=TO_CHAR(SYSDATE@!,'YYYYMMDD')))                                                                  
+  13 - filter(("A"."MEASURE"=CASE  WHEN ("IC"."OPERATION_GROUP"='W') THEN 'AS_In_Req' WHEN ("IC"."VMI_YN"='Y') THEN                
+              'VMI_In_Req' WHEN (RTRIM("A"."ATTRIBUTE10") IS NULL) THEN 'MKT_FCST' END  AND (CASE  WHEN "IC"."OPERATION_GROUP"='W' 
+              THEN 'AS_In_Req' WHEN "IC"."VMI_YN"='Y' THEN 'VMI_In_Req' WHEN RTRIM("A"."ATTRIBUTE10") IS NULL THEN 'MKT_FCST' END  
+              ='AS_In_Req' OR CASE  WHEN "IC"."OPERATION_GROUP"='W' THEN 'AS_In_Req' WHEN "IC"."VMI_YN"='Y' THEN 'VMI_In_Req' WHEN 
+              RTRIM("A"."ATTRIBUTE10") IS NULL THEN 'MKT_FCST' END ='MKT_FCST' OR CASE  WHEN "IC"."OPERATION_GROUP"='W' THEN       
+              'AS_In_Req' WHEN "IC"."VMI_YN"='Y' THEN 'VMI_In_Req' WHEN RTRIM("A"."ATTRIBUTE10") IS NULL THEN 'MKT_FCST' END       
+              ='VMI_In_Req')))                                                                                                     
+  14 - access("IC"."DIVISION_ID"="A"."DIVISION_ID" AND "IC"."SCM_SITE_ID"="A"."SCM_SITE_ID")                                       
+  16 - filter(("DIVISION_ID"=:B1 AND ("VMI_YN"='Y' OR ("OPERATION_GROUP"='W' AND "SITE_TYPE"='SALES'))))                           
+  17 - access("COMPANY_ID"="C"."COMPANY_ID" AND "DIVISION_ID"="C"."DIVISION_ID" AND "SITE_ID"="C"."SITE_ID" AND                    
+              "CHILD_ITEM_ID"="C"."ITEM_ID" AND SUBSTR("ITEM_ID",1,12)=SUBSTR("CHILD_ITEM_ID",1,12))                               
+  18 - access("DIVISION_ID"="D"."DIVISION_ID" AND "CHILD_ITEM_ID"="D"."ITEM_ID")                                                   
+  19 - filter(("D"."OPERATION_GROUP_ID"<>'E' AND "D"."DIVISION_ID"=:B1))                                                           
+  22 - filter("A"."QTY">0)                                                                                                         
+  23 - access("A"."DIVISION_ID"=:B1 AND (("A"."MEASURE"='AS_In_Req' OR "A"."MEASURE"='MKT_FCST' OR                                 
+              "A"."MEASURE"='VMI_In_Req')) AND "A"."YYYYMMDD">=:B5 AND "A"."YYYYMMDD"<=:B4)                                        
+  24 - access("DIVISION_ID"=:B1 AND "A"."ITEM_ID"="MODEL_ID" AND "ALT_PRIORITY"='Y')                                               
+  25 - filter("C"."DIVISION_ID"=:B1)                                                                                               
+  26 - filter(VALUE(KOKBF$)=UPPER(:B1))                                                                                            
+  27 - filter(VALUE(KOKBF$)=:B1)                                                                                                   
+  28 - filter("XC"."EFF_END_DATE">=SYSDATE@!)                                                                                      
+  29 - access("XC"."PARENT_ITEM_ID"=:B1 AND "XC"."DIVISION_ID"=:B1 AND "XC"."KEY_DATE"=)                                           
+       filter(("XC"."DIVISION_ID"=:B1 AND "XC"."KEY_DATE"=))                                                                       
+  31 - access("XB"."PARENT_ITEM_ID"=:B1 AND "XB"."DIVISION_ID"=:B1)                                                                
+       filter("XB"."DIVISION_ID"=:B1)                                                                                              
+                                                                                                                                   
+Note                                                                                                                               
+-----                                                                                                                              
+   - Warning: basic plan statistics not available. These are only collected when:                                                  
+       * hint 'gather_plan_statistics' is used for the statement or                                                                
+       * parameter 'statistics_level' is set to 'ALL', at session or system level                                                  
+   - Global temporary table session private statistics used                                                                        
+                                                                                                                                   
+(101 rows)

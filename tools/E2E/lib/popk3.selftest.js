@@ -1,7 +1,9 @@
 // popk3·condcol 판정 변이 입증(2026-11-20 T496·T499) · 결함 상태 FAIL · 측정 불가 ERROR · 정상 PASS · 실패 1건이라도 있으면 exit 1
 const fs = require('fs'), path = require('path');
 const ts = require(path.join((() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')), r = c.projectRoot(), fe = ((((c.loadProject(r) || {}).data || {}).paths) || {}).fe || 'nscm-fe'; const d = path.isAbsolute(fe) ? fe : path.join(r, fe); return require('fs').existsSync(path.join(d, 'node_modules', 'typescript')) ? d : path.join(__dirname, '..', '..', '..', 'nscm-fe'); } catch { return path.join(__dirname, '..', '..', '..', 'nscm-fe'); } })(), 'node_modules', 'typescript')); // VMO 20261202234727_SELF: FE 폴더 = vibe-ctx.js projectRoot + project.json paths.fe(NSCM = 종전 nscm-fe 폴더), 모듈 읽기 실패면 종전 경로. VMO 20261205185346_SELF: 그 폴더에 typescript 없으면 도구 저장소 nscm-fe
-const load = f => { const m = { exports: {} }; new Function('module', 'exports', ts.transpileModule(fs.readFileSync(path.join(__dirname, f), 'utf8'), { compilerOptions: { module: 'commonjs', target: 'es2020' } }).outputText)(m, m.exports); return m.exports; };
+// VMO 20261216165414_SELF: .ts 가 이 폴더에 없으면(CORE 로 옮긴 popk3.ts, condcol.ts) VIBE_CORE, VIBE_PROJECT 의 tools/E2E/lib 에서 읽음
+const libTs = f => { const own = path.join(__dirname, f); if (fs.existsSync(own)) return own; for (const v of [process.env.VIBE_CORE, process.env.VIBE_PROJECT]) { if (!v) continue; let r = v; try { if (fs.statSync(r).isFile()) r = path.dirname(path.dirname(r)); } catch { continue; } const p = path.join(r, 'tools', 'E2E', 'lib', f); if (fs.existsSync(p)) return p; } return own; };
+const load = f => { const m = { exports: {} }; new Function('module', 'exports', ts.transpileModule(fs.readFileSync(libTs(f), 'utf8'), { compilerOptions: { module: 'commonjs', target: 'es2020' } }).outputText)(m, m.exports); return m.exports; };
 const { judgePopK3: j, popK3Keys: keys } = load('popk3.ts');
 const { pickCondCol: pc, chooseCondCol: cc } = load('condcol.ts');
 const { orderCheck: oc } = load('popupprobe.ts');  // T522

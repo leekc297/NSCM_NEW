@@ -1,0 +1,29 @@
+{
+ "name": "RegionModal",
+ "screen": "SCP0005",
+ "trigger": "조회조건 From City 찾기 버튼",
+ "components": [
+  "RegionModal"
+ ],
+ "title": "Region Popup",
+ "labels": [
+  "Country",
+  "City"
+ ],
+ "buttons": [
+  "Search",
+  "Close",
+  "OK"
+ ],
+ "grids": [
+  [
+   "Country",
+   "Country Name",
+   "City",
+   "City Name",
+   "State Name"
+  ]
+ ],
+ "text": "Region PopupCountry​City​Search총89,417건 CountryCountry NameCityCity NameState NameADANDORRAADALVANDORRA LA VELLA, ANDORRAADANDORRAADCANCANILLO, ANDORRAADANDORRAADENCENCAMP, ANDORRAADANDORRAADESCESCALDES-ENGORDANY, ANDORRAADANDORRAADFMOLA FARGA DE MOLES, ANDORRAADANDORRAADLMALA MASSANA, ANDORRAADANDO",
+ "at": "2026-12-17T02:12:42.794Z"
+}

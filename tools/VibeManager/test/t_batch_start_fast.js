@@ -24,7 +24,7 @@ chk('① 넘겨 받은 겹침 자료로 준비 확인 = 겹친 안은 next, 안 
 const src = fs.readFileSync(path.join(dir, 'orch-selfcheck.js'), 'utf8');
 chk('① autoApplyNext 준비 확인은 겹침 자료를 넘김(안마다 다시 읽지 않음)', /pf = preflight\(p, \{ busyFiles: bfOf\(p\) \}\)/.test(src) && !/pf = preflight\(p\); \} catch/.test(src));
 const ag = fs.readFileSync(path.join(dir, 'orch-agent.js'), 'utf8');
-chk('① 사건 조치 양보 = R1 과 지금 도는 화면 사건만 바로, 나머지(R5 등)는 BATCH JOB 먼저', /inc\.rule === 'R1' \|\| (?:QUICK_RULES\.test\(inc\.rule\) \|\| !agentRuleOk\(inc\.rule\) \|\| )?\(inc\.rule !== 'R12' && liveScreen\(inc\.screen\)\)\) return false;/.test(ag) && /batchYield\(k[,)]/.test(ag) /* 개선안 20261204191531_INC: 첫 양보 시각을 둘째 인자로 넘김 */ && /OWN_BATCH_SIG\.test\(/.test(ag)); // 개선안 20261211133933_SELF: BATCH JOB 자신의 막힘 사건은 별도 문장으로 양보에서 뺌 // 개선안 20261204030244_SELF: 코드 조치 규칙(R6~R9)과 agentRules 밖은 양보하지 않음(enqueue 의 quickPass 가 바로 처리)
+chk('① 사건 조치 양보 = R1 과 지금 도는 화면 사건만 바로, 나머지(R5 등)는 BATCH JOB 먼저', /const now1 = inc\.rule === 'R1' \|\| QUICK_RULES\.test\(inc\.rule\) \|\| !agentRuleOk\(inc\.rule\) \|\| \(inc\.rule !== 'R12' && liveScreen\(inc\.screen\)\) \|\| OWN_BATCH_SIG/.test(ag) && /pickJob\('drain'/.test(ag) /* 개선안 20261211160727_SELF: 판단은 incGate 한 곳 */ && /batchYield\(k[,)]/.test(ag) /* 개선안 20261204191531_INC: 첫 양보 시각을 둘째 인자로 넘김 */ && /OWN_BATCH_SIG\.test\(/.test(ag)); // 개선안 20261211133933_SELF: BATCH JOB 자신의 막힘 사건은 별도 문장으로 양보에서 뺌 // 개선안 20261204030244_SELF: 코드 조치 규칙(R6~R9)과 agentRules 밖은 양보하지 않음(enqueue 의 quickPass 가 바로 처리)
 const B = require(path.join(dir, 'orch-batch'));
 const p = { id: 'P', status: 'superseded', supersededBy: 'Q', autoMs: 1000000, history: [] };
 const q = { id: 'Q', status: 'applied', autoMs: 5000000, appliedMs: 5300000, history: [] };
@@ -42,7 +42,9 @@ chk('② autoApplyNext 가 시도마다 autoMs 를 새로 적음', /cur\.autoMs 
 const st = fs.readFileSync(path.join(dir, 'orch-state.js'), 'utf8');
 // 2026-12-10 개선안 20261210025217_SELF: 80% 조건 없이 5분에 1번 기록 · 칸 src(counter, oscpus)
 { const fn = (st.match(/function cpuCheck\(pct, winMs, cores\) \{[\s\S]*?\n\}/) || [''])[0];
-  chk('③ VMO CPU 값과 관계없이 Windows 값과 같이 cpu_check.jsonl 에 기록(5분에 1번, 80 조건 없음, src 칸)', !!fn && !/pct < 80/.test(st) && !/\b80\b/.test(fn) && /cpu_check\.jsonl/.test(fn) && /300000/.test(fn) && /src: useCtr \? 'counter' : 'oscpus'/.test(fn)); }
+  chk('③ VMO CPU 값과 관계없이 Windows 값과 같이 cpu_check.jsonl 에 기록(5분에 1번, 80 조건 없음, src 칸)', !!fn && !/pct < 80/.test(st) && !/\b80\b/.test(fn) && /cpu_check\.jsonl/.test(fn) && /300000/.test(fn) && /src: useCtr \? 'counter' : 'oscpus'/.test(fn));
+  // 개선안 20261210123618_INC(20261213180801_SELF 로 다시 반영): typeperf 전에 읽은 카운터 값을 적지 않고, 끝난 뒤 기다렸다 같은 초 행을 적음
+  chk('③ cpu_check 행 = 같은 초 짝(winAt, pair 칸), typeperf 전 값(ctr.now)은 적지 않음', /pair: hit \? 'same-second' : 'none'/.test(fn) && /winAt: /.test(fn) && /setTimeout\(save, CPU_PAIR_WAIT_MS\)/.test(fn) && !/vmoCpu: [^,]*ctr\.now/.test(fn)); }
 // 2026-12-10 개선안 20261210012218_SELF 단계 2: 두 화면은 cpuMain(L).sub 를 쓰고, cpuShow 없으면(cpuSource 'oscpus') cpuMain 이 cpuWhen(L) 을 돌려줌
 const orc = fs.readFileSync(path.join(dir, 'orchestra.js'), 'utf8');
 chk('③ 화면 CPU = 측정 시각과 구간 같이 보임(load cpuAt, cpuWin · orchestra cpuWhen)', /function load\(\) \{ const L = \{ cpu: cpuPct, cpuAt, cpuWin, /.test(st) && /function cpuWhen\(L\)/.test(orc) && /sub:cpuWhen\(L\)/.test(orc) && (orc.match(/\+cm\.sub\)/g) || []).length === 2);

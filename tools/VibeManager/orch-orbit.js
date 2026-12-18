@@ -82,7 +82,7 @@ body.vmo-off .jv-core{filter:grayscale(1);opacity:.55}
 .jv-n:focus-visible{outline:2px solid var(--vscode-focusBorder,var(--acc,#3794ff));outline-offset:2px}
 .jv-n.sel{border-color:var(--acc,#3794ff);box-shadow:0 0 0 1px var(--acc,#3794ff),0 0 18px color-mix(in srgb,var(--acc,#3794ff) 45%,transparent)}
 .jv-d{width:8px;height:8px;border-radius:50%;flex:none;background:color-mix(in srgb,var(--vscode-foreground) 35%,transparent)}
-.jv-n[data-l=ok] .jv-d{background:var(--ok,#3fb950)}.jv-n[data-l=acc] .jv-d{background:var(--acc,#3794ff)}
+.jv-n[data-l=ok] .jv-d{background:var(--ok)}.jv-n[data-l=acc] .jv-d{background:var(--acc,#3794ff)}
 .jv-n[data-l=warn] .jv-d{background:var(--warn,#d29922)}.jv-n[data-l=bad] .jv-d{background:var(--bad,#f85149)}
 .jv-n[data-l=bad]{border-color:color-mix(in srgb,var(--bad,#f85149) 60%,transparent)}
 /* 2026-12-03 사용자 지시: VM 기능 메뉴(VMO 제외 8개, 18:58 VMA 추가) = 두 번째 회전 객체 그룹(기울어진 궤도). 첫 누름 = 고름, 3초 안에 다시 누름 = 실행 */
@@ -189,7 +189,7 @@ body.jv .jvbs{display:flex;flex-direction:column;gap:8px;padding:8px}
 body.jv .jvsh{display:flex;position:fixed;right:12px;width:var(--jvW);height:26px;box-sizing:border-box;align-items:center;gap:6px;padding:0 4px 0 10px;z-index:61;font-size:12px;
   border:1px solid var(--gxb,rgba(128,128,128,.35));border-bottom:none;border-radius:12px 12px 0 0;background:var(--jvBg,var(--vscode-editor-background,#808080));-webkit-backdrop-filter:blur(var(--jvBlur,2px));backdrop-filter:blur(var(--jvBlur,2px))}
 .jvsh .sp{flex:1}.jvsh .ib{padding:2px}
-.jvsh[data-l=ok] .jv-d{background:var(--ok,#3fb950)}.jvsh[data-l=acc] .jv-d{background:var(--acc,#3794ff)}.jvsh[data-l=warn] .jv-d{background:var(--warn,#d29922)}.jvsh[data-l=bad] .jv-d{background:var(--bad,#f85149)}
+.jvsh[data-l=ok] .jv-d{background:var(--ok)}.jvsh[data-l=acc] .jv-d{background:var(--acc,#3794ff)}.jvsh[data-l=warn] .jv-d{background:var(--warn,#d29922)}.jvsh[data-l=bad] .jv-d{background:var(--bad,#f85149)}
 body.jv #jvBand{display:flex;flex:none;height:34px;box-sizing:border-box;align-items:center;gap:14px;padding:0 12px;overflow:hidden;white-space:nowrap;
   border-top:1px solid var(--gxb,rgba(128,128,128,.35));background:linear-gradient(155deg,var(--gx1,rgba(128,128,128,.1)),var(--gx0,rgba(128,128,128,.04)) 60%);position:relative;z-index:70}
 .jvb{display:flex;align-items:center;gap:6px;flex:none}
@@ -197,7 +197,7 @@ body.jv #jvBand{overflow-x:auto;scrollbar-width:none}body.jv #jvBand::-webkit-sc
 .jvb s{text-decoration:none;color:var(--mut,var(--vscode-descriptionForeground));font-size:11px}
 .jvb b{font-variant-numeric:tabular-nums;font-size:12px}
 .jvb i{display:block;width:54px;height:5px;border-radius:3px;background:var(--g2,rgba(128,128,128,.2));overflow:hidden}
-.jvb i u{display:block;height:100%;background:var(--ok,#3fb950)}
+.jvb i u{display:block;height:100%;background:var(--ok)}
 .jvb[data-c=warn] i u{background:var(--warn,#d29922)}.jvb[data-c=bad] i u{background:var(--bad,#f85149)}.jvb[data-c=na] b{color:var(--mut,var(--vscode-descriptionForeground))}
 .jvb[data-c=warn] b{color:var(--warn,#d29922)}.jvb[data-c=bad] b{color:var(--bad,#f85149)}
 #jvBand .sp{flex:1}

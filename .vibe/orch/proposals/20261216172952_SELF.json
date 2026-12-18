@@ -214,5 +214,6 @@
     "tools/VibeManager/test/t_vmo_engine.js",
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
-  ]
+  ],
+  "waitNote": ""
 }

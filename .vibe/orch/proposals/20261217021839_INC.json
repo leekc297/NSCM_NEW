@@ -1,0 +1,150 @@
+{
+  "id": "20261217021839_INC",
+  "at": "2026-12-17T02:18:39+09:00",
+  "ms": 1797441519679,
+  "source": "incident",
+  "status": "applied",
+  "sig": "t_job_runner.js rn 시험 시간 기준을 n초에서 n초로 올리고 느린 화면은 n초 지연 사용",
+  "title": "t_job_runner.js R589 시험 시간 기준을 0.6초에서 3초로 올리고 느린 화면은 5초 지연 사용",
+  "evidence": "flaky_tests.jsonl:25 'FAIL R589 상한 넘은 화면 = 보류 ... TST0081:hold TST0082:hold' · t_job_runner.js:191 jobItemHoldMin 0.01 · t_job_runner.js:17 slow.txt 지연 1500ms 고정 · job-runner.js:288 경과 = Date.now()-t0, 점검 주기 max(200, holdS*250)ms · 단독 실행 02:17:58 TST0082:done",
+  "targets": [
+    "tools/VibeManager/test/t_job_runner.js"
+  ],
+  "before_after": "전: doc.js 는 slow.txt 화면만 1.5초 지연함. R589 블록은 jobItemHoldMin 0.01·jobItemSkipMin 0.01(0.6초)을 쓰고 요약 정규식이 '기준 0\\.01분' 임. 후: doc.js 가 slow2.txt 에 있는 화면을 5000ms 지연함. 다른 블록의 slow.txt 1.5초는 그대로 둠. R589 블록(191·199·201·203줄)은 slow2.txt 에 TST0081·TST0083 을 넣고 jobItemHoldMin 0.05·jobItemSkipMin 0.05(3초)를 씀. 요약 정규식은 '기준 0\\.05분' 으로 바꿈. 블록 끝에서 slow2.txt 를 비움. 지연 없는 화면의 여유가 0.6초에서 3초로 늘어나고, 느린 화면 5초는 기준 3초에 점검 주기 750ms 를 더한 값보다 길어 보류·SKIP 판정 시험은 그대로 유지됨.",
+  "verify": "node tools/VibeManager/test/t_job_runner.js 단독 실행 ALL PASS(지금 값 02:17:58 ALL PASS). VM_TEST_PAR=4 node tools/VibeManager/test/run_all.js 실행에서 t_job_runner.js OK 이고 parRerun 에 없음(반영 전 미측정). 이 변경만으로 바뀌는 기대값은 flaky_tests.jsonl 에 t_job_runner.js 행이 더 생기지 않는 것과 R589 시험 8개 PASS 유지임.",
+  "rollback": "t_job_runner.js 를 반영 전 백업으로 되돌림. 시험 파일만 바뀌고 job-runner.js 동작은 바뀌지 않음.",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "시험 1개의 시간 기준 결함 1건. 같은 서명 재발 0건",
+  "incident": "20261217_021329_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T03:35:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T03:35:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10920, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 03:34:12), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0335"
+    },
+    {
+      "at": "2026-12-18T03:35:54+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T03:38:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(33초) · 33.1초(검사별 ms 구문 92, 시험 33002, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18T03:38:40+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v2 VM_TEST_PAR=4 node tools/VibeManager/test/run_all.js 실행에서 t_job_runner.js OK 이고 parRerun 에 없음(반영 전 미측정). (VM_TEST_PAR=4 run_all.js 는 이번 지시('전체 시험은 실행하지 않는다, 묶음 마지막 안 ) / v3 이 변경만으로 바뀌는 기대값은 flaky_tests.jsonl 에 t_job_runner.js 행이 더 생기지 않는 것과 R589 시험 8개 PASS 유지임. (R589 시험 8개 PASS 유지는 확인함(반영 전 8/8 → 반영 뒤 8/8). flaky_tests.js)"
+    },
+    {
+      "at": "2026-12-18T03:38:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 실행 못 함 2건. node --check t_job_runner.js 결과 SYNTAX_OK. 단독 실행 반영 전 03:36:47 'ALL PASS', R589 8개 PASS(보류 1초, 기준 0.01분) → 반영 뒤 03:37:39 'ALL PASS', R589 8개 PASS('PASS R589 상한 넘은 화면 = 보류(실패 아님), 다음 화면 계속 진행 TST0081:hold TST0082:done {\"kind\":\"hold\",\"sec\":3,\"total\":3,\"limMin\":0.05}', 'PASS R589 누계가 SKIP 기준을 넘으면 SKIP  · 변경 5개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T03-35-54_20261217021839INC_claude_orch.log",
+      "sec": 125,
+      "costUsd": 0.7383978,
+      "files": [
+        "Doc/PERF_점검/UI/SCP0098/UI_속도점검_SCP0098_20261215_1429_회신분석.md",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_job_runner.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-18T03:43:50+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10920, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U101|t_job_runner.js"
+    ],
+    "funcs": [],
+    "events": []
+  },
+  "kind": "detector",
+  "changeKind": "defect",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797532512252,
+  "autoFp": "decdd8075e",
+  "testsChecked": true,
+  "applyStartMs": 1797532554190,
+  "aiEndMs": 1797532679405,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "VM_TEST_PAR=4 node tools/VibeManager/test/run_all.js 실행에서 t_job_runner.js OK 이고 parRerun 에 없음(반영 전 미측정).",
+      "why": "VM_TEST_PAR=4 run_all.js 는 이번 지시('전체 시험은 실행하지 않는다, 묶음 마지막 안 뒤 VMO 게이트가 1회 실행')로 실행하지 않음. 반영 전 미측정",
+      "status": "open",
+      "at": "2026-12-18T03:38:04+09:00"
+    },
+    {
+      "n": 3,
+      "text": "이 변경만으로 바뀌는 기대값은 flaky_tests.jsonl 에 t_job_runner.js 행이 더 생기지 않는 것과 R589 시험 8개 PASS 유지임.",
+      "why": "R589 시험 8개 PASS 유지는 확인함(반영 전 8/8 → 반영 뒤 8/8). flaky_tests.jsonl 의 t_job_runner.js 행 수(반영 전 3건)는 VMO 게이트의 run_all 실행 뒤에만 바뀌는 .vibe 상태 값이라 지금 판정할 수 없음",
+      "status": "open",
+      "at": "2026-12-18T03:38:04+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-18T03:38:04+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 실행 못 함 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(33초) · 33.1초(검사별 ms 구문 92, 시험 33002, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0335",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797532720713,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_job_runner.js tools/VibeManager 단독 실행. 반영 전 03:36:26~03:36:47 ALL PASS → 반영 뒤 03:37:08~03:37:39 ALL PASS. 보류 sec 3, limMin 0.05"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "VM_TEST_PAR=4 run_all.js 는 이번 지시('전체 시험은 실행하지 않는다, 묶음 마지막 안 뒤 VMO 게이트가 1회 실행')로 실행하지 않음. 반영 전 미측정"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "R589 시험 8개 PASS 유지는 확인함(반영 전 8/8 → 반영 뒤 8/8). flaky_tests.jsonl 의 t_job_runner.js 행 수(반영 전 3건)는 VMO 게이트의 run_all 실행 뒤에만 바뀌는 .vibe 상태 값이라 지금 판정할 수 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_job_runner.js"
+    ],
+    "verify_result": "node --check t_job_runner.js 결과 SYNTAX_OK. 단독 실행 반영 전 03:36:47 'ALL PASS', R589 8개 PASS(보류 1초, 기준 0.01분) → 반영 뒤 03:37:39 'ALL PASS', R589 8개 PASS('PASS R589 상한 넘은 화면 = 보류(실패 아님), 다음 화면 계속 진행 TST0081:hold TST0082:done {\"kind\":\"hold\",\"sec\":3,\"total\":3,\"limMin\":0.05}', 'PASS R589 누계가 SKIP 기준을 넘으면 SKIP TST0083:skip 시간 초과 SKIP: 이번 실행 3초, 누계 3초(기준 0.05분)'). run_all 병렬 실행과 flaky 행 수는 미실행",
+    "obsolete": null,
+    "note": "before_after 의 줄(191, 199, 201, 203)은 지금 파일에서 195, 200, 207, 208, 210줄로 바뀜. 같은 블록 내용이라 그대로 반영함. 16줄 주석에 slow2.txt 설명을 더함. job-runner.js 는 고치지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261217021839_INC",
+  "earlyClosed": "2026-12-18T03:38:40+09:00"
+}

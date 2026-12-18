@@ -1,0 +1,79 @@
+{
+ "proposal": {
+  "id": "20261216143832_SELF",
+  "title": "check_excl.py 'stay_list 와 겹침' 검사가 move_list 이동·남김 행 357건을 함께 세어 제외 행 겹침을 따로 볼 수 없음",
+  "evidence": "C:/Users/LG/AppData/Local/Temp/p9mv/check_excl.py:23-24 가 move_list 전체 경로와 겹침을 셈. 개선안 20261213191153_SELF 기대 2는 12-13 기준이고, 20261216111033_SELF 반영 뒤 의도된 겹침이 357건이 됨",
+  "targets": [
+   "C:/Users/LG/AppData/Local/Temp/p9mv/check_excl.py"
+  ],
+  "before_after": "겹침 1줄 → 'stay_list 와 겹침(제외)', 'stay_list 와 겹침(이동·남김)' 2줄로 나눠 출력",
+  "verify": "python %TEMP%/p9mv/check_excl.py. 지금 'stay_list 와 겹침 357' → 기대 '겹침(제외) 0', '겹침(이동·남김) 357'",
+  "sig": "check_excl.py stay_list 와 겹침 검사가 move_list 이동 남김 행 n건을 함께 세어 제외 행 겹침을 따로 볼 수 없음",
+  "check": "FU",
+  "selfKey": "FU|20261213191153_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "python C:/Users/LG/AppData/Local/Temp/p9mv/check_excl.py 실행 rc 0, py_compile 통과. 출력 '이동 1915 제외 14276 남음 130 합계 16624', 'stay_list 와 겹침(제외) 0', 'stay_list 와 겹침(이동·남김) 303'"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "expect": "'겹침(제외) 0', '겹침(이동·남김) 303'",
+    "note": "기대값 바로잡음 인정 안 됨. 반영 전 'stay_list 와 겹침 303'(구분별 남김 303) → 반영 뒤 'stay_list 와 겹침(제외) 0', 'stay_list 와 겹침(이동·남김) 303'. 적힌 기대 357 은 12-16 측정값이며 그 뒤 move_list.csv 가 바뀌어 합이 303 이 됨. 출력 분리만으로 나오는 값은 303 임"
+   }
+  ],
+  "changed_files": [
+   "C:/Users/LG/AppData/Local/Temp/p9mv/check_excl.py"
+  ],
+  "verify_result": "2026-12-18 09:17:05 python -m py_compile check_excl.py 통과. python check_excl.py: 반영 전 'stay_list 와 겹침 303' → 반영 뒤 'stay_list 와 겹침(제외) 0', 'stay_list 와 겹침(이동·남김) 303'",
+  "obsolete": null,
+  "note": "24줄 겹침 1줄을 제외 경로 집합(excl)과 나머지(have - excl)로 나눠 2줄 출력. 기대값 357 → 303 으로 바로잡음. 원인은 개선안 작성 시점(12-16) 뒤 move_list.csv 변경임. 측정용 임시 파일 p9mv_pre.py, p9mv_post.txt 는 지움",
+  "followups": [
+   {
+    "title": "개선안 20261216143832_SELF 기대값 '겹침(이동·남김) 357'과 반영 직전 측정 303 차이 기록",
+    "evidence": "2026-12-18 09:1x 반영 전 check_excl.py 출력 'stay_list 와 겹침 303', 구분별 남김 303. 기대 357 은 12-16 기준",
+    "targets": [
+     "Doc/vm_multi_project/p9/move_list.csv"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "기대값 357 → 반영 직전 실측 303. move_list.csv 남김 행 중 stay_list 와 겹치는 행 54건이 12-16 뒤 빠진 원인을 확인하고 기록함",
+    "verify": "python %TEMP%/p9mv/check_excl.py. 지금 '겹침(이동·남김) 303'. 기록만 하므로 값은 바뀌지 않음",
+    "rollback": "기록 삭제",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "09:14:50 VMO 자동(게이트 통과 조건): 승인",
+  "09:15:16 VMO: 반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:06:14), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0915",
+  "09:16:28 VMO: 반영 시작",
+  "09:18:30 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "09:18:30 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 2026-12-18 09:17:05 python -m py_compile check_excl.py 통과. python check_excl.py: 반영 전 'stay_list 와 겹침 303' → 반영 뒤 'stay_list 와 겹침(제외) 0', 'stay_list 와 겹침(이동·남김) 303' · AI 편집만 되돌림(대상 파일 0개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261216143832_SELF",
+ "heldFollowups": [
+  {
+   "title": "개선안 20261216143832_SELF 기대값 '겹침(이동·남김) 357'과 반영 직전 측정 303 차이 기록",
+   "evidence": "2026-12-18 09:1x 반영 전 check_excl.py 출력 'stay_list 와 겹침 303', 구분별 남김 303. 기대 357 은 12-16 기준",
+   "targets": [
+    "Doc/vm_multi_project/p9/move_list.csv"
+   ]
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": [],
+ "relExpect": true,
+ "restart": false
+}

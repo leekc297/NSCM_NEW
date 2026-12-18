@@ -3,7 +3,7 @@
   "at": "2026-12-10T18:28:23+09:00",
   "ms": 1796894903192,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "orch state.js chain.unv 스냅샷에 decide aggregate added 보존",
   "title": "orch-state.js chain.unv 스냅샷에 decide, aggregate, added 보존",
   "evidence": "tools/VibeManager/orch-state.js:48 c.unv = { round, go, total, actionable, human, at } 만 남김. workbench.js:1852 uSplit{decide,aggregate}, 1863 added{prev,delta,rows,byReason,...} 를 chain.unv 사건에 싣지만 스냅샷에서 빠짐. 그래서 orchestra.js aUnv 칩에 결정, 집계가 나오지 않음",
@@ -68,7 +68,45 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T00:15:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T00:15:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10288, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 00:14:37), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self0015"
+    },
+    {
+      "at": "2026-12-17T00:15:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T00:19:03+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10290, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-state.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T00:19:03+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-17 00:15~00:16 · node --check orch-state.js → CHECK_OK · t_orch_unv.js 반영 전 15 PASS(스냅샷 decide 미보존, 검사 없음) → 반영 뒤 17 PASS ALL PASS(unv.decide 7, aggregate 40, added.delta 62) · python tools/Docs/doc_style.py tools/VibeManager/orch-state.js --quiet → '문장 4 | 위반 0' (반영 전 0 → 반영 뒤 0) · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-17T00-15-21_20261210182823SELF_claude_orch.log",
+      "sec": 48,
+      "costUsd": 0.6379420000000001,
+      "files": [
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/test/t_orch_unv.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261201112957_SELF",
@@ -124,5 +162,57 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797434098701,
+  "autoFp": "b532881bc9",
+  "applyStartMs": 1797434121156,
+  "aiEndMs": 1797434169490,
+  "verifyJudge": {
+    "at": "2026-12-17T00:16:17+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10290, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261217_self0015",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-state.js"
+  ],
+  "appliedMs": 1797434342674,
+  "synced": [
+    "orch-state.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_unv.js tools/VibeManager · 반영 전 15 PASS, 스냅샷 unv 에 decide 키 없음 → 반영 뒤 17 PASS ALL PASS · 'PASS 스냅샷 unv = 결정 7, 집계 40, 늘어남 62 보존 {\"decide\":7,\"aggregate\":40,\"added\":{\"prev\":41,\"delta\":62,...}}' · 'PASS 숫자 아닌 결정, 없는 늘어남 = 남기지 않음'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-state.js",
+      "tools/VibeManager/test/t_orch_unv.js"
+    ],
+    "verify_result": "2026-12-17 00:15~00:16 · node --check orch-state.js → CHECK_OK · t_orch_unv.js 반영 전 15 PASS(스냅샷 decide 미보존, 검사 없음) → 반영 뒤 17 PASS ALL PASS(unv.decide 7, aggregate 40, added.delta 62) · python tools/Docs/doc_style.py tools/VibeManager/orch-state.js --quiet → '문장 4 | 위반 0' (반영 전 0 → 반영 뒤 0)",
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [],
+    "note": "orch-state.js:48 chain.unv 에 decide, aggregate(숫자일 때만), added(객체 아니면 null) 보존 추가. workbench.js:2016 이 uSplit, added 를 사건 최상위 필드로 실음 확인. 대기 안 20261214045538_SELF(wl 전달)와 20261216223546_SELF(liveScreen)는 이번 변경으로 해결되지 않아 also_resolved 에 넣지 않음. run_all.js 와 정의 정합은 VMO 게이트가 실행."
+  },
+  "snap": "prop_20261210182823_SELF",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

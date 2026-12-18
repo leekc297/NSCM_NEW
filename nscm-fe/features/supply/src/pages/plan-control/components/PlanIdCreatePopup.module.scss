@@ -44,15 +44,15 @@
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px 24px;
+  gap: 6px 12px;
   align-items: start;
 }
 
 // division=82 전용 — Plan Type · Plan ID · LINK/Pack-Module/Cell 한 줄 3열(3행 반복).
 .gridFlat {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.6fr;
-  gap: 8px 24px;
+  grid-template-columns: 1fr 1fr 2.2fr;
+  gap: 6px 12px;
   align-items: start;
 }
 
@@ -72,7 +72,7 @@
 .rangeWrap {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
 }
 
 // AS-IS 범위형: [시작(읽기전용)] ~ [종료(DatePicker)] + No Frozen 체크.
@@ -115,6 +115,27 @@
       height: 30px !important;
       min-height: 30px !important;
     }
+  }
+}
+
+// division=82 전용 — No Frozen 체크를 날짜 행 오른쪽 같은 줄에 둔다(사용자 요청).
+.gridFlat .rangeWrap {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+
+  .dateRange {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .noFrozenRow {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .noFrozenSpacer {
+    display: none;
   }
 }
 

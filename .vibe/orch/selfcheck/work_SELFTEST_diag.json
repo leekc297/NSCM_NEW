@@ -59,29 +59,60 @@
   "S16|A|SELFTEST|S1|tools/Harness/verify/run_docs_batch.py": {
    "rows": 1,
    "at": "2026-12-16 04:41:07"
+  },
+  "S16|A|SELFTEST|S1|tools/Harness/verify/impl_engine.py": {
+   "rows": 1,
+   "at": "2026-12-17 21:00:08"
+  },
+  "S16|A|SELFTEST|S1|tools/Harness/verify/repair_plan.py": {
+   "rows": 1,
+   "at": "2026-12-17 21:00:08"
+  },
+  "S16|A|SELFTEST|S1|tools/Harness/verify/verify_if_stale.py": {
+   "rows": 1,
+   "at": "2026-12-17 21:00:08"
+  },
+  "S16|A|SELFTEST|S1|tools/Harness/verify/asis_layout.py": {
+   "rows": 1,
+   "at": "2026-12-17 21:00:08"
+  },
+  "S16|A|SELFTEST|S1|tools/Harness/verify/asis_live.py": {
+   "rows": 1,
+   "at": "2026-12-17 21:00:08"
+  },
+  "S16|A|SELFTEST|S1|tools/Harness/verify/asis_live_ingest.py": {
+   "rows": 1,
+   "at": "2026-12-18 03:10:59"
+  },
+  "S16|A|SELFTEST|S1|tools/Harness/verify/checker_regress.py": {
+   "rows": 1,
+   "at": "2026-12-18 03:10:59"
+  },
+  "S16|A|SELFTEST|S1|tools/Harness/verify/checklist_selftest.py": {
+   "rows": 1,
+   "at": "2026-12-18 03:10:59"
   }
  },
- "lastMs": 1797363667567,
- "lastAt": "2026-12-16 04:41:07",
+ "lastMs": 1797531059180,
+ "lastAt": "2026-12-18 03:10:59",
  "left": {
   "S16|A|SELFTEST|S1|tools/Harness/verify/facts_cellclear.py": 1,
   "S16|A|SELFTEST|S1|tools/Harness/verify/facts_combovalues.py": 1,
   "S16|A|SELFTEST|S1|tools/Harness/verify/facts_prereq.py": 1,
   "S16|A|SELFTEST|S1|tools/Harness/verify/make_ui_test_sheet.py": 1,
-  "S16|A|SELFTEST|S1|tools/Harness/verify/verify_if_stale.py": 2,
-  "S16|A|SELFTEST|S1|tools/Harness/verify/asis_layout.py": 3,
-  "S16|A|SELFTEST|S1|tools/Harness/verify/asis_live.py": 3,
-  "S16|A|SELFTEST|S1|tools/Harness/verify/asis_live_ingest.py": 2,
-  "S16|A|SELFTEST|S1|tools/Harness/verify/checker_regress.py": 2,
-  "S16|A|SELFTEST|S1|tools/Harness/verify/checklist_selftest.py": 1
+  "S16|A|SELFTEST|S1|tools/Harness/verify/cleanup_marker.py": 1,
+  "S16|A|SELFTEST|S1|tools/Harness/verify/db_snapshot.py": 1,
+  "S16|A|SELFTEST|S1|tools/Harness/verify/defects_import.py": 1,
+  "S16|A|SELFTEST|S1|tools/Harness/verify/defects_sources_merge.py": 1,
+  "S16|A|SELFTEST|S1|tools/Harness/verify/doc_patterns.py": 1
  },
  "remaining": [
-  "S16|A|SELFTEST|S1|tools/Harness/verify/verify_if_stale.py",
-  "S16|A|SELFTEST|S1|tools/Harness/verify/asis_layout.py",
-  "S16|A|SELFTEST|S1|tools/Harness/verify/asis_live.py",
-  "S16|A|SELFTEST|S1|tools/Harness/verify/asis_live_ingest.py",
-  "S16|A|SELFTEST|S1|tools/Harness/verify/checker_regress.py"
+  "S16|A|SELFTEST|S1|tools/Harness/verify/cleanup_marker.py",
+  "S16|A|SELFTEST|S1|tools/Harness/verify/db_snapshot.py",
+  "S16|A|SELFTEST|S1|tools/Harness/verify/defects_import.py",
+  "S16|A|SELFTEST|S1|tools/Harness/verify/defects_sources_merge.py",
+  "S16|A|SELFTEST|S1|tools/Harness/verify/doc_patterns.py"
  ],
  "lastResult": "개선안 3건",
- "summary": "SELFTEST 입력 8건 중 우선순위 2 앞 3파일 진단(2026-12-16 04:40). facts_popup_golden.py, facts_popup_meta.py 는 --selftest 추가안, run_docs_batch.py 는 run_verify.py, save_residue.py 실행 껍데기(56, 59줄)라 제외 행 추가안. open_proposals.md 에 같은 파일 대상 안 없음. 반영 전 검증 명령은 이 세션에서 python -c 실행이 승인 대기로 막혀 미측정. 남은 원인 = verify_if_stale.py(우선순위 2)와 우선순위 3 4건."
+ "summary": "SELFTEST 묶음 8개 중 우선순위 3, 이름 순서 앞 3파일(asis_live_ingest.py, checker_regress.py, checklist_selftest.py)에 개선안 3건을 올림. 3파일 모두 --selftest 를 arg_guard(asis_live_ingest.py:88, checker_regress.py:56) 또는 argparse 필수 인자(checklist_selftest.py:114)가 먼저 막아 rc 2 로 끝남. 소스를 읽고 확인했고 실행은 미확인이며 분기는 그 줄 앞에 넣음. 3파일 모두 ROOT 전역을 호출 시점에 읽어 임시 폴더로 바꿔 판정 경로를 시험할 수 있음. 반영 전 값은 미측정임. 이 진단 세션에서 python 실행 4건의 승인이 거부됨. 대기 개선안 목록에 같은 대상 안 없음(Grep 0건). 나머지 5묶음은 상한 3파일에 걸려 remaining 으로 넘김."
 }

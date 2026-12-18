@@ -62,6 +62,14 @@ chk('기능마다 근거(패턴, 화면 수)', s.needs.every(n => n.why && n.pat
   chk('옛 값 별칭 patterns 2', r.patterns.length === 2, JSON.stringify(r.patterns));
 }
 
+// 6) 옛 값 조회저장 → 계획 편집, 팝업 → 기능 없는 팝업 패턴(개선안 20261216113800_SELF)
+{
+  const r = tp.needsFromSpec([{ pattern: '조회저장' }, { pattern: '팝업' }]);
+  chk('조회저장, 팝업 unknown 0', r.unknown.length === 0, JSON.stringify(r.unknown));
+  chk('조회저장 = 계획 편집 기능', r.needs.map(n => n.id).sort().join() === tp.PATTERNS['계획 편집'].slice().sort().join(), JSON.stringify(r.needs.map(n => n.id)));
+  chk('팝업 = 화면 수만 셈', r.patterns.some(p => p.pattern === '팝업' && p.screens === 1), JSON.stringify(r.patterns));
+}
+
 // 5) propose 입력: spec 으로 안 3개와 coverage 계산
 {
   const r = tp.propose({ spec: CSV3, scale: 'M', tenancy: 'single' });

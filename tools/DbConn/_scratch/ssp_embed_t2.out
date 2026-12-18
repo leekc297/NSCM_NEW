@@ -1,0 +1,31 @@
+== A 배포본 첫 실행
+[1] SQL output folder : C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t_a\src
+[2] saved data : DB ZIOUI1, 20261110 - 20261210, saved 2026-12-18 09:30:00
+[3] data put in the page. Either file can be copied to another PC and opened alone.
+    C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t_a\SSP_사용현황_DASHBOARD.html
+    C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t_a\SSP_USAGE_ZIOUI1_20261110_20261210_20261218093000.html
+[4] saved results in history : 1
+  DASHBOARD blocks,size (1, 340519) template True (0, 31138)
+  같은 폴더 DASHBOARD | sets ['ZIOUI1 20261110 ~ 20261210 (저장 12-18 09:30)'] | tiles ['65명', '17 / 20개', '764건'] | 각 2026-12-18 09:30:00, 이 HTML 에 들어 있는 자료 | warn: 오늘(2026-12-18) 자료 없음. 이 자료는 2026-12-10 까지 저장됨. 결과 저장 SQL 을 종료일 TODAY 로 실행한 뒤 bat | err []
+  DASHBOARD 만 복사 | sets ['ZIOUI1 20261110 ~ 20261210 (저장 12-18 09:30)'] | tiles ['65명', '17 / 20개', '764건'] | 각 2026-12-18 09:30:00, 이 HTML 에 들어 있는 자료 | warn:  | err []
+== B 새 자료로 두 번째 실행
+[1] SQL output folder : C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t_a\src
+[2] saved data : DB ZIOUI1, 20261110 - 20261210, saved 2026-12-18 11:00:00
+[3] data put in the page. Either file can be copied to another PC and opened alone.
+    C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t_a\SSP_사용현황_DASHBOARD.html
+    C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t_a\SSP_USAGE_ZIOUI1_20261110_20261210_20261218110000.html
+[4] saved results in history : 2
+  DASHBOARD blocks (1, 340519)
+  같은 폴더 DASHBOARD | sets ['ZIOUI1 20261110 ~ 20261210 (저장 12-18 11:00)', 'ZIOUI1 20261110 ~ 20261210 (저장 12-18 09:30)'] | tiles ['65명', '17 / 20개', '764건'] | 각 2026-12-18 11:00:00, 이 HTML 에 들어 있는 자료 | warn: 오늘(2026-12-18) 자료 없음. 이 자료는 2026-12-10 까지 저장됨. 결과 저장 SQL 을 종료일 TODAY 로 실행한 뒤 bat | err []
+  DASHBOARD 만 복사 | sets ['ZIOUI1 20261110 ~ 20261210 (저장 12-18 11:00)'] | tiles ['65명', '17 / 20개', '764건'] | 각 2026-12-18 11:00:00, 이 HTML 에 들어 있는 자료 | warn:  | err []
+  SSP_USAGE files ['SSP_USAGE_ZIOUI1_20261110_20261210_20261218093000.html', 'SSP_USAGE_ZIOUI1_20261110_20261210_20261218110000.html']
+  첫 실행 파일만 복사 | sets ['ZIOUI1 20261110 ~ 20261210 (저장 12-18 09:30)'] | tiles ['65명', '17 / 20개', '764건'] | 각 2026-12-18 09:30:00, 이 HTML 에 들어 있는 자료 | warn:  | err []
+== C certutil 막힌 PC
+[1] SQL output folder : C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t_c\src
+[2] saved data : DB ZIOUI1, 20261110 - 20261210, saved 2026-12-18 09:30:00
+[3] data put in the page. Either file can be copied to another PC and opened alone.
+    C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t_c\SSP_사용현황_DASHBOARD.html
+    C:\Projects\NSCM\tools\DbConn\_scratch\ssp_t_c\SSP_USAGE_ZIOUI1_20261110_20261210_20261218093000.html
+[4] saved results in history : 1
+  DASHBOARD blocks (1, 340519)
+  DASHBOARD 만 복사(CSV 그대로) | sets ['ZIOUI1 20261110 ~ 20261210 (저장 12-18 09:30)'] | tiles ['65명', '17 / 20개', '764건'] | 각 2026-12-18 09:30:00, 이 HTML 에 들어 있는 자료 | warn:  | err []

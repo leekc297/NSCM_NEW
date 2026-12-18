@@ -34,7 +34,8 @@ chk('기본 selfReloadRemindHours 12', sc.DEF.selfReloadRemindHours === 12);
   W('tools/Harness/harness.json', JSON.stringify({ orch: { selfReloadRemindHours: 0 } })); fs.writeFileSync(remind, JSON.stringify({ ms: 0 })); r = await s8();
   chk('selfReloadRemindHours 0 = 항목, 알림 없음', !r.items.some(i => i.key === 'S8|reloadWait') && notes.length === 3);
   W('tools/Harness/harness.json', JSON.stringify({ orch: {} }));
-  fs.appendFileSync(path.join(od, 'activations.jsonl'), JSON.stringify({ ms: now - 1000, pid: 2 }) + '\n'); r = await s8();
+  // 개선안 20261213140145_SELF: 새 창 로드는 날짜 파일에만 있음
+  fs.writeFileSync(path.join(od, `activations_${require(path.join(dir, 'runs-log')).ymd(now)}.jsonl`), JSON.stringify({ ms: now - 1000, pid: 2 }) + '\n'); r = await s8();
   chk('반영 뒤 창 로드 있음 = 대기 0, 항목 없음, 알림 추가 0', r.info.waitingReload === 0 && !r.items.some(i => i.key === 'S8|reloadWait') && notes.length === 3, JSON.stringify(r.info));
   try { sc.dispose && sc.dispose(); } catch { }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }

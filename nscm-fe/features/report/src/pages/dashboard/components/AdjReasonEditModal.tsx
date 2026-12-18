@@ -1,4 +1,4 @@
-// AI Model 조정 팝업의 조정 사유 입력 팝업 — '조정 사유' 행의 월 칸을 클릭(더블클릭)하면 연다.
+// AI Model 조정 팝업의 조정 사유 입력 팝업 — 'ADJ Reason' 행의 월 칸을 클릭(더블클릭)하면 연다.
 //   사유 목록 = 콤보 DM_AS_FCST_ADJ_REASON(LOOKUP DMF0084_ADJ_REASON, DISPLAY_SEQ 순 — 기타(ETC)가 마지막).
 //   저장 값 = '유형^Comment'(FCST_ADJ 행 ADJ_REASON, PKG_DMF0084 실측 2026-12-11). Comment 는 기타일 때만 받는다.
 import { useState } from 'react';

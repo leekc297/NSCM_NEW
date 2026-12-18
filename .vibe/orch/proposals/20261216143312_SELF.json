@@ -3,7 +3,7 @@
   "at": "2026-12-16T14:33:12+09:00",
   "ms": 1797399192178,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "verify_patches.py n단계가 diff 절 없는 변경 행 파일을 열다 멈춤",
   "title": "verify_patches.py 4단계가 diff 절 없는 변경 행 파일을 열다 멈춤",
   "evidence": "python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 14:30 = FileNotFoundError tools/AsisLive/asis_live_fill.py (verify_patches.py:68). 임시 사본에는 diff 절 파일만 복사됨(48~50줄)",
@@ -18,13 +18,100 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-18T08:55:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:57:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:38:47), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0857"
+    },
+    {
+      "at": "2026-12-18T08:59:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T09:01:39+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18T09:01:39+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-18 09:0x python -m py_compile verify_patches.py = compile_ok. 반영 전 → 반영 뒤: Traceback 0 → 0, JSON 출력 → JSON 출력(pass false 원인 = vibemanager.diff, harness.diff apply rc 1, line_same 495건, 묶음 안 다른 개선안 담당). 모의 시험 without_diff ['99999'], line_same 미포함 · 변경 8개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T08-59-01_20261216143312SELF_claude_orch.log",
+      "sec": 113,
+      "costUsd": 0.7615409999999999,
+      "files": [
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "Doc/vm_multi_project/p9/patches/_gen/verify_patches.py",
+        "tools/AsisLive/asis_live_scen_run.py",
+        "tools/E2E/lib/condplan.selftest.js",
+        "tools/E2E/lib/popk3.selftest.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-tobe-analyze.js"
+      ]
+    },
+    {
+      "at": "2026-12-18T09:07:47+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261213191857_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797400663472,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797551752919,
+  "autoFp": "db532fabb5",
+  "applyStartMs": 1797551941486,
+  "aiEndMs": 1797552054130,
+  "verifyJudge": {
+    "at": "2026-12-18T09:01:39+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0857",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797552099158,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 반영 전 = Traceback 0건, JSON 출력(pass false, change_rows_without_diff 0, 10.4초) → 반영 뒤 = Traceback 0건, JSON 출력(pass false, change_rows_without_diff 0, change_rows_line_same 495, apply vibemanager 1 harness 1, 10.0초). 모의 시험(index 에 diff 없는 파일 CLAUDE.md 의 변경 행 99999 추가) = rc 1, change_rows_without_diff ['99999'], change_rows_line_same 에 99999 없음, Traceback 없음"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/patches/_gen/verify_patches.py"
+    ],
+    "verify_result": "2026-12-18 09:0x python -m py_compile verify_patches.py = compile_ok. 반영 전 → 반영 뒤: Traceback 0 → 0, JSON 출력 → JSON 출력(pass false 원인 = vibemanager.diff, harness.diff apply rc 1, line_same 495건, 묶음 안 다른 개선안 담당). 모의 시험 without_diff ['99999'], line_same 미포함",
+    "obsolete": null,
+    "note": "verify_patches.py:66 뒤에 임시 사본(work)에 파일이 없으면 refs 번호를 miss(=res['change_rows_without_diff'] 같은 리스트)에 더하고 continue 하는 4줄을 넣음. 반영 전 측정 때 변경 행 589건이 모두 diff 절이 있어 Traceback 이 재현되지 않았고 모의 시험으로 경로를 확인함. 대기 안 20261216191113_SELF(apply_check err 끝 600자)는 반영 뒤에도 err 에 'Hunk succeeded' 줄만 있어 해결되지 않음. 범위 밖이라 고치지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261216143312_SELF",
+  "earlyClosed": "2026-12-18T09:01:39+09:00"
 }

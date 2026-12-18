@@ -148,7 +148,7 @@ export const PrecedeSafetyStockDay = ({ tabId, title }: PageProps<MENU_ID>) => {
     void refetch();
   };
 
-  const onSave = async () => {
+  const onSave = () => {
     const allRows = gridRef.current?.collectionView?.sourceCollection ?? [];
     const dirtyRows = allRows.filter(row => row.CRUD_TYPE);
     if (dirtyRows.length === 0) {

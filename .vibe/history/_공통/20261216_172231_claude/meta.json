@@ -4,8 +4,8 @@
   "scope": "none",
   "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
   "start": "2026-12-16T17:22:31+09:00",
-  "end": null,
-  "exit": null,
+  "end": "2026-12-16T17:40:50+09:00",
+  "exit": 0,
   "sources": [],
   "source": "prompt",
   "label": "",
@@ -16,5 +16,7 @@
   "win": "vma",
   "logs": [
     "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-16T17-22-31_claude_wb1.log"
-  ]
+  ],
+  "afterMode": "end",
+  "changed": []
 }

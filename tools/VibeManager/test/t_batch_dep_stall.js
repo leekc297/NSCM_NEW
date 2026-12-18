@@ -36,5 +36,14 @@ const imp = { get };
 const t1 = sc._lastEndOf(st, imp, now); chk('⑥ lastEndMs 64분 전이어도 목록 안 마지막으로 끝난 항목(1분 전) 시각을 씀', t1 === Date.parse(loc(now - 60000).replace(' ', 'T')), `${Math.round((now - t1) / 60000)}분 전`);
 props.C.status = 'applying'; props.C.applyStartMs = now - 2000; chk('⑦ 목록 안 반영 중 = 반영 시작 시각', sc._lastEndOf(st, imp, now) === now - 2000); props.C.status = 'pending'; delete props.C.applyStartMs;
 const old = { order: ['Z'], lastEndMs: now - 90 * 60000 }; chk('⑧ 끝난 항목 기록 없음 = lastEndMs 그대로', sc._lastEndOf(old, { get: () => ({ id: 'Z', status: 'pending' }) }, now) === now - 90 * 60000);
+// 개선안 20261217224654_SELF: 22:39 사례. 앞 차례 Q 를 다시 세운 마지막 안 Q2 가 목록 밖. 반영 루프, applyQueue, ended 가 같은 판정(startable, depNext)
+{ props.Q = { id: 'Q', status: 'superseded', supersededBy: 'Q2', history: [] }; props.Q2 = { id: 'Q2', status: 'pending', history: [] }; props.R = { id: 'R', status: 'pending', history: [] };
+  const st2 = { id: 'BT2', phase: 'run', order: ['Q', 'R'], deps: { R: ['Q'] } }; fs.writeFileSync(path.join(vibeDir, 'orch', 'batch.json'), JSON.stringify(st2));
+  chk('⑨ depNext = 목록 밖 마지막 안 Q2', bt.depNext(st2, 'R', get) === 'Q2', bt.depNext(st2, 'R', get));
+  const s = sc.startable(props.R, { bst: st2, get }); chk('⑩ startable wait nextBatch', !s.ok && s.wait === 'nextBatch' && /Q2/.test(s.why), JSON.stringify(s));
+  chk('⑪ ended 도 같은 판정(앞 차례 다음 BATCH JOB)', /앞 차례 다음 BATCH JOB\(Q2\)/.test(bt._ended(props.R, x)), bt._ended(props.R, x));
+  st2.order.push('Q2'); const s2 = sc.startable(props.R, { bst: st2, get }); chk('⑫ 마지막 안이 목록 안이면 wait dep(기다림), ended 끝 아님', !s2.ok && s2.wait === 'dep', JSON.stringify(s2));
+  chk('⑬ 보류, 결과 대기, 앞 차례 없음', sc.startable({ id: 'X', status: 'pending', park: { by: 'u' } }, { bst: st2, get }).wait === 'park' && sc.startable({ id: 'X', status: 'pending', autoTried: true }, { bst: st2, get }).wait === 'tried' && sc.startable({ id: 'X', status: 'pending' }, { bst: st2, get }).ok);
+  chk('⑭ 창 다시 로드 대기 = wait reload', sc.startable({ id: 'X', status: 'pending' }, { bst: st2, get, imp: { staleApplyCode: () => ['a.js'] } }).wait === 'reload'); }
 try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

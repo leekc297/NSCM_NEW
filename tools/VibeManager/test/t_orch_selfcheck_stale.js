@@ -70,12 +70,22 @@ const hist = () => fs.readFileSync(path.join(vibeDir, 'orch', 'selfcheck', 'hist
   chk('⑥ 지문 같은 회차, S2 안 잰 회차: stale false, staleWhy 빈 값, restaleNo 0, propId 빈 값', ev0.stale === false && ev0.staleWhy === '' && ev0.restaleNo === 0 && ev0.propId === '', JSON.stringify(ev0));
   await gt({ propId: 'P9' }); const evF = require(path.join(dir, 'orch-events')).file(); const last = evF && fs.existsSync(evF) ? fs.readFileSync(evF, 'utf8').trim().split(NL).map(l => { try { return JSON.parse(l); } catch { return {}; } }).filter(x => x.type === 'selfcheck').slice(-1)[0] : null;
   chk('⑥ gate({propId}) 뒤 events.jsonl selfcheck 줄 = stale, staleWhy, restaleNo, propId P9', !!last && ['stale', 'staleWhy', 'restaleNo', 'propId'].every(k => k in last) && last.propId === 'P9' && last.restaleNo === 0, JSON.stringify(last));
+  // 개선안 20261213104817_SELF: 회차 기록에 그 회차에 잰 검사별 소요(msBy). 키 = 그 회차 ran
+  { const h = hist().slice(-1)[0]; const keysEq = (m, ran) => !!m && Object.keys(m).sort().join() === [...ran].sort().join() && Object.values(m).every(v => Number.isFinite(v) && v >= 0);
+    chk('⑥ gate 뒤 events.jsonl, history.jsonl 줄 msBy 키 = 그 회차에 잰 검사', !!last && keysEq(last.msBy, last.ran) && keysEq(h.msBy, h.ran) && h.ran.join() === last.ran.join(), JSON.stringify({ ev: last && last.msBy, ran: last && last.ran, hist: h.msBy, hran: h.ran })); }
+  { const r = { why: 'g', summary: { fail: 0, warn: 0 }, checks: {}, msBy: { S1: 10, S2: 600000, S4: 5 }, reused: ['S2'] }; const e1 = sc._selfcheckEv(r, ['S1', 'S2', 'S4'], 1, 0); const e2 = sc._selfcheckEv({ why: 'g', summary: { fail: 0, warn: 0 }, checks: {}, msBy: { S1: 10, S2: 9 } }, ['S1'], 1, 0); const e3 = sc._selfcheckEv({ why: 'g', summary: { fail: 0, warn: 0 }, checks: {} }, ['S1'], 1, 0);
+    chk('⑥ 재사용해서 재지 않은 S2 는 msBy 에 없음, ran 밖 검사 빠짐, msBy 없으면 칸 없음', JSON.stringify(e1.msBy) === '{"S1":10,"S4":5}' && JSON.stringify(e2.msBy) === '{"S1":10}' && !('msBy' in e3), JSON.stringify({ e1: e1.msBy, e2: e2.msBy, e3: e3.msBy })); }
+  // 개선안 20261217181131_INC: 회차 줄 gapBy = 검사 밖 구간 소요. 실제 gate 회차 줄에 칸이 있고, res.gapBy 없으면 칸 없음
+  { const e4 = sc._selfcheckEv({ why: 'g', summary: { fail: 0, warn: 0 }, checks: {}, gapBy: { freeze: 1200, holds: 30 } }, ['S1', 'S2'], 2, 0); const e5 = sc._selfcheckEv({ why: 'g', summary: { fail: 0, warn: 0 }, checks: {} }, ['S1'], 1, 0);
+    chk('⑥-2 selfcheckEv gapBy 그대로 옮김, 없으면 칸 없음', JSON.stringify(e4.gapBy) === '{"freeze":1200,"holds":30}' && !('gapBy' in e5), JSON.stringify({ e4: e4.gapBy, e5: e5.gapBy }));
+    chk('⑥-2 gate 뒤 events.jsonl 줄에 gapBy 칸(값은 0 이상 ms)', !!last && !!last.gapBy && typeof last.gapBy === 'object' && Object.values(last.gapBy).every(v => Number.isFinite(v) && v >= 0) && (!last.ran.includes('S2') || 'freeze' in last.gapBy), JSON.stringify(last && last.gapBy));
+    { const sumV = m => Object.values(m || {}).reduce((a, v) => a + (Number(v) || 0), 0); const rest = last ? Number(last.sec) * 1000 - sumV(last.msBy) - sumV(last.gapBy) : NaN; chk('⑥-2 gate 회차 sec - (msBy 합 + gapBy 합) 5초 이하', Number.isFinite(rest) && rest <= 5000, JSON.stringify({ sec: last && last.sec, msBy: last && last.msBy, gapBy: last && last.gapBy, restMs: rest })); } }
   // ⑦ 개선안 20261209231241_INC: propId 기본값 = 반영 시작 뒤 6시간 안의 반영 중 안만(12-04 시작한 안이 12-09 게이트 기록에 붙던 것)
   const now7 = Date.parse('2026-12-09T17:18:26+09:00');
   const ids7 = sc._gateApplyingIds([{ id: 'OLD', status: 'applying', applyStartMs: Date.parse('2026-12-04T11:23:07+09:00') }, { id: 'NEW', status: 'applying', applyStartMs: now7 - 600000 }, { id: 'NOMS', status: 'applying' }, { id: 'DONE', status: 'applied', applyStartMs: now7 }], now7);
   chk('⑦ 반영 중 안 id 기본값 = 6시간 안에 시작한 NEW 만(OLD, 시작 시각 없음, 끝난 안 빠짐)', ids7.join() === 'NEW', JSON.stringify(ids7));
   // ⑧ 개선안 20261210164625_INC: 시험 도중 지문이 바뀌면 그 회차를 멈추고, 지문이 조용해진 뒤 다시 잼. 첫 시험만 30초 걸리는 가짜 시험(표시 파일이 있으면 바로 끝남)
-  const hj = x => mk(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: Object.assign({ agentEnabled: false, selfTestTimeoutSec: 60 }, x) })); // VM 밖 지문에 들어가는 파일이라 회차 시작 전에만 씀
+  const hj = x => mk(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: Object.assign({ agentEnabled: false, selfTestTimeoutSec: 60, gateFreeze: false }, x) })); // gateFreeze false = 사본을 못 만든 회차의 종전 방식(사본 방식은 t_vm_freeze.js). VM 밖 지문에 들어가는 파일이라 회차 시작 전에만 씀
   for (const d of ['tools/Docs', 'tools/CloudPkg', 'tools/Analysis', '.claude/hooks', '_artifacts/_deploy_packages']) fs.mkdirSync(path.join(root, d), { recursive: true });
   const mark = path.join(root, 'slow_done'); const pidF = path.join(root, 'slow_pid');
   const slow = () => { try { fs.rmSync(mark); } catch { } };
@@ -126,6 +136,22 @@ const hist = () => fs.readFileSync(path.join(vibeDir, 'orch', 'selfcheck', 'hist
     mk(opF, '# 끝나지 않은 개선안 2건' + NL); const y10 = sc._knownInput(L10);
     chk('⑩ 목록 파일 있음 = known 미완료 0건, 반려 안 있음, knownOpenFile 경로와 건수 2', st(y10).filter(s => OPEN10.test(s)).length === 0 && st(y10).includes('rejected') && y10.knownOpenFile && y10.knownOpenFile.file === '.vibe/orch/open_proposals.md' && y10.knownOpenFile.count === 2, JSON.stringify(y10));
     chk('⑩ 진단 지시문 = knownOpenFile Grep 대조, node/python 못 씀 안내', /knownOpenFile\.file 에서 Grep/.test(src) && /node, python 을 쓸 수 없다/.test(src)); }
+  { // 개선안 20261211184040_INC: 사용자가 지운 S13 사건 key 는 새 표본(lastMs 증가)이 있을 때만 다시 올림
+    const K = 'S13|U51|1796967080205'; const nK = () => watch.list(400).filter(x => x.rule === 'R12' && (x.evidence || {}).key === K).length;
+    const res = lm => ({ checks: { S13: { items: [{ level: 'fail', what: 'U51 VMO CPU 값 차이 10분 연속', detail: `표본 ${lm}`, key: K, lastMs: lm }] } } });
+    const n0 = nK(); sc._syncIncidents(res(200), ['S13']); const i1 = watch.list(400).find(x => (x.evidence || {}).key === K);
+    chk('⑪ 처음 = 사건 1건, evidence.lastMs 200', nK() === n0 + 1 && i1 && i1.evidence.lastMs === 200, JSON.stringify(i1 && i1.evidence));
+    watch.update(i1.id, { status: 'closed' }, { by: '사용자', what: '제거(시험)' });
+    sc._syncIncidents(res(200), ['S13']); chk('⑪ 사용자가 지운 뒤 같은 구간, 새 표본 없음 = 새 사건 0건', nK() === n0 + 1, String(nK() - n0));
+    sc._syncIncidents(res(300), ['S13']); chk('⑪ 같은 구간에 새 표본(lastMs 300) = 새 사건 1건', nK() === n0 + 2, String(nK() - n0));
+    const i2 = watch.list(400).find(x => (x.evidence || {}).key === K && x.status === 'open'); watch.update(i2.id, { status: 'closed' }, { by: 'VMO', what: '점검 결과 사라짐(시험)' });
+    sc._syncIncidents(res(300), ['S13']); chk('⑪ VMO 가 닫은 사건도 같은 표본(lastMs 300, detail 같음)이면 새 사건 0건(개선안 20261218063628_SELF)', nK() === n0 + 2, String(nK() - n0));
+    sc._syncIncidents(res(400), ['S13']); chk('⑪ VMO 가 닫은 뒤 새 표본(lastMs 400) = 새 사건 1건', nK() === n0 + 3, String(nK() - n0));
+  }
+  // 개선안 20261214065558_SELF: fail 이 0보다 큰 selfcheck 줄마다 failIds 건수 = fail(같은 기준, 20개까지)
+  { const fl = fs.readFileSync(evF, 'utf8').trim().split(NL).map(l => { try { return JSON.parse(l); } catch { return {}; } }).filter(x => x.type === 'selfcheck' && x.fail > 0);
+    const bad = fl.filter(x => !Array.isArray(x.failIds) || x.failIds.length !== Math.min(20, x.fail));
+    chk(`failIds 건수 = fail(fail 있는 줄 ${fl.length}줄 중 ${fl.length - bad.length}줄 일치)`, fl.length > 0 && bad.length === 0, JSON.stringify(bad.slice(0, 3).map(x => ({ why: x.why, fail: x.fail, failIds: x.failIds })))); }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

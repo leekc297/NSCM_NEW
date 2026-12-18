@@ -1,0 +1,161 @@
+{
+  "id": "20261217011027_VISION",
+  "at": "2026-12-17T01:10:27+09:00",
+  "ms": 1797437427508,
+  "source": "vision",
+  "status": "applied",
+  "sig": "컨설팅 화면 완료 게이트 ui_gate_runner.py 가 빈 화면 폴더 값이나 nscm fe 페이지 밖 경로를 받으면 저장소 루트를 검사하지 않고 오류로 끝남",
+  "title": "컨설팅: 화면 완료 게이트(ui_gate_runner.py)가 빈 화면 폴더 값이나 nscm-fe 페이지 밖 경로를 받으면 저장소 루트를 검사하지 않고 오류로 끝남",
+  "evidence": "levelWhy: 결함 1건, 차주 UI/DB MODE 새 화면 체인 3개(quick.json:1739, 2011, 2258 부근 S8.uiGate)가 모두 이 단계를 씀. steps.json:2591~2592 입력 dir 기본값 ''. workbench.js:2340 은 dir = api.pageDirOf(id) 이고 workbench.js:716 은 Doc/gen/<ID>/register.json 이 없으면 경로를 만들지 못함. _artifacts/_diagnostics/ui_gate_runner.py:642~645 는 pathlib.Path('') → ROOT/'.' 가 is_dir() 참이라 저장소 루트로 1~10 절 검사를 이어감. 체인이 빈 인자를 실제로 넘기는지는 실측하지 않아 미확인",
+  "targets": [
+    "_artifacts/_diagnostics/ui_gate_runner.py",
+    "tools/Harness/verify/test_ui_gate_page_arg.py"
+  ],
+  "before_after": "전: --page '' 또는 '.' 이면 저장소 루트를 화면 폴더로 보고 검사함. 후: main() 에서 args.page 가 공백이면 '[error] 화면 폴더 값 없음: Doc/gen/<ID>/register.json 확인' 으로 종료 코드 1. 바꾼 page_dir 가 ROOT 와 같거나 ROOT/'nscm-fe' 아래 'pages' 경로가 아니면 '[error] nscm-fe 페이지 폴더가 아님: <경로>' 로 종료 코드 1. 정상 경로의 검사 순서와 판정은 바꾸지 않음",
+  "verify": "반영 때: python -m py_compile _artifacts/_diagnostics/ui_gate_runner.py, python tools/Harness/verify/test_ui_gate_page_arg.py(표본: --page '' → 종료 1, 글 '화면 폴더 값 없음'. --page '.' → 종료 1, 글 'nscm-fe 페이지 폴더가 아님'. --page nscm-fe/features/admin/src/pages/mail-setup → 폴더 확인 통과, 첫 줄 '[1/10]' 출력까지만 확인하고 subprocess 시간 제한 30초로 끊음), python tools/Harness/verify/engine_selfcheck.py. 반영 뒤 확인: 지금 값 = 빈 값이면 루트 검사(코드 기준, 실행 미측정). 기대 = UI/DB MODE 첫 새 화면 체인에서 register.json 이 없으면 S8.uiGate 가 위 오류 글로 멈춤",
+  "rollback": "_artifacts/_diagnostics/ui_gate_runner.py 의 .bak 사본 복원, tools/Harness/verify/test_ui_gate_page_arg.py 삭제",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T08:40:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:42:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:38:47), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0841"
+    },
+    {
+      "at": "2026-12-18T08:42:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T08:47:43+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/test_ui_gate_page_arg.py, tools/harness/verify/test_ui_gate_page_arg.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-18T09:07:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18T09:07:47+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v5 기대 = UI/DB MODE 첫 새 화면 체인에서 register.json 이 없으면 S8.uiGate 가 위 오류 글로 멈춤 (UI/DB MODE 새 화면 체인(S8.uiGate) 실행이 필요함. 체인 실행 전에는 확인할 수 없음)"
+    },
+    {
+      "at": "2026-12-18T09:07:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건, 실행 못 함 1건. 2026-12-18 08:44:22 py_compile COMPILE_OK. test_ui_gate_page_arg.py PASS 4/4(빈 값 → 종료 1 '화면 폴더 값 없음', '.' → 종료 1 'nscm-fe 페이지 폴더가 아님', 'nscm-fe' → 종료 1, mail-setup 첫 줄 '[1/10]'). 반영 전 측정: '' 와 '.' 둘 다 15초 안에 끝나지 않고 루트 검사 진행 → 반영 뒤 즉시 종료 1. engine_selfcheck.py 는 묶음 지시로 실행하지 않음 · 변경 16개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orchestra.js.style.csv, _artifacts/_gate_reports/COMBO_CALLSITE_PARITY_X_20261218_0843.md, _artifacts/_gate_reports/X_20261218_0843.md",
+      "log": ".vibe\\logs\\2026-12-18T08-42-57_20261217011027VISION_claude_orch.log",
+      "sec": 120,
+      "costUsd": 0.6364759999999999,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "_artifacts/_diagnostics/ui_gate_runner.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/ui_design.py",
+        "tools/TobeFacts/verify/crosscheck.py",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/next-prompt.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_job_runner.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/test/t_sugg_reply.js",
+        "_artifacts/_gate_reports/COMBO_CALLSITE_PARITY_X_20261218_0843.md",
+        "_artifacts/_gate_reports/X_20261218_0843.md",
+        "tools/Docs/popup_book.py",
+        "tools/Harness/verify/test_ui_gate_page_arg.py"
+      ]
+    }
+  ],
+  "newFiles": [
+    "tools/Harness/verify/test_ui_gate_page_arg.py"
+  ],
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797550824604,
+  "autoFp": "ded1f47446",
+  "testsChecked": true,
+  "applyStartMs": 1797550977300,
+  "aiEndMs": 1797551097293,
+  "postChecks": [
+    {
+      "n": 5,
+      "text": "기대 = UI/DB MODE 첫 새 화면 체인에서 register.json 이 없으면 S8.uiGate 가 위 오류 글로 멈춤",
+      "why": "UI/DB MODE 새 화면 체인(S8.uiGate) 실행이 필요함. 체인 실행 전에는 확인할 수 없음",
+      "status": "open",
+      "at": "2026-12-18T08:47:43+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-18T08:47:43+09:00",
+    "verified": true,
+    "text": "실행 통과 4건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261218_self0841",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797552467445,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -m py_compile _artifacts/_diagnostics/ui_gate_runner.py → COMPILE_OK. test_ui_gate_page_arg.py → 'ok 빈 값 → 종료 1, 화면 폴더 값 없음'. 반영 전 = 15초 제한 안에 끝나지 않고 루트 검사 진행"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "--page '.' → 'ok '.' → 종료 1, nscm-fe 페이지 폴더가 아님'. 반영 전 = 15초 제한 안에 끝나지 않고 루트 검사 진행. 'nscm-fe' 표본도 종료 1"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "mail-setup → 'ok 정상 경로 첫 줄: [1/10] check-ui-gates.ps1 (G-A~G-G) — C:\\Projects\\NSCM\\nscm-fe\\features\\admin\\sr...', 첫 줄 뒤 taskkill /T 로 끊음. 시험 출력 'PASS 4/4'. engine_selfcheck.py 는 묶음 지시(전체 시험 금지)로 실행하지 않았고 VMO 게이트가 실행함"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "코드 기준 확인: main() 이 빈 값, 루트, nscm-fe/**/pages 밖 경로를 검사 시작 전에 막음(ui_gate_runner.py:642 부근). 시험 표본 3건으로 확인"
+      },
+      {
+        "n": 5,
+        "result": "blocked",
+        "note": "UI/DB MODE 새 화면 체인(S8.uiGate) 실행이 필요함. 체인 실행 전에는 확인할 수 없음"
+      }
+    ],
+    "changed_files": [
+      "_artifacts/_diagnostics/ui_gate_runner.py",
+      "tools/Harness/verify/test_ui_gate_page_arg.py"
+    ],
+    "verify_result": "2026-12-18 08:44:22 py_compile COMPILE_OK. test_ui_gate_page_arg.py PASS 4/4(빈 값 → 종료 1 '화면 폴더 값 없음', '.' → 종료 1 'nscm-fe 페이지 폴더가 아님', 'nscm-fe' → 종료 1, mail-setup 첫 줄 '[1/10]'). 반영 전 측정: '' 와 '.' 둘 다 15초 안에 끝나지 않고 루트 검사 진행 → 반영 뒤 즉시 종료 1. engine_selfcheck.py 는 묶음 지시로 실행하지 않음",
+    "obsolete": null,
+    "note": "반영 전 측정 때 15초 제한으로 끊은 루트 검사 2건의 하위 PowerShell 이 남았는지는 확인하지 않음. 새 시험은 taskkill /T 로 하위 프로세스까지 끊음",
+    "followups": []
+  },
+  "snap": "prop_20261217011027_VISION"
+}

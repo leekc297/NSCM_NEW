@@ -3,7 +3,7 @@
   "at": "2026-12-14T05:33:37+09:00",
   "ms": 1797194017184,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/orch state.js|ai실행항목은주인vscode확장프로세스가없어질때만지움claude하위pid rn",
   "title": "Claude 하위 프로세스가 없어지면 10초 유예 뒤 실행 중 목록에서 지우고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침",
   "evidence": "level L2. levelWhy: 실행 중 표시 결함 1건과 원인이 확인된 시험 실패 1건. 규칙 R523(사용자 지시 2026-12-08 07:44): 프로세스가 없는 실행은 중지 상태로 바꿈. tools/VibeManager/orch-state.js:124 는 주인 프로세스가 없어질 때만 claudes 항목을 지움. 바로 위 procs 처리에는 하위 PID 소멸 10초 유예가 있음. claude.start 는 childPid 를 싣고(orch-agent.js:397) orch-state.js:51 이 pid 로 보관함. 앞 반영은 verified true 였고 게이트의 t_orch_agent.js 때문에 되돌려짐. 앞 반영의 편집 원문은 .vibe/logs/2026-12-14T05-20-20_claude_orch.log 의 103줄(t_orch_proc_grace.js), 109줄(orch-state.js) Edit 입력에 있음. 시험 실패 원인은 orch-improve.js:186~196 linkIncidents 이고, 20261212210900_SELF 이력에 조건 1줄을 메모리에서 바꾸면 t_orch_agent.js FAIL 3 → 0, t_orch_improve.js PASS 114 FAIL 0(2026-12-12 21:45)으로 적혀 있음. 같은 고침이 든 20261212192641_INC, 20261212210900_SELF 는 대기 중이라 먼저 반영돼 있으면 그 부분은 그대로 둠. 게이트 비교에서 실행마다 바뀌는 값을 빼는 일은 20261212210900_SELF, 20261212215625_SELF 에 있어 넣지 않음 (반영 실패한 20261212061646_SELF 를 고친 안 · 원인 안과 무관한 기존 시험 실패를 게이트가 새 실패로 셈. (1) t_orch_agent.js 는 반영 전부터 실패함(이력 2026-12-14 05:20:13 '대상 시험 t_orch_agent.js 이 반영 전부터 실패'). 전체 시험은 반영 전후 둘 다 304/306, FAIL 5 이고 PASS 만 8887 → 8893 으로 6건 늘어 t_orch_proc_grace.js 에 더한 확인 6건과 같음. 반영 전 실패 문장 원문은 입력에 없어 건수로 대조함. (2) 새 실패로 센 이유: 실패 문장에 시험이 실행마다 만드는 개선안 번호(20261214052603_INC)가 들어 있고 tools/VibeManager/orch-improve.js:613 gateKey 는 PASS·FAIL 건수, 줄 번호, 초 값만 뺌. 05:27:27 다시 실행에서도 같은 시험이 실패해 새 실패로 남음. (3) 시험 실패 원인: orch-improve.js:186~196 linkIncidents 가 조치 중(acting) 사건에도 pr.incident 일치만으로 handler 를 붙임. t_orch_agent.js:79, :99, :113 은 handler 가 없어야 통과함. 이 조)",
@@ -87,6 +87,43 @@
           "tools/vibemanager/test/t_orch_improve.js"
         ]
       }
+    },
+    {
+      "at": "2026-12-16T23:34:07+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T23:34:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10275, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:33:49), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self2334"
+    },
+    {
+      "at": "2026-12-16T23:34:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T23:39:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10281, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-state.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T23:39:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-16 23:35~23:36. node --check tools/VibeManager/orch-state.js 통과. t_orch_proc_grace.js 8 PASS → 14 PASS, ALL PASS. t_orch_agent.js PASS 75 ALL PASS → PASS 75 ALL PASS. t_orch_improve.js PASS 134 ALL PASS → PASS 134 ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-state.js --qui · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-16T23-34-33_20261214053337SELF_claude_orch.log",
+      "sec": 128,
+      "costUsd": 0.886956,
+      "files": [
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/test/t_orch_proc_grace.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
     }
   ],
   "self": true,
@@ -158,5 +195,67 @@
   "waitNote": "",
   "trimmed": [
     "20261212192641_INC"
-  ]
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797431645338,
+  "autoFp": "409e17b3ae",
+  "applyStartMs": 1797431673248,
+  "aiEndMs": 1797431800959,
+  "verifyJudge": {
+    "at": "2026-12-16T23:36:47+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10281, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261216_self2334",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-state.js"
+  ],
+  "appliedMs": 1797431972986,
+  "synced": [
+    "orch-state.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_proc_grace.js tools/VibeManager : 반영 전 기존 8건 PASS, Claude 확인 없음 → 반영 뒤 14건 PASS(Claude 6건 추가: 첫 sweep 유지, 유예 안 claude.end, 5초, 10초 gone 1건 what claude, 생존 또는 PID 기록 없음 목록 2건, 주인 소멸 첫 sweep gone 1건), ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_agent.js tools/VibeManager : 반영 전 PASS 75, ALL PASS(linkIncidents 이미 반영, 기대값 문구의 '다른 안이 먼저 고쳤으면 반영 전부터 PASS'에 해당) → 반영 뒤 PASS 75, ALL PASS. '(마) 조치가 도는 중 되살리기 = 조치 중 그대로, 되살림 기록 0건, 담당 없음' PASS"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_improve.js tools/VibeManager : 반영 전 PASS 134, ALL PASS → 반영 뒤 PASS 134, ALL PASS. 'selfKey S8|X 개선안 = R12|S8|X 사건(open, acting)의 handler.ref 가 그 안 id' PASS, 'incident 로 가리킨 사건: acting = handler 없음, open = handler.ref 가 그 안 id' PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-state.js",
+      "tools/VibeManager/test/t_orch_proc_grace.js"
+    ],
+    "verify_result": "2026-12-16 23:35~23:36. node --check tools/VibeManager/orch-state.js 통과. t_orch_proc_grace.js 8 PASS → 14 PASS, ALL PASS. t_orch_agent.js PASS 75 ALL PASS → PASS 75 ALL PASS. t_orch_improve.js PASS 134 ALL PASS → PASS 134 ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-state.js --quiet: '문장 4 | 위반 0' (반영 전 0 → 반영 뒤 0)",
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [],
+    "note": "(1) orch-state.js sweep 의 claudes 처리(129줄)를 procs 처리(123~127줄)와 같은 10초 유예 방식으로 바꿈. (2) t_orch_proc_grace.js 에 앞 반영 로그 .vibe/logs/2026-12-14T05-20-20_claude_orch.log 103줄 확인 6건을 다시 넣음. (3)(4) linkIncidents 는 before_after 에 적힌 대로 이미 반영돼 고치지 않음. 이 둘은 편집 전 t_orch_agent.js, t_orch_improve.js ALL PASS 로 확인함. run_all.js 와 정의 정합 검사는 VMO 게이트가 돌리므로 실행하지 않음."
+  },
+  "snap": "prop_20261214053337_SELF",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

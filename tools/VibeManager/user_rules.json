@@ -1015,8 +1015,11 @@
    "category": "text",
    "scope": "run-rule.js 공통 지시문, quick.json prompt, tools/Docs, tools/Harness 생성기 고정 문구, llm_*.py 지시문",
    "check": "AI 호출 지시문에 50_DOC_STYLE.md 참조가 있는지 찾고 tools/Docs/doc_style.py 로 생성 산출물과 생성기 고정 문구를 검사함",
-   "fixedIn": "",
-   "status": "active"
+   "fixedIn": "Claude Code 2026-12-16T01:34 tools/Docs/_once/ssp0020_style_fix_20261216.py, tools/Docs/doc_style.py, tools/Harness/verify/plain_detail.py",
+   "status": "active",
+   "also": [
+    "2026-12-16T01:34:10+09:00 SSP0020 TestCases 생성기 고정 문장의 문장 규칙 위반 86건을 고쳐 주세요."
+   ]
   },
   {
    "id": "R77",
@@ -1206,10 +1209,9 @@
    "category": "omission",
    "scope": "VM, VMW, VMO 웹뷰와 생성기",
    "check": "고친 문자열이나 class 를 VM 소스 전체에서 grep 해 바뀌지 않은 곳을 찾음",
-   "fixedIn": "Claude Code 2026-11-24T14:24 tools/Docs/user_manual.py, tools/Docs/ops_manual.py / Claude Code 2026-12-03T19:32 tools/VibeManager/workbench.js / Claude Code 2026-12-07T10:20 orch-dict.js / Claude Code 2026-12-07T16:11 tools/VibeManager/orchestra.js, quick.json, orchestra.js, tools/VibeManager/CHANGELOG.md, tools/VibeManager/workbench.js, tools/VibeManager/orch-watch.js, tools/VibeManager/orch-agent.js, tools/VibeManager/quick.json / Claude Code 2026-12-08T11:04 tools/VibeManager/orchestra.js, tools/VibeManager/CHANGELOG.md",
+   "fixedIn": "/Docs/ops_manual.py / Claude Code 2026-12-03T19:32 tools/VibeManager/workbench.js / Claude Code 2026-12-07T10:20 orch-dict.js / Claude Code 2026-12-07T16:11 tools/VibeManager/orchestra.js, quick.json, orchestra.js, tools/VibeManager/CHANGELOG.md, tools/VibeManager/workbench.js, tools/VibeManager/orch-watch.js, tools/VibeManager/orch-agent.js, tools/VibeManager/quick.json / Claude Code 2026-12-08T11:04 tools/VibeManager/orchestra.js, tools/VibeManager/CHANGELOG.md / Claude Code 2026-12-16T10:00 tools/Docs/ops_struct.py, tools/Docs/ops_manual.py, tools/Docs/user_manual.py, tools/Docs/ops_tobe.py",
    "status": "active",
    "also": [
-    "2026-11-18T13:46:16+09:00 flow 에도 이순서 적용되도록 해주세요.",
     "2026-11-20T01:01:37+09:00 VMO 에 기능 TABPAGE 는 삭제해주세요.",
     "2026-11-20T10:45:03+09:00 VMO Incidents 창 아래의 사건 이라고 표기된 명칭을 Incidents 로 변경해주세요.",
     "2026-11-20T11:03:23+09:00 VMO Tabpage Incidents 를 Events 로 변경하고 Tabpage내 명칭을 Incidents 에서 Events(Incidents) 로 변경해주세요. History 는 A일지타임라인으로 적용해주세요.",
@@ -1218,7 +1220,8 @@
     "2026-12-07T10:20:05+09:00 JARVIS 용어를 모두 ORBIT 으로 변경할게요.",
     "2026-12-07T16:11:47+09:00 SOURCE BACKUP 은 VM Source Backup 으로 명칭 변경해주세요.",
     "2026-12-08T11:04:45+09:00 vmo overview 에 role별 Status 에 인원수는 안보이도록 해주세요. \"멈춤: AI 주간 한도 96%(멈춤 기준 90%), 재설정 2026-12-08 23:00\" 도 안보이도록 해주세요.",
-    "2026-12-08T11:42:47+09:00 앞에서 말한 남은 두 건을 workbench.js 4349줄 수정과 같은 방식으로 고쳐 주세요."
+    "2026-12-08T11:42:47+09:00 앞에서 말한 남은 두 건을 workbench.js 4349줄 수정과 같은 방식으로 고쳐 주세요.",
+    "2026-12-16T10:00:03+09:00 SSP 사용자메뉴얼에서도 DMF0045 제거해주세요."
    ]
   },
   {
@@ -2557,7 +2560,8 @@
    "also": [
     "2026-11-24T21:04:47+09:00 클라우드 이관 목록 다시 제공해주세요.",
     "2026-11-24T21:26:04+09:00 클라우드 이관 목록을 다시 제공해주세요.",
-    "2026-11-24T21:50:56+09:00 클라우드 이관 목록을 다시 제시해주세요"
+    "2026-11-24T21:50:56+09:00 클라우드 이관 목록을 다시 제시해주세요",
+    "2026-12-16T17:45:25+09:00 README.MD 파일 위치 확인해주세요. 그리고 적용할 파일을 링크로 제공해주세요."
    ]
   },
   {
@@ -3753,8 +3757,11 @@
    "category": "output",
    "scope": "tools/Docs/ui_design.py, ui_design_analysis.md, ui_design_design.md, test_ui_design.py. 같은 종류: 사용자 매뉴얼, 운영자 매뉴얼, 소개 자료 생성기",
    "check": "tools/Docs 생성기에서 캡처와 분석 자료를 읽는 경로가 같은 폴더인지, 생성기마다 따로 캡처하는 코드가 있는지 검색",
-   "fixedIn": "Claude Code 2026-11-30T10:03 tools/Docs/ui_design.py, tools/Docs/ui_design_analysis.md, tools/Docs/ui_design_design.md, tools/Docs/test_ui_design.py",
-   "status": "active"
+   "fixedIn": "Claude Code 2026-11-30T10:03 tools/Docs/ui_design.py, tools/Docs/ui_design_analysis.md, tools/Docs/ui_design_design.md, tools/Docs/test_ui_design.py / Claude Code 2026-12-16T10:12 tools/Docs/make_docs.py",
+   "status": "active",
+   "also": [
+    "2026-12-16T10:12:55+09:00 SCP, SSP 화면설계서에 사용자메뉴얼에서 사용한 캡쳐본으로 LAYOUT 에 추가해주세요. 캡쳐본 없으면 캡쳐 진행해서 추가해주세요."
+   ]
   },
   {
    "id": "R293",
@@ -3850,8 +3857,11 @@
    "category": "output",
    "scope": "tools/Docs/ui_design.py, test_ui_design.py, tools/VibeManager/quick.json 입력 항목, jobs.js jobInputs. 같은 종류: VMW 문서 생성 업무 전부",
    "check": "quick.json 문서 업무 중 작성일, 작성자 입력 항목이 없는 것과 생성기에 작성자, 일자가 고정된 것을 검색",
-   "fixedIn": "Claude Code 2026-11-30T11:13 tools/Docs/ui_design.py, tools/Docs/test_ui_design.py",
-   "status": "active"
+   "fixedIn": "Claude Code 2026-11-30T11:13 tools/Docs/ui_design.py, tools/Docs/test_ui_design.py / Claude Code 2026-12-16T10:16 tools/Docs/make_docs.py",
+   "status": "active",
+   "also": [
+    "2026-12-16T10:16:00+09:00 화면 설계서 작성자에 조재훈 입력해주세요."
+   ]
   },
   {
    "id": "R301",
@@ -4481,7 +4491,8 @@
     "2026-12-04T06:50:51+09:00 vmo 에서 다음 Batch job 이 진행되도록 진행시켜 주세요.",
     "2026-12-04T07:15:03+09:00 VMO BATCH JOB 의 진행현황을 확인해주세요. 제대로 진행하고 있는지? 아니면 멈춰 있는지? 혹시 멈춰 있으면 원인을 확인해서 보완하고, 앞으로는 동일 사유로 멈추지 않도록 해주세요.",
     "2026-12-10T00:59:51+09:00 batch job 다음 진행이 안되는데 사유 확인해주세요",
-    "2026-12-10T13:58:03+09:00 Batch job 이 지금 비어 있는데, 계속 실행이 안되고 있는 이유가 무엇인가요?"
+    "2026-12-10T13:58:03+09:00 Batch job 이 지금 비어 있는데, 계속 실행이 안되고 있는 이유가 무엇인가요?",
+    "2026-12-15T23:23:29+09:00 BATCH JOB B20261212_192227 1번 항목이 시작하지 않는 원인을 orch-batch.js의 run 단계 시작 조건과 agent_queue.json 실행 중 표시 기준으로 확인해 주세요."
    ]
   },
   {
@@ -5351,7 +5362,8 @@
    "fixedIn": "Claude Code 2026-12-03T23:42 tools/VibeManager/workbench.js, workbench.js, tools/VibeManager/rules/10_RULES_KEEP.md",
    "status": "active",
    "also": [
-    "2026-12-03T23:55:24+09:00 VMA 가 다른 세션의 작업 때문에 계속 후속작업을 하면 안된다고 이전에 전달했습니다. VMA 후속작업 종료시켜 주세요"
+    "2026-12-03T23:55:24+09:00 VMA 가 다른 세션의 작업 때문에 계속 후속작업을 하면 안된다고 이전에 전달했습니다. VMA 후속작업 종료시켜 주세요",
+    "2026-12-15T23:40:05+09:00 보고완료 진행상태가 유지되고 있습니다 확인해주세요"
    ]
   },
   {
@@ -6042,7 +6054,10 @@
    "scope": "tools/VibeManager/workbench.js 프롬프트 접수(prompt-relate.judge 앞), run-rule.js 실행 규칙 문구, 프롬프트를 받는 모든 입력창(VMA, VMU)",
    "check": "workbench.js 프롬프트 접수 경로에 '우선' 머리말 분기가 있는지, run-rule.js 문구에 [산출물 완성] 즉시 출력 항목이 있는지 확인함",
    "fixedIn": "Claude Code 2026-12-04T18:12 tools/VibeManager/workbench.js, workbench.js, run-rule.js",
-   "status": "active"
+   "status": "active",
+   "also": [
+    "2026-12-15T16:16:58+09:00 완료는 했는데, 클라우드에 적용해야할 파일이 보이지 않습니다."
+   ]
   },
   {
    "id": "R481",
@@ -6863,7 +6878,7 @@
    "id": "R547",
    "at": "2026-12-08 13:38",
    "quote": "VM menu 에 VM 모듈을 Module 영문으로 하위 메뉴는 VMO - VibeMateOrchestra 와 같이 풀네임을 붙여주세요.",
-   "rule": "VM 창 메뉴 항목은 약어 뒤에 BRAND.md 풀네임을 붙여 'VMO - Vimaestro Orchestra' 형식으로 쓰고 메뉴를 보이는 모든 곳에 같게 씀",
+   "rule": "VM 창 메뉴 항목은 약어 뒤에 BRAND.md 풀네임을 붙여 'VMO - VibeManager Orchestra' 형식으로 쓰고 메뉴를 보이는 모든 곳에 같게 씀",
    "category": "text",
    "scope": "workbench.js 메뉴, menu-view.js, orch-orbit.js, 사이드바, VM 아이콘 메뉴",
    "check": "메뉴 정의에서 VMO, VMW, VMU, VMA 항목 라벨을 Grep 해 풀네임 없는 곳을 찾음",
@@ -7138,7 +7153,13 @@
    "scope": "tools/VibeManager/run-rule.js, rules/10_RULES_KEEP.md, next-prompt.js, 남은 항목을 만드는 workbench.js 보고 처리",
    "check": "추천 프롬프트와 남은 항목을 만드는 지시문, 걸러내기 함수가 '다시 로드' 확인 항목을 빼는지 보고, 최근 보고의 남은 항목 목록에서 '다시 로드' 문구를 찾음",
    "fixedIn": "",
-   "status": "active"
+   "status": "active",
+   "also": [
+    "2026-12-15T23:35:54+09:00 남은 항목 진행해 주세요. 1건: VS Code 창 다시 로드",
+    "2026-12-16T00:56:54+09:00 남은 항목 진행해 주세요. 1) 1건: VS Code 창 다시 로드 2) 지난번 질문(게이트를 막는 안과 흔들리는 시험 안도 BATCH JOB 항목과 번갈아 반영할지)은 아직 회신이 없습니다.",
+    "2026-12-16T01:35:08+09:00 남은 항목 진행해 주세요. 1) 2~5번 항목 반영 결과 확인(01:33:04 기준 2번 승인, 3~5번 대기) 2) 1번 항목 적용을 위한 VS Code 창 다시 로드와, 다시 로드한 뒤 멈춤 기록의 CPU 상위 함수 확인",
+    "2026-12-16T07:17:43+09:00 남은 항목 진행해 주세요. 1) VS Code 창 다시 로드(사용자 작업). 다시 로드하면 1~5번 항목의 코드가 적용됩니다. 2) 다시 로드한 뒤 멈춤 기록의 CPU 상위 함수 확인. 새 멈춤이 기록된 뒤에 할 수 있습니다."
+   ]
   },
   {
    "id": "R572",
@@ -7203,8 +7224,11 @@
    "category": "flow",
    "scope": "workbench.js 전송 칩(PEND), orchestra.js VMO Agent 입력칸, prompt-panel.js",
    "check": "대기 칩을 지우는 메시지 종류 목록에 조작 응답이 아닌 것(hb, 상태 갱신)이 있는지 봄",
-   "fixedIn": "",
-   "status": "active"
+   "fixedIn": "Claude Code 2026-12-15T17:01 tools/VibeManager/workbench.js, tools/VibeManager/CHANGELOG.md",
+   "status": "active",
+   "also": [
+    "2026-12-15T17:01:49+09:00 vma 에서 프롬프트 입력 후 실제 실행 될 때까지 대기 메세지와 대기시간이 보여야 하는데 보이지 않습니다."
+   ]
   },
   {
    "id": "R578",
@@ -7454,12 +7478,13 @@
    "quote": "현재 pc 의 메모리 사용을 보면 openJDK가 4기가를 사용하고 있습니다. 필수가 아니면 메모리 사용해제 할 수 있도록 해주세요.",
    "rule": "VM 이 띄우는 Java 프로세스(BE 서버, Gradle 데몬)는 최대 힙(1GB)을 정해 띄우고, 필수가 아닌 Java 프로세스는 작업이 끝나면 종료함",
    "category": "speed",
-   "scope": "tools/VibeManager 서버 기동 경로(bootRun 인자, gradle.properties org.gradle.jvmargs), proc-registry 원장",
-   "check": "bootRun, gradlew 호출부에 -Xmx 또는 JAVA_TOOL_OPTIONS 가 있는지, 작업 종료 뒤 Gradle 데몬을 종료(--stop)하는지 확인",
-   "fixedIn": "Claude Code 2026-12-15T11:21 tools/VibeManager/CHANGELOG.md",
+   "scope": "tools/VibeManager 서버 기동 경로(bootRun 인자, gradle.properties org.gradle.jvmargs), proc-registry 원장, tools/CommonSync/be_memory.init.gradle(~/.gradle/init.d/nscm_be_memory.gradle 이 apply)",
+   "check": "bootRun, gradlew 호출부에 -Xmx 또는 JAVA_TOOL_OPTIONS 가 있는지, 작업 종료 뒤 Gradle 데몬을 종료(--stop)하는지 확인. init.d 가 apply 하는 be_memory.init.gradle 의 bootRun jvmArgs -Xmx 와 주기 GC 설정(G1PeriodicGCInterval, MaxHeapFreeRatio)도 상한으로 인정",
+   "fixedIn": "Claude Code 2026-12-15T11:21 tools/VibeManager/CHANGELOG.md; Claude Code 2026-12-17T16:09 tools/CommonSync/be_memory.init.gradle, tools/CommonSync/README.md",
    "status": "active",
    "also": [
-    "2026-12-15T11:24:01+09:00 1GB 제한"
+    "2026-12-15T11:24:01+09:00 1GB 제한",
+    "2026-12-17T15:53 로컬BE 가 재기동하지 않아도 필요한 메모리 이외에는 점유하지 않도록 보완해주세요."
    ]
   },
   {
@@ -7471,6 +7496,307 @@
    "scope": "tools/VibeManager/workbench.js 공통 작업 실행부, tools/CommonSync/common_sync.py, 같은 종류 공통 작업(서버 기동, 소스 백업)",
    "check": "workbench.js 에서 common_sync 를 부르는 곳의 종료 코드 처리와 사건 등록 여부를 확인",
    "fixedIn": "Claude Code 2026-12-15T13:27 tools/VibeManager/workbench.js, tools/CommonSync/common_sync.py, tools/VibeManager/CHANGELOG.md",
+   "status": "active"
+  },
+  {
+   "id": "R601",
+   "at": "2026-12-15 15:24",
+   "quote": "클라우드에 인덱스가 있더라도 인덱스를 수행하지 않도록 하면 되지 않나요? 만들어진 인덱스의 경우 다른 케이스에 사용될 소지가 있으므로, 조회 속도 개선 시 만들어진 인덱스를 삭제하지 않고, 인덱스를 타지 않도록만 보완해서 클라우드에서 조회해보면 좋을 것 같습니다.",
+   "rule": "조회 속도 개선은 클라우드에 이미 있는 인덱스를 지우지 않고 힌트(NO_INDEX)나 인덱스 없는 경로로 그 조회만 인덱스를 타지 않게 보완함",
+   "category": "speed",
+   "scope": "속도 개선 클라우드 이관 패키지(_artifacts/_deploy_packages/*_CLOUD_DB_MOD_*/A_DB/*.sql), 속도 개선 VMA 지시문, 점검 쿼리 생성기(tools/DbConn, tools/Docs), 전 화면(SCP, SSP) 속도 작업",
+   "check": "_artifacts/_deploy_packages 아래 속도 패키지 *.sql 에서 'DROP INDEX' 를 Grep 해 0건인지 확인. 있으면 NO_INDEX 힌트 또는 _NX 표 경로로 바꿀 대상",
+   "fixedIn": "Claude Code 2026-12-15T15:24 _artifacts/_deploy_packages/SCP0049_CLOUD_DB_MOD_20261215_1530/A_DB/40_PKG_SCP0049_NOIX_TABLE.sql, _artifacts/_deploy_packages/SCP0049_CLOUD_DB_MOD_20261215_1530/A_DB/00_PRECHECK_CLOUD.sql",
+   "status": "active"
+  },
+  {
+   "id": "R602",
+   "at": "2026-12-15 16:49",
+   "quote": "그리고 작업 하기 전에 실제 어디에서 시간이 많이 소요되는지에 대해서 먼저 알려주세요.",
+   "rule": "속도 개선은 고치기 전에 구간별 실측 소요(화면→서버, DB 프로시저 안 단계별 문장, 결과 읽기, 화면 그리기)로 병목 구간을 먼저 보이고 그 구간부터 보완함",
+   "category": "speed",
+   "scope": "UI, BATCH JOB 속도 개선 VMA 지시문(run-rule.js, quick.json 속도 업무 prompt), 점검 쿼리 생성기(tools/DbConn, tools/Docs), 속도 분석 문서(Doc/PERF_점검)",
+   "check": "Doc/PERF_점검/**/*_분석.md 에 프로시저 안 단계별 소요 표(문장 SQL_ID 또는 단계명, 초)가 수정안보다 앞에 있는지 확인. 없는 분석서가 대상",
+   "fixedIn": "",
+   "status": "active",
+   "also": [
+    "2026-12-16T17:15:34+09:00 클라우드에서 점검후에도 2분 정도 소요 됩니다. 상세 파트별 병목 구간 확인해서 병목의 원인 찾아 보완 할 수 있도록 점검 쿼리 생성해주세요."
+   ]
+  },
+  {
+   "id": "R603",
+   "at": "2026-12-15 17:50",
+   "quote": "81 divison 의 경우 아직도 10초 정도 소요됩니다. 반복해서 적용을 해도 시간이 줄지 않습니다. 근본적인 원인에 대한 고민 요청 드립니다.",
+   "rule": "같은 대상 속도 보완을 2번 적용해도 실측 소요가 줄지 않으면 같은 계열 보완을 멈추고 구간 실측부터 다시 해 근본 원인(실행 계획, 데이터 양, 서버 부하, 호출 횟수)을 확인한 뒤 진행함",
+   "category": "speed",
+   "scope": "UI, BATCH JOB 속도 개선 VMA 지시문(run-rule.js), Doc/PERF_점검 회차별 분석서",
+   "check": "Doc/PERF_점검/UI/<ID>/*차_분석.md 회차별 소요 값을 읽어 2회 연속 소요 감소가 없는데 다음 회차가 같은 문장, 같은 방식 보완인 경우를 찾음",
+   "fixedIn": "Claude Code 2026-12-15T17:50 Doc/verify/SCP0049/FE_GUIDE_20261215_1815.md, Doc/PERF_점검/UI/SCP0049/UI_속도점검_SCP0049_20261215_1810_11차_근본원인.md",
+   "status": "active"
+  },
+  {
+   "id": "R604",
+   "at": "2026-12-15 17:59",
+   "quote": "현현재 클라우드에 적용된 부분에 어디부터 어디까지 인지 점검하는 쿼리 생성하고, 쿼리의 결과 회신 후 누락된 보완 필요분 보완할 수 있도록 해주세요.",
+   "rule": "클라우드 패키지를 여러 회차 나눠 준 속도 보완은 다음 보완 전에 회차별 변경 표시 건수, LAST_DDL, 본문 길이를 한 번에 조회하는 적용 단계 점검 쿼리를 주고, 회신 결과로 빠진 회차만 다시 넣음",
+   "category": "output",
+   "scope": "클라우드 이관 패키지 생성기(_artifacts/_deploy_packages 00_PRECHECK_CLOUD.sql), verify_query.py, 속도 VMA 지시문",
+   "check": "같은 화면의 _CLOUD_DB_MOD_* 패키지가 2개 이상인데 회차별 변경 표시([E2026…]) 기대 건수 점검 블록이 없는 패키지를 찾음",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R605",
+   "at": "2026-12-15 18:24",
+   "quote": "UI 속도 개선에 대한 방법으로 먼저 로컬에서 속도 개선을 진행한 후에, 클라우드 반영 하고, 로컬과 클라우드의 차이에 의해서 발생하는 부분은 추가적으로 클라우드 점검 쿼리 생성 후 반영하도록 해주세요. 이부분은 RULE 로 지정해서 UI, BATCH JOB  속도 개선 시 일관성 있게 반영되도록 해주세요.",
+   "rule": "UI, BATCH JOB 속도 개선은 로컬(사내)에서 목표 소요를 실측으로 맞춘 뒤 클라우드 패키지를 만들고, 로컬과 클라우드 차이로 남은 지연은 클라우드 점검 쿼리를 따로 만들어 회신 결과로 추가 반영함",
+   "category": "speed",
+   "scope": "속도 개선 VMA 지시문(run-rule.js), rules/10_RULES_KEEP.md H24, 클라우드 이관 패키지 생성기, Doc/PERF_점검 분석서. UI 화면 전체와 SCP, SSP 배치",
+   "check": "_artifacts/_deploy_packages/*_CLOUD_DB_MOD_* 생성 시각 앞에 같은 화면 Doc/PERF_점검 분석서의 로컬 실측(목표 달성) 기록이 있는지 대조",
+   "fixedIn": "",
+   "status": "active",
+   "also": [
+    "2026-12-16T17:36:56+09:00 사내에서 조회해서 속도 개선 확인 후 클라우드 점검 시작하도록 해주세요. 사내에서 시간 많이 걸리는 상황이면 클라우드 점검이 크게 의미가 없습니다."
+   ]
+  },
+  {
+   "id": "R606",
+   "at": "2026-12-15 19:28",
+   "quote": "각각을 수행해야 하나요? 한번만 수행하면 되도록 쿼리 생성해주세요.",
+   "rule": "실행 파일이 여러 개인 클라우드 이관 패키지는 전체를 순서대로 1번 실행하는 일괄 실행 파일을 같이 만들고, 단계마다 이미 반영된 변경은 건너뛰며 한 단계가 오류여도 다음 단계로 진행해 단계별 결과를 출력함",
+   "category": "output",
+   "scope": "클라우드 이관 패키지 생성기(_artifacts/_deploy_packages/*/A_DB, 50_*_ALL_IN_ONE.sql), 점검 쿼리 생성기, 속도 VMA 지시문",
+   "check": "_deploy_packages 아래 A_DB 실행 .sql 이 2개 이상인데 ALL_IN_ONE 일괄 실행 파일이 없는 패키지를 찾음",
+   "fixedIn": "Claude Code 2026-12-15T19:28 _artifacts/_deploy_packages/SCP0049_CLOUD_DB_MOD_20261215_1930/00_README.md",
+   "status": "active"
+  },
+  {
+   "id": "R607",
+   "at": "2026-12-15 21:26",
+   "quote": "ui, batch job , 엔진까지 모두 취합해주세요",
+   "rule": "운영 문서 입력 자료 취합은 모듈마다 UI 화면, BATCH JOB, 엔진(SP 패키지) 흐름을 모두 포함함",
+   "category": "omission",
+   "scope": "tools/Analysis/scp_flow.py 와 같은 종류의 모듈별 흐름 추출기(tools/Analysis/*_flow.py), tools/Docs/doc_inputs.py",
+   "check": "tools/Analysis/*_flow.py 와 doc_inputs.py 에서 모듈별 수집 대상 목록에 UI, BATCH, ENGINE(PKG) 세 원천이 모두 있는지 Grep",
+   "fixedIn": "Claude Code 2026-12-15T21:26 tools/Analysis/scp_flow.py",
+   "status": "active"
+  },
+  {
+   "id": "R608",
+   "at": "2026-12-15 21:54",
+   "quote": "SSP 화면설계서 , 운영자메뉴얼, 사용자메뉴얼도 생성예정입니다. 필요한 정보는 취합할 수 있도록 필요한 작업 진행해주세요",
+   "rule": "문서 생성 대상 모듈이 늘면 화면설계서, 운영자 매뉴얼, 사용자 매뉴얼 입력 자료와 캡처를 모듈 공통 생성기로 같이 취합함",
+   "category": "omission",
+   "scope": "tools/Docs/doc_inputs.py, tools/Docs/manual_capture.js, tools/Docs/make_docs.py, tools/Docs/ops_*.py, tools/Docs/user_manual.py",
+   "check": "tools/Docs 생성기에서 모듈 코드(SCP, SSP)를 하드코딩한 분기를 Grep 해 한 모듈에만 있는 입력 수집을 찾음",
+   "fixedIn": "Claude Code 2026-12-15T21:54 tools/Docs/doc_inputs.py, tools/Docs/manual_capture.js",
+   "status": "active"
+  },
+  {
+   "id": "R609",
+   "at": "2026-12-15 23:26",
+   "quote": "추가 조치 진행해 주세요. 1) 1번 항목을 자동 반영할 수 있는지는 확인하지 못했습니다. orch-selfcheck.js의 자동 반영 판정 함수를 따로 불러 보지 않았습니다. 2) 긴급 안이 BATCH JOB 순서를 계속 앞지르는 것을 제한할지는 정책 결정입니다. 예를 들어 BATCH JOB 항목 1건과 긴급 안을 번갈아 반영하는 방식이 있습니다. 3) agent_queue.json에 끝난 반영이 실행 중으로 남는 것은 orch-agent.js 875행, 937행에서 자리를 풀 때 파일을 다시 쓰게 하면 맞출 수 있습니다.",
+   "rule": "공유 실행 원장(agent_queue.json)은 자리를 풀 때 같은 시점에 파일을 다시 써 끝난 실행을 실행 중으로 남기지 않고, 긴급 개선안은 BATCH JOB 항목과 번갈아 반영해 BATCH JOB 순서를 계속 앞지르지 않음",
+   "category": "flow",
+   "scope": "tools/VibeManager/orch-agent.js 자리 해제(875행, 937행 부근), orch-batch.js 순서 판정, 같은 원장을 쓰는 orch-selfcheck.js, job-runner.js",
+   "check": "agent_queue.json 의 running 항목 PID 가 살아 있는지 대조하고, batch.json 긴급 안 반영 건수가 연속 N건 넘게 늘 때 BATCH JOB 항목 반영 0건인지 셈",
+   "fixedIn": "Claude Code 2026-12-15T23:26 tools/VibeManager/orch-batch.js, tools/VibeManager/orch-agent.js",
+   "status": "active"
+  },
+  {
+   "id": "R610",
+   "at": "2026-12-16 00:00",
+   "quote": "추가 조치 진행해 주세요. 1) 사건 조치가 이어지는 동안에도 BATCH JOB 항목이나 게이트를 막는 안이 자리를 받게 할지는 정책 결정입니다. 예를 들어 반영 차례와 사건 조치를 번갈아 자리에 앉히는 방식이 있습니다. 2) 지금 사건 조치 중인 \"BATCH JOB 다음 항목 시작 안 됨\" 사건은 VMO가 같은 원인을 진단하고 있습니다. 그 결과가 겹치는지 확인이 필요합니다.",
+   "rule": "VMO 반영 자리는 사건 조치와 BATCH JOB 항목, 게이트를 막는 안을 번갈아 배정해 한쪽이 자리를 계속 차지하지 않고, 정책 결정 질문은 권장안으로 진행함",
+   "category": "flow",
+   "scope": "tools/VibeManager/orch-agent.js 자리 배정, orch-batch.js, 결정 질문을 내는 보고 규칙(run-rule.js)",
+   "check": "agent_queue.json 기록에서 같은 종류(사건)만 연속 N번 자리를 받은 구간과 그동안 대기한 BATCH JOB 항목 수를 셈",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R611",
+   "at": "2026-12-16 00:16",
+   "quote": "CHANGELOG.md 첫 쓰기가 Errno 22로 실패한 원인을 확인하고 orch-agent.js 수정 내용과 함께 정리해 주세요.",
+   "rule": "VM 이 만드는 파일 이름과 쓰기 경로에는 파일 이름 문자만 씀",
+   "category": "output",
+   "scope": "tools/VibeManager/orch-agent.js CHANGELOG 쓰기, 같은 쓰기 함수를 쓰는 orch-selfcheck.js",
+   "check": "CHANGELOG 쓰기에 넘기는 경로와 내용 인자에 콜론, 제어 문자가 섞이는지 Grep",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R612",
+   "at": "2026-12-16 00:27",
+   "quote": "scp 캡쳐는 tobe을 실행해서 캡쳐 진행해주세요",
+   "rule": "매뉴얼, 설계서 화면 캡처는 TO-BE 화면을 실행해 조회한 뒤 찍음",
+   "category": "output",
+   "scope": "tools/Docs/manual_capture.js, tools/Docs/make_docs.py 캡처 입력",
+   "check": "manual_capture.js 의 캡처 대상 URL, 실행기가 AS-IS 런처나 저장 이미지를 쓰는 분기 Grep",
+   "fixedIn": "Claude Code 2026-12-16T13:05 tools/Docs/manual_capture.js",
+   "status": "active",
+   "also": [
+    "2026-12-16T13:05:04+09:00 SSP, SCP 화면 캡쳐본에 데이터가 보이지 않습니다. 데이터 조회 후 캡쳐할 수 있도록 해주세요. 먼저 SSP, SCP에 대한 캡쳐만 먼저 진행하고, 캡쳐 완료 후, 화면설계서, 사용자메뉴얼 일괄로 변경하도록 할게요."
+   ]
+  },
+  {
+   "id": "R613",
+   "at": "2026-12-16 01:05",
+   "quote": "남은 항목 진행해 주세요. 1) 매뉴얼 본문 작성과 파일 생성이 남았습니다. 대상은 SCP와 SSP의 운영자 매뉴얼, 사용자 매뉴얼입니다. 2) SCP와 SSP 화면설계서 xlsx 생성이 남았습니다. ㅎ호화홤화며면ㅅ서설섥설계곗계서섣서도 ㅈ자작ㅇ어업ㄷ대댓대사상ㅇ이입ㄴ니닏니다",
+   "rule": "프롬프트 입력칸은 한글 조합 중 값을 다시 쓰거나 다시 그리지 않아 조합 중간 글자가 남지 않음",
+   "category": "input",
+   "scope": "VMA, VMU 프롬프트 입력칸(workbench.js, prompt-panel.js), id-input.js 변환 경로",
+   "check": "입력칸 input 이벤트 처리에서 isComposing, compositionend 확인 없이 value 를 다시 쓰는 곳 Grep",
+   "fixedIn": "Claude Code 2026-12-16T01:05 tools/Docs/user_manual.py",
+   "status": "active"
+  },
+  {
+   "id": "R614",
+   "at": "2026-12-16 09:52",
+   "quote": "SSP  운영자메뉴얼 아래 항목 수정 해주세요. \n1. 8 PAGE 수행 시간 10분간격이거나 블럭 초과할 때는 샘플 몇개 보여주고, 매 10분간격 과 같이 보여줄 수 있도록 \n2. 42 페이지 메뉴목록에  DMF0045 는 제거 \n3. SSP 에서 사용하는 LOOKUP  데이터에 대해서도 운영자메뉴얼에 추가해주세요.",
+   "rule": "운영 문서의 JOB 수행 시간은 일정 간격 실행이나 칸을 넘는 시각 목록이면 샘플 몇 개와 '매 N분 간격' 으로 줄여 쓰고, 메뉴 목록은 대상 모듈 화면만 두며, 모듈이 쓰는 LOOKUP 데이터를 함께 실음",
+   "category": "output",
+   "scope": "tools/Docs/ops_tobe.py, tools/Docs/ops_struct.py, tools/Docs/ops_manual.py 의 SCP, SSP 공통 경로",
+   "check": "ops_tobe.py 수행 시각 출력부에서 시각 목록을 그대로 이어 붙이는 곳, ops_struct.py 메뉴 목록 필터에서 화면 범위 규칙(vmw_screen_rules.csv)을 읽지 않는 곳 Grep",
+   "fixedIn": "Claude Code 2026-12-16T09:52 tools/Docs/ops_tobe.py, tools/Docs/ops_struct.py",
+   "status": "active"
+  },
+  {
+   "id": "R615",
+   "at": "2026-12-16 10:27",
+   "quote": "화면설계서 방금 작업에 대한 개정이력  삭제해주세요.",
+   "rule": "화면설계서 개정이력은 최초 작성 1행만 두고 생성기를 다시 돌리거나 고쳐도 행을 더하지 않음",
+   "category": "output",
+   "scope": "tools/Docs/make_docs.py 개정이력 시트, 같은 개정이력을 쓰는 매뉴얼 생성기",
+   "check": "make_docs.py 개정이력 작성부에서 기존 행을 읽어 새 행을 append 하는 곳 Grep",
+   "fixedIn": "",
+   "status": "active",
+   "also": [
+    "2026-12-16T10:29:08+09:00 현재의 화면설계서는 최초작성 만 개정이력을 남길려는 의도입니다."
+   ]
+  },
+  {
+   "id": "R616",
+   "at": "2026-12-16 12:54",
+   "quote": "리로드 시 VMO 가 여러개 발생했다가 사라지는 현상이 보입니다.",
+   "rule": "창 다시 로드 뒤 VM 웹뷰 패널은 종류마다 1개만 복원하고 같은 패널을 여러 개 띄웠다 닫지 않음",
+   "category": "flow",
+   "scope": "tools/VibeManager/vmo-tabs.js, extension.js 웹뷰 복원(serializer), workbench.js VMA, VMU 창 복원, jobs.js",
+   "check": "createWebviewPanel, registerWebviewPanelSerializer 호출 경로에서 같은 viewType 패널이 열려 있는지 먼저 확인하는지 Grep",
+   "fixedIn": "Claude Code 2026-12-16T12:54 tools/VibeManager/vmo-tabs.js",
+   "status": "active"
+  },
+  {
+   "id": "R617",
+   "at": "2026-12-16 13:18",
+   "quote": "SCP0111 화면설계서를 보면 TO-BE 기준 설계서가 아닌것 같습니다.  4.조회조건,버튼 SHEET 의  FIND, EDIT, SAVE 는 TO-BE  용이 아닌거 같아요. 확인해주세요.",
+   "rule": "화면설계서는 TO-BE 화면(TO-BE 소스의 버튼, 조회조건, 그리드)을 기준으로 작성하고 AS-IS 분석은 대조 입력으로만 씀",
+   "category": "omission",
+   "scope": "tools/Docs/make_docs.py, tools/Docs/popup_doc.py, tools/Docs/manual_capture.js, tools/Docs/doc_basis_check.py",
+   "check": "설계서 버튼, 조회조건 시트 값이 TO-BE features 폴더 소스에 없는 AS-IS 이름인지 doc_basis_check.py 로 대조",
+   "fixedIn": "Claude Code 2026-12-16T13:18 tools/Docs/manual_capture.js / Claude Code 2026-12-16T13:29 tools/Docs/manual_capture.js, tools/Docs/make_docs.py / Claude Code 2026-12-16T13:50 tools/Docs/doc_basis_check.py, tools/VibeManager/rules/10_RULES_KEEP.md",
+   "status": "active",
+   "also": [
+    "2026-12-16T13:29:50+09:00 SSP, SCP 화면설계서 생성 시 AS-IS 분석내용을 기준으로 하지만, TO-BE UI 을 기준으로 화면설계서가 생성되어야 합니다. 전체 화면에 대해서 이부분 감안해서 필요 시 UI 캡쳐 완료 후 재생성 요청합니다.",
+    "2026-12-16T13:50:39+09:00 VMA에서 사용자메뉴얼, 화면설계서 생성 하였는데, 화면 캡쳐는 조회전 상태로 캡쳐를 진행하고, 화면 설계서는 TO-BE 기준이 아닌 AS-IS항목이 보이는 오류가 발생하였습니다. 다른 세션에서 보완작업 진행 중입니다. 이에 대한 RULE 보완하여 재발하지 않도록 해주세요.",
+    "2026-12-16T13:55:15+09:00 화면 설계서는 TO-BE 기준의 화면설계서 작성이 되더야 합니다. 이부분도 룰로 적용이 되어 있어야 합니다."
+   ]
+  },
+  {
+   "id": "R618",
+   "at": "2026-12-16 14:08",
+   "quote": "남은 항목 진행해 주세요. 생성기 마지막 단계에 설계서 검사를 자동으로 연결하는 일. 다른 세션의 생성기 작업이 끝난 뒤에 할 수 있습니다.",
+   "rule": "문서 생성기는 마지막 단계에서 문서 기준 검사와 문장 규칙 검사를 자동으로 돌려 위반 건수를 출력함",
+   "category": "omission",
+   "scope": "tools/Docs/make_docs.py, manual_capture.js, user_manual.py, popup_doc.py, quick.json 문서 업무",
+   "check": "생성기 main 끝에 doc_basis_check.py, doc_style.py, design_words.py 호출이 있는지 Grep",
+   "fixedIn": "",
+   "status": "active",
+   "also": [
+    "2026-12-16T15:12:30+09:00 남은 항목 진행해 주세요. make_docs.py, manual_capture.js 마지막 단계에 검사 연결. 다른 세션 작업이 끝난 뒤에 합니다."
+   ]
+  },
+  {
+   "id": "R619",
+   "at": "2026-12-16 14:51",
+   "quote": "추가 조치 진행해 주세요. 1) SCMP_APP 권한 또는 콤보 SQL 보완(위 3번) 2) TO-BE 기준 검사가 사내 프로시저 파라미터 이름을 AS-IS 이름으로 세지 않게 보완. 검사 도구는 다른 세션이 고치는 파일이라 손대지 않았습니다. 3) Report 4화면의 사용자매뉴얼 내용 작성",
+   "rule": "TO-BE 기준 검사는 TO-BE DB 객체(프로시저 파라미터 이름)에 남은 AS-IS 이름을 AS-IS 항목으로 세지 않음",
+   "category": "omission",
+   "scope": "tools/Docs/doc_basis_check.py, 같은 판정을 하는 design_words.py",
+   "check": "doc_basis_check.py 의 AS-IS 이름 목록이 사내 ALL_ARGUMENTS 의 TO-BE 파라미터 이름을 빼는지 확인",
+   "fixedIn": "Claude Code 2026-12-16T14:51 tools/Docs/doc_basis_check.py",
+   "status": "active"
+  },
+  {
+   "id": "R620",
+   "at": "2026-12-16 15:19",
+   "quote": "추가 조치 진행해 주세요. make_docs.py 문장 규칙 위반이 21에서 31로 늘어난 원인",
+   "rule": "문장 규칙 검사는 생성기가 문서에 찍는 고정 문장과 코드, 주석을 나눠 세고 건수가 늘면 늘어난 줄을 보임",
+   "category": "text",
+   "scope": "tools/Docs/doc_style.py, doc_style_rules.csv, tools/Docs 생성기 전체",
+   "check": "doc_style.py 를 같은 파일에 두 번 돌려 건수 차이와 줄 목록이 나오는지 확인",
+   "fixedIn": "Claude Code 2026-12-16T15:19 tools/Docs/doc_style.py, tools/VibeManager/CHANGELOG.md / Claude Code 2026-12-16T15:24 tools/Docs/make_docs.py, tools/Docs/doc_style.py, tools/VibeManager/CHANGELOG.md",
+   "status": "active",
+   "also": [
+    "2026-12-16T15:24:42+09:00 추가 조치 진행해 주세요. 1) make_docs.py에 원래 있던 위반 31건(기호 29, 추상어 2): 생성기가 문서에 찍는 고정 문장이 섞여 있는지 확인하지 못했습니다. 2) doc_style.py 자체의 위반 56건"
+   ]
+  },
+  {
+   "id": "R621",
+   "at": "2026-12-16 15:51",
+   "quote": "사용자 메뉴얼의 문장을 아래와 같이 변경하였습니다. 앞으로도 이렇게 변경되도록 해주세요. \n\n팝업을 열어 고름 -> 팝업을 열어 선택\n엶 -> 호출\n만듦 -> 생성\n메시지가 뜸 -> 메시지 표시\n뜸 -> 나타남\n값만 나옴 -> 값만 조회됨\n고르지 않았으면 -> 선택하지 않았으면\n조건이 잠김 -> 조건이 비활성화",
+   "rule": "사용자 매뉴얼 문장은 user_manual_words.json 고정 용어로 쓰고 생성기와 AI 지시문이 같은 표를 씀",
+   "category": "text",
+   "scope": "tools/Docs/user_manual.py, user_manual_words.json, quick.json 매뉴얼 prompt, make_docs.py, popup_doc.py",
+   "check": "생성 매뉴얼, 생성기 고정 문자열에서 user_manual_words.json 변경 전 낱말을 Grep",
+   "fixedIn": "Claude Code 2026-12-16T15:51 tools/Docs/user_manual.py, tools/VibeManager/quick.json, Doc/_doc_inputs_logs/um_words_bak_20261216/quick.json.bak, tools/Docs/user_manual_words.json",
+   "status": "active"
+  },
+  {
+   "id": "R622",
+   "at": "2026-12-16 16:55",
+   "quote": "INDEX 생성 과 힌트 사용은 마지막 단계에서 진행해야 합니다.",
+   "rule": "조회 속도 개선은 통계, 옵티마이저 샘플 설정, SQL 구조 보완을 먼저 하고 인덱스 생성과 힌트는 마지막 단계에서 씀",
+   "category": "speed",
+   "scope": "_artifacts/_diagnostics/*/gen_cloud.py, verify_query.py, quick.json 속도 개선 prompt, rules/10_RULES_KEEP.md 속도 절",
+   "check": "속도 패키지 1차 회차에 CREATE INDEX, /*+ INDEX, LEADING 힌트가 있는지 Grep",
+   "fixedIn": "",
+   "status": "active",
+   "also": [
+    "2026-12-16T16:56:52+09:00 기본에 충실하도록 속도개선을 하는 것이 먼저 입니다. 옵티마이저 샘플 설정의 경우 먼저 진행해야 합니다. 속도개선 의 우선순위을 순서대로 진행해주세요."
+   ]
+  },
+  {
+   "id": "R623",
+   "at": "2026-12-16 17:25",
+   "quote": "잘못된 힌트를 사용한 것이 있으면 힌트 삭제하거나 보완할 수 있도록 해주세요.",
+   "rule": "속도 보완에 쓴 힌트는 실행 계획 실측과 대조해 효과 없거나 느려진 힌트를 지우거나 고침",
+   "category": "speed",
+   "scope": "속도 패키지 생성기(gen_cloud.py), 점검 쿼리 생성기",
+   "check": "패키지 힌트 위치마다 적용 전후 실행 계획 소요 비교 블록이 있는지 확인",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R624",
+   "at": "2026-12-16 17:43",
+   "quote": "SSP, SCP  화면 설계서 관련 아래와 같이 수정 반영하도록 해주세요. \n\n(SP 배선 없음)  , (미배선) --> 문구 제거\n \n6.EVENT : 근거(파일.줄)  --> 제거\n7.VALIDATION : 사용위치 --> 제거\n8.API·SP : 근거(파일:줄) --> 제거\n \nSP 배선\t -->\tSP 호출 관계\n게이트\t -->\t실행 조건\n열쇠\t -->\tKEY\n판본\t -->\t버전\n걸러 내기 · 걸러져\t -->\t{조건} 기준으로 조회\n…표(DB 객체)\t -->\t… 테이블\n버린다\t -->\t삭제\n잠근다\t -->\t비활성화\n통째로\t -->\t전체 \n고름\t -->\t선택\n엶\t -->\t호출\n만듦\t -->\t생성\n(메시지가) 뜸\t -->\t(메시지) 표시\n값만 나옴\t -->\t값만 조회됨\n조건이 잠김\t -->\t조건이 비활성화",
+   "rule": "화면설계서 문장은 design_doc_words.json 용어(SP 배선→SP 호출 관계, 게이트→실행 조건, 잠근다→비활성화 등)로 쓰고 근거(파일:줄), 사용위치 열과 '(SP 배선 없음)', '(미배선)' 문구를 넣지 않음",
+   "category": "text",
+   "scope": "tools/Docs/make_docs.py, popup_doc.py, design_doc_words.json, design_words.py, doc_style_rules.csv",
+   "check": "design_words.py check 를 설계서 전체에 돌려 변경 전 낱말과 근거 열 건수 0 확인",
+   "fixedIn": "Claude Code 2026-12-16T17:43 tools/Docs/design_doc_words.json, tools/Docs/design_words.py, tools/Docs/make_docs.py, tools/Docs/doc_style_rules.csv, tools/VibeManager/rules/10_RULES_KEEP.md, tools/VibeManager/rules/50_DOC_STYLE.md",
+   "status": "active"
+  },
+  {
+   "id": "R625",
+   "at": "2026-12-17 09:55",
+   "quote": "SSP, SCP 화면 설계서 에 대해서 전체적으로 수정의견이 있어  수정 내용에 대해서 먼저 정리한 후 SSP, SCP 전체 화면설계서에 대한 재작성 요청 합니다. 수정 의견은 다운로드 폴더에 화면설계서보완_20261217.xlsx 파일입니다. 전체 보완/재작성에 대한 플랜 수립 후 재생성 해주세요.",
+   "rule": "화면설계서 보완 의견은 생성기(make_docs.py, popup_doc.py) 규칙으로 반영해 대상 전체를 다시 만들고 팝업은 별도 팝업 화면설계서로 만듦",
+   "category": "output",
+   "scope": "tools/Docs/make_docs.py, popup_doc.py, popup_capture.js, Doc/화면설계서",
+   "check": "보완 의견 항목마다 생성기 반영 위치가 플랜(_보완플랜_20261217.md)에 있고 재생성 문서에서 확인되는지 대조",
+   "fixedIn": "Claude Code 2026-12-17T09:55 Doc/화면설계서/_보완플랜_20261217.md, tools/Docs/popup_doc.py, tools/Docs/popup_capture.js",
    "status": "active"
   }
  ],

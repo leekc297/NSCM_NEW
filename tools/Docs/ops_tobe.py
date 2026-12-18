@@ -242,19 +242,37 @@ def ref_row(job, on, ref, basis):
             'hours': ' '.join(str(h) for h in sorted({h for x in ref for h in x['hours']})), 'basis': basis}
 
 
+def group_fn(mod):
+    """모듈별 배치 그룹 함수(2026-12-18 VMO 20261218064016_SELF, 규칙 R608). SCP = scp_flow.job_group, SSP = ssp_batch_flow.group_of.
+    그룹 규칙이 없는 모듈 = '기타'(SSP 규칙을 빌려 쓰지 않음). 가져오기 실패 = None(그룹 칸 빈 값)"""
+    try:
+        if mod == 'SCP':
+            import scp_flow as SCF
+            return SCF.job_group
+        if mod == 'SSP':
+            import ssp_batch_flow as SB
+            return SB.group_of
+    except Exception:
+        return None
+    return lambda b: '기타'
+
+
 def batch_facts(db, mod, mod_procs):
     """TO-BE 배치 행(batch.csv 칸 + basis)과 실행표 행. 반환 (rows, timeline)"""
     try:
-        import ssp_batch_flow as SB
+        import ssp_batch_flow as SB  # ext_of = 프로시저 이름 안 _XIF_<시스템>_, _DNM_<시스템>_ 에서 외부 시스템만 뽑음(모듈 공통)
     except Exception:
         SB = None
+    gfn = group_fn(mod)
     rx = re.compile(MOD_RX.get(mod, r'^$'), re.I)
     asis_sp, asis_job = asis_times()
     rows, tl, called = [], [], set()
 
     def grp(p):
         b = p.split('.')[-1]
-        return (SB.group_of(b).replace('SSP', mod), SB.ext_of(b)) if SB and b else ('', '')
+        if not b:
+            return ('', '')
+        return (gfn(b) if gfn else '', SB.ext_of(b) if SB else '')
     for j in db.jobs:
         st = db.steps(j)
         procs = [p for s in st for p in s[2]]

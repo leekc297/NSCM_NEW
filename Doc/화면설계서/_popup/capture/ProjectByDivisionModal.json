@@ -1,0 +1,38 @@
+{
+ "name": "ProjectByDivisionModal",
+ "screen": "SCP0009",
+ "trigger": "조회조건 PJT 찾기 버튼",
+ "components": [
+  "ProjectByDivisionModal"
+ ],
+ "title": "Project Popup",
+ "labels": [
+  "Div",
+  "Team",
+  "End Customer",
+  "Sales Site",
+  "PJT"
+ ],
+ "buttons": [
+  "Search",
+  "Close",
+  "OK"
+ ],
+ "grids": [
+  [
+   "No",
+   "Div.",
+   "Team",
+   "End Customer",
+   "PJT Code",
+   "PJT Name",
+   "Status",
+   "Biz. Type Code",
+   "Biz. Type",
+   "Currency",
+   "Owner"
+  ]
+ ],
+ "text": "Project PopupDiv​Team​End Customer​Sales Site​PJT​Search총901건 NoDiv.TeamEnd CustomerPJT CodePJT NameStatusBiz. Type CodeBiz. TypeCurrencyOwner181Sales T.Porsche/BMW PBMWA15BW700112V DSSMARKETING_COMPLETELGC_BIZ_200Battery PackKRWjejej281Sales T.Porsche/BMW PJLRA15BW700112V DSSMARKETING_COMPLETELGC_B",
+ "at": "2026-12-17T01:13:48.665Z"
+}

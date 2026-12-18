@@ -3,7 +3,7 @@
   "at": "2026-12-09T07:47:19+09:00",
   "ms": 1796770039608,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "userrule|rn|tools/vibemanager/workbench.js|cc방식이아닌실행에서ai응답중이면n줄thclasslisttoggle",
   "title": "사용자 지시 R429 같은 문제: tools/VibeManager/workbench.js:3075 CC 방식이 아닌 실행에서 AI 응답 중이면 4244줄 `th.classList.toggle('on',!!m.claude&&!(RUN&&RUN.cc&&!RUN.d",
   "evidence": "규칙 R429 \"응답 대기 표시는 애니메이션 하나로 두고 '응답 중' 같은 글자를 덧붙이지 않음\" (원래 지시 2026-12-04 01:12 \"ai aGNET 응답 중 글자는 제거해주세요.\") · tools/VibeManager/workbench.js:3075 <div id=\"thinking\" class=\"thinking\"><span class=\"pulse\">✻</span><span>Thinking…</span></div>",
@@ -107,7 +107,13 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T09:47:08+09:00",
+      "by": "VMO",
+      "what": "같은 파일 안 20261214090406_SELF 의 반영 세션이 함께 확인: 20261214090406_SELF 반영으로 해결됨(반영 완료 확정 뒤 대체). 확인 node --check tools/VibeManager/workbench.js CHECK_OK. t_webview_syntax.js ALL PASS. 고친 모듈의 시험 113/113 FAIL 0 · 근거 #thinking 'Thinking…' span 과 busy 토글이 없어짐(workbench.js 의 해당 원문 0건). busy 처리는 'if(typeof dpSeat==='function')dpSeat(!!m.claude);' 로 바뀜. 대기 표시는 Console 맨 아래 #dpWait 진자 1곳. 그 안의 t_wb_ccview.js '#thinking"
+    }
+  ],
   "plain": {
     "what": "응답 대기 표시는 애니메이션 하나로 두고 '응답 중' 같은 글자를 덧붙이지 않음 규칙을 tools/VibeManager/workbench.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -208,5 +214,6 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": "앞 차례 대기: 20261214090406_SELF"
+  "waitNote": "앞 차례 대기: 20261214090406_SELF",
+  "supersededBy": "20261214090406_SELF"
 }

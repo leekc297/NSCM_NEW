@@ -1,24 +1,24 @@
 {
  "ok": true,
  "mode": "apply",
- "stamp": "20261215_133238",
+ "stamp": "20261218_100605",
  "areas_sel": "fe",
  "be_login": [],
- "tip": "b5de098a88361be73e2e639e103f8c8aa780165b",
- "tip_info": "b5de098a8 2026-12-15 11:23 eunjoo_hwang fix(SCP0009): RTF Execution 을 New 버튼과 동일한 실행 조건으로 게이트",
- "base": "390b405f4d842c86097a8b21806cfd9415ace9f8",
+ "tip": "b1a38e51d059cc75ba7e25c6ccc1471b5e806127",
+ "tip_info": "b1a38e51d 2026-12-17 18:03 eunjoo_hwang fix: 최일성 수정 동기화",
+ "base": "b5de098a88361be73e2e639e103f8c8aa780165b",
  "ancestor": true,
- "commits": 42,
- "changed": 380,
+ "commits": 25,
+ "changed": 35,
  "counts": {
-  "공통 변경분 — 공통 원문 적용(로컬 보호 안 함)": 120,
-  "동일": 2726,
-  "공통 파일 — 로컬 부재": 260,
+  "동일": 3074,
+  "공통 변경분 — 공통 원문 적용(로컬 보호 안 함)": 32,
+  "공통 파일 — 로컬 부재": 3,
   "로컬 전용(공통에 없음) — 유지": 102
  },
  "actions": {
-  "write": 380,
-  "none": 2726,
+  "none": 3074,
+  "write": 35,
   "keep": 102,
   "merge": 0,
   "delete": 0
@@ -26,11 +26,11 @@
  "pending": 0,
  "areas": {
   "fe": {
-   "base": "390b405f4d842c86097a8b21806cfd9415ace9f8",
-   "changed": 380,
+   "base": "b5de098a88361be73e2e639e103f8c8aa780165b",
+   "changed": 35,
    "actions": {
-    "write": 380,
-    "none": 2726,
+    "none": 3074,
+    "write": 35,
     "keep": 102
    },
    "pending": 0,
@@ -40,10 +40,10 @@
  },
  "overwrite_local": true,
  "local_only": 102,
- "report": "C:\\Projects\\NSCM\\_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261215\\README.md",
- "backup": "C:\\Projects\\NSCM\\_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261215",
+ "report": "C:\\Projects\\NSCM\\_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261218\\README.md",
+ "backup": "C:\\Projects\\NSCM\\_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261218",
  "verify": [
-  "공통 원문 적용 380건 — 개행 정규화 후 공통 원문과 불일치 0건",
+  "공통 원문 적용 35건 — 개행 정규화 후 공통 원문과 불일치 0건",
   "적용 파일 충돌 마커 잔존 0건",
   "삭제 0건 — 잔존 0",
   "procedures.d.ts `declare global` 1건(기대 1)"

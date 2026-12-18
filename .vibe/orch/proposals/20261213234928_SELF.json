@@ -3,7 +3,7 @@
   "at": "2026-12-13T23:49:28+09:00",
   "ms": 1797173368514,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "un 감지기에 팝업 표시 조건 거르기 단추 그리는 건수 판정 추가",
   "title": "U77 감지기에 팝업 표시 조건(거르기 단추, 그리는 건수) 판정 추가",
   "evidence": "workbench.js:3341 주석: 12-04 지적의 원인 = 이름 순 목록 앞 80건만 그림(첫 PKG 315번째, 첫 SSP 116번째). 보완 = routine_work.json fields 의 groups(kind, prefix)와 TFMAX 300. 목록 파일 건수만 보는 routineOptionCoverage 는 groups 가 빠지거나 TFMAX 가 줄어도 실패를 내지 않음",
@@ -44,7 +44,56 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T05:08:13+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T05:08:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10506, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 05:07:52), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self0508"
+    },
+    {
+      "at": "2026-12-17T05:08:56+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17 05:11:30",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-17T05:14:23+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10514, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-usercheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17 05:14:23",
+      "by": "VMO",
+      "what": "등록하지 않은 추가 항목 1건: 개선안 verify 의 반영 전 PASS 수 847 이 실제 1284 와 다름(대상 없음)"
+    },
+    {
+      "at": "2026-12-17T05:14:23+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-17 05:1x. node --check orch-usercheck.js, t_orch_usercheck.js 통과. t_orch_usercheck.js: 반영 전 PASS 1284/FAIL 0/ALL PASS → 반영 뒤 PASS 1292/FAIL 0/ALL PASS(U77 표시 조건 표본 8건 추가). python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet → '문장 599 | 위반 0' (반영 전 0 → 0). run_all.js 전체 · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T05-08-56_20261213234928SELF_claude_orch.log",
+      "sec": 148,
+      "costUsd": 1.269847,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261210000604_SELF",
@@ -77,5 +126,68 @@
     "tools/VibeManager/test/t_usercheck_u17_u28.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": "앞 차례 대기: 20261213234926_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797451691027,
+  "autoFp": "864bba6715",
+  "applyStartMs": 1797451736892,
+  "aiEndMs": 1797451884974,
+  "verifyJudge": {
+    "at": "2026-12-17T05:11:30+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10514, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261217_self0508",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-usercheck.js"
+  ],
+  "appliedMs": 1797452062958,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 반영 전 PASS 1284, FAIL 0, ALL PASS(적힌 847 은 옛 값) → 반영 뒤 PASS 1292, FAIL 0, ALL PASS. 새 표본 'U77 실패 표본: batch 칸 groups 없음, 첫 PKG 316번째, 첫 SP 317번째 > TFMAX 300 = 실패 2', 'U77 실패 표본: screens 칸 groups 없음, TFMAX 80, 첫 SSP 117번째, 첫 DM 118번째 = 실패 2' PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-17 05:1x. node --check orch-usercheck.js, t_orch_usercheck.js 통과. t_orch_usercheck.js: 반영 전 PASS 1284/FAIL 0/ALL PASS → 반영 뒤 PASS 1292/FAIL 0/ALL PASS(U77 표시 조건 표본 8건 추가). python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet → '문장 599 | 위반 0' (반영 전 0 → 0). run_all.js 전체 시험은 VMO 게이트가 돌림.",
+    "obsolete": null,
+    "note": "routineShowFails(orch-usercheck.js:247) 추가. routine_work.json(vmDir) fields 중 src batch, screens 이고 type checks 가 아닌 칸에 groups 가 없으면, 종류(kind)나 모듈(id 앞 글자)의 첫 항목 순번(routine_options.json 목록 순서)이 TFMAX(vmDir/workbench.js 'TFMAX=숫자', 못 읽으면 params.tfmax 기본 300)를 넘을 때 fail. routine_work.json 이 없으면 표시 조건은 판정 안 함. 지금 저장소 routine_work.json 칸 5개 모두 groups(kind, prefix) 있음이라 실제 기록으로는 새 실패 없음. 같은 파일을 다룬 앞선 반영 20261213234926_SELF 의 건수 판정은 그대로 둠. targets 의 다른 test 파일 25개는 이번 before_after 에 고칠 내용이 없어 손대지 않음. 대기 안 10건은 이번 변경과 다른 감지기(U32, U43, U49, U3, learn)라 also_resolved 없음.",
+    "followups": [
+      {
+        "title": "개선안 verify 의 반영 전 PASS 수 847 이 실제 1284 와 다름",
+        "evidence": "C:/Users/LG/AppData/Local/Temp/u77_before.txt PASS 1284, FAIL 0, ALL PASS",
+        "targets": [],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "기대값 ALL PASS 는 같음. 개선안 verify 문구의 지금 값 847 은 옛 측정값",
+        "verify": "반영 전 미측정 항목 없음. 문구 차이만 기록",
+        "rollback": "없음",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261213234928_SELF",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

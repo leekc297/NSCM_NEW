@@ -1,0 +1,22 @@
+/* 2026-12-10 사용자 지시 '현재 해상도에서 부하 고리 4개 한 줄': 고리 아래 글 짧게, 상세는 title, .a-rings 줄바꿈 안 함 */
+const fs=require('fs'),path=require('path');
+const src=fs.readFileSync(path.join(__dirname,'..','orchestra.js'),'utf8');
+let fail=0; const ok=(c,m)=>{ console.log((c?'PASS ':'FAIL ')+m); if(!c) fail++; };
+ok(/\.a-rings\{[^}]*flex-wrap:nowrap/.test(src),'.a-rings nowrap');
+ok(/\.a-ring\{[^}]*flex:1 1 0;min-width:0/.test(src),'.a-ring 4등분');
+ok(/\.a-ring small\{[^}]*text-overflow:ellipsis/.test(src),'아래 글 넘치면 말줄임');
+const fn=n=>{ const i=src.indexOf('function '+n+'('); let d=0,j=src.indexOf('{',i); for(;j<src.length;j++){ if(src[j]==='{')d++; else if(src[j]==='}'&&--d===0) break; } return src.slice(i,j+1); };
+const el={}; const $=id=>el[id]||(el[id]={}); const window={}; const KO=true;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const hm=ms=>{ const t=new Date(ms); return String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'); };
+const cpuWhen=()=>'',aiShownReport=null;
+eval([fn('aiWk'),fn('aRing'),fn('cpuMain'),fn('aLoad')].join('\n'));
+const now=Date.now();
+aLoad({load:{cpuShow:{pct:31,avg:60,avgSec:30,hms:'14:55:37',admit:31},memFreeMB:9000,memTotalMB:32327,tcp:5000,tcpAt:now,ai:{weekly:{pct:42,resetsAt:now+86400000},at:now,checkedAt:now}}});
+const h=$('bLoad').innerHTML; const smalls=[...h.matchAll(/<small>(.*?)<\/small>/g)].map(m=>m[1].replace(/&lt;/g,'<'));
+ok(smalls.length===4,'고리 4개');
+for(const s of smalls) ok(s.length<=18,'아래 글 18자 이하: '+s+' ('+s.length+')');
+ok(/title="입장 기준 &lt; 80% · 지금\(1초\)/.test(h),'CPU 상세 = title');
+ok(/title="[^"]*E2E 중단 14,000/.test(h),'TCP 상세 = title');
+ok(/title="재설정 [^"]* · 기준 /.test(h),'AI 상세 = title');
+console.log(fail?'FAILED '+fail:'ALL PASS'); process.exit(fail?1:0);

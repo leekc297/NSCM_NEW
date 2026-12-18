@@ -3,7 +3,7 @@
   "at": "2026-12-14T08:24:27+09:00",
   "ms": 1797204267595,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "이중 진자 계산과 그리기 중복을 webview kit.js 공용 함수로 묶음",
   "title": "이중 진자 계산과 그리기 중복을 webview-kit.js 공용 함수로 묶음",
   "evidence": "tools/VibeManager/orchestra.js:1039-1059 와 tools/VibeManager/workbench.js:3257-3274 에 DP, dpAcc, dpE, dpReset, dpStep, dpKeep, dpDraw, dpTick, dpRun 이 따로 있음. 20261205202758_SELF, 20261210001446_SELF 의 before_after 에 공용 이전이 있으나 webview-kit.js, workbench.js 가 targets 에 없어 하지 않음",
@@ -140,7 +140,63 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T09:47:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T09:47:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작 전에 VMO 가 다시 시작됨(창 다시 로드). 다시 대기"
+    },
+    {
+      "at": "2026-12-17T09:48:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T09:49:05+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10664, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:47:00), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self0948"
+    },
+    {
+      "at": "2026-12-17T09:49:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T09:57:32+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10666, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 3개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js, webview-kit.js, workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T09:57:32+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-17 09:51:48 grep -c 'function dpAcc': orchestra.js 1→0, workbench.js 1→0, webview-kit.js 0→1. node --check 3개 파일 'check ok'. node test/t_webview_syntax.js: ALL PASS. python tools/Docs/doc_style.py 3개 파일 --quiet: webview-kit.js 위반 0(전 0), orchestra.js 위반 0(전 0), workbench.js 위반 2(전 2). 09:54: · 변경 10개 파일 · 대상 목록 밖 변경 5개: Doc/_doc_style/orchestra.js.style.csv, Doc/_doc_style/workbench.js.style.csv, Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_llm_usage.csv, tools/Harness/gate_baseline.tsv",
+      "log": ".vibe\\logs\\2026-12-17T09-49-19_20261214082427SELF_claude_orch.log",
+      "sec": 307,
+      "costUsd": 1.5828212000000006,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_llm_usage.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_wb_vma_style.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "tools/VibeManager/webview-kit.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T11:31:38+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T11:30:44+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205202758_SELF",
@@ -266,5 +322,70 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": "앞 차례 대기: 20261214090406_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1797468515984,
+  "autoFp": "652bc4f2be",
+  "applyStartMs": 1797468559861,
+  "aiEndMs": 1797468867428,
+  "verifyJudge": {
+    "at": "2026-12-17T09:54:32+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10666, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261217_self0948",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js",
+    "webview-kit.js",
+    "workbench.js"
+  ],
+  "appliedMs": 1797469048895,
+  "synced": [
+    "orchestra.js",
+    "webview-kit.js",
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c 'function dpAcc' orchestra.js, workbench.js, webview-kit.js: 반영 전 1, 1, 0 → 반영 뒤 0, 0, 1 (09:51:48). node tools/VibeManager/test/t_webview_kit.js tools/VibeManager: ALL PASS, 새로 더한 '진자: 운동식 1벌 = webview-kit.js(orchestra.js, workbench.js 0)' PASS, 진자 시험 12건 PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_wb_vma_style.js tools/VibeManager: 반영 전 미측정 → 반영 뒤 ALL PASS, FAIL 0. '⑪ 운동식 = webview-kit.js 1벌' PASS, '⑪ 이중 진자 계산 = 값 유한' PASS(-10.4~10.4), '⑪ 움직임 계속' PASS [345,339,351,317,325]"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/webview-kit.js",
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_webview_kit.js",
+      "tools/VibeManager/test/t_wb_vma_style.js"
+    ],
+    "verify_result": "2026-12-17 09:51:48 grep -c 'function dpAcc': orchestra.js 1→0, workbench.js 1→0, webview-kit.js 0→1. node --check 3개 파일 'check ok'. node test/t_webview_syntax.js: ALL PASS. python tools/Docs/doc_style.py 3개 파일 --quiet: webview-kit.js 위반 0(전 0), orchestra.js 위반 0(전 0), workbench.js 위반 2(전 2). 09:54:01 run_all.js --only 134개: 'ALL OK  파일 134/134  PASS 5918  FAIL 0  재실행 0  삭제 0  동시 8  동시실패 단독통과 0  76.5s'. t_webview_kit.js ALL PASS, t_wb_vma_style.js ALL PASS",
+    "obsolete": null,
+    "resolved_by": null,
+    "also_resolved": [],
+    "followups": [],
+    "note": "kitDp(pick, vis) 는 상태 D 와 step, draw, reset, run 을 돌려줌. orchestra.js 는 vis 로 DP.el.getClientRects 를 넘겨 탭이 가려지면 계산을 멈추고 0.5초마다 다시 보는 동작을 유지함. workbench.js 는 vis 없이 id(dpL1, dpL2, dpB1, dpB1c, dpB2)로 그림. 두 파일의 kitDp 호출은 webview-kit script() 와 같은 <script> 안이라 함수 선언이 먼저 올라옴(workbench.js 3395~4602, orchestra.js 606~1588). 대기 안 20261212184305_SELF 는 운동식 이전 부분만 이번 반영으로 해결됨. 진자 CSS(.agdp, .ccsp, #busy .dpend) 공용화가 남아 also_resolved 에 넣지 않음. 남은 CSS 부분은 그 안이 그대로 맡으므로 followups 를 새로 쓰지 않음. 다른 작업이 함께 고치는 workbench.js 는 진자 줄과 script() 인자 1곳만 고침"
+  },
+  "snap": "prop_20261214082427_SELF",
+  "effectiveMs": 1797474644382,
+  "effectiveAt": "2026-12-17T11:30:44+09:00"
 }

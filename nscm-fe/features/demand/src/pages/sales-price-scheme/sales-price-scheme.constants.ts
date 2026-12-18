@@ -1,7 +1,8 @@
 // DMF0087 Sales Price Scheme — 82(ESS) 사업부 시스템 판가와 영업 담당 판가 구성을 견주어 일치 여부를 보는 화면
-//   (신규 화면, AS-IS 없음). 설계서: 화면설계서_DMF0087_SalesPriceScheme_v2.xlsx
+//   (신규 화면, AS-IS 없음). 설계서: 화면설계서_DMF0087_SalesPriceScheme_v3.xlsx
 //   패키지: PKG_DMF0087 (조회 P_DMF0087_GET_SCMA · 저장 P_DMF0087_SAVE_SCMA · 버전 P_DMF0087_GET_VERSION,
-//   2026-12-14 등록. 컷오프 P_DMF0087_CUTOFF_SCMA 는 SP_W 마감 배치가 부르고 화면은 부르지 않는다)
+//   2026-12-14 등록. 판가 재계산 P_DMF0087_CALC_PRICE 는 2026-12-16 추가(설계서 v3).
+//   컷오프 P_DMF0087_CUTOFF_SCMA 는 SP_W 마감 배치가 부르고 화면은 부르지 않는다)
 export const MENU_ID = 'DMF0087' as const;
 export type MENU_ID = typeof MENU_ID;
 
@@ -18,6 +19,10 @@ export const RESPONSE_SET = {
   TITLE_SET: 'o_rc1',
 } as const;
 export type RESPONSE_SET = (typeof RESPONSE_SET)[keyof typeof RESPONSE_SET];
+
+// 화면 전용 버튼 코드 — 「Sales Price (LOC/kWh) Calculate」(설계서 v3 [개요] 버튼 목록 · [권한]).
+//   SCM_ADM_MNU_BTN_MPG_M main / CALC_PRICE → API DMF0087_main_CALC_PRICE → PKG_DMF0087.P_DMF0087_CALC_PRICE.
+export const BTN_CALC_PRICE = 'CALC_PRICE' as const;
 
 // 이 화면이 다루는 사업부. 설계서 [사업부별 분기] "82 전용"과 같은 값이다.
 //   조회조건 Div 는 권한 사업부 중 이 값만 보여 주고, 없으면 빈 값으로 둔다.
@@ -77,7 +82,7 @@ export const REASON_MAX_LENGTH = 200;
 
 // 계산 칸 — 화면이 입력 중에 다시 계산해 보이고(설계서 [개요] C77), 저장 전송 대상이 아니다.
 export const CALC = {
-  PRICE: 'PRICE', // Sales Price (LOC/kWh) — 서버가 계산해 준 시스템 판가(화면은 고치지 않는다)
+  PRICE: 'PRICE', // Sales Price (LOC/kWh) — 저장된 시스템 판가. 판가 재계산(CALC_PRICE) · SP_W 마감 때만 바뀐다(설계서 v3)
   MATCH: 'SLS_RPC_CNCD_YN', // Match w/ Sales Price(C) — TRUE / FALSE
   DIFF: 'DIF_DSTM', // Sales Price Difference — |PRICE − C|
   CONTRACT: 'CTRT_PRC', // Contract Price (B)
@@ -152,20 +157,24 @@ export const VERSION_POPUP_COLUMNS: ReadonlyArray<{
 ];
 
 // 메시지 · 라벨 코드 — 공용 표준 코드와 DMF0087 등록 코드만 쓴다(신규 채번 없음).
-//   문구는 로컬 DB SCM_ADM_MSG_M 에서 확인했다(2026-12-14). 저장 검사 문구(MSG01518 · MSG01519 · MSG01520 ·
-//   MSG01082)는 프로시저가 결과 커서 MSG 로 돌려준다.
+//   문구는 로컬 DB SCM_ADM_MSG_M 에서 확인했다(2026-12-14, v3 추가분 2026-12-17). 저장 검사 문구(MSG01518 ·
+//   MSG01519 · MSG01520 · MSG01082)와 판가 재계산 사업부 검사 문구(MSG01523)는 프로시저가 결과 커서 MSG 로 돌려준다.
 export const MSG = {
   CONFIRM_SAVE: 'MSG00001', // 저장 하시겠습니까?
   SAVED: 'MSG00002', // 성공적으로 저장되었습니다
   SAVE_FAIL: 'MSG00003', // 저장에 실패하였습니다
   NO_CHANGES: 'MSG00004', // 수정한 내용이 없습니다
+  CONFIRM_RUN: 'MSG00033', // 실행하시겠습니까?
   REQUIRE_DIVISION: 'MSG00097', // Division 을 선택하세요
   BUSY: 'MSG00137', // 이전 작업이 아직 실행 중입니다
+  PENDING_CHANGES: 'MSG00704', // 수정 중인 데이터가 있습니다. 조회 하시겠습니까?
   INVALID_NUMBER: 'MSG01082', // 유효한 숫자 형식이 아닙니다. {0}
   REASON_TOO_LONG: 'MSG01520', // 기타 사유는 200자를 넘을 수 없습니다.
+  CALC_DONE: 'MSG01524', // 판가 계산이 완료되었습니다.
 } as const;
 
 export const LBL = {
+  CALC_PRICE: 'LBL01379', // Sales Price (LOC/kWh) Calculate
   PROJECT_INPUT: 'LBL01373', // Project Input
   PJT_CODE: 'LBL01218', // PJT Code
   PROJECT: 'LBL00617', // Project

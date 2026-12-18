@@ -3,7 +3,7 @@
   "at": "2026-12-14T13:27:01+09:00",
   "ms": 1797222421596,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "orch state.js 체인 상태와 상황 snapshot 에 창 종류 win 저장 전달",
   "title": "orch-state.js 체인 상태와 상황(snapshot)에 창 종류(win) 저장, 전달",
   "evidence": "orch-state.js:42 chain.start 처리의 chains.set 에 win 없음. orch-state.js:245 snapshot chains 에도 win 없음. 개선안 20261204092417_SELF 로 workbench.js:1925 사건에는 win 이 들어감. orchestra.js:660 은 win(c.wb,c.win) 으로 표기하므로 값이 없으면 VMU#n 으로 보임",
@@ -69,7 +69,45 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T23:39:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T23:39:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10281, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:39:30), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self2339"
+    },
+    {
+      "at": "2026-12-16T23:40:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T23:43:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10282, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-state.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T23:43:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-17 00:0x 실행. node --check tools/VibeManager/orch-state.js 결과 CHECK_OK. node tools/VibeManager/test/t_vma_win_label.js tools/VibeManager 결과는 반영 전 ALL PASS(체인 확인 없음) → 반영 뒤 'PASS ⑥ 상황 chains 에 win 전달(VMA 체인 vma, win 없는 체인 빈 값) {\"k1\":\"vma\",\"k2\":\"\"}', 'ALL PASS'. python tools/Docs/doc_style.py t · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-16T23-40-10_20261214132701SELF_claude_orch.log",
+      "sec": 42,
+      "costUsd": 0.6249577999999999,
+      "files": [
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/test/t_vma_win_label.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204092417_SELF",
@@ -127,5 +165,67 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797431987319,
+  "autoFp": "f815a96cb8",
+  "applyStartMs": 1797432010898,
+  "aiEndMs": 1797432052692,
+  "verifyJudge": {
+    "at": "2026-12-16T23:40:59+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10282, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261216_self2339",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-state.js"
+  ],
+  "appliedMs": 1797432222309,
+  "synced": [
+    "orch-state.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_vma_win_label.js tools/VibeManager 실행, 확인 12개 PASS, ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전: 같은 명령 ALL PASS(확인 11개, 체인 snapshot 확인 없음), chains 의 win 은 소스에 키 없음. 반영 뒤: PASS ⑥ {\"k1\":\"vma\",\"k2\":\"\"}"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "추가한 확인 'PASS ⑥ 상황 chains 에 win 전달(VMA 체인 vma, win 없는 체인 빈 값)', 마지막 줄 ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-state.js",
+      "tools/VibeManager/test/t_vma_win_label.js"
+    ],
+    "verify_result": "2026-12-17 00:0x 실행. node --check tools/VibeManager/orch-state.js 결과 CHECK_OK. node tools/VibeManager/test/t_vma_win_label.js tools/VibeManager 결과는 반영 전 ALL PASS(체인 확인 없음) → 반영 뒤 'PASS ⑥ 상황 chains 에 win 전달(VMA 체인 vma, win 없는 체인 빈 값) {\"k1\":\"vma\",\"k2\":\"\"}', 'ALL PASS'. python tools/Docs/doc_style.py tools/VibeManager/orch-state.js --quiet 결과 'orch-state.js | 문장 4 | 위반 0 |'(반영 전 0 → 반영 뒤 0)",
+    "obsolete": null,
+    "note": "orch-state.js 는 편집 직전에 다시 읽었고 42줄 chains.set, 285줄 snapshot chains 두 곳만 Edit 로 고침. 먼저 반영된 안 5건(20261214053337_SELF 등)의 변경에는 chains win 이 없었음(42, 285줄 확인). 대기 안 20261214141734_SELF 는 title 저장, workbench.js evCh title, 카드 표시가 남아 미해결이라 also_resolved 에 넣지 않음.",
+    "also_resolved": [],
+    "followups": []
+  },
+  "snap": "prop_20261214132701_SELF",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

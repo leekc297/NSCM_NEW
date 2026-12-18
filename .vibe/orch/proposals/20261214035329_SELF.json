@@ -3,7 +3,7 @@
   "at": "2026-12-14T03:53:29+09:00",
   "ms": 1797188009870,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "extension.js pathslegacy n행의 줄 중간 // 주석이 claudemodelset planmodel modellist claudemodel permissionmode n개 키를 가림",
   "title": "extension.js pathsLegacy 108행의 줄 중간 // 주석이 claudeModelSet, planModel, modelList, claudeModel, permissionMode 5개 키를 가림",
   "evidence": "tools/VibeManager/extension.js:108 '// 2026-12-07 AI 접속 = Copilot ...' 주석 뒤에 같은 줄로 5개 키가 이어짐. 2026-12-14 pathsLegacy 를 떼어 실행한 결과 5개 키 모두 'in' 검사 false. 경로 해석기 오류로 종전 계산을 쓸 때 모델과 권한 모드 값이 undefined 가 됨. 커밋 HEAD(2a66b4c72)에도 같은 줄이 있음",
@@ -41,7 +41,95 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T03:32:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T03:33:10+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10435, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 03:29:42), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self0332"
+    },
+    {
+      "at": "2026-12-17T03:33:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T03:35:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(12.4초), 문장 규칙 위반 0 · 13.7초(검사별 ms 구문 1334, 시험 12385, 문장 규칙 229, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T03:35:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-17 03:33:59 반영 전 pl_probe: 5개 키 false. 반영 뒤 pl_probe: 5개 true. node --check extension.js, t_model_list.js 통과. t_model_list.js ALL PASS(PASS 32). python tools/Docs/doc_style.py tools/VibeManager/extension.js --quiet → 'extension.js | 문장 316 | 위반 0 | 제외 1 | 표지 1'(반영 전 0 → 0, 03:34:46). run_all · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/extension.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T03-33-36_20261214035329SELF_claude_orch.log",
+      "sec": 91,
+      "costUsd": 0.8733107999999999,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_model_list.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T03:39:48+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 24개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-17T03:39:49+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_orbit_ask.js 실패: exit 1 · PASS 34 · FAIL 1 · FAIL paintLong, paintNeed 끝과 빈 목록 때 jvAsk 부름  / SOME FAIL · AI 편집 되돌림(대상 파일 24개) · 설치 폴더 다시 복사 1개 · 1건씩 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_orbit_ask.js 관련 안 20261214012208_SELF 은 먼저 종료한 안이 아님"
+    },
+    {
+      "at": "2026-12-17T07:27:25+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T07:27:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10622, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:27:05), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self0727"
+    },
+    {
+      "at": "2026-12-17T07:27:47+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T07:27:47+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 쓰지 않음: 대상 파일이 보관 뒤 바뀜(tools/VibeManager/extension.js)"
+    },
+    {
+      "at": "2026-12-17T07:31:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10623, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T07:31:57+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-17 07:2x 측정. pathsLegacy 키 'in' 검사 5개 false → 5개 true. node --check extension.js CHECK_OK. t_model_list.js ALL PASS(PASS pathsLegacy 반환값에 모델, 권한 모드 키 5개). 고친 모듈 시험 26개(07:28:48~07:28:58): 'ALL OK  파일 26/26  PASS 960  FAIL 0  재실행 0'. 문장 규칙 python tools/Docs/doc_style.py tools/VibeManager/exte · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/extension.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T07-27-47_claude_orch.log",
+      "sec": 87,
+      "costUsd": 0.8017398,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/test/t_model_list.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T08:10:15+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T08:09:24+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261212020226_SELF",
@@ -71,5 +159,69 @@
     "tools/VibeManager/test/t_wb_vmu_twin.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797460042910,
+  "autoFp": "40be5b6bcf",
+  "applyStartMs": 1797460067886,
+  "aiEndMs": 1797460154743,
+  "verifyJudge": {
+    "at": "2026-12-17T07:29:22+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10623, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261217_self0727",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js"
+  ],
+  "synced": [
+    "extension.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "%TEMP%/pl_check.js 로 pathsLegacy 를 떼어 cfg 빈 값으로 실행. 반영 전 'claudeModelSet=false planModel=false modelList=false claudeModel=false permissionMode=false' → 반영 뒤 'claudeModelSet=true planModel=true modelList=true claudeModel=true permissionMode=true'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "5개 false → 5개 true. t_model_list.js 새 시험 'PASS pathsLegacy 반환값에 모델, 권한 모드 키 5개' 에서 permissionMode 기본값 bypassPermissions 확인"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/extension.js → CHECK_OK. node tools/VibeManager/test/t_model_list.js tools/VibeManager: 반영 전 ALL PASS(31건) → 반영 뒤 ALL PASS(32건, 새 시험 포함)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/extension.js",
+      "tools/VibeManager/test/t_model_list.js"
+    ],
+    "verify_result": "2026-12-17 07:2x 측정. pathsLegacy 키 'in' 검사 5개 false → 5개 true. node --check extension.js CHECK_OK. t_model_list.js ALL PASS(PASS pathsLegacy 반환값에 모델, 권한 모드 키 5개). 고친 모듈 시험 26개(07:28:48~07:28:58): 'ALL OK  파일 26/26  PASS 960  FAIL 0  재실행 0'. 문장 규칙 python tools/Docs/doc_style.py tools/VibeManager/extension.js --quiet: 'extension.js | 문장 316 | 위반 0' (반영 전 0 → 반영 뒤 0)",
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [],
+    "note": "extension.js:109 줄 중간 '// 2026-12-07 AI 접속 = Copilot 이면 claude 자리에 중계 실행 파일(copilot-claude.cmd)' 를 '/* ... */' 로 바꿈. 앞선 반영 15건은 이 줄을 고치지 않았음(반영 전 측정 5개 false). 대기 안 20261212181548_SELF, 20261216092022_SELF, 20261216095310_SELF, 20261217030422_SELF, 20261217062745_SELF, 20261217062747_SELF 는 대상 줄이 다르고 각 verify 문자열이 extension.js 에 남아 있어(Grep 4건) 해결 처리하지 않음. 전체 시험 run_all.js 는 게이트가 돌림."
+  },
+  "snap": "prop_20261214035329_SELF",
+  "earlyClosed": "2026-12-17T03:35:27+09:00",
+  "noWave": true,
+  "appliedMs": 1797460316990,
+  "effectiveMs": 1797462564105,
+  "effectiveAt": "2026-12-17T08:09:24+09:00"
 }

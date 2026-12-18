@@ -1,0 +1,106 @@
+{
+  "id": "20261218_103535_R12_ALL",
+  "at": "2026-12-18T10:35:35+09:00",
+  "ms": 1797557735139,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_orch_awake.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_orch_awake.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 33 · FAIL 1 · FAIL 12 SetThreadExecutionState 호출 성공(반환값 0 아님) Command failed: powershell.exe -NoProfile -NonInteractive -Command $ErrorActionPreference='SilentlyContinue'; Add-Type -Namespace VibeManager -Name Powe / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_orch_awake.js",
+    "file": "t_orch_awake.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-18T10:41:54+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-18T10:44:54+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 12-18 솔루션 이름을 되돌리면서 tools/VibeManager/orch-awake.js:32 의 Add-Type 형식 이름은 Vimaestro 에서 VibeManager 로 바뀌었으나(바뀌기 전 = orch-awake.js.bak_20261218_vibemanager:32), 시험 tools/VibeManager/test/t_orch_awake.js:36 의 점검 문장은 옛 이름 [Vimaestro.Power] 를 그대로 불러 형식을 찾지 못하고 12번 항목이 실패함. 깨어 있기 기능 결함 없음. · 개선안 등록 20261218104454_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-18T10-41-59_inc20261218103535R12ALL_claude_orch.log",
+      "sec": 169,
+      "turns": 14,
+      "costUsd": 0.5638196,
+      "files": []
+    },
+    {
+      "at": "2026-12-18T10:49:53+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라졌지만 개선안 20261218104454_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "12-18 솔루션 이름을 되돌리면서 tools/VibeManager/orch-awake.js:32 의 Add-Type 형식 이름은 Vimaestro 에서 VibeManager 로 바뀌었으나(바뀌기 전 = orch-awake.js.bak_20261218_vibemanager:32), 시험 tools/VibeManager/test/t_orch_awake.js:36 의 점검 문장은 옛 이름 [Vimaestro.Power] 를 그대로 불러 형식을 찾지 못하고 12번 항목이 실패함. 깨어 있기 기능 결함 없음.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "t_orch_awake.js:36, orch-awake.js:32, 백업 orch-awake.js.bak_20261218_vibemanager:32 대조, test 폴더의 Vimaestro. 사용처 검색",
+        "result": "옛 이름 사용처는 t_orch_awake.js:36 1곳"
+      },
+      {
+        "grade": "A",
+        "what": "점검 문장을 Vimaestro, VibeManager 두 이름으로 PowerShell 실행",
+        "result": "Vimaestro = 명령 실패(false), VibeManager = AWAKE_ON 2147483648(true)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-18 10:44:27 node -e 로 orch-awake.helperScript 앞 3문장 + 이름별 SetThreadExecutionState 호출 실행: Vimaestro false, VibeManager true. 시험 파일 수정은 미반영이라 t_orch_awake.js 전체 재실행은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "t_orch_awake.js 12번 점검 문장의 형식 이름을 helperScript 에서 읽도록 변경",
+      "evidence": "사건 20261218_103535_R12_ALL(S2 t_orch_awake.js FAIL 12). orch-awake.js:32 Namespace VibeManager, 백업 bak_20261218_vibemanager:32 Namespace Vimaestro, t_orch_awake.js:36 [Vimaestro.Power]. 10:44:27 실행: Vimaestro false, VibeManager true",
+      "targets": [
+        "tools/VibeManager/test/t_orch_awake.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "전: const probe = aw.helperScript(999999).split('; ').slice(0, 3).concat([\"Write-Output ('AWAKE_ON ' + [Vimaestro.Power]::SetThreadExecutionState($f))\"]).join('; '); 후: const hs = aw.helperScript(999999); const ns = (hs.match(/Add-Type -Namespace (\\w+)/) || [])[1] || 'VibeManager'; const probe = hs.split('; ').slice(0, 3).concat([`Write-Output ('AWAKE_ON ' + [${ns}.Power]::SetThreadExecutionState($f))`]).join('; ');",
+      "verify": "node tools/VibeManager/test/t_orch_awake.js · 지금 PASS 33 FAIL 1(12번) · 반영 뒤 기대 FAIL 0, 12번 PASS(AWAKE_ON 0 아닌 값)",
+      "rollback": "t_orch_awake.js 36줄을 전 문장으로 되돌림(.bak_ 사본)",
+      "level": "L2",
+      "levelWhy": "같은 서명 과거 사건 0건, 시험 1개 항목 1건 실패. 원인은 이름 변경 때 남은 옛 이름 1곳(test 폴더 Vimaestro. 검색 1건)",
+      "recurSig": {
+        "rules": [
+          "R12|S2|t_orch_awake.js"
+        ],
+        "funcs": [
+          "tools/VibeManager/test/t_orch_awake.js:probe"
+        ],
+        "events": []
+      },
+      "doneProbe": [
+        {
+          "file": "tools/VibeManager/test/t_orch_awake.js",
+          "has": "const ns = (hs.match(/Add-Type -Namespace (\\w+)/) || [])[1] || 'VibeManager';"
+        }
+      ],
+      "impact": "fix"
+    },
+    "followups": []
+  },
+  "proposal": "20261218104454_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261218104454_INC",
+    "at": "2026-12-18T10:44:54+09:00"
+  },
+  "progressAt": "2026-12-18T10:44:54+09:00",
+  "gone": true
+}

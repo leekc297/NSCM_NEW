@@ -156,7 +156,9 @@
     }
   ],
   "recurSig": {
-    "rules": [],
+    "rules": [
+      "R12|S5|orch-usercheck.vmoCadence | undefined is not a function"
+    ],
     "funcs": [
       {
         "file": "orch-selfcheck.js",

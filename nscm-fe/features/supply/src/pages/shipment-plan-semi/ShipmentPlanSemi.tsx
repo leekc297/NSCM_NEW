@@ -12,6 +12,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { apiClient } from '@foundation/apis';
 import { IcMeasureSelect } from '@foundation/assets';
 import type { HotkeyConfig, PageProps } from '@foundation/models';
+import { useMutation } from '@foundation/query-client';
 import type { EditTracker } from '@foundation/utils';
 import { MainTitle, saveTitleSet, SubTitle } from '@shared/components';
 import { useTabBtnPermissions, useTabComboQueries, useTabProcQuery } from '@shared/hooks';
@@ -67,6 +68,12 @@ export const ShipmentPlanSemi = ({ tabId, title }: PageProps<MENU_ID>) => {
   const mainTrackerRef = useRef<EditTracker>();
 
   const sc = useShipmentPlanSemiStore(s => s.searchCondition);
+  // F6 Condition 저장 대상 — Plan Date/Type/Seq 는 저장하지 않는다(사용자 지시 2026-12-17, 항상 최신 자동선택.
+  //   종전 2026-10-13 의 plan date 저장 opt-in 은 폐기). planStartYyyymmdd 는 공용 날짜 제외 규칙으로 빠진다.
+  const conditionParam = useMemo(() => {
+    const { planType: _planType, planSeq: _planSeq, ...rest } = sc;
+    return rest;
+  }, [sc]);
   const set = useShipmentPlanSemiStore(s => s.setSearchCondition);
   const filters = useShipmentPlanSemiStore(s => s.filters);
   const setFilter = useShipmentPlanSemiStore(s => s.setFilter);
@@ -217,7 +224,21 @@ export const ShipmentPlanSemi = ({ tabId, title }: PageProps<MENU_ID>) => {
     return false;
   };
 
-  const saveFixDataset = async (action: 'FIX' | 'UNFIX', fixReason: string): Promise<boolean> => {
+  // 저장 SP 호출(SAVE/FIX/UNFIX)을 useMutation 으로 감싼다 — raw apiClient.post 는 react-query 밖이라
+  //   MDIContainer 의 useIsBusy([tabId]) 전역 스피너가 저장 중에 뜨지 않는다(SCP0009 동일 패턴). 저장은
+  //   비멱등이라 retry:0 필수 — 전역 mutations.retry 기본값이 실패분을 재전송하면 중복 저장된다.
+  const { mutateAsync: saveProcAsync } = useMutation({
+    mutationKey: [tabId, SHEETS.MAIN, 'SAVE'],
+    retry: 0,
+    mutationFn: (args: { path: string; payload: { data: string; sesUserId: string } }) =>
+      apiClient.post<{
+        o_rc1?: { RESULT_CODE?: string; RESULT_MSG?: string; ERR_MESSAGE?: string }[];
+      }>(args.path, args.payload),
+  });
+  // 연타 가드(저장·Fix·Unfix 공용) — 스피너가 뜨기 전 찰나의 재진입으로 저장이 두 번 나가는 것을 막는다.
+  const savingRef = useRef(false);
+
+  const runFixSave = async (action: 'FIX' | 'UNFIX', fixReason: string): Promise<boolean> => {
     // Fix/Unfix 는 "선택 셀" 기반(AS-IS SaveData_FixInfo, 사용자 결정 2026-10-13) — 편집(EditTracker)이
     //   아니라 그리드에서 선택한 날짜 셀을 대상으로 한다. 일반 저장(handleSave)만 EditTracker(buildSaveRows).
     const grid = mainGridRef.current;
@@ -240,10 +261,10 @@ export const ShipmentPlanSemi = ({ tabId, title }: PageProps<MENU_ID>) => {
     // SCM_ADM_PROC_M(PROC_NM=PKG_SCP0010.P_SCP0010_SAVE_SEMI_FIX_DS) 등록 COL_NM = data/sesUserId
     //   (ora.py 실측, iter-2) — pData/pUserId 로 보내면 name-lookup 바인딩이 NULL 처리돼 저장이
     //   빈 값으로 실행된다.
-    const res = await apiClient.post<{ o_rc1?: { RESULT_CODE?: string; RESULT_MSG?: string }[] }>(
-      `/${MENU_ID}/${SHEETS.MAIN}/${action}/call-proc`,
-      { data: buildSavePayloadJson(rows), sesUserId: useSessionStore.getState().session.userId ?? '' }
-    );
+    const res = await saveProcAsync({
+      path: `/${MENU_ID}/${SHEETS.MAIN}/${action}/call-proc`,
+      payload: { data: buildSavePayloadJson(rows), sesUserId: useSessionStore.getState().session.userId ?? '' },
+    });
     if (isSaveResultFailure(res)) {
       void setAlert({
         type: 'alert',
@@ -263,6 +284,15 @@ export const ShipmentPlanSemi = ({ tabId, title }: PageProps<MENU_ID>) => {
     mainTrackerRef.current?.clearChanges();
     setFilter();
     return true;
+  };
+  const saveFixDataset = async (action: 'FIX' | 'UNFIX', fixReason: string): Promise<boolean> => {
+    if (savingRef.current) return false;
+    savingRef.current = true;
+    try {
+      return await runFixSave(action, fixReason);
+    } finally {
+      savingRef.current = false;
+    }
   };
 
   const handleFix = () => {
@@ -387,7 +417,7 @@ export const ShipmentPlanSemi = ({ tabId, title }: PageProps<MENU_ID>) => {
   //   03 §6#4)라 이 activity 범위에서 분기 배선하지 않는다 — 일반 저장 SP 로만 전송(확인 필요 남김).
   // WEEKLY SP 버튼코드. SCM_ADM_MNU_BTN_MPG_M(SCP0010/main) 에 API P_SCP0010_WEEKLY_SAVE 매핑 필요.
   const SAVE_WEEKLY_BTN = 'SAVE_WEEKLY';
-  const handleSave = async () => {
+  const runSave = async () => {
     // AS-IS SaveData_Main(.cs:2124-2132)도 Get_IsSaveYn()(SCP0013_GET_PLAN_TYPE_SAVE_YN, MSG00182)를
     //   호출한다(design 01 §5-1 — Fix/Unfix/New 와 동일 SP 를 공유, 체크리스트가 영역3 항목으로
     //   분류해 놓아 4회차 감사 동안 이 가드 자체가 handleSave 에 배선되지 않은 채 누락돼 있었다
@@ -460,13 +490,11 @@ export const ShipmentPlanSemi = ({ tabId, title }: PageProps<MENU_ID>) => {
     // 인터셉터가 SP 실패(O_RESULT_CURSOR CODE<>0)를 throw 하므로 잡아서 알림으로 띄운다.
     let res;
     try {
-      res = await apiClient.post<{
-        o_rc1?: { RESULT_CODE?: string; RESULT_MSG?: string; ERR_MESSAGE?: string }[];
-      }>(
-        // `/${MENU_ID}/${SHEETS.MAIN}/SAVE/call-proc`,
-        `/${MENU_ID}/${SHEETS.MAIN}/${isWeeklySave ? SAVE_WEEKLY_BTN : 'SAVE'}/call-proc`,
-        { data: buildSavePayloadJson(rows), sesUserId: useSessionStore.getState().session.userId ?? '' }
-      );
+      res = await saveProcAsync({
+        // path: `/${MENU_ID}/${SHEETS.MAIN}/SAVE/call-proc`,
+        path: `/${MENU_ID}/${SHEETS.MAIN}/${isWeeklySave ? SAVE_WEEKLY_BTN : 'SAVE'}/call-proc`,
+        payload: { data: buildSavePayloadJson(rows), sesUserId: useSessionStore.getState().session.userId ?? '' },
+      });
     } catch (e) {
       void setAlert({
         type: 'alert',
@@ -496,6 +524,15 @@ export const ShipmentPlanSemi = ({ tabId, title }: PageProps<MENU_ID>) => {
     tracker?.clearChanges();
     setInsertedRows(null);
     setFilter();
+  };
+  const handleSave = async () => {
+    if (savingRef.current) return;
+    savingRef.current = true;
+    try {
+      await runSave();
+    } finally {
+      savingRef.current = false;
+    }
   };
 
   // BOD 팝업 — AS-IS SpdMain_CellClick(.cs:4683-4706). 잠긴 Plan Type 이면 열지 않는다.
@@ -546,11 +583,7 @@ export const ShipmentPlanSemi = ({ tabId, title }: PageProps<MENU_ID>) => {
         excelFileName='ShipmentPlanSemi'
         useHotkey={true}
         hotkeyConfig={hotkeyConfig}
-        searchParam={sc}
-        // Condition(F6) 저장 시 plan date(planStartYyyymmdd)도 보존 — 기본 날짜 제외 규칙에서 예외 처리
-        //   (사용자 요청 2026-10-13). planType/planSeq 는 날짜형이 아니라 이미 저장되며, plan date 까지
-        //   복원되어야 3단(date→type→seq)이 저장값대로 일관되게 살아난다(restoreSearchConditions).
-        conditionIncludeKeys={['planStartYyyymmdd']}
+        searchParam={conditionParam}
         customButtons={[
           hasButton('NEW') && { label: t(LBL.NEW, '_New'), action: handleNew, disabled: !canOperate },
           hasButton('FIX') && { label: t(LBL.FIX, '_Fix'), action: handleFix, disabled: !canOperate },

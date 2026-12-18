@@ -1,0 +1,142 @@
+{
+  "id": "20261218025449_SELF",
+  "at": "2026-12-18T02:54:49+09:00",
+  "ms": 1797530089303,
+  "source": "self",
+  "status": "applied",
+  "sig": "report.md 작성과 gate_pass rn",
+  "title": "REPORT.md 작성과 GATE_PASS(SAMWON 확인 기대값을 BATCH JOB 시작 뒤 수정 0건으로 바로잡음)",
+  "evidence": "요청 끝 조건: Doc/vm_multi_project/proj_cfg/GATE_PASS(표, 시험 결과, 남은 NSCM 전용 목록을 REPORT.md 에 적은 뒤). 종전 안 20261217230712_SELF_2 는 v1, v2, 시험 통과, v3 기대값 'SAMWON 변경 0 줄'이 2026-12-02 미커밋 17줄 때문에 fail. 12-18 진단 측정: SAMWON git status 17줄, BATCH JOB 시작 2026-12-17 22:56:37 뒤 수정 0건(최대 수정 2026-12-02 09:54:17), nscm-fe 0줄, nscm-be 0줄 (반영 실패한 20261217230712_SELF_2 를 고친 안 · 원인 세 번째 확인 항목의 승인된 기대값 'SAMWON 저장소 변경 0 줄'이 반영 전부터 맞지 않는 값이었음. git -C C:/Projects/SAMWON_PartnerERP status --porcelain 17줄은 2026-12-02 09:27~09:54 에 생긴 미커밋 변경이고 마지막 커밋은 2026-04-06 20:34 임(repair_20261217230712_SELF_2.json result.verify_items n3). 12-18 진단 때 다시 잰 값: SAMWON git status 17줄, -uall 3887개 중 BATCH JOB 시작(.vibe/orch/batches/B20261217_161711.md:3 '시작 2026-12-17 22:56:37') 뒤 수정 0건, 최대 수정 시각 2026-12-02 09:54:17. nscm-fe 0줄, nscm-be 0줄. 반영 내용(REPORT.md, GATE_PASS 생성)은 v1, v2 통과, t_proj_cfg.js 24/24, run_all.js 350/350 FAIL 0(02:44:08)으로 문제 없음. 실패 처리(02:45:41)로 두 파일이 복원되어 지금 폴더에는 NSCM_FIXED_T)",
+  "targets": [
+    "Doc/vm_multi_project/proj_cfg/REPORT.md",
+    "Doc/vm_multi_project/proj_cfg/GATE_PASS"
+  ],
+  "before_after": "없음 → REPORT.md = 표 링크(NSCM_FIXED_TABLE.md), t_proj_cfg.js 와 run_all.js 출력과 시각, 남은 NSCM 팩 전용 목록(extension.js:26,105 legacy 기본값 nscm-fe, orch-dict.js:16 NSCM_VAL, vibe-merge.js 55,182,469,472,484 시험 자료, orch-busy.js:13 FILE_RE, :80 SHARED, workbench.js:4630~4660 pickFromAsisList, 실행 hook 2개 check-work-mode.ps1, auto-improve-on-stop.js). SAMWON 저장소는 12-02 미커밋 17줄이 있고 BATCH JOB 시작 뒤 수정 0건임을 적음. hold/RESUME_SAMWON_PB 없음(보류 유지)을 적음. GATE_PASS 는 REPORT.md 작성 뒤 생성",
+  "verify": "v1: python -c \"import os;print(os.path.exists('Doc/vm_multi_project/proj_cfg/REPORT.md'),os.path.exists('Doc/vm_multi_project/proj_cfg/GATE_PASS'))\" 반영 전 False False → 반영 뒤 기대 True True. v2: REPORT.md 에서 줄 머리 '## 표', '## 시험 결과', '## 남은 NSCM 전용' 검색, 반영 전 파일 없음 → 반영 뒤 기대 3개 True. v3: git status --porcelain -- nscm-fe, -- nscm-be 줄 수와, git -C C:/Projects/SAMWON_PartnerERP status --porcelain -uall 파일 중 수정 시각이 2026-12-17 22:56:37 보다 늦은 파일 수를 python 으로 셈. 반영 전 nscm-fe 0, nscm-be 0, SAMWON 기준 뒤 수정 0건(git status 17줄은 12-02 미커밋분이라 기대값에 넣지 않음) → 반영 뒤 기대 그대로 0, 0, 0건(이 안은 Doc 아래 파일 2개만 만듦)",
+  "rollback": "Doc/vm_multi_project/proj_cfg/REPORT.md, GATE_PASS 2개 삭제",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18 02:54:49",
+      "by": "VMO",
+      "what": "추가 항목 1건 포함됨(반영 실패한 20261217230712_SELF_2 에서): 결과 확인 v3 기대값 바로잡기: SAMWON 저장소 변경 0 줄 → BATCH JOB 시작 뒤 수정 0건"
+    },
+    {
+      "at": "2026-12-18T02:55:09+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T02:55:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10916, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 02:53:18), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0255"
+    },
+    {
+      "at": "2026-12-18T02:55:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T02:57:32+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18T02:57:32+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 반영 전 → 반영 뒤. v1 False False → True True. v2 파일 없음 → 3절 True. v3, v4 nscm-fe 0, nscm-be 0, SAMWON 기준 뒤 수정 0건(17줄, 최대 수정 2026-12-02 09:54:17) → 같은 값(02:55:57 → 02:57:03). node tools/VibeManager/test/t_proj_cfg.js 02:56:22 'ALL PASS 24/24'. python tools/Docs/doc_style.py REPORT.md '문장 26 | 위반 0'. 고친 VM · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/REPORT.md.style.csv",
+      "log": ".vibe\\logs\\2026-12-18T02-55-36_20261218025449SELF_claude_orch.log",
+      "sec": 110,
+      "costUsd": 1.0134764,
+      "files": [
+        "Doc/_doc_style/REPORT.md.style.csv",
+        "tools/VibeManager/orch-verify.js",
+        "Doc/vm_multi_project/proj_cfg/GATE_PASS",
+        "Doc/vm_multi_project/proj_cfg/REPORT.md"
+      ]
+    },
+    {
+      "at": "2026-12-18T03:01:43+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10920, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "work": true,
+  "newFiles": [
+    "Doc/vm_multi_project/proj_cfg/REPORT.md",
+    "Doc/vm_multi_project/proj_cfg/GATE_PASS"
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261217_161711",
+  "kind": "fix",
+  "changeKind": "request",
+  "repairOf": "20261217230712_SELF_2",
+  "repairRoot": "20261217230712_SELF_2",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797530106475,
+  "autoFp": "4e6aad42c2",
+  "applyStartMs": 1797530136560,
+  "aiEndMs": 1797530246425,
+  "verifyJudge": {
+    "at": "2026-12-18T02:57:32+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0255",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797530252372,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python os.path.exists 반영 전 'False False'(02:55) → 반영 뒤 'True True'(02:57)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python re 줄 머리 검색 '## 표', '## 시험 결과', '## 남은 NSCM 전용' 반영 전 파일 없음 → 반영 뒤 [True, True, True]"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "git status --porcelain -- nscm-fe, -- nscm-be 와 SAMWON -uall 수정 시각 비교. 반영 전 02:55:57 'nscm-fe 0 nscm-be 0 samwon_status 17 uall 3887 late 0 max 2026-12-02 09:54:17' → 반영 뒤 02:57:03 같은 값"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "기대 0, 0, 0건 = 반영 뒤 nscm-fe 0, nscm-be 0, BATCH JOB 시작(2026-12-17 22:56:37) 뒤 SAMWON 수정 0건. git status 17줄은 12-02 미커밋분으로 기대값에서 뺌"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/proj_cfg/REPORT.md",
+      "Doc/vm_multi_project/proj_cfg/GATE_PASS"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. v1 False False → True True. v2 파일 없음 → 3절 True. v3, v4 nscm-fe 0, nscm-be 0, SAMWON 기준 뒤 수정 0건(17줄, 최대 수정 2026-12-02 09:54:17) → 같은 값(02:55:57 → 02:57:03). node tools/VibeManager/test/t_proj_cfg.js 02:56:22 'ALL PASS 24/24'. python tools/Docs/doc_style.py REPORT.md '문장 26 | 위반 0'. 고친 VM .js 0개라 node --check 대상 없음. run_all.js 는 지시대로 미실행(묶음 끝 VMO 게이트)",
+    "obsolete": null,
+    "note": "REPORT.md 의 run_all.js 값은 직전 반영 20261217230712_SELF_2 때 잰 02:41:34~02:44:08 결과이고 문서에 그 사실을 적음. 소스 다시 확인 결과: pickFromAsisList 는 workbench.js:4629~4660, auto-improve-on-stop.js 는 nscm, GSCM 문자열 0줄이고 :16 harness.json 직접 경로만 있음, check-work-mode.ps1 는 :15, 30, 47, 55, vibe-merge.js 55, 182 = 주석이고 469, 472, 484 = 자기 시험 자료. hold/RESUME_SAMWON_PB 는 Doc/vm_multi_project, .vibe 아래 0개.",
+    "followups": []
+  },
+  "snap": "prop_20261218025449_SELF",
+  "earlyClosed": "2026-12-18T02:57:32+09:00"
+}

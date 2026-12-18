@@ -83,6 +83,22 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     chk('집계: 자가진단 게이트 S2 포함 n 2 합 660 중앙값 330 최대 360 fail 1', a.n === 2 && a.sec === 660 && a.medianSec === 330 && a.maxSec === 360 && a.fail === 1, JSON.stringify(sc));
     chk('집계: 자가진단 게이트 S2 미포함 n 1 합 2, 정기 S2 포함 n 1 합 372', b.n === 1 && b.sec === 2 && c.n === 1 && c.sec === 372, JSON.stringify(sc));
     const ac = ds.applyCost || {}; chk('집계: applyCost 게이트 660초, 개선안 반영 AI 0회, 건당 null(뒤 시험의 Claude 건수를 바꾸지 않게 AI 사건은 넣지 않음)', ac.gateSec === 660 && ac.n === 0 && ac.aiSec === 0 && ac.perApplySec === null, JSON.stringify(ac)); }
+  // 개선안 20261214065558_SELF: failTop = why, S2 포함 여부별 failIds 항목 수 상위(건수 내림차순, 같으면 id 순). failIds 없는 옛 기록은 세지 않음
+  { const G2 = '시험 failTop 점검';
+    ev.emit('selfcheck', { why: G2, ran: ['S1', 'S2'], sec: 5, fail: 2, failIds: ['S2', 'S8'] }); ev.emit('selfcheck', { why: G2, ran: ['S1', 'S2'], sec: 6, fail: 2, failIds: ['S2', 'S5'] });
+    ev.emit('selfcheck', { why: G2, ran: ['S1', 'S2'], sec: 7, fail: 1 }); ev.emit('selfcheck', { why: G2, ran: ['S1'], sec: 1, fail: 0, failIds: [] });
+    const sc2 = im.digest(7).selfchecks || []; const r2 = sc2.find(r => r.why === G2 && r.withS2) || {}; const r1x = sc2.find(r => r.why === G2 && !r.withS2) || {};
+    chk('집계: failTop = S2 2, S5 1, S8 1(옛 기록 제외, 같은 수는 id 순), S2 미포함 행 failTop 빈 배열', JSON.stringify(r2.failTop) === '[{"id":"S2","n":2},{"id":"S5","n":1},{"id":"S8","n":1}]' && Array.isArray(r1x.failTop) && r1x.failTop.length === 0 && sc2.every(r => Array.isArray(r.failTop)), JSON.stringify(sc2.filter(r => r.why === G2))); }
+  // 개선안 20261217160306_SELF: newFail = newIncidents 1 이상 회차 수, failItemsMedian = e.fail 중앙값. fail 은 종전대로 어긋난 항목 1개 이상 회차 수
+  { const G3 = '시험 newFail 점검';
+    ev.emit('selfcheck', { why: G3, ran: ['S1'], sec: 1, fail: 5, newIncidents: 0 }); ev.emit('selfcheck', { why: G3, ran: ['S1'], sec: 1, fail: 3, newIncidents: 1 });
+    const r3 = (im.digest(7).selfchecks || []).find(r => r.why === G3) || {};
+    chk('집계: 자가진단 newFail 1, failItemsMedian 4, fail 2, n 2', r3.n === 2 && r3.fail === 2 && r3.newFail === 1 && r3.failItemsMedian === 4, JSON.stringify(r3)); }
+  // 개선안 20261217160306_SELF: 알림(notice true)은 incidents 에서 빼고 notices 로 셈. 앞 시험이 남긴 상태 기준 전후 차이만 봄
+  { const d0 = im.digest(7); const NS = 'R19|awake|TSTN001';
+    watch.raise('R19', { notice: true, screen: 'TSTN001', sig: NS, title: '알림 시험', evidence: {} }); watch.raise('R4', { screen: 'TSTN002', sig: 'R4|admit|TSTN002', title: '일반 사건 시험', evidence: {} });
+    const d1 = im.digest(7); const n0 = (d0.notices && d0.notices.total) || 0;
+    chk('집계: 알림 1건, 일반 사건 1건 → incidents.total +1, notices.total +1, incidents.topRepeats 에 알림 서명 없음, topRepeats 행에 files', d1.incidents.total - d0.incidents.total === 1 && d1.notices && d1.notices.total - n0 === 1 && !d1.incidents.topRepeats.some(r => r.sig === NS) && d1.notices.topRepeats.some(r => r.sig === NS) && d1.incidents.topRepeats.every(r => typeof r.files === 'number'), JSON.stringify({ i0: d0.incidents.total, i1: d1.incidents.total, n0, n1: d1.notices && d1.notices.total })); }
   // 개선안 20261209075233_REVIEW: 안 3건 반영 호출 6번(3, 2, 1번). 되돌림 이력은 기간 안 2줄만 셈. 쓴 기록과 개선안 파일은 끝에 되돌림
   { const evF = ev.file(); const ev0 = fs.readFileSync(evF, 'utf8'); const t = Date.now() - 100000; const pd = path.join(vibeDir, 'orch', 'proposals'); const had = fs.existsSync(pd); fs.mkdirSync(pd, { recursive: true });
     const W1 = '먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남'; const longT = '나'.repeat(150); const pf = [];
@@ -209,10 +225,21 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     const dp = sc.diagPrompt({ proposalMaxPerDiag: 5 }, '.vibe/orch/selfcheck/diag_in.json');
     chk('자가진단 지시문에 VERIFY_RULE(재현 232523_SELF 입력)', dp.includes(VR) && dp.includes('대상 밖 파일 상태에 걸린 절대값을 적지 않는다') && dp.includes('.vibe/orch/selfcheck/diag_in.json'));
     chk('반영 실패 진단 지시문에 VERIFY_RULE', sc.repairPrompt('.vibe/orch/selfcheck/repair_x.json').includes(VR));
+    // 개선안 20261216170404_SELF: 생성물(index.csv) 기대값은 반영 직전 N → N-K 상대값
+    chk('자가진단, 반영 실패 진단 지시문에 생성물 상대 기대값 규칙', typeof sc.GEN_VERIFY_RULE === 'string' && sc.GEN_VERIFY_RULE.includes('N → 반영 뒤 N-K') && sc.GEN_VERIFY_RULE.includes('index.csv') && dp.includes(sc.GEN_VERIFY_RULE) && sc.repairPrompt('.vibe/orch/selfcheck/repair_x.json').includes(sc.GEN_VERIFY_RULE));
     vi.init({ paths: () => p, noTimer: true, memDir: path.join(root, 'mem'), planFile: path.join(root, 'plan.md'), vmDir: path.join(root, 'tools', 'VibeManager') });
     let vp = ''; try { vp = vi.buildPrompt({ visionMaxPerRun: 3 }); } catch (e) { vp = `ERR ${e.message}`; }
     chk('Overall Review 지시문에 VERIFY_RULE', vp.includes(VR), vp.slice(0, 80));
-    chk('L3 진단 지시문에 VERIFY_RULE', la.structPrompt({ key: 'L3|applyfail|doc_style.py', runs: [] }).includes(VR)); }
+    chk('L3 진단 지시문에 VERIFY_RULE', la.structPrompt({ key: 'L3|applyfail|doc_style.py', runs: [] }).includes(VR));
+    // 개선안 20261217121958_SELF: 개선안을 만드는 지시문 5곳에 doneProbe 문구([반영 확인 줄])와 형식 칸
+    { const T = '[반영 확인 줄]'; const ag = fs.readFileSync(path.join(dir, 'orch-agent.js'), 'utf8'); const am = /const DONE_PROBE_NOTE = '([^']+)'/.exec(ag);
+      chk('doneProbe: orch-ladder DONE_PROBE_NOTE = orch-agent.js 문구', typeof la.DONE_PROBE_NOTE === 'string' && la.DONE_PROBE_NOTE.startsWith(T) && (!am || am[1] === la.DONE_PROBE_NOTE), la.DONE_PROBE_NOTE);
+      let cp = ''; try { cp = require(path.join(dir, 'orch-consult')).buildPrompt({ consultMaxPerRun: 3 }, [], ''); } catch (e) { cp = `ERR ${e.message}`; }
+      const five = { selfcheck: dp, vision: vp, ladderL3: la.structPrompt({ key: 'L3|applyfail|doc_style.py', runs: [] }), ladderL4: la.conceptPrompt({ key: 'L4|struct|x.js', runs: [] }), consult: cp };
+      const bad = Object.keys(five).filter(k => !(five[k].includes(T) && five[k].includes('"doneProbe"')));
+      chk('doneProbe: 자가진단, 큰 그림 점검, 사다리 L3, L4, 컨설팅 지시문에 문구와 형식 칸', bad.length === 0, bad.join(',') + ' ' + cp.slice(0, 80));
+      const md = fs.readFileSync(path.join(dir, '..', '..', '.claude', 'agents', 'vm-orchestra.md'), 'utf8');
+      chk('doneProbe: vm-orchestra.md 결과 JSON 형식에 문구와 칸', !fs.existsSync(path.join(dir, '..', '..', '.claude', 'agents', 'vm-orchestra.md')) || (md.includes(T) && md.includes('"doneProbe"'))); } }
   // 개선안 20261122130655_REVIEW: 집계 code = 창 로드 시각 · 설치본보다 오래된 파일 · 창 로드 대기 반영 건수
   { const d0 = im.digest(7); chk('집계 code: 창 로드 기록 없음 → staleFiles 0 · waitingReload 0', d0.code && d0.code.loadedAt === '' && d0.code.staleFiles.length === 0 && d0.code.waitingReload === 0, JSON.stringify(d0.code));
     const ext = path.join(root, 'ext_vm'); const loadMs = Date.now() - 60000; W('ext_vm/old.js', 'x\n'); fs.utimesSync(path.join(ext, 'old.js'), new Date(loadMs - 60000), new Date(loadMs - 60000)); W('ext_vm/new.js', 'y\n'); W('ext_vm/note.md', 'z\n');
@@ -417,6 +444,47 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     chk('applySet: 삭제 안 로그 대상 = skipped(백업 안 함) · outside = 대상 밖 변경 3개(측정 산출물 포함)', s.skipped.join() === 'nscm-be/logs/x.log.bak_20261123_self1121' && s.outside.length === 3, JSON.stringify({ skipped: s.skipped, outside: s.outside }));
     const s0 = im._applySet(snap, null, '', info); chk('applySet: 변경 감지 미실행(files null) = 복사 목록은 대상만', s0.vmCopy.sort().join() === 'orch-a.js,test/t_a.js' && s0.outside.length === 0, JSON.stringify(s0.vmCopy));
     chk("applySet: orch-improve.js 의 readOps( 호출 1곳", (fs.readFileSync(path.join(dir, 'orch-improve.js'), 'utf8').match(/readOps\(/g) || []).length === 1); }
+  // 개선안 20261217111245_SELF: AI 편집 판정 1곳(aiWrote), 되돌리기 1곳(undoApply)
+  { const snap = { kept: ['tools/VibeManager/orch-a.js'], absent: [], skipped: [] };
+    const files = ['tools/VibeManager/orch-a.js', 'tools/VibeManager/vm-settings-env.js', 'tools/VibeManager/orch-selfcheck.js'];
+    const info = { ok: true, ops: [{ file: 'tools/VibeManager/orch-a.js', kind: 'edit' }], shells: ["sed -i 's/old/new/' tools/VibeManager/vm-settings-env.js"] };
+    const s = im._applySet(snap, files, '', info);
+    chk('aiWrote 재현(20261216072202_SELF): 셸로 쓴 대상 밖 VM 파일 = vmCopy, foreign 아님 · 셸이 쓰지 않은 다른 작업 파일 = foreign', s.vmCopy.includes('vm-settings-env.js') && !s.foreign.includes('tools/VibeManager/vm-settings-env.js') && s.foreign.join() === 'tools/VibeManager/orch-selfcheck.js' && s.aiNew.join() === 'tools/VibeManager/vm-settings-env.js', JSON.stringify({ vmCopy: s.vmCopy, foreign: s.foreign, aiNew: s.aiNew }));
+    const j = im._aiWrote(snap, null, info, ['tools/VibeManager/said.js']);
+    chk('aiWrote: 근거 순서 ops, shell, said-nosig, none · 실행 기록 없음 = null', j('tools/VibeManager/orch-a.js').why === 'ops' && j('tools/VibeManager/vm-settings-env.js').why === 'shell' && j('tools/VibeManager/said.js').why === 'said-nosig' && j('tools/VibeManager/orch-selfcheck.js').ai === false && im._aiWrote(snap, null, { ok: false }, null)('x.js').ai === null, '');
+    const src = fs.readFileSync(path.join(dir, 'orch-improve.js'), 'utf8');
+    chk('편집 도구 기록, 셸 명령 읽기 = aiWrote 1줄', src.split('\n').filter(l => /info\.ops|info && info\.ops|\(info\.shells|info && info\.shells/.test(l)).length === 1, ''); }
+  // 개선안 20261216072202_SELF: 저장소 밖 Write 스크립트를 node 로 돌려 고친 대상 밖 파일(scripted) = changed_files 에 적혔을 때만 설치 폴더 복사, 되돌리지 못함 목록
+  { const os = require('os'); const scr = path.join(os.tmpdir(), `vm_t_scripted_${process.pid}.js`); fs.writeFileSync(scr, "const f='tools/VibeManager/vm-settings-env.js'; console.log('ok ' + f);\n");
+    const rel = path.relative(root, scr).replace(/\\/g, '/').toLowerCase();
+    const snap = { kept: ['tools/VibeManager/orch-a.js'], absent: [], skipped: [] };
+    const files = ['tools/VibeManager/orch-a.js', 'tools/VibeManager/vm-settings-env.js', 'tools/VibeManager/orch-selfcheck.js', 'tools/VibeManager/orch-noname.js'];
+    const info = { ok: true, ops: [{ file: 'tools/VibeManager/orch-a.js', kind: 'edit' }, { file: rel, kind: 'write' }], shells: [`node "${scr.replace(/\\/g, '/')}"`] };
+    const said = ['tools/VibeManager/orch-a.js', 'tools/VibeManager/vm-settings-env.js', 'tools/VibeManager/orch-noname.js'];
+    const s = im._applySet(snap, files, '', info, { said });
+    chk('scripted ① 스크립트 편집 + changed_files 의 vm-settings-env.js = vmCopy, ai 에 있고 foreign, aiNew 에 없음', s.vmCopy.includes('vm-settings-env.js') && !s.foreign.includes('tools/VibeManager/vm-settings-env.js') && s.ai.includes('tools/VibeManager/vm-settings-env.js') && !s.aiNew.includes('tools/VibeManager/vm-settings-env.js') && s.scripted.join() === 'tools/VibeManager/vm-settings-env.js', JSON.stringify({ vmCopy: s.vmCopy, foreign: s.foreign, scripted: s.scripted }));
+    chk('scripted ② changed_files 에 없는 다른 작업 파일(orch-selfcheck.js) = foreign 그대로', s.foreign.includes('tools/VibeManager/orch-selfcheck.js') && !s.vmCopy.includes('orch-selfcheck.js'), JSON.stringify(s.foreign));
+    chk('scripted ③ changed_files 에 있으나 명령, 스크립트에 이름 없는 파일(orch-noname.js) = foreign 그대로', s.foreign.includes('tools/VibeManager/orch-noname.js') && !s.vmCopy.includes('orch-noname.js'), JSON.stringify(s.foreign));
+    const so = im._applySet(snap, files, '', info, { said, others: f => /vm-settings-env/.test(f) }); const s0 = im._applySet(snap, files, '', info);
+    const ro = im._revertOutside({ id: 'T_SCR', applyStartMs: 0 }, files, snap, '', info, s.scripted);
+    chk('scripted ④ 반영 실패 때 scripted 파일 = 되돌리지 못함(확인 필요) 목록 · others 이거나 changed_files 없으면 종전(foreign)', ro.left.some(x => x.startsWith('tools/VibeManager/vm-settings-env.js')) && /대상 밖 파일 되돌리지 못함\(확인 필요\): tools\/VibeManager\/vm-settings-env\.js/.test(ro.note) && so.foreign.includes('tools/VibeManager/vm-settings-env.js') && s0.foreign.includes('tools/VibeManager/vm-settings-env.js') && s0.scripted.length === 0, JSON.stringify({ left: ro.left, note: ro.note }));
+    try { fs.unlinkSync(scr); } catch { } }
+  // 개선안 20261217111245_SELF 재현(20261216093801_INC): 묶음 끝 되돌림이 대상 밖 AI 편집도 되돌림 = undoApply
+  { const pid = 'T_UNDO_WAVE'; const sd = path.join(vibeDir, 'orch', 'snap', `prop_${pid}`);
+    W('tools/VibeManager/orch-tgt.js', 'const a = 2;\n'); W(`.vibe/orch/snap/prop_${pid}/files/tools/VibeManager/orch-tgt.js`, 'const a = 1;\n'); W('tools/VibeManager/test/t_task_pick.js', 'chk(1);\nchk(R555);\n');
+    fs.writeFileSync(path.join(sd, 'before.json'), JSON.stringify({ kept: ['tools/VibeManager/orch-tgt.js'], absent: [], skipped: [] }));
+    const info = { ok: true, ops: [{ file: 'tools/vibemanager/orch-tgt.js', kind: 'edit', edits: [{ old: 'const a = 1;', neu: 'const a = 2;', all: false }] }, { file: 'tools/vibemanager/test/t_task_pick.js', kind: 'edit', edits: [{ old: 'chk(1);\n', neu: 'chk(1);\nchk(R555);\n', all: false }] }], shells: [] };
+    const rs = im._undoApply({ id: pid, status: 'applied' }, ['tools/VibeManager/orch-tgt.js', 'tools/VibeManager/test/t_task_pick.js'], { rsOpt: { info, said: [] }, log: '' });
+    const src = fs.readFileSync(path.join(dir, 'orch-improve.js'), 'utf8'); const wf = src.slice(src.indexOf('async function waveFinal('), src.indexOf('/** 진행 중인 묶음'));
+    chk('undoApply: 대상 + 대상 밖 AI 편집(t_task_pick.js R555 줄) 되돌림 · waveFinal.revert 가 undoApply 를 부르고 ro.undone 을 설치 폴더 복사에 더함', R('tools/VibeManager/orch-tgt.js') === 'const a = 1;\n' && R('tools/VibeManager/test/t_task_pick.js') === 'chk(1);\n' && rs.ro && rs.ro.undone.join() === 'tools/VibeManager/test/t_task_pick.js' && /undoApply\(c, e\.files/.test(wf) && /ro\.undone/.test(wf) && !/restoreTargets\(/.test(wf), JSON.stringify({ done: rs.done, ro: rs.ro, t: R('tools/VibeManager/test/t_task_pick.js') })); }
+  // 개선안 20261217111245_SELF 재현: 끊긴 반영 복구(recoverInterrupted)가 대상 밖 AI 편집도 되돌림
+  { const pid = 'T_RECOV_OUT'; const sd = path.join(vibeDir, 'orch', 'snap', `prop_${pid}`);
+    W('tools/VibeManager/orch-out.js', 'const b = 9;\n'); W(`.vibe/orch/snap/prop_${pid}/before.json`, JSON.stringify({ kept: [], absent: [], skipped: [] }));
+    const tu = { type: 'assistant', message: { content: [{ type: 'tool_use', id: 'u1', name: 'Edit', input: { file_path: path.join(root, 'tools/VibeManager/orch-out.js'), old_string: 'const b = 1;', new_string: 'const b = 9;' } }] } };
+    const ld = path.join(vibeDir, 'logs'); fs.mkdirSync(ld, { recursive: true }); fs.writeFileSync(path.join(ld, `2099-01-01T00-00-00_${pid}_claude_orch.log`), `"id": "${pid}"\n${JSON.stringify(tu)}\n`);
+    fs.writeFileSync(path.join(vibeDir, 'orch', 'proposals', `${pid}.json`), JSON.stringify({ id: pid, status: 'applying', self: true, title: '끊긴 반영 복구 시험', evidence: 'e', targets: ['tools/VibeManager/orch-none.js'], before_after: 'b', verify: '', rollback: 'r', history: [] })); // applyStartMs 없음 = 기존 파일로 보고 AI 편집만 되돌림
+    const rr = im.recoverInterrupted(pid, { files: ['tools/VibeManager/orch-out.js'] }); const pr = im.get(pid); try { fs.unlinkSync(path.join(vibeDir, 'orch', 'proposals', `${pid}.json`)); } catch { }
+    chk('recoverInterrupted: 대상 밖 AI 편집(orch-out.js) 되돌림, 이력에 대상 밖 되돌림 문구', R('tools/VibeManager/orch-out.js') === 'const b = 1;\n' && /대상 밖 파일 AI 편집 되돌림: tools\/VibeManager\/orch-out\.js/.test(rr.note || '') && pr && pr.status !== 'applying', JSON.stringify({ note: rr.note, t: R('tools/VibeManager/orch-out.js'), st: pr && pr.status })); }
   // 개선안 20261202201843_SELF 재현: before.json 의 orch-orbit.js 19:55:40, Claude 뒤 변경 = GATE_PASS 1개, 게이트 도중 orch-orbit.js 20:08:51, 새로 어긋난 항목 5건
   { const sc = require(path.join(dir, 'orch-selfcheck')); const g0 = sc.gate, pf0 = sc.preflight; const jRel = 'tools/VibeManager/orch-orbit.js'; const jf = path.join(root, jRel);
     const at = (h, mi, s) => { const d = new Date(); d.setHours(h, mi, s, 0); return d; };
@@ -463,7 +531,81 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     const byInc = ['T_LNK_IA', 'T_LNK_IO'].map(x => im.linkIncidents({ id: `P_${x}`, source: 'agent', evidence: '근거', sig: 's', selfKey: '', incident: x }).join());
     chk('incident 로 가리킨 사건: acting = handler 없음, open = handler.ref 가 그 안 id', byInc.join('|') === '|T_LNK_IO' && ref('T_LNK_IA') === '' && ref('T_LNK_IO') === 'P_T_LNK_IO', JSON.stringify({ byInc, ia: ref('T_LNK_IA'), io: ref('T_LNK_IO') }));
     for (const x of ['T_LNK_IA', 'T_LNK_IO']) fs.unlinkSync(path.join(incD, `${x}.json`));
+    // 개선안 20261212190723_SELF: 같은 서명 안을 다시 올리면(dup) 새 입력의 selfKey 사건을 첫 안에 이음. applied, rejected 안에는 잇지 않음
+    { const o = { title: '같은 서명 사건 잇기 시험', sig: 'dup link sig', evidence: '근거', targets: ['tools/VibeManager/T_DUPL.js'], selfKey: 'S8|DUPX', check: 'S8' };
+      const d1 = im.add(o, 'self'); mkI('T_LNK_DUP', 'R12|S8|DUPX', 'open');
+      const d2 = im.add(o, 'self');
+      chk('같은 서명 두 번째 등록(dup) = 그 사이 생긴 R12|S8|DUPX 사건의 handler.ref 가 첫 안 id', !!d1.id && d2.dup === d1.id && ref('T_LNK_DUP') === d1.id, JSON.stringify({ d1, d2, ref: ref('T_LNK_DUP') }));
+      const x = im.get(d1.id); x.status = 'applied'; im.save(x); mkI('T_LNK_DUP2', 'R12|S8|DUPX', 'open');
+      const d3 = im.add(o, 'self');
+      chk('같은 서명 첫 안이 applied = 새 사건에 잇지 않음', d3.dup === d1.id && ref('T_LNK_DUP2') === '', JSON.stringify({ d3, ref: ref('T_LNK_DUP2') }));
+      for (const y of ['T_LNK_DUP', 'T_LNK_DUP2']) fs.unlinkSync(path.join(incD, `${y}.json`));
+      if (d1.id) fs.unlinkSync(path.join(vibeDir, 'orch', 'proposals', `${d1.id}.json`)); }
     if (a.id) fs.unlinkSync(path.join(vibeDir, 'orch', 'proposals', `${a.id}.json`)); for (const v of Object.values(T)) fs.unlinkSync(path.join(incD, `${v[0]}.json`)); }
+  { // 개선안 20261216235857_INC: 반영 지시문 [고친 모듈의 시험] 줄 = targets 의 VM 모듈을 부르는 시험 목록. VM .js 가 없으면 줄 없음
+    const td = path.join(root, 'tools', 'VibeManager', 'test'); fs.mkdirSync(td, { recursive: true });
+    fs.writeFileSync(path.join(td, 't_ai_gate.js'), "const a = require('../orch-agent');\n"); fs.writeFileSync(path.join(td, 't_unrel.js'), "const b = require('../orch-x');\n");
+    const g1 = im.gatePromptLines(['tools/VibeManager/orch-agent.js']).join('\n');
+    chk('고친 모듈의 시험 줄: orch-agent.js 안 = [고친 모듈의 시험] 과 --only t_ai_gate 있음, t_unrel 없음', g1.includes('[고친 모듈의 시험]') && g1.includes('--only t_ai_gate') && !g1.includes('t_unrel'), g1.slice(0, 400));
+    const g2 = im.gatePromptLines(['Doc/x.md', 'nscm-fe/a.ts']).join('\n');
+    chk('고친 모듈의 시험 줄: VM .js 없는 안 = 줄 없음', !g2.includes('[고친 모듈의 시험]'), g2.slice(0, 120));
+    // 개선안 20261217043754_INC: orchestra.js 를 부르는 시험 45개(t_orbit_ask 14번째, t_orch_bjrun 22번째) = --only 목록에 45개 다 있음, 반영 전 실패 시험은 따로 적음
+    const on = []; for (let i = 1; i <= 43; i++) on.push(`t_oc${String(i).padStart(2, '0')}`); on.splice(13, 0, 't_orbit_ask'); on.splice(21, 0, 't_orch_bjrun');
+    for (const n of on) fs.writeFileSync(path.join(td, `${n}.js`), "const o = require('../orchestra');\n");
+    const g3 = im.gatePromptLines(['tools/VibeManager/orchestra.js'], { detailKeys: ['S2|t_orch_bjrun.js'] }).join('\n');
+    const oc = /--only (\S+)/.exec(g3); const ol = oc ? oc[1].split(',') : [];
+    chk('고친 모듈의 시험 줄: orchestra.js 안 = --only 목록에 t_orbit_ask, t_orch_bjrun 있음, 시험 45개 다 있음', ol.includes('t_orbit_ask') && ol.includes('t_orch_bjrun') && on.length === 45 && on.every(n => ol.includes(n)) && g3.includes('run_all.js tools/VibeManager --only') && g3.includes('orchestra.js: 시험 45개'), g3.slice(0, 300));
+    chk('고친 모듈의 시험 줄: 반영 전 실패 시험 = 명령에 두고 따로 적음', /반영 전부터 실패한 시험[^\n]*t_orch_bjrun/.test(g3), g3.slice(-160));
+    { // 개선안 20261217043756_INC: 줄 함수 = orch-applyprompt.js(HOT 모듈). hotReload 뒤 orch-improve gatePromptLines 가 바뀐 줄을 냄(창 다시 로드 없음)
+      const sc = require(path.join(dir, 'orch-selfcheck.js'));
+      chk('orch-applyprompt.js = HOT_MODULES 에 있음', sc.HOT_MODULES.includes('orch-applyprompt.js'), JSON.stringify(sc.HOT_MODULES));
+      const hp = fs.mkdtempSync(path.join(os.tmpdir(), 'vm_ap_')); const hf = path.join(hp, 'orch-applyprompt.js'); const src0 = fs.readFileSync(path.join(dir, 'orch-applyprompt.js'), 'utf8');
+      fs.writeFileSync(hf, src0, 'utf8'); const repoKey = require.resolve(path.join(dir, 'orch-applyprompt.js')); const keep = require.cache[repoKey];
+      require(hf); require.cache[repoKey] = require.cache[require.resolve(hf)]; // orch-improve 가 부르는 모듈 자리를 시험 사본으로
+      const b1 = im.gatePromptLines(['tools/VibeManager/orch-agent.js']).join('\n');
+      fs.writeFileSync(hf, src0.replace('[고친 모듈의 시험] 고친 모듈을', '[고친 모듈의 시험] HOTNEW 고친 모듈을'), 'utf8'); const ft = new Date(Date.now() + 5000); fs.utimesSync(hf, ft, ft);
+      const hr = sc.hotReload(['orch-applyprompt.js'], { dir: hp });
+      const b2 = im.gatePromptLines(['tools/VibeManager/orch-agent.js']).join('\n');
+      chk('hotReload(orch-applyprompt.js) 뒤 gatePromptLines = 바뀐 줄(HOTNEW), 전에는 없음', hr.hot.includes('orch-applyprompt.js') && !b1.includes('HOTNEW') && b2.includes('[고친 모듈의 시험] HOTNEW'), JSON.stringify({ hr, b2: b2.slice(0, 160) }));
+      if (keep) require.cache[repoKey] = keep; else delete require.cache[repoKey]; fs.rmSync(hp, { recursive: true, force: true });
+    }
+    fs.rmSync(path.join(root, 'tools'), { recursive: true, force: true });
+  }
+  { // 개선안 20261217111246_SELF: doneProbe(반영 뒤 있어야 할 줄)로 이미 반영됐는지 소스로 판정(doneOf)
+    const F = 'tools/VibeManager/T_DONEP.js', G2 = 'tools/VibeManager/T_DONEQ.js'; W(F, 'const a = 1;\n'); W(G2, 'const b = 1;\n');
+    const pd = path.join(vibeDir, 'orch', 'proposals'); const rm = id => { try { fs.unlinkSync(path.join(pd, `${id}.json`)); } catch { } };
+    const L1 = 'const done1 = true;', L2 = 'const done2 = true;';
+    // ① 12-16 04:22 사례: 대기 안이 든 고침을 다른 안이 먼저 넣음 → 타이머(trimDoneFix)가 반영 전 대체로 닫고 넣은 안 id 를 적음
+    const fx = im.add({ title: 'doneProbe 넣은 안', sig: 'dp fix', evidence: 'e', targets: [F], before_after: 'b', verify: 'v', doneProbe: [{ file: F, has: L1 }] }, 'incident');
+    const wt = im.add({ title: 'doneProbe 대기 안 같은 고침', sig: 'dp wait', evidence: 'e', targets: [F], before_after: 'b', verify: 'v', doneProbe: [{ file: F, has: L1 }] }, 'incident');
+    W(F, `const a = 1;\n${L1}\n`); { const x = im.get(fx.id); x.status = 'applied'; x.appliedMs = Date.now(); im.save(x); }
+    const tr = im.trimDoneFix(); const w1 = im.get(wt.id);
+    chk('doneProbe ① 소스에 있는 고침을 든 대기 안 = 타이머가 반영 전 대체, supersededBy = 넣은 안, 이력에 파일:줄', wt.id && w1.status === 'superseded' && w1.supersededBy === fx.id && tr.includes(wt.id) && /T_DONEP\.js:2/.test(JSON.stringify(w1.history)), JSON.stringify({ st: w1.status, by: w1.supersededBy, tr }));
+    // ② 20261217012018_INC 사례: 승인 뒤 반영 차례에서 다른 작업이 먼저 넣은 줄이 있으면 AI 호출 0회로 대체
+    const ap = im.add({ title: 'doneProbe 반영 차례 안', sig: 'dp apply', evidence: 'e', targets: [G2], before_after: 'b', verify: 'v', doneProbe: [{ file: G2, has: L2 }] }, 'incident');
+    W(G2, `const b = 1;\n${L2}\n`); const c0 = calls().length; setMode('apply-ok'); const ar = await im.approve(ap.id, '사용자'); const a2 = im.get(ap.id);
+    chk('doneProbe ② 반영 차례에서 줄이 이미 있음 = AI 호출 0회, 대체', calls().length === c0 && a2.status === 'superseded' && ar && ar.done === true, JSON.stringify({ c: calls().length - c0, st: a2.status, ar }));
+    // ③ probe 일부만 있음 = 닫지 않고 반영 지시문에 남은 줄만 적음
+    W(G2, 'const b = 1;\n'); W(F, `const a = 1;\n${L1}\n`);
+    const pt3 = im.add({ title: 'doneProbe 일부 안', sig: 'dp part', evidence: 'e', targets: [F, G2], before_after: 'b', verify: 'v', doneProbe: [{ file: F, has: L1 }, { file: G2, has: L2 }] }, 'incident');
+    im.trimDoneFix(); const p3 = im.get(pt3.id); const dl = im._doneLines(p3).join('\n'); const d3 = im.doneOf(p3);
+    chk('doneProbe ③ 일부만 있음 = 대기 유지, 지시문에 남은 줄만(T_DONEQ.js) 적음', p3.status === 'pending' && d3.part === true && d3.miss.length === 1 && /남은 1개만/.test(dl) && /T_DONEQ\.js 'const done2/.test(dl) && !/T_DONEP\.js 'const done1/.test(dl), dl.slice(0, 300));
+    for (const id of [fx.id, wt.id, ap.id, pt3.id]) rm(id); fs.rmSync(path.join(root, 'tools', 'VibeManager'), { recursive: true, force: true });
+  }
+  // 뒤 시험의 Claude 건수, 비용 기준을 바꾸지 않게 파일 끝(상태 조회 앞)에 둠
+  // 개선안 20261215235349_REVIEW: 용도별 비용. orch 개선안 반영 0.5 USD(claude.end), prompt 0.25 USD(claude.end) + session 만 있는 claude.result 0.1(prompt 세션) + 세션 모르는 claude.result 0.05 → 미확인
+    { const rowsOf = d => Object.fromEntries((d.claude.byPurpose || []).map(r => [r.key, r])); const c0 = n => n || 0;
+      const a = im.digest(7); const ra = rowsOf(a);
+      ev.emit('claude.start', { wb: 0, source: 'orch', label: '개선안 반영 비용 시험', childPid: 880101, session: 'sess-cost-a' }); ev.emit('claude.end', { wb: 0, source: 'orch', label: '개선안 반영 비용 시험', exit: 0, ms_run: 1000, childPid: 880101, session: 'sess-cost-a', costUsd: 0.5 });
+      ev.emit('claude.start', { wb: 0, source: 'prompt', label: '', childPid: 880102, session: 'sess-cost-p' }); ev.emit('claude.end', { wb: 0, source: 'prompt', label: '', exit: 0, ms_run: 1000, childPid: 880102, costUsd: 0.25 });
+      ev.emit('claude.result', { session: 'sess-cost-p', isError: false, turns: 1, costUsd: 0.1 }); ev.emit('claude.result', { session: 'sess-cost-x', isError: false, turns: 1, costUsd: 0.05 });
+      const b = im.digest(7); const rb = rowsOf(b); const dd = k => Math.round((c0((rb[k] || {}).costUsd) - c0((ra[k] || {}).costUsd)) * 1000) / 1000;
+      const sum = Math.round((b.claude.byPurpose || []).reduce((s, r) => s + r.costUsd, 0) * 1000) / 1000;
+      chk('집계: 용도별 costUsd · 개선안 반영 +0.5, 프롬프트 +0.35(세션 결과 0.1 포함), 미확인 +0.05, 행마다 costUsd, costN 칸, 합계 = claude.costUsd',
+        dd('orch 개선안 반영') === 0.5 && dd('prompt 프롬프트') === 0.35 && dd('미확인') === 0.05 && (b.claude.byPurpose || []).every(r => typeof r.costUsd === 'number' && typeof r.costN === 'number') && Math.abs(sum - b.claude.costUsd) < 0.002 && Math.round((b.claude.costUsd - a.claude.costUsd) * 1000) / 1000 === 0.9,
+        JSON.stringify({ rows: b.claude.byPurpose, sum, total: b.claude.costUsd }));
+      const ub = im.claudeByPurpose([{ type: 'claude.start', source: 'prompt', label: '', session: 's1' }, { type: 'claude.end', source: 'orch', label: '개선안 반영 R1', exit: 0, ms_run: 1000, costUsd: 0.5 }, { type: 'claude.end', source: 'prompt', label: '', exit: 0, ms_run: 500, costUsd: 0.25 }, { type: 'claude.result', session: 's1', costUsd: 0.1 }, { type: 'claude.result', session: 's1', costUsd: 0.3 }]);
+      const ubk = Object.fromEntries(ub.map(r => [r.key, r.costUsd])); chk('집계: claudeByPurpose 비용 = 개선안 반영 0.5, 프롬프트 0.25 + 세션 누적 0.3 = 0.55', ubk['orch 개선안 반영'] === 0.5 && ubk['prompt 프롬프트'] === 0.55 && !('미확인' in ubk), JSON.stringify(ub)); }
   const m = im.meta(); chk('상태 조회', m.enabled === true && m.pending === 0 && !!m.lastAt, JSON.stringify(m).slice(0, 160));
   im.dispose(); agent.dispose(); watch.dispose(); st.dispose(); await sleep(100);
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }

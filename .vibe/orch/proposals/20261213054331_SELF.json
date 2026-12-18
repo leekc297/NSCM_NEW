@@ -3,7 +3,7 @@
   "at": "2026-12-13T05:43:31+09:00",
   "ms": 1797108211129,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/workbench.js|명령글로시작하는프롬프트는본문을ccut없이글자로붙임n줄제한과showmore",
   "title": "사용자 지시 R567 같은 문제: tools/VibeManager/workbench.js:3772 '/명령 글' 로 시작하는 프롬프트는 본문을 .ccut 없이 글자로 붙임. 3줄 제한과 Show more 단추가 붙지 않아 긴 글이 전부 보임(VMA, VMU 공",
   "evidence": "규칙 R567 \"작업 창 CONSOLE 의 프롬프트 글은 3줄까지 보이고 넘치면 Show more 로 펼치고 Show less 로 접으며, 첨부 표시는 줄 수에 넣지 않음\" (원래 지시 2026-12-10 10:22 \"프롬프트 입력값에 대해서 CONSOLE 에 보일 때는 2줄로 표기 3줄 이상일때는 3줄 Show more ... 클릭 시 확장해서 보여줄 수 있도록 해주세요. 그리고 조금전과 같이 vm이 잠깐 멈춘 상태일때는 멈춘 상태를 표시할 수 있으면 좋겠습니다. 프롬프트 입력 시 나 방금과 같이 \") · tools/VibeManager/workbench.js:3772 if(sm[2])d.appendChild(document.createTextNode(sm[2]));}else d.appendChild(el('span','ccut',t));",
@@ -118,7 +118,47 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T13:20:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T13:20:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10740, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:11:43), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self1320"
+    },
+    {
+      "at": "2026-12-17T13:20:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T13:27:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10742, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T13:27:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전 → 반영 뒤. node --check tools/VibeManager/workbench.js: CHECK_OK(13:21:34) → CHECK_OK(13:22:11). node tools/VibeManager/test/t_ccu_prompt.js: 'ALL PASS' 9건 → 'ALL PASS' 11건('PASS '/명령 + 4줄' 글 = .ccut 안에 명령 이름과 본문', 'PASS '/명령 + 4줄' 글 = 상자 바로 아래 글자 없음'). 커밋된 옛 workbench.js 에 새 시험 실행 = 'FAIL '/명령 +  · 변경 4개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/workbench.js.style.csv, _artifacts/_diagnostics/SCP_CREATE_DATA_PERF_20261217/43_tact_run.py",
+      "log": ".vibe\\logs\\2026-12-17T13-20-55_20261213054331SELF_claude_orch.log",
+      "sec": 200,
+      "costUsd": 1.0048316,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/test/t_ccu_prompt.js",
+        "tools/VibeManager/workbench.js",
+        "_artifacts/_diagnostics/SCP_CREATE_DATA_PERF_20261217/43_tact_run.py"
+      ]
+    },
+    {
+      "at": "2026-12-17T13:35:44+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T13:34:52+09:00"
+    }
+  ],
   "plain": {
     "what": "작업 창 CONSOLE 의 프롬프트 글은 3줄까지 보이고 넘치면 Show more 로 펼치고 Show less 로 접으며, 첨부 표시는 줄 수에 넣지 않음 규칙을 tools/VibeManager/workbench.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -230,5 +270,57 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797481229617,
+  "autoFp": "b7eb5f2848",
+  "applyStartMs": 1797481255686,
+  "aiEndMs": 1797481455715,
+  "verifyJudge": {
+    "at": "2026-12-17T13:24:21+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10742, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261217_self1320",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1797481626291,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_ccu_prompt.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. node --check tools/VibeManager/workbench.js: CHECK_OK(13:21:34) → CHECK_OK(13:22:11). node tools/VibeManager/test/t_ccu_prompt.js: 'ALL PASS' 9건 → 'ALL PASS' 11건('PASS '/명령 + 4줄' 글 = .ccut 안에 명령 이름과 본문', 'PASS '/명령 + 4줄' 글 = 상자 바로 아래 글자 없음'). 커밋된 옛 workbench.js 에 새 시험 실행 = 'FAIL '/명령 + 4줄' 글 = .ccut 안에 명령 이름과 본문 null', 'SOME FAIL'(시험이 결함을 잡음 확인). node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 통과 → 통과. 고친 모듈 시험 113개(run_all.js --only ..., 13:22:28~13:23:46): 반영 전 미측정 → 'ALL OK  파일 113/113  PASS 5141  FAIL 0  재실행 0  삭제 0  동시 8  동시실패 단독통과 0  77.1s'. python tools/Docs/doc_style.py tools/VibeManager/workbench.js --quiet: '위반 2' → 'workbench.js | 문장 845 | 위반 2 | 수식어 1 기호 1'(늘지 않음).",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "VMO 게이트 판정 항목. 참고로 반영 뒤 node --check workbench.js CHECK_OK, t_webview_syntax 통과, 고친 모듈 시험 113/113 PASS 5141 FAIL 0. 전체 run_all.js 는 게이트가 돌림"
+      }
+    ],
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [],
+    "note": "workbench.js 4016줄 '/' 분기 = span.ccut 을 만들고 b.ccslash 와 나머지 글을 그 안에 넣어 d 에 붙임. 4018줄 ck() 가 .ccut 높이로 Show more 단추를 붙이므로 CSS(3183~3185줄)와 ck() 는 그대로 둠. t_ccu_prompt.js 에 el, ccUserBox 를 DOM 흉내로 실행하는 '/review + 4줄' 표본 2건 추가. 앞선 반영 안들은 이 분기를 고치지 않았음(4016줄 원문 그대로였음). 대기 안 10건은 대상 줄이 달라 이번 반영으로 해결된 안 없음. 옛 소스 대조용 %TEMP%/wb_old/workbench.js 를 만들었음."
+  },
+  "snap": "prop_20261213054331_SELF",
+  "effectiveMs": 1797482092817,
+  "effectiveAt": "2026-12-17T13:34:52+09:00"
 }

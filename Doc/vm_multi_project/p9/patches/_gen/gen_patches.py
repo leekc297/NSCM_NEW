@@ -3,7 +3,8 @@
 
 입력 = Doc/vm_multi_project/p9/refs.csv, refs_config.csv, move_list.csv, 저장소 원문(읽기만).
        patches/manual/<묶음>/*.diff(손으로 넣은 절. 생성 절 뒤에 붙이고 같은 파일은 수동 절 우선).
-출력 = Doc/vm_multi_project/p9/patches/<묶음>.diff, index.csv(수동 절은 index.csv 판정에 넣지 않음).
+출력 = Doc/vm_multi_project/p9/patches/<묶음>.diff, index.csv(수동 절 파일의 수동 행은 수동 절로 표시).
+       --out <폴더> = 출력 자리를 그 폴더로 바꿈(diff, index.csv, virtual_miss.txt). 없으면 종전 자리.
 저장소 파일은 고치지 않음. diff 는 P9 리허설 사본에서 git apply 로 적용함.
 
 판정(줄마다)
@@ -15,7 +16,7 @@
   프로젝트 루트 기준 + 대상 CORE           = tools_root() 기준으로 바꿈
   대상 tools/packs                          = 수동(이동 뒤 packs/ 로 옮겨짐, packsDirOf 사용 필요)
 - 대체값(refs '프로젝트 루트(종전 대체값)') = 파일 이동이면 raise 로 바꿈.
-- 해석 못 한 식, 여러 줄 식, cmd·ps1 = 수동. 설정값(json) = 보류(읽는 쪽 경로 해석 선행 필요).
+- 해석 못 한 식, 여러 줄 식, cmd·ps1 = 수동. 설정값(json) = 파일별 판정(JSON_DECIDE, 남는 파일 = 그대로, 읽는 쪽 수정이 먼저인 파일 = 보류).
 - diff 절은 move_list 구분 '이동' 파일만 만듦(개선안 20261209131027_SELF). 바꿀 줄이 있어도
   구분 제외(_scratch 등) = 그대로, 남김·목록 없음 = 수동. p9_move.py 는 이동 행만 옮김.
 """
@@ -459,6 +460,11 @@ def bundle_of(rel):
     if rel.startswith('tools/packs/'): return 'packs'
     return 'tools_other'
 
+def lf_lines(s):
+    """LF 기준 줄(keepends). git diff, git apply 와 같은 줄 번호."""
+    parts = s.split('\n')
+    return [p + '\n' for p in parts[:-1]] + ([parts[-1]] if parts[-1] else [])
+
 def read_text(rel):
     raw = open(os.path.join(REPO, rel), 'rb').read()
     bom = raw.startswith(b'\xef\xbb\xbf')
@@ -543,7 +549,49 @@ def merge_manual(diffs, manual):
         diffs[b] = keep + list(secs.values())
     return replaced
 
+def mark_manual(index, manual, stat):
+    """수동 절 파일의 '수동' 행 → '수동 절'(20261217032906_INC). '그대로', '변경' 행은 그대로."""
+    where = {rel: b for b, secs in manual.items() for rel in secs}
+    names = {}
+    for b in manual:
+        d = os.path.join(MANUAL, b)
+        for n in sorted(x for x in os.listdir(d) if x.endswith('.diff')):
+            with open(os.path.join(d, n), encoding='utf-8', newline='') as f:
+                for m in re.finditer(r'(?m)^diff --git a/(\S+) b/', f.read()):
+                    names.setdefault(m.group(1), 'manual/%s/%s' % (b, n))
+    for r in index:
+        if r['처리'] != '수동' or r['파일'] not in where: continue
+        b = where[r['파일']]
+        r['처리'] = '수동 절'; r['diff 파일'] = '%s.diff' % b
+        r['사유'] = '%s 수동 절 / 종전: %s' % (names.get(r['파일'], 'manual/%s' % b), r['사유'])
+        stat['수동'] -= 1; stat['수동 절'] += 1
+    if stat['수동'] <= 0: stat.pop('수동', None)
+
+def out_dir():
+    """--out <폴더> 가 있으면 그 폴더(없으면 만듦), 없으면 patches/."""
+    a = sys.argv[1:]
+    if '--out' in a:
+        i = a.index('--out')
+        if i + 1 >= len(a): raise SystemExit('--out 뒤에 폴더 필요')
+        p = os.path.abspath(a[i + 1]); os.makedirs(p, exist_ok=True); return p
+    return OUT
+
 RESOLVER_SELF = ('tools/Harness/vibe_ctx.py', 'tools/VibeManager/vibe-ctx.js')
+
+# 설정 json 파일별 판정(2026-12-16 · 읽는 코드 확인). '남김' 파일은 main() 에서 그대로. 여기 없는 이동 파일 = 보류
+_HOLD_ASIS = ('보류', '읽는 쪽 tools/AsisFacts/src/Program.cs:12 가 실행 폴더의 asisfacts.json 값을 절대 경로 그대로 씀. '
+              '상대 경로로 바꾸려면 Program.cs 가 프로젝트 루트 기준으로 풀어야 함. 읽는 쪽 수정 선행')
+JSON_DECIDE = {
+    'tools/AsisFacts/_bin/asisfacts.json': _HOLD_ASIS,
+    'tools/AsisFacts/_bin_test/asisfacts.json': _HOLD_ASIS,
+    'tools/E2E/e2e.config.json': ('보류', '읽는 쪽 tools/E2E/lib/nscm.ts:21 이 값을 절대 경로 그대로 씀(condeval.ts, langacct.ts, playwright.config.ts 도 읽음). '
+                                  '상대 경로로 바꾸려면 읽는 쪽이 프로젝트 루트 기준으로 풀어야 함. 읽는 쪽 수정 선행'),
+    'tools/E2E/tsconfig.json': ('보류', 'include 절대 경로, tsc 가 파일 폴더 기준으로 읽음, 파일 CORE 이동이라 상대 경로 불가'),
+    'tools/VibeManager/templates/project/values.nscm.json': ('그대로', 'NSCM 프로젝트 값 파일(repoRootFwd, repoRootJson). 값 = NSCM 프로젝트 루트이고 프로젝트 생성 때 이 파일 값으로 채움'),
+    'tools/VibeManager/package.json': ('수동', '설정 설명 문구 안 NSCM 경로. 경로 값 아님, 문구를 프로젝트 중립으로 고칠지 사람이 정함'),
+    'tools/VibeManager/steps.json': ('수동', '단계 정의의 prompt, 설명 문구 안 NSCM 경로. 경로 값 아님, 문구를 프로젝트 중립으로 고칠지 사람이 정함'),
+    'tools/VibeManager/user_rules.json': ('수동', '사용자 지시 원문 인용 안 NSCM 경로. 원문 인용은 고치지 않음, 프로젝트 팩으로 옮길지 사람이 정함'),
+}
 
 def main():
     by_file = collections.defaultdict(list)
@@ -563,11 +611,16 @@ def main():
                           'refs 바꿀 식': r['바꿀 식']})
             stat[act] += 1
         if ext == 'json':
+            jd = JSON_DECIDE.get(rel)
             for r in rows:
                 if fmove == '제외':
                     put(r, '그대로', '프로젝트에 남는 파일(빌드 산출물 포함). 절대 경로 = NSCM 프로젝트 경로, 이동 뒤에도 같은 곳')
+                elif jd:
+                    put(r, jd[0], jd[1])
+                elif fmove.startswith('남김'):
+                    put(r, '그대로', '프로젝트에 남는 설정 파일. 값 = NSCM 프로젝트 경로 또는 프로젝트 루트 기준 상대 경로, 이동 뒤에도 같은 곳')
                 else:
-                    put(r, '보류', '값을 상대 경로로 바꾸려면 읽는 코드(json.load, require 직접 읽기)가 프로젝트 루트 기준으로 풀어야 함. 읽는 쪽 수정 선행(followup F1)')
+                    put(r, '보류', '파일별 판정(JSON_DECIDE) 없음. 읽는 코드 확인 뒤 판정 필요')
             continue
         if ext in ('cmd', 'ps1'):
             hits = shell_fixed_lines(rel, ext)
@@ -584,7 +637,9 @@ def main():
             continue
         raw, text, bom = read_text(rel)
         lang = 'py' if ext == 'py' else 'js'
-        lines = text.splitlines(keepends=True)
+        # 줄 판정은 refs.csv 줄 번호 기준(CRLF, LF, 단독 CR 경계). diff 는 아래에서 LF 기준 줄로 다시 나눔.
+        # splitlines 는 \x0b, \x0c, \x1c~\x1e, \x85, \u2028 도 경계로 봐서 쓰지 않음(20261216173746_SELF)
+        lines = re.findall(r'[^\r\n]*(?:\r\n|\r|\n)|[^\r\n]+\Z', text)
         ev = Ev(rel, text, lang, fmove)
         newlines = list(lines)
         line_res = {}
@@ -644,7 +699,8 @@ def main():
             put(r, act, why, '%s.diff' % b if act == '변경' else '')
         if newlines != lines:
             a = ''.join(lines); bb = ''.join(newlines)
-            d = list(difflib.unified_diff(lines, newlines, 'a/' + rel, 'b/' + rel, n=3))
+            # git 은 LF 만 줄 경계로 봄. 단독 CR 이 든 줄을 둘로 나눈 절은 git apply 에 실패함(20261216173746_SELF)
+            d = list(difflib.unified_diff(lf_lines(a), lf_lines(bb), 'a/' + rel, 'b/' + rel, n=3))
             # 마지막 줄 줄바꿈 없음 처리
             fixed = []
             for x in d:
@@ -656,16 +712,18 @@ def main():
             diffs[b].append(hdr + ''.join(fixed))
     manual = load_manual()          # 종전 diff 를 지우기 전에 읽음(오류면 종전 diff 그대로 남음)
     replaced = merge_manual(diffs, manual)
+    mark_manual(index, manual, stat)
+    out = out_dir()
     for b in BUNDLES:
-        f0 = os.path.join(OUT, '%s.diff' % b)
+        f0 = os.path.join(out, '%s.diff' % b)
         if os.path.exists(f0): os.remove(f0)
     for b, parts in diffs.items():
-        with open(os.path.join(OUT, '%s.diff' % b), 'w', encoding='utf-8', newline='') as f:
+        with open(os.path.join(out, '%s.diff' % b), 'w', encoding='utf-8', newline='') as f:
             f.write(''.join(parts))
     index.sort(key=lambda x: int(x['refs 번호']))
-    with open(os.path.join(OUT, 'index.csv'), 'w', encoding='utf-8-sig', newline='') as f:
+    with open(os.path.join(out, 'index.csv'), 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(index[0].keys())); w.writeheader(); w.writerows(index)
-    with open(os.path.join(HERE, 'virtual_miss.txt'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(HERE if out == OUT else out, 'virtual_miss.txt'), 'w', encoding='utf-8') as f:
         f.write(chr(10).join(VIRT_MISS))
     print('virtual_miss', len(VIRT_MISS))
     not_in_move = sorted(r for p in diffs.values() for r in (SEC_HDR.match(x).group(1) for x in p) if MOVE.get(r) != '이동')

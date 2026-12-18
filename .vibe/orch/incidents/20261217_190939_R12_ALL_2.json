@@ -1,0 +1,110 @@
+{
+  "id": "20261217_190939_R12_ALL_2",
+  "at": "2026-12-17T19:09:39+09:00",
+  "ms": 1797502179534,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U101 VM 시험 t_git_dirty.js 전체 실행에서만 실패 1번",
+  "screen": "",
+  "sig": "R12|S13|U101|t_git_dirty.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "최근 24시간 · 2026-12-17 18:08 자가진단 'FAIL 경로 계산 1번(동기, 비동기 각각) {\"cS\":1,\"cA\":2}' · 단독 실행은 통과 · 기준 1번",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U101|t_git_dirty.js",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T19:16:17+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T19:21:07+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: tools/VibeManager/test/t_git_dirty.js:15 가 agent.init 에 restoreDelayMs, needAutoMs 를 넘기지 않아 orch-agent.js:1056 의 5초 뒤 restoreQueue, drain 타이머가 시험 중에 살아 있음. 전체 실행 부하로 파일 1,203개 준비와 git status 가 5초를 넘으면 타이머의 paths() 호출이 gitDirtyAsync await 사이에 전역 calls 로 세어져 cA 2 가 됨. gitDirtyAsync 본문(orch-agent.js:11 · 감지기 판정 맞음(detectorVerdict real) · 문장 검사 보고 파일 1개: Doc/_doc_style/orch-usercheck.js.style.csv · 같이 도는 반영이 바꾼 파일 1개: tools/VibeManager/test/t_orch_selfcheck_stale.js · 개선안 등록 20261217192107_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T19-16-29_inc20261217190939R12ALL2_claude_orch.log",
+      "sec": 269,
+      "turns": 20,
+      "costUsd": 0.8983280000000001,
+      "files": []
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "tools/VibeManager/test/t_git_dirty.js:15 가 agent.init 에 restoreDelayMs, needAutoMs 를 넘기지 않아 orch-agent.js:1056 의 5초 뒤 restoreQueue, drain 타이머가 시험 중에 살아 있음. 전체 실행 부하로 파일 1,203개 준비와 git status 가 5초를 넘으면 타이머의 paths() 호출이 gitDirtyAsync await 사이에 전역 calls 로 세어져 cA 2 가 됨. gitDirtyAsync 본문(orch-agent.js:117-125)은 P() 1번만 부르므로 제품 결함 없음",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "flaky_tests.jsonl:35(2026-12-17 18:08 cS 1, cA 2)와 orch-usercheck.js selfTestFail(2355~), stfRows(3288~) 읽음",
+        "result": "U101 은 자가진단 S2 기록 1건으로 걸림"
+      },
+      {
+        "grade": "A",
+        "what": "%TEMP% 사본에 restoreDelayMs: 1 을 넣어 실행",
+        "result": "FAIL 경로 계산 1번 {\"cS\":1,\"cA\":2}. 사건 기록과 같은 값으로 재현"
+      },
+      {
+        "grade": "A",
+        "what": "%TEMP% 사본에 needAutoMs: 0, restoreDelayMs: 600000 을 넣어 실행(t_agent_all_incidents.js:16 과 같은 방식)",
+        "result": "PASS 10개, ALL PASS"
+      },
+      {
+        "grade": "A",
+        "what": "원본 t_git_dirty.js 단독 실행",
+        "result": "ALL PASS"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-17 19:17:51 node %TEMP%/t_git_dirty_repro.js → FAIL {\"cS\":1,\"cA\":2}, 원본 단독 ALL PASS · 19:20:35 node %TEMP%/t_gd_fix.js → PASS 10, ALL PASS. 전체 run_all.js 실행은 미실행(반영 게이트가 돌림)",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "proposal": {
+      "title": "t_git_dirty.js 시험 중 agent 타이머 끄기(전체 실행에서만 경로 계산 2번 실패)",
+      "level": "L2",
+      "levelWhy": "같은 서명 과거 사건 0건, flaky_tests.jsonl 의 t_git_dirty.js 기록 1건. 시험 1건 오판이고 재발 조건 없음",
+      "evidence": "flaky_tests.jsonl:35 'FAIL 경로 계산 1번 {\"cS\":1,\"cA\":2}' · orch-agent.js:1055-1056 타이머 · t_git_dirty.js:15 init 옵션 없음 · restoreDelayMs 1 사본 재현 FAIL 같은 값, 600000 사본 ALL PASS",
+      "targets": [
+        "tools/VibeManager/test/t_git_dirty.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "15줄 agent.init({ paths: ..., serverSvc: null, loadQuick: () => [] }) → agent.init({ paths: ..., serverSvc: null, loadQuick: () => [], needAutoMs: 0, restoreDelayMs: 600000 })",
+      "verify": "node tools/VibeManager/test/t_git_dirty.js → ALL PASS(반영 전 단독 ALL PASS). restoreDelayMs 1 사본 FAIL 재현은 반영 뒤 600000 이라 타이머가 시험 안에 돌지 않음. node tools/VibeManager/test/run_all.js 에서 t_git_dirty.js FAIL 0(반영 전 18:08 S2 FAIL 1)",
+      "rollback": "15줄의 needAutoMs: 0, restoreDelayMs: 600000 두 옵션을 지움",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U101|t_git_dirty.js"
+        ],
+        "funcs": [
+          "tools/VibeManager/test/t_git_dirty.js:agent.init"
+        ],
+        "events": []
+      },
+      "doneProbe": [
+        {
+          "file": "tools/VibeManager/test/t_git_dirty.js",
+          "has": "loadQuick: () => [], needAutoMs: 0, restoreDelayMs: 600000 });"
+        }
+      ]
+    },
+    "followups": []
+  },
+  "proposal": "20261217192107_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217192107_INC",
+    "at": "2026-12-17T19:21:07+09:00"
+  },
+  "progressAt": "2026-12-17T19:21:07+09:00"
+}

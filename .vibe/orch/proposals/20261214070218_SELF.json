@@ -3,7 +3,7 @@
   "at": "2026-12-14T07:02:18+09:00",
   "ms": 1797199338425,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "userrule|rn|tools/vibemanager/package.json|큰그림점검을하지않기로했는데설정visionenabledvisionevery rn",
   "title": "큰 그림 점검 설정 visionEnabled, visionEveryDays 를 package.json 에서 빼고 t_vm_settings.js 표본 키를 orch.offthread 로 바꿈",
   "evidence": "규칙 R527 '다른 VMO 기능이 포함하는 주기 기능은 따로 돌리지 않고 주기 실행, 메뉴, 설정에서 같이 뺌'(원래 지시 2026-12-08 09:27). tools/VibeManager/package.json:650, 661 에 두 설정이 남아 있음. 점검 실행은 orch-vision.js:213 의 visionRetired 조건이 막고 extension.js:1157~1158 이 noTimer 로 타이머를 만들지 않음. extension.js:1158 은 visionEnabled 값이 없으면 true, visionEveryDays 값이 없으면 1 로 읽으므로 설정을 빼도 종전 기본값과 같음. ~/.vibe-manager/user-settings.json 에 vision 키 저장값 없음(2026-12-14 Grep). test/t_vm_settings.js:45, 47 이 orch.visionEveryDays 를 표본으로 써서 package.json 만 고치면 FAIL 2건(반영 세션 임시 사본, 2026-12-14 06:59:21). 표본을 orch.offthread 로 바꾼 사본은 exit 0, PASS 29, FAIL 0(06:59:32). orch.offthread 는 package.json:640 의 boolean, 기본 true 설정임. (반영 실패한 20261212061655_SELF 를 고친 안 · 원인 대상 파일 누락. tools/VibeManager/test/t_vm_settings.js:45, 47 이 orch.visionEveryDays 를 set, 기본값 복원 시험의 표본 키로 씀. vm-settings.js:34~47 schema() 는 package.json 의 vibeManager.* 로 설정 목록을 만들어, 설정을 빼면 이 키의 저장과 기본값 1 비교가 맞지 않음. 반영 세션이 임시 사본에서 설정 2개를 빼고 돌린 결과 exit 1, FAIL 2건('바뀜 알림 = affectsConfiguration 같은 꼴', '기본값으로 = 사용자 설정에서 뺌', 2026-12-14 06:59:21 기록). 승인 범위가 package.json 1개라 시험을 고치지 못해 06:59:55 반영 실패로 끝남. 01:56:00 병렬 반영도 같은 원인. 두 설정은 package.json:650, 661 에 남아 있음.)",
@@ -69,6 +69,11 @@
         "tools/VibeManager/test/t_vm_settings.js",
         "Doc/SSP_USAGE/build_dashboard.py"
       ]
+    },
+    {
+      "at": "2026-12-17T07:21:55+09:00",
+      "by": "VMO",
+      "what": "같은 파일 안 20261214155026_INC 의 반영 세션이 함께 확인: 20261214155026_INC 반영으로 해결됨(반영 완료 확정 뒤 대체). 확인 grep 'vibeManager.orch.vision' tools/VibeManager/package.json 2 → 0; grep 'orch.visionEveryDays' tools/VibeManager/test/t_vm_settings.js 2 → 0; node tools/VibeManager/test/t_vm_settings.js tools/VibeManager ALL PASS · 근거 package.json 650~654행, 661~666행 블록 삭제, interruptedKeepHours 블록(651~655행)이 마지막 항목이고 쉼표 없음. t_vm_settings.js:45, 47 표본 키 orch.offthread"
     }
   ],
   "self": true,
@@ -94,5 +99,6 @@
     "why": ""
   },
   "noWave": true,
-  "waitNote": "앞 차례 대기: 20261214155026_INC"
+  "waitNote": "앞 차례 대기: 20261214155026_INC",
+  "supersededBy": "20261214155026_INC"
 }

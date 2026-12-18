@@ -109,7 +109,7 @@ const sess = (id, lines) => W(path.join(sd, id + '.jsonl'), lines.map(l => l.rep
     const m0 = js.indexOf('function paintLong(){'); const src2 = js.slice(m0, js.indexOf('\n', js.indexOf('b.querySelectorAll(\'[data-ho]\')', m0)));
     const posted = []; const btn = { dataset: { ho: '0' } }; const el = { hidden: true, innerHTML: '', querySelectorAll: () => [btn] };
     const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    const run = new Function('$', 'esc', 'KO', 'vscode', 'setTimeout', `let longSes=[]; let jvAskN=0; function jvAsk(){ jvAskN++; } ${js.slice(js.indexOf('function longBtns('), m0)} ${src2}; return function(v){ longSes=v; paintLong(); };`)(() => el, esc, true, { postMessage: x => posted.push(x) }, () => 0);
+    const run = new Function('$', 'esc', 'KO', 'vscode', 'setTimeout', `let longSes=[]; let jvAskN=0; function jvAsk(){ jvAskN++; } function longShownReport(){} ${js.slice(js.indexOf('const LONG_ACT=') >= 0 ? js.indexOf('const LONG_ACT=') : js.indexOf('function longBtns('), m0)} ${src2}; return function(v){ longSes=v; paintLong(); };`)(() => el, esc, true, { postMessage: x => posted.push(x) }, () => 0);
     run([{ id: 'big00001-aa', file: 'F.jsonl', cwd: 'C:/Proj', ctx: 350000, limit: 300000, entrypoint: 'claude-desktop', title: '긴 작업', prompt: '계속' }]);
     chk('2 알림 줄 = 데스크톱, 제목, 맥락 350K / 300K, 넘겨주기 단추', !el.hidden && el.innerHTML.includes('데스크톱 긴 작업 맥락 350K / 300K') && el.innerHTML.includes('새 대화로 옮기기') && el.innerHTML.includes('데스크톱 에 새 대화를 열어 이어받기 글을 채움'), el.innerHTML.slice(0, 200));
     btn.onclick(); chk('2 단추 = orch:handover(file, ctx, entrypoint, cwd) 보냄', posted.length === 1 && posted[0].type === 'orch:handover' && posted[0].file === 'F.jsonl' && posted[0].ctx === 350000 && posted[0].entrypoint === 'claude-desktop' && posted[0].cwd === 'C:/Proj');
@@ -129,6 +129,26 @@ const sess = (id, lines) => W(path.join(sd, id + '.jsonl'), lines.map(l => l.rep
     chk('2 workbench: VMA 넘겨주기 = keepModel false',wbs.includes("ctx: Number(m.ctx) || null, keepModel: false });"));
     chk('2 workbench: longVm = 열린 VMA, VMU 창의 세션(VMO 창, 창 없는 실행 제외)', wbs.includes("function longVm() { return [...panels].filter(w => w && !w.orch && !w.headless && w.claudeSession).map(w => ({ session: w.claudeSession, win: w.free ? 'VMA' : 'VMU'"));
     chk('2 workbench: VMA 넘겨주기 = 응답 중이면 안 함, 새 세션으로 바꾸고 입력칸 채움, 저장한 세션도 비움', wbs.includes("if (m.entrypoint === 'vm') {") && wbs.includes('if (w.claudeProc) { vscode.window.showWarningMessage(`${nm} 가 응답 중입니다.') && wbs.includes("w.claudeSession = null; w._cpHist = []; w.post({ type: 'session', id: '' }); vmaSaveMeta(w, {});") && wbs.includes("w.post({ type: 'prefill', text: rv.prompt });") && wbs.includes('if (w.claudeProc || w.claudeSession !== sid)'));
+    { // 개선안 20261214071618_SELF(R521): '새 세션' = 원래 대화 모델 이어받음. 처리기 원문을 잘라 가짜 창, 가짜 vscode 로 실행
+      const a = wbs.indexOf("case 'orch:longSnooze': case 'orch:longClear': case 'orch:longNew':"); const body = wbs.slice(wbs.indexOf('{', a), wbs.indexOf("case 'orch:needAct':", a)); // 블록 안 break 로 끝남
+      const H = path.join(root, 'lnhome'); const pj = path.join(H, '.claude', 'projects', 'p'); fs.mkdirSync(pj, { recursive: true }); const sf = path.join(pj, 'sess-a.jsonl'); fs.copyFileSync(src, sf); const T = path.join(root, 'lntmp'); fs.mkdirSync(T, { recursive: true });
+      const go = async (entry, win) => {
+        const links = [], sent = [], errs = []; let ns = { id: '', permissionMode: 'bypassPermissions', model: 'old-free', permVer: 2 };
+        const nw = { getState: () => Object.assign({}, ns), setState: s => { ns = s; }, post: x => sent.push(x) };
+        const w = { claudeSession: 'sess-a', inst: 3, free: win !== 'VMU', getState: () => ({ id: 'SCP0104', permissionMode: 'plan', model: win === 'DEF' ? '' : 'claude-opus-5-5' }), post() { } };
+        const req = n => (n === 'os' ? { homedir: () => H, tmpdir: () => T } : n === './orch-longsess' ? Object.assign({}, LS, { scan: async () => [] }) : n === './orch-errlog' ? { note: (x, y, e) => errs.push(y + ' ' + (e && e.message)) } : require(n));
+        const vs = { env: { uriScheme: 'vscode', openExternal: async l => { links.push(l); return true; }, clipboard: { writeText: async () => { } } }, Uri: { parse: x => x }, window: { showInformationMessage() { }, showWarningMessage: x => errs.push(x) } };
+        const AF = Object.getPrototypeOf(async function () { }).constructor; const P = { root, vibeDir: path.join(root, '.vibe') };
+        await new AF('m', 'wb', 'require', 'fs', 'path', 'vscode', 'panels', 'open', 'evt', 'longVm', 'vmaSaveMeta', 'setTimeout', `switch (1) { case 1: ${body} }`)({ type: 'orch:longNew', file: sf, entrypoint: entry, wb: 3, cwd: '' }, { api: { paths: () => P }, post() { } }, req, fs, path, vs, new Set([w]), () => nw, () => { }, () => [], () => { }, f => f());
+        return { ns, sent, links, errs };
+      };
+      const r1 = await go('vm', 'VMU'); const r2 = await go('vm', 'DEF');
+      chk('2 새 세션(VMA, VMU) = 새 창 모델, 권한 모드가 원래 창과 같음, 화면 ID 는 넘기지 않음', r1.ns.model === 'claude-opus-5-5' && r1.ns.permissionMode === 'plan' && r1.ns.id === '' && !r1.errs.length, JSON.stringify(r1));
+      chk('2 새 세션 웹뷰 = setMode 먼저, setModel 다음', r1.sent.map(x => x.type + ':' + (x.mode || x.id)).join() === 'setMode:plan,setModel:claude-opus-5-5', JSON.stringify(r1.sent));
+      chk('2 원래 창이 기본 모델이면 새 창도 기본 모델(def)', r2.ns.model === '' && r2.sent[1].id === '' && r2.sent[1].def === true && wbs.includes("if(m.id||m.def){addModelOpt"), JSON.stringify(r2));
+      const r3 = await go('claude-desktop'); const r4 = await go('claude-vscode'); const q3 = r3.links[0] ? new URL(r3.links[0]).searchParams.get('q') : ''; const q4 = r4.links[0] ? new URL(r4.links[0]).searchParams.get('prompt') : '';
+      chk('2 새 세션(데스크톱, VS Code) = 모델 한 줄만 넘김, 대화 내용 없음', q3.startsWith('이전 대화 모델 claude-opus-5-5.') && q3 === q4 && !q3.includes('\n') && !q3.includes('이어받기') && !q3.includes('첫 요청') && !r3.errs.length && !r4.errs.length, JSON.stringify([q3, q4, r3.errs, r4.errs]));
+      chk('2 새 세션 = 임시 넘겨주기 문서를 남기지 않음', fs.readdirSync(T).length === 0, fs.readdirSync(T).join()); }
     // 4 code-map
     const CM = require(path.join(dir, 'code-map'));
     const cf = path.join(root, 'm.js'); W(cf, ['function a() {', '  return 1;', '}', 'const b = (x) => {', '  if (x) {', '  }', '};', 'class C {', '  run(y) {', '  }', '}', ''].join('\n'));
@@ -143,6 +163,17 @@ const sess = (id, lines) => W(path.join(sd, id + '.jsonl'), lines.map(l => l.rep
     chk('5 실행 룰 4) 묶어 호출', NOTE.includes('서로 결과를 기다리지 않는 Read, Grep, Glob, 조회 Bash 는 한 응답에 여러 도구 호출로 묶음'));
     chk('4 실행 룰 4-1) code-map 줄 범위, 범위 밖은 더 읽음', NOTE.includes('node tools/VibeManager/code-map.js <파일> [이름]') && NOTE.includes('범위 밖이 필요하면 더 읽음'));
     chk('4 실행 룰 4-1) 300줄 넘는 소스 통째 Read 금지, 쓰는 법 볼 때도 머리 주석과 범위만(사건 20261209_053507_R12_ALL_3)', NOTE.includes('300줄 넘는 소스는 통째로 Read 하지 않음') && /쓰는 법을 볼 때/.test(NOTE) && NOTE.includes('머리 주석(앞 30줄)과 그 범위만 Read(offset, limit)'));
+    const RR = require(path.join(dir, 'run-rule'));
+    chk('R602 6) 힌트 구 범위 = 점검 쿼리', NOTE.includes('점검 쿼리는 힌트에 기대지 않음'));
+    chk('R602 속도 문구 = 구간별 소요 표, 로컬 먼저(H24), 2회 미감소 멈춤, 인덱스 삭제 금지', RR.PERF_NOTE.includes('구간별 소요 표(화면→서버, 프로시저 문장, 결과 읽기, 그리기)') && RR.PERF_NOTE.includes('H24') && RR.PERF_NOTE.includes('2회') && RR.PERF_NOTE.includes('클라우드 인덱스 삭제 금지') && RR.PERF_NOTE.includes('NO_INDEX'));
+    chk('R602 속도 낱말 있으면 붙음', ['SCP0031 조회 속도 개선', '화면이 느림', 'PERF 패키지', '조회 시간 줄여줘'].every(t => RR.noteFor(t) === NOTE + ' ' + RR.PERF_NOTE && RR.perfNote(t) === RR.PERF_NOTE));
+    { const p = RR.PERF_NOTE, s = p.indexOf('S5)'), a = p.indexOf('통계', s), b = p.indexOf('SQL 구조', s), c = p.indexOf('인덱스 생성', s), d = p.indexOf('힌트(마지막', s);
+      chk('R622 S5 보완 순서 = 통계, 샘플 설정, SQL 구조 먼저, 인덱스 생성과 힌트 마지막', s > 0 && p.includes('옵티마이저 샘플 설정') && a > s && b > a && c > b && d > c); }
+    chk('R602 속도 낱말 없으면 안 붙음', ['CheckList 실행', '', null, undefined].every(t => RR.noteFor(t) === NOTE && RR.perfNote(t) === '') && !NOTE.includes(RR.PERF_NOTE));
+    { // 개선안 20261218063331_SELF: AI 호출 앞 4곳이 요청 글로 noteFor 를 부름(NOTE 직접 사용 0곳)
+      const src = ['workbench.js', 'orch-agent.js', 'extension.js'].map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');
+      const n = (src.match(/require\('\.\/run-rule'\)\.noteFor\(/g) || []).length;
+      chk('20261218063331_SELF 호출 4곳 noteFor, NOTE 직접 0곳', n === 4 && !/require\('\.\/run-rule'\)\.NOTE\b/.test(src), `noteFor ${n}`); }
     const keep = fs.readFileSync(path.join(dir, 'rules', '10_RULES_KEEP.md'), 'utf8'); chk('5, 4 10_RULES_KEEP A-13 에 4, 4-1 반영', keep.includes('code-map.js') && keep.includes('여러 도구 호출로 묶는다'));
     // 3 VMO 지침 시스템 지시
     const ag = fs.readFileSync(path.join(dir, 'orch-agent.js'), 'utf8');

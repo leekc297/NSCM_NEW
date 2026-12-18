@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-17T15:48:25+09:00",
+  "end": "2026-12-17T15:53:43+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "VMO 에서 수행중인 BATCH JOB의 진행속도가 너무 느립니다. 현재 걸려있는 BATCH JOB 전체 마무리 하고 프로젝트 기반으로 확인 할 수 있도록 필요한 부분 개선 요청합니다. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-17T15-48-25_claude_wb2.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

@@ -1,0 +1,41 @@
+{
+  "id": "20261218083501_SELF",
+  "at": "2026-12-18T08:35:01+09:00",
+  "ms": 1797550501919,
+  "source": "self",
+  "status": "pending",
+  "sig": "개선안 n_self 기대값 차이 기록",
+  "title": "개선안 20261217071504_SELF 기대값 차이 기록",
+  "evidence": "적힌 기대 'PASS 20/99/9' 와 지금 시험 건수 29/104/9 다름. v3 기대값은 before_after 만으로 4gl 1건 남음(원장 키 뒤 덧붙인 글)",
+  "targets": [
+    "tools/VibeManager/orch-skills.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_roles_skills.js",
+    "tools/VibeManager/test/t_orch_skills.js"
+  ],
+  "before_after": "판정 함수 roleSkillDir 에서 이름 앞부분만 봄으로 해소함",
+  "verify": "pn_probe 측정 role-* 설치 안 됨 6 → 0",
+  "rollback": "없음",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261217071504_SELF",
+  "kind": "fix",
+  "changeKind": "defect",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_roles_skills.js",
+    "tools/VibeManager/test/t_orch_skills.js"
+  ],
+  "autoWaitMs": 1797551999236,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "20261216183928_SELF",
+  "at": "2026-12-16T18:39:28+09:00",
+  "ms": 1797413968765,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn 패치 원장 index.csv refs.csv 에 이번에 더한 hunk 행 추가",
+  "title": "P9 패치 원장 index.csv, refs.csv 에 이번에 더한 hunk 행 추가",
+  "evidence": "이번 반영으로 tools_other.diff(common_sync.py 45행, 60행), docs.diff(ops_tobe.py 27행 추가), packs.diff(pack.json 5개 members 76행 제외) hunk 가 늘었으나 Doc/vm_multi_project/p9/patches/index.csv 와 Doc/vm_multi_project/p9/refs.csv 에는 해당 행이 없음. 이 안의 targets 밖이라 고치지 않음",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/index.csv",
+    "Doc/vm_multi_project/p9/refs.csv"
+  ],
+  "before_after": "index.csv, refs.csv 에 이번 hunk 가 없음 → 파일, 줄, 묶음, diff 파일, 처리=변경, 사유 행을 추가",
+  "verify": "python -c 로 index.csv 에서 diff 파일이 tools_other.diff 이고 파일이 tools/CommonSync/common_sync.py 인 줄 45, 60 행 수, 그리고 packs.diff 의 pack.json 행 수를 셈. 반영 전 미측정. 기대값은 common_sync 2행, ops_tobe 1행, pack.json 5행",
+  "rollback": "index.csv, refs.csv 를 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213192206_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "waitNote": "앞 차례 대기: 20261216173747_SELF"
+}

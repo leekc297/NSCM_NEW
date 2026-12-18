@@ -1,0 +1,26 @@
+{
+  "id": "20261217112234_INC",
+  "at": "2026-12-17T11:22:34+09:00",
+  "ms": 1797474154844,
+  "source": "incident",
+  "status": "pending",
+  "sig": "selfcheck.autoapply 실패 이벤트에 반영 실패 원인 부류 cause 칸을 남겨 재발 서명이 부류로 좁힐 수 있게 함",
+  "title": "selfcheck.autoapply 실패 이벤트에 반영 실패 원인 부류(cause) 칸을 남겨 재발 서명이 부류로 좁힐 수 있게 함",
+  "evidence": "orch-selfcheck.js:2354 emit 칸 = id, ok, status, title. 원인 부류는 orch-usercheck.js:190 applyFailKind 로만 알 수 있음. 지금 이 파일은 반영 20261217110854_SELF 가 고치는 중이라 이번 안에서 뺌",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfapply.js"
+  ],
+  "before_after": "전: 실패 이벤트에 원인 부류 없음. 후: ok false 일 때 마지막 '반영 실패' 이력의 applyFailKind cause 를 cause 칸으로 같이 보냄. 서명 where:{cause:'게이트 시험'} 로 셀 수 있음",
+  "verify": "반영 전 미측정. 반영 뒤 반영 실패 1건의 events.jsonl selfcheck.autoapply 줄에 cause 칸이 있음. t_orch_selfapply.js 에 emit 칸 시험 추가",
+  "rollback": "orch-selfcheck.js emit 줄을 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261217_105704_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": ""
+}

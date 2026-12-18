@@ -1,0 +1,32 @@
+{
+  "id": "20261218084913_SELF",
+  "at": "2026-12-18T08:49:13+09:00",
+  "ms": 1797551353657,
+  "source": "self",
+  "status": "pending",
+  "sig": "ssp_flow.html 에 엔진 흐름 탭 추가",
+  "title": "SSP_FLOW.html 에 엔진 흐름 탭 추가",
+  "evidence": "tools/Analysis/ssp_shell.py:12 FILE_KEY 에 SSP_ENGINE_FLOW.md 키 없음. tools/Analysis/ssp_flow.py TAB_ORDER(배치 흐름 줄)에 엔진 탭 없음. 지금 탭을 넣으면 ssp_shell.FILE_KEY[fn] 에서 KeyError 남",
+  "targets": [
+    "tools/Analysis/ssp_shell.py",
+    "tools/Analysis/ssp_flow.py"
+  ],
+  "before_after": "FILE_KEY 에 'SSP_ENGINE_FLOW.md': 'ENG' 추가와 NAV 묶음 '배치' 에 엔진 항목 추가. ssp_flow.py TAB_ORDER 에 ('엔진 흐름', 'SSP_ENGINE_FLOW.md') 를 배치 분석서 뒤에 추가",
+  "verify": "python tools/Analysis/ssp_flow.py --out %TEMP%\\t 실행 뒤 SSP_FLOW.html 에 data-file=\"SSP_ENGINE_FLOW.md\" 1건. 반영 전 0건(2026-12-18 08:47 임시 폴더 실행 기준 탭 없음)",
+  "rollback": "두 파일 .bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261218064015_SELF",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "autoWaitMs": 1797553679475,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

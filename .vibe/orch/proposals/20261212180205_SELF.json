@@ -3,7 +3,7 @@
   "at": "2026-12-12T18:02:05+09:00",
   "ms": 1797066125520,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "창 체인이 dropasissteps 에 api.findtask 를 넘기도록 변경",
   "title": "창 체인이 dropAsisSteps 에 api.findTask 를 넘기도록 변경",
   "evidence": "tools/VibeManager/workbench.js:1757 은 cr.dropAsisSteps(item.steps) 로 부름. 이때 chain-runner.js 는 gateRoot 로 .vibe/steps.json 을 찾는데, gateRoot 는 ChainRunner 를 만든 뒤에만 채워짐. ChainRunner 를 만들기 전 창 체인은 프로젝트의 .vibe/steps.json 표시를 읽지 않고 내장 steps.json 을 씀. NSCM 은 .vibe/steps.json 이 없음(2026-12-12 확인)",
@@ -118,7 +118,66 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T13:57:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T14:00:57+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10742, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self1357"
+    },
+    {
+      "at": "2026-12-17T14:01:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T14:01:46+09:00",
+      "by": "VMO",
+      "what": "AI 호출을 시작하지 못함(PC 메모리 부족(커밋 85.3%(기준 85%), 측정 2026-12-17 13:59:54)). 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-17T14:05:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T14:06:13+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10742, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:00:53), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self1406"
+    },
+    {
+      "at": "2026-12-17T14:06:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T14:14:26+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10743, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T14:14:26+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-17 14:07~14:15. node --check tools/VibeManager/workbench.js → CHECK_OK. t_chain_skip_post.js: 반영 전 추가 사례 'FAIL 창 체인 AS-IS 없음: api.findTask 표시만 있는 단계도 뺌 {\"n\":2,...}' → 반영 뒤 'PASS ... {\"n\":1,...}', ALL PASS(PASS 21). run_all.js --only 113개 → 'ALL OK  파일 113/113  PASS 5142  FAIL 0  재실행 0 ... 동시 · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T14-06-45_20261212180205SELF_claude_orch.log",
+      "sec": 245,
+      "costUsd": 0.9537767999999999,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/test/t_chain_skip_post.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T14:24:00+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T14:18:40+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205162923_SELF",
@@ -224,5 +283,61 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797483932111,
+  "autoFp": "97c05bc057",
+  "applyStartMs": 1797484005724,
+  "aiEndMs": 1797484250826,
+  "interrupted": true,
+  "verifyJudge": {
+    "at": "2026-12-17T14:11:00+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10743, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261217_self1406",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1797484463655,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_chain_skip_post.js → 반영 뒤 PASS 21건, ALL PASS(반영 전 20건 ALL PASS. 늘어난 1건 = v2 사례)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "t_chain_skip_post.js 에 사례 추가(api.findTask 에만 requiresAsis 가 있는 T.asisOnly + T.ok 창 체인, project asis false). 반영 전 FAIL {\"n\":2} 두 단계 실행 → 반영 뒤 PASS {\"n\":1,\"logs\":[\"⏭ 해당없음, AS-IS 없음: AS-IS 실측 단계 건너뜀\"]}"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_chain_skip_post.js"
+    ],
+    "verify_result": "2026-12-17 14:07~14:15. node --check tools/VibeManager/workbench.js → CHECK_OK. t_chain_skip_post.js: 반영 전 추가 사례 'FAIL 창 체인 AS-IS 없음: api.findTask 표시만 있는 단계도 뺌 {\"n\":2,...}' → 반영 뒤 'PASS ... {\"n\":1,...}', ALL PASS(PASS 21). run_all.js --only 113개 → 'ALL OK  파일 113/113  PASS 5142  FAIL 0  재실행 0 ... 동시실패 단독통과 1(t_orch_usercheck)'. doc_style.py workbench.js --quiet → '위반 2'(반영 전 2 → 반영 뒤 2).",
+    "obsolete": null,
+    "note": "workbench.js:1965 cr.dropAsisSteps(item.steps) → cr.dropAsisSteps(item.steps, this.api.findTask). extension.js:1041 wbApi 의 findTask 는 this 를 쓰지 않는 함수라 그대로 넘김. 대기 안 10건은 이 변경과 대상 줄이 겹치지 않아 also_resolved 없음. followups 없음."
+  },
+  "snap": "prop_20261212180205_SELF",
+  "effectiveMs": 1797484720515,
+  "effectiveAt": "2026-12-17T14:18:40+09:00"
 }

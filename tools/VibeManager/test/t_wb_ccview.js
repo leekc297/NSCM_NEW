@@ -129,15 +129,19 @@ setTimeout(() => {
       Object.defineProperty(c, 'clientHeight', { configurable: true, value: 0 });
       // 2026-12-03 사용자 지시 'VMU, VMA console 창에서 Ctrl+스크롤 시 확대/축소'
       const wh = (dy, ctrl) => { const e = new w.WheelEvent('wheel', { deltaY: dy, ctrlKey: ctrl, bubbles: true, cancelable: true }); c.dispatchEvent(e); return e; };
-      chk('Console 배율 CSS = 안 내용만(--cz)', /#chat>\*\{zoom:var\(--cz,1\)\}/.test(css) && c.style.getPropertyValue('--cz') === '1');
+      chk('Console 배율 CSS = 안 내용만(--cz)', /#chat>\*,\.logbody>\*,\.dtc>\*\{zoom:var\(--cz,1\)\}/.test(css) && c.style.getPropertyValue('--cz') === '1');
       const e1 = wh(-100, true); wh(-100, true);
-      chk('Ctrl+휠 위 2번 = 120%, 기본 스크롤 막음, 배율 안내 120%', c.style.getPropertyValue('--cz') === '1.2' && e1.defaultPrevented && d.getElementById('czTip').textContent === '120%', c.style.getPropertyValue('--cz'));
+      chk('Ctrl+휠 위 2번 = 120%, 기본 스크롤 막음, 배율 안내 120%', c.style.getPropertyValue('--cz') === '1.2' && e1.defaultPrevented && d.querySelector('.cztip').textContent === '120%', c.style.getPropertyValue('--cz'));
       for (let i = 0; i < 20; i++) wh(100, true); chk('Ctrl+휠 아래 = 축소, 하한 60%', c.style.getPropertyValue('--cz') === '0.6');
       for (let i = 0; i < 30; i++) wh(-100, true); chk('상한 200%', c.style.getPropertyValue('--cz') === '2');
       const e2 = wh(-100, false); chk('Ctrl 없는 휠 = 배율 그대로, 스크롤 막지 않음', c.style.getPropertyValue('--cz') === '2' && !e2.defaultPrevented);
       for (let i = 0; i < 10; i++) wh(100, true); chk('다시 100%', c.style.getPropertyValue('--cz') === '1');
+      const up = e => e.dispatchEvent(new w.WheelEvent('wheel', { deltaY: -100, ctrlKey: true, bubbles: true, cancelable: true }));
+      const lg = d.getElementById('log'); up(lg); chk('로그 칸 Ctrl+휠 = 로그 칸만 110%', lg.style.getPropertyValue('--cz') === '1.1' && c.style.getPropertyValue('--cz') === '1');
+      w.eval("openTabUI({key:'a.js',title:'a.js',path:'a.js',html:'<pre>x</pre>'})"); const fb = d.querySelector('.dtab .dtc'); up(fb);
+      chk('파일 탭 Ctrl+휠 = 110%', fb.style.getPropertyValue('--cz') === '1.1'); w.eval("closeTab('a.js')");
       const hu = wbm._html({ claudeSession: '' }, P, { model: '', permissionMode: 'bypassPermissions' });
-      chk('VMU 창에도 같은 Ctrl+휠 확대/축소', /function czWatch\(\)/.test(hu) && /#chat>\*\{zoom:var\(--cz,1\)\}/.test(hu)); }
+      chk('VMU 창에도 같은 Ctrl+휠 확대/축소', /kitZoom\(vscode,'#chat','chat'/.test(hu) && /#chat>\*,\.logbody>\*,\.dtc>\*\{zoom:var\(--cz,1\)\}/.test(hu)); }
     send({ type: 'chat', role: 'tool', name: 'Agent', id: 'ag', cc: { name: 'Agent', desc: '조사', in: '지시' }, text: '', brief: '' });
     send({ type: 'chat', role: 'tool', name: 'Read', id: 's1', parent: 'ag', cc: { name: 'Read', rel: 'x.js' }, text: '', brief: '' });
     send({ type: 'chat', role: 'assistant', parent: 'ag', text: '하위 에이전트 글' });

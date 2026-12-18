@@ -1,0 +1,160 @@
+{
+  "id": "20261218064016_SELF",
+  "at": "2026-12-18T06:40:16+09:00",
+  "ms": 1797543616095,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/docs/ops_tobe.py|운영자매뉴얼배치그룹을모든모듈에서ssp규칙sspbatchflowgroups",
+  "title": "사용자 지시 R608 같은 문제: tools/Docs/ops_tobe.py:257 운영자 매뉴얼 배치 그룹을 모든 모듈에서 SSP 규칙(ssp_batch_flow.GROUPS)으로 나누고 글자만 모듈 이름으로 바꿈. SCP 는 scp_flow.",
+  "evidence": "규칙 R608 \"문서 생성 대상 모듈이 늘면 화면설계서, 운영자 매뉴얼, 사용자 매뉴얼 입력 자료와 캡처를 모듈 공통 생성기로 같이 취합함\" (원래 지시 2026-12-15 21:54 \"SSP 화면설계서 , 운영자메뉴얼, 사용자메뉴얼도 생성예정입니다. 필요한 정보는 취합할 수 있도록 필요한 작업 진행해주세요\") · tools/Docs/ops_tobe.py:257 return (SB.group_of(b).replace('SSP', mod), SB.ext_of(b)) if SB and b else ('', '')",
+  "targets": [
+    "tools/Docs/ops_tobe.py"
+  ],
+  "before_after": "모듈별 그룹 함수를 고름(SCP = scp_flow 그룹 표, SSP = ssp_batch_flow). 규칙이 없는 모듈은 '기타'로 두고 SSP 규칙을 빌려 쓰지 않음",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Docs/ops_tobe.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T08:49:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:52:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:38:47), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0852"
+    },
+    {
+      "at": "2026-12-18T08:54:34+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 08:57:11",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T08:57:11+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18 08:57:13",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218085713_SELF"
+    },
+    {
+      "at": "2026-12-18T08:57:13+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-18 반영 전: python test_ops_struct.py ALL PASS, 옛 코드는 SCP 그룹 = SSP GROUPS 글자 치환(예: PR_SCP_XIF_ERP_X_R → '수신 I/F(외부 → SCP)'). 반영 뒤: py_compile ops_tobe.py COMPILE_OK · group_fn 출력 'SCP PR_SCP_ANL_PSI_GLOBAL -> D 분석, PSI, 리포트 생성', 'SCP PR_SCP_XIF_ERP_X_R -> A 외부 수신(RFC, I/F, DNM 적재)', 'SSP PR_SSP · 변경 21개 파일 · 대상 목록 밖 변경 5개: Doc/_doc_inputs/SCP/README.md, Doc/_doc_inputs/SCP/inputs_coverage.csv, Doc/_doc_inputs/SSP/README.md, Doc/_doc_inputs/SSP/inputs_coverage.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T08-54-34_20261218064016SELF_claude_orch.log",
+      "sec": 64,
+      "costUsd": 0.7006312,
+      "files": [
+        "Doc/_doc_inputs/SCP/README.md",
+        "Doc/_doc_inputs/SCP/inputs_coverage.csv",
+        "Doc/_doc_inputs/SSP/README.md",
+        "Doc/_doc_inputs/SSP/inputs_coverage.csv",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/01_PREPARE.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/02_RUN_1_SKIP.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/03_RUN_2_ERROR.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/04_RUN_3_ALERT.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_09.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_11.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_16.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_22.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_MON.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_MON01.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/06_EVIDENCE_1_SKIP.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/06_EVIDENCE_2_ERROR.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/06_EVIDENCE_3_ALERT.sql",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/Docs/doc_inputs.py",
+        "tools/Docs/ops_tobe.py",
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-18T09:07:47+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "deletes": [],
+  "plain": {
+    "what": "문서 생성 대상 모듈이 늘면 화면설계서, 운영자 매뉴얼, 사용자 매뉴얼 입력 자료와 캡처를 모듈 공통 생성기로 같이 취합함 규칙을 tools/Docs/ops_tobe.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R608|tools/Docs/ops_tobe.py",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797551398526,
+  "autoFp": "db532fabb5",
+  "applyStartMs": 1797551674427,
+  "aiEndMs": 1797551738399,
+  "verifyJudge": {
+    "at": "2026-12-18T08:57:11+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0852",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797551831863,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/Docs/ops_tobe.py"
+    ],
+    "verify_result": "2026-12-18 반영 전: python test_ops_struct.py ALL PASS, 옛 코드는 SCP 그룹 = SSP GROUPS 글자 치환(예: PR_SCP_XIF_ERP_X_R → '수신 I/F(외부 → SCP)'). 반영 뒤: py_compile ops_tobe.py COMPILE_OK · group_fn 출력 'SCP PR_SCP_ANL_PSI_GLOBAL -> D 분석, PSI, 리포트 생성', 'SCP PR_SCP_XIF_ERP_X_R -> A 외부 수신(RFC, I/F, DNM 적재)', 'SSP PR_SSP_ANL_CUTOFF -> 집계·계획 생성(ANL·PLN)', 'SSP PR_SSP_XIF_ERP_X_R -> 수신 I/F(외부 → SSP)', 'DM PR_DM_ANL_X -> 기타', 'SYSTEM PR_SCM_SYS_MAIL -> 기타' · python test_ops_struct.py ALL PASS · python doc_style.py ops_tobe.py '문장 31 | 위반 0'. v1(run_all.js)은 VMO 게이트가 판정하고 묶음 지시에 따라 미실행",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js = VMO 게이트가 묶음 끝에 1회 실행(묶음 지시로 전체 시험 실행 금지). 대상은 웹뷰 파일 아님"
+      }
+    ],
+    "obsolete": null,
+    "note": "ops_tobe.py 에 group_fn(mod) 추가(SCP = scp_flow.job_group, SSP = ssp_batch_flow.group_of, 그 밖 모듈 = '기타'). batch_facts.grp 의 .replace('SSP', mod) 삭제. ext_of 는 이름 안 _XIF_<시스템>_ 추출이라 모듈 공통으로 둠. scp_flow 가져오기 0.06초",
+    "followups": [
+      {
+        "title": "test_ops_struct.py 에 모듈별 배치 그룹 시험 추가",
+        "evidence": "tools/Docs/ops_tobe.py group_fn 신설. tools/Docs/test_ops_struct.py 에 group/grp 시험 없음(grep 결과 71행 화면 group 만)",
+        "targets": [
+          "tools/Docs/test_ops_struct.py"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "SCP 이름 → scp_flow 그룹, SSP 이름 → ssp_batch_flow 그룹, DM → '기타' 를 확인하는 시험 3건 추가",
+        "verify": "python tools/Docs/test_ops_struct.py · 지금 ALL PASS, 추가 뒤 ALL PASS 와 시험 3건 PASS 줄",
+        "rollback": "추가한 시험 함수 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261218064016_SELF",
+  "earlyClosed": "2026-12-18T08:57:11+09:00"
+}

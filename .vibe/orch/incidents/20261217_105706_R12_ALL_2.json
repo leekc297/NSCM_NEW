@@ -1,0 +1,117 @@
+{
+  "id": "20261217_105706_R12_ALL_2",
+  "at": "2026-12-17T10:57:06+09:00",
+  "ms": 1797472626918,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U75 새 감지기 aiReplyLanguage 판정 필요(시험 운영 3건)",
+  "screen": "",
+  "sig": "R12|S13|U75|trial",
+  "count": 1,
+  "repeat": null,
+  "detail": "표본이 사용자 지적과 같은 현상인지 원본 기록과 대조하고 결과 JSON 에 detectorVerdict 를 real 또는 false 로 적음. 지적 원문: 갑자기 영문으로 나오네요.. vm의 기본 대화 언어는 한글입니다. · 표본 1) [감지기 추가 전 일] AI 답변 영어 1건 2026-12-16 15:54: _공통\\20261216_155114_claude console.jsonl, 판정한 답변 4건 중 한글 30% 미만 1건 · 마지막 2026-12-16 15:54 한글 0% 'Now the rebuild. I'll check the build command options first.' (S13|U75|20261216_155114_claude) / 2) [감지기 추가 전 일] AI 답변 영어 1건 2026-12-16 17:08: _공통\\20261216_164639_claude console.jsonl, 판정한 답변 2건 중 한글 30% 미만 1건 · 마지막 2026-12-16 17:08 한글 0% 'Now the analysis md (append to the earlier cloud-reply analysis (S13|U75|20261216_164639",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U75|trial",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T11:24:31+09:00",
+      "by": "VMO",
+      "what": "PC 메모리 부족(커밋 88.6%(기준 85%), 측정 2026-12-17 11:22:54). 자동 조치 보류(사건 기록, 감시는 계속. 사건 탭 에이전트 단추로 직접 실행 가능)"
+    },
+    {
+      "at": "2026-12-17T12:37:24+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 72분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-17T12:40:22+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T12:41:44+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 완료 · 원인 engine: U75 감지기 표본 3건은 VM 창 대화의 assistant 답변(console.jsonl type chat role assistant)이 영어로 나간 실제 사례임. 근거 .vibe/history/_공통/20261216_155114_claude/console.jsonl:81, 20261216_164639_claude/console.jsonl:140, 20261216_174351_claude/console.jsonl:153, 한글 0%. 감지 기준 tools/VibeManager/orch-usercheck.js:2545-2567 과  · 감지기 판정 맞음(detectorVerdict real) · 같이 도는 반영이 바꾼 파일 1개: tools/VibeManager/test/t_wb_vma_style.js · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261217124144_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T12-40-33_inc20261217105706R12ALL2_claude_orch.log",
+      "sec": 65,
+      "turns": 12,
+      "costUsd": 0.6598784000000001,
+      "files": []
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U75 감지기 표본 3건은 VM 창 대화의 assistant 답변(console.jsonl type chat role assistant)이 영어로 나간 실제 사례임. 근거 .vibe/history/_공통/20261216_155114_claude/console.jsonl:81, 20261216_164639_claude/console.jsonl:140, 20261216_174351_claude/console.jsonl:153, 한글 0%. 감지 기준 tools/VibeManager/orch-usercheck.js:2545-2567 과 맞음. 세 줄 모두 작업 중간 진행 문장이며 같은 세션의 다른 답변은 한국어임.",
+    "detectorVerdict": "real",
+    "level": "L2",
+    "levelWhy": "U75 첫 판정(usercheck-first, S15 기록 'L2|usercheck-first|U75'). 같은 감지기의 해결 뒤 재발 없음, 같은 규칙 오판 0건이라 L3 조건 해당 없음",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "selfcheck/result.json S13 U75 항목 3건과 user_checks.json U75 원장(2026-12-04 13:51 지적, status active) 확인",
+        "result": "표본 3건 키 S13|U75|20261216_155114_claude, 20261216_164639_claude, 20261216_174351_claude"
+      },
+      {
+        "grade": "A",
+        "what": "원본 console.jsonl 3개에서 표본 문장 위치 대조",
+        "result": "81행, 140행, 153행 모두 type chat role assistant 이고 영어 문장만 있음"
+      },
+      {
+        "grade": "A",
+        "what": "20261216_155114_claude 의 assistant 답변 5건 언어 확인",
+        "result": "한국어 3건, 영어 2건. 영어 1건('Memory pointer and final check are next.')은 40자 미만이라 감지기가 판정하지 않음"
+      },
+      {
+        "grade": "A",
+        "what": "반증 확인: 표본이 사용자에게 보이지 않는 기록, CLI 오류 글(ARL_CLI_RE, orch-usercheck.js:2888), 코드나 경로뿐인 글인지 봄",
+        "result": "셋 다 아님. 오판 근거 없음"
+      },
+      {
+        "grade": "A",
+        "what": "열린 일 장부 기록",
+        "result": "조치함, 담당 맞음, 기다리는 사유 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-17 12:4x Grep 'Now the rebuild|Now the analysis md|Rule files pass the sentence' .vibe/history/_공통 결과 3건(위 행 번호), node 로 155114 세션 assistant 5건 언어 출력. 수정이 없어 코드 시험은 하지 않음",
+    "status": "resolved",
+    "next_for_user": "",
+    "proposal": null,
+    "followups": [
+      {
+        "title": "U75 영어 답변의 원인 확인: _공통 VMA 세션에 한국어 규칙 문구가 들어갔는지",
+        "evidence": "tools/VibeManager/run-rule.js:12 NOTE '답변, 진행 보고, 알림 문장은 한국어로 씀'. 20261216_155114_claude/console.jsonl 의 사용자 입력 줄 0건이라 이 세션 프롬프트에 NOTE 가 붙었는지 미확인. 영어 답변 3건은 작업 중간 진행 문장임",
+        "targets": [
+          "tools/VibeManager/run-rule.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "변경 전: 중간 진행 문장이 영어로 나간 원인 미확인. 변경 후: NOTE 를 넣는 경로(VMA _공통 입력)를 소스로 확인해 빠진 곳이면 NOTE 를 넣고, 들어갔다면 중간 진행 문장에도 적용한다는 문구를 더함",
+        "verify": "node tools/VibeManager/orch-usercheck.js 로 U75 판정 건수 확인. 반영 전 미측정(현재 시험 운영 3건). 기대 = 반영 뒤 24시간 U75 0건",
+        "rollback": "run-rule.js 변경 줄을 되돌림",
+        "impact": "fix",
+        "level": "L2",
+        "levelWhy": "U75 첫 실제 판정. 원인 경로 미확인 1건",
+        "recurSig": {
+          "rules": [
+            "R12|S13|U75"
+          ],
+          "funcs": [
+            "tools/VibeManager/run-rule.js:NOTE"
+          ],
+          "events": []
+        }
+      }
+    ]
+  }
+}

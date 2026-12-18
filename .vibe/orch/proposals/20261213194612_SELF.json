@@ -3,7 +3,7 @@
   "at": "2026-12-13T19:46:12+09:00",
   "ms": 1797158772624,
   "source": "self",
-  "status": "apply-failed",
+  "status": "superseded",
   "sig": "refs.csv 줄 원문을 지금 소스에 맞추고 pn 패치 다시 만들기",
   "title": "refs.csv 줄 원문을 지금 소스에 맞추고 P9 패치 다시 만들기",
   "evidence": "2026-12-13 생성기를 임시 폴더로 실행한 결과 '줄 원문이 refs.csv 와 다름' 76행, 그중 지금 index.csv 처리 변경인 행 20건. 지금 다시 생성하면 ledger_diff.py, annotate.py, cloud_pkg.py, tools/packs 5파일의 절이 빠짐. e2e.diff 의 rowlink.u4, u5 절은 문맥 줄(4줄)이 지금 원문과 다름",
@@ -89,6 +89,21 @@
         "_artifacts/_apply_corporate/SCP0027_PERF_20261216/probeH.out",
         "_artifacts/_apply_corporate/SCP0027_PERF_20261216/probeH.py"
       ]
+    },
+    {
+      "at": "2026-12-16T17:37:45+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261216173745_SELF 로 다시 올림(자동 반영). 원인 검증 기대값 2개가 틀림. 1) '줄 원문이 refs.csv 와 다름' 기대 0인데, 반영 뒤 137 → 5. 남은 5행(refs 1467, 1521, 1528, 1531, 1532)은 가리키던 코드가 tools/VibeManager 에서 지워져 맞출 원문이 없음(반영 결과 note, 2026-12-16 17:28). 2) verify_patches.py pass 기대 true 인데, 반영 전에도 harness 묶음 git apply rc 1로 pass False(2026-12-16 17:3x 재측정: apply.harness 1, 나머지 5개 묶음 0, pass False). harness 실패 원인은 Doc/vm_multi_project/p9/patches/_gen/gen_patches.py:587 text.splitlines(keepends=True) 가 judge.py 의 CR 1개를 줄 경계로 보는 것이고, gen_patches.py 는 이 안의 대상 밖임. 이 안의 편집(refs.csv 줄 칸 132행, 패치 재생성)은 반영 결과에서 빠진 절 0, 새 절 5로 정상"
+    },
+    {
+      "at": "2026-12-16 17:37:45",
+      "by": "VMO",
+      "what": "보관한 추가 항목 1건은 고친 안 20261216173745_SELF 에 포함됨(등록 안 함): 개선안 20261213194612_SELF 의 v1 기대값 정정(0 → 5)"
+    },
+    {
+      "at": "2026-12-16 17:37:47",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261216173746_SELF, 20261216173747_SELF"
     }
   ],
   "self": true,
@@ -106,49 +121,6 @@
   "applyStartMs": 1797409517777,
   "interrupted": true,
   "aiEndMs": 1797409807484,
-  "heldFollowups": [
-    {
-      "title": "gen_patches.py 가 CR 하나로 끝나는 줄을 줄 경계로 잘라 harness.diff 3파일 절이 git apply 에 실패",
-      "evidence": "tools/Harness/verify/judge.py 28줄이 CR 하나로 끝남(바이트 확인). gen_patches.py:587 text.splitlines(keepends=True) 가 이 CR 을 줄 경계로 봄. git apply --check 실패: gen_param_map.py:20, judge.py:23, llm_review.py:36. 반영 전 harness.diff 도 같은 실패",
-      "targets": [
-        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
-        "Doc/vm_multi_project/p9/patches/harness.diff",
-        "Doc/vm_multi_project/p9/patches/index.csv"
-      ],
-      "newFiles": [],
-      "deletes": [],
-      "before_after": "lines = text.splitlines(keepends=True) → LF 기준으로 나눔(text.split('\\n') 에 '\\n' 을 붙여 keepends 로 만듦). 그 뒤 다시 생성",
-      "verify": "python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 의 apply_check.harness.rc: 지금 1, 기대 0",
-      "rollback": "gen_patches.py, harness.diff, index.csv 를 백업으로 되돌림",
-      "impact": "fix"
-    },
-    {
-      "title": "refs.csv 에서 가리키던 코드가 지워진 5행 정리",
-      "evidence": "refs 1467(t_harness_ps1_parse.js:5), 1521(t_wizard_panel.js:316), 1528(vm-project-create.js:225), 1531(vm-wizard-model.js:230), 1532(vm-wizard-panel.js:35). 원문 줄이 파일에 없음(Grep __dirname, '..' 0건)",
-      "targets": [
-        "Doc/vm_multi_project/p9/refs.csv",
-        "Doc/vm_multi_project/p9/patches/index.csv",
-        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py"
-      ],
-      "newFiles": [],
-      "deletes": [],
-      "before_after": "사유 '줄 원문이 refs.csv 와 다름'으로 수동 처리 → 행을 '그대로(참조 줄 지워짐)'로 판정하거나 refs.csv 에서 뺌",
-      "verify": "index.csv 의 '줄 원문이 refs.csv 와 다름' 행 수: 지금 5, 기대 0",
-      "rollback": "refs.csv, index.csv, gen_patches.py 를 백업으로 되돌림",
-      "impact": "fix"
-    },
-    {
-      "title": "개선안 20261213194612_SELF 의 v1 기대값 정정(0 → 5)",
-      "evidence": "before_after 는 줄 번호와 원문을 지금 소스에 맞추는 일. 지워진 참조 5행은 맞출 줄이 없음",
-      "targets": [],
-      "newFiles": [],
-      "deletes": [],
-      "before_after": "기대 0 → 기대 5(위 5행 정리 안이 반영되면 0)",
-      "verify": "grep -c '줄 원문이 refs.csv 와 다름' Doc/vm_multi_project/p9/patches/index.csv: 지금 5",
-      "rollback": "해당 없음",
-      "impact": "fix"
-    }
-  ],
   "verifyJudge": {
     "at": "2026-12-16T17:30:27+09:00",
     "verified": false,
@@ -224,5 +196,15 @@
     ]
   },
   "restored": true,
-  "noWave": true
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-16T17:37:44+09:00",
+    "decision": "revise",
+    "cause": "검증 기대값 2개가 틀림. 1) '줄 원문이 refs.csv 와 다름' 기대 0인데, 반영 뒤 137 → 5. 남은 5행(refs 1467, 1521, 1528, 1531, 1532)은 가리키던 코드가 tools/VibeManager 에서 지워져 맞출 원문이 없음(반영 결과 note, 2026-12-16 17:28). 2) verify_patches.py pass 기대 true 인데, 반영 전에도 harness 묶음 git apply rc 1로 pass False(2026-12-16 17:3x 재측정: apply.harness 1, 나머지 5개 묶음 0, pass False). harness 실패 원인은 Doc/vm_multi_project/p9/patches/_gen/gen_patches.py:587 text.splitlines(keepends=True) 가 judge.py 의 CR 1개를 줄 경계로 보는 것이고, gen_patches.py 는 이 안의 대상 밖임. 이 안의 편집(refs.csv 줄 칸 132행, 패치 재생성)은 반영 결과에서 빠진 절 0, 새 절 5로 정상",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-16T17-36-19_claude_orch.log",
+    "costUsd": 0.6923668000000001,
+    "sec": 85
+  },
+  "supersededBy": "20261216173745_SELF"
 }

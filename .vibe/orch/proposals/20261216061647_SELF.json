@@ -3,7 +3,7 @@
   "at": "2026-12-16T06:16:47+09:00",
   "ms": 1797369407866,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "pn 표본 grid_columns 라벨 정렬 순서 rules 열 actions 내용 호출 주소 머리글 별칭 누락",
   "title": "p11 표본 grid_columns '라벨', '정렬 순서', rules '열', actions '내용', '호출 주소' 머리글 별칭 누락",
   "evidence": "반영 뒤 %TEMP%/p11_after/_summary.json: '필수 열 없음: label' 35건, '열 '라벨' 값 표현 못 함(grid_columns.csv 행)' 70건, '열 '정렬 순서' 값 표현 못 함' 10건, rules '열' 16건, actions '내용' 26건, '호출 주소' 18건. 표본 TST0002 md 30줄 머리글 '라벨', '정렬 순서'",
@@ -18,13 +18,125 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-18T08:34:07+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:34:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 353/353개 파일 통과(PASS 10989, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:26:22), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0834"
+    },
+    {
+      "at": "2026-12-18T08:34:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 08:36:09",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T08:36:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18 08:36:09",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218083609_SELF"
+    },
+    {
+      "at": "2026-12-18T08:36:09+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-18 08:35~08:40. spec_build p11 표본: 미해결 35 → 0, '필수 열 없음: label' 35 → 0, 열로 표현 못 한 문장 180 → 40(남은 40건 전부 '요구 원장 열로 표현 못 함', 열 별칭 사유 0건). selftest spec_xlsx 10/10, spec_md 10/10, spec_crosscheck 7/7 통과. 전체 시험 run_all.js 는 지시대로 미실행(묶음 끝 VMO 게이트) · 변경 3개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T08-34-39_20261216061647SELF_claude_orch.log",
+      "sec": 83,
+      "costUsd": 0.7646792000000002,
+      "files": [
+        "tools/Harness/verify/judge.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/spec/doc-spec/gen/spec_xlsx.py"
+      ]
+    },
+    {
+      "at": "2026-12-18T08:39:45+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261213111158_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797371526103,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797550447102,
+  "autoFp": "700763240e",
+  "applyStartMs": 1797550479815,
+  "aiEndMs": 1797550562434,
+  "verifyJudge": {
+    "at": "2026-12-18T08:36:09+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0834",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797550569045,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -B -u tools/packs/spec/doc-spec/gen/spec_build.py --project . Doc/vm_multi_project/p11/sample_src --out %TEMP%/p11_pre → p11_post. 반영 전 'grid_columns.csv 35행 (미해결 35)', 미해결 35건 전부 '필수 열 없음: label', 열로 표현 못 한 문장 180건 → 반영 뒤 'grid_columns.csv 35행 (초안 35)', '미해결 0건, 열로 표현 못 한 문장 40건', label 없음 0건. TST0001 PLANT_CD label=공장, BTN_SEARCH endpoint=/api/tst/tst0001/search 확인"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "spec_xlsx.py --selftest '결과 10/10 통과', spec_md.py --selftest '결과 10/10 통과', spec_crosscheck.py --selftest '결과 7/7 통과'. py_compile spec_xlsx.py 통과"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/spec/doc-spec/gen/spec_xlsx.py"
+    ],
+    "verify_result": "2026-12-18 08:35~08:40. spec_build p11 표본: 미해결 35 → 0, '필수 열 없음: label' 35 → 0, 열로 표현 못 한 문장 180 → 40(남은 40건 전부 '요구 원장 열로 표현 못 함', 열 별칭 사유 0건). selftest spec_xlsx 10/10, spec_md 10/10, spec_crosscheck 7/7 통과. 전체 시험 run_all.js 는 지시대로 미실행(묶음 끝 VMO 게이트)",
+    "obsolete": null,
+    "note": "ALIASES 에 grid_columns label '라벨', data_sort '정렬 순서', actions endpoint '호출 주소', meaning '내용', rules columns '열' 5개 추가. grid_columns column 에 이미 '열' 별칭이 있으나 파일이 달라 rules.csv 와 겹치지 않음",
+    "followups": [
+      {
+        "title": "p11 표본에서 남은 '요구 원장 열로 표현 못 함' 문장 40건 원인 확인",
+        "evidence": "%TEMP%/p11_post/_summary.json unmapped 40건: TST_화면설계_시험표본.xlsx 25, TST0003 md 6, TST0002 md 5, TST0001 md 4. 원인 미확인",
+        "targets": [
+          "tools/packs/spec/doc-spec/gen/spec_xlsx.py",
+          "tools/packs/spec/doc-spec/gen/spec_md.py"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "미확인. 문장별로 원장 열이 없는 정보인지, 파싱 누락인지 분류한 뒤 정함",
+        "verify": "spec_build.py p11 표본 실행: 지금 unmapped 40건. 기대값은 분류 뒤 정함(반영 전 미측정)",
+        "rollback": "해당 변경 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261216061647_SELF",
+  "earlyClosed": "2026-12-18T08:36:09+09:00"
 }

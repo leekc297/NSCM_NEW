@@ -79,8 +79,8 @@ chk('CheckList 아닌 업무 = 없음', V(root, { chainId: 'uidesign', outputs: 
 const quick = JSON.parse(fs.readFileSync(path.join(dir, 'quick.json'), 'utf8').replace(/^\uFEFF/, '')).groups.flatMap(g => g.items || []).filter(x => /^checklist(-|$)/.test(String(x.chainId || '')));
 chk('quick.json CheckList 업무 2건 이상, ActionItemList 산출물 있음', quick.length >= 2 && quick.every(x => (x.outputs || []).some(o => /ActionItemList/.test(o))), quick.map(x => x.label).join());
 // 4) 카드
-const html = require(path.join(dir, 'jobs')).html({ language: 'ko' }); const cut = /function vdOn\(s\)[\s\S]*?(?=\/\* 카드를 다시 그려도)/.exec(html);
-const card = new Function('KO', 'SK', 'esc', (cut ? cut[0] : '') + ';return {vdLine:vdLine,vdSt:vdSt};')(true, { done: '완료', fail: '실패' }, x => String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'));
+const html = require(path.join(dir, 'jobs')).html({ language: 'ko' }); const cut = /function vdOn\(s\)[\s\S]*?(?=\/\* 카드를 다시 그려도)/.exec(html); const cutSt = /function isSlow\(s\)[\s\S]*?(?=const JK = )/.exec(html); // 개선안 20261216092312_SELF: vdSt 가 stName 사용
+const card = new Function('KO', 'SK', 'esc', (cutSt ? cutSt[0] : '') + (cut ? cut[0] : '') + ';return {vdLine:vdLine,vdSt:vdSt};')(true, { done: '완료', fail: '실패' }, x => String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'));
 const vd = { text: '판정 FAIL 55 <b>', next: 'ActionItemList v15 열기', file: 'Doc/a.xlsx', ok: false };
 const c1 = card.vdLine({ status: 'done', verdict: vd });
 chk('카드 2줄: 판정, 다음 링크, 특수 문자 변환', /^<div class="vd" title="판정 FAIL 55 &lt;b>">판정 FAIL 55 &lt;b><\/div><div class="vdn">다음: <a class="lk"[^>]*data-out="Doc\/a\.xlsx"[^>]*>ActionItemList v15 열기<\/a><\/div>$/.test(c1), c1);

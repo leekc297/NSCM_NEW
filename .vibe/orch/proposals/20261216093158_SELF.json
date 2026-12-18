@@ -3,7 +3,7 @@
   "at": "2026-12-16T09:31:58+09:00",
   "ms": 1797381118124,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "t_orch_batch_yield.js 의 고정 n초 대기 n곳 n n줄 을 조치가 끝날 때까지 기다리는 조건 대기로 변경 rn",
   "title": "t_orch_batch_yield.js 의 고정 0.3초 대기 2곳(125, 150줄)을 조치가 끝날 때까지 기다리는 조건 대기로 변경",
   "evidence": "원래 안 20261214145319_INC. 사건 20261214_144219_R12_ALL_3, .vibe/orch/selfcheck/flaky_tests.jsonl 2026-12-14T13:36:44 실패 상태값 busy true, queued 1. t_orch_batch_yield.js:125 'agent.kick(); await new Promise(r => setTimeout(r, 300))' 뒤 단언 'R12 대기열에서 꺼냄', :150 'agent.release(tok); await ... 300' 뒤 단언 '자리 놓은 뒤 대기열 0건'. 2026-12-16 09:17:56 반영 전 측정(%TEMP%/byield_diag/measure.js, child_process 종료 알림 SLOW_MS 지연): 0ms FAIL 0, 400ms FAIL 3, 1500ms FAIL 3. 같은 편집 반영 뒤 09:18:27 세 조건 모두 PASS 64 FAIL 0. 첫 반영은 안의 기대값(PASS 61, FAIL 4)이 지금 값과 달라 검증 실패 처리됨 (반영 실패한 20261214145319_INC 를 고친 안 · 원인 안 자체 문제(검증 기대값이 틀림). 반영 결과 verify_items v2 기대 'PASS 61'인데 반영 전, 반영 뒤 실측 PASS 64(2026-12-16 09:18:46, %TEMP%/byield_diag/post_plain.txt). v3 기대 '지금 FAIL 4건, 3건'인데 반영 전 실측 SLOW_MS 400 FAIL 3, 1500 FAIL 3(09:17:56). 반영 세션이 기대값을 바로잡았으나 '기대값 바로잡음 인정 안 됨'으로 v2, v3 실패 처리, 09:20:12 대상 파일 되돌림(history). 편집 자체는 반영 뒤 SLOW_MS 0, 400, 1500 모두 PASS 64 FAIL 0(09:18:27)으로 동작함. 대상 줄도 112, 137 → 지금 tools/VibeManager/test/t_orch_batch_yield.js:125(kick 뒤), :150(release 뒤)로 바뀜.)",
@@ -23,6 +23,48 @@
       "at": "2026-12-16 09:31:58",
       "by": "VMO",
       "what": "추가 항목 1건 포함됨(반영 실패한 20261214145319_INC 에서): 개선안 20261214145319_INC verify 기대값을 지금 값으로 맞춤"
+    },
+    {
+      "at": "2026-12-16T19:00:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T19:00:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 341/341개 파일 통과(PASS 10107, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:00:20), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1900"
+    },
+    {
+      "at": "2026-12-16T19:01:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T19:02:52+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(4.4초) · 4.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T19:02:52+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-16 19:01~19:02:30. node --check CHECK_OK → CHECK_OK. 단독 시험 PASS 64 FAIL 0 → PASS 64 FAIL 0. measure.js SLOW_MS 0,400,1500 FAIL 0,3,3 → 0,0,0. 전체 시험(run_all.js)은 같은 묶음의 다른 안 편집이 섞이므로 미실행, VMO 게이트가 묶음 끝에 실행 · 변경 7개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T19-01-06_20261216093158SELF_claude_orch.log",
+      "sec": 98,
+      "costUsd": 0.7343854,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_batch_yield.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    },
+    {
+      "at": "2026-12-16T19:09:28+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 115개 파일 통과, 시험 341/341개 파일 통과(PASS 10113, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
     }
   ],
   "self": true,
@@ -32,5 +74,60 @@
   "changeKind": "defect",
   "repairOf": "20261214145319_INC",
   "repairRoot": "20261214145319_INC",
-  "repairDepth": 1
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797415236967,
+  "autoFp": "45f834d0d9",
+  "applyStartMs": 1797415266592,
+  "aiEndMs": 1797415364437,
+  "verifyJudge": {
+    "at": "2026-12-16T19:02:47+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(4.4초) · 4.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1900",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797415372469,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/test/t_orch_batch_yield.js: 반영 전 CHECK_OK(19:01:38) → 반영 뒤 CHECK_OK(19:02)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_batch_yield.js: 반영 전 PASS 64 FAIL 0(19:01:42, %TEMP%/byield_diag/pre_now.txt) → 반영 뒤 PASS 64 FAIL 0(%TEMP%/byield_diag/post_now.txt)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node %TEMP%/byield_diag/measure.js pre|post(저장소 루트): 반영 전 SLOW_MS 0/400/1500 = FAIL 0/3/3(19:02:01, 실패 'BATCH JOB 없음 + kick = R12 대기열에서 꺼냄', '반영이 AI 자리를 잡음', '자리 놓은 뒤 대기열 0건') → 반영 뒤 FAIL 0/0/0, PASS 64 각각, exit 0(19:02:30, %TEMP%/byield_diag/post_1916.txt)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_orch_batch_yield.js"
+    ],
+    "verify_result": "2026-12-16 19:01~19:02:30. node --check CHECK_OK → CHECK_OK. 단독 시험 PASS 64 FAIL 0 → PASS 64 FAIL 0. measure.js SLOW_MS 0,400,1500 FAIL 0,3,3 → 0,0,0. 전체 시험(run_all.js)은 같은 묶음의 다른 안 편집이 섞이므로 미실행, VMO 게이트가 묶음 끝에 실행",
+    "obsolete": null,
+    "note": "파일 앞에 waitFor(fn, ms=20000, 20ms 간격) 추가. kick 뒤(127줄), release 뒤(152줄) 300ms 고정 대기를 await waitFor(() => agent.status().queued === 0 && !agent.status().busy) 로 바꿈. 단언, 기대값, 140줄 R6·R9 대기, 86·89줄 대기는 그대로 둠",
+    "followups": []
+  },
+  "snap": "prop_20261216093158_SELF",
+  "earlyClosed": "2026-12-16T19:02:52+09:00"
 }

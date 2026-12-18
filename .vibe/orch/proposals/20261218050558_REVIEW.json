@@ -1,0 +1,32 @@
+{
+  "id": "20261218050558_REVIEW",
+  "at": "2026-12-18T05:05:58+09:00",
+  "ms": 1797537958263,
+  "source": "review",
+  "status": "pending",
+  "sig": "reload ask busy orch runs",
+  "title": "다시 로드 팝업의 실행 중 건수에 VMO 의 개선안 반영, 진단 Claude 실행을 넣고 그 목록을 팝업에 적음",
+  "evidence": ".vibe/orch/events.jsonl 12-11 이후 reload.run 66회(사용자 지금 63, 체인 끝 3) 중 47회가 2분 안에 apply.cut 을 남김(합 78건). 그 직전 reload.ask 의 busy 값은 0 이 62회, 1 이 4회. 0 이면 reload-ask.js:22 가 '실행 중 체인 0개. 다시 로드해도 끊기는 작업이 없습니다.' 를 보이고 '작업 끝나면 다시 로드' 단추를 빼며(reload-ask.js:23) reload.answer 는 '지금 다시 로드' 63회. 원인 extension.js:1015 busyCount = workbench._liveChains.size 뿐이고 VMO 가 띄운 claude(orch 개선안 반영, 진단)는 세지 않음. 집계 claude.cutByReload 61건(예: 2026-12-18T00:05:01~00:05:10 개선안 반영 4건 'VM 다시 켜짐')",
+  "targets": [
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/reload-ask.js",
+    "tools/VibeManager/test/t_reload_block_ask.js"
+  ],
+  "before_after": "busyCount = VMU 체인 수 → busyCount = VMU 체인 수 + 이 창 pid 가 띄워 claude.end 가 없고 살아 있는 orch claude 실행 수. 팝업 detail 에 '개선안 반영 N건, 진단 M건' 과 라벨 3개까지 적고, 1건 이상이면 '작업 끝나면 다시 로드' 단추를 보임. reload.ask 기록에 chains, orchRuns 를 따로 남기고, 대기 끝 판정(waitChains)도 orch 실행 0건까지 기다림",
+  "verify": "node tools/VibeManager/test/t_reload_block_ask.js tools/VibeManager: 반영 전 통과 수 미측정(이번 분석에서 실행 승인 대기로 못 돌림) → 반영 뒤 사례 2개 추가(체인 0, orch 실행 1 이면 단추 2개, detail 에 '개선안 반영 1건'; orch 실행이 끝나면 '체인 끝' 다시 로드 1회). events.jsonl reload.ask 중 busy 0 인데 2분 안에 apply.cut 이 난 회차: 반영 전 62회 중 다수 → 반영 뒤 기대 0회",
+  "rollback": "extension.js, reload-ask.js, t_reload_block_ask.js 를 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "결함 1건(extension.js:1015 busyCount 가 VMU 체인만 셈)이 다시 로드 66회 중 47회에서 반영 78건 끊김으로 이어짐",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": "앞 차례 대기: 20261218064024_SELF"
+}

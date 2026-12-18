@@ -173,7 +173,70 @@ def popup_openers(mid, pcls, depth=2):
     반환 [{"kind": "button", "control": X, "via": 메서드} | {"kind": "cell", "grid": G, "handler": 메서드, "double": bool}].
     처리기 이름 X_Click, Designer 연결(this.X.Click += … 메서드), 셀 처리기 G_CellClick/G_CellDoubleClick 순서로 본다. 다른 메서드가 부르면 depth 단계까지 호출자를 따라간다"""
     _f, code = main_form_code(mid)
-    if not code: return []
+    out = _openers_in(code, pcls, depth) if code else []
+    if not out: out = _openers_scen(mid, pcls)      # 2026-12-18 개선안 20261216062701_SELF: 시나리오 원장 '팝업:new' 와 진입점
+    if not out: out = _openers_popsrc(mid, pcls, depth)   # 그래도 없으면 팝업 원문이 있는 폴더의 폼 원문(다른 사본, 다른 팝업)
+    return out
+
+
+def _openers_scen(mid, pcls):
+    """scenarios_src.csv 에서 observe 에 '팝업:new <pcls>' 가 있는 행의 진입점 → 버튼·셀 (2026-12-18 · SCP0050 btnExcelImport → SCP0050_ExcelPopup)"""
+    out, pat = [], re.compile(r"팝업:new (?:[\w.]+\.)?%s\b" % re.escape(pcls))
+    mcls = ((program_info(mid).get("cls") or "").split(".")[-1] or os.path.splitext(main_form_code(mid)[0] or "")[0]).lower()
+    for r in rd(P("Doc", "asislive", mid, "scenarios_src.csv")):
+        if not pat.search(r.get("observe") or ""): continue
+        if os.path.splitext((r.get("src") or "").split(":")[0].strip())[0].lower() != mcls: continue   # 다른 팝업 안에서 여는 행은 _openers_popsrc 가 parent 와 함께 찾음
+        for e in [x.strip() for x in (r.get("entry") or "").split("|") if x.strip()]:
+            c = click_target(e); cell = re.match(r"^event:(?:this\.)?(\w+?)(?:_|\.)Cell(Double)?Click$", e)
+            if c and not any(o.get("control") == c for o in out): out.append({"kind": "button", "control": c, "via": r.get("method") or r.get("scenario_id")})
+            elif cell and not any((o.get("grid") or "").lower() == cell.group(1).lower() for o in out): out.append({"kind": "cell", "grid": cell.group(1), "handler": e.split(":", 1)[1], "double": bool(cell.group(2))})
+    return out
+
+
+def _form_code(path):
+    """폼 원문(<이름>.cs 와 같은 이름의 Designer) 글자에서 문자열·주석을 뺀 것"""
+    d, stem = os.path.dirname(path), os.path.splitext(os.path.basename(path))[0].lower() + "."
+    t = "".join(io.open(os.path.join(d, fn), encoding="utf-8-sig", errors="replace").read() + "\n" for fn in sorted(os.listdir(d)) if fn.lower().startswith(stem) and fn.lower().endswith(".cs"))
+    return _code_only(re.sub(r'"(?:[^"\\\n]|\\.)*"', '""', t))
+
+
+def _openers_popsrc(mid, pcls, depth=2, _seen=None):
+    """팝업 원문(<pcls>.cs)이 있는 폴더의 다른 폼 원문에서 pcls 를 new 하는 곳 → 버튼·셀 (2026-12-18).
+    여는 폼이 메인 화면 사본(메뉴 클래스 이름)이면 그 버튼을 그대로 쓰고, 다른 팝업이면 그 팝업을 여는 곳을 다시 찾아 parent 로 붙인다(팝업 A 열기 → A 안 버튼으로 B 열기).
+    parent 버튼이 파일·Excel·저장·상태 변경 이름 규칙에 걸리면 그 경로는 빼고 skip 사유를 남긴다"""
+    _seen = set(_seen or ()) | {pcls}
+    hits = [f for f in glob.glob(P("GSCM", "06.UIL", "**", pcls + ".cs"), recursive=True)]
+    mcls = (program_info(mid).get("cls") or "").split(".")[-1] or os.path.splitext(main_form_code(mid)[0] or "")[0]
+    out = []
+    for d in sorted({os.path.dirname(f) for f in hits}):
+        for fn in sorted(os.listdir(d)):
+            if not fn.lower().endswith(".cs") or ".designer." in fn.lower(): continue
+            host = os.path.splitext(fn)[0]
+            if host in _seen: continue
+            code = _form_code(os.path.join(d, fn))
+            if not re.search(r"\bnew\s+(?:[\w.]+\.)?%s\s*\(" % re.escape(pcls), code): continue
+            ops = _openers_in(code, pcls, depth)
+            if host.lower() == (mcls or "").lower():
+                out += [dict(o, src=fn) for o in ops if o not in out]; continue
+            if len(_seen) > depth: continue
+            par = popup_openers_nested(mid, host, depth, _seen)
+            def _bad(x): return x.get("kind") == "button" and bool(SAVE.search(x["control"]) or SKIPNAME.search(x["control"]) or RISKY.search(x["control"]))
+            for o in ops:
+                for p in par:
+                    why = (p.get("skip") or ("팝업 %s 안 여는 버튼 %s 이름 규칙(파일·Excel·저장·상태 변경)" % (host, o["control"]) if _bad(o) else
+                           "팝업 %s 을 여는 버튼 %s 이름 규칙(파일·Excel·저장·상태 변경)" % (host, p["control"]) if _bad(p) else None))
+                    out.append(dict(o, src=fn, form=host, parent=p, **({"skip": why} if why else {})))
+    return out
+
+
+def popup_openers_nested(mid, pcls, depth, _seen):
+    """다른 팝업(pcls)을 여는 버튼·셀 · 메인 원문 → 시나리오 원장 → 팝업 원문 폴더 순서"""
+    _f, code = main_form_code(mid)
+    return (_openers_in(code, pcls, depth) if code else []) or _openers_scen(mid, pcls) or _openers_popsrc(mid, pcls, depth, _seen)
+
+
+def _openers_in(code, pcls, depth=2):
+    """원문 글자(code)에서 pcls 를 new 하는 메서드 → 그 메서드를 부르는 버튼·셀(popup_openers 본체)"""
     out, seen = [], set()
     todo = [_enclosing(code, m.start()) for m in re.finditer(r"\bnew\s+(?:[\w.]+\.)?%s\s*\(" % re.escape(pcls), code)]
     for lv in range(depth + 1):
@@ -202,17 +265,20 @@ def popup_plan(mid, skipped=None):
     for s in skipped:
         if not s.get("files"): continue
         if s.get("name_rule"): left.append({"control": s["control"], "why": "팝업 안 버튼 · %s 분기(이름 규칙) — 누르지 않음" % s["name_rule"]}); continue
-        pops = []
+        pops, why_skip = [], []
         for fn in s["files"]:
             cls = os.path.splitext(fn)[0]; op = popup_openers(mid, cls)
+            why_skip += [o["skip"] for o in op if o.get("skip")]; op = [o for o in op if not o.get("skip")]   # 2026-12-18 팝업 안 팝업 여는 버튼이 이름 규칙이면 누르지 않음
             if op: pops.append({"form": cls, "openers": op})
         if pops: todo.append({"control": s["control"], "popups": pops, "scenarios": s.get("ids") or []})
+        elif why_skip: left.append({"control": s["control"], "why": "팝업 안 버튼 · " + "; ".join(sorted(set(why_skip))) + " — 누르지 않음"})
         else: left.append({"control": s["control"], "why": "팝업 안 버튼 · 팝업을 여는 버튼·셀을 메인 원문에서 찾지 못함(원문 %s)" % ", ".join(s["files"]), "no_opener": True, "scenarios": s.get("ids") or []})
     return todo, left
 
 
 def open_popup(host, opener):
-    """팝업을 여는 버튼 누르기 또는 셀 클릭(닫지 않음) → act 응답"""
+    """팝업을 여는 버튼 누르기 또는 셀 클릭(닫지 않음) → act 응답 · parent 가 있으면 바깥 팝업부터 연다(2026-12-18)"""
+    if opener.get("parent"): open_popup(host, opener["parent"])
     if opener["kind"] == "button": return host.send("act", timeout=120, click=opener["control"], wait=8, close_popup="0")
     return host.send("act", timeout=120, grid=opener["grid"], sheet="0", cell="0,0", double="1" if opener.get("double") else "0", wait=8, close_popup="0")
 

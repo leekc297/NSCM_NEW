@@ -1,0 +1,127 @@
+{
+  "id": "20261218031100_SELF",
+  "at": "2026-12-18T03:11:00+09:00",
+  "ms": 1797531060841,
+  "source": "self",
+  "status": "applied",
+  "sig": "checker_regress.py 에 selftest 추가 악화 개선 승인 스냅샷 악화 rc n 사용자 판정 자동 승인 approve baseline only",
+  "title": "checker_regress.py 에 --selftest 추가(악화, 개선, 승인 스냅샷 악화 rc 2, 사용자 판정 자동 승인, --approve, --baseline --only)",
+  "evidence": "입력 key S1|tools/Harness/verify/checker_regress.py(133줄, prio 3). 시험할 함수와 줄: snap_row checker_regress.py:36, 대조 판정 main :92-103(worse, better, changed, auto), snap_bad 와 rc 2 :114,:127-128, --baseline --only 보존 :71-78, --approve 승격과 received 삭제 :79-89. 분기 위치: main :56 arg_guard 허용 목록에 --selftest 가 없어 rc 2 이므로 :56 앞에 둠. ROOT 와 GOLD 는 모듈 전역 :13-17 이고 main 이 호출 때 읽음.",
+  "targets": [
+    "tools/Harness/verify/checker_regress.py",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: --selftest 이면 '모르는 옵션' 출력 뒤 rc 2(소스 :50, 실행 미확인). 후: main 첫 줄에 if '--selftest' in sys.argv: return selftest() 추가. selftest() 는 tempfile.mkdtemp 를 ROOT 로 쓰고 GOLD 를 그 아래 Doc/verify/_checker_golden 으로 바꿈. sys.argv 를 표본마다 바꾸고 try/finally 로 ROOT, GOLD, sys.argv 를 원복. 원장 표본: R1 PASS→FAIL, R2 FAIL→PASS, R3 target '스냅샷 A' PASS→FAIL, R4 tobe_ref '수동 사용자판정' PASS→FAIL. 기대값: (1) R3 를 빼면 rc 0, received.csv 2행(R1, R2), _checker_regress.md 에 '악화(기준 비FAIL → 현재 FAIL): **1**' (2) 같은 자료에 --strict 를 주면 rc 2 (3) R3 를 넣으면 --strict 없이 rc 2 (4) 기준 파일의 R4 행은 result FAIL, approved_by '사용자(CheckList)' 로 갱신되고 received 에 R4 가 없음 (5) --approve --by T 이면 기준의 R1 approved_by 는 T 이고 received.csv 가 지워짐 (6) --baseline --only X 이면 target 에 X 가 없는 기준 행이 남음 (7) snap_row 의 evidence_head 는 80자 이하이고 줄바꿈이 없음. 끝에 ALL PASS 또는 SOME FAIL 을 출력하고 0 또는 1 로 끝냄. DB, 네트워크, 저장소 쓰기 없음. 판정, 출력 파일, 종료 코드 변경 없음. _ENGINE_MASTER.md 에 1줄 추가.",
+  "verify": "1) python tools/Harness/verify/checker_regress.py --selftest: 반영 전 미측정(소스상 rc 2) → 반영 뒤 기대 ALL PASS rc 0. python -m py_compile tools/Harness/verify/checker_regress.py rc 0. 뒤집기 확인: 표본 (3) 의 기대 rc 를 0 으로 바꾸면 SOME FAIL rc 1. 2) python tools/Harness/verify/selftest_scan.py --selftest ALL PASS. 이어 clusters 에서 key S1|tools/Harness/verify/checker_regress.py 가 빠지고, 이 안만 반영하면 1묶음 줄어듦. 3) python tools/Harness/verify/engine_selfcheck.py: SELFTEST_PY 에 checker_regress.py 추가, 신규 실패 0. 반영 전 미측정.",
+  "rollback": "selftest() 함수와 main 첫 줄 --selftest 분기를 지움. _ENGINE_MASTER.md 의 추가 1줄을 지움.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T03:20:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T03:21:13+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10920, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 03:18:01), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0320"
+    },
+    {
+      "at": "2026-12-18T03:21:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T03:27:46+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10920, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18T03:27:46+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건. 2026-12-18 03:15~03:24. 반영 전: checker_regress --selftest rc 2, selftest_scan 묶음 45개. 반영 뒤: py_compile rc 0, checker_regress --selftest 7/7 ALL PASS rc 0, 뒤집기 _selftest(expect_snap_rc=0) SOME FAIL 반환 1, selftest_scan --selftest ALL PASS, 묶음 45 → 44(S1|checker_regress.py 빠짐), engine_selfcheck PASS 47. · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-18T03-21-21_20261218031100SELF_claude_orch.log",
+      "sec": 179,
+      "costUsd": 1.1417208,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/checker_regress.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S1|tools/Harness/verify/checker_regress.py",
+  "kind": "fix",
+  "changeKind": "defect",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797531609888,
+  "autoFp": "decdd8075e",
+  "applyStartMs": 1797531681409,
+  "aiEndMs": 1797531860137,
+  "verifyJudge": {
+    "at": "2026-12-18T03:24:23+09:00",
+    "verified": true,
+    "text": "실행 통과 5건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10920, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261218_self0320",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797532066055,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/checker_regress.py --selftest: 반영 전 '[checker_regress] 모르는 옵션 --selftest' rc 2 → 반영 뒤 PASS (1)~(7) 7줄, 'ALL PASS', rc 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -m py_compile tools/Harness/verify/checker_regress.py rc 0(compile_rc0 출력)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python -c 로 checker_regress._selftest(expect_snap_rc=0) 호출: 'FAIL (3) 승인 스냅샷 악화 rc 0  got=2', 'SOME FAIL', 반환 1, 끝난 뒤 ROOT 원복 확인. engine_selfcheck.py:259 가 def selftest() 꼴만 실행하므로 뒤집기 인자는 _selftest 로 나눔"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python tools/Harness/verify/selftest_scan.py --selftest ALL PASS(8/8). --out 임시 파일 전후 비교 45 -> 44, removed ['S1|tools/Harness/verify/checker_regress.py'], added []"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py 03:23:51: '[selfcheck] full · 47.0초 · ... SELFTEST_PY 0(신규 0) ... selftest JS 49개·PY 120개 실행(DB 필요 4개 미실행)', '[selfcheck] PASS'. 결과 json 에 실행 파일 이름이 없어 checker_regress.py 포함 여부는 이름으로 미확인, def selftest() 와 '--selftest' in sys.argv 꼴은 engine_selfcheck.py:257-262 대상 조건에 맞음. 반영 전 값은 미측정"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/checker_regress.py",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-18 03:15~03:24. 반영 전: checker_regress --selftest rc 2, selftest_scan 묶음 45개. 반영 뒤: py_compile rc 0, checker_regress --selftest 7/7 ALL PASS rc 0, 뒤집기 _selftest(expect_snap_rc=0) SOME FAIL 반환 1, selftest_scan --selftest ALL PASS, 묶음 45 → 44(S1|checker_regress.py 빠짐), engine_selfcheck PASS 47.0초 신규 실패 0, PY selftest 120개 실행",
+    "obsolete": null,
+    "note": "main 첫 줄 --selftest 분기(arg_guard 앞). selftest() 는 _selftest() 를 부르고, _selftest 는 tempfile.mkdtemp 를 ROOT 로, GOLD 를 그 아래 Doc/verify/_checker_golden 으로 바꾼 뒤 표본 R1~R4 로 main 을 호출하고 finally 에서 ROOT, GOLD, sys.argv 를 원복하고 임시 폴더를 지움. 모듈 머리 사용법에 --selftest 1줄 추가. _ENGINE_MASTER.md 에 12-18 03:23 기록 1줄 추가(다른 작업이 같은 시각대에 asis_live_ingest 줄을 추가해 두 줄 순서가 시각 역순임). 백업, 설치 폴더, CHANGELOG 는 건드리지 않음.",
+    "followups": []
+  },
+  "snap": "prop_20261218031100_SELF"
+}

@@ -1,4 +1,5 @@
 'use strict';
+// vm-hot: plain
 // orch-evkind.js — 실행 기록(events.jsonl) 해석 공용 함수(2026-11-27 개선안 20261127104156_SELF)
 //   종전 = orch-improve.js digest 와 orch-state.js apply 가 중지 원인, 사라짐(wait.gone, proc.gone) 짝 맞춤, 창 다시 로드 끊김(run.cut) 짝 맞춤을 각자 구현.
 //   판정 규칙과 결과값은 종전과 같음. orch-usercheck.js, orch-watch.js 적용은 판정이 바뀔 수 있어 이 모듈에 넣지 않음
@@ -37,4 +38,12 @@ const cutMatchStart = (o, r, ev) => o.pid === cutOwner(r, ev) && o.ms === r.t0; 
 const STEP_TAIL = /(?: · 미검증 \d+건 · 처리 대상 \d+건(?: · 결정 \d+건 · 집계 \d+건)?| · \d+회차)+$/;
 const stepBase = e => e.stepKey || e.task || (e.name ? String(e.name).replace(STEP_TAIL, '') : e.name);
 
-module.exports = { is, stepBase, isWinStop, isVmoStop, causeOf, runStopIndex, userStopsByScreen, goneWaitKey, goneProcKey, waitGoneMatch, procGoneMatch, cutRuns, cutOwner, cutMatch, cutMatchStart };
+// 실행 끝 판정(개선안 20261213021353_SELF). job.delete, job.autodelete = 작업 전체 끝 { runId: '', job } · progress.drop(userDrop, jobRemove, ttl, normalEnd) = 그 실행만 끝 { runId, job } · 그 밖(why resume 포함) = null
+const userEnd = e => {
+  if (!e) return null;
+  if (e.type === 'job.delete' || e.type === 'job.autodelete') return e.job ? { runId: '', job: String(e.job) } : null;
+  if (e.type === 'progress.drop' && e.runId && /^(userDrop|jobRemove|ttl|normalEnd)$/.test(String(e.why || ''))) return { runId: e.runId, job: String(e.job || '') };
+  return null;
+};
+
+module.exports = { is, userEnd, stepBase, isWinStop, isVmoStop, causeOf, runStopIndex, userStopsByScreen, goneWaitKey, goneProcKey, waitGoneMatch, procGoneMatch, cutRuns, cutOwner, cutMatch, cutMatchStart };

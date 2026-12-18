@@ -1,0 +1,49 @@
+OK   t_orch_selfcheck_hidden.js  PASS 21  3.4s
+OK   t_project_roundtrip.js  PASS 23  1.5s
+OK   t_resume_failed.js  PASS 28  6.1s
+OK   t_vma_restore.js  PASS 31  3s
+OK   t_job_dup.js  PASS 19  9.1s
+OK   t_job_tidy.js  PASS 3  3.6s
+OK   t_job_verdict.js  PASS 54  2.3s
+OK   t_orch_stopleak.js  PASS 16  1.6s
+OK   t_chain_skip_post.js  PASS 21  1.7s
+OK   t_orch_hotreload.js  PASS 49  0.5s
+OK   t_uidesign_job.js  PASS 30  0.9s
+OK   t_vm_popup.js  PASS 26  0.5s
+OK   t_task_pick_edge.js  PASS 26  13s
+OK   t_self_realrun.js  PASS 9  0.9s
+OK   t_usercheck_u17_u28.js  PASS 31  1s
+OK   t_vm_settings_env.js  PASS 81  1s
+OK   t_claim_overlap.js  PASS 15  2.6s
+OK   t_jobs_focus.js  PASS 22  0.2s
+OK   t_flow_panel_novscode.js  PASS 7  0.8s
+OK   t_job_list.js  PASS 13  0.2s
+OK   t_job_autodel.js  PASS 19  0.2s
+OK   t_orch_coreauto.js  PASS 22  0.2s
+OK   t_joblist_engine.js  PASS 8  0.2s
+OK   t_orch_ccwork.js  PASS 8  0.1s
+OK   t_orch_userrule.js  PASS 28  0.2s
+OK   t_webview_kit.js  PASS 106  0.3s
+OK   t_tiptheme.js  PASS 7  0.1s
+OK   t_webview_theme_sel.js  PASS 31  0.1s
+OK   t_dblscroll_orbit.js  PASS 21  0.1s
+OK   t_jobs_prog_scroll.js  PASS 37  0.1s
+OK   t_jobs_recent.js  PASS 10  0.2s
+OK   t_job_unv.js  PASS 19  0.1s
+OK   t_project_switch.js  PASS 26  0.1s
+OK   t_vq_batchperf.js  PASS 6  0.1s
+OK   t_job_resume.js  PASS 21  19.9s
+OK   t_job_runner.js  PASS 72  21.1s
+OK   t_orch_usercheck.js  PASS 1392  21.5s
+OK   t_job_par.js  PASS 34  79.6s
+FAIL t_vq_route.js  PASS 14  0.1s
+     | node:path:513
+     |       validateString(arg, 'path');
+     |       ^
+     | TypeError [ERR_INVALID_ARG_TYPE]: The "path" argument must be of type string. Received undefined
+     |     at Object.join (node:path:513:7)
+     |     at Object.prepare (C:\Projects\NSCM\tools\VibeManager\vq-route.js:42:94)
+     |     at C:\Projects\NSCM\tools\VibeManager\test\t_vq_route.js:23:35
+FAIL t_webview_syntax.js  PASS 144  FAIL workbench R282 검사 The "path" argument must be of type string. Received undefined  2.5s
+SOME FAIL  파일 38/40  PASS 2550  FAIL 1  재실행 2  삭제 0  동시 8  동시실패 단독통과 0  87s
+RESULT_FILE C:\Users\LG\AppData\Local\Temp\vm_run_all_result_ea0a5417430f.json

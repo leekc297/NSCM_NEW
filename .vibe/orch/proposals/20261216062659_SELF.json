@@ -3,7 +3,7 @@
   "at": "2026-12-16T06:26:59+09:00",
   "ms": 1797370019800,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "팝업 안 팝업 중첩 으로 여는 팝업의 버튼 실행",
   "title": "팝업 안 팝업(중첩)으로 여는 팝업의 버튼 실행",
   "evidence": "GSCM/06.UIL/GSCM.SCP.Forms.UIL/Master/SCP0121_PlanGroupMaster/SCP0121_PlanGroupInfoPopup.cs:409 new SCP0121_OwnerPopup. popup_openers 는 메인 폼 원문만 봐서 SCP0121 btnLeft, btnRight 2건을 못 찾음",
@@ -18,13 +18,18 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-18T09:07:47+09:00",
+      "by": "VMO",
+      "what": "같은 파일 안 20261216062701_SELF 의 반영 세션이 함께 확인: 20261216062701_SELF 반영으로 해결됨(반영 완료 확정 뒤 대체). 확인 python tools/AsisLive/asis_live_scen_run.py SCP0121 --plan → '팝업 안 버튼 0(여는 버튼·셀 찾음 0 · 못 찾음 0) · 이름 규칙으로 뺀 팝업 안 버튼 2'. popup_plan 사유 '팝업 SCP0121_PlanGroupInfoPopup 을 여는 버튼 btnPlanGroupReg 이름 규칙 — 누르지 않음' 2건(btnLeft, btnRight) · 근거 asis_live_scen_run.py _openers_popsrc 가 같은 폴더 팝업 원문(SCP0121_PlanGroupInfoPopup.cs)에서 SCP0121_OwnerPopup 을 여는 SpdMain_CellDoubleClick 을 찾고 parent btnPlanGroupReg 를 붙임. parent 이름 규칙이면 skip 사유를 남김(popup_"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261213074658_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797371526103,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "supersededBy": "20261216062701_SELF"
 }

@@ -1,0 +1,193 @@
+{
+  "id": "20261217230709_SELF",
+  "at": "2026-12-17T23:07:09+09:00",
+  "ms": 1797516429764,
+  "source": "self",
+  "status": "applied",
+  "sig": "orch consult.js 전문가 역할 판별 지시 문구 nscm 경로",
+  "title": "orch-consult.js 전문가 역할 판별, 지시 문구 NSCM 경로",
+  "evidence": "orch-consult.js:49,50 정규식 nscm-fe|nscm-be, 56,57,115 문구, 105 'tools/Harness/harness.json'",
+  "targets": [
+    "tools/VibeManager/orch-consult.js",
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_consult_wait.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_improve_by_role.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_u33_consult.js"
+  ],
+  "before_after": "전: NSCM 이름. 후: 선택한 프로젝트 fe, be 폴더 이름과 harnessFileOf 상대 경로",
+  "verify": "node tools/VibeManager/test/t_orch_consult_roles.js PASS 유지",
+  "rollback": ".bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T02:06:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T02:06:36+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 349/349개 파일 통과(PASS 10881, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 02:05:00), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0206"
+    },
+    {
+      "at": "2026-12-18T02:06:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 02:10:39",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T02:10:58+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 시험 실패: S2 t_improve_by_role.js 실패: exit 1 · PASS 9 · FAIL 1 · FAIL Role 점검 지시 = 오류 + 기능 보완, 새 기능, 새 기술  / SOME FAIL. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-18T02:14:39+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 349/349개 파일 통과(PASS 10886, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-consult.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-18 02:14:42",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261218021440_SELF, 20261218021442_SELF"
+    },
+    {
+      "at": "2026-12-18T02:14:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-18 02:1x~02:2x. node --check tools/VibeManager/orch-consult.js → SYNTAX_OK. t_orch_consult_roles.js 반영 전 'ALL PASS'(PASS 20) → 반영 뒤 'ALL PASS'(PASS 20). run_all.js --only 16개 → 'SOME FAIL  파일 15/16  PASS 1718  FAIL 1', FAIL 줄 = 't_improve_by_role.js  PASS 9  FAIL Role 점검 지시 = 오류 + 기능 보완, 새 기 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-18T02-06-51_20261217230709SELF_claude_orch.log",
+      "sec": 223,
+      "costUsd": 1.4542044000000003,
+      "files": [
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/test/t_orch_roles.js"
+      ]
+    },
+    {
+      "at": "2026-12-18T06:24:27+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-18T06:23:35+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261217_161711",
+  "kind": "fix",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_consult_wait.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_improve_by_role.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_u33_consult.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797527180888,
+  "autoFp": "60a3c607de",
+  "applyStartMs": 1797527211211,
+  "aiEndMs": 1797527434776,
+  "verifyJudge": {
+    "at": "2026-12-18T02:10:39+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 349/349개 파일 통과(PASS 10886, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261218_self0206",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-consult.js"
+  ],
+  "appliedMs": 1797527679471,
+  "synced": [
+    "orch-consult.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_consult_roles.js: 반영 전 PASS 20, ALL PASS → 반영 뒤 PASS 20, ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-consult.js"
+    ],
+    "verify_result": "2026-12-18 02:1x~02:2x. node --check tools/VibeManager/orch-consult.js → SYNTAX_OK. t_orch_consult_roles.js 반영 전 'ALL PASS'(PASS 20) → 반영 뒤 'ALL PASS'(PASS 20). run_all.js --only 16개 → 'SOME FAIL  파일 15/16  PASS 1718  FAIL 1', FAIL 줄 = 't_improve_by_role.js  PASS 9  FAIL Role 점검 지시 = 오류 + 기능 보완, 새 기능, 새 기술'. 이 시험은 orch-roles.js 원문에서 '`점검 범위: ${SCAN[r.k] || r.duty}`' 를 찾는데, 같은 묶음 orch-roles.js 안이 orch-roles.js:456 을 'mkScan(proj())[r.k]' 로 바꿨음. orch-consult.js 변경과 관계없음. 임시 확인 %TEMP%/cr_probe.js 8건 'ALL PASS'(samwon-web → react, samwon-api → spring, 다른 프로젝트에서 nscm-fe 는 역할 없음, 역할 문구와 'FE·BE 소스(samwon-web, samwon-api)', BE 없음이면 'FE·BE 소스(web)'와 '근거는 BE 소스', NSCM 실제 경로는 종전 문구 'FE·BE 소스(nscm-fe, nscm-be)', 'tools/Harness/harness.json'). python tools/Docs/doc_style.py tools/VibeManager/orch-consult.js --quiet: 반영 전 '위반 0' → 반영 뒤 'orch-consult.js | 문장 71 | 위반 0 |'",
+    "obsolete": null,
+    "note": "ROLE_RX 에서 nscm-fe, nscm-be 낱말을 빼고 projNames() 로 고름(paths().tobeDir, beDir, vibe-ctx.harnessFileOf 상대 경로. 키 없으면 종전 이름). dirRoleHit 가 FE 폴더 낱말이면 react, BE 폴더 낱말이면 spring. ROLE_PERSONA 의 {fe}, {be} 는 personaOf 가 채움. buildPrompt 의 harness.json 경로와 'FE·BE 소스(...)' 괄호도 프로젝트 값. t_orch_consult_roles.js 는 같은 묶음 orch-roles.js 안의 targets 와 겹쳐 고치지 않음. 함께 볼 대기 안 6건(U32 대기, waitreg, doneProbe)은 대상이 달라 also_resolved 에 넣지 않음.",
+    "followups": [
+      {
+        "title": "t_improve_by_role.js 의 orch-roles 점검 문구 검사를 mkScan(proj()) 형식으로 맞춤",
+        "evidence": "run_all --only 결과 't_improve_by_role.js PASS 9 FAIL Role 점검 지시 = 오류 + 기능 보완, 새 기능, 새 기술'. 시험 t_improve_by_role.js:23 은 '`점검 범위: ${SCAN[r.k] || r.duty}`' 를 찾고, orch-roles.js:456 은 '`점검 범위: ${mkScan(proj())[r.k] || r.duty}`'",
+        "targets": [
+          "tools/VibeManager/test/t_improve_by_role.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: SCAN[r.k] 원문을 찾아 FAIL. 후: SCAN 또는 mkScan(...) 둘 다 받는 정규식",
+        "verify": "node tools/VibeManager/test/t_improve_by_role.js. 지금 값 = FAIL 1건. 기대값 = FAIL 0건",
+        "rollback": "시험 파일 23줄 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "t_orch_consult_roles.js 에 다른 프로젝트 폴더 이름 시험 추가",
+        "evidence": "orch-consult.js projNames, dirRoleHit, personaOf 추가. 같은 묶음 orch-roles.js 안과 시험 파일이 겹쳐 이번에는 %TEMP%/cr_probe.js 로만 확인(8건 PASS)",
+        "targets": [
+          "tools/VibeManager/test/t_orch_consult_roles.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: nscm-fe, nscm-be 이름만 시험. 후: paths() tobeDir=samwon-web, beDir=samwon-api 일 때 역할 판별과 문구, beDir 빈 값일 때 'FE·BE 소스(web)' 시험",
+        "verify": "node tools/VibeManager/test/t_orch_consult_roles.js. 지금 PASS 20. 기대 PASS 26 이상, FAIL 0",
+        "rollback": "추가한 chk 줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261217230709_SELF",
+  "effectiveMs": 1797542615215,
+  "effectiveAt": "2026-12-18T06:23:35+09:00"
+}

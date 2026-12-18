@@ -3,7 +3,7 @@
   "at": "2026-12-14T04:39:35+09:00",
   "ms": 1797190775394,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "전환 흐름 대시보드 opendashboard 도 vmu 가 없으면 vmu 를 새로 띄움",
   "title": "전환 흐름 대시보드(openDashboard)도 VMU 가 없으면 VMU 를 새로 띄움",
   "evidence": "규칙 R497 과 같은 문제. tools/VibeManager/extension.js 의 openDashboard 첫 줄이 executeCommand('vibeManager.openWorkbench') 를 부른 뒤 openHtmlTab 을 씀. 단독 패널 코드(vibeManager.dashboard)가 같은 함수에 있음",
@@ -41,7 +41,51 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T03:10:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T03:10:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10415, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 03:09:48), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self0310"
+    },
+    {
+      "at": "2026-12-17T03:11:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T03:12:41+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(12.5초), 문장 규칙 위반 0 · 13.2초(검사별 ms 구문 639, 시험 12542, 문장 규칙 145, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T03:12:41+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-17 03:12 측정. node --check tools/VibeManager/extension.js → CHECK_OK, node --check test/t_vm_settings_env.js → OK. openWorkbench 호출 1 → 0. t_vm_settings_env.js PASS 78 FAIL 0 → PASS 80 FAIL 0 ALL PASS. t_wb_free.js(openDashboard 참조 시험) ALL PASS. python tools/Docs/doc_style.py tools/VibeManage · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/extension.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T03-11-12_20261214043935SELF_claude_orch.log",
+      "sec": 69,
+      "costUsd": 0.7492458,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/test/t_vm_settings_env.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T03:19:16+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10433, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261212020221_SELF",
@@ -71,5 +115,57 @@
     "tools/VibeManager/test/t_wb_vmu_twin.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797444614660,
+  "autoFp": "7a01e0fa60",
+  "applyStartMs": 1797444672470,
+  "aiEndMs": 1797444741306,
+  "verifyJudge": {
+    "at": "2026-12-17T03:12:27+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(12.5초), 문장 규칙 위반 0 · 13.2초(검사별 ms 구문 639, 시험 12542, 문장 규칙 145, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261217_self0310",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js"
+  ],
+  "appliedMs": 1797444761257,
+  "synced": [
+    "extension.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "openDashboard 함수(extension.js 888~904행) 안 openWorkbench 호출 수: 반영 전 1 → 반영 뒤 0(awk 범위 grep -c). node tools/VibeManager/test/t_vm_settings_env.js tools/VibeManager: 반영 전 PASS 78, FAIL 0, ALL PASS(개선안에 적힌 75는 실측과 다름) → 반영 뒤 PASS 80, FAIL 0, ALL PASS. 추가 시험 2건 'openDashboard = openWorkbench 먼저 부르지 않음, 열린 VMU 확인 뒤 단독 패널', 'openDashboard 명령 등록 = wbApi() 넘김' PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/extension.js",
+      "tools/VibeManager/test/t_vm_settings_env.js"
+    ],
+    "verify_result": "2026-12-17 03:12 측정. node --check tools/VibeManager/extension.js → CHECK_OK, node --check test/t_vm_settings_env.js → OK. openWorkbench 호출 1 → 0. t_vm_settings_env.js PASS 78 FAIL 0 → PASS 80 FAIL 0 ALL PASS. t_wb_free.js(openDashboard 참조 시험) ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/extension.js --quiet → '문장 316 | 위반 0'(반영 전 0 → 0). run_all.js 전체 시험은 지시대로 미실행(묶음 끝 VMO 게이트)",
+    "obsolete": null,
+    "note": "openDashboard(api) 가 showInOpenVmu(api, () => workbench.openHtmlTab(...)) 로 탭을 엶. 열린 VMU 없거나 탭 열기 false 면 단독 패널 vibeManager.dashboard 를 엶. 명령 등록 1067행 () => openDashboard(wbApi()). targets 중 t_vm_settings_env.js 외 시험 파일은 openDashboard 를 참조하지 않아 고치지 않음(t_wb_free.js 는 참조만 있고 ALL PASS). 같은 대상 파일의 대기 안 6건은 해결 여부를 확인하지 않아 also_resolved 에 적지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261214043935_SELF",
+  "earlyClosed": "2026-12-17T03:12:41+09:00",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

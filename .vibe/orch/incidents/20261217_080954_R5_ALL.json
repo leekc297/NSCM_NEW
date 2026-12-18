@@ -1,0 +1,33 @@
+{
+  "id": "20261217_080954_R5_ALL",
+  "at": "2026-12-17T08:09:54+09:00",
+  "ms": 1797462594820,
+  "rule": "R5",
+  "ruleName": "진행 없음",
+  "title": "창 다시 로드로 끊긴 실행 1건(알림)",
+  "screen": "",
+  "sig": "R5|reloadcut|55472",
+  "count": 1,
+  "repeat": null,
+  "detail": "Claude 진단 사다리 L4 사용자 지적 U21 이 고친 뒤 다시 걸림 · 시작 08:09",
+  "evidence": {
+    "owner": 55472,
+    "runs": [
+      {
+        "what": "claude",
+        "screen": "",
+        "label": "진단 사다리 L4 사용자 지적 U21 이 고친 뒤 다시 걸림",
+        "log": ""
+      }
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-17T08:09:54+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

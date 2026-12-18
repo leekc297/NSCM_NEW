@@ -27,6 +27,8 @@ function leanTools(allowed, extra) {
 }
 const WRITE_ROOTS = ['tools/Harness/', 'tools/E2E/', 'tools/Docs/'];            // B 등급 수정 대상(스냅샷·되돌리기)
 const NOTE_ROOTS = ['Doc/verify/', '.vibe/'];                                    // 기록만 허용(결함 유형 문서 · 실행 기록)
+// 개선안 20261217230706_SELF: legacy-in-repo = 위 목록 그대로, 그 밖 = project.json paths.tools, paths.doc 접두(orch-selfcheck.js projRoots)
+function projRootsOf(list) { try { return require('./orch-selfcheck').projRoots(list, P().root); } catch { return list; } }
 const SNAP_EXT = /\.(py|js|ts|json|csv|md|cmd|ps1|sql|txt)$/i;
 
 let getPaths = null, serverSvc = null, loadQuick = null, started = false;
@@ -51,12 +53,16 @@ function loadCfg() { const h = require('./vibe-ctx').readHarnessOf(P()); cfg = O
 // 2026-11-24 사용자 지시: AI 주간 한도가 harness.json orch.aiWeeklyStopPct(기본 100, 2026-11-26 R253 = 다 쓴 때만)% 이상이면 VMO 자가진단과 보완(자동 AI 호출)을 멈춤.
 //   작업 모니터링(감시, 사건 기록, 알림, 상황판)은 계속. 사용자가 직접 시킨 일(VMO 직접 지시, 사람 승인, 사건 탭 에이전트 단추)은 진행.
 //   한도 값 = claude-usage.js(최근 AI 실행 기록의 rate_limit_event seven_day). 재설정 시각이 지나면 멈춤 풀림
-function aiLimit() {
+function aiLimit(o) {
   // 2026-12-07 사용자 지시 '감시 모듈을 제외한 모든 AI 작업은 상한선이 넘어가면 작업을 할 수 없도록': 검사 본문을 ai-gate.js 로 옮겨 VMU, VMA, Copilot 호출과 같은 기준을 씀
   //   (주간 orch.aiWeeklyStopPct 키 없음 = 100, 5시간 orch.aiSessionStopPct 키 없음 = 주간 값, PC 메모리 부족 hold 포함)
   let p = {}; try { p = P() || {}; } catch { p = {}; } // 시작 전(getPaths 없음)에도 메모리 hold 판정은 함
-  return require('./ai-gate').check(p);
+  // 2026-12-17 사용자 지시 'BATCH JOB 의 경우에는 부하 기준을 낮춰서 진행될 수 있도록. 메모리 기준의 부하는 적용되지 않도록': 진행 중인 BATCH JOB 항목(o.batch 또는 목록에 든 안 id)이면 PC 메모리 부족 멈춤을 보지 않음.
+  //   AI 주간, 5시간 한도는 그대로. 끄기 = harness.json orch.batchMemHold true(종전처럼 메모리 부족이면 BATCH JOB 도 멈춤)
+  return require('./ai-gate').check(p, { noMem: batchNoMem(o) });
 }
+function inBatch(id) { try { const st = require('./orch-batch').state(); if (!st || st.phase !== 'run') return false; const pid = String(id || '').replace(/^prop_/, ''); return !!pid && (st.order || []).map(String).includes(pid); } catch { return false; } }
+function batchNoMem(o) { o = o || {}; let c = {}; try { c = loadCfg(); } catch { c = {}; } if (c.batchMemHold === true) return false; return !!(o.batch || (o.id && inBatch(o.id))); }
 let limitKey = '';
 function limitNote(L, what) { const k = `${L.pct}|${what}`; if (limitKey === k) return; limitKey = k; say('note', { text: `${L.why}. ${what} 멈춤(작업 모니터링은 계속)` }); evt('ai.limit', { pct: L.pct, lim: L.lim, what }); }
 function evt(type, data) { try { if (orchEv) { orchEv.init(P().vibeDir); orchEv.emit(type, data); } } catch { } }
@@ -70,7 +76,7 @@ const act = (id, patch, what, extra) => { if (patch && patch.status === 'acting'
 //   사유가 바뀔 때만 다시 적고 actions 는 늘리지 않음. 조치가 시작되면 지움. U3(orch-usercheck vmoCadence)가 이 값으로 '사유 있는 대기'와 '조치 없음'을 나눔
 function markWait(id, why) { try { const inc = watch.get(id); if (!inc || inc.status !== 'open' || !why || inc.waitWhy === String(why).slice(0, 200)) return; watch.update(id, { waitWhy: String(why).slice(0, 200), waitAt: inc.waitAt || nowLocal() }); } catch (ex) { errlog.note('orch-agent', 'markWait', ex); } }
 function clearWait(id) { try { const inc = watch.get(id); if (inc && (inc.waitWhy || inc.waitAt)) watch.update(id, { waitWhy: '', waitAt: '' }); } catch (ex) { errlog.note('orch-agent', 'clearWait', ex); } }
-function markQueuedWait(why) { for (const j of queue) if (!j.manual && !parInc.has(j.id)) markWait(j.id, why); }
+function markQueuedWait(why) { for (const j of queue) gateWait(j, incGate(j, { mode: 'drain', slotWhy: why })); }
 // 2026-12-04 사용자 지시 '사람 확인 경로에 권장안을 남기도록': 코드 조치가 사람 확인으로 넘길 때 권장안(rec)을 사건에 남김. autoNeedUser 가 금지 목록 밖이면 그 권장안으로 1회 자동 진행
 //   종전 = 안내 문구만 남겨 개선안도 다음 행동도 없는 사건이 사람 확인에 계속 남음(20261204_111002_R7_ALL)
 const REC_PFX = '권장안 자동 진행(';
@@ -86,11 +92,14 @@ function walk(rootDir, rel, out) {
   }
   return out;
 }
-function snapshot(incId) {
+// 개선안 20261213170850_SELF(R584): 사건 조치 앞뒤 변경 파일 점검(git status, 상한 120초)을 gitDirtyAsync 로 돌려 확장 메인 스레드를 막지 않음.
+//   snapshot, diffAfter 는 async. 호출부(조치 실행)는 before.json 기록이 끝난 뒤 Claude 를 시작함. git 실패 = null 은 그대로
+async function snapshot(incId) {
   const root = P().root; const dir = path.join(orchDir(), 'snap', incId); const map = {};
-  for (const wr of WRITE_ROOTS) walk(root, wr, map);
+  for (const wr of projRootsOf(WRITE_ROOTS)) walk(root, wr, map);
   for (const rel of Object.keys(map)) { try { const to = path.join(dir, 'files', rel); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(root, rel), to); } catch { } }
-  writeJson(path.join(dir, 'before.json'), { at: nowLocal(), files: map, git: gitDirty() });
+  const git = await gitDirtyAsync();
+  writeJson(path.join(dir, 'before.json'), { at: nowLocal(), files: map, git });
   return { dir, map };
 }
 // 개선안 20261212192216_VISION: 변경 파일 61,196개(12-10 before.json)마다 P().root 와 statSync 를 메인 스레드에서 이어 부름(cpuprofile gitDirty 아래 표본 2,573개).
@@ -116,18 +125,18 @@ async function gitDirtyAsync() { // gitDirty 와 같은 값을 메인 스레드�
     return m;
   } catch { return null; }
 }
-function diffAfter(snap) {
-  const root = P().root; const now = {}; for (const wr of WRITE_ROOTS) walk(root, wr, now);
+async function diffAfter(snap) {
+  const root = P().root; const WR = projRootsOf(WRITE_ROOTS), NR = projRootsOf(NOTE_ROOTS); const now = {}; for (const wr of WR) walk(root, wr, now);
   const changed = [], created = [], deleted = [];
   for (const rel of Object.keys(now)) { if (!(rel in snap.map)) created.push(rel); else if (now[rel] !== snap.map[rel]) changed.push(rel); }
   for (const rel of Object.keys(snap.map)) if (!(rel in now)) deleted.push(rel);
-  const before = readJson(path.join(snap.dir, 'before.json'), {}).git; const after = gitDirty(); let outside = null;
+  const before = readJson(path.join(snap.dir, 'before.json'), {}).git; const after = await gitDirtyAsync(); let outside = null;
   if (before && after) {
     outside = [];
     for (const f of Object.keys(after)) {
       const moved = !(f in before) || before[f] !== after[f]; if (!moved) continue;
       const g = f.replace(/\\/g, '/');
-      if (WRITE_ROOTS.some(r => g.startsWith(r)) || NOTE_ROOTS.some(r => g.startsWith(r)) || /\.bak_/.test(g)) continue;
+      if (WR.some(r => g.startsWith(r)) || NR.some(r => g.startsWith(r)) || /\.bak_/.test(g)) continue;
       outside.push(g);
     }
   }
@@ -258,13 +267,13 @@ async function codeAction(inc) {
   }
   if (inc.rule === 'R6') {
     const port = Number(inc.evidence && inc.evidence.port); if (!serverSvc || !port) { needUser(inc.id, null, '서버 서비스 없음. 조치 못 함', `포트 ${port || '미확인'} 서버를 quick.json 기동 항목으로 다시 기동하고 응답 확인`); return true; }
-    const guard = readJson(path.join(p.root, 'Doc', 'e2e', `_server_${port}.lock`), null);
+    const guard = readJson(path.join(p.e2eOutDir || path.join(p.root, 'Doc/e2e'), `_server_${port}.lock`), null); // 2026-12-18 개선안 20261217230704_SELF: e2e 폴더 = 프로젝트 e2eOutDir, 없으면 NSCM 종전 폴더
     if (guard && state.pidAlive(Number(guard.pid))) { act(inc.id, { status: 'open' }, `server_guard.py(PID ${guard.pid})가 포트 ${port} 를 처리 중. 기다림`); return true; }
     await serverSvc.pollOnce(); const st = serverSvc.stateList().find(x => x.port === port);
     if (st && st.state === 'up') { act(inc.id, { status: 'resolved' }, `포트 ${port} 응답 회복 확인. 조치 없음`); return true; }
     const items = (loadQuick ? loadQuick() : []); const startIt = items.find(x => x.kind === 'terminal' && Number(x.port) === port); const stopIt = items.find(x => x.kind === 'server-stop' && Number(x.port) === port);
     if (!startIt) { needUser(inc.id, null, `포트 ${port} 기동 항목이 quick.json 에 없음`, `포트 ${port} 기동 항목을 quick.json 에 넣는 개선안을 올리고 서버 다시 기동`); return true; }
-    const name = startIt.name || startIt.label; const cwd = String(startIt.cwd || '').replace(/\$\{root\}/g, p.root);
+    const name = startIt.name || startIt.label; const cwd = String(startIt.cwd || '').replace(/\$\{(\w+)\}/g, (m, k) => (p[k] != null && typeof p[k] !== 'object' ? String(p[k]) : m)); // 개선안 20261218005519_SELF: paths 키 전체 치환
     act(inc.id, { status: 'acting' }, `서버 재기동 시작. ${name} (현재 ${st ? st.state : '미측정'})`, { grade: 'A' });
     say('note', { text: `서버 재기동: ${name} 포트 ${port}` });
     if (st && st.state === 'listen') { const sr = await serverSvc.stop(p, stopIt || { port, expectProc: startIt.expectProc }, name); if (!sr || !sr.ok) { needUser(inc.id, null, `종료 실패(${sr ? sr.why || '포트 점유 남음' : '오류'}). 재기동 중단`, `포트 ${port} 점유 프로세스 이름 확인 뒤 서버 프로세스만 종료하고 1회 다시 기동(VPN, 보안 프로세스 종료 금지)`); return true; } }
@@ -298,7 +307,7 @@ async function codeAction(inc) {
 
 // ── Claude 호출 ──
 // 2026-11-20 진단 사다리 · 스킬 적용(플랜 K1). 개선안 20261204194546_SELF: 스킬 이름 = vibe-ctx skillsFor('vmo-diagnose', paths()). 기본 3개 밖 스킬(팩, project.json 단계 선언)은 끝 문장에 붙임
-//   SKILL_NOTE = 프로젝트 선언 없는 기본 문구(자가진단 지시문이 씀). 사건 지시문은 skillNote(P())
+//   SKILL_NOTE = 프로젝트 선언 없는 기본 문구(시험 비교 기준). 사건, 자가진단 지시문은 skillNote(P())
 const DIAG_DEF = (() => { try { return require('./vibe-ctx').STAGE_SKILLS['vmo-diagnose']; } catch { return ['vmo-diagnosis-ladder', 'systematic-debugging', 'verification-before-completion']; } })();
 function skillNote(ctx) {
   let list = DIAG_DEF;
@@ -310,6 +319,8 @@ function skillNote(ctx) {
 const SKILL_NOTE = skillNote(null);
 function contractNote() { try { return require('./orch-worklist').CONTRACT_NOTE || ''; } catch { return ''; } }
 // 개선안 20261212181926_INC: proposal, followups 의 재발 서명 이벤트 조건 형식. 글로 적은 조건의 칸, 값이 저장되지 않아 S8 이 type 만 세던 결함
+// 개선안 20261217111246_SELF: 개선안 칸 doneProbe [{ file, has }]. 반영 뒤 그 파일에 있어야 할 줄 글. orch-improve.js doneOf 가 등록, 반영 전, 타이머에서 소스로 이미 반영됐는지 판정
+const DONE_PROBE_NOTE = '[반영 확인 줄] proposal, followups 에 doneProbe [{ "file": "저장소 기준 경로", "has": "반영 뒤 그 파일에 있어야 할 줄 글(한 줄, 고친 코드 원문)" }] 를 적는다. 바꾸는 파일마다 1개 이상. 줄 글은 반영 전 소스에 없는 글로 고른다.';
 function recurNote() { try { return `[재발 서명] proposal, followups 에 recurSig { rules, funcs, events } 를 적을 때의 형식. ${require('./orch-recursig').EVENT_NOTE}`; } catch (e) { errlog.note('orch-agent', 'recurNote', e); return ''; } }
 // 개선안 20261213000637_SELF: 사용자 지적(S13) 사건은 감지기가 맞게 걸렸는지 결과 JSON 의 detectorVerdict 로 받음. orch-usercheck.js trialStage 가 사건 agent 칸에서 읽음
 function verdictNote(inc) {
@@ -339,6 +350,7 @@ function buildPrompt(inc, extra) {
     // 개선안 20261126103110_SELF(L4 단계 원장 20261124000718_VISION 단계 4): need-user 계약을 지시문에 넣음
     ((hj.orch || {}).needUserContract !== false) ? `[need-user 계약] ${contractNote()}` : '',
     recurNote(),
+    DONE_PROBE_NOTE, // 개선안 20261217111246_SELF
     verdictNote(inc),
     '[참고 파일] 실행 사건 .vibe/orch/events.jsonl, 실행 로그 .vibe/logs/, 검사기 결함 유형 Doc/verify/_checker_defects.md, 룰 tools/VibeManager/rules/10_RULES_KEEP.md, 문장 규칙 tools/VibeManager/rules/50_DOC_STYLE.md',
     extra ? `\n[추가 지시] ${extra}` : '',
@@ -420,7 +432,7 @@ function runClaude(prompt, opts) {
   return new Promise(resolve => {
     const p = P(); opts = opts || {};
     // 2026-12-07 사용자 지시 '감시 모듈을 제외한 모든 AI 작업은 상한선이 넘어가면 작업을 할 수 없도록': VMO 의 모든 Claude 호출(자동, 사람 지시, 대화, 큰 그림, 컨설팅, 보완)이 여기를 지나므로 여기서 막음
-    { const L = aiLimit(); if (L.stop) { limitNote(L, opts.label ? `AI 작업(${String(opts.label).slice(0, 40)})` : 'AI 작업'); return resolve({ ok: false, limited: true, why: L.why, text: '', stderr: L.why, log: '' }); } }
+    { const L = aiLimit({ id: opts.id || (held && held.id) || (current && current.id) }); if (L.stop) { limitNote(L, opts.label ? `AI 작업(${String(opts.label).slice(0, 40)})` : 'AI 작업'); return resolve({ ok: false, limited: true, why: L.why, text: '', stderr: L.why, log: '' }); } }
     const model = wbModel() || p.claudeModel || '';
     const logDir = path.join(p.vibeDir, 'logs'); fs.mkdirSync(logDir, { recursive: true });
     const logF = path.join(logDir, `${stampFile()}${opts.wave ? `_${String(opts.wave).replace(/[^A-Za-z0-9]/g, '')}` : ''}_claude_orch.log`); /* 2026-11-30 같이 도는 반영은 같은 초에 시작하므로 안 번호를 붙임 */ let ws = null; try { ws = fs.createWriteStream(logF); } catch { ws = null; }
@@ -505,7 +517,7 @@ function runClaude(prompt, opts) {
     try { child.stdin.on('error', () => { }); } catch { }
     child.on('error', e => errTail.push(`spawn 실패: ${e.message}`));
     // 2026-11-23 사용자: 실행 룰 A-13(누락 0 안에서 가장 빠르게)을 모든 VMO AI 호출 앞에 붙임
-    let ruleNote = ''; try { ruleNote = require('./run-rule').NOTE + '\n\n'; } catch (ex) { errlog.note('orch-agent', 'runRule', ex); }
+    let ruleNote = ''; try { ruleNote = require('./run-rule').noteFor(prompt) + '\n\n'; /* 개선안 20261218063331_SELF: 속도 요청이면 H24 문구 더함 */ } catch (ex) { errlog.note('orch-agent', 'runRule', ex); }
     // 2026-11-30 사용자: VMO, 다른 세션이 작업 중인 것까지 확인하면서 보완. 지금 고치는 파일 목록을 모든 VMO 요청 앞에 붙임(orch-busy.js, 끄기 orch.busyCheck false)
     try { ruleNote += require('./orch-batch').note(); } catch (ex) { errlog.note('orch-agent', 'batchNote', ex); } // 보완 묶음 절차(2026-11-30)
     try { ruleNote += require('./orch-busy').note({ root: p.root, vibeDir: p.vibeDir }); } catch (ex) { errlog.note('orch-agent', 'busyNote', ex); }
@@ -542,9 +554,9 @@ async function claudeAction(inc, extra, manual, ro) { ro = ro || {}; // ro.wave 
   if (current && current.id === inc.id) { current.attMs = attMs; saveQueue(); } // 개선안 20261201033659_SELF: 시도 시각을 running 항목에 저장(창이 claude 종료 전에 끝나면 restoreQueue 가 그 시도를 뺌)
   act(inc.id, { status: 'acting' }, 'Claude 조치 시작(원인 확인)');
   say('start', { id: inc.id, text: `${inc.rule} ${inc.ruleName} · ${inc.screen || '공통'} — ${inc.title}` });
-  const actT0 = Date.now(); const snap = snapshot(inc.id);
+  const actT0 = Date.now(); const snap = await snapshot(inc.id);
   const r = await runClaude(buildPrompt(inc, [extra, prediagNote(inc)].filter(Boolean).join('\n')), { screen: inc.screen, label: `${inc.rule} ${inc.title}`, wave: ro.wave }); // 개선안 20261201160652_VISION: 사전 진단 결과를 지시문에 넣음
-  const df = diffAfter(snap); const out = lastJsonBlock(r.text); try { writeJson(path.join(snap.dir, 'after.json'), Object.assign({}, df, { log: r.log || '' })); } catch { } // 2026-11-20 되돌리기에서 AI 편집만 거꾸로 적용(orch-undo.js)
+  const df = await diffAfter(snap); const out = lastJsonBlock(r.text); try { writeJson(path.join(snap.dir, 'after.json'), Object.assign({}, df, { log: r.log || '' })); } catch { } // 2026-11-20 되돌리기에서 AI 편집만 거꾸로 적용(orch-undo.js)
   const files = [...df.changed, ...df.created.map(x => `${x}(신규)`), ...df.deleted.map(x => `${x}(삭제)`)];
   const meta = { log: r.log, sec: Math.round(r.ms / 1000), turns: r.turns, costUsd: r.costUsd, files };
   // 개선안 20261130215843_VISION: 창 종료로 끊긴 조치(결과 줄 없음)는 실패로 세지 않음. 사건은 열림, 시도 1회 원복, 호출한 drain 이 대기열 맨 앞에 다시 넣음(반환 'interrupted')
@@ -638,7 +650,7 @@ function bindPending(inc) {
   try {
     const im = require('./orch-improve');
     for (const x of watch.list(200)) {
-      if (!x || x.id === inc.id || x.sig !== inc.sig || !x.proposal) continue;
+      if (!x || x.id === inc.id || !x.proposal || (x.sig !== inc.sig && !sameS3Round(x, inc))) continue;
       const p = im.get(x.proposal); if (p && /^(pending|approved|applying)$/.test(String(p.status || ''))) { hit = { pid: x.proposal, from: x.id, st: p.status }; break; }
     }
   } catch (ex) { errlog.note('orch-agent', 'bindPending', ex); return false; }
@@ -649,6 +661,14 @@ function bindPending(inc) {
   else needUser(inc.id, { proposal: hit.pid }, what, `대기 개선안 ${hit.pid} 반영 뒤에도 같은 문제가 다시 생기면 새 세션으로 1회 다시 조치`);
   say('note', { text: `${inc.id} 같은 서명 대기 개선안 ${hit.pid} 에 묶음. Claude 조치 없음` });
   return true;
+}
+/** 개선안 20261213002040_INC: 같은 점검 회차의 설치본 차이(S3) 사건인지. 서명이 둘 다 R12|S3| 로 시작하고, 사건 시각 차이 60초 안이고,
+ *  detail 의 저장소 수정 시각(분)이 같으면 true. 실례 2026-12-12 23:52:11~14 S3 사건 4건(저장소 수정 시각 22:27 같음)이 Claude 를 2번 부름 */
+function s3RepoAt(x) { const m = /저장소 \d+바이트 (\d{4}-\d{2}-\d{2} \d{2}:\d{2})/.exec(String((x && x.detail) || '')); return m ? m[1] : ''; }
+function sameS3Round(a, b) {
+  if (!a || !b || !/^R12\|S3\|/.test(String(a.sig || '')) || !/^R12\|S3\|/.test(String(b.sig || ''))) return false;
+  const ma = Number(a.ms), mb = Number(b.ms); if (!ma || !mb || Math.abs(ma - mb) > 60000) return false;
+  const ta = s3RepoAt(a); return !!ta && ta === s3RepoAt(b);
 }
 /** 개선안 20261128162907_SELF: 사건 개선안이 자동 반영 기준을 통과하는지. 반환 { ok, why }. 진행 상태(대기, 승인, 반영 중)가 아니거나 판정 못 하면 ok false(종전 승인 대기) */
 function autoPropOk(id) {
@@ -667,7 +687,10 @@ const NEED_AUTO_WHY = '2026-12-04 사용자 지시: 사람 확인도 금지 대�
 function recDenied(text) {
   let dk; try { dk = require('./orch-selfcheck').denyKeys(); } catch { dk = new Set(['asisSource', 'workMode', 'dbModeFeBe']); }
   const t = String(text || ''); let scope = 'DB_ONLY'; try { scope = String((require('./vibe-ctx').readHarnessOf(P()) || {}).repairScope || 'DB_ONLY'); } catch { /* 기본 DB MODE */ }
-  if (dk.has('asisSource') && /(^|[^A-Za-z])GSCM[\\/]/.test(t)) return 'AS-IS 소스';
+  // 개선안 20261217230705_SELF: AS-IS 원본 접두 = 선택한 프로젝트 paths.asisSrc(없으면 GSCM)
+  let pre = 'GSCM'; try { pre = require('./orch-selfcheck').asisPrefix(P().root) || 'GSCM'; } catch { /* 기본 GSCM */ }
+  const asisRe = new RegExp('(^|[^A-Za-z])' + pre.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\//g, '[\\\\/]') + '[\\\\/]');
+  if (dk.has('asisSource') && asisRe.test(t)) return 'AS-IS 소스';
   if (dk.has('workMode') && /repairScope|작업 모드 (값|변경)/.test(t)) return '작업 모드';
   if (dk.has('dbModeFeBe') && scope === 'DB_ONLY' && /nscm-(fe|be)[\\/]/.test(t)) return 'DB MODE 의 FE·BE';
   for (const k of dk) { if (k === 'outside' && /[A-Za-z]:[\\/]/.test(t)) return '저장소 밖 경로'; if (k === 'settings' && /\.claude[\\/]settings/.test(t)) return '.claude 설정'; if (k === 'hook' && /\.claude[\\/]hooks|Harness[\\/]hooks/.test(t)) return '실행 hook'; }
@@ -717,39 +740,70 @@ function applyTurn() {
 }
 function turnLater() { if (turnT || disposed) return; turnT = setTimeout(() => { turnT = null; drain(); }, Math.max(50, applyTurnUntil - Date.now() + 50)); if (turnT.unref) turnT.unref(); }
 async function drain() {
-  if (busy || disposed) { if (!disposed && held && !parIncTry()) maybePrediag(); if (!disposed) markQueuedWait(held ? 'BATCH JOB 반영이 AI 자리 사용 중' : 'AI 자리 사용 중(앞 조치 먼저)'); return; }
+  if (busy || held || disposed) { if (!disposed && held && !parIncTry()) maybePrediag(); if (!disposed) markQueuedWait(held ? 'BATCH JOB 반영이 AI 자리 사용 중' : 'AI 자리 사용 중(앞 조치 먼저)'); return; }
   if (queue.length && applyTurn()) { markQueuedWait('반영 차례(사건 조치와 번갈아)'); turnLater(); return; } busy = true; // 개선안 20261201160652_VISION: 반영이 자리를 잡은 동안 = 읽기 전용 진단만 먼저
   try {
     while (queue.length && !disposed) {
       if (applyTurn()) { markQueuedWait('반영 차례(사건 조치와 번갈아)'); turnLater(); break; } // 반영이 기다리면 다음 사건 전에 자리를 놓음
       // 2026-12-02 사용자 지시 'BATCH JOB 사이 불필요한 대기 없이': 16:57:15 R12(VM 자가진단 결과 사건) 조치가 자리를 잡아 P1 GATE 판정 요청이 시작 못 함.
       //   R12 자동 조치는 BATCH JOB 일이 남아 있으면(orch-selfcheck batchYield) 대기열에 남겨 둠. 화면 실행 사건(R1 등)과 사람이 누른 실행은 그대로
-      const yi = queue.findIndex(j => !parInc.has(j.id) && (j.manual || !yieldInc(j))); if (yi < 0) break;
-      const job = queue.splice(yi, 1)[0]; loadCfg(); let cut = false; clearWait(job.id); // 개선안 20261204030245_SELF: 조치 시작 = 대기 사유 지움
-      const inc = watch.get(job.id); if (!inc) { saveQueue(); continue; }
-      if (!job.manual && inc.status !== 'open') { saveQueue(); continue; }
-      // 개선안 20261130215843_VISION: 기다리는 사이 풀린 사건은 manual 이어도 시작하지 않음(R12 20261130_205745 resolved 21:49:18 뒤 21:50:04 조치 시작). 풀린 사건을 사람이 누른 실행은 enqueue 가 열림으로 바꿔 둠
-      if (/^(resolved|closed)$/.test(inc.status)) { saveQueue(); say('note', { text: `${inc.id} 은 기다리는 사이 ${inc.status}. 조치하지 않음` }); continue; }
+      loadCfg(); const pk = pickJob('drain', g => g.why !== 'running'); if (!pk) break;
+      const { job, g } = pk; queue.splice(queue.indexOf(job), 1); let cut = false; gateWait(job, g); // 개선안 20261204030245_SELF: 조치 시작 = 대기 사유 지움
+      const inc = watch.get(job.id);
+      // 개선안 20261130215843_VISION: 기다리는 사이 풀린 사건은 manual 이어도 시작하지 않음. 건너뛰는 사건은 AI 자리 기록(ai.slot)을 남기지 않음
+      if (!inc || g.act === 'skip') { saveQueue(); if (inc && g.why === 'ended') say('note', { text: `${job.id} 은 기다리는 사이 ${inc.status}. 조치하지 않음` }); continue; }
       current = { id: inc.id, child: null, t0: Date.now(), manual: !!job.manual, extra: job.extra || '', ctx: { screens: [inc.screen].filter(Boolean), texts: [inc.title || '', inc.sig || '', inc.rule || ''].filter(Boolean) } }; slotEv('take', current); // 2026-11-23 ctx = 작업 중 입력 관련 판정 자료
       saveQueue(); // 개선안 20261130215843_VISION: current 를 정한 뒤 저장해야 실행 중 사건이 파일에 남음
       try {
-        if (!job.manual && cfg.enabled === false) continue; // VMO 꺼짐 = 자동 조치 없음(사건 탭의 에이전트 버튼으로 직접 실행은 가능)
-        const recJob = !job.manual && String(job.extra || '').startsWith(REC_PFX); // 2026-12-04 사용자 지시 '사람 확인 경로에 권장안을 남기도록': 권장안 진행 = 코드 조치를 다시 돌리지 않음(같은 사람 확인으로 되돌아감)
-        // 지시가 붙은 자동 조치(권장안 진행, 열린 일 장부 다시 넘김) = Claude 진단. 코드 조치를 다시 돌리면 같은 사람 확인으로 되돌아감(20261204_111002_R7_ALL 14:38:07 열린 일 장부가 다시 넘김)
-        const handJob = !job.manual && !!String(job.extra || '').trim();
-        if (!job.manual && !recJob && !handJob && await codeAction(inc)) continue;
-        if (job.manual && /^(R6|R8|R9)$/.test(inc.rule)) { await codeAction(inc); continue; }
-        if (!job.manual && (cfg.enabled === false || !cfg.agentEnabled)) continue;
-        // 2026-11-23 개선안 20261123121302_SELF: agentRules 밖 규칙(R12 등) = 사건마다 '에이전트 담당 아님' 기록 1건. 종전 기록 없이 넘겨 열린 이유가 안 보임. 사건 상태는 그대로(열림)
-        if (!job.manual && !agentRuleOk(inc.rule)) { markOutside(inc); continue; }
-        // 개선안 20261201160652_VISION: 자리가 먼저 나면 사전 진단 끝을 기다렸다가 이어감(AI 실행 겹침 없음). 기다리는 사이 풀린 사건은 조치하지 않음
-        if (prediagRun) { say('note', { text: `${inc.id} 조치 전 사전 진단(${prediagRun.id}) 끝을 기다림` }); await prediagRun.promise; }
-        const inc2 = watch.get(inc.id) || inc; if (/^(resolved|closed)$/.test(inc2.status)) { say('note', { text: `${inc.id} 은 사전 진단을 기다리는 사이 ${inc2.status}. 조치하지 않음` }); continue; }
-        cut = (await claudeAction(inc2, job.extra, job.manual || (recJob ? 'rec' : false))) === 'interrupted';
+        cut = (await incRun(job, inc, g)) === 'interrupted';
       } catch (e) { needUser(inc.id, null, `조치 중 오류: ${e.message}`, `조치 오류(${String(e.message).slice(0, 120)}) 원인이 VM 코드면 개선안으로 올리고, 아니면 새 세션으로 1회 다시 조치`); say('note', { text: `조치 오류 ${inc.id}: ${e.message}` }); }
       finally { slotEv('free', current); current = null; if (cut) queue.unshift(job); saveQueue(); } // 끝난 사건은 파일에서 빠지고 끊긴 사건은 맨 앞에 남음
     }
   } finally { busy = false; setTimeout(pumpAsk, 80); }
+}
+// ── 개선안 20261213033753_SELF(원래 안 20261211160727_SELF): 사건 조치 시작 판단 = incGate 한 곳 ──
+//   종전 = drain, parIncTry, prediagTarget 이 판단 순서를 따로 들고 있어 한 곳을 고치면 나머지와 어긋남. 지금 = 세 호출부가 incGate 의 act 만 따름
+//   act: code = AI 없이 코드 조치 · claude = Claude 조치 · outside = agentRules 밖, 담당 기록만 · skip = 조치하지 않음 · yield = 대기열에 남기고 waitReason 을 사건에 적음
+//   why: none 사건 없음 · running 반영과 같이 조치 중 · status 열림 아님 · ended 풀린 사건 · off VMO 꺼짐 · agentOff 에이전트 꺼짐 · slot AI 자리 대기 · batch BATCH JOB 양보
+//   mode(drain, par, prediag)는 판정을 바꾸지 않고 결과에 적기만 함. 사건 파일과 알림은 건드리지 않음(대기 사유 기록은 gateWait)
+const gateManual = job => (job.manual ? true : String(job.extra || '').startsWith(REC_PFX) ? 'rec' : false); // claudeAction 셋째 인자. rec = 사람 확인 권장안 자동 진행(2026-12-04 사용자 지시)
+function incGate(job, opts) {
+  const o = opts || {}; const manual = !!job.manual; const R = (a, why, more) => Object.assign({ act: a, why, waitReason: '', mode: o.mode || 'drain' }, more || {});
+  if (!o.codeDone && parInc.has(job.id)) return R('skip', 'running');
+  if (o.slotWhy) return manual ? R('skip', 'slot') : R('yield', 'slot', { waitReason: o.slotWhy });
+  const inc = watch.get(job.id); if (!inc) return R('skip', 'none');
+  if (!o.codeDone) {
+    // orch.incImmediate false 일 때만 BATCH JOB 에 양보(기본 true = 미루지 않음, 2026-12-10 사용자 지시). R1, 코드 조치 규칙, agentRules 밖, 지금 도는 화면, BATCH JOB 자신의 막힘 사건은 양보하지 않음
+    //   첫 양보 시각(waitAt)부터 batchYieldMaxWaitMin 을 넘으면 양보하지 않음(개선안 20261204191531_INC)
+    const now1 = inc.rule === 'R1' || QUICK_RULES.test(inc.rule) || !agentRuleOk(inc.rule) || (inc.rule !== 'R12' && liveScreen(inc.screen)) || OWN_BATCH_SIG.test(String(inc.sig || ''));
+    if (!manual && cfg.incImmediate === false && !now1) {
+      const k = `inc_${inc.rule || 'X'}`; const w0 = inc.waitAt ? Date.parse(String(inc.waitAt).replace(' ', 'T')) : 0; let y = '';
+      try { y = require('./orch-selfcheck').batchYield(k, Number.isFinite(w0) && w0 > 0 ? w0 : Date.now()); } catch (e) { errlog.note('orch-agent', 'incGate', e); }
+      if (y) return R('yield', 'batch', { waitReason: y, key: k });
+    }
+    if (!manual && inc.status !== 'open') return R('skip', 'status');
+    if (/^(resolved|closed)$/.test(inc.status)) return R('skip', 'ended'); // 개선안 20261130215843_VISION: 기다리는 사이 풀린 사건은 manual 이어도 시작하지 않음
+    if (manual) return /^(R6|R8|R9)$/.test(inc.rule) ? R('code', 'manual') : R('claude', 'manual');
+    if (cfg.enabled === false) return R('skip', 'off'); // 사건 탭의 에이전트 버튼으로 직접 실행은 가능
+    // 지시가 붙은 자동 조치(권장안 진행, 열린 일 장부 다시 넘김) = 코드 조치를 다시 돌리지 않음. 다시 돌리면 같은 사람 확인으로 되돌아감(20261204_111002_R7_ALL)
+    if (!String(job.extra || '').trim() && QUICK_RULES.test(inc.rule)) return R('code', 'quick');
+  }
+  if (cfg.enabled === false || !cfg.agentEnabled) return R('skip', 'agentOff');
+  return agentRuleOk(inc.rule) ? R('claude', 'auto') : R('outside', 'rule'); // 2026-11-23 개선안 20261123121302_SELF: agentRules 밖 = '에이전트 담당 아님' 기록 1건
+}
+/** incGate 결과를 사건의 대기 사유에 반영. yield = 사유 기록, 조치 시작(code, claude)과 그 밖 = 사유 지움 */
+function gateWait(job, g) { if (g.act === 'yield') { if (g.key) yieldNote(g.key, g.waitReason); markWait(job.id, g.waitReason); } else if (g.why !== 'running' && g.why !== 'slot') clearWait(job.id); }
+/** 대기열에서 다음에 다룰 사건. 양보하는 사건은 사유를 적고 남김 */
+function pickJob(mode, ok) { for (const job of queue.slice()) { const g = incGate(job, { mode }); if (g.act === 'yield') { gateWait(job, g); continue; } if (ok(g)) return { job, g }; } return null; }
+/** incGate 결과대로 사건 1건을 다룸. 반환 = claudeAction 결과('interrupted' = 끊김) */
+async function incRun(job, inc, g, ro) {
+  if (g.act === 'code') { if (await codeAction(inc) || job.manual) return ''; g = incGate(job, { mode: g.mode, codeDone: true }); }
+  if (g.act === 'outside') { markOutside(inc); return ''; }
+  if (g.act !== 'claude') return '';
+  // 개선안 20261201160652_VISION: 자리가 먼저 나면 사전 진단 끝을 기다렸다가 이어감(AI 실행 겹침 없음). 기다리는 사이 풀린 사건은 조치하지 않음
+  if (prediagRun) { say('note', { text: `${inc.id} 조치 전 사전 진단(${prediagRun.id}) 끝을 기다림` }); await prediagRun.promise; }
+  const inc2 = watch.get(inc.id) || inc; if (/^(resolved|closed)$/.test(inc2.status)) { say('note', { text: `${inc.id} 은 사전 진단을 기다리는 사이 ${inc2.status}. 조치하지 않음` }); return ''; }
+  return claudeAction(inc2, job.extra, gateManual(job), ro);
 }
 // ── 2026-12-10 사용자 지시 '수행 중인 작업을 감시하면서 오류나 버그가 있으면 즉시 보완' ──
 //   종전 = BATCH JOB 반영이 AI 자리(held)를 잡은 동안 사건은 읽기 전용 사전 진단만, 보완은 반영이 끝난 뒤. 반영이 이어지면 사건 보완이 계속 밀림.
@@ -762,18 +816,13 @@ function parIncOk() { if (cfg.incImmediate === false || cfg.enabled === false ||
 /** 반영이 자리를 잡은 동안 사건 1건을 같이 조치. 시작했으면 true */
 function parIncTry() {
   if (!held || !parIncOk()) return false;
-  const job = queue.find(j => { if (parInc.has(j.id)) return false; const inc = watch.get(j.id); if (!inc || /^(resolved|closed)$/.test(inc.status)) return false; if (!j.manual && inc.status !== 'open') return false; return j.manual || agentRuleOk(inc.rule); });
-  if (!job) return false; parInc.set(job.id, Date.now()); clearWait(job.id); say('note', { text: `${job.id} 반영과 같이 바로 조치 시작(부하 기준 안)` });
+  const pk = pickJob('par', g => g.act === 'claude' || g.act === 'code'); if (!pk) return false;
+  const { job, g } = pk; parInc.set(job.id, Date.now()); gateWait(job, g); say('note', { text: `${job.id} 반영과 같이 바로 조치 시작(부하 기준 안)` });
   (async () => {
     let cut = false;
     try {
       const inc = watch.get(job.id); if (!inc) return;
-      const recJob = !job.manual && String(job.extra || '').startsWith(REC_PFX); const handJob = !job.manual && !!String(job.extra || '').trim();
-      if (!job.manual && !recJob && !handJob && await codeAction(inc)) return;
-      if (job.manual && /^(R6|R8|R9)$/.test(inc.rule)) { await codeAction(inc); return; }
-      const inc2 = watch.get(inc.id) || inc; if (/^(resolved|closed)$/.test(inc2.status)) return;
-      const r = await claudeAction(inc2, job.extra, job.manual || (recJob ? 'rec' : false), { wave: `inc_${inc.id}` });
-      cut = r === 'interrupted';
+      cut = (await incRun(job, inc, g, { wave: `inc_${inc.id}` })) === 'interrupted';
     } catch (e) { needUser(job.id, null, `조치 중 오류: ${e.message}`, `조치 오류(${String(e.message).slice(0, 120)}) 원인이 VM 코드면 개선안으로 올리고, 아니면 새 세션으로 1회 다시 조치`); errlog.note('orch-agent', 'parInc', e); }
     finally { parInc.delete(job.id); if (!cut) { const i = queue.indexOf(job); if (i >= 0) queue.splice(i, 1); } saveQueue(); setTimeout(drain, 50); }
   })();
@@ -843,7 +892,7 @@ function stopScreensOf(text) {
 }
 /** 에이전트 탭 대화 — 사건 없이 질문·지시. 같은 세션을 이어 쓴다 */
 async function ask(text) {
-  if (busy) { // 2026-11-23 사용자: 기본 대기열. 현재 작업과 같은 안건(prompt-relate.judge)이면 응답 중이라도 바로 반영
+  if (busy || held) { // 2026-11-23 사용자: 기본 대기열. 현재 작업과 같은 안건(prompt-relate.judge)이면 응답 중이라도 바로 반영
     const jd = require('./prompt-relate').judge(text, relateCtx()); const t2 = /^[+>]/.test(String(text || '').trim()) && jd.text ? jd.text : text;
     if (!jd.related) return enqueueAsk(t2, `다른 안건으로 판단: ${jd.why}. 바로 넣으려면 대기열의 지금 보내기`);
     // 2026-11-26 사용자 지적('UI DESIGN 3개 제안을 요청 · 진행됐는지, 산출물이 있는지 확인할 방법 없음'): 사건 조치·개선안 반영 중인 응답에 넣으면 답이 그 실행의 결과 JSON 뒤에 묻혀 남지 않는다
@@ -875,7 +924,7 @@ function queueList() { return askQ.map(x => ({ qid: x.qid, text: x.text })); }
 function enqueueAsk(text, why, front) { const it = { qid: ++askSeq, text: String(text) }; if (front) askQ.unshift(it); else askQ.push(it); say('note', { text: `대기열에 넣음(${front ? '맨 앞' : `${askQ.length}번째`}${why ? `, ${why}` : ''}). 진행 중인 작업이 끝나면 자동으로 보냅니다: ${String(text).replace(/\s+/g, ' ').slice(0, 80)}` }); postQ(); return null; }
 /** 2026-11-23 작업 중 입력 관련 판정 자료: 대화면 그 지시문, 사건 조치면 사건 화면 ID · 규칙 · 문구 */
 function relateCtx() { return current && current.ctx ? current.ctx : { screens: [], texts: [] }; }
-function pumpAsk() { if (disposed || busy || !askQ.length) return; /* 개선안 20261201033700_SELF: 닫히는 창에서 대기열 대화를 새로 띄우지 않음 */ const it = askQ.shift(); postQ(); say('note', { text: `대기열 전송(남은 ${askQ.length}건)` }); ask(it.text); }
+function pumpAsk() { if (disposed || busy || held || !askQ.length) return; /* 개선안 20261201033700_SELF: 닫히는 창에서 대기열 대화를 새로 띄우지 않음 */ const it = askQ.shift(); postQ(); say('note', { text: `대기열 전송(남은 ${askQ.length}건)` }); ask(it.text); }
 function removeQueued(qid) { const i = askQ.findIndex(x => x.qid === qid); if (i >= 0) { askQ.splice(i, 1); postQ(); } }
 /** 지금 보내기: 진행 중인 응답에 추가 지시로 넣는다. 넣을 수 없으면 대기열 맨 앞으로 옮긴다 */
 function sendQueuedNow(qid) {
@@ -905,8 +954,8 @@ const yieldSeen = new Map(); // 양보 알림은 같은 일마다 10분에 1번
 function yieldNote(id, why) { const k = String(id).replace(/_\d.*$/, ''); const t = yieldSeen.get(k) || 0; if (Date.now() - t < 600000) return; yieldSeen.set(k, Date.now()); say('note', { text: `${k} 보류: ${why}` }); }
 /** 다른 모듈(orch-improve.js)이 Claude 를 쓸 때: 사건 조치와 겹치지 않게 한 번에 1건. 바쁘면 { busy: true } */
 async function withLock(id, fn) {
-  if (busy) { if (held && held.id === id && current === held.cur) return await fn(); wantApply(id); return { busy: true }; } // 자리를 잡아 둔 같은 일은 그대로 진행(자리는 reserve 쪽이 놓음)
-  { const L = aiLimit(); if (L.stop) { limitNote(L, `VMO 자동 AI 작업(${String(id).replace(/_\d.*$/, '')})`); return { busy: true, limit: true, why: L.why }; } } // 2026-11-24 AI 주간 한도 멈춤 = 보류(busy 와 같게 다음에 다시)
+  if (busy || held) { if (held && held.id === id && (held.side || current === held.cur)) return await fn(); wantApply(id); return { busy: true }; } // 자리를 잡아 둔 같은 일은 그대로 진행(자리는 reserve 쪽이 놓음)
+  { const L = aiLimit({ id }); if (L.stop) { limitNote(L, `VMO 자동 AI 작업(${String(id).replace(/_\d.*$/, '')})`); return { busy: true, limit: true, why: L.why }; } } // 2026-11-24 AI 주간 한도 멈춤 = 보류(busy 와 같게 다음에 다시)
   { let y = ''; try { const sc = require('./orch-selfcheck'); y = sc.batchYield ? sc.batchYield(id) : ''; } catch (e) { y = ''; } if (y) { yieldNote(id, y); return { busy: true, yielded: true, why: y }; } } // 2026-12-02 사용자 지시 '자가진단이 BATCH JOB 을 막지 않게'(orch-selfcheck.js batchYield)
   busy = true; gotApply(id); current = { id, child: null, t0: Date.now() }; const slotCur = current; slotEv('take', slotCur);
   try { return await fn(); } finally { slotEv('free', slotCur); current = null; busy = false; saveQueue(); setTimeout(drain, 50); } // 2026-12-15 사용자 지시: 자리를 놓을 때 대기열 파일도 다시 씀(23:09:18 에 적힌 prop_20261215011508_SELF 실행 중 표시가 23:13:45 반영 끝 뒤에도 남았음)
@@ -914,8 +963,20 @@ async function withLock(id, fn) {
 // 2026-11-23 개선안 20261123145412_VISION(반영 차례 장부): 개선안 반영은 에이전트 자리를 먼저 잡고 게이트를 돌린다.
 //   종전 = 게이트(약 100~200초) 뒤 withLock 에서 자리를 요청해, 그 사이 다른 일이 자리를 잡으면 게이트만 쓰고 보류됐다(11-23 '반영 전 게이트' 다음 '반영 보류' 9쌍)
 let held = null;
-/** 자리 잡기. 바쁘면 null. 잡으면 표(token)를 돌려주고, 같은 id 의 withLock 은 이 자리 안에서 바로 실행된다 */
-function reserve(id, opts) { if (busy) { wantApply(id); return null; } { const L = aiLimit(); if (L.stop) { limitNote(L, (opts && opts.manual) ? 'VMO 반영(사람 지시)' : 'VMO 자동 반영'); return null; } } /* 2026-12-07 사용자 지시: 상한을 넘으면 사람 지시 반영도 멈춤 */ busy = true; gotApply(id); current = { id, child: null, t0: Date.now(), reserved: true }; held = { id, cur: current }; slotEv('take', current); setTimeout(maybePrediag, 50); return held; }
+// 개선안 20261216213338_SELF(원래 안 20261212131316_INC): 사건 조치나 점검이 자리를 쓰는 동안에도 자동 반영(prop_*)은 부하 기준 안이면 held 만 따로 잡음(side). 대화 중, applyWithAgent false, 부하 초과, 이미 held 면 거절 사유를 돌려줌. '' = 잡을 수 있음
+function sideWhy(id) {
+  if (!busy && !held) return '';
+  const own = current ? String(current.id || '') : held ? String(held.id || '') : '';
+  const no = `AI 자리 사용 중(${own || '-'})`;
+  if (held || !/^prop_/.test(String(id)) || !current || current.id === '대화' || cfg.applyWithAgent === false) return no;
+  try { const sc = require('./orch-selfcheck'); return typeof sc.loadOk === 'function' && sc.loadOk() ? '' : no; } catch (e) { return no; }
+}
+/** 따로 잡은 자리(side)인지. 단독 반영 실행이 앞 일의 current.child 를 덮지 않게 wave 로 돌림 */
+function sideHeld(id) { return !!(held && held.side && (!id || held.id === id)); }
+/** 시험용: 지금 자리 상태 { current id, childPid, heldSide } */
+function _slot() { return { current: current ? String(current.id || '') : '', childPid: current && current.child ? current.child.pid || 0 : 0, heldSide: !!(held && held.side) }; }
+/** 자리 잡기. 바쁘면 null. 잡으면 표(token)를 돌려주고, 같은 id 의 withLock 은 이 자리 안에서 바로 실행된다. 앞 일이 쓰는 중이면 sideWhy 가 '' 일 때만 따로 잡음 */
+function reserve(id, opts) { if (busy || held) { if (sideWhy(id)) { wantApply(id); return null; } { const L = aiLimit({ id }); if (L.stop) { limitNote(L, (opts && opts.manual) ? 'VMO 반영(사람 지시)' : 'VMO 자동 반영'); return null; } } gotApply(id); const sc = { id, child: null, t0: Date.now(), reserved: true, side: true }; held = { id, cur: sc, side: true }; slotEv('take', sc); return held; } { const L = aiLimit({ id }); if (L.stop) { limitNote(L, (opts && opts.manual) ? 'VMO 반영(사람 지시)' : 'VMO 자동 반영'); return null; } } /* 2026-12-07 사용자 지시: 상한을 넘으면 사람 지시 반영도 멈춤 */ busy = true; gotApply(id); current = { id, child: null, t0: Date.now(), reserved: true }; held = { id, cur: current }; slotEv('take', current); setTimeout(maybePrediag, 50); return held; }
 // ── 개선안 20261201160652_VISION: 반영이 자리를 잡은 동안 난 사건의 읽기 전용 사전 진단(prediag) ──
 //   종전 = release 뒤에만 첫 조치. 12-01 사건 06:58:45 → 조치 07:16:12, 11-30 사건 13:52:14 → 조치 14:15:10(그 사이 반영 게이트 2회 각 338~385초)
 //   held 가 있고 대기열에서 다음에 꺼낼 사건이 agentRules 대상이며 화면 또는 실행 번호가 있으면 Read, Glob, Grep 만 쓰는 실행 1건(wave prediag_<사건>)으로 원인, 근거, 고칠 파일을 사건 prediag 에 저장함.
@@ -926,9 +987,8 @@ let prediagRun = null; // { id, wave, promise } 지금 도는 사전 진단
 function prediagTarget() {
   if (!held || held.pd || disposed || prediagRun || !queue.length) return null;
   loadCfg(); if (cfg.enabled === false || !cfg.agentEnabled) return null;
-  const job = queue.find(j => j.manual || !yieldInc(j)); if (!job) return null;   // drain 이 다음에 꺼낼 사건
-  const inc = watch.get(job.id); if (!inc || inc.status !== 'open') return null;
-  if (!agentRuleOk(inc.rule)) return null;                   // agentAllIncidents false 이고 agentRules 밖 = 종전 그대로
+  const pk = pickJob('prediag', () => true); if (!pk || pk.g.act !== 'claude') return null; // drain 이 다음에 꺼낼 사건이 Claude 조치 대상일 때만
+  const job = pk.job; const inc = watch.get(job.id); if (!inc || inc.status !== 'open') return null;
   if (!(inc.screen || (inc.evidence && inc.evidence.runId))) return null;
   if (inc.prediag && inc.prediag.status === 'done') return null;
   if (LG().observing(inc.rule)) return null;                                     // 관찰 모드 = 조치하지 않는 규칙
@@ -971,7 +1031,7 @@ function prediagNote(inc) {
   return `[사전 진단 ${pd.at}, 반영 중 읽기 전용] 원인 ${pd.cause_class}: ${pd.cause}${pd.evidence && pd.evidence.length ? ` · 근거 ${pd.evidence.join(' / ')}` : ''}${pd.fix_files && pd.fix_files.length ? ` · 고칠 파일 ${pd.fix_files.join(', ')}` : ''}. 같은 조사를 되풀이하지 않고 이 근거가 지금도 맞는지만 확인한 뒤 조치`;
 }
 /** 자리 놓기. 잡은 표만 놓는다 */
-function release(tok) { if (!tok || held !== tok) return false; slotEv('free', tok.cur); held = null; if (current === tok.cur) current = null; busy = false; saveQueue(); setTimeout(drain, 50); setTimeout(pumpAsk, 120); return true; } // saveQueue = 대기열 파일의 실행 중 표시를 지움(withLock 과 같음)
+function release(tok) { if (!tok || held !== tok) return false; slotEv('free', tok.cur); if (tok.side) { held = null; if (!busy) { saveQueue(); setTimeout(drain, 50); setTimeout(pumpAsk, 120); } return true; } /* 개선안 20261216213338_SELF: 따로 잡은 자리는 held 만 비움(앞 일의 busy, current 그대로) */ held = null; if (current === tok.cur) current = null; busy = false; saveQueue(); setTimeout(drain, 50); setTimeout(pumpAsk, 120); return true; } // saveQueue = 대기열 파일의 실행 중 표시를 지움(withLock 과 같음)
 const waveRuns = new Map(); // 병렬 반영 중인 실행(안 번호 → { child, run })
 // 2026-12-08 VMO 역할 담당자(orch-roles.js): 역할 작업 실행(wave role_*)은 에이전트 중지에서 빼고 stopWave 로 1건씩 끊음
 function stopWave(wave, by) { const w = waveRuns.get(wave); if (!w) return false; if (w.run && !w.run.stoppedBy) w.run.stoppedBy = by || '중지 요청'; try { cp.spawn('taskkill', ['/pid', String(w.child.pid), '/T', '/F']); } catch { } return true; }
@@ -982,7 +1042,7 @@ function stop(by) {
 
 function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 function feedList() { return feed.slice(); }
-function status() { loadCfg(); return { on: cfg.enabled !== false, mode: cfg.agentPermissionMode || 'acceptEdits', askQueued: askQ.length, busy, current: current ? current.id : '', queued: queue.length, enabled: !!cfg.agentEnabled, perHour: runTimes.filter(t => Date.now() - t < 3600000).length, maxPerHour: cfg.agentMaxPerHour }; }
+function status() { loadCfg(); return { on: cfg.enabled !== false, mode: cfg.agentPermissionMode || 'acceptEdits', askQueued: askQ.length, busy: busy || !!held, current: current ? current.id : '', queued: queue.length, enabled: !!cfg.agentEnabled, perHour: runTimes.filter(t => Date.now() - t < 3600000).length, maxPerHour: cfg.agentMaxPerHour }; }
 
 /** opts: paths()(root·vibeDir·claude·claudeModel) · serverSvc · loadQuick()(quick.json 항목 배열) · notify(inc, what) */
 function init(opts) {
@@ -1006,4 +1066,4 @@ function dispose() { started = false; disposed = true; if (needTimer) { clearInt
 
 /** 대기열 다시 보기(BATCH JOB 뒤로 미룬 R12 를 꺼냄). 바쁘거나 비었으면 아무것도 안 함 */
 function kick() { if (queue.length && (!busy || (held && !disposed))) setTimeout(drain, 50); } // 2026-12-10 반영이 자리를 잡은 동안에도 같이 조치할 사건을 다시 봄(parIncTry)
-module.exports = { _turn: () => ({ applyWantMs, applyTurnUntil }), applyTurn, sameIssueDone, stopScreensOf, stopWave, autoNeedUser, recDenied, kick, saveAnswer, aiLimit, limitNote, SKILL_NOTE, skillNote, restoreQueue, saveQueue, queueList, removeQueued, sendQueuedNow, setEnabled, init, setPaths, dispose, on, feedList, status, enqueue, ask, stop, revert, lastJsonBlock, jsonParseError, jsonOrRetry, bgWaitEnd, BG_CONT_NOTE, buildPrompt, snapshot, diffAfter, otherChains, otherTalks, historyRan, judgeOutside, codeAction, DEF, runClaude, withLock, reserve, release, maybePrediag, prediagNote, prediagRunning: () => (prediagRun ? prediagRun.id : ''), say, gitDirty, gitDirtyAsync, _gitDirtyNames: gitDirtyNames, GIT_STAT_CHUNK, loadCfg, ALLOWED_TOOLS, LEAN_USED, leanTools, yieldInc, OWN_BATCH_SIG, paths: () => P() };
+module.exports = { _turn: () => ({ applyWantMs, applyTurnUntil }), applyTurn, sameIssueDone, stopScreensOf, stopWave, autoNeedUser, recDenied, kick, saveAnswer, aiLimit, limitNote, SKILL_NOTE, skillNote, restoreQueue, saveQueue, queueList, removeQueued, sendQueuedNow, setEnabled, init, setPaths, dispose, on, feedList, status, enqueue, ask, stop, revert, lastJsonBlock, jsonParseError, jsonOrRetry, bgWaitEnd, BG_CONT_NOTE, buildPrompt, snapshot, diffAfter, otherChains, otherTalks, historyRan, judgeOutside, codeAction, DEF, runClaude, withLock, reserve, release, sideWhy, sideHeld, _slot, maybePrediag, prediagNote, prediagRunning: () => (prediagRun ? prediagRun.id : ''), say, gitDirty, gitDirtyAsync, _gitDirtyNames: gitDirtyNames, GIT_STAT_CHUNK, loadCfg, ALLOWED_TOOLS, LEAN_USED, leanTools, yieldInc, incGate, pickJob, OWN_BATCH_SIG, paths: () => P() };

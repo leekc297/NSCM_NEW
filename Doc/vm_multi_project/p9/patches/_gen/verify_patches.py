@@ -19,7 +19,39 @@ def rcsv(p):
     with open(p, encoding='utf-8-sig', newline='') as f:
         return list(csv.DictReader(f))
 
+def apply_errors(stderr):
+    """git apply stderr 에서 error:, patch does not apply 줄과 실패 파일명을 뽑음."""
+    lines = [l.strip() for l in (stderr or '').splitlines() if l.strip().startswith('error:') or 'patch does not apply' in l]
+    files = []
+    for l in lines:
+        m = re.match(r'error:\s+patch failed:\s+(.+?):\d+\s*$', l) or re.match(r'error:\s+(.+?):\s+(?:patch does not apply|No such file or directory|does not exist in index|already exists in working directory)', l)
+        if m and m.group(1) not in files:
+            files.append(m.group(1))
+    return lines[:200], files
+
+def selftest():
+    work = tempfile.mkdtemp(prefix='p9_vp_selftest_')
+    try:
+        def g(*a):
+            return subprocess.run(['git', '-c', 'core.autocrlf=false', '-c', 'core.hooksPath=NUL'] + list(a), cwd=work, capture_output=True, text=True, encoding='utf-8', errors='replace')
+        g('init', '-q')
+        os.makedirs(os.path.join(work, 'sub'))
+        open(os.path.join(work, 'sub', 'ok.txt'), 'w', newline='\n').write('a\nb\nc\n')
+        open(os.path.join(work, 'sub', 'bad.txt'), 'w', newline='\n').write('x\ny\nz\n')
+        diff = ('diff --git a/sub/ok.txt b/sub/ok.txt\n--- a/sub/ok.txt\n+++ b/sub/ok.txt\n@@ -1,3 +1,3 @@\n a\n-b\n+B\n c\n'
+                'diff --git a/sub/bad.txt b/sub/bad.txt\n--- a/sub/bad.txt\n+++ b/sub/bad.txt\n@@ -1,3 +1,3 @@\n x\n-NOPE\n+Q\n z\n')
+        dp = os.path.join(work, 't.diff'); open(dp, 'w', newline='\n').write(diff)
+        p = g('apply', '--check', '--verbose', dp)
+        lines, files = apply_errors(p.stderr)
+        ok = p.returncode != 0 and files == ['sub/bad.txt'] and any('patch does not apply' in l for l in lines)
+        print(json.dumps({'rc': p.returncode, 'error_lines': lines, 'fail_files': files, 'selftest': 'PASS' if ok else 'FAIL'}, ensure_ascii=False))
+        return 0 if ok else 1
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
 def main():
+    if '--selftest' in sys.argv:
+        return selftest()
     t0 = time.time()
     res = {}
     refs = rcsv(os.path.join(P9, 'refs.csv'))
@@ -55,7 +87,11 @@ def main():
     res['apply_check'] = {}
     for b in sections:
         p = git('apply', '--check', '--verbose', os.path.join(PATCHES, b + '.diff'))
-        res['apply_check'][b] = {'rc': p.returncode, 'err': p.stderr.strip()[-600:] if p.returncode else '', 'checked': len(re.findall(r'^Checking patch', p.stderr, re.M))}
+        ac = {'rc': p.returncode, 'err': p.stderr.strip()[-600:] if p.returncode else '', 'checked': len(re.findall(r'^Checking patch', p.stderr, re.M))}
+        if p.returncode:
+            # 끝 600자에 'Hunk succeeded' 줄만 남아 실패 파일이 안 보이던 문제(개선안 20261216191113_SELF)
+            ac['error_lines'], ac['fail_files'] = apply_errors(p.stderr)
+        res['apply_check'][b] = ac
     # 4) 적용 뒤 확인
     res['apply'] = {}
     for b in sections:
@@ -64,6 +100,10 @@ def main():
     unchanged = []
     for r in idx:
         if r['처리'] != '변경': continue
+        if not os.path.exists(os.path.join(work, r['파일'])):
+            # diff 절이 없어 임시 사본에 복사되지 않은 파일 = 2단계 change_rows_without_diff 로 셈(개선안 20261216143312_SELF)
+            if r['refs 번호'] not in miss: miss.append(r['refs 번호'])
+            continue
         a = open(os.path.join(REPO, r['파일']), encoding='utf-8-sig').read().splitlines()
         bb = open(os.path.join(work, r['파일']), encoding='utf-8-sig').read().splitlines()
         n = int(r['줄']) - 1

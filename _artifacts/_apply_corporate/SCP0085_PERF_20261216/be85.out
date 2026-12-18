@@ -1,0 +1,5 @@
+login 200
+81,40, 0 200 응답시작 17.76 받기끝 24.89 bytes 302895097 gzip {'o_result_cursor': 1, 'o_rc1': 132159, 'DATARESULT': 0}
+81,40, 1 200 응답시작 15.37 받기끝 21.08 bytes 302895097 gzip {'o_result_cursor': 1, 'o_rc1': 132159, 'DATARESULT': 0}
+(전체) 0 200 응답시작 14.38 받기끝 20.59 bytes 305450754 gzip {'o_result_cursor': 1, 'o_rc1': 133302, 'DATARESULT': 0}
+(전체) 1 200 응답시작 14.86 받기끝 21.15 bytes 305450754 gzip {'o_result_cursor': 1, 'o_rc1': 133302, 'DATARESULT': 0}

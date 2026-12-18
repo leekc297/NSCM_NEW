@@ -209,7 +209,7 @@ function variants(bases, needs, cat) {
       const items = Object.assign({}, b.items, { grid: g });
       const comps0 = (b.components || []).filter(x => x !== b.items.grid).concat(g);
       const swapped = g !== b.items.grid;
-      if (swapped) push({ id: `${b.id}+${g}`, name: `${b.name} (그리드 ${g})`, source: 'variant', base: b.id, scale: b.scale, tenancy: b.tenancy, items, components: comps0, why: `${b.name} 에서 그리드만 ${g} 로 바꿈` });
+      if (swapped) push({ id: `${b.id}+${g}`, name: `${b.name} (그리드 ${g})`, source: 'variant', base: b.id, baseSource: b.source, scale: b.scale, tenancy: b.tenancy, items, components: comps0, why: `${b.name} 에서 그리드만 ${g} 로 바꿈` });
       const have = features({ items, components: comps0 }, cat);
       const miss = needs.filter(n => !have.has(n.id));
       if (!miss.length) continue;
@@ -222,7 +222,7 @@ function variants(bases, needs, cat) {
         }
         if (!add.length) continue;
         const head = swapped ? `${b.id}+${g}` : b.id;
-        push({ id: `${head}+${add.join('+')}`, name: `${b.name}${swapped ? ` (그리드 ${g})` : ''} + ${add.join(', ')}`, source: 'variant', base: b.id, scale: b.scale, tenancy: b.tenancy, items, components: comps0.concat(add), why: `${b.name}${swapped ? ` 에서 그리드를 ${g} 로 바꾸고` : ' 에'} 못 채운 기능 컴포넌트 ${add.join(', ')} 를 더함`, added: add });
+        push({ id: `${head}+${add.join('+')}`, name: `${b.name}${swapped ? ` (그리드 ${g})` : ''} + ${add.join(', ')}`, source: 'variant', base: b.id, baseSource: b.source, scale: b.scale, tenancy: b.tenancy, items, components: comps0.concat(add), why: `${b.name}${swapped ? ` 에서 그리드를 ${g} 로 바꾸고` : ' 에'} 못 채운 기능 컴포넌트 ${add.join(', ')} 를 더함`, added: add });
       }
     }
   }
@@ -284,7 +284,8 @@ function propose(input, opts) {
     const compIds = new Set([...(s.components || []), ...Object.values(s.items)]);
     const packMissing = cat.filter(c => compIds.has(c.id) && !c.pack).map(c => c.id).concat(s.source === 'ai' ? Object.keys(s.items).filter(k => s.itemSrc[k] === 'ai') : []);
     // 2026-12-16 20261213150919_SELF: 프로젝트 후보는 fe, grid, be, db 값이 tools/packs/tobe-<축>/<값> 폴더에 다 있으면 팩 있음. 없는 값은 packMissing 에 이름으로 넣음
-    if (s.source === 'project') for (const k of PACK_AXES) { const v = s.items[k]; if (!v || !fs.existsSync(path.join(o.packRoot || PACK_ROOT, `tobe-${k}`, String(v)))) packMissing.push(v ? String(v) : `${k} 값 없음`); }
+    // 2026-12-18 20261216111811_SELF: 프로젝트를 바탕으로 만든 변형 후보(baseSource project)도 4축 팩 폴더를 확인함
+    if (s.source === 'project' || (s.source === 'variant' && s.baseSource === 'project')) for (const k of PACK_AXES) { const v = s.items[k]; if (!v || !fs.existsSync(path.join(o.packRoot || PACK_ROOT, `tobe-${k}`, String(v)))) packMissing.push(v ? String(v) : `${k} 값 없음`); }
     const hasPack = (s.source === 'pack' || s.source === 'variant' || s.source === 'project') && !packMissing.length;
     const team = Array.isArray(org.teamTech) ? org.teamTech.filter(t => Object.values(s.items).some(v => String(v).toLowerCase().includes(String(t).toLowerCase()))).length : 0;
     ok.push({ s, f, optMet, scaleFit, paid, packMissing, hasPack, team, warnings: check(s.items).warnings });
@@ -409,7 +410,9 @@ const REG_HEADER = ['rule_id', 'kind', 'scope', 'detect_rules', 'title', 'requir
 const SRC_LABEL = { analysis: '분석', proposal: '제안 선택', manual: '직접 입력' };
 // 화면 패턴(3.11.7-5) → 쓰는 기능
 const PATTERNS = { '조회 그리드': ['grid.virtual', 'grid.freeze', 'grid.multiHeader', 'excel.io'], '마스터-디테일': ['grid.masterDetail'], '계획 편집': ['grid.bulkEdit', 'grid.group', 'pivot'],
-  '간트': ['gantt'], '대시보드': ['chart', 'periodCompare', 'realtime'], '단말 입력': ['terminal', 'mobile'], '출력': ['report', 'label'] };
+  '간트': ['gantt'], '대시보드': ['chart', 'periodCompare', 'realtime'], '단말 입력': ['terminal', 'mobile'], '출력': ['report', 'label'],
+  // 2026-12-18 개선안 20261216113800_SELF: 팝업 = 화면 수만 세고 더하는 기능 없음(제외와 같은 결과, unknown 에 남기지 않음)
+  '팝업': [] };
 
 // 2026-12-05 개선안 20261205162006_SELF: 요구 원장 screens.csv pattern 열 → 필요 기능 목록(플랜 3.11.7-1)
 //   needsFromSpec(spec, opts) → { needs, patterns, total, noPattern, unknown, requiredMin }
@@ -419,8 +422,10 @@ const PATTERNS = { '조회 그리드': ['grid.virtual', 'grid.freeze', 'grid.mul
 //   pattern 칸이 빈 화면은 noPattern, PATTERNS 에 없는 패턴은 unknown 에 화면 수와 함께 적고 기능으로 바꾸지 않음
 const PATTERN_ALIAS = { grid: '조회 그리드', list: '조회 그리드', masterdetail: '마스터-디테일', 'master-detail': '마스터-디테일', plan: '계획 편집', planedit: '계획 편집',
   gantt: '간트', dashboard: '대시보드', terminal: '단말 입력', print: '출력', report: '출력',
-  // 2026-12-16 개선안 20261213092326_SELF: 요구 원장 계약 옛 값. 조회저장, 팝업은 대응 패턴 미정이라 unknown 유지
-  '조회': '조회 그리드', '마스터디테일': '마스터-디테일' };
+  // 2026-12-16 개선안 20261213092326_SELF: 요구 원장 계약 옛 값
+  '조회': '조회 그리드', '마스터디테일': '마스터-디테일',
+  // 2026-12-18 개선안 20261216113800_SELF: 조회저장 = 그리드 편집 저장이라 계획 편집, 팝업 = 기능 없는 팝업 패턴
+  '조회저장': '계획 편집', popup: '팝업' };
 function parseCsv(text) {
   const s = String(text || '').replace(/^﻿/, ''); const rows = []; let row = []; let cell = ''; let q = false;
   for (let i = 0; i < s.length; i++) {

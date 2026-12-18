@@ -3,7 +3,7 @@
   "at": "2026-12-12T13:08:49+09:00",
   "ms": 1797048529846,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/workbench.js|화면id를바꿔세션을리셋하는n곳nnewscreennqui",
   "title": "사용자 지시 R550 같은 문제: tools/VibeManager/workbench.js:4625 화면 ID 를 바꿔 세션을 리셋하는 3곳(4625, 4792 newScreen, 5058 quick 실행)이 CONSOLE 을 지우지 않고 _cpHist 도 비우",
   "evidence": "규칙 R550 \"작업 창(VMA, VMU)의 새 세션 실행은 CONSOLE 지우기를 같이 실행해 앞 세션 출력을 남기지 않음\" (원래 지시 2026-12-08 15:22 \"새 세션 진행 시 지우기도 같이 진행되도록 해주세요.\") · tools/VibeManager/workbench.js:4625 wb.claudeSession = null; wb.post({ type: 'session', id: '' });",
@@ -118,7 +118,46 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T14:38:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T14:39:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10745, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:32:50), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self1438"
+    },
+    {
+      "at": "2026-12-17T14:39:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T14:46:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10750, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T14:46:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-17 14:3x node --check tools/VibeManager/workbench.js → CHECK_OK(반영 전 구문 검사는 편집 전에 따로 돌리지 않음). node tools/VibeManager/test/t_wb_vma_style.js tools/VibeManager → 1차 'FAIL R550 화면 ID 리셋 3곳이 함수를 부름'(정의 줄까지 세어 4건), 세는 식을 고친 뒤 'ALL PASS'. node tools/VibeManager/test/t_webview_syntax.js tools/VibeM · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T14-39-31_20261212130849SELF_claude_orch.log",
+      "sec": 228,
+      "costUsd": 1.0398828000000002,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/test/t_wb_vma_style.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T14:52:28+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T14:51:10+09:00"
+    }
+  ],
   "plain": {
     "what": "작업 창(VMA, VMU)의 새 세션 실행은 CONSOLE 지우기를 같이 실행해 앞 세션 출력을 남기지 않음 규칙을 tools/VibeManager/workbench.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -230,5 +269,57 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797485928282,
+  "autoFp": "5739573faf",
+  "applyStartMs": 1797485971073,
+  "aiEndMs": 1797486198852,
+  "verifyJudge": {
+    "at": "2026-12-17T14:43:31+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10750, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261217_self1438",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1797486401174,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_wb_vma_style.js"
+    ],
+    "verify_result": "2026-12-17 14:3x node --check tools/VibeManager/workbench.js → CHECK_OK(반영 전 구문 검사는 편집 전에 따로 돌리지 않음). node tools/VibeManager/test/t_wb_vma_style.js tools/VibeManager → 1차 'FAIL R550 화면 ID 리셋 3곳이 함수를 부름'(정의 줄까지 세어 4건), 세는 식을 고친 뒤 'ALL PASS'. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager → ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/workbench.js --quiet → '문장 845 | 위반 2' (반영 전 2 → 반영 뒤 2). 14:41:35~14:43:00 run_all.js --only(113개) → 'ALL OK 파일 113/113 PASS 5149 FAIL 0 재실행 0 84.3s'",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check workbench.js CHECK_OK, t_webview_syntax.js ALL PASS, 고친 모듈 시험 113/113 PASS 5149 FAIL 0. 전체 run_all.js 는 VMO 게이트가 돌림"
+      }
+    ],
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [],
+    "note": "workbench.js:486 resetScreenSession(wb, prevId, nextId) 추가. 처리 순서 clearView → claudeSession=null → _cpHist=[] → session 빈 값. 화면 ID 가 앞 값과 같으면(대소문자 무시) clearView 를 보내지 않음. pickId 2곳(4905, 5073)과 quick 실행(5340, setId 와 실행 출력 전)이 이 함수를 부름. resumeFail 재시도(1517, 4866)는 그대로 둠. 대기 안 10건은 세션 리셋과 겹치지 않아 also_resolved 없음. R550 시험은 t_wb_vma_style.js 끝에 추가함."
+  },
+  "snap": "prop_20261212130849_SELF",
+  "effectiveMs": 1797486670466,
+  "effectiveAt": "2026-12-17T14:51:10+09:00"
 }

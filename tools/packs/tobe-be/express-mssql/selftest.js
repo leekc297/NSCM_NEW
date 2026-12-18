@@ -47,7 +47,12 @@ const sps = c.tobeBe.spCalls();
 ok('spCalls = 원문', Array.isArray(sps) && sps.length === rawSp, `spCalls ${sps ? sps.length : 'null'} / 원문 ${rawSp}`);
 
 // 5. provides, genGate.scaffold 미검증
-ok('provides', JSON.stringify(c.provides) === JSON.stringify(['tobeBe.endpoints', 'tobeBe.spCalls']), c.provides.join(', '));
+ok('provides', JSON.stringify(c.provides) === JSON.stringify(['tobeBe.endpoints', 'tobeBe.spCalls', 'tobeBe.logDir', 'tobeBe.port']), c.provides.join(', '));
+// 5-1. port = index.ts API_PORT 기본값, logDir = null(파일 로그 없음, morgan 표준 출력)
+const idxFile = path.join(ROOT, V.apiIndex);
+const idxPort = fs.existsSync(idxFile) ? (fs.readFileSync(idxFile, 'utf8').match(/API_PORT\s*\|\|\s*'(\d+)'/) || [])[1] : undefined;
+ok('port = index.ts API_PORT 기본값', idxPort !== undefined && c.tobeBe.port() === Number(idxPort), `port() ${c.tobeBe.port()} / index.ts ${idxPort === undefined ? '못 찾음' : idxPort}`);
+ok('logDir = null(파일 로그 없음)', c.tobeBe.logDir() === null, `logDir() ${c.tobeBe.logDir()}`);
 ok('genGate.scaffold 미검증', c.genGate.scaffold() === null && typeof c.genGate.check === 'function', 'scaffold = null, check = 함수');
 
 // 6. 쓰기 0: contract.js 에 파일 쓰기 호출 없음(SAMWON 저장소 읽기만)

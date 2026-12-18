@@ -1,0 +1,28 @@
+{
+  "id": "20261216194817_SELF",
+  "at": "2026-12-16T19:48:17+09:00",
+  "ms": 1797418097927,
+  "source": "self",
+  "status": "pending",
+  "sig": "readme 남은 일 표와 대체값 행 수를 지금 index.csv 에 맞추기",
+  "title": "README '남은 일' 표와 대체값 행 수를 지금 index.csv 에 맞추기",
+  "evidence": "README F4 26행인데 지금 index.csv 처리 '변경'이면서 사유에 '수동 남음' 있는 행 18건. F3 104행, 판정 기준 30줄 '181행'은 지금 값과 대조하지 않음(미확인)",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/README_refs_patches.md"
+  ],
+  "before_after": "F3, F4, F5, 대체값 행 수 → index.csv 2026-12-16 19:26 판 건수",
+  "verify": "python 으로 index.csv 조건별 건수 세기. F4 지금 18(README 26), 나머지 반영 전 미측정",
+  "rollback": "README 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213194615_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "waitNote": "앞 차례 대기: 20261216134906_SELF"
+}

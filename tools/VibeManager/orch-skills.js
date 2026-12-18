@@ -39,9 +39,12 @@ function skillDir(name) {
 }
 // Claude Code 기본 제공 스킬(폴더 없음). 2026-12-08 Security Specialist 시작 스킬 security-review 가 '설치 안 됨' 으로 보이던 것
 const BUILTIN = new Set(['security-review', 'code-review', 'simplify', 'init']);
-const installed = name => BUILTIN.has(String(name || '')) || !!skillDir(name) || pluginNames().has(String(name || '').split(':').pop());
-/** 저장소 안 역할 스킬(.claude/skills/role-<역할>-*) */
-function roleOwn(k) { let es = []; try { es = fs.readdirSync(path.join(P().root, '.claude', 'skills'), { withFileTypes: true }); } catch { return []; } return es.filter(e => e.isDirectory() && e.name.startsWith(`role-${k}-`) && fs.existsSync(path.join(P().root, '.claude', 'skills', e.name, 'SKILL.md'))).map(e => e.name); }
+// 2026-12-17 개선안 20261217071504_SELF: 역할 자체 스킬 위치 = tools/Role/<역할>/skills/role-<역할>-*(.claude/skills 로 복사하지 않음, 개선안 20261216042709_INC). 그 폴더에 SKILL.md 가 있으면 설치된 것으로 봄
+const roleSkillsDir = k => path.join((P() && P().root) || '', 'tools', 'Role', String(k || ''), 'skills');
+function roleSkillDir(name) { const m = /^role-([A-Za-z0-9_]+)-[A-Za-z0-9_.-]+/.exec(String(name || '')); if (!m) return ''; const n = m[0]; /* 원장 이름 뒤 덧붙인 글(예 'role-4gl-asis-local(SKILL.md Read)')은 빼고 스킬 이름만 봄 */ const d = path.join(roleSkillsDir(m[1]), n); try { return fs.existsSync(path.join(d, 'SKILL.md')) ? d : ''; } catch { return ''; } }
+const installed = name => BUILTIN.has(String(name || '')) || !!skillDir(name) || !!roleSkillDir(name) || pluginNames().has(String(name || '').split(':').pop());
+/** 저장소 안 역할 스킬(tools/Role/<역할>/skills/role-<역할>-*) */
+function roleOwn(k) { const d = roleSkillsDir(k); let es = []; try { es = fs.readdirSync(d, { withFileTypes: true }); } catch { return []; } return es.filter(e => e.isDirectory() && e.name.startsWith(`role-${k}-`) && fs.existsSync(path.join(d, e.name, 'SKILL.md'))).map(e => e.name).sort(); }
 
 /** 역할 스킬 목록(시작 스킬 + 원장 + 역할 자체 스킬). [{ name, installed, uses, lastUse, source, own }] */
 function list(k, seed) {
@@ -54,7 +57,7 @@ function pending(k) { return led(k).cand.filter(c => c.status === 'approve'); }
 function promptNote(k, seed) {
   const L = list(k, seed); const ok = L.filter(x => x.installed).map(x => x.name); const miss = L.filter(x => !x.installed).map(x => x.name);
   return [`쓸 수 있는 스킬: ${ok.join(', ') || '없음'} (Skill 도구로 불러 씀)${miss.length ? ` · 설치 안 됨: ${miss.join(', ')}` : ''}`,
-    `같은 지식이 이 역할 작업에서 2번 이상 필요했으면 tools/Role/${k}/skills/role-${k}-<주제>/SKILL.md 로 정리함(머리 name, description, 근거 파일 경로, 이 저장소에서 확인한 사실만). .claude/ 는 직접 쓰지 않음. 작업이 끝나면 VM 이 .claude/skills/ 로 복사함. 부족했던 지식은 결과 JSON need_skills 에 적음.`].join('\n');
+    `같은 지식이 이 역할 작업에서 2번 이상 필요했으면 tools/Role/${k}/skills/role-${k}-<주제>/SKILL.md 로 정리함(머리 name, description, 근거 파일 경로, 이 저장소에서 확인한 사실만). .claude/ 는 직접 쓰지 않음. 부족했던 지식은 결과 JSON need_skills 에 적음.`].join('\n');
 }
 function noteUse(k, names, taskId) {
   const l = led(k); let n = 0;

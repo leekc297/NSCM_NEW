@@ -581,5 +581,17 @@
   ],
   "outside": [],
   "logFile": ".vibe\\logs\\2026-12-09T07-23-11_roleRT20261209072202fe58x_claude_orch.log"
+ },
+ {
+  "id": "RT20261217_011027_fe_2",
+  "role": "fe",
+  "title": "UI/DB MODE 전환 전 FE 조치 대기 행 화면별 기준값",
+  "text": "할 일: role-fe-fe-backlog, role-fe-fe-backlog-kind 스킬 도구로 Doc/verify/<ID>/fixlist.csv 의 FE 조치 대기 행(layer=FE, action_needed=Y)을 화면별, 대기 종류별로 셈. 승인 뒤 작업 모드로 기다리는 3건(20261201155212_SELF, 20261202092746_INC, 20261203190022_SELF)의 대상 파일을 같은 표에 표시. 근거: result.json S13 U35 3건. 끝난 기준: Doc/VMO_ROLES/fe/fe_backlog.csv 에 화면별 건수와 '코드 수정 대상' 건수가 있고 3건이 행으로 연결됨",
+  "from": "consult",
+  "ref": "consult_2026-12-17 01:10:21#1",
+  "status": "wait",
+  "at": "2026-12-17 01:10:27",
+  "files": [],
+  "log": []
  }
 ]

@@ -348,7 +348,7 @@ function fitsFixed(fixed, candidate) {
 //   값이 배열이면 그중 하나만 맞아도 맞음. 표에 없는 값(직접 입력, 다른 프로젝트 값)은 비교하지 않음
 const PACK_VIEW = {
   fe: { 'react18-nscm': { 'fe.framework': 'react 18' }, 'react19-vite-tailwind': { 'fe.framework': 'react 19', 'fe.build': 'vite', 'fe.uiKit': 'tailwind' } },
-  grid: { 'wijmo-flexgrid': { 'fe.grid': 'wijmo flexgrid' }, 'tanstack-table-v8': { 'fe.grid': 'tanstack table 8' }, 'ag-grid-enterprise': { 'fe.grid': 'ag-grid' }, 'ag-grid-community': { 'fe.grid': 'ag-grid' }, ibsheet8: { 'fe.grid': 'ibsheet 8' }, realgrid2: { 'fe.grid': 'realgrid 2' } },
+  grid: { 'wijmo-flexgrid': { 'fe.grid': 'wijmo flexgrid' }, 'tanstack-table-v8': { 'fe.grid': 'tanstack table 8' }, 'ag-grid-enterprise': { 'fe.grid': 'ag-grid' }, 'ag-grid-community': { 'fe.grid': 'ag-grid' }, ibsheet8: { 'fe.grid': 'ibsheet 8' }, realgrid2: { 'fe.grid': 'realgrid 2' }, handsontable: { 'fe.grid': 'handsontable' } },
   be: { 'springboot35-mybatis': { 'be.framework': 'spring boot 3.5' }, 'express-mssql': { 'be.framework': 'express 5' } },
   db: { oracle19c: { 'db.kind': 'oracle' }, mssql: { 'db.kind': 'mssql' } },
   logic: { sp: { 'db.logicLocation': 'SP 중심' }, app: { 'db.logicLocation': 'SQL 문 중심(앱)' } },

@@ -38,5 +38,29 @@ const np = require(path.join(dir, 'next-prompt'));
   fs.rmSync(top, { recursive: true, force: true });
   const wb = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
   chk('웹뷰가 최근 보낸 글(Console, 입력 이력)을 넘기고 확장이 make 에 recent 로 줌', /recent:us\.slice\(-5\)/.test(wb) && /PH\.list\.slice\(-5\)/.test(wb) && /recent: Array\.isArray\(m\.recent\)/.test(wb));
+  // 2026-12-17 R576: 기본 추천, 남은 항목, 추가 조치 추천도 보이기 전에 보낸 글과 대조함. 웹뷰 비교식이 next-prompt.js 와 같은 값을 내는지 봄
+  const src = ['suggNorm', 'suggSim'].map(n => { const m = wb.match(new RegExp('function ' + n + '\\([\\s\\S]*?\\n(?=function )')); return m ? m[0] : ''; }).join('\n').replace(/\\\\/g, '\\');
+  let wsim = null; try { wsim = new Function(src + '\nreturn suggSim;')(); } catch (e) { chk('웹뷰 비교식 읽기', false, e.message); }
+  if (wsim) { const S = [['PULSE 모드 부하 내역을 상단 바로 올려서 전체를 펼쳐 한꺼번에 보이도록 해 주세요', ask], ['VMO 확인 필요 단추가 오른쪽 끝에 보이는지 점검해 주세요', ask], ['[화면 ID 없음 · VMA] 대상 = VM — 참고 후: Role 순서를 PM 먼저 바꿔 주세요', 'Role 순서를 PM 먼저 바꿔 주세요'], ['남은 항목 진행해 주세요. SCP0006 조회 확인', '[추가 요청 1] 남은 항목 진행해 주세요. SCP0006 조회 확인']];
+    chk('웹뷰 suggSim = next-prompt similar(표본 4건)', S.every(([a, b]) => Math.abs(wsim(a, b) - np.similar(a, b)) < 1e-9), JSON.stringify(S.map(([a, b]) => [wsim(a, b), np.similar(a, b)]))); }
+  const fr = (wb.match(/function suggFromRun\([\s\S]*?\nfunction suggAi/) || [''])[0];
+  chk('회신, 남은 항목, 추가 조치, 기본 추천 4곳이 보낸 글과 대조(suggEcho)', (fr.match(/suggEcho\(/g) || []).length === 4 && /suggEcho\(\[rc\],''\)\?\[\]:\[rc\]/.test(fr) && /SUGG_REC=true;const us=/.test(fr), fr.slice(0, 200));
+  // 2026-12-17 개선안 20261212183010_SELF: sugg:ask result 끝에 결론의 .sql, .md 링크(data-href)를 '[이름](경로)' 줄로 붙임(중복 없이 5개, 합계 3500자)
+  const lsrc = ['suggLinks', 'suggResult'].map(n => { const m = wb.match(new RegExp('function ' + n + '\\([\\s\\S]*?\\n(?=function )')); return m ? m[0] : ''; }).join('\n').replace(/\\\\/g, '\\');
+  let sres = null; try { sres = new Function(lsrc + '\nreturn suggResult;')(); } catch (e) { chk('웹뷰 suggResult 읽기', false, e.message); }
+  if (sres) {
+    const A = (h, t) => ({ getAttribute: k => k === 'data-href' ? h : null, textContent: t });
+    const links = [A('A_DB/10_PATCH.sql', '10_PATCH.sql'), A('README.md#L3', 'README.md'), A('A_DB/10_PATCH.sql', '다시'), A('x.png', 'x.png'), A('a.sql', 'a'), A('b.md', 'b'), A('c.sql', 'c'), A('d.md', 'd'), A('e.sql', 'e')];
+    const F = (body, ls) => ({ textContent: body, querySelectorAll: q => (q === 'a.mdl[data-href]' ? ls : []) });
+    const r1 = sres(F('결론', links), ['- 남은 항목 1']);
+    const lk = r1.split('\n').filter(l => /^\[.+\]\(.+\)$/.test(l));
+    chk('sugg:ask result = 본문 뒤 .sql, .md 링크 줄(중복, 다른 확장자 뺌, 5개까지)', r1.startsWith('- 남은 항목 1\n') && lk.length === 5 && lk[0] === '[10_PATCH.sql](A_DB/10_PATCH.sql)' && lk[1] === '[README.md](README.md#L3)' && !r1.includes('x.png') && !r1.includes('[다시]') && !r1.includes('(d.md)'), r1);
+    chk('링크 줄 형식 = next-prompt artifacts 가 찾는 [이름](경로)', /\[10_PATCH\.sql\]\(A_DB\/10_PATCH\.sql\)/.test(r1));
+    const r2 = sres(F('', links.slice(0, 1)), ['ㄱ'.repeat(5000)]);
+    chk('긴 본문 = 본문을 먼저 줄이고 링크 줄은 남김, 3500자 이하', r2.length <= 3500 && r2.endsWith('\n[10_PATCH.sql](A_DB/10_PATCH.sql)'), r2.length);
+    chk('링크 없는 결론 = 종전 값', sres(F('결론 본문', []), []) === '결론 본문' && sres(null, ['a', 'b']) === 'a\nb');
+  }
+  chk('sugg:ask 가 suggResult 로 result 를 만듦', /result:suggResult\(f,L\)/.test(wb));
+  chk('대조 기준 0.6 = ECHO_MIN', np.ECHO_MIN === 0.6 && /suggSim\(s,t\)>=0\.6/.test(wb));
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })();

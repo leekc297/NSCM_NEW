@@ -3,7 +3,7 @@
   "at": "2026-12-12T14:35:10+09:00",
   "ms": 1797053710782,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "batch job 카드에 깨어 있기 도우미 상태와 n시간 멈춤 횟수 상시 표시",
   "title": "BATCH JOB 카드에 깨어 있기 도우미 상태와 1시간 멈춤 횟수 상시 표시",
   "evidence": "orch-awake.js status() 가 on, pid, why, stalls 를 돌려주지만 읽는 화면이 없음. 걸음, 해제 글은 orch-selfcheck.js:1921 이 say('auto', { text }) 로 보내나 workbench.js:4543 이 kind auto 의 text 를 쓰지 않아 화면에 나오지 않음. 지금은 1시간 2번 이상 멈춘 때만 알림이 나옴",
@@ -138,7 +138,58 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T07:37:08+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T07:39:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10623, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self0737"
+    },
+    {
+      "at": "2026-12-17T07:40:02+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17 07:43:19",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-17T07:46:00+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10626, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js, workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17 07:46:02",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261217074601_SELF"
+    },
+    {
+      "at": "2026-12-17T07:46:02+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-17 07:42 측정. grep -c orch-awake workbench.js 0 → 1. node --check workbench.js, orchestra.js → CHECK_OK. t_webview_syntax.js ALL PASS → ALL PASS. t_orch_batch.js → 'PASS 카드 줄: 켬(PID n) · 1시간 멈춤 n번', 'PASS 진행 중, 없음 두 경우 모두 카드에 붙임', ALL PASS. run_all.js --only 134개 → 'ALL OK  파일 134/134  PASS 5 · 변경 5개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orchestra.js.style.csv, Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T07-40-02_20261212143510SELF_claude_orch.log",
+      "sec": 192,
+      "costUsd": 1.057286,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_batch.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T08:10:15+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T08:09:24+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261212084134_INC",
@@ -264,5 +315,84 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orchestra.js"
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797460626434,
+  "autoFp": "a36d696b4f",
+  "applyStartMs": 1797460802582,
+  "aiEndMs": 1797460994974,
+  "verifyJudge": {
+    "at": "2026-12-17T07:43:21+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10626, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261217_self0737",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js",
+    "workbench.js"
+  ],
+  "appliedMs": 1797461157267,
+  "synced": [
+    "orchestra.js",
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c \"orch-awake\" tools/VibeManager/workbench.js → 반영 전 0, 반영 뒤 1"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "기대값 1 이상, 반영 뒤 1"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager → 반영 전 ALL PASS, 반영 뒤 ALL PASS(FAIL 0줄)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_orch_batch.js"
+    ],
+    "verify_result": "2026-12-17 07:42 측정. grep -c orch-awake workbench.js 0 → 1. node --check workbench.js, orchestra.js → CHECK_OK. t_webview_syntax.js ALL PASS → ALL PASS. t_orch_batch.js → 'PASS 카드 줄: 켬(PID n) · 1시간 멈춤 n번', 'PASS 진행 중, 없음 두 경우 모두 카드에 붙임', ALL PASS. run_all.js --only 134개 → 'ALL OK  파일 134/134  PASS 5879  FAIL 0  재실행 0'. doc_style.py → 'workbench.js | 문장 839 | 위반 2', 'orchestra.js | 문장 86 | 위반 0'(반영 전 2, 0 과 같음)",
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [
+      {
+        "title": "깨어 있기 걸음, 해제 알림(say auto text)이 VMO 화면에 나오지 않음",
+        "evidence": "orch-selfcheck.js:2566 onChange 가 say('auto', { text }) 로 보내나 개선안 evidence 에 따르면 workbench.js 가 kind auto 의 text 를 쓰지 않음. 이번 안은 카드 상시 표시만 반영함",
+        "targets": [
+          "tools/VibeManager/workbench.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: 걸음, 해제 글이 화면에 없음. 후: VMO TASK LOG 에 1줄로 남김",
+        "verify": "반영 전 미측정. 반영 뒤 t_orch_batch.js 또는 새 시험에서 auto text 표시 확인",
+        "rollback": "workbench.js 를 .bak 로 되돌림",
+        "impact": "fix"
+      }
+    ],
+    "note": "workbench.js 는 4778줄 postBatch 1줄만 Edit 로 고침(고치기 직전 grep 으로 다시 읽음). orchestra.js 는 bjAwake 함수를 추가하고 진행 중 카드(AI 줄 다음)와 '진행 중인 BATCH JOB 없음' 카드 2곳에 붙임. orch-awake 는 orch-selfcheck init 과 같은 확장 프로세스에서 status() 를 읽음. 대기 안 10건은 진자, 추천 글, kitZoom, 보류 원장, orch-busy, 확장 멈춤 대상이라 이번 변경으로 해결된 안 없음."
+  },
+  "snap": "prop_20261212143510_SELF",
+  "effectiveMs": 1797462564105,
+  "effectiveAt": "2026-12-17T08:09:24+09:00"
 }

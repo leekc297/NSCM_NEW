@@ -3,7 +3,7 @@
   "at": "2026-12-13T17:08:37+09:00",
   "ms": 1797149317028,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/extension.js|새사건vscode알림이지난조치기록needhandledjson을보지않아사용",
   "title": "사용자 지시 R573 같은 문제: tools/VibeManager/extension.js:1016 새 사건 VS Code 알림이 지난 조치 기록(need_handled.json)을 보지 않아, 사용자가 방금 확인, 제거, 보류한 건과 유사한 사건도 다시 알림.",
   "evidence": "규칙 R573 \"사용자가 조치한 확인 필요 항목과 원인, 대상이 같거나 비슷한 건은 앞 조치 결과를 적용해 처리하고 알림을 다시 올리지 않음\" (원래 지시 2026-12-10 14:03 \"사람 확인 필요에 대해서 동일건이나 유사건에 대해서 방금 조치을 했는데, 지금 다시 유사항목이 사람 확인 필요로 다시 alert 이 발생합니다. 유사 사례의 경우에 alert 이 발생하지 않도록 해주세요. 그리고 \"사람 확인 필요\" 의 명칭을 변경할게요. \"확인 필요\"\") · tools/VibeManager/extension.js:1016 if (!isNew || inc.notice || Date.now() - lastNote < 60000) return; lastNote = Date.now();",
@@ -41,7 +41,53 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T04:30:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T04:31:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10472, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 04:27:20), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self0430"
+    },
+    {
+      "at": "2026-12-17T04:32:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T04:34:46+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(12.2초), 문장 규칙 위반 0 · 13.2초(검사별 ms 구문 1031, 시험 12192, 문장 규칙 139, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T04:34:46+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-17 04:33:58~04:34:08 실행. node --check tools/VibeManager/extension.js → CHECK_OK(반영 전 CHECK_OK → 반영 뒤 CHECK_OK). node --check test/t_wb_load.js → CHECK_T_OK. node tools/VibeManager/test/t_wb_load.js tools/VibeManager → PASS/FAIL/LOAD_FAIL 판정 33줄, FAIL·LOAD_FAIL 0건, 'PASS R573 새 사건 알림 = handle · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/extension.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T04-32-10_20261213170837SELF_claude_orch.log",
+      "sec": 134,
+      "costUsd": 1.0939309999999998,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_wb_load.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    },
+    {
+      "at": "2026-12-17T04:40:44+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
+    }
+  ],
   "plain": {
     "what": "사용자가 조치한 확인 필요 항목과 원인, 대상이 같거나 비슷한 건은 앞 조치 결과를 적용해 처리하고 알림을 다시 올리지 않음 규칙을 tools/VibeManager/extension.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -77,5 +123,58 @@
     "tools/VibeManager/test/t_wb_vmu_twin.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797449424662,
+  "autoFp": "55caa9e251",
+  "applyStartMs": 1797449530696,
+  "aiEndMs": 1797449664477,
+  "verifyJudge": {
+    "at": "2026-12-17T04:34:31+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 26개 파일 통과, 시험 23개 통과(12.2초), 문장 규칙 위반 0 · 13.2초(검사별 ms 구문 1031, 시험 12192, 문장 규칙 139, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261217_self0430",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js"
+  ],
+  "appliedMs": 1797449686639,
+  "synced": [
+    "extension.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/extension.js",
+      "tools/VibeManager/test/t_wb_load.js"
+    ],
+    "verify_result": "2026-12-17 04:33:58~04:34:08 실행. node --check tools/VibeManager/extension.js → CHECK_OK(반영 전 CHECK_OK → 반영 뒤 CHECK_OK). node --check test/t_wb_load.js → CHECK_T_OK. node tools/VibeManager/test/t_wb_load.js tools/VibeManager → PASS/FAIL/LOAD_FAIL 판정 33줄, FAIL·LOAD_FAIL 0건, 'PASS R573 새 사건 알림 = handledOf 있으면 띄우지 않음(60초 간격 시각도 그대로)', 'PASS R573 에이전트 notify = 저장된 최신 사건이 need-user 이고 handledOf 있으면 보내지 않음', 'PASS R573 유사 건 = 숫자, 날짜만 다른 제목은 같은 키'. python tools/Docs/doc_style.py tools/VibeManager/extension.js --quiet → 반영 전 '위반 0' → 반영 뒤 '위반 0'. run_all.js, t_webview_syntax.js 는 지시(묶음 끝 VMO 게이트 1회)대로 미실행.",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "v1 은 VMO 게이트 판정 항목이고 전체 시험 run_all.js 는 묶음 마지막에 VMO 가 1회 실행하므로 미실행. 대신 node --check extension.js CHECK_OK, t_wb_load.js 실패 0건 확인. 웹뷰 템플릿은 고치지 않음"
+      }
+    ],
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [],
+    "note": "extension.js:1149 새 사건 알림에 handledOf 검사 추가(처리한 같은 건, 비슷한 건은 return, lastNote 갱신 안 함). extension.js:1164 orch-agent notify 에서 watch.get(inc.id) 로 저장된 최신 상태를 읽어 need-user 이고 handledOf 있으면 보내지 않음. orch-agent.js:618 act 뒤 622 notify(inc) 의 inc 는 act 전 객체(status acting)라 넘겨받은 값으로는 need-user 판정이 안 됨. 사건 저장, 사건 탭 표시, 자동 조치는 그대로임. 같은 파일 대기 안 20261212181548, 20261214035329, 20261216005304, 20261216092022, 20261216095310, 20261217030422 는 해결 근거를 확인하지 못해 also_resolved 에 적지 않음(extension.js 에 'NoExit/shellIntegration' 과 '사람 확인 필요' 합계 2곳 남음)."
+  },
+  "snap": "prop_20261213170837_SELF",
+  "earlyClosed": "2026-12-17T04:34:46+09:00",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

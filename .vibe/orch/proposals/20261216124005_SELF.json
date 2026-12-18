@@ -3,7 +3,7 @@
   "at": "2026-12-16T12:40:05+09:00",
   "ms": 1797392405197,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "실행 룰 n find prune timeout 자동 백그라운드 명령 보고 전 종료 un rn",
   "title": "실행 룰 5) 에 find -prune, timeout, 자동 백그라운드 명령 보고 전 종료 문구 추가(U67 원인, 검증 기대값 바로잡음)",
   "evidence": "console.jsonl 20261215_192745_claude t=1797331331665 'Command did not complete within its 120s timeout and was moved to the background'. 명령 = nscm-fe find, -not -path 로 node_modules 탐색 계속, timeout 없음(t=1797331212074). 30분 한도 뒤 2턴 추가 결과(t=1797333140071). run-rule.js:17 지금 원문 '5) 30초 넘을 수 있는 실행은 시간 제한, 출력은 파일 또는 python -u, 긴 출력에 tail, grep, head 파이프 금지'. 앞선 반영 20261216021144_INC 는 v2 기대값(지난 실행 U67 건수 감소)이 orch-usercheck.js:2121 집계 방식과 맞지 않아 orch-verify.js:155 에서 fail (반영 실패한 20261216021144_INC 를 고친 안 · 원인 검증 v2 기대값이 틀림. 안은 U67 건수가 '이 실행 1건'에서 준다고 기대했으나 orch-usercheck.js:2121 postReportNoInput 은 events.jsonl 의 지난 실행을 24시간 동안 셈. 2026-12-15 20:12 VMA 실행 기록은 문구 변경과 무관하게 1건으로 남음. 반영 세션이 v2 기대값을 스스로 바꿔 pass 로 냈고 orch-verify.js:152-155 가 인정 안 된 기대값 바로잡음을 fail 로 바꿔 orch-verify.js:168 '실행한 항목 실패 1건(v2)' 으로 2026-12-16 12:32:12 반영 실패, 편집 되돌림. 안의 편집 자체는 통과함: run-rule.js SYNTAX_OK, doc_style 위반 0, t_wb_vma_bgonly BGONLY_OK, t_longsess, t_orch_busy, t_tokwatch, t_wb_priority, t_model_list 종료코드 0)",
@@ -29,6 +29,38 @@
       "at": "2026-12-16 12:40:05",
       "by": "VMO",
       "what": "추가 항목 1건 포함됨(반영 실패한 20261216021144_INC 에서): U67 검증 기대값을 '이 실행 1건 → 감소'에서 '새 실행 기준 0건'으로 바로잡음"
+    },
+    {
+      "at": "2026-12-16T20:21:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T20:21:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 342/342개 파일 통과(PASS 10145, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:21:11), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self2021"
+    },
+    {
+      "at": "2026-12-16T20:21:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T20:24:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 9개 파일 통과, 시험 6개 통과(13.1초), 문장 규칙 위반 0 · 13.9초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 run-rule.js"
+    },
+    {
+      "at": "2026-12-16T20:24:09+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-16 20:3x 실행. 반영 전 → 반영 뒤: -prune 0→1, TaskStop 0→1, t_wb_vma_bgonly chk 38→39, ⑦ PASS 1→2줄, FAIL 0→0, 종료코드 0→0. node --check run-rule.js, t_wb_vma_bgonly.js SYNTAX_OK. python tools/Docs/doc_style.py tools/VibeManager/run-rule.js --quiet: 'run-rule.js | 문장 16 | 위반 0 |'(반영 전 0). t_longsess, t_ · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-16T20-21-55_20261216124005SELF_claude_orch.log",
+      "sec": 112,
+      "costUsd": 0.7549993999999999,
+      "files": [
+        "tools/VibeManager/run-rule.js",
+        "tools/VibeManager/test/t_wb_vma_bgonly.js"
+      ]
     }
   ],
   "self": true,
@@ -38,5 +70,64 @@
   "changeKind": "request",
   "repairOf": "20261216021144_INC",
   "repairRoot": "20261216021144_INC",
-  "repairDepth": 1
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797420087562,
+  "autoFp": "8d9a0479f3",
+  "applyStartMs": 1797420115454,
+  "aiEndMs": 1797420227671,
+  "verifyJudge": {
+    "at": "2026-12-16T20:23:54+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 9개 파일 통과, 시험 6개 통과(13.1초), 문장 규칙 위반 0 · 13.9초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self2021",
+  "needsReload": false,
+  "hotLoaded": [
+    "run-rule.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797420249896,
+  "synced": [
+    "run-rule.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c -- '-prune' tools/VibeManager/run-rule.js: 0 → 1. grep -c 'TaskStop' tools/VibeManager/run-rule.js: 0 → 1"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "grep -c 'chk(' t_wb_vma_bgonly.js: 38 → 39. node t_wb_vma_bgonly.js 반영 뒤 출력 'PASS ⑦ 실행 룰 16) ...', 'PASS ⑦ 실행 룰 5) find -prune, timeout, 백그라운드로 넘어간 명령 보고 전 종료' 2줄(반영 전 1줄)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node t_wb_vma_bgonly.js 반영 뒤 FAIL 0, 종료코드 0(BG_EXIT0). 반영 전도 종료코드 0, FAIL 0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/run-rule.js",
+      "tools/VibeManager/test/t_wb_vma_bgonly.js"
+    ],
+    "verify_result": "2026-12-16 20:3x 실행. 반영 전 → 반영 뒤: -prune 0→1, TaskStop 0→1, t_wb_vma_bgonly chk 38→39, ⑦ PASS 1→2줄, FAIL 0→0, 종료코드 0→0. node --check run-rule.js, t_wb_vma_bgonly.js SYNTAX_OK. python tools/Docs/doc_style.py tools/VibeManager/run-rule.js --quiet: 'run-rule.js | 문장 16 | 위반 0 |'(반영 전 0). t_longsess, t_model_list, t_orch_busy, t_tokwatch, t_wb_priority 종료코드 0. 전체 시험 run_all.js 는 지시대로 미실행(묶음 끝 VMO 게이트). v4(반영 뒤 VMA 실행 U67 0건)는 반영 뒤 VMA 실행이 필요해 미측정",
+    "obsolete": null,
+    "note": "다른 시험 5개는 깨지지 않아 수정하지 않음. 반영 전 출력 PASS 문자열 39건, 반영 뒤 '^PASS' 39줄로 세는 방식이 달라 PASS 줄 총수 비교는 판정에 쓰지 않음. 소스 chk 수와 ⑦ PASS 줄 수로 판정함. followups 없음"
+  },
+  "snap": "prop_20261216124005_SELF",
+  "earlyClosed": "2026-12-16T20:24:09+09:00"
 }

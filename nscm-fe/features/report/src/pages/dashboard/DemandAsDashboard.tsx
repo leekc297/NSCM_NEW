@@ -271,13 +271,24 @@ export const DemandAsDashboard = ({ tabId }: PageProps<MENU_ID>) => {
   //   그다음 위젯 재조회. (S3 수신은 별개 상류 단계 — 이 버튼은 집계 갱신.)
   const syncMutation = useMutation({
     mutationKey: [tabId],
-    mutationFn: () => {
+    mutationFn: async () => {
       const sesUserId = useSessionStore.getState().session.userId ?? '';
-      return apiClient.post('/DMF0084/rma/SYNC/call-proc', {
+      const res = await apiClient.post<Record<string, unknown>>('/DMF0084/rma/SYNC/call-proc', {
         divisionId: searchParams.div,
         yyyymmdd: searchParams.baseMonth,
         sesUserId,
       });
+      // 주의: 공통 인터셉터는 대문자 O_RESULT_CURSOR 만 검사하는데 이 proc 는 소문자 o_result_cursor 로 온다.
+      //   키 대소문자와 무관하게 결과 커서 CODE 를 직접 확인해 실패를 알럿으로 올린다(PKG 수정과 2중 확인).
+      //   403/500 은 인터셉터가 reject 없이 응답으로 넘기므로 BE code 도 함께 본다.
+      if (Number(res.data.code)) throw new Error(res.data.message);
+      const result = res.data.result ?? {};
+      const cursorKey = Object.keys(result).find(k => k.toUpperCase() === 'O_RESULT_CURSOR');
+      const row = cursorKey
+        ? (result[cursorKey] as { CODE?: string; MSG?: string }[] | undefined)?.[0]
+        : undefined;
+      if (Number(row?.CODE)) throw new Error(row?.MSG, { cause: row });
+      return res;
     },
     onSettled: () => void queryClient.invalidateQueries({ queryKey: [tabId] }),
     onError: (e: unknown) =>

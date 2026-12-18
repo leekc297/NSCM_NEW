@@ -3,7 +3,7 @@
   "at": "2026-12-13T21:41:32+09:00",
   "ms": 1797165692662,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "완료로 기록된 요청에서 넘긴 추가 항목이 다음 batch job 에 남아 있으면 요청 진척에 함께 표시",
   "title": "완료로 기록된 요청에서 넘긴 추가 항목이 다음 BATCH JOB 에 남아 있으면 요청 진척에 함께 표시",
   "evidence": "batch_history.jsonl: B20261202_110738xxx(P4) 2026-12-03 04:04:06 n25 ended25 left0. 사용자 지적 17:45 에는 B20261203_045209(n279, 04:52:09~12-04 03:10:12)가 실행 중. U59 batchPrematureDone 은 before_after 의 '같은 요청 항목' 기준이라 deferred 를 세지 않음. 지적의 343건 집계 출처는 미확인",
@@ -48,7 +48,56 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T01:11:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T01:11:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10299, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 01:04:50), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self0111"
+    },
+    {
+      "at": "2026-12-17T01:11:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17 01:13:54",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-17T01:16:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10302, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17 01:16:54",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261217011654_SELF"
+    },
+    {
+      "at": "2026-12-17T01:16:54+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-17 01:2x. node --check orch-batch.js 통과. t_orch_batch.js 반영 전 PASS 178 ALL PASS → 반영 뒤 PASS 181 ALL PASS(첫 실행 TypeError x.eligible is not a function at deferLeftOf → eligible 없을 때 기본값 처리 후 통과). t_orch_batch_proj, t_orch_batch_stuck, t_orch_bjrun, t_orch_batch_park ALL PASS. python tools/Docs · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-batch.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T01-11-49_20261213214132SELF_claude_orch.log",
+      "sec": 120,
+      "costUsd": 1.1345480000000006,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204091332_SELF",
@@ -85,5 +134,71 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797437459034,
+  "autoFp": "b009b74990",
+  "applyStartMs": 1797437509445,
+  "aiEndMs": 1797437629079,
+  "verifyJudge": {
+    "at": "2026-12-17T01:13:55+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10302, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261217_self0111",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-batch.js"
+  ],
+  "appliedMs": 1797437812818,
+  "synced": [
+    "orch-batch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_batch.js tools/VibeManager: 반영 전 PASS 178, ALL PASS, 넘긴 항목 시험 0건 → 반영 뒤 PASS 181, ALL PASS. 'PASS 넘긴 항목이 남은 표본: 끝 안 된 2건 표시(반영 1건, GATE 판정, 다른 바탕 뺌)', 'PASS 넘긴 항목이 다 끝나면 0건, 표시 없음'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/test/t_orch_batch.js"
+    ],
+    "verify_result": "2026-12-17 01:2x. node --check orch-batch.js 통과. t_orch_batch.js 반영 전 PASS 178 ALL PASS → 반영 뒤 PASS 181 ALL PASS(첫 실행 TypeError x.eligible is not a function at deferLeftOf → eligible 없을 때 기본값 처리 후 통과). t_orch_batch_proj, t_orch_batch_stuck, t_orch_bjrun, t_orch_batch_park ALL PASS. python tools/Docs/doc_style.py orch-batch.js --quiet: 위반 2(수식어 1 번역투 1), 반영 전 2와 같음. run_all.js 는 VMO 게이트가 실행",
+    "obsolete": null,
+    "note": "orch-batch.js:664 projOf 결과에 deferLeft, deferIds, deferNote('요청 항목 끝, 넘긴 항목 N건 진행 중') 추가. deferLeftOf(670) = 같은 바탕 마무리 요청(GATE 판정 뺌)의 batch_history deferred 중 ended() 가 빈 값인 안. 화면 렌더링 orchestra.js 는 targets 밖이라 followups 로 넘김. 사용자 지시 R594, R595 와 충돌 없음(상태 파일 저장, 게이트 비교 변경 없음).",
+    "followups": [
+      {
+        "title": "VMO 창 BATCH JOB 이름 줄에 넘긴 항목 진행 문구 표시",
+        "evidence": "tools/VibeManager/orchestra.js:998 bjName 은 j.title, j.done/j.total 만 그림. orch-batch.js projOf 가 이번 반영으로 deferNote, deferLeft 를 냄",
+        "targets": [
+          "tools/VibeManager/orchestra.js",
+          "tools/VibeManager/test/t_orch_bjrun.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: 마무리된 요청의 넘긴 항목이 남아도 이름 줄에 전체 n/N 만 보임. 후: j.deferLeft > 0 이면 bj-pct 뒤에 '<span class=\"mutx\">'+esc(j.deferNote)+'</span>' 표시",
+        "verify": "node tools/VibeManager/test/t_orch_bjrun.js tools/VibeManager 에 proj.deferLeft 2, deferNote 표본 추가해 이름 줄 HTML 에 '넘긴 항목 2건 진행 중' 포함 확인. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager. 반영 전 미측정",
+        "rollback": "orchestra.js bjName 한 줄 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261213214132_SELF",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

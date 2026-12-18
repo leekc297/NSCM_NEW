@@ -3,7 +3,7 @@
   "at": "2026-12-13T15:44:27+09:00",
   "ms": 1797144267607,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "나머지 설정 json 보류 n행 처리와 pn 패치 목록 index.csv diff 다시 만들기",
   "title": "나머지 설정 json 보류 37행 처리와 P9 패치 목록(index.csv, diff) 다시 만들기",
   "evidence": "index.csv 보류 50행 중 harness.json 밖 37행: asisfacts.json 3개 파일 9행, dbconn.json 2, e2e.config.json 6, tsconfig.json 1, tobefacts.json 5, package.json 1, env.json 3, steps.json 5, values.nscm.json 2, user_rules.json 3. 보류 값은 gen_patches.py:479 에서 정해짐. verify_patches.py 의 apply_check 는 vibemanager, harness, e2e, packs 가 rc 1",
@@ -23,11 +23,171 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T19:00:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T19:00:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 341/341개 파일 통과(PASS 10107, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:00:20), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1900"
+    },
+    {
+      "at": "2026-12-16T19:01:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 19:04:23",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T19:04:23+09:00",
+      "by": "VMO",
+      "what": "기대값 바로잡음 인정 안 함: vNaN 반영할 때 실행 항목 아님"
+    },
+    {
+      "at": "2026-12-16T19:04:23+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-16 19:0x 반영 전 verify_patches.py: by_act 보류 50, apply_check rc 1 = vibemanager, harness(2묶음), pass false. 19:03 gen_patches.py 다시 실행: by_act 그대로 803, 변경 589, 수동 208, 보류 13, diffs packs 24 → 19, tools_other 50 → 49. 반영 뒤 verify_patches.py: 보류 13, apply_check rc 1 묶음 2(v · AI 편집만 되돌림(대상 파일 6개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-16T19-01-13_20261213154427SELF_claude_orch.log",
+      "sec": 187,
+      "costUsd": 1.1935688,
+      "files": [
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "Doc/vm_multi_project/p9/patches/docs.diff",
+        "Doc/vm_multi_project/p9/patches/e2e.diff",
+        "Doc/vm_multi_project/p9/patches/harness.diff",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "Doc/vm_multi_project/p9/patches/packs.diff",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_batch_yield.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js",
+        "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    },
+    {
+      "at": "2026-12-16T19:11:11+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261216191111_SELF 로 다시 올림(자동 반영). 원인 개선안 verify 기대값이 틀림. 2026-12-16 19:00 반영 결과(repair_20261213154427_SELF.json result.verify_result)는 보류 50 → 13이고 남은 13행은 수정 대상 밖의 읽는 코드에 걸림: tools/AsisFacts/_bin(_test)/asisfacts.json 6행(읽는 쪽 tools/AsisFacts/src/Program.cs), tools/E2E/e2e.config.json 6행(tools/E2E/lib/nscm.ts 등), tools/E2E/tsconfig.json 1행(include 에 \"C:/Projects/NSCM/Doc/e2e/specs/**/*.ts\" 절대 경로가 있고 tsc 가 tsconfig 폴더 기준으로 읽음, 파일 이동 판정 '이동'). apply_check rc 1 묶음은 지금 실행(verify_patches.py, 9.4초)에서 vibemanager, harness 2개이고 개선안이 적은 4개와 다름. json 행은 settings 묶음에 diff 없이 들어가므로(gen_patches.py:561, 565-571) json 판정 변경으로 apply_check 값이 바뀌지"
+    },
+    {
+      "at": "2026-12-16 19:11:11",
+      "by": "VMO",
+      "what": "보관한 추가 항목 1건은 고친 안 20261216191111_SELF 에 포함됨(등록 안 함): tsconfig.json 보류 판정 원인 확인"
+    },
+    {
+      "at": "2026-12-16 19:11:13",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261216191112_SELF, 20261216191113_SELF"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209125648_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "waitNote": "앞 차례 대기: 20261213194612_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797415236961,
+  "autoFp": "45f834d0d9",
+  "applyStartMs": 1797415273737,
+  "aiEndMs": 1797415460475,
+  "verifyJudge": {
+    "at": "2026-12-16T19:04:23+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "fail",
+        "expect": "보류 12, apply_check rc 1 묶음 0",
+        "note": "python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 실행. by_act 보류 50 → 13(바로잡은 기대 12, tools/E2E/tsconfig.json 1행이 보류로 남음, 원인 미확인). apply_check rc 1 묶음 vibemanager, harness 2 → 2(기대 0). 실행 전 실측은 2묶음이고 개선안의 '지금 4'와 다름. git apply 오류 줄 원문은 권한 확인에 막혀 미확인"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+      "Doc/vm_multi_project/p9/patches/index.csv",
+      "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+      "Doc/vm_multi_project/p9/patches/harness.diff",
+      "Doc/vm_multi_project/p9/patches/e2e.diff",
+      "Doc/vm_multi_project/p9/patches/packs.diff",
+      "Doc/vm_multi_project/p9/patches/docs.diff",
+      "Doc/vm_multi_project/p9/patches/tools_other.diff"
+    ],
+    "verify_result": "2026-12-16 19:0x 반영 전 verify_patches.py: by_act 보류 50, apply_check rc 1 = vibemanager, harness(2묶음), pass false. 19:03 gen_patches.py 다시 실행: by_act 그대로 803, 변경 589, 수동 208, 보류 13, diffs packs 24 → 19, tools_other 50 → 49. 반영 뒤 verify_patches.py: 보류 13, apply_check rc 1 묶음 2(vibemanager, harness), syntax_new_errors 0건, pass false, 9.1초",
+    "obsolete": null,
+    "note": "[기대값 확인] 기대값을 보류 0에서 12로 바로잡음. before_after 원문 '읽는 쪽을 바꾸지 않은 행은 보류로 남김'. AsisFacts _bin, _bin_test 의 asisfacts.json 6행은 tools/AsisFacts/src/Program.cs 가 읽고, e2e.config.json 6행은 tools/E2E/lib/nscm.ts 등이 절대 경로 값을 그대로 읽음. 읽는 쪽 파일은 targets 밖. 주의: gen_patches.py 가 targets 밖의 docs.diff, tools_other.diff 도 다시 써서(19:03:18) packs 24 → 19, tools_other 50 → 49 파일로 줄었음. 이번 판정 변경 때문인지 확인 못 함. 되돌릴지 판정할 때 이 두 파일 포함 필요. 반영 시한이 가까워 apply_check 원인 조사를 끝내지 못함",
+    "followups": [
+      {
+        "title": "verify 기대값 정정: 보류 0 → 12(읽는 쪽 수정 선행 행)",
+        "evidence": "tools/AsisFacts/_bin(_test)/asisfacts.json 6행, tools/E2E/e2e.config.json 6행의 값을 읽는 코드가 절대 경로 사용",
+        "targets": [
+          "tools/AsisFacts/src/Program.cs",
+          "tools/E2E/lib/nscm.ts",
+          "tools/E2E/playwright.config.ts"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "읽는 쪽이 절대 경로 값을 그대로 씀 → 상대 경로 값을 프로젝트 루트 기준으로 풂. 그 뒤 해당 12행을 변경으로 판정",
+        "verify": "verify_patches.py by_act 보류 지금 13 → 기대 0(tsconfig 판정 수정 포함)",
+        "rollback": "읽는 쪽 파일 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "tsconfig.json 보류 판정 원인 확인",
+        "evidence": "파일 439자에 NSCM 문자열 없음. 그런데 gen_patches.py json_decide 가 그대로를 내지 않음",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "tsconfig.json 1행 보류 → 그대로",
+        "verify": "verify_patches.py by_act 보류 지금 13 → 기대 12",
+        "rollback": "gen_patches.py 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "vibemanager.diff, harness.diff git apply --check rc 1 원인 확인",
+        "evidence": "verify_patches.py apply_check 의 err 끝 600자에는 'Hunk succeeded' 줄만 있어 실패한 파일을 볼 수 없음. 같은 판정이 반영 전후 계속됨",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/_gen/verify_patches.py"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "err 끝 600자만 남김 → error:, patch does not apply 줄을 따로 뽑아 남김",
+        "verify": "verify_patches.py 출력에서 apply_check 실패 파일명이 보이는지 확인. 반영 전 미측정",
+        "rollback": "verify_patches.py 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-16T19:11:10+09:00",
+    "decision": "revise",
+    "cause": "개선안 verify 기대값이 틀림. 2026-12-16 19:00 반영 결과(repair_20261213154427_SELF.json result.verify_result)는 보류 50 → 13이고 남은 13행은 수정 대상 밖의 읽는 코드에 걸림: tools/AsisFacts/_bin(_test)/asisfacts.json 6행(읽는 쪽 tools/AsisFacts/src/Program.cs), tools/E2E/e2e.config.json 6행(tools/E2E/lib/nscm.ts 등), tools/E2E/tsconfig.json 1행(include 에 \"C:/Projects/NSCM/Doc/e2e/specs/**/*.ts\" 절대 경로가 있고 tsc 가 tsconfig 폴더 기준으로 읽음, 파일 이동 판정 '이동'). apply_check rc 1 묶음은 지금 실행(verify_patches.py, 9.4초)에서 vibemanager, harness 2개이고 개선안이 적은 4개와 다름. json 행은 settings 묶음에 diff 없이 들어가므로(gen_patches.py:561, 565-571) json 판정 변경으로 apply_check 값이 바뀌지",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-16T19-09-35_claude_orch.log",
+    "costUsd": 0.8576956000000001,
+    "sec": 95
+  },
+  "supersededBy": "20261216191111_SELF"
 }

@@ -61,7 +61,7 @@ const r16 = () => got.filter(x => x.rule === 'R16');
   const D = require(path.join(dir, 'orch-dict')); let txt = ''; try { txt = JSON.stringify(D.build(() => ({ root: path.resolve(dir, '..', '..'), vibeDir: p.vibeDir }))); } catch (e) { txt = e.message; } chk('사전에 R16 설명', /"code":"R16","name":"FE 개발 서버 CPU 높음","desc":"FE 개발 서버 CPU 높음\./.test(txt));
   // 개선안 20261204105009_SELF: FE 포트 = 팩 계약 tobeFe.port()
   const pd = path.join(root, 'tools', 'packs', 'tobe-fe', 'tpack'); fs.mkdirSync(pd, { recursive: true }); fs.writeFileSync(path.join(pd, 'contract.js'), 'module.exports={tobeFe:{port(){return 5199;}}};');
-  fs.writeFileSync(path.join(root, 'project.json'), JSON.stringify({ packs: { tobeFe: 'tpack' } })); D.pack._reset(); w._fe.run = async () => { runs++; return HOT; }; w._fe.hits = 0; w._fe.nextAt = 0;
+  fs.mkdirSync(path.join(root, 'vibe'), { recursive: true }); fs.writeFileSync(path.join(root, 'vibe', 'project.json'), JSON.stringify({ packs: { tobeFe: 'tpack' } })); D.pack._reset(); w._fe.run = async () => { runs++; return HOT; }; w._fe.hits = 0; w._fe.nextAt = 0;
   const n5 = runs, n6 = r16().length; await go(null, 24 * 60 + 60); chk('팩 포트 5199, 5173 만 up = 재지 않음', runs === n5, runs - n5);
   feP = 5199; await go(null, 60); await go(null, 5); const z = r16().slice(n6);
   chk('팩 포트 5199 up = 알림 제목, 증거 5199', z.length === 1 && / 5199 코어 /.test(z[0].title) && z[0].evidence.port === 5199, z.map(x => [x.title, x.evidence.port]));

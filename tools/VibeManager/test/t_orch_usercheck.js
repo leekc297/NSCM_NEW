@@ -22,7 +22,10 @@ const mods = {
   'flow-panel': { targets: () => FT },
 };
 const uc = require(path.join(dir, 'orch-usercheck'));
-uc.init({ paths: () => ({ root, vibeDir }), vmDir: vmd, mods, events: () => EV, sessionDirs: [sess] });
+// 개선안 20261217181132_INC: CLOCK 이 0 이 아니면 감지기 점검 시각을 그 값으로 고정(동시 실행으로 시험이 늦게 돌아도 분 단위 기대값 유지)
+// 개선안 20261218034111_SELF: 분 단위 기대값은 시험 시작 시각 now 기준이므로 전 구간 CLOCK = now 로 고정
+let CLOCK = now;
+uc.init({ paths: () => ({ root, vibeDir }), vmDir: vmd, mods, events: () => EV, sessionDirs: [sess], now: () => CLOCK || Date.now() });
 const run = () => uc.check().items; const has = (items, uid, re) => items.some(i => i.uid === uid && (!re || re.test(i.what)));
 (async () => {
   chk('표본 없음 = 실패 0', run().filter(i => i.level === 'fail').length === 0, JSON.stringify(run()));
@@ -207,10 +210,20 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
       const aq = sc.applyQueue([PROP[0], PROP[400]], { now, chainBusy: false }); chk('applyQueue 보류 안 = ready 아님, outside', !aq.ready.some(p => p.id === 'PK0') && aq.outside.some(p => p.id === 'PK0'), JSON.stringify({ ready: aq.ready.map(p => p.id), outside: aq.outside.map(p => p.id) }));
       orchCfg({ autoApplyAll: true }); PROP = [P1('PK1', { park: pk, userHold: true })]; bat({ order: ['PK1'] }); head('PK1', 90); r = u3(); chk('U3 (아) 보류와 사람 판단 대기가 같이 있는 안(autoApplyAll) = 대기에서 뺌', stuck(r).length === 0 && queue(r).length === 0 && !sc.applyQueue(PROP, { now, chainBusy: false }).ready.length, show(r));
       PROP = [P1('PK2', { park: undefined })]; bat({ order: ['PK2'] }); head('PK2', 90); r = u3(); chk('U3 (아) 보류가 풀린 안 90분 = stuckProp fail', stuck(r).length === 1, show(r)); orchCfg({}); }
+    // 개선안 20261217224654_SELF(사건 20261217_223914_R12_ALL 22:39): 앞 차례 QA 를 다시 세운 마지막 안 QA2 가 목록 밖. 반영 루프는 건너뛰는데 applyQueue 가 ready 로 돌려줘 slotIdle 할 일로 셌음
+    { const ri = require(path.join(dir, 'orch-improve')); const g0 = ri.get; ri.get = id => PROP.find(p => p.id === id) || null; // applyQueue 는 실제 orch-improve.get 으로 앞 차례를 읽음. 이 표본 동안만 표본 조회로 바꿈
+      try {
+      PROP = [P1('QA', { status: 'superseded', supersededBy: 'QA2' }), P1('QA2'), P1('QR')]; bat({ order: ['QA', 'QR'], deps: { QR: ['QA'] } }); EV = ev(2, 12, 22); head('QR', 90);
+      const aq = sc.applyQueue(PROP.filter(p => p.status === 'pending'), { now, chainBusy: false }); const w = aq.waits.QR || {};
+      chk('applyQueue 앞 차례 마지막 안이 목록 밖 = ready 아님, 사유 nextBatch', !aq.ready.some(p => p.id === 'QR') && aq.blocked.some(p => p.id === 'QR') && w.wait === 'nextBatch', JSON.stringify({ ready: aq.ready.map(p => p.id), w }));
+      const bm = require(path.join(dir, 'orch-batch')); const sb = sc.startable(PROP[2], { bst: JSON.parse(fs.readFileSync(bF, 'utf8')), get: id => PROP.find(p => p.id === id) || null });
+      chk('반영 루프 진입 판정(startable)과 applyQueue 사유 같음, depNext = QA2', sb.wait === w.wait && bm.depNext(JSON.parse(fs.readFileSync(bF, 'utf8')), 'QR', id => PROP.find(p => p.id === id) || null) === 'QA2', JSON.stringify(sb));
+      r = run().filter(i => i.uid === 'U3'); chk('U3 slotIdle, stuckProp 이 QR 을 할 일로 세지 않음', !r.some(i => /slotIdle|stuckProp/.test(i.key) && /QR/.test(i.detail)), show(r));
+      } finally { ri.get = g0; } }
     PROP = [P1('S1')]; bat({ order: ['S1'] }); head('', 0);
     // applyQueue 읽기만: 개선안 저장 없음, batch.json 과 반영 차례 장부 그대로
     if (sc.applyQueue) { const b0 = fs.readFileSync(bF, 'utf8'); const p0 = JSON.stringify(PROP); const of = path.join(vibeDir, 'orch', 'selfcheck', 'apply_order.json'); const ex = fs.existsSync(of); const aq = sc.applyQueue(PROP, { now, chainBusy: false });
-      chk('applyQueue 반환 칸, 읽기만', Object.keys(aq).sort().join() === 'blocked,held,outside,paused,phase,phaseMs,ready' && fs.readFileSync(bF, 'utf8') === b0 && JSON.stringify(PROP) === p0 && fs.existsSync(of) === ex, JSON.stringify(Object.keys(aq))); } else chk('applyQueue 있음', false);
+      chk('applyQueue 반환 칸, 읽기만', Object.keys(aq).sort().join() === 'blocked,held,outside,paused,phase,phaseMs,ready,waits' && fs.readFileSync(bF, 'utf8') === b0 && JSON.stringify(PROP) === p0 && fs.existsSync(of) === ex, JSON.stringify(Object.keys(aq))); } else chk('applyQueue 있음', false);
     // 개선안 20261201174146_SELF: 창 다시 로드 전이라 실행 중 orch-selfcheck 에 applyQueue 가 없음. applyOrder(repairOf 안 맨 앞) 대신 BATCH JOB 순서로 줄을 정함
     { const noQ = Object.assign({}, sc); delete noQ.applyQueue; mods['orch-selfcheck'] = noQ;
       const bt = require(path.join(dir, 'orch-batch')); if (!bt.ready()) bt.init({ paths: () => ({ root, vibeDir }) });
@@ -299,6 +312,16 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     chk('U8 ④ 마지막 송출 뒤 생긴 활동 = miss.kind unsent, 실패 없음', !!d3 && d3.gapMs === 25 * M && lastMiss().kind === 'unsent' && u8At(T(3, 21)).length === 0, JSON.stringify([d3, lastMiss()]));
     fs.rmSync(uiF, { force: true }); at(T(3, 21), () => uc.noteSent('prop', ['P9'])); at(T(3, 22), () => uc.noteUi({ tab: 'prop', received: 1, newestMs: T(2, 55) }));
     chk('U8 ④ 다시 송출한 뒤에도 화면 시각이 늦음 = time, 실패', lastMiss().kind === 'time' && u8At(T(3, 22)).length === 1, JSON.stringify(lastMiss()));
+    // 개선안 20261217191313_INC: 안 보인 시간(lagMs) 기준. 사건 20261217_185823_R5_ALL(누락 기록 2초 전 생긴 사건) 표본
+    PROP = [{ id: 'P9', status: 'applied', ms: T(4, 0) - 5000 }]; fs.rmSync(uiF, { force: true }); at(T(4, 0) - 2000, () => uc.noteSent('prop', ['P9']));
+    at(T(4, 0), () => uc.noteUi({ tab: 'prop', received: 1, newestMs: T(3, 20) }));
+    chk('U8 ⑤ 화면 최신 40분 전, 원본 최신 5초 전(보낸 목록에 있음) = 안 보인 시간 5초, 실패 없음', lastMiss().kind === 'time' && lastMiss().lagMs === 5000 && u8At(T(4, 0)).length === 0, JSON.stringify(lastMiss()));
+    PROP = [{ id: 'P9', status: 'applied', ms: T(3, 45) }]; fs.rmSync(uiF, { force: true }); at(T(3, 50), () => uc.noteSent('prop', ['P9']));
+    at(T(4, 0), () => uc.noteUi({ tab: 'prop', received: 1, newestMs: T(3, 20) })); const u8f = u8At(T(4, 0));
+    chk('U8 ⑥ 화면 최신 40분 전, 원본 최신 15분 전 = 실패, 안 보인 시간 900초 표시', lastMiss().lagMs === 15 * M && u8f.length === 1 && /안 보인 시간 900초/.test(u8f[0].detail), JSON.stringify([lastMiss(), u8f]));
+    // lagMs 없는 옛 기록 = 기록 시각 - 원본 최신 시각, lagSec 0 = 종전 판정
+    fs.writeFileSync(uiF, JSON.stringify({ miss: [{ ms: T(4, 0), tab: 'inc', received: 1, total: 1, gapMs: 38 * M, shownAt: '2026-12-10T03:20:00+09:00', srcAt: '2026-12-10T03:59:58+09:00', srcId: 'I1', kind: 'time' }] }));
+    chk('U8 ⑦ lagMs 없는 옛 기록(원본 최신 2초 뒤 기록) = 실패 없음, lagSec 0 = 실패', u8At(T(4, 0)).length === 0 && uc.DETECTORS.uiShown({ params: { gapMin: 10, lagSec: 0 } }, { now: T(4, 0) }).length === 1);
     fs.rmSync(uiF, { force: true }); }
   PROP = [];
   // U9 R14 미해결 · 기록 불일치
@@ -402,7 +425,26 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     EV = E46.concat([{ type: 'job.start', job: JID, ms: NOW0 + sh - 30 * M }, { type: 'chain.end', aborted: true, ok: false, job: JID, screen: 'SSP0046', wb: WB, runId: RID, ms: NOW0 + sh - 20 * M }]);
     { const v = run().filter(i => i.uid === 'U13'); const f = v.filter(i => i.level === 'fail');
       chk('U13 실데이터 ③ job.start 뒤 같은 runId chain.end aborted 재발 = fail 1건(재개 실패)', f.length === 1 && f[0].key === `S13|U13|${RID}` && /재개 실패 SSP0046/.test(f[0].what) && /다시 중단/.test(f[0].detail) && !v.some(i => i.key === 'S13|U13|waiting'), JSON.stringify(v)); }
-    fs.rmSync(path.join(vibeDir, 'jobs', JID), { recursive: true });
+    // 개선안 20261213021353_SELF: events.jsonl:19634(12-04 01:21:55 progress.drop userDrop) 이 있으면 지금 = 02:57 에서 판정 제외, 그 줄을 빼면 종전 판정 그대로
+    { const sh2 = now - Date.parse('2026-12-04T02:57:00+09:00'); const E57 = E46.map(e => Object.assign({}, e, { ms: e.ms - sh + sh2 }));
+      const DROP = { type: 'progress.drop', ms: 1796314915066 + sh2, runId: RID, screen: 'SSP0046', job: JID, why: 'userDrop' };
+      const u13 = ev => { EV = ev; return run().filter(i => i.uid === 'U13'); }; const K = `S13|U13|${RID}`; const WK = 'S13|U13|waiting';
+      J46([]); const a = u13(E57.concat([DROP])); const b = u13(E57);
+      J46([{ id: 'SSP0046', status: 'wait' }]); const a2 = u13(E57.concat([DROP])); const b2 = u13(E57);
+      chk('U13 실데이터 ④ 중단 뒤 userDrop(19634) 있음, 02:57 = fail 0건, 재개 대기 0건', a.length === 0 && a2.length === 0, JSON.stringify([a, a2]));
+      chk('U13 실데이터 ⑤ 19634 줄을 빼면 재개 불가 fail 1건, 남은 화면 wait 이면 재개 대기 warn 1건', b.length === 1 && b[0].level === 'fail' && b[0].key === K && b2.length === 1 && b2[0].key === WK, JSON.stringify([b, b2]));
+      const t = DROP.ms; const oth = (o) => u13(E57.concat([Object.assign({}, DROP, o)])).filter(i => i.key === WK).length;
+      chk('U13 끝 기록이 중단보다 앞, 다른 화면의 userDrop, 다른 실행의 normalEnd = 재개 대기 그대로', oth({ ms: E57[0].ms - M }) === 1 && oth({ runId: 'SCP0005_1', screen: 'SCP0005' }) === 1 && oth({ runId: 'SSP0046_2', why: 'normalEnd' }) === 1);
+      chk('U13 중단 뒤 같은 작업 job.delete = 재개 대기 0건', u13(E57.concat([{ type: 'job.delete', job: JID, ms: t }])).length === 0);
+      { const v = u13(E57.concat([{ type: 'job.start', job: JID, ms: t }, { type: 'step.end', job: JID, screen: 'SSP0046', runId: 'SSP0046_2', status: 'FAIL', no: 1, name: '1. CheckList 측정', ms: t + M }, { type: 'progress.drop', job: JID, screen: 'SSP0046', runId: 'SSP0046_2', why: 'normalEnd', ms: t + M }]));
+        chk('U13 재개한 실행이 단계 FAIL 뒤 normalEnd = 재개 실패 fail 1건 유지', v.length === 1 && v[0].key === K && /재개 실패/.test(v[0].what), JSON.stringify(v)); }
+      // ⑤ 기록 빠짐: 다른 작업의 중단 줄이 기준 시각, JN 은 중단 줄 없음
+      const JN = 'J20261204_003000'; const st = now - 120 * M; const BASE = [{ type: 'user.stop', why: 'vscode.dispose', screen: 'SCP0011', wb: 'w', ms: now - 200 * M }, { type: 'job.start', job: JN, ms: st }];
+      fs.rmSync(path.join(vibeDir, 'jobs', JID), { recursive: true });
+      W(`.vibe/jobs/${JN}/job.json`, { id: JN, status: 'interrupted', interruptedAt: new Date(now - 100 * M).toISOString(), screens: [{ id: 'SCP0005', status: 'wait' }, { id: 'SCP0014', status: 'wait' }] });
+      const nolog = ev => u13(BASE.concat(ev)).filter(i => i.key === `S13|U13|nolog|${JN}`).length; const dr = (screen, why) => ({ type: 'progress.drop', job: JN, screen, runId: `${screen}_1`, why, ms: now - 90 * M });
+      chk('U13 기록 빠짐 = 끝 기록 없음 1건, 한 화면만 userDrop 1건, normalEnd 1건, 남은 화면 전부 userDrop 0건, job.delete 0건', nolog([]) === 1 && nolog([dr('SCP0005', 'userDrop')]) === 1 && nolog([dr('SCP0005', 'normalEnd'), dr('SCP0014', 'normalEnd')]) === 1 && nolog([dr('SCP0005', 'userDrop'), dr('SCP0014', 'userDrop')]) === 0 && nolog([{ type: 'job.delete', job: JN, ms: now - 90 * M }]) === 0);
+      fs.rmSync(path.join(vibeDir, 'jobs', JN), { recursive: true }); }
   }
   EV = []; INC = [];
   // U10 · U11
@@ -799,14 +841,18 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     setSeen(Date.now() - 15 * M); chk('U27 점검 15분 공백(20분 안) = 그대로 판정', run().some(i => i.uid === 'U27' && /값 오래됨/.test(i.what))); }
   { const L27 = JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')); const u27 = (L27.items || []).find(u => u.id === 'U27'); chk('원장 U27 aiUsageStale active · DETECTORS 에 있음', !!u27 && u27.detector === 'aiUsageStale' && u27.status === 'active' && typeof uc.DETECTORS.aiUsageStale === 'function'); }
   fs.rmSync(path.join(root, aiF));
-  // U29 AS-IS 실측 로그인 계정 오류(개선안 20261124230634_SELF_2): Doc/asislive/<ID>/latest.json → run.json user_id, main.user, main.menu_count · 기준 harness.json asisLiveUser(없으면 jaeuk.shin)
+  // U29 AS-IS 실측 로그인 계정 오류(개선안 20261124230634_SELF_2): Doc/asislive/<ID>/latest.json → run.json user_id, main.user, main.menu_count · 기준 harness.json asisLiveUser(없으면 계정 비교 안 함)
   const t29 = ms => { const d = new Date(ms); const p = v => String(v).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}.000`; };
   const live = (sid, rn, runObj, ageMin, status) => { W(`Doc/asislive/${sid}/latest.json`, { id: sid, run_dir: `Doc/asislive/${sid}/${rn}`, status: status || 'OK', at: t29(now - ageMin * M) }); W(`Doc/asislive/${sid}/${rn}/run.json`, runObj); };
   const okUser = { user_id: 'jaeuk.shin', prev_user_id: 'jaeuk.shin', main: { title: 'SCM DEV ', user: 'DEV ENV : Login : 신재욱 [업무혁신.SCM PI.공급/생산SCM PI팀]', menu_count: 273 }, status: 'OK', why: '' };
   live('SCP0005', 'run_20261126_022600', okUser, 30);
   chk('U29 기준 계정 jaeuk.shin · 메뉴 273개 = 아님', !has(run(), 'U29'));
   live('DMF0082', 'run_20261124_184500', { user_id: 'WJDF', prev_user_id: 'WJDF', main: { title: 'SCM DEV ', user: 'DEV ENV : Login : Guest', menu_count: 5 }, status: 'FAIL', why: '로그인 계정 WJDF = AS-IS Guest(메뉴 5개, 기준 50개 이상)' }, 20, 'FAIL');
-  r = run(); { const f = r.filter(i => i.uid === 'U29'); chk('U29 11-24 18:45 재현(WJDF · Guest · 메뉴 5개) = 실패 1건(DMF0082, SCP0005 제외)', f.length === 1 && f[0].level === 'fail' && /DMF0082/.test(f[0].what) && /WJDF ≠ harness.json asisLiveUser jaeuk.shin/.test(f[0].detail) && /Guest/.test(f[0].detail) && /메뉴 5개\(기준 50개 이상\)/.test(f[0].detail) && f[0].key === 'S13|U29|DMF0082|run_20261124_184500', JSON.stringify(f)); }
+  // 개선안 20261217230659_SELF: harness.json asisLiveUser 가 없으면 계정 비교 건너뜀(종전 기본값 jaeuk.shin 없앰). Guest, 메뉴 수 판정은 그대로
+  r = run(); { const f = r.filter(i => i.uid === 'U29'); chk('U29 asisLiveUser 없음 · 11-24 18:45 재현(WJDF · Guest · 메뉴 5개) = 실패 1건, 계정 비교 문구 없음', f.length === 1 && f[0].level === 'fail' && /DMF0082/.test(f[0].what) && !/≠/.test(f[0].detail) && /Guest/.test(f[0].detail) && /메뉴 5개\(기준 50개 이상\)/.test(f[0].detail) && f[0].key === 'S13|U29|DMF0082|run_20261124_184500', JSON.stringify(f)); }
+  W('tools/Harness/harness.json', { asisLiveUser: 'jaeuk.shin', orch: { checklistTargetMin: 30, selfDiagGapMin: 60, selfLightMin: 10, userLearnGapMin: 60 } });
+  r = run(); { const f = r.filter(i => i.uid === 'U29'); chk('U29 asisLiveUser jaeuk.shin 지정 · 11-24 18:45 재현 = 실패 1건(DMF0082, 계정 다름 포함, SCP0005 제외)', f.length === 1 && /DMF0082/.test(f[0].what) && /WJDF ≠ harness.json asisLiveUser jaeuk.shin/.test(f[0].detail), JSON.stringify(f)); }
+  W('tools/Harness/harness.json', { orch: { checklistTargetMin: 30, selfDiagGapMin: 60, selfLightMin: 10, userLearnGapMin: 60 } });
   live('DMF0082', 'run_20261124_185000', Object.assign({}, okUser, { main: Object.assign({}, okUser.main, { menu_count: 12 }) }), 15, 'FAIL');
   r = run(); chk('U29 기준 계정이지만 메뉴 12개 = 실패(권한 부족)', r.some(i => i.uid === 'U29' && i.level === 'fail' && /메뉴 12개/.test(i.detail) && !/≠/.test(i.detail)), JSON.stringify(r.filter(i => i.uid === 'U29')));
   live('DMF0082', 'run_20261124_185751', okUser, 10);
@@ -952,6 +998,9 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     rep({ done: 2 }); seen({ diff: { sign: 1, since: now - 11 * M } }); PROP = [P37('a2', { status: 'applying' })]; chk('U37 카드가 많고 반영 중 항목 있음(상태 파일 갱신 전) = 통과', g().length === 0);
     PROP = []; seen({ diff: { sign: 1, since: now - 11 * M } }); chk('U37 카드가 많고 반영 중 항목 없음 = 경고', one(g(), 'warn', /완료 수 다름/));
     B({ endedN: undefined }); W(`.vibe/orch/batches/${ID}.md`, '- 진행 1/2 · 단계 run'); rep({ done: 0 }); seen({ diff: { sign: -1, since: now - 11 * M } }); chk('U37 endedN 없음 = md 진행 n/N 로 비교, 경고', one(g(), 'warn', /완료 수 다름/));
+    // 개선안 20261213213047_SELF: shownN(카드와 같은 셈)이 있으면 endedN 대신 비교
+    B({ shownN: 2, endedN: 1 }); PROP = []; rep({ done: 2 }); seen({ diff: { sign: 1, since: now - 11 * M } }); chk('U37 카드 2, shownN 2, endedN 1 = 경고 없음', g().length === 0, J(g()));
+    B({ shownN: 2, endedN: 1 }); rep({ done: 1 }); seen({ diff: { sign: -1, since: now - 11 * M } }); v = g(); chk('U37 카드 1, shownN 2 = 경고, 상태 파일 2/2', one(v, 'warn', /완료 수 다름/) && /상태 파일 2\/2/.test(v[0].detail), J(v));
     // 진행 없음(화면 보고 없이)
     fs.rmSync(ucF, { force: true }); const st3 = (o, p, ev) => { B(Object.assign({ lastEndMs: now - 70 * M, runMs: now - 200 * M }, o)); seen(); PROP = [P37('a1', { status: 'applied' }), P37('a2', p)]; EV = ev || []; return g(); };
     v = st3(); chk('U37 70분 끝난 항목 없음 = 경고', one(v, 'warn', /진행 없음 70분/) && /다음 a2/.test(v[0].detail), J(v));
@@ -960,6 +1009,11 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     for (const o of [{ status: 'applying' }, { status: 'approved' }, { autoTried: true }]) chk(`U37 반영 중 항목 ${J(o)} = 통과`, st3({}, o).length === 0);
     for (const o of [{ waitNote: '체인 실행 중' }, { approvedWait: { why: 'DB MODE' } }, { claimedBy: 's1', autoWaitMs: now + 20 * M }]) chk(`U37 대기 사유 ${Object.keys(o).join()} = 통과`, st3({}, o).length === 0);
     chk('U37 맡은 세션의 시한 지남 = 경고', one(st3({}, { claimedBy: 's1', autoWaitMs: now - M }), 'warn', /진행 없음/));
+    // 개선안 20261213200133_SELF: 진행 없음 60분 초과 + 자가진단 시작 대기 사유(setWaitWhy) 10분 안 = 경고 그대로, detail 에 그 사유
+    { const bm = require(path.join(dir, 'orch-batch.js'));
+      bm.setWaitWhy('AI 가 다른 일 중', Date.now()); v = st3(); chk('U37 진행 없음 + waitWhy 있음 = 경고, 대기 사유 AI 가 다른 일 중', one(v, 'warn', /진행 없음 70분/) && /대기 사유 AI 가 다른 일 중/.test(v[0].detail) && !/대기 사유 기록 없음/.test(v[0].detail), J(v));
+      bm.setWaitWhy('AI 가 다른 일 중', Date.now() - 11 * M); v = st3(); chk('U37 진행 없음 + waitWhy 11분 지남 = 대기 사유 기록 없음', one(v, 'warn', /진행 없음/) && /대기 사유 기록 없음/.test(v[0].detail), J(v));
+      bm.setWaitWhy(''); v = st3(); chk('U37 진행 없음 + waitWhy 없음 = 대기 사유 기록 없음', one(v, 'warn', /진행 없음/) && /대기 사유 기록 없음/.test(v[0].detail), J(v)); }
     chk('U37 건너뜀 기록 = 통과', st3({}, {}, [{ type: 'selfcheck.autoskip', ms: now - 20 * M, why: 'x' }]).length === 0);
     chk('U37 건너뜀 뒤 다시 시도함 = 경고', one(st3({}, {}, [{ type: 'selfcheck.autoskip', ms: now - 30 * M, why: 'x' }, { type: 'selfcheck.autoapply', ms: now - 20 * M, id: 'z', ok: false }]), 'warn', /진행 없음/));
     chk('U37 목록 항목 반영 기록 10분 전 = 통과', st3({}, {}, [{ type: 'selfcheck.autoapply', ms: now - 10 * M, id: 'a2', ok: true }]).length === 0);
@@ -1087,6 +1141,13 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
       P47([PG(1), FL('2026-12-02T20:11:00+09:00', 2, I2)]); v = fails('U47'); chk('U47 새 불일치 2건 ≠ 반영 전 1건 = 줄 이동 표시 없음', v.length === 1 && v[0].lineShift === false && !/줄 이동/.test(v[0].detail), J(v));
       P47([{ at: 'x', by: 'VMO', what: '반영 전 게이트: 구문 검사 통과 · 백업 태그 x' }, FL('2026-12-02T20:11:00+09:00', 1, ['S2 t_y.js 실패: exit 1 · FAIL 값 다름'])]); v = fails('U47'); chk('U47 반영 전 어긋남 0건 + 새 1건 = 줄 이동 표시 없음', v.length === 1 && v[0].lineShift === false, J(v));
       P47([PG(1), FL('2026-12-02T20:11:00+09:00', 1, ['S2 t_y.js 실패: exit 1 · FAIL 값 다름'])]); v = fails('U47'); chk('U47 건수 같아도 항목에 파일:줄 없음 = 줄 이동 표시 없음', v.length === 1 && v[0].lineShift === false, J(v));
+      // 개선안 20261213161121_SELF: gate.pre(반영 전 항목 문장)가 있으면 건수 대신 문장으로 대조
+      const G47 = (n, newBad, pre) => { P47([PG(n), FL('2026-12-02T20:11:00+09:00', newBad.length, newBad)]); PROP[0].gate = { ok: false, text: '', newBad, pre }; return fails('U47'); }; const OTH = 'S2 t_z.js 실패: exit 1 · FAIL orch-orbit.js:50 값 다름';
+      v = G47(3, I2, [OTH, ...I1]); chk('U47 gate.pre 3건 중 2건과 위치만 다름(건수 다름) = 줄 이동 표시', v.length === 1 && v[0].lineShift === true && /새로 어긋난 항목 2건 = 반영 전 항목 문장과 대조, 파일:줄만 다름: 174, 175줄/.test(v[0].detail), J(v));
+      v = G47(2, I2, [I1[0], OTH]); chk('U47 gate.pre 건수 같아도 문장이 다른 항목 있음 = 줄 이동 표시 없음', v.length === 1 && v[0].lineShift === false, J(v));
+      v = G47(2, [I2[1], I2[1].replace('174', '180')], [I1[1], OTH]); chk('U47 gate.pre 1건에 새 항목 2건 짝 안 지음 = 줄 이동 표시 없음', v.length === 1 && v[0].lineShift === false, J(v));
+      v = G47(1, [I2[1]], []); chk('U47 gate.pre 빈 목록 = 줄 이동 표시 없음', v.length === 1 && v[0].lineShift === false, J(v));
+      { const L = n => `S2 t_x.js 실패: exit 1 · FAIL orch-orbit.js:${n} ${'가나다라 '.repeat(80)}`.slice(0, 300); v = G47(1, [L(1001)], [L(99)]); chk('U47 gate.pre 300자에서 잘린 문장, 줄 번호 자릿수 다름 = 줄 이동 표시', v.length === 1 && v[0].lineShift === true, J(v)); }
       PROP = []; v = fails('U47'); chk('U47 개선안 기록 없음 = 종전 detail(줄 이동 표시 없음)', v.length === 1 && v[0].lineShift === false && !/줄 이동/.test(v[0].detail), J(v)); }
     fs.rmSync(bf); chk('U47 진행 중 BATCH JOB 없음 = 0', fails('U47').length === 0);
     // U45 병렬 동시 수보다 적게 실행(개선안 20261202165313_SELF)
@@ -1099,7 +1160,11 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
       chk('U45 첫 판정 = 기준 시각만 남김(0)', fails('U45').length === 0);
       ago(1); chk('U45 1분째(기준 2분 안) = 0', fails('U45').length === 0);
       ago(3); EV = [{ type: 'selfcheck', ms: now - 1 * M, sec: 60, why: '개선안 반영 게이트' }];
-      v = fails('U45'); chk('U45 동시 3, 반영 중 0, 시작할 수 있는 p1, p2, p3 3분째 = 실패 1(자가진단, 대기 사유 포함, p4 는 앞 차례 p1)', v.length === 1 && v[0].key === `S13|U45|${ID}` && /병렬 0\/3건 실행 3분/.test(v[0].what) && /시작할 수 있는 항목 p1, p2, p3 /.test(v[0].detail) && /자가진단 .*개선안 반영 게이트/.test(v[0].detail) && /p2 부하 대기/.test(v[0].detail) && /부하 미확인/.test(v[0].detail), J(v)); EV = [];
+      // 개선안 20261216000441_INC: 반영 중 0건 정체는 U43 이 봄. U45 는 반영 중 1건 이상일 때만 판정
+      v = fails('U45'); chk('U45 동시 3, 반영 중 0, pending 시작 가능 p1, p2, p3 3분째 = 0(U43 에 맡김) + 기준 시각 지움', v.length === 0 && !JSON.parse(fs.readFileSync(stF, 'utf8')).u45, J(v));
+      set45(); PROP.find(p => p.id === 'p3').targets = ['tools/VibeManager/a.js']; fresh(); fails('U45'); ago(3); v = fails('U45'); chk('U45 반영 중 0, pending 시작 가능 2건(p1, p2) 3분째 = 0', v.length === 0, J(v));
+      set45({ status: 'applying' }, null, { park: 'slow', parkNote: 'slow-skip' }); fresh(); fails('U45'); ago(3);
+      v = fails('U45'); chk('U45 동시 3, 반영 중 1건(p1), 시작 가능 1건 더(p2) 3분째 = 실패 1(자가진단, 대기 사유 포함, p3 park, p4 는 앞 차례 p1)', v.length === 1 && v[0].key === `S13|U45|${ID}` && /병렬 1\/2건 실행 3분/.test(v[0].what) && /시작할 수 있는 항목 p2 /.test(v[0].detail) && /자가진단 .*개선안 반영 게이트/.test(v[0].detail) && /p2 부하 대기/.test(v[0].detail) && /부하 미확인/.test(v[0].detail), J(v)); EV = [];
       set45({ status: 'applying' }); fresh(); fails('U45'); ago(3); v = fails('U45'); chk('U45 반영 중 1건(p1) + 시작할 수 있는 p2, p3 = 실패 1(병렬 1/3)', v.length === 1 && /병렬 1\/3건/.test(v[0].what) && /반영 중 1건\(p1\)/.test(v[0].detail), J(v));
       set45({ status: 'applying' }, { status: 'applying' }, { status: 'applying' }); chk('U45 반영 중 3건 = 0 + 기준 시각 지움', fails('U45').length === 0 && !JSON.parse(fs.readFileSync(stF, 'utf8')).u45);
       set45(); PROP.forEach(p => { p.targets = ['tools/VibeManager/same.js']; }); fresh(); fails('U45'); ago(3); chk('U45 대상 파일 겹침(같이 할 수 있는 1건) = 0', fails('U45').length === 0);
@@ -1109,15 +1174,33 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
       // 개선안 20261215024507_INC: 반영 차례 판정(orch-batch standable)을 같이 써서 park, userHold, 원인 안 대기 안을 세지 않음
       const PK = { park: 'slow', parkNote: 'slow-skip' }; const u45n = () => { fresh(); fails('U45'); ago(3); return fails('U45'); };
       set45(PK, PK); B45({}); chk('U45 pending 3건 중 2건 park(slow, slow-skip) 3분째 = 0', u45n().length === 0);
-      set45(PK); v = u45n(); chk('U45 3건 중 1건만 park 3분째 = 실패 1(병렬 0/2)', v.length === 1 && /병렬 0\/2건/.test(v[0].what) && /시작할 수 있는 항목 p2, p3 /.test(v[0].detail), J(v));
+      set45(PK, { status: 'applying' }); v = u45n(); chk('U45 반영 중 p2, 3건 중 p1 park 3분째 = 실패 1(병렬 1/2, 시작 가능 p3)', v.length === 1 && /병렬 1\/2건/.test(v[0].what) && /시작할 수 있는 항목 p3 /.test(v[0].detail), J(v));
       set45({ userHold: true }, { userHold: true }); chk('U45 userHold 2건 = 0', u45n().length === 0);
       set45({ blockedBy: { id: 'c1' } }, { blockedBy: { id: 'c1' } }); PROP.push(PP('c1', 'tools/VibeManager/z.js')); chk('U45 원인 안(c1 pending)을 기다리는 안 2건 = 0', u45n().length === 0);
       { const real = require(path.join(dir, 'orch-batch')); const old = Object.assign({}, real); delete old.standable; mods['orch-batch'] = old;
         set45(PK, PK); chk('U45 standable 없는 예전 orch-batch + park 2건 = 0', u45n().length === 0); delete mods['orch-batch']; }
       B45({}); fs.writeFileSync(opF, J({ par: 1 })); fresh(); fails('U45'); ago(3); chk('U45 순차(동시 수 1) = 0', fails('U45').length === 0);
       fs.rmSync(opF, { force: true }); fresh(); PROP = []; fs.rmSync(bf, { force: true }); }
+    // U59 항목이 남은 채 완료로 기록(개선안 20261204091332_SELF) · 343건 중 212건 끝 = 12-03 17:45 지적 수치
+    { const HI = 'B20261203_U59'; const mdF = path.join(od, 'batches', `${HI}.md`); const ids = Array.from({ length: 343 }, (_, i) => `u59_${i}`); const left = ids.slice(212); const end = now - 60 * M;
+      const H = o => Object.assign({ id: HI, topic: '요청', at: locT(now - 300 * M), end: locT(end), title: 'VM 멀티 프로젝트 P4', n: 343, done: 212, ended: 212, left, deferred: ['d1'] }, o); const hs = (...a) => fs.writeFileSync(hsF, a.map(J).join('\n') + '\n');
+      const all = () => run().filter(i => String(i.key).startsWith('S13|U59|')); const md = s => { fs.mkdirSync(path.dirname(mdF), { recursive: true }); fs.writeFileSync(mdF, `# 요청\n\n마무리 ${locT(end)} · 끝 212/343건 · 끝나지 않음 u59_212(${s})\n`); };
+      fs.rmSync(bf, { force: true }); rq([]); PROP = left.map((id, i) => ({ id, title: id, status: i < 3 ? 'applying' : 'pending', targets: [] }));
+      hs(H({})); v = all(); chk('U59 343건 중 212건 끝 + 완료 기록 = 실패 1(남은 131건, 지금 상태 포함)', v.length === 1 && v[0].level === 'fail' && v[0].key === `S13|U59|${HI}` && /남은 항목 131건/.test(v[0].what) && /끝 212\/343/.test(v[0].detail) && /applying 3건, pending 128건/.test(v[0].detail), J(v));
+      md('12시간 동안 끝난 항목 없음'); v = all(); chk('U59 정체로 마무리 = 실패 1(사유 포함)', v.length === 1 && v[0].level === 'fail' && /마무리 사유 12시간 동안 끝난 항목 없음/.test(v[0].detail), J(v));
+      md(`사용자 중단 ${locT(end)}`); v = all(); chk('U59 사용자 중단 = 경고 1(실패 아님)', v.length === 1 && v[0].level === 'warn' && /사용자 중단/.test(v[0].what), J(v)); fs.rmSync(mdF, { force: true });
+      hs(H({ left: undefined })); v = all(); chk('U59 left 칸 없음 = n - ended 로 131건', v.length === 1 && /남은 항목 131건/.test(v[0].what), J(v));
+      hs(H({ left: [], ended: 343, done: 340 })); chk('U59 343건 다 끝남(추가 항목 d1 은 세지 않음) = 0', all().length === 0);
+      hs(H({}), H({ left: [], ended: 343, end: locT(now - 10 * M) })); chk('U59 같은 id 다시 마무리, 마지막 줄은 다 끝남 = 0', all().length === 0);
+      hs(H({ end: locT(now - 25 * 60 * M) })); chk('U59 25시간 전 완료 기록 = 0', all().length === 0);
+      hs(H({ left: [], ended: 343 })); const B59 = o => fs.writeFileSync(bf, J(Object.assign({ id: HI, phase: 'run', at: locT(now - 300 * M), ids, order: ids, endedN: 212, runMs: now - 200 * M, lastEndMs: now - 1 * M }, o)));
+      B59({}); v = all(); chk('U59 완료 기록 뒤 batch.json 에 131건 남음 = 실패 1', v.length === 1 && v[0].level === 'fail' && /완료 기록 뒤에도 남은 항목 131건/.test(v[0].what), J(v));
+      B59({ endedN: 343 }); chk('U59 batch.json 남음, 항목은 다 끝남 = 0', all().length === 0);
+      B59({ at: locT(now - 30 * M) }); chk('U59 완료 뒤 같은 id 로 다시 시작 = 0', all().length === 0);
+      B59({ id: 'B_OTHER' }); chk('U59 다른 BATCH JOB 진행 중 = 0', all().length === 0);
+      fs.rmSync(hsF, { force: true }); chk('U59 완료 기록 없음 = 0', all().length === 0); fs.rmSync(bf, { force: true }); PROP = []; }
     // U52 반영 전 점검에 오래 머묾(개선안 20261204042623_SELF_2) · 12-03 13:20:40~45 에 고른 항목이 창 다시 로드 뒤 28분 머문 실례
-    { const ord = ['q1', 'q2', 'q3', 'q4']; const n52 = Date.now(); const Q = (id, ago, o) => Object.assign({ id, status: 'pending', autoTried: true, autoMs: n52 - ago, title: `항목 ${id}`, targets: ['a.js'] }, o); const B52 = o => B(Object.assign({ ids: ord, order: ord, endedN: 0, lastEndMs: n52 }, o));
+    { const ord = ['q1', 'q2', 'q3', 'q4']; const n52 = Date.now(); CLOCK = n52; const Q =(id, ago, o) => Object.assign({ id, status: 'pending', autoTried: true, autoMs: n52 - ago, title: `항목 ${id}`, targets: ['a.js'] }, o); const B52 = o => B(Object.assign({ ids: ord, order: ord, endedN: 0, lastEndMs: n52 }, o));
       B52({}); EV = []; PROP = [Q('q1', 2 * M), Q('q2', 2 * M - 1000), Q('q3', 40 * M, { status: 'applying', applyStartMs: n52 - 38 * M }), Q('q4', 40 * M, { autoTried: false })];
       chk('U52 통과 표본: 점검 2분째 2건, AI 가 고치는 중, 다시 대기로 돌아간 항목 = 0', fails('U52').length === 0, J(fails('U52')));
       PROP = [Q('q1', 9 * M)]; chk('U52 통과 표본: 1건 9분째(기준 10분) = 0', fails('U52').length === 0, J(fails('U52')));
@@ -1130,9 +1213,31 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
       PROP = [Q('q1', 9 * M), Q('q2', 9 * M - 3000)]; v = fails('U52'); chk('U52 실패 표본: 함께 시작한 2건 9분째 = 실패 1(기준 8분)', v.length === 1 && /항목 2건/.test(v[0].what), J(v));
       PROP = [Q('q2', 11 * M, { status: 'approved' })]; v = fails('U52'); chk('U52 실패 표본: approved 1건 11분째 = 실패 1(기준 10분)', v.length === 1 && /항목 1건 반영 전 점검 11분째\(기준 10분\)/.test(v[0].what) && /2번 q2\(approved\)/.test(v[0].detail), J(v));
       B52({ phase: 'plan' }); chk('U52 단계 plan = 0', fails('U52').length === 0); fs.rmSync(bf, { force: true }); chk('U52 진행 중 BATCH JOB 없음 = 0', fails('U52').length === 0); PROP = [];
-      const u52 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U52'); chk('원장 U52 preGateSlow active + 감지기 함수 있음', !!u52 && u52.detector === 'preGateSlow' && u52.status === 'active' && typeof uc.DETECTORS.preGateSlow === 'function'); }
-    { const L0 = JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []; const want = { U41: 'batchGateBlocked', U43: 'batchJobStall', U44: 'batchJobStall', U45: 'batchParallelUnderrun', U46: 'batchStepStall', U47: 'gatePassRepeatFail' };
-      chk('원장 U41, U43, U44, U45, U46, U47 active + 감지기 함수 있음', Object.entries(want).every(([id, d]) => { const u = L0.find(i => i.id === id); return u && u.detector === d && u.status === 'active' && typeof uc.DETECTORS[d] === 'function'; })); }
+      const u52 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U52'); chk('원장 U52 preGateSlow active + 감지기 함수 있음', !!u52 && u52.detector === 'preGateSlow' && u52.status === 'active' && typeof uc.DETECTORS.preGateSlow === 'function'); CLOCK = now; }
+    // U79, U80 완료 항목이 다시 시작 또는 대기(개선안 20261214000610_SELF) · 12-05 묶음 끝 되돌림 되풀이 실례
+    { const n79 = Date.now(); const B79 = o => B(Object.assign({ ids: ['r1', 'r2', 'r3'], order: ['r1', 'r2', 'r3'], ms: n79 - 300 * M, lastEndMs: n79 }, o));
+      const st79 = (id, ago) => ({ type: 'apply.start', ms: n79 - ago * M, wave: id, label: `개선안 반영 항목 ${id}` }); const en79 = (id, ago, o) => Object.assign({ type: 'selfcheck.autoapply', ms: n79 - ago * M, id, ok: true, status: 'applied' }, o);
+      const P79 = (id, status, history) => ({ id, status, title: `항목 ${id}`, targets: ['a.js'], history: history || [] }); const back = ago => ({ at: new Date(n79 - ago * M).toISOString(), by: 'VMO', what: '먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패' });
+      B79({}); PROP = [P79('r1', 'applied'), P79('r2', 'applying'), P79('r3', 'pending')]; EV = [st79('r1', 60), en79('r1', 55), st79('r2', 50)];
+      chk('U79 통과 표본: 1번 시작, 1번 완료, 다음 항목 실행 중 = 0', fails('U79').length === 0, J(fails('U79')));
+      PROP = [P79('r1', 'applied'), P79('r2', 'pending')]; EV = [st79('r1', 60), en79('r1', 55, { ok: false, status: 'apply-failed' }), st79('r1', 50), en79('r1', 45), en79('r2', 40, { ok: false, status: 'pending' })];
+      chk('U79 통과 표본: 완료 전 실패 뒤 재시도, 완료된 적 없는 대기 = 0', fails('U79').length === 0, J(fails('U79')));
+      PROP = [P79('zz', 'pending'), P79('r1', 'applied')]; EV = [en79('zz', 60), st79('zz', 50), en79('r1', 400), st79('r1', 60), en79('r1', 55)];
+      chk('U79 통과 표본: 목록 밖 항목, BATCH JOB 시작 전 완료 기록 = 0', fails('U79').length === 0, J(fails('U79')));
+      PROP = [P79('r1', 'applied')]; B79({ ms: n79 - 3000 * M }); EV = [en79('r1', 2000), st79('r1', 1900), en79('r1', 1890)]; chk('U79 통과 표본: 되풀이가 24시간 전이고 지금 완료 = 0', fails('U79').length === 0, J(fails('U79'))); B79({});
+      PROP = [P79('r1', 'pending', [back(50)])]; EV = [st79('r1', 60), en79('r1', 55)];
+      v = fails('U79'); chk('U79 실패 표본: 완료 뒤 다시 대기 = 실패 1(되돌림 사유 표시)', v.length === 1 && v[0].key === `S13|U79|${ID}` && /완료 항목 1건 다시 시작 또는 대기/.test(v[0].what) && /1번 r1 /.test(v[0].detail) && /지금 pending/.test(v[0].detail) && /묶음 끝 게이트에서 새로 어긋남/.test(v[0].detail), J(v));
+      v = run().filter(i => i.level === 'fail' && (i.uid === 'U79' || i.uid === 'U80')); chk('U79, U80 같은 감지기 결과 key 같음 = 결과 1건(S13|U79|<BATCH JOB>)', v.length === 1 && v[0].key === `S13|U79|${ID}`, J(v));
+      PROP = [P79('r1', 'applied')]; EV = [st79('r1', 60), en79('r1', 55), st79('r1', 40)];
+      v = fails('U79'); chk('U79 실패 표본: 완료 뒤 다시 시작 = 실패 1', v.length === 1 && /뒤 시작 1번, 반영 끝 0번/.test(v[0].detail) && /사유 기록 없음/.test(v[0].detail) && v[0].ms === n79 - 40 * M, J(v));
+      PROP = [P79('r1', 'applied'), P79('r2', 'applied')]; EV = [en79('r1', 90), en79('r2', 90), en79('r1', 60), en79('r2', 60), en79('r2', 30)];
+      v = fails('U79'); chk('U79 실패 표본: 시작 기록 없이 완료가 되풀이된 2건 = BATCH JOB 1건, 많은 항목 먼저', v.length === 1 && /완료 항목 2건/.test(v[0].what) && /^2번 r2 .*반영 끝 2번.* · 1번 r1 .*반영 끝 1번/.test(v[0].detail), J(v));
+      fs.rmSync(bf, { force: true }); chk('U79 진행 중 BATCH JOB 없음 = 0', fails('U79').length === 0); PROP = []; EV = [];
+      const L79 = JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []; const u79 = L79.find(i => i.id === 'U79'); const u80 = L79.find(i => i.id === 'U80');
+      chk('원장 U79 batchItemRepeat active + 감지기 함수 있음', !!u79 && u79.detector === 'batchItemRepeat' && u79.status === 'active' && typeof uc.DETECTORS.batchItemRepeat === 'function');
+      chk('원장 U80 batchItemRepeat active', !!u80 && u80.detector === 'batchItemRepeat' && u80.status === 'active'); }
+    { const L0 = JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []; const want = { U59: 'batchPrematureDone', U41: 'batchGateBlocked', U43: 'batchJobStall', U44: 'batchJobStall', U45: 'batchParallelUnderrun', U46: 'batchStepStall', U47: 'gatePassRepeatFail' };
+      chk('원장 U41, U43, U44, U45, U46, U47, U59 active + 감지기 함수 있음', Object.entries(want).every(([id, d]) => { const u = L0.find(i => i.id === id); return u && u.detector === d && u.status === 'active' && typeof uc.DETECTORS[d] === 'function'; })); }
     for (const f of [bf, rqF, gbF, hsF]) fs.rmSync(f, { force: true }); fs.rmSync(path.join(root, 'Doc', 'vm_multi_project'), { recursive: true, force: true }); S(s => { delete s.u41; }); [INC, PROP, EV] = keep; }
   // U42 앞 단계 산출물 없이 시작한 작업(개선안 20261202145103_SELF) · events.jsonl 14708~14726 실례(J20261202_135855 SSP0046, 시각만 지금 기준)
   { const keep = [INC, PROP, EV]; INC = []; PROP = []; const J = e => JSON.stringify(e); const fails = () => run().filter(i => i.level === 'fail' && String(i.key).startsWith('S13|U42|'));
@@ -1226,6 +1331,42 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     uc._initOpts().procs = keepProcs; if (bKeep != null) fs.writeFileSync(bF, bKeep);
     { const u60 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U60'); chk('원장 U60 batchOffPurposeItem active + 감지기 함수 있음', !!u60 && u60.detector === 'batchOffPurposeItem' && u60.status === 'active' && typeof uc.DETECTORS.batchOffPurposeItem === 'function'); }
     [INC, PROP, EV] = keep; }
+  // U103 GATE 판정이 상세 목록을 되풀이해 만듦(개선안 20261212093025_SELF) · 12-09 실례 = p12 GATE_PASS 3번(P12 GATE 판정 20건, P9 표기 12건, 9건)
+  { const keep = [INC, PROP, EV]; INC = []; PROP = []; EV = []; const J = e => JSON.stringify(e); const od = path.join(vibeDir, 'orch'); const hF = path.join(od, 'batch_history.jsonl');
+    const hKeep = fs.existsSync(hF) ? fs.readFileSync(hF, 'utf8') : null; const G = 'Doc/u103/GATE_PASS'; const gF = path.join(root, G);
+    const fails = () => run().filter(i => String(i.key).startsWith('S13|U103|'));
+    const H = (id, endMs, title, n, left, gate) => ({ id, topic: '요청', at: locT(endMs - 60 * M), end: locT(endMs), title, gate: gate == null ? G : gate, n, done: n, ended: n - (left || []).length, left: left || [] });
+    const put = rows => { fs.mkdirSync(od, { recursive: true }); fs.writeFileSync(hF, rows.map(r => JSON.stringify(r)).join('\n') + '\n'); };
+    let v; fs.rmSync(gF, { force: true });
+    put([H('B1g1', now - 300 * M, 'P12 GATE 판정', 20), H('B1g2', now - 200 * M, 'P9 VibeCore 분리 GATE 판정', 12), H('B1g1', now - 100 * M, 'P9 VibeCore 분리 GATE 판정', 9)]);
+    v = fails(); chk('U103 같은 gate GATE 판정 상세 끝 3번 + gate 없음 = 실패 1', v.length === 1 && v[0].level === 'fail' && v[0].key === `S13|U103|${G}` && /3번 다시 만들어/.test(v[0].what) && /상세 합 41건/.test(v[0].detail), J(v));
+    put([H('B1g1', now - 300 * M, 'P12 GATE 판정', 20), H('B1g2', now - 200 * M, 'P12 GATE 판정', 12)]); chk('U103 2번 = 0', fails().length === 0, J(fails()));
+    put([H('B1g1', now - 300 * M, 'P12 GATE 판정', 20), H('B1g2', now - 200 * M, 'P12 GATE 판정', 12, ['x']), H('B1g3', now - 100 * M, 'P12 GATE 판정', 9)]); chk('U103 남은 항목 있는 줄은 셈에서 뺌 = 0', fails().length === 0, J(fails()));
+    put([H('B1', now - 300 * M, 'P12 진행', 20), H('B2', now - 200 * M, 'P12 진행', 12), H('B3', now - 100 * M, 'P12 진행', 9)]); chk('U103 GATE 판정 아닌 BATCH JOB = 0', fails().length === 0, J(fails()));
+    put([H('B1g1', now - 300 * M, 'A GATE 판정', 20), H('B1g2', now - 200 * M, 'A GATE 판정', 12, null, 'Doc/u103/OTHER'), H('B1g3', now - 100 * M, 'A GATE 판정', 9)]); chk('U103 gate 다르면 따로 셈 = 0', fails().length === 0, J(fails()));
+    put([H('B1g1', now - 3000 * M, 'P GATE 판정', 20), H('B1g2', now - 2900 * M, 'P GATE 판정', 12), H('B1g3', now - 2800 * M, 'P GATE 판정', 9)]); chk('U103 마지막 끝이 24시간 넘음 = 0', fails().length === 0, J(fails()));
+    put([H('B1g1', now - 300 * M, 'P GATE 판정', 20), H('B1g2', now - 200 * M, 'P GATE 판정', 12), H('B1g3', now - 100 * M, 'P GATE 판정', 9)]); fs.mkdirSync(path.dirname(gF), { recursive: true }); fs.writeFileSync(gF, 'ok');
+    v = fails(); chk('U103 gate 파일 지금 있음 = 경고 1', v.length === 1 && v[0].level === 'warn', J(v)); fs.rmSync(path.join(root, 'Doc', 'u103'), { recursive: true, force: true });
+    if (hKeep != null) fs.writeFileSync(hF, hKeep); else fs.rmSync(hF, { force: true });
+    { const u103 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U103'); chk('원장 U103 batchDetailRegenLoop active + 감지기 함수 있음', !!u103 && u103.detector === 'batchDetailRegenLoop' && u103.status === 'active' && typeof uc.DETECTORS.batchDetailRegenLoop === 'function'); }
+    [INC, PROP, EV] = keep; }
+  // U81 BATCH JOB 끝난 항목 다시 수행(개선안 20261211225900_SELF)
+  { const keep = [INC, PROP, EV]; INC = []; PROP = []; EV = []; const J = e => JSON.stringify(e); const od = path.join(vibeDir, 'orch'); const bF = path.join(od, 'batch.json'); const hF = path.join(od, 'batch_history.jsonl');
+    const bKeep = fs.existsSync(bF) ? fs.readFileSync(bF, 'utf8') : null; const hKeep = fs.existsSync(hF) ? fs.readFileSync(hF, 'utf8') : null; fs.rmSync(hF, { force: true });
+    const fails = () => run().filter(i => i.level === 'fail' && String(i.key).startsWith('S13|U81|'));
+    const bat = o => W('.vibe/orch/batch.json', Object.assign({ id: 'B_U81', topic: '보완', phase: 'run', ms: now - 120 * M, runMs: now - 110 * M, lastEndMs: now - 5 * M, order: ['P81A', 'P81B'], ids: ['P81A', 'P81B'] }, o || {}));
+    const A = (id, ms, status, ok) => ({ type: 'selfcheck.autoapply', id, status, ok, ms });
+    let v;
+    bat(); EV = [A('P81A', now - 60 * M, 'applied', true), A('P81A', now - 20 * M, 'applied', true)]; v = fails(); chk('U81 끝난 항목이 사유 없이 다시 반영 = 실패 1', v.length === 1 && v[0].key === 'S13|U81|B_U81|P81A' && /끝난 항목 다시 수행/.test(v[0].what), J(v));
+    EV = [A('P81A', now - 60 * M, 'applied', true), A('P81A', now - 30 * M, 'pending', false), A('P81A', now - 20 * M, 'applied', true)]; chk('U81 같은 항목 다시 수행 여러 번 = 1건', fails().length === 1, J(fails()));
+    EV = [A('P81A', now - 60 * M, 'apply-failed', false), A('P81A', now - 20 * M, 'applied', true)]; chk('U81 실패 뒤 다시 반영 = 0', fails().length === 0, J(fails()));
+    EV = [A('P81A', now - 60 * M, 'applied', true), A('P81B', now - 20 * M, 'applied', true)]; chk('U81 다른 항목 = 0', fails().length === 0, J(fails()));
+    bat({ retryLog: [{ at: locT(now - 40 * M), id: 'P81A', n: 1, why: '같은 파일 재반영' }] }); EV = [A('P81A', now - 60 * M, 'applied', true), A('P81A', now - 20 * M, 'applied', true)]; chk('U81 retryLog 사유 있음 = 0', fails().length === 0, J(fails()));
+    bat(); PROP = [{ id: 'P81A', status: 'applied', title: 't', history: [{ at: locT(now - 40 * M), by: 'VMO', what: '게이트 실패로 되돌림' }] }]; chk('U81 개선안 history 되돌림 사유 = 0', fails().length === 0, J(fails())); PROP = [];
+    EV = [A('P81A', now - 130 * M, 'applied', true), A('P81A', now - 20 * M, 'applied', true)]; chk('U81 끝이 BATCH JOB 시작 전 = 0', fails().length === 0, J(fails()));
+    if (bKeep != null) fs.writeFileSync(bF, bKeep); else fs.rmSync(bF, { force: true }); if (hKeep != null) fs.writeFileSync(hF, hKeep);
+    { const u81 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U81'); chk('원장 U81 batchItemRerun active + 감지기 함수 있음', !!u81 && u81.detector === 'batchItemRerun' && u81.status === 'active' && typeof uc.DETECTORS.batchItemRerun === 'function'); }
+    [INC, PROP, EV] = keep; }
   // U49 개선안 반영 게이트 소요(개선안 20261203112020_SELF) · 12-03 10:15 실례 = S1,S2,S4 632.4초
   { const keep = [INC, PROP, EV]; INC = []; PROP = []; const J = e => JSON.stringify(e); const fails = () => run().filter(i => i.level === 'fail' && String(i.key).startsWith('S13|U49|'));
     const G = (endMs, sec, ran, propId, x) => Object.assign({ type: 'selfcheck', why: '개선안 반영 게이트', ms: endMs, sec, ran, propId, restaleNo: 0, staleWhy: '' }, x || {});
@@ -1246,8 +1387,53 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     W('.vibe/orch/selfcheck/result.json', { checks: { S1: { ms: 2700, at: new Date(t0 - 600000).toISOString() }, S2: { ms: 610000, at: new Date(t0 - 2000).toISOString() }, S4: { ms: 450, at: new Date(t0).toISOString() }, S13: { ms: 13000, at: new Date(t0 - 5 * 3600000).toISOString() } } });
     EV = [G(t0, 632, ['S1', 'S2', 'S4'], 'P_A')]; v = fails();
     chk('U49 result.json 구간 안 검사 소요 상위(구간 밖 S13 뺌)', v.length === 1 && /검사별 소요 상위 S2 610초, S1 2\.7초, S4 0\.5초/.test(v[0].detail) && !/S13/.test(v[0].detail), J(v));
+    // 개선안 20261213104817_SELF: 회차 줄 msBy 가 있으면 result.json 보다 먼저 씀(result.json 은 아직 위 표본이 남아 있음)
+    EV = [G(t0, 632, ['S1', 'S2', 'S4'], 'P_M', { msBy: { S1: 1000, S2: 500000, S4: 300 } })]; v = fails();
+    chk('U49 msBy 와 result.json 이 같이 있음 = msBy 우선', v.length === 1 && /검사별 소요 상위 S2 500초, S1 1초, S4 0\.3초\(events\.jsonl msBy\)/.test(v[0].detail) && !/result\.json\)/.test(v[0].detail), J(v));
     fs.unlinkSync(path.join(vibeDir, 'orch', 'selfcheck', 'result.json'));
+    EV = [G(t0, 632, ['S1', 'S2', 'S4'], 'P_M', { msBy: { S1: 2700, S2: 610000, S4: 450 } })]; v = fails();
+    chk('U49 msBy 있는 632초 게이트 = 기록 없음 아님, S2 610초, S1 2.7초', v.length === 1 && /검사별 소요 상위 S2 610초, S1 2\.7초, S4 0\.5초\(events\.jsonl msBy\)/.test(v[0].detail) && !/검사별 소요 기록 없음/.test(v[0].detail), J(v));
+    EV = [G(t0, 632, ['S1', 'S2', 'S4'], 'P_M')]; v = fails();
+    chk('U49 msBy 없는 632초 게이트 = 검사별 소요 기록 없음 유지', v.length === 1 && /검사별 소요 기록 없음/.test(v[0].detail), J(v));
+    EV = [G(t0 - 150000, 3, ['S1', 'S4'], 'P_N', { msBy: { S1: 1500, S4: 400 } }), G(t0, 140, ['S1', 'S2', 'S4'], 'P_N', { msBy: { S1: 1200, S2: 130000, S4: 500 } }), G(t0 + 190000, 180, ['S1', 'S2', 'S4'], 'P_N', { restaleNo: 1, msBy: { S1: 1300, S2: 170000, S4: 600 } })]; v = fails();
+    chk('U49 회차 3개 msBy 검사별 합산 = S2 300초, S1 4초, S4 1.5초', v.length === 1 && /검사별 소요 상위 S2 300초, S1 4초, S4 1\.5초\(events\.jsonl msBy\)/.test(v[0].detail), J(v));
+    // 개선안 20261217181131_INC: 12-17 10:17 실례 sec 308, msBy 합 232.6초 → 검사 밖 75.4초
+    EV = [G(t0, 308, ['S1', 'S2', 'S4'], 'P_Q', { msBy: { S1: 2900, S2: 229200, S4: 500 }, gapBy: { freeze: 41000, extPatch: 22000, holds: 9000 } })]; v = fails();
+    chk('U49 gapBy 있는 줄 = 검사 밖 75.4초(사본 41초, VM 밖 변경 시험 22초, 보류 확인 9초)', v.length === 1 && /검사 밖 75\.4초\(사본 41초, VM 밖 변경 시험 22초, 보류 확인 9초\)/.test(v[0].detail), J(v));
+    EV = [G(t0, 308, ['S1', 'S2', 'S4'], 'P_Q', { msBy: { S1: 2900, S2: 229200, S4: 500 }, gapBy: { freeze: 41000 } })]; v = fails();
+    chk('U49 gapBy 일부만 = 나머지 34.4초를 구간 기록 밖으로 표시', v.length === 1 && /검사 밖 75\.4초\(사본 41초, VM 밖 변경 시험 0초, 보류 확인 0초, 구간 기록 밖 34\.4초\)/.test(v[0].detail), J(v));
+    EV = [G(t0, 308, ['S1', 'S2', 'S4'], 'P_Q', { msBy: { S1: 2900, S2: 229200, S4: 500 } })]; v = fails();
+    chk('U49 gapBy 없는 옛 줄 = 검사 밖 75.4초(구간 기록 없음)', v.length === 1 && /검사 밖 75\.4초\(구간 기록 없음\)/.test(v[0].detail), J(v));
     { const u49 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U49'); chk('원장 U49 gateDurationLong active + 감지기 함수 있음', !!u49 && u49.detector === 'gateDurationLong' && u49.status === 'active' && u49.params.maxSec === 300 && typeof uc.DETECTORS.gateDurationLong === 'function'); }
+    [INC, PROP, EV] = keep; }
+  // U111 BATCH JOB 항목 소요가 김(개선안 20261213094940_SELF) · 12-11 11:31 지적
+  { const keep = [INC, PROP, EV]; INC = []; EV = []; const J = e => JSON.stringify(e); const fails = () => run().filter(i => i.level === 'fail' && String(i.key).startsWith('S13|U111|'));
+    const od = '.vibe/orch'; const bF = path.join(vibeDir, 'orch', 'batch.json'); const had = fs.existsSync(bF) ? fs.readFileSync(bF, 'utf8') : null;
+    W(`${od}/batch.json`, { id: 'B_U111', phase: 'run', order: ['L1', 'L2', 'L3', 'L4', 'L5'] });
+    W(`${od}/batch_slow_state.json`, { L1: { spent: 2400 }, L2: { spent: 2400 }, L3: { spent: 600 }, L5: { spent: 2500 } });
+    W(`${od}/batch_slow.json`, [{ id: 'L2', kind: 'slow' }]);
+    PROP = [{ id: 'L1', status: 'pending', title: '긴 항목' }, { id: 'L2', status: 'pending', title: '보류된 항목' }, { id: 'L3', status: 'applying', autoMs: now - 40 * M, title: '지금 시도 중' }, { id: 'L4', status: 'applying', autoMs: now - 5 * M, title: '짧은 항목' }, { id: 'L5', status: 'pending', park: { group: 'slow-skip' } }];
+    EV = [{ type: 'selfcheck', why: '개선안 반영 게이트', propId: 'L1', sec: 1500, ms: now - 60 * M }];
+    let v = fails(); const ids = v.map(i => i.key.split('|')[3]).sort();
+    chk('U111 기준 넘고 보류 목록 없는 L1, 지금 시도 중 L3 = 실패 2(보류 L2, park L5, 짧은 L4 제외)', J(ids) === J(['L1', 'L3']), J(v));
+    const v1 = v.find(i => /\|L1$/.test(i.key)); chk('U111 L1 가장 긴 구간 = 게이트 25분', !!v1 && /가장 긴 구간 게이트 25분 0초/.test(v1.detail) && /AI 15분 0초/.test(v1.detail), J(v1));
+    const v3 = v.find(i => /\|L3$/.test(i.key)); chk('U111 L3 반영 시도 50분(spent 10분 + 지금 시도 40분), 가장 긴 구간 AI', !!v3 && /반영 시도 50분/.test(v3.what) && /가장 긴 구간 AI/.test(v3.detail), J(v3));
+    W(`${od}/batch_slow.json`, [{ id: 'L2', kind: 'slow' }, { id: 'L1', kind: 'slow' }, { id: 'L3', kind: 'slow' }]); chk('U111 모두 보류 목록에 있음 = 0', fails().length === 0, J(fails()));
+    W(`${od}/batch_slow.json`, [{ id: 'L1', kind: 'slow', released: 1 }]); chk('U111 보류에서 풀린 L1 = 다시 실패', fails().some(i => /\|L1$/.test(i.key)));
+    { const u111 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U111'); chk('원장 U111 batchItemLong active + 감지기 함수 있음', !!u111 && u111.detector === 'batchItemLong' && u111.status === 'active' && typeof uc.DETECTORS.batchItemLong === 'function'); }
+    if (had == null) fs.unlinkSync(bF); else fs.writeFileSync(bF, had);
+    for (const f of ['batch_slow_state.json', 'batch_slow.json']) fs.unlinkSync(path.join(vibeDir, 'orch', f));
+    [INC, PROP, EV] = keep; }
+  // U105 Claude 비정상 종료(R7)가 확인 필요로 남음(개선안 20261213022054_SELF) · 12-10 09:10 지적
+  { const keep = [INC, PROP, EV]; PROP = []; const J = e => JSON.stringify(e); const fails = () => run().filter(i => i.level === 'fail' && String(i.key).startsWith('S13|U105|'));
+    const R7 = (id, status, log, extra) => Object.assign({ id, rule: 'R7', status, ms: now - 60 * M, title: 'Claude 비정상 종료 (exit 1). 응답 중 종료', actions: [], evidence: { log, cls: '응답 중 종료', hasResult: true, lastType: 'assistant' } }, extra || {});
+    INC = [R7('C1', 'need-user', '.vibe\\logs\\a_claude_orch.log'), R7('C2', 'open', '.vibe\\logs\\b_claude_orch.log'), R7('C3', 'need-user', '.vibe\\logs\\c_claude_orch.log'), R7('C4', 'resolved', '.vibe\\logs\\d_claude_orch.log'), R7('C5', 'need-user', '.vibe\\logs\\e.log', { notice: true }), R7('C6', 'need-user', '.vibe\\logs\\f.log', { ms: now - 30 * 60 * M })];
+    EV = [{ type: 'claude.end', exit: 1, log: '.vibe/logs/b_claude_orch.log', hasResult: true, afterResultKill: true, ms: now - 61 * M }, { type: 'claude.end', exit: 1, log: '.vibe/logs/c_claude_orch.log', hasResult: true, afterResultKill: true, ms: now - 61 * M }, { type: 'claude.end', exit: 1, log: '.vibe/logs/d_claude_orch.log', hasResult: true, afterResultKill: true, ms: now - 61 * M }];
+    let v = fails(); const ks = v.map(i => i.key.split('|').slice(2).join('|')).sort();
+    chk('U105 실패 표본: need-user C1 = need, 결과 뒤 끊긴 C2(open), C3(need-user) = fake, 닫힌 C4, 알림 C5, 24시간 지난 C6 제외', J(ks) === J(['fake|C2', 'fake|C3', 'need|C1']), J(v));
+    INC = [R7('C1', 'resolved', '.vibe\\logs\\a_claude_orch.log'), R7('C2', 'open', '.vibe\\logs\\x.log')]; EV = [{ type: 'claude.end', exit: 1, log: '.vibe/logs/x.log', hasResult: true, afterResultKill: true, resultError: true, ms: now - 61 * M }];
+    chk('U105 통과 표본: 닫힌 사건, 결과 오류로 끝난 open 사건 = 0', fails().length === 0, J(fails()));
+    { const u105 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U105'); chk('원장 U105 crashNeedUser active + 감지기 함수 있음', !!u105 && u105.detector === 'crashNeedUser' && u105.status === 'active' && typeof uc.DETECTORS.crashNeedUser === 'function'); }
     [INC, PROP, EV] = keep; }
   // U50 처리할 수 있는 안을 사람 판단 대기, 반려로 분류(개선안 20261204042622_SELF) · 12-03 11:44 지적 = 3건 중 2건 처리 가능, 1건만 반려 대상
   { const keep = [INC, PROP, EV]; INC = []; EV = []; const J = e => JSON.stringify(e); const u50 = () => run().filter(i => String(i.key).startsWith('S13|U50|'));
@@ -1383,12 +1569,15 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
   // U32 창 다시 로드 뒤 컨설팅 미기동(개선안 20261126180937_SELF)
   { const af = '.vibe/orch/activations.jsonl'; const mf = '.vibe/orch/consult/meta.json'; let running = false;
     mods['orch-consult'] = { ready: () => true, meta: () => ({ running }) };
-    const act = ms => W(af, JSON.stringify({ at: locT(ms), ms }) + '\n');
+    const u32F = path.join(vibeDir, 'orch', 'usercheck', 'state.json'); const clrU32 = () => { try { const s = JSON.parse(fs.readFileSync(u32F, 'utf8')); delete s.u32; fs.writeFileSync(u32F, JSON.stringify(s)); } catch { /* 상태 파일 없음 */ } };
+    const act = ms => { W(af, JSON.stringify({ at: locT(ms), ms }) + '\n'); clrU32(); }; // 개선안 20261214215803_SELF: 시험마다 저장한 첫 wait, 마지막 기록을 비움
     const hjR = o => W('tools/Harness/harness.json', { orch: Object.assign({ checklistTargetMin: 30, selfDiagGapMin: 60, selfLightMin: 10, userLearnGapMin: 60 }, o) });
     hjR({ roleEnabled: false, roleBatchPark: true }); // 개선안 20261210173840_INC: 아래 시험은 Role 이 멈춘 상태(정기 컨설팅이 종전대로 돎)
     chk('U32 창 로드 기록 없음 = 판정 안 함', !has(run(), 'U32'));
     act(now - 40 * M); W(mf, { lastMs: now - 30 * 3600000, lastResult: '개선안 6건 등록' });
     r = run(); { const u = r.filter(i => i.uid === 'U32'); chk('U32 창 로드 40분, 마지막 컨설팅 30시간 전(주기 1일 넘음) = fail 1건', u.length === 1 && u[0].level === 'fail' && /컨설팅 미기동 40분/.test(u[0].what) && /창 로드 때 이미 주기 넘음/.test(u[0].detail), JSON.stringify(u)); }
+    { const dn = `.vibe/orch/activations_${require(path.join(dir, 'runs-log')).ymd(now)}.jsonl`; W(dn, JSON.stringify({ at: locT(now - 1 * M), ms: now - 1 * M }) + '\n'); const r1 = run(); fs.unlinkSync(path.join(root, dn)); // 개선안 20261213140145_SELF
+      chk('U32 날짜 파일의 창 로드 1분 전을 읽음 = 아직 판정 안 함', !has(r1, 'U32'), JSON.stringify(r1.filter(i => i.uid === 'U32'))); }
     hjR({}); chk('U32 Role 이 컨설팅을 맡음(improveByRole, roleEnabled 기본 켬) = 판정 안 함', !has(run(), 'U32'));
     hjR({ roleEnabled: false, roleBatchPark: true }); chk('U32 Role 멈춤 + consult.* 기록 0건 = fail', has(run(), 'U32', /컨설팅 미기동/)); r = run();
     // 개선안 20261204075517_INC: 첫 실행 대기 = firstDelayMs() 값(25분 고정 문구 없음), 값이 없으면 미확인
@@ -1406,7 +1595,7 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     delete mods['orch-consult'].firstDelayMs;
     EV = [{ type: 'consult.hold', ms: now - 5 * M, why: 'BATCH JOB B1(보완) 진행 중' }];
     r = run(); { const u = r.filter(i => i.uid === 'U32'); chk('U32 창 로드 뒤 BATCH JOB 미룸 5분 전 = warn 1건(사유, 마지막 미룸 표시)', u.length === 1 && u[0].level === 'warn' && /컨설팅 대기\(BATCH JOB B1\(보완\) 진행 중\) 40분, 마지막 미룸/.test(u[0].what), JSON.stringify(u)); }
-    EV = [{ type: 'consult.hold', ms: now - 50 * M, why: 'BATCH JOB B1(보완) 진행 중' }];
+    EV = [{ type: 'consult.hold', ms: now - 50 * M, why: 'BATCH JOB B1(보완) 진행 중' }]; clrU32();
     r = run(); { const u = r.filter(i => i.uid === 'U32'); chk('U32 창 로드(40분 전) 전 미룸만 있음 = fail', u.length === 1 && u[0].level === 'fail', JSON.stringify(u)); }
     EV = [{ type: 'consult.hold', ms: now - 100 * M, why: 'BATCH JOB B1(보완) 진행 중' }]; act(now - 120 * M);
     r = run(); { const u = r.filter(i => i.uid === 'U32'); chk('U32 마지막 미룸 뒤 100분(60분 + 10분 넘음) = fail, 마지막 미룸 표시', u.length === 1 && u[0].level === 'fail' && /마지막 미룸 .* 뒤 100분 새 기록 없음/.test(u[0].detail), JSON.stringify(u)); }
@@ -1432,6 +1621,11 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
       for (const last of [{ type: 'consult.wait' }, { type: 'consult.request' }, { type: 'consult.end', ok: false }]) { u = long(25, last); chk(`U32 첫 자리 대기 뒤 25시간, 마지막 ${last.type} 3분 전 = fail 1건(상한 24시간)`, u.length === 1 && u[0].level === 'fail' && /상한 24시간 넘음/.test(u[0].detail), JSON.stringify(u)); }
       u = long(23, { type: 'consult.wait' }); chk('U32 첫 자리 대기 뒤 23시간, 마지막 대기 3분 전 = warn 1건', u.length === 1 && u[0].level === 'warn', JSON.stringify(u));
       u = long(25, { type: 'consult.start' }); chk('U32 첫 자리 대기 뒤 25시간, 3분 전 시작 = 0건', u.length === 0, JSON.stringify(u));
+      // 개선안 20261214215803_SELF: events.jsonl 교체 뒤 EV 에서 빠진 첫 wait, 마지막 기록을 상태에서 이어 씀
+      act(now - 29 * 60 * M); EV = [{ type: 'consult.wait', ms: now - 25 * 60 * M, why: BUSY }]; run(); EV = [{ type: 'consult.wait', ms: now - 3 * M, why: BUSY }];
+      u = run().filter(i => i.uid === 'U32'); chk('U32 교체 앞 25시간 전 wait 읽은 뒤 EV 가 3분 전 wait 1건 = fail 1건(상한 24시간)', u.length === 1 && u[0].level === 'fail' && /상한 24시간 넘음/.test(u[0].detail), JSON.stringify(u));
+      act(now - 29 * 60 * M); EV = [{ type: 'consult.hold', ms: now - 5 * M, why: BUSY }]; run(); EV = [];
+      u = run().filter(i => i.uid === 'U32'); chk('U32 5분 전 hold 읽은 뒤 EV 비움 = warn 1건(마지막 미룸)', u.length === 1 && u[0].level === 'warn' && /마지막 미룸/.test(u[0].what), JSON.stringify(u));
       hjR({ roleEnabled: false, roleBatchPark: true, consultHoldMaxHours: 10 }); u = long(11, { type: 'consult.wait' }); chk('U32 consultHoldMaxHours 10, 첫 자리 대기 뒤 11시간 = fail 1건', u.length === 1 && u[0].level === 'fail' && /상한 10시간 넘음/.test(u[0].detail), JSON.stringify(u));
       hjR({ roleEnabled: false, roleBatchPark: true }); mods['orch-consult'] = keep; EV = []; act(now - 40 * M); }
     W(mf, {}); chk('U32 컨설팅 실행 기록 없음(기능 신설) + 창 로드 40분 = fail', has(run(), 'U32'));
@@ -1568,7 +1762,7 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
   // 개선안 20261209073723_SELF: U70 webviewActionNoAck(작업 고르기 단추를 눌러도 반응 없음)
   { const u70 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U70');
     chk('원장 U70 webviewActionNoAck active + 감지기 함수 있음', !!u70 && u70.detector === 'webviewActionNoAck' && u70.status === 'active' && typeof uc.DETECTORS.webviewActionNoAck === 'function' && typeof uc.noteWv === 'function');
-    const t = Date.now(); const S = 1000; const det = (now2, params) => uc.DETECTORS.webviewActionNoAck({ id: 'U70', params: params || {} }, { now: now2 || t });
+    const t = Date.now(); CLOCK = t; const S = 1000; const det = (now2, params) => uc.DETECTORS.webviewActionNoAck({ id: 'U70', params: params || {} }, { now: now2 || t });
     uc.wvClear(); chk('U70 기록 없음 = 판정 안 함', det().length === 0);
     uc.noteWv('in', 'VMA1', 'pickTask', t - 20 * S); uc.noteWv('out', 'VMA1', 'pickData', t - 19 * S);
     chk('U70 2초 뒤 pickData 응답 = 통과', det().length === 0);
@@ -1584,7 +1778,7 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     chk('U70 params.cmds 지정 = 그 명령 판정', det(t, { cmds: { routineOpts: ['routineData'] } }).length === 1);
     uc.wvClear(); uc.noteWv('in', 'VMA1', 'pickTask', t - 2 * 86400000); chk('U70 하루 지난 기록 = 판정 안 함', det().length === 0);
     uc.wvClear(); uc.noteWv('in', 'VMA1', 'pickTask', t - 20 * S); chk('U70 check() 결과에 U70 실패', has(run(), 'U70', /pickTask/));
-    uc.wvClear(); chk('U70 기록 비운 뒤 check() 에 U70 없음', !has(run(), 'U70')); }
+    uc.wvClear(); chk('U70 기록 비운 뒤 check() 에 U70 없음', !has(run(), 'U70')); CLOCK = now; }
   // 개선안 20261209102725_SELF: U73 midTurnOrderShown(작업 중 추가 프롬프트 뒤 작업 순서 목록이 안 보임)
   { const l73 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U73');
     chk('원장 U73 midTurnOrderShown active + 감지기 함수 있음', !!l73 && l73.detector === 'midTurnOrderShown' && l73.status === 'active' && typeof uc.DETECTORS.midTurnOrderShown === 'function');
@@ -1637,6 +1831,11 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     p = next(); EV = [ev('claude.start', t0, p), stop(t), ev('claude.end', t + 2 * S, p)]; led([LS(p, H, t0), LS(p + 1, p, t - 30 * S, { cmd: 'pb190.exe samwon.pbw' }), LE(p, t + 2 * S)]); live = { [p + 1]: t - 30 * S };
     let v = det(); chk('U74 실패 표본: AI Agent 는 끝났고 자식 pb190.exe 가 살아 있음 = 실패 1', v.length === 1 && v[0].level === 'fail' && /자식 PID/.test(v[0].what) && /살아 있음/.test(v[0].detail) && /pb190\.exe/.test(v[0].detail) && v[0].key === `S13|U74|${p + 1}|${t - 30 * S}`, J(v));
     live = {}; chk('U74 자식 프로세스 종료 뒤 = 0', det().length === 0);
+    // 개선안 20261213222255_SELF: 중지 때 남긴 자손 줄(kind desc, noteDesc) = cmd → node(먼저 끝남) → 외부 프로그램 사슬. 프로그램만 살아 있으면 실패 1
+    p = next(); { const D = (pid, ppid, ms, cmd) => LS(pid, ppid, ms, { mod: 'workbench.stopAll', kind: 'desc', cmd, why: 'stop', runId: '' });
+      EV = [ev('claude.start', t0, p), stop(t), ev('claude.end', t + 2 * S, p)]; led([LS(p, H, t0), D(p + 1, p, t0 + 5 * S, 'cmd.exe /c node run.js'), D(p + 2, p + 1, t0 + 6 * S, 'node.exe run.js'), D(p + 3, p + 2, t0 + 8 * S, 'pb190.exe samwon.pbw'), LE(p, t + 2 * S)]); live = { [p + 3]: t0 + 8 * S }; }
+    v = det(); chk('U74 실패 표본: 중지 때 남긴 자손 줄 = 손자 pb190.exe 살아 있음 = 실패 1', v.length === 1 && v[0].level === 'fail' && /pb190\.exe/.test(v[0].detail) && v[0].key === `S13|U74|${p + 3}|${t0 + 8 * S}`, J(v));
+    live = {}; chk('U74 자손 줄 프로그램 종료 뒤 = 0', det().length === 0);
     p = next(); EV = [ev('proc.start', t0, p), stop(t)]; led([LS(p, H, t0)]); live = { [p]: 0 };
     v = det(); chk('U74 PID 는 있고 시작 시각을 못 읽음 = warn 1', v.length === 1 && v[0].level === 'warn' && /시작 시각 미확인/.test(v[0].detail), J(v));
     p = next(); { const r = { runId: 'R1', wb: 3 }; EV = [ev('proc.start', t0, p, r), stop(t, r), ev('proc.end', t + 1 * S, p, r), ev('proc.start', t + 90 * S, p + 1, r), ev('proc.end', t + 95 * S, p + 1, r)]; led([LS(p, H, t0)]); }
@@ -1699,6 +1898,36 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     W(csvRel, H84 + row(0, 'N')); v = det(); chk('U84 실패 표본: CheckList AI 검토 호출 = 실패 1', v.length === 1 && /CheckList AI 검토 SCP0096 judge/.test(v[0].detail), J(v)); fs.rmSync(path.join(root, csvRel));
     const sF = path.join(vibeDir, 'orch', 'usercheck', 'state.json'); const s0 = JSON.parse(fs.readFileSync(sF, 'utf8')); fs.writeFileSync(sF, J(Object.assign({}, s0, stt()))); EV = [run84(t - 30 * M)]; chk('U84 check() 결과에 U84 실패', has(run(), 'U84', /감시 외 AI 실행 1건/));
     clear(); chk('U84 기록 지운 뒤 check() 에 U84 없음', !has(run(), 'U84')); fs.writeFileSync(hF, h0); EV = keep; }
+  // 개선안 20261212032011_SELF, 20261214012206_SELF: U86 longSessNoticeShown(긴 대화 옮기기 안내가 VMO 창에 안 나감)
+  { const l86 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U86');
+    chk('원장 U86 longSessNoticeShown active + 감지기 함수 있음', !!l86 && l86.detector === 'longSessNoticeShown' && l86.status === 'active' && typeof uc.DETECTORS.longSessNoticeShown === 'function');
+    const J = v => JSON.stringify(v); const S = 1000; const t = Date.now(); const L = uc._ln; const io = uc._initOpts(); let found = [{ id: 'aaaa1111', ctx: 450000, entrypoint: 'claude-desktop', title: 'VM 작업' }]; let calls = 0; io.longScan = async () => { calls++; if (found instanceof Error) throw found; return found; };
+    const det = p => uc.DETECTORS.longSessNoticeShown({ id: 'U86', params: p || {} }, { now: Date.now() });
+    const put = o => { uc.wvClear(); for (let s = 600; s >= 0; s -= 60) if (!o.hide || !o.hide(s)) L.vis.push(t - s * S); for (let s = 595; s >= 0; s -= 60) if (!o.noSend || !o.noSend(s)) uc.noteWv('out', 'VMO0', 'longSess', t - s * S); if (o.first != null) L.rows = [{ id: 'aaaa1111', first: t - o.first * S, ctx: 450000, ep: '데스크톱', title: 'VM 작업' }]; };
+    uc.wvClear(); chk('U86 통과 표본: VMO 창 보고 없음 = 0, 대상 읽지 않음', det().length === 0 && calls === 0);
+    put({ first: 600 }); chk('U86 통과 표본: 보이는 동안 1분마다 안내 송신 = 0', det().length === 0, J(det())); await L.busy;
+    put({ noSend: () => true }); chk('U86 통과 표본: 안내 대상 없음 = 0', det().length === 0); await L.busy;
+    chk('U86 대상 읽기 = 다음 점검이 쓸 목록, 처음 안 시각 기록', L.rows.length === 1 && L.rows[0].first >= t && L.rows[0].ep === '데스크톱', J(L.rows)); const f0 = L.rows[0].first; det(); await L.busy; chk('U86 같은 대상을 다시 읽어도 처음 안 시각 그대로', L.rows[0].first === f0);
+    put({ first: 120, noSend: () => true }); chk('U86 통과 표본: 대상을 안 지 120초(180초 안) = 0', det().length === 0, J(det())); chk('U86 graceSec 60 지정 = 실패 1', det({ graceSec: 60 }).length === 1); await L.busy;
+    put({ first: 600, hide: s => s > 60 && s < 540, noSend: s => s > 60 && s < 540 }); chk('U86 통과 표본: VMO 창이 가려진 8분 동안 송신 없음 = 0', det().length === 0, J(det())); await L.busy;
+    put({ first: 600, noSend: () => true }); for (let s = 595; s >= 0; s -= 60) uc.noteWv('out', 'VMA1', 'longSess', t - s * S); let v = det(); await L.busy;
+    chk('U86 실패 표본: 창이 10분 보였는데 VMO 안내 송신 없음 = 실패 1', v.length === 1 && v[0].level === 'fail' && /600초 동안 안 나감/.test(v[0].what) && /안내 대상 1건\(데스크톱 VM 작업 450K\)/.test(v[0].detail) && v[0].key === `S13|U86|${t - 600 * S}`, J(v));
+    put({ first: 600, noSend: s => s < 400 }); v = det(); await L.busy; chk('U86 실패 표본: 송신이 중간에 멈춤 = 마지막 송신부터 실패 1', v.length === 1 && v[0].key === `S13|U86|${t - 415 * S}`, J(v));
+    chk('U86 check() 결과에 U86 실패', has(run(), 'U86', /안 나감/)); await L.busy;
+    uc.wvClear(); uc.noteUi({ tab: 'ai', shownAt: 1, pct: 1, visible: false }); const h = L.vis.length; uc.noteUi({ tab: 'ai', shownAt: 1, pct: 1, visible: true }); chk('U86 가려진 창 보고 = 세지 않음, 보이는 창 보고 = 1', h === 0 && L.vis.length === 1);
+    // 개선안 20261217035720_SELF: U86 표시 판정(orchestra.js longShownReport → noteUi tab long → LN.disp)
+    { const putD = f => { uc.wvClear(); for (let s = 600; s >= 0; s -= 60) L.disp.push(Object.assign({ ms: t - s * S, received: 1, shown: false, popup: false }, f(s) || {})); };
+      putD(() => null); let d = det(); chk('U86 표시 실패 표본: 받은 1건이 10분 동안 상단 칸, 팝업 둘 다 안 보임 = 실패 1(키 disp)', d.length === 1 && d[0].level === 'fail' && /600초 동안 안 보임/.test(d[0].what) && d[0].key === `S13|U86|disp|${t - 600 * S}`, J(d));
+      putD(s => (s % 120 === 0 ? { shown: true } : null)); d = det(); chk('U86 표시 통과 표본: 2분마다 상단 칸에 보임(180초 안) = 0', d.length === 0, J(d));
+      putD(() => ({ popup: true })); d = det(); chk('U86 표시 통과 표본: ORBIT 팝업에 보임 = 0', d.length === 0, J(d));
+      putD(() => ({ received: 0 })); d = det(); chk('U86 표시 통과 표본: 받은 안내 0건 = 0', d.length === 0, J(d));
+      uc.wvClear(); const r1 = uc.noteUi({ tab: 'long', received: 1, shown: false, popup: false, visible: false }); const r2 = uc.noteUi({ tab: 'long', received: 1, shown: true, popup: false, visible: true });
+      chk('U86 표시 가려진 창 보고 = 기록 안 함, 보이는 창 보고 = 1건 기록', r1.hidden === true && r2.long === 1 && L.disp.length === 1 && L.disp[0].shown === true && L.disp[0].received === 1, J(L.disp));
+      chk('U86 UI_SOURCES longSessNoticeShown = long, orchestra.js 송출 줄 있음', uc.UI_SOURCES.longSessNoticeShown === 'long' && /postMessage\(\{type:'orch:uiStat',tab:'long'/.test(fs.readFileSync(path.join(dir, 'orchestra.js'), 'utf8')));
+      uc.wvClear(); chk('U86 wvClear = 표시 기록도 비움', L.disp.length === 0); uc.noteUi({ tab: 'ai', shownAt: 1, pct: 1, visible: true }); /* 아래 대상 읽기 실패 시험이 쓰는 창 보임 기록을 되살림 */ }
+    found = new Error('scan'); det(); await L.busy; chk('U86 대상 읽기 실패 = 대상 비움, 다음 점검 계속', L.rows.length === 0 && !L.busy && det().length === 0); await L.busy;
+    fs.rmSync(path.join(vibeDir, 'orch', 'usercheck', 'ui.json'), { force: true }); delete io.longScan; uc.wvClear(); chk('U86 기록 비운 뒤 check() 에 U86 없음', !has(run(), 'U86'));
+    const w86 = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8').split(/\r?\n/); chk('workbench.js = 안내 송신(type longSess) 있음, 송신 기록 제외 목록에 longSess 없음', w86.some(s => /postLong = /.test(s) && /type: 'longSess'/.test(s)) && w86.some(s => /^const WV_SKIP = /.test(s) && !/longSess/.test(s))); }
   // 개선안 20261212032012_SELF: U87 handoverOldSessionLeft(새 대화로 옮긴 뒤에도 원래 대화가 남음)
   { const l87 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U87');
     chk('원장 U87 handoverOldSessionLeft active + 감지기 함수 있음', !!l87 && l87.detector === 'handoverOldSessionLeft' && l87.status === 'active' && typeof uc.DETECTORS.handoverOldSessionLeft === 'function');
@@ -1748,6 +1977,28 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     conv(B); doc(''); chk('U88 통과 표본: 원래 프로젝트를 모름 = 판정 안 함', det().length === 0, J(det()));
     fs.writeFileSync(src, line(t - 60 * S, A, '요청')); v = det(); chk('U88 실패 표본: 프로젝트 줄 없는 옛 문서 = 원문 기록 첫 cwd 로 비교해 실패 1', v.length === 1 && v[0].detail.includes(`원래 ${A}`), J(v));
     clear(); chk('U88 기록 지운 뒤 check() 에 U88 없음', !has(run(), 'U88')); }
+  // 개선안 20261212051539_SELF, 20261214022255_SELF: U89 sessionMoveProject(새 대화 프로젝트가 VM 에서 고른 프로젝트와 다름)
+  { const l89 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U89');
+    chk('원장 U89 sessionMoveProject active + 감지기 함수 있음', !!l89 && l89.detector === 'sessionMoveProject' && l89.status === 'active' && typeof uc.DETECTORS.sessionMoveProject === 'function');
+    const J = v => JSON.stringify(v); const S = 1000; const t = Math.floor(Date.now() / S) * S - 20 * M; const iso = ms => new Date(ms).toISOString(); const B = 'C:\\Projects\\SAMWON_PartnerERP';
+    const other = path.join(root, 'sess-partner'); const ho = path.join(vibeDir, 'orch', 'handover'); const nf = path.join(other, 'ef567890-0000-4000-8000-000000000089.jsonl');
+    const name = `abcd1234_${locT(t).replace(/[-:]/g, '').replace(' ', '_')}.md`; const clear = () => { for (const d of [ho, other]) fs.rmSync(d, { recursive: true, force: true }); };
+    const doc = folder => W(`.vibe/orch/handover/${name}`, `이전 대화 이어받기. 이 문서를 읽음 이전 대화 모델 claude-opus-5-5.\n\n# 넘겨주기\n\n- 원문 기록: ${root.replace(/\\/g, '/')}/none.jsonl\n- 프로젝트 폴더: ${folder || '미확인'}\n`);
+    const line = (ms, cwd, text) => J({ type: 'user', timestamp: iso(ms), cwd, entrypoint: 'claude-desktop', origin: { kind: 'human' }, message: { content: text } }) + '\n';
+    const conv = cwd => { fs.mkdirSync(other, { recursive: true }); fs.writeFileSync(nf, line(t + 30 * S, cwd, `이전 대화 이어받기. 이 문서와 원문 기록을 읽고 이어서 진행: ${name}`)); };
+    const det = (p, at) => uc.DETECTORS.sessionMoveProject({ id: 'U89', params: p || {} }, { now: at || Date.now(), events: [] });
+    clear(); chk('U89 통과 표본: 넘겨주기 문서 없음 = 0', det().length === 0, J(det())); doc(root); chk('U89 통과 표본: 새 대화 기록 없음 = 판정 안 함', det().length === 0, J(det()));
+    conv(root.toUpperCase().replace(/\\/g, '/') + '/'); chk('U89 통과 표본: VM 프로젝트로 열림(대소문자, 빗금만 다름) = 0', det().length === 0, J(det()));
+    doc(''); conv(path.join(root, 'tools')); chk('U89 통과 표본: VM 프로젝트 아래 폴더, 원래 프로젝트 모름 = 0', det().length === 0, J(det()));
+    conv(root + '-old'); chk('U89 실패 표본: 이름 앞부분만 같은 다른 폴더 = 실패 1', det().length === 1, J(det()));
+    conv(B); let v = det(); chk('U89 실패 표본: 원래 프로젝트 모름, SAMWON_PartnerERP 로 열림 = 실패 1', v.length === 1 && v[0].level === 'fail' && /VM 에서 고른 프로젝트와 다른/.test(v[0].what) && v[0].detail.includes(`새 대화 ${B}`) && v[0].key === `S13|U89|abcd1234|${t}`, J(v));
+    chk('U89 check() 결과에 U89 실패', has(run(), 'U89', /다른 프로젝트로 열림/)); chk('U89 새 대화 시작 뒤 60초 = 판정 안 함, graceSec 30 지정 = 실패 1', det(null, t + 90 * S).length === 0 && det({ graceSec: 30 }, t + 90 * S).length === 1);
+    chk('U89 24시간 지난 문서 = 판정 안 함', det(null, t + 25 * 60 * M).length === 0);
+    doc(B); v = det(); chk('U89 실패 표본: 원래 프로젝트와 같아도 VM 프로젝트와 다름 = 실패 1', v.length === 1 && v[0].key === `S13|U89|abcd1234|${t}`, J(v));
+    conv(root); v = det(); chk('U89 실패 표본: VM 프로젝트로 열렸지만 원래 프로젝트와 다름 = 실패 1', v.length === 1 && /원래 프로젝트와 다른/.test(v[0].what), J(v));
+    doc(root); conv(B); v = run().filter(i => i.key === `S13|U88|abcd1234|${t}` || i.key === `S13|U89|abcd1234|${t}`); chk('U89 원래, VM 프로젝트 둘 다와 다름 = U88 과 합쳐 1건', det().length === 1 && v.length === 1, J(v));
+    fs.appendFileSync(nf, line(t + 50 * S, root, '계속')); chk('U89 통과 표본: 새 대화가 VM 프로젝트로 옮김 = 0', det().length === 0, J(det()));
+    clear(); chk('U89 기록 지운 뒤 check() 에 U89 없음', !has(run(), 'U89')); }
   // 개선안 20261212051540_SELF: U90 vmaRunStall(VMA 실행 중 표시인데 멈춰 있고 경과 시간만 올라감)
   { const l90 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U90');
     chk('원장 U90 vmaRunStall active + 감지기 함수 있음', !!l90 && l90.detector === 'vmaRunStall' && l90.status === 'active' && typeof uc.DETECTORS.vmaRunStall === 'function');
@@ -1776,6 +2027,35 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     clear(); fs.rmSync(pj, { force: true }); prog(); v = det(); chk('U90 실패 표본: PID, console 기록 없이 40분 = 실패 1', v.length === 1 && /PID 기록 없음/.test(v[0].detail) && /console\.jsonl 없음/.test(v[0].detail), J(v));
     W('.vibe/orch/procs.jsonl', J({ ev: 'start', pid: 900092, ppid: own, ms: t0 + 40, cmd: 'C:/x/claude.exe -p' }) + '\n'); v = det(null, gone); chk('U90 실패 표본: events 에 없으면 procs.jsonl 의 PID 로 판정', v.length === 1 && /PID 900092, Claude 프로세스 없음/.test(v[0].detail), J(v));
     set(25 * M); EV = []; chk('U90 check() 결과에 U90 실패', has(run(), 'U90', /동안 기록 없음/)); clear(); chk('U90 기록 지운 뒤 check() 에 U90 없음', !has(run(), 'U90')); reset(); EV = keep; }
+  // 개선안 20261212051543_SELF, 20261214025011_SELF: U91 longSessActionDone(긴 대화 알림의 새 세션, 옮기기를 눌렀는데 새 세션이 만들어지지 않음)
+  { const l91 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U91');
+    chk('원장 U91 longSessActionDone active + 감지기 함수 있음', !!l91 && l91.detector === 'longSessActionDone' && l91.status === 'active' && typeof uc.DETECTORS.longSessActionDone === 'function');
+    const J = v => JSON.stringify(v); const keep = EV; const S = 1000; const t = Math.floor(Date.now() / S) * S - 20 * M; const sid = 'abcd1234-0000-4000-8000-000000000091'; const iso = ms => new Date(ms).toISOString();
+    const ho = path.join(vibeDir, 'orch', 'handover'); const vma = path.join(vibeDir, 'orch', 'vma'); const nd = path.join(root, 'sess-u91'); const clear = () => { for (const d of [ho, vma, nd]) fs.rmSync(d, { recursive: true, force: true }); uc.wvClear(); EV = []; };
+    const key = ms => ms.toString(36) + 'a1b2c3'; const win = (k, session, text) => { W(`.vibe/orch/vma/${k}.json`, { session, title: '긴 작업', key: k, at: iso(t) }); if (text) W(`.vibe/orch/vma/${k}.jsonl`, J({ type: 'chat', role: 'meta', text }) + '\n'); };
+    const doc = (ms, app) => { const n = `abcd1234_${locT(ms).replace(/[-:]/g, '').replace(' ', '_')}.md`; W(`.vibe/orch/handover/${n}`, `이전 대화 이어받기.${app ? ' 이전 대화 모델 claude-opus-5-5.' : ''}\n\n# 넘겨주기\n`); return n; };
+    const base = { type: 'selfcheck', ms: t - 5 * M }; const made = (ms, o) => Object.assign({ type: 'longsess.new', ms, file: sid + '.jsonl', win: 'VMA' }, o || {}); const click = (type, ms) => uc.noteWv('in', 'VMO0', type, ms);
+    const det = (p, at) => uc.DETECTORS.longSessActionDone({ id: 'U91', params: p || {} }, { now: at || Date.now(), events: EV }); const one = (v, lv, re) => v.length === 1 && v[0].level === lv && re.test(v[0].what);
+    clear(); chk('U91 기록 없음 = 0', det().length === 0, J(det()));
+    const old = key(t - 60 * M); win(old, sid); click('orch:longNew', t); EV = [base, made(t + 300)]; let v = det();
+    chk('U91 실패 표본(2026-12-08 10:04:51 기록과 같은 모양): longsess.new 만 있고 새 창 없음 = 실패 1', one(v, 'fail', /새 VMA 창이 만들어지지 않음/) && v[0].key === `S13|U91|abcd1234|${t + 300}`, J(v)); chk('U91 check() 결과에 U91 실패', has(run(), 'U91', /새 VMA 창이 만들어지지 않음/));
+    chk('U91 누른 지 60초 = 판정 안 함, withinSec 30 지정 = 실패 1', det(null, t + 60 * S).length === 0 && det({ withinSec: 30 }, t + 60 * S).length === 1); chk('U91 24시간 지난 기록 = 판정 안 함', det(null, t + 25 * 60 * M).length === 0);
+    win(key(t + 200), ''); chk('U91 통과 표본: 누른 때 만든 새 창 있음 = 0', det().length === 0, J(det()));
+    clear(); EV = [base, made(t, { win: undefined, app: '데스크톱' })]; click('orch:longNew', t - S); chk('U91 통과 표본: 데스크톱 빈 새 대화를 연 기록 = 0', det().length === 0, J(det()));
+    clear(); EV = [base]; click('orch:longNew', t); v = det(); chk('U91 실패 표본: 새 세션을 누른 뒤 결과 기록 없음 = 실패 1', one(v, 'fail', /새 세션 단추를 누른 뒤 결과 기록 없음/), J(v));
+    click('orch:longNew', t + 10 * S); v = det(); chk('U91 10초 뒤 다시 누름 = 한 번으로 세어 실패 1', v.length === 1 && /누른 횟수 2/.test(v[0].detail), J(v));
+    EV = [base, { type: 'claude.start', ms: t - M, wb: 1, pid: 1, childPid: 2 }]; chk('U91 응답 중인 창이 있을 때 누름 = warn 1', one(det(), 'warn', /결과 기록 없음/), J(det()));
+    EV.push({ type: 'claude.end', ms: t - 30 * S, wb: 1, pid: 1, childPid: 2 }); chk('U91 응답이 끝난 뒤 누름 = 실패 1', one(det(), 'fail', /결과 기록 없음/), J(det()));
+    EV = [{ type: 'selfcheck', ms: t + M }]; chk('U91 events 기록이 누른 때보다 늦게 시작 = 판정 안 함', det().length === 0, J(det()));
+    clear(); click('orch:longClear', t); click('orch:longSnooze', t); chk('U91 통과 표본: 지우기, 보류 단추 = 0', det().length === 0, J(det()));
+    clear(); click('orch:handover', t); v = det(); chk('U91 실패 표본: 옮기기를 누른 뒤 문서 없음 = 실패 1', one(v, 'fail', /옮기기 단추를 누른 뒤 결과 기록 없음/), J(v));
+    let n = doc(t + 2 * S, false); win(old, sid); v = det(); chk('U91 실패 표본: VMA 문서만 있고 창이 원래 세션 그대로 = 실패 1', one(v, 'fail', /창이 새 세션으로 바뀌지 않음/) && /긴 작업/.test(v[0].detail), J(v));
+    win(old, '', `긴 대화 넘겨주기: 새 세션으로 바꿈. 문서 ${n}`); chk('U91 통과 표본: 창이 새 세션으로 바뀜 = 0', det().length === 0, J(det()));
+    win(key(t - 90 * M), sid); chk('U91 통과 표본: 바뀐 창이 있고 닫은 창 기록에 원래 세션이 남음 = 0', det().length === 0, J(det()));
+    clear(); n = doc(t, true); v = det(); chk('U91 실패 표본: 데스크톱 문서만 있고 옮김 기록 없음 = 실패 1', one(v, 'fail', /새 대화가 만들어지지 않음/), J(v));
+    W('.vibe/orch/handover/moved.json', { [path.join(sess, sid + '.jsonl')]: { size: 10, at: t + S } }); chk('U91 통과 표본: moved.json 옮김 기록 있음 = 0', det().length === 0, J(det()));
+    fs.rmSync(path.join(ho, 'moved.json')); W('sess-u91/ef567890-0000-4000-8000-000000000091.jsonl', J({ type: 'user', timestamp: iso(t + 30 * S), cwd: 'C:\\Projects\\NSCM', entrypoint: 'claude-desktop', message: { content: `이전 대화 이어받기. 이 문서를 읽음: ${n}` } }) + '\n'); chk('U91 통과 표본: 옮김 기록은 없고 이어받은 대화가 있음 = 0', det().length === 0, J(det()));
+    clear(); chk('U91 기록 지운 뒤 check() 에 U91 없음', !has(run(), 'U91')); EV = keep; }
   // 개선안 20261212051546_SELF: U92 incidentFlapRepeat(같은 사건이 하루에 되풀이해 올라왔다가 해결됨)
   { const l92 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U92');
     chk('원장 U92 incidentFlapRepeat active + 감지기 함수 있음', !!l92 && l92.detector === 'incidentFlapRepeat' && l92.status === 'active' && typeof uc.DETECTORS.incidentFlapRepeat === 'function');
@@ -1817,7 +2097,22 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     chk('U93 실패 표본: 영문 답변 2건 = 실행 1건으로 묶음', v.length === 1 && v[0].level === 'fail' && /답변 2건이 영문/.test(v[0].what) && /답변 3건 중 2건/.test(v[0].detail) && v[0].key === `S13|U93|_공통|${name()}` && v[0].ms === t0 + 2000, J(v));
     chk('U93 minChars 200 지정 = 판정 안 함', det({ minChars: 200 }).length === 0);
     chk('U93 check() 결과에 U93 실패', has(run(), 'U93', /건이 영문/)); fs.rmSync(f); chk('U93 기록 지운 뒤 check() 에 U93 없음', !has(run(), 'U93'));
-    f = put([ch('assistant', `${'가'.repeat(12)} ${'abcd '.repeat(7)}`)]); chk('U93 비율 경계: 한글 12자, 영문 28자(30%) = 0, minPct 31 지정 = 실패 1', det().length === 0 && det({ minPct: 31 }).length === 1, J(det())); fs.rmSync(f); }
+    f = put([ch('assistant', `${'가'.repeat(12)} ${'abcd '.repeat(7)}`)]); chk('U93 비율 경계: 한글 12자, 영문 28자(30%) = 0, minPct 31 지정 = 실패 1', det().length === 0 && det({ minPct: 31 }).length === 1, J(det())); fs.rmSync(f);
+    // 개선안 20261217180426_INC: 정정 장치가 1번에 고친 실행은 비율로 판정
+    const FIX = t => ({ t, m: { type: 'chat', role: 'meta', text: `영문 진행 문장 감지(${EN.slice(0, 40)}). 한국어 정정 지시 1번 넣음` } }); const KO = t => ch('assistant', '정정 뒤 한국어로 답변을 이어서 작성합니다.', t);
+    const runKey = v => v.filter(o => !/\|rate\|/.test(o.key));
+    f = put([ch('assistant', EN, t0 + 1000), FIX(t0 + 1500), KO(t0 + 2000), KO(t0 + 3000)]);
+    let v2 = det({ maxFixedRunPct: 100 }); chk('U93 정정 표본: 영문 1건 + 정정 meta + 뒤 한글 = 0', det({ maxFixedRunPct: 100 }).length === 0 && runKey(det()).length === 0, J(v2));
+    const ko4 = [1, 2, 3, 4].map(() => put([KO(t0 + 500)]));
+    v2 = det(); chk('U93 정정 비율: 정정된 실행 1건 / 5건(20%) = 기준 20 이하 0', v2.length === 0, J(v2));
+    fs.rmSync(ko4.pop()); v2 = det(); chk('U93 정정 비율: 1건 / 4건(25%) 기준 초과 = rate 1건', v2.length === 1 && /^S13\|U93\|rate\|\d{8}$/.test(v2[0].key) && /4건 중 1건/.test(v2[0].detail), J(v2));
+    ko4.forEach(x => fs.rmSync(x)); fs.rmSync(f);
+    f = put([ch('assistant', EN, t0 + 1000), FIX(t0 + 1500), KO(t0 + 2000), ch('assistant', EN, t0 + 3000)]); v2 = runKey(det());
+    chk('U93 정정 표본: 정정 meta 뒤 영문 1건 = 1', v2.length === 1 && v2[0].key === `S13|U93|_공통|${name()}` && v2[0].ms === t0 + 3000, J(v2)); fs.rmSync(f);
+    f = put([KO(t0 + 500), FIX(t0 + 800), ch('assistant', EN, t0 + 1000)]); v2 = det({ maxFixedRunPct: 0 });
+    chk('U93 정정 표본: 정정 meta 뒤 영문 1건만 = 실행 실패 1(rate 아님)', v2.length === 1 && /답변 1건이 영문/.test(v2[0].what) && v2[0].key === `S13|U93|_공통|${name()}`, J(v2)); fs.rmSync(f);
+    f = put([KO(t0 + 500), ch('assistant', EN, t0 + 1000)]); v2 = det({ maxFixedRunPct: 0 });
+    chk('U93 정정 표본: 정정 meta 없는 영문 1건 = 1', v2.length === 1 && /답변 1건이 영문/.test(v2[0].what) && v2[0].key === `S13|U93|_공통|${name()}`, J(v2)); fs.rmSync(f); }
   // 개선안 20261212072305_SELF: U95 selfcheckCardStale(자가진단 카드가 움직임 없이 실행 중으로 보임)
   { const l95 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U95');
     chk('원장 U95 selfcheckCardStale active + 감지기 함수 있음', !!l95 && l95.detector === 'selfcheckCardStale' && l95.status === 'active' && typeof uc.DETECTORS.selfcheckCardStale === 'function');
@@ -1848,6 +2143,22 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     EV = [{ type: 'selfcheck', ms: at - 20 * M, pid: process.pid, why: '정기', ran: ['S17'], sec: 1 }]; v = det(); chk('U95 실패 표본: 끝 이벤트 뒤 20분 실행 중 그대로 = 실패 1', v.length === 1 && /움직임 없이 20분/.test(v[0].what), J(v));
     sc.status = () => ({ running: true, runSince: locT(at - 21 * M), gateRun: true }); chk('U95 통과 표본: 지금 반영 게이트 = 0', det().length === 0);
     sc.status = () => ({ running: false, runSince: '' }); chk('U95 통과 표본: 실행 중 아님 = 0', det().length === 0); delete sc.status;
+    // 개선안 20261214035619_SELF: 끝난 뒤 웹뷰에 남은 자가진단 카드(ui.json self 보고)
+    { const uiF = path.join(vibeDir, 'orch', 'usercheck', 'ui.json'); const kUi = fs.existsSync(uiF) ? fs.readFileSync(uiF, 'utf8') : null; const P = process.pid;
+      const card = v => v.filter(r => /끝난 뒤 \d+분 남음/.test(r.what)); const ev = (ms, o) => [Object.assign({ type: 'selfcheck', ms, pid: P, why: '정기', ran: ['S17'], sec: 1 }, o || {})];
+      chk('U95 UI_SOURCES selfcheckCardStale = self', uc.UI_SOURCES.selfcheckCardStale === 'self');
+      chk('U95 orchestra.js 가 tab self 로 카드 표시 보고', /postMessage\(\{type:'orch:uiStat',tab:'self',shown:on,since:since\}\)/.test(SRC['orchestra.js']) && /bjShownReport\(\); scShownReport\(\);/.test(SRC['orchestra.js']));
+      chk('U95 workbench.js 가 tab self 에 가려진 창 구분', /m\.tab === 'ai' \|\| m\.tab === 'batch' \|\| m\.tab === 'self'\) m\.visible = panel\.visible/.test(SRC['workbench.js']));
+      fs.rmSync(uiF, { force: true }); const hid = uc.noteUi({ tab: 'self', shown: true, since: at - 11 * M, visible: false }); chk('U95 가려진 창 보고 = 기록 안 함', hid && hid.hidden === true && !fs.existsSync(uiF), J(hid));
+      uc.noteUi({ tab: 'self', shown: true, since: at - 11 * M }); const sv = JSON.parse(fs.readFileSync(uiF, 'utf8')).self; chk('U95 noteUi tab self → ui.json self', sv && sv.shown === true && sv.since === at - 11 * M && sv.pid === P, J(sv));
+      EV = ev(at - 10 * M); v = card(det(null, { now: Date.now() })); chk('U95 실패 표본: 끝난 뒤 남은 카드 = 실패 1', v.length === 1 && v[0].level === 'fail' && /끝난 뒤 10분 남음/.test(v[0].what) && /ui\.json self/.test(v[0].detail), J(v));
+      EV = ev(at - M); chk('U95 통과 표본: 끝난 뒤 1분 = 0', card(det(null, { now: Date.now() })).length === 0);
+      EV = ev(at - 10 * M, { why: '개선안 반영 게이트(점검 중 VM 파일 변경, 다시 잼)' }); chk('U95 통과 표본: 반영 게이트 끝 = 0', card(det(null, { now: Date.now() })).length === 0);
+      EV = ev(at - 10 * M, { pid: P + 1 }); chk('U95 통과 표본: 다른 VM 의 자가진단 끝 = 0', card(det(null, { now: Date.now() })).length === 0);
+      EV = ev(at - 12 * M); chk('U95 통과 표본: 카드 시작 앞의 끝 = 0', card(det(null, { now: Date.now() })).length === 0);
+      EV = ev(at - 10 * M); chk('U95 통과 표본: 보고가 5분 넘음 = 판정 안 함', card(det(null, { now: Date.now() + 6 * M })).length === 0);
+      uc.noteUi({ tab: 'self', shown: false, since: 0 }); chk('U95 통과 표본: 카드 없음 보고 = 0', card(det(null, { now: Date.now() })).length === 0);
+      if (kUi == null) fs.rmSync(uiF, { force: true }); else fs.writeFileSync(uiF, kUi); EV = []; }
     led(); run95(21); chk('U95 check() 결과에 U95 실패', has(run(), 'U95', /움직임 없이 21분/)); EV = []; chk('U95 기록 지운 뒤 check() 에 U95 없음', !has(run(), 'U95')); reset(); EV = keep; }
   // 개선안 20261212093021_SELF: U100 roleTaskFailCause(VMO Role 작업 실패 중 시스템 오류)
   { const l100 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U100');
@@ -1878,6 +2189,9 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     const mf = path.join(os.tmpdir(), `vm_run_all_result_${require('crypto').createHash('md5').update(path.resolve(vmd).toLowerCase()).digest('hex').slice(0, 12)}.json`);
     const row = (ms, o) => Object.assign({ at: locT(ms), ms, file: Y, first: 'FAIL 양보 시각', src: 's2' }, o || {}); const put = (...a) => W('.vibe/orch/selfcheck/flaky_tests.jsonl', a.map(r => (typeof r === 'string' ? r : J(r))).join('\n') + '\n');
     const det = p => uc.DETECTORS.selfTestFail({ id: 'U101', params: p || {} }, { now: at }); let v;
+    // 개선안 20261218073638_INC: 시험 파일 수정 시각 이전 기록은 셈에서 뺌. 기존 표본은 Y 수정 시각을 at - 48H 로 둠
+    const yf = path.join(vmd, 'test', Y); const yHad = fs.existsSync(yf); if (!yHad) { fs.mkdirSync(path.dirname(yf), { recursive: true }); fs.writeFileSync(yf, '// U101 표본\n'); }
+    const yOld = fs.statSync(yf); const setY = ms => fs.utimesSync(yf, new Date(ms), new Date(ms)); setY(at - 48 * H);
     fs.rmSync(ff, { force: true }); chk('U101 통과 표본: 기록 없음 = 0', det().length === 0);
     put(row(at - 2 * H), row(at - H, { src: 'gate', first: 'exit 1 · FAIL 1' })); v = det();
     chk('U101 실패 표본: 전체 실행 실패, 단독 통과 2번 = 시험 1개로 묶음', v.length === 1 && v[0].level === 'fail' && v[0].what === `VM 시험 ${Y} 전체 실행에서만 실패 2번` && /자가진단 'FAIL 양보 시각'/.test(v[0].detail) && /반영 게이트 'exit 1/.test(v[0].detail) && v[0].key === `S13|U101|${Y}` && v[0].ms === at - H, J(v));
@@ -1888,7 +2202,11 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     const man = o => fs.writeFileSync(mf, J(Object.assign({ at: new Date(at - H).toISOString(), files: [], rerun: [], parRerun: [] }, o)));
     man({ parRerun: [{ file: Y, first: { code: 1, failLines: [] } }] }); v = det(); chk('U101 실패 표본: 직접 돌린 run_all.js 의 parRerun = 실패 1', v.length === 1 && /직접 실행 '종료 코드 1'/.test(v[0].detail), J(v));
     man({ files: [{ file: Y, ok: false, parSolo: '다시 실패' }], rerun: [{ file: Y, ok: true }] }); chk('U101 통과 표본: 단독도 실패, 소스 변경 뒤 재실행 통과 = 0', det().length === 0, J(det())); fs.rmSync(mf);
-    put(row(at - H)); chk('U101 check() 결과에 U101 실패', has(run(), 'U101', /전체 실행에서만 실패 1번/)); fs.rmSync(ff); chk('U101 기록 지운 뒤 check() 에 U101 없음', !has(run(), 'U101')); }
+    put(row(at - H)); chk('U101 check() 결과에 U101 실패', has(run(), 'U101', /전체 실행에서만 실패 1번/)); fs.rmSync(ff); chk('U101 기록 지운 뒤 check() 에 U101 없음', !has(run(), 'U101'));
+    setY(at - 1.5 * H); put(row(at - 2 * H), row(at - H)); v = det();
+    chk('U101 시험 파일 수정 뒤 = 수정 전 기록 0, 수정 뒤 기록 1', v.length === 1 && v[0].what === `VM 시험 ${Y} 전체 실행에서만 실패 1번` && v[0].ms === at - H && /시험 수정 뒤 기록만/.test(v[0].detail), J(v));
+    setY(at - 0.5 * H); chk('U101 시험 파일 수정이 모든 기록 뒤 = 0', det().length === 0, J(det())); fs.rmSync(ff);
+    if (yHad) fs.utimesSync(yf, yOld.atime, yOld.mtime); else fs.rmSync(yf, { force: true }); }
   // 개선안 20261212072622_VISION: U96~U98 pulseRotationStall(PULSE 회전 멈춤, 실제 창 기록 판정)
   { const L = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).filter(i => /^U9[678]$/.test(i.id));
     chk('원장 U96~U98 pulseRotationStall active + 감지기 함수 있음', L.length === 3 && L.every(i => i.detector === 'pulseRotationStall' && i.status === 'active') && typeof uc.DETECTORS.pulseRotationStall === 'function', JSON.stringify(L.map(i => i.status)));
@@ -1917,6 +2235,106 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     put({ raf: true, ticks: 30 }); chk('사다리 L4|useraxis|pulseRotationStall: 감지기 거짓 = 닫음', lad.axisDetQuiet(ucl, 'pulseRotationStall', at) === true);
     chk('사다리: pending-detector 항목 섞임 = 닫지 않음', lad.axisDetQuiet({ items: L.map((i, k) => (k ? i : Object.assign({}, i, { status: 'pending-detector' }))) }, 'pulseRotationStall', at) === false);
     fs.rmSync(path.join(vibeDir, 'orch', 'pulse_diag.json'), { force: true }); }
+  // 개선안 20261214034751_SELF: U94 ctxPctInitShown(다시 로드 직후 컨텍스트 사용률 0% 표시)
+  { const l94 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U94'); const J = v => JSON.stringify(v);
+    const sent = WV.some(n => SRC[n].split(/\r?\n/).some(ln => sendRe('ctx').test(ln)));
+    chk('원장 U94 ctxPctInitShown + 감지기 함수 있음 + 보고 tab ctx', !!l94 && l94.detector === 'ctxPctInitShown' && typeof uc.DETECTORS.ctxPctInitShown === 'function' && uc.UI_SOURCES.ctxPctInitShown === 'ctx');
+    chk('U94 active 는 웹뷰에 tab ctx 송출 줄이 있을 때만', !!l94 && (l94.status !== 'active' || sent), `상태 ${l94 && l94.status} · 송출 ${sent}`);
+    const ctxLn = SRC['workbench.js'].split(/\r?\n/).find(ln => sendRe('ctx').test(ln)) || '';
+    chk('U94 송출 줄이 compacted 를 거르고 세션 ID 없는 값을 보내지 않음', /if\(m\.compacted\)return/.test(ctxLn) && /!m\.sess\)return/.test(ctxLn), ctxLn.slice(0, 120));
+    chk('U94 확장 쪽 orch:uiStat 가 tab ctx 에 창 구분(VMA, VMU + inst)을 채움', /case 'orch:uiStat': if \(m\.tab === 'ctx'\) m\.win = \(wb\.free \? 'VMA' : 'VMU'\) \+ wb\.inst/.test(SRC['workbench.js']));
+    const uiF = path.join(vibeDir, 'orch', 'usercheck', 'ui.json'); const keep = fs.existsSync(uiF) ? fs.readFileSync(uiF, 'utf8') : null;
+    const sid = '94aa0000-0000-4000-8000-000000000094'; const sf = path.join(sess, `${sid}.jsonl`); const at = Date.now();
+    const use = (ms, tok, o) => J(Object.assign({ type: 'assistant', timestamp: new Date(ms).toISOString(), sessionId: sid, message: { usage: { input_tokens: 10, cache_read_input_tokens: tok - 10, cache_creation_input_tokens: 0 } } }, o || {})) + '\n';
+    const rep = (pct, o) => { fs.rmSync(uiF, { force: true }); return uc.noteUi(Object.assign({ tab: 'ctx', win: 'VMA1', sess: sid, pct, winTok: 400000 }, o || {})); };
+    const det = t => uc.DETECTORS.ctxPctInitShown({ id: 'U94', params: {} }, { now: t || Date.now() });
+    fs.rmSync(uiF, { force: true }); chk('U94 보고 없음 = 판정 안 함', det().length === 0);
+    fs.writeFileSync(sf, use(at - 5 * M, 100000)); chk('U94 noteUi tab ctx = ui.json 에 1건 기록', (rep(0) || {}).ctx === 1 && JSON.parse(fs.readFileSync(uiF, 'utf8')).ctx.list[0].sess === sid);
+    const v = det(); chk('U94 실패 표본: 첫 표시 0%, 세션 기록 100000 토큰(25%) = 실패 1', v.length === 1 && v[0].level === 'fail' && /첫 표시 0%, 세션 기록 25% VMA1/.test(v[0].what) && /사용 토큰 100000 \/ 기준 400000/.test(v[0].detail) && v[0].key.startsWith(`S13|U94|VMA1|${sid}|`), J(v));
+    chk('U94 24시간 지난 보고 = 판정 안 함', det(Date.now() + 25 * 60 * M).length === 0);
+    rep(25); chk('U94 통과 표본: 첫 표시 25% = 0', det().length === 0, J(det()));
+    rep(0, { sess: '' }); chk('U94 통과 표본: 세션 없는 새 창 0% = 0', det().length === 0, J(det()));
+    rep(0, { sess: '94bb0000-none' }); chk('U94 세션 기록 파일 없음 = 판정 안 함', det().length === 0, J(det()));
+    fs.rmSync(uiF, { force: true }); uc.noteUi({ tab: 'ctx', win: 'VMA1', sess: sid, pct: null }); chk('U94 표시값 없는 보고 = 기록 안 함', !fs.existsSync(uiF));
+    rep(0); fs.writeFileSync(sf, use(at + 10 * M, 100000)); chk('U94 통과 표본: 첫 표시 뒤에 나온 응답은 세지 않음 = 0', det().length === 0, J(det()));
+    fs.writeFileSync(sf, use(at - 5 * M, 100000, { isSidechain: true })); chk('U94 통과 표본: 하위 에이전트 응답은 세지 않음 = 0', det().length === 0, J(det()));
+    fs.writeFileSync(sf, use(at - 5 * M, 1500)); chk('U94 통과 표본: 1500 토큰은 반올림 0% = 0', det().length === 0, J(det()));
+    fs.rmSync(sf); if (keep == null) fs.rmSync(uiF, { force: true }); else fs.writeFileSync(uiF, keep); }
+  // 개선안 20261214005029_SELF: U83 fileOpenSpawnsVmu(VM 설정, 메뉴의 파일 열기가 VMU 창을 띄움)
+  { const l83 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U83');
+    chk('원장 U83 fileOpenSpawnsVmu active + 감지기 함수 있음', !!l83 && l83.detector === 'fileOpenSpawnsVmu' && l83.status === 'active' && typeof uc.DETECTORS.fileOpenSpawnsVmu === 'function');
+    const S = 1000; const J = v => JSON.stringify(v); const t = Date.now() - 30 * M; const keep = EV;
+    const open = (ms, from, o) => Object.assign({ type: 'vmu.open', ms, wb: 2, key: 'mxcul68cfbd31b', id: 'SSP0014' }, from ? { from } : {}, o || {});
+    const step = (ms, screen) => ({ type: 'step.start', ms, screen, wb: 2 });
+    const det = p => uc.DETECTORS.fileOpenSpawnsVmu({ id: 'U83', params: p || {} }, { now: Date.now(), events: EV });
+    EV = []; chk('U83 통과 표본: 창 생성 기록 없음 = 0', det().length === 0, J(det()));
+    EV = [open(t, 'menu')]; chk('U83 통과 표본: 메뉴에서 VMU 를 직접 엶 = 0', det().length === 0, J(det()));
+    EV = [open(t)]; chk('U83 통과 표본: 출처 없는 기록 = 판정 안 함', det().length === 0, J(det()));
+    EV = [open(t, 'settings.file'), step(t + 5 * S, 'SSP0014')]; chk('U83 통과 표본: 5초 뒤 화면 업무 실행 있음 = 0', det().length === 0, J(det()));
+    chk('U83 windowSec 3 지정 = 5초 뒤 실행은 같은 시각으로 보지 않아 실패 1', det({ windowSec: 3 }).length === 1, J(det({ windowSec: 3 })));
+    EV = [open(t - 48 * 60 * M, 'settings.file')]; chk('U83 통과 표본: 24시간 지난 기록 = 0', det().length === 0, J(det()));
+    EV = [open(t, 'settings.file', { file: 'tools/Harness/harness.json' }), open(t, 'settings.file')]; let v = det();
+    chk('U83 실패 표본: VM 설정 파일 열기 = 실패 1(같은 창 키 2줄도 1건)', v.length === 1 && v[0].level === 'fail' && /^VM 설정 파일 열기 때 VMU 창 열림/.test(v[0].what) && /harness\.json/.test(v[0].detail) && /SSP0014/.test(v[0].detail) && v[0].key === 'S13|U83|mxcul68cfbd31b', J(v));
+    chk('U83 check() 결과에 U83 실패', has(run(), 'U83', /VMU 창 열림/));
+    EV = [open(t, 'menu.file'), step(t + 2 * S, ''), step(t + 11 * S, 'SSP0014')]; v = det();
+    chk('U83 실패 표본: 메뉴 파일 열기, 화면 ID 없는 실행과 11초 뒤 실행만 있음 = 실패 1', v.length === 1 && /^메뉴 파일 열기/.test(v[0].what), J(v));
+    EV = keep; chk('U83 기록 지운 뒤 check() 에 U83 없음', !has(run(), 'U83')); }
+  // 개선안 20261213234926_SELF: U77 routineOptionCoverage(정형 업무 선택 목록의 객체 종류, 화면 모듈 건수 0)
+  { const l77 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U77');
+    chk('원장 U77 routineOptionCoverage active + 감지기 함수 있음', !!l77 && l77.detector === 'routineOptionCoverage' && l77.status === 'active' && typeof uc.DETECTORS.routineOptionCoverage === 'function');
+    const J = v => JSON.stringify(v); const rel = '.vibe/prompt_catalog/routine_options.json'; const det = p => uc.DETECTORS.routineOptionCoverage({ id: 'U77', params: p || {} }, { now: Date.now() });
+    const put = (kinds, ids) => W(rel, { at: '2026-12-10 10:16', batch: kinds.map((kind, i) => ({ name: 'N' + i, kind })), screens: ids.map(id => ({ id, name: id, type: 'SCREEN' })) });
+    const K = ['PKG', 'SP', 'JOB']; const S = ['SCP0005', 'SSP0045', 'DMF0004', 'SYS0001'];
+    chk('U77 목록 파일 없음 = 판정 안 함', det().length === 0 && !has(run(), 'U77'));
+    put(K, S); chk('U77 통과 표본: 객체 3종, SCP, SSP, DMF 화면 있음(FP 0건) = 0', det().length === 0 && !has(run(), 'U77'), J(det()));
+    put(['SP', 'JOB'], S); let v = det(); chk('U77 실패 표본: PKG 0건 = 실패 1', v.length === 1 && v[0].level === 'fail' && /PKG 객체 0건/.test(v[0].what) && /SP 1건, JOB 1건/.test(v[0].detail) && v[0].key === 'S13|U77|kind|PKG', J(v));
+    put(K, ['SCP0005', 'DMF0004']); v = det(); chk('U77 실패 표본: SSP 화면 0건 = 실패 1, FP 는 건수만', v.length === 1 && /SSP 화면 0건/.test(v[0].what) && /FP 0건/.test(v[0].detail) && v[0].key === 'S13|U77|module|SSP', J(v));
+    chk('U77 check() 결과에 U77 실패', has(run(), 'U77', /SSP 화면 0건/));
+    put([], []); chk('U77 실패 표본: 빈 목록 = 객체 3, 화면 3', det().length === 6, J(det()));
+    put(K, S); chk('U77 modules 에 FP 지정 = FP 실패 1', det({ modules: ['FP'] }).length === 1);
+    // 개선안 20261213234928_SELF: 표시 조건(groups 없는 칸, 첫 항목 순번 > TFMAX)
+    { const rwF = path.join(vmd, 'routine_work.json'); const wbF = path.join(vmd, 'workbench.js'); const fb = (src, key, g) => Object.assign({ key, label: key, type: 'multi', src }, g ? { groups: g } : {});
+      const rw = (a, b) => fs.writeFileSync(rwF, JSON.stringify({ tree: [{ subs: [{ items: [{ fields: [a] }, { fields: [b] }] }] }] }));
+      const many = n => Array.from({ length: n }, (_, i) => 'SCP' + String(1000 + i));
+      fs.writeFileSync(wbF, 'const TFNL=1,TFMAX=300;');
+      W(rel, { at: 't', batch: [...Array.from({ length: 315 }, (_, i) => ({ name: 'J' + i, kind: 'JOB' })), { name: 'P', kind: 'PKG' }, { name: 'S', kind: 'SP' }], screens: [...many(116), 'SSP0045', 'DMF0004'].map(id => ({ id, name: id })) });
+      rw(fb('batch', '대상', 'kind'), fb('screens', '화면ID', 'prefix')); chk('U77 통과 표본: groups 있음, 첫 PKG 316번째 = 0', det().length === 0, J(det()));
+      rw(fb('batch', '대상'), fb('screens', '화면ID', 'prefix')); v = det();
+      chk('U77 실패 표본: batch 칸 groups 없음, 첫 PKG 316번째, 첫 SP 317번째 > TFMAX 300 = 실패 2', v.length === 2 && v.every(i => i.level === 'fail' && /groups 없음/.test(i.detail) && /TFMAX 300/.test(i.detail)) && v[0].key === 'S13|U77|show|batch|대상|PKG' && /316번째/.test(v[0].detail), J(v));
+      rw(fb('batch', '대상', 'kind'), fb('screens', '화면ID')); fs.writeFileSync(wbF, 'const TFMAX=80;'); v = det();
+      chk('U77 실패 표본: screens 칸 groups 없음, TFMAX 80, 첫 SSP 117번째, 첫 DM 118번째 = 실패 2', v.length === 2 && /SSP 항목이 보이지 않음/.test(v[0].what) && /117번째/.test(v[0].detail) && /TFMAX 80/.test(v[0].detail), J(v));
+      fs.writeFileSync(wbF, 'const TFMAX=300;'); chk('U77 통과 표본: screens 칸 groups 없어도 첫 항목이 300 안 = 0', det().length === 0, J(det()));
+      chk('U77 check() 결과에 표시 조건 실패 없음(통과 표본)', !has(run(), 'U77'));
+      rw(fb('batch', '대상'), Object.assign(fb('screens', '부분'), { type: 'checks' })); fs.rmSync(wbF); v = det();
+      chk('U77 실패 표본: workbench.js 없음 = params tfmax(기본 300) 사용, checks 칸은 판정 안 함 = 실패 2', v.length === 2 && v.every(i => /TFMAX 300/.test(i.detail) && /src batch/.test(i.detail)), J(v));
+      chk('U77 params tfmax 400 = 실패 0', det({ tfmax: 400 }).length === 0, J(det({ tfmax: 400 })));
+      fs.rmSync(rwF); chk('U77 routine_work.json 없음 = 표시 조건 판정 안 함', det().length === 0, J(det())); }
+    W(rel, '{'); v = det(); chk('U77 실패 표본: 깨진 파일 = 실패 1', v.length === 1 && /읽지 못함/.test(v[0].what), J(v));
+    fs.rmSync(path.join(root, rel)); chk('U77 파일 지운 뒤 check() 에 U77 없음', !has(run(), 'U77')); }
+  // 개선안 20261210000602_SELF: U75 aiReplyLanguage(VM 답변이 영어로 나옴)
+  { const l75 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U75');
+    chk('원장 U75 aiReplyLanguage active + 감지기 함수 있음', !!l75 && l75.detector === 'aiReplyLanguage' && l75.status === 'active' && typeof uc.DETECTORS.aiReplyLanguage === 'function');
+    const t0 = Date.now() - 10 * M; let seq = 0; const J = v => JSON.stringify(v);
+    const ch = (t, role, text) => ({ t, m: { type: 'chat', role, text } });
+    const put = (recs, tail) => { seq++; const rel = `.vibe/history/_공통/20261210_11${String(seq).padStart(4, '0')}_${tail || 'claude'}/console.jsonl`; W(rel, recs.map(r => J(r)).join('\n') + '\n'); return path.join(root, rel); };
+    const det = p => uc.DETECTORS.aiReplyLanguage({ id: 'U75', params: p || {} }, { now: Date.now() });
+    const EN = 'Found the cause. The popup opens before the list is ready, so the click does nothing. Fixing it now.';
+    const KO = '원인을 찾았습니다. 목록을 읽기 전에 팝업이 열려 단추가 반응하지 않았습니다. 지금 고치고 시험을 다시 돌립니다.';
+    const pass = (name, recs) => { const p = put(recs); const r = det(); chk(`U75 통과 표본: ${name} = 0`, r.length === 0, J(r)); fs.rmSync(p); };
+    pass('한국어 답변', [ch(t0, 'assistant', KO)]);
+    pass('한국어 답변에 영어 코드, 경로, 인용', [ch(t0, 'assistant', KO + '\n```js\nconst value = readTheWholeFile(name); return value.filter(Boolean).map(String);\n```\ntools/VibeManager/workbench.js `postMessage type pickData`\n> ' + EN + '\n"' + EN + '"')]);
+    pass('코드 블록만 있는 답변', [ch(t0, 'assistant', '```\n' + EN + '\n```')]);
+    pass('40자 안 되는 짧은 답변', [ch(t0, 'assistant', 'Tests pass. Done.')]);
+    pass('Claude CLI 로그인 만료 고정 글', [ch(t0, 'assistant', 'Failed to authenticate: this login reached its time limit and cannot be renewed. Run the login command to sign in again')]);
+    pass('영어 thinking, 도구 출력, 사용자 글', [ch(t0, 'thinking', EN), ch(t0 + 1, 'tool', EN), ch(t0 + 2, 'user', EN), ch(t0 + 3, 'assistant', KO)]);
+    pass('하루 지난 영어 답변', [ch(Date.now() - 25 * 3600000, 'assistant', EN)]);
+    let f = put([ch(t0, 'assistant', KO), ch(t0 + 5000, 'assistant', EN)]); const nm = path.basename(path.dirname(f));
+    let v = det(); chk('U75 실패 표본: 영어 답변 1건 = 실패 1', v.length === 1 && v[0].level === 'fail' && /영어 1건/.test(v[0].what) && /답변 2건 중/.test(v[0].detail) && /Found the cause/.test(v[0].detail) && v[0].key === `S13|U75|${nm}` && v[0].ms === t0 + 5000, J(v));
+    const f2 = put([ch(t0 + 5000, 'assistant', EN)], 'chain_checklist'); v = det(); chk('U75 같은 답변이 체인 기록에도 있음 = 실패 1', v.length === 1, J(v)); fs.rmSync(f2);
+    chk('U75 check() 결과에 U75 실패', has(run(), 'U75', /AI 답변 영어/)); fs.rmSync(f);
+    f = put([ch(t0, 'assistant', '상세 items: ' + EN)]); v = det(); chk('U75 실패 표본: 한글 낱말 섞인 영어 답변 = 실패 1', v.length === 1, J(v));
+    v = det({ minPct: 1 }); chk('U75 minPct 1 지정 = 통과', v.length === 0, J(v)); fs.rmSync(f);
+    chk('U75 기록 지운 뒤 check() 에 U75 없음', !has(run(), 'U75')); }
   // 개선안 20261205150228_SELF: U66 postReportTail(VMA 보고 완료 뒤 턴 종료까지 오래 걸림)
   { const l66 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U66');
     chk('원장 U66 postReportTail active + 감지기 함수 있음', !!l66 && l66.detector === 'postReportTail' && l66.status === 'active' && typeof uc.DETECTORS.postReportTail === 'function');
@@ -1992,9 +2410,9 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
   // 개선안 20261205150224_SELF: U62 extHostBlock(확장 멈춤 동안 보낸 프롬프트가 CONSOLE 에 안 보임)
   { const l62 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U62');
     chk('원장 U62 extHostBlock active + 감지기 함수 있음', !!l62 && l62.detector === 'extHostBlock' && l62.status === 'active' && typeof uc.DETECTORS.extHostBlock === 'function');
-    // 개선안 20261209210449_SELF: 같은 감지기를 쓰는 U63, U64 도 active
+    // 개선안 20261212194053_SELF: 같은 감지기를 쓰는 U63, U64 는 멈춤 1건을 겹쳐 올려 closed + dupOf U62(종전 20261209210449_SELF active)
     for (const id of ['U63', 'U64']) { const l = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === id);
-      chk(`원장 ${id} extHostBlock active`, !!l && l.detector === 'extHostBlock' && l.status === 'active', JSON.stringify(l || null)); }
+      chk(`원장 ${id} extHostBlock closed + dupOf U62`, !!l && l.detector === 'extHostBlock' && l.status === 'closed' && l.dupOf === 'U62', JSON.stringify(l || null)); }
     const S = 1000; const t0 = Date.now() - 10 * M; const iso = ms => new Date(ms).toISOString(); const J = v => JSON.stringify(v);
     const hbRel = '.vibe/orch/host_block.jsonl'; const conRel = '.vibe/history/_공통/20261209_200000_claude/console.jsonl';
     const hb = arr => W(hbRel, arr.map(b => JSON.stringify({ at: iso(b[0]), from: iso(b[0]), to: iso(b[1]), ms: b[1] - b[0], tasks: [], profiles: [], pid: 1 })).join('\n') + '\n');
@@ -2011,6 +2429,7 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     let v = det(); chk('U62 실패 표본: 멈춤 20초 끝 2초 뒤 기록된 프롬프트 = 실패 1', v.length === 1 && v[0].level === 'fail' && /20초 동안 보낸 프롬프트/.test(v[0].what) && /방금 입력한/.test(v[0].detail) && v[0].key === `S13|U62|${t0}`, J(v));
     con([t0 + 30 * S]); chk('U62 graceSec 10 지정 = 멈춤 끝 10초 뒤 기록도 실패', det({ graceSec: 10 }).length === 1 && det().length === 0);
     hb([[t0, t0 + 20 * S]]); con([t0 + 21 * S]); chk('U62 check() 결과에 U62 실패', has(run(), 'U62', /CONSOLE 에 안 보임/));
+    { const its = run().filter(x => /^S13\|U6[234]\|/.test(x.key || '')); chk('U62 멈춤 표본 1건 = check() 항목 1건(U63, U64 겹침 없음)', its.length === 1 && its[0].key === `S13|U62|${t0}`, J(its.map(x => x.key))); }
     fs.rmSync(path.join(root, hbRel)); fs.rmSync(path.join(root, conRel)); chk('U62 기록 지운 뒤 check() 에 U62 없음', !has(run(), 'U62')); }
   // 개선안 20261205150226_SELF: U65 loadAdmitStall(CheckList 가 부하로 작업자 1개로 줄어 진행되지 않음)
   { const l65 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U65');
@@ -2042,8 +2461,8 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
   { const l51 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U51');
     chk('원장 U51 cpuMetricMismatch active + 감지기 함수 있음', !!l51 && l51.detector === 'cpuMetricMismatch' && l51.status === 'active' && typeof uc.DETECTORS.cpuMetricMismatch === 'function');
     const J = v => JSON.stringify(v); const ccRel = '.vibe/orch/cpu_check.jsonl'; const T0 = Date.now() - 60 * M;
-    // pairs = [[vmoCpu, taskMgr], ...] 5분 간격. o.key = 비교 칸 이름(기본 taskMgr), o.base = 첫 표본 시각
-    const cc = (pairs, o) => { o = o || {}; const b = o.base || T0; W(ccRel, pairs.map((p, i) => JSON.stringify(Object.assign({ at: new Date(b + i * 5 * M).toISOString(), vmoCpu: p[0], vmoWindowMs: 2000, cores: 16 }, o.key === 'winUtility' ? { winTime: null, winUtility: p[1], taskMgr: null } : { winTime: p[1], winUtility: p[1] * 2, taskMgr: p[1] }, { note: 'win 값은 VMO 구간 다음 1초', err: '' }))).join('\n') + '\n'); return b; };
+    // pairs = [[vmoCpu, taskMgr], ...] 5분 간격. o.key = 비교 칸 이름(기본 taskMgr), o.base = 첫 표본 시각, o.row(i, 시각) = 덮어쓸 칸(기본 = 같은 초 짝)
+    const cc = (pairs, o) => { o = o || {}; const b = o.base || T0; W(ccRel, pairs.map((p, i) => JSON.stringify(Object.assign({ at: new Date(b + i * 5 * M).toISOString(), vmoCpu: p[0], vmoWindowMs: 2000, cores: 16 }, o.key === 'winUtility' ? { winTime: null, winUtility: p[1], taskMgr: null } : { winTime: p[1], winUtility: p[1] * 2, taskMgr: p[1] }, { src: 'counter', pair: 'same-second', err: '' }, o.row ? o.row(i, b + i * 5 * M) : {}))).join('\n') + '\n'); return b; };
     const det = p => uc.DETECTORS.cpuMetricMismatch({ id: 'U51', params: p || {} }, { now: Date.now() });
     cc([[81, 85], [82, 78], [88, 75], [90, 80]]); chk('U51 통과 표본: 차이 15%p 이하 4회 = 0', det().length === 0, J(det()));
     cc([[95, 42], [96, 40], [80, 78], [97, 45], [98, 44]]); chk('U51 통과 표본: 15%p 이상 5분씩 끊김(10분 연속 아님) = 0', det().length === 0, J(det()));
@@ -2056,8 +2475,18 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     // 개선안 20261210025217_SELF: 5분 간격 기록 기준 '차이 15 이상 10분 연속'
     cc([[60, 20], [60, 20], [60, 20]]); chk('U51 실패 표본: 5분 간격 3행 차이 40 = 실패 1', det().length === 1, J(det()));
     cc([[60, 20], [60, 20]]); chk('U51 통과 표본: 5분 간격 2행 차이 40(5분) = 0', det().length === 0, J(det()));
-    { const b = T0; W(ccRel, [0, 5, 40].map(m => JSON.stringify({ at: new Date(b + m * M).toISOString(), vmoCpu: 60, src: 'counter', winTime: 20, winUtility: 40, taskMgr: 20 })).join('\n') + '\n');
+    { const b = T0; W(ccRel, [0, 5, 40].map(m => JSON.stringify({ at: new Date(b + m * M).toISOString(), vmoCpu: 60, src: 'counter', pair: 'same-second', winTime: 20, winUtility: 40, taskMgr: 20 })).join('\n') + '\n');
       chk('U51 통과 표본: 표본 사이 15분 넘게 빔 = 끊긴 것으로 봄 = 0', det().length === 0, J(det())); }
+    // 개선안 20261210123618_INC(20261213180801_SELF 로 다시 반영): 같은 초에 잰 행만 비교
+    const d3 = [[60, 20], [60, 20], [60, 20]]; const iso = ms => new Date(ms).toISOString(); const noPair = { pair: undefined };
+    cc(d3, { row: () => ({ src: undefined, pair: undefined }) }); chk('U51 통과 표본: 옛 방식 행(src, pair 없음) 차이 40 3행 = 0', det().length === 0, J(det()));
+    cc(d3, { row: (i, t) => ({ ...noPair, vmoAt: iso(t) }) }); chk('U51 통과 표본: counter 행이지만 winAt, pair 없음 = 0', det().length === 0, J(det()));
+    cc(d3, { row: (i, t) => ({ ...noPair, vmoAt: iso(t - 86000), winAt: iso(t) }) }); chk('U51 통과 표본: vmoAt 이 winAt 보다 86초 앞선 행 = 0', det().length === 0, J(det()));
+    cc(d3, { row: () => ({ vmoCpu: null, pair: 'none' }) }); chk('U51 통과 표본: 짝 없음(pair none, vmoCpu null) = 0', det().length === 0, J(det()));
+    cc(d3, { row: () => ({ src: 'oscpus', pair: 'none' }) }); chk('U51 통과 표본: os.cpus 값 행 = 0', det().length === 0, J(det()));
+    cc(d3, { row: (i, t) => ({ vmoAt: iso(t + 1000), winAt: iso(t) }) }); chk('U51 실패 표본: 같은 초 짝 차이 40 3행 = 실패 1', det().length === 1, J(det()));
+    cc(d3, { row: (i, t) => ({ ...noPair, vmoAt: iso(t + 1000), winAt: iso(t) }) }); chk('U51 실패 표본: pair 칸 없이 vmoAt, winAt 차이 1000ms 3행 = 실패 1', det().length === 1, J(det()));
+    cc([[60, 20], [null, 20], [60, 20]], { row: i => (i === 1 ? { pair: 'none' } : {}) }); chk('U51 실패 표본: 가운데 짝 없는 행은 건너뛰고 연속 10분 = 실패 1', det().length === 1, J(det()));
     cc([[100, 42], [95, 40], [92, 45]]); chk('U51 실패 표본: 끝까지 이어진 10분 = 실패 1', det().length === 1, J(det()));
     chk('U51 check() 결과에 U51 실패', has(run(), 'U51', /작업관리자 값과/));
     fs.rmSync(path.join(root, ccRel), { force: true }); chk('U51 기록 지운 뒤 check() 에 U51 없음', !has(run(), 'U51')); }
@@ -2121,7 +2550,7 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     chk('창 구분 src vmo, wb + showTab 이 파일 탭을 열면 lookSoon(tab)', /src:'vmo'/.test(OC) && /src:'wb'/.test(WBS) && /SEL_T=T0\|\|null;SEL_L=null;if\(T0\)lookSoon\('tab'\)/.test(WBS));
     fs.rmSync(ucF, { force: true }); }
   // 개선안 20261210125021_VISION(L4 U3 개념 재정립): U3 = AI 자리가 비었는데 할 일을 시작하지 않은 시간(slotIdle). 대기 수, 줄 정체는 표시만
-  { const keep = [INC, PROP, EV, review]; const hj = path.join(root, 'tools', 'Harness', 'harness.json'); const hj0 = fs.readFileSync(hj, 'utf8');
+  { const keep = [INC, PROP, EV, review]; const hj = path.join(root, 'tools', 'Harness', 'harness.json'); const hj0 = fs.readFileSync(hj, 'utf8'); CLOCK = now;
     const stage = v => { const h = JSON.parse(hj0); if (v) h.orch.u3SlotIdleStage = v; fs.writeFileSync(hj, JSON.stringify(h)); };
     const agent0 = mods['orch-agent']; let AG = { busy: false, queued: 0, current: '' }; mods['orch-agent'] = { status: () => AG };
     const J = a => JSON.stringify(a.filter(i => i.uid === 'U3').map(i => [i.key, i.level, i.what, String(i.detail).slice(0, 260)]));
@@ -2135,6 +2564,11 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     EV = mkEv(R10, T0); PROP = [PP('A1')]; stage(0); clrSt();
     const L10 = uc.slotLedger(EV, now);
     chk('U3 ① 12-10 재현 장부: 사건 에이전트 10번(끝 9, 끊김 1), 반영 Claude 3번 모두 끊김, 진단 1번 진행, 창 다시 로드 5번(pid 45824 → 60084 → 73224 → 72092 → 42928 → 60784)', L10.runs.incident && L10.runs.incident.n === 10 && L10.runs.incident.end === 9 && L10.runs.incident.cut === 1 && L10.runs.apply.n === 3 && L10.applyCut === 3 && L10.runs.diag.live === 1 && L10.reloads === 5, JSON.stringify({ runs: L10.runs, applyCut: L10.applyCut, reloads: L10.reloads }));
+    { // 개선안 20261214050327_SELF: 다른 VM 창(pid 25036)의 에이전트 대화가 pid 27968 자리 중간에 섞여도 자리와 반영 구간이 끊기지 않음
+      const t = now - 20 * M; const W = [{ type: 'ai.slot', ms: t, pid: 27968, owner: 'prop_wave', state: 'take', kind: 'apply' }, { type: 'claude.start', ms: t + M, pid: 27968, source: 'orch', label: '개선안 반영 X' }, { type: 'claude.start', ms: t + 2 * M, pid: 25036, source: 'orch', label: '에이전트 대화' }, { type: 'claude.end', ms: t + 3 * M, pid: 25036, source: 'orch', label: '에이전트 대화' }, { type: 'claude.end', ms: t + 4 * M, pid: 27968, source: 'orch', label: '개선안 반영 X' }, { type: 'selfcheck.autoapply', ms: t + 5 * M, pid: 27968, id: 'X', ok: true }, { type: 'ai.slot', ms: t + 6 * M, pid: 27968, owner: 'prop_wave', state: 'free' }];
+      const LW = uc.slotLedger(W, now); const ap = LW.segs.find(s => s.owner === '개선안 반영 X'); const sl = LW.segs.find(s => s.src === 'slot');
+      chk('U3 다른 창 pid 섞임 = 반영 구간 cut 없음, 자리 구간이 반영을 덮음, 끊긴 반영 0', ap && !ap.cut && sl && !sl.cut && sl.from <= ap.from && sl.to >= ap.to && LW.applyCut === 0, JSON.stringify({ ap, sl, applyCut: LW.applyCut }));
+    }
     let r = run(); chk('U3 ① 12-10 11:06~12:47 입력 = slotIdle 0건, slotUse warn 에 점유 주체(진단 진행), 사건 에이전트 끝 9, 끊긴 반영 3건 표시', k3(r, 'slotIdle').length === 0 && k3(r, 'slotUse').length === 1 && k3(r, 'slotUse')[0].level === 'warn' && /사건 에이전트 10번\(끝 9, 끊김 1\)/.test(k3(r, 'slotUse')[0].detail) && /끊긴 반영 3건/.test(k3(r, 'slotUse')[0].detail) && /개선안 반영 3번\(결과 0, 끊김 3\)/.test(k3(r, 'slotUse')[0].detail) && /점유 진단 진단 사다리/.test(k3(r, 'slotUse')[0].detail), J(r));
     // ② U3 원 사례(11-20 03:52 지적 '00:59 분 이후에 어떤 것도 발생시키지 않았습니다'): 00:40 반영 시작, 00:58 끝, 00:59 반영 결과, 그 뒤 03:52 까지 무활동 · 반영 줄 ready 1건
     const T3 = now - 192 * M; stage(3); clrSt();
@@ -2156,9 +2590,9 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     r = run(); chk('U3 첫 ai.slot 기록 25시간 전 = 자동 단계 3(slotIdle fail, stuckProp 0건)', k3(r, 'slotIdle').length === 1 && k3(r, 'slotIdle')[0].level === 'fail' && k3(r, 'stuckProp').length === 0, J(r));
     EV = [{ type: 'ai.slot', ms: now - 3 * M, state: 'take', owner: '20261210_114536_R5_ALL', kind: 'incident' }]; clrSt();
     r = run(); chk('U3 ai.slot take 뒤 free 없음 = 자리 사용 중(slotUse warn, 사건 에이전트), 첫 기록 3분 전 = 단계 2', k3(r, 'slotIdle').length === 0 && /점유 사건 에이전트 20261210_114536_R5_ALL 3분째/.test((k3(r, 'slotUse')[0] || {}).detail || '') && k3(r, 'stuckProp').length === 1, J(r));
-    stage(0); clrSt(); if (agent0) mods['orch-agent'] = agent0; else delete mods['orch-agent']; [INC, PROP, EV, review] = keep; }
+    stage(0); clrSt(); if (agent0) mods['orch-agent'] = agent0; else delete mods['orch-agent']; [INC, PROP, EV, review] = keep; CLOCK = now; }
   // 개선안 20261214231121_SELF: 경과 시간 = elapsed 하나. 절전(watch.suspend), 확장 멈춤(host_block.jsonl), 창이 닫혀 있던 시간을 같은 방식으로 뺌
-  { const keep = [INC, PROP, EV]; INC = []; PROP = []; EV = []; const J = v => JSON.stringify(v); const S = 1000; const T = Date.now(); const iso = ms => new Date(ms).toISOString(); const od = path.join(vibeDir, 'orch');
+  { const keep = [INC, PROP, EV]; INC = []; PROP = []; EV = []; const J = v => JSON.stringify(v); const S = 1000; const T = Date.now(); CLOCK = T; const iso = ms => new Date(ms).toISOString(); const od = path.join(vibeDir, 'orch');
     const hbF = path.join(od, 'host_block.jsonl'); const bf = path.join(od, 'batch.json'); const rqF = path.join(od, 'batch_requests.json'); const opF = path.join(od, 'batch_opts.json'); const evF = path.join(od, 'events.jsonl'); const jd = path.join(vibeDir, 'jobs'); const jk = jd + '_elkeep';
     const files = [hbF, bf, rqF, opF, evF, stF, ucF].map(p => [p, fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null]); for (const p of [hbF, bf, rqF, opF, evF, ucF]) fs.rmSync(p, { force: true }); if (fs.existsSync(jd)) fs.renameSync(jd, jk);
     const hb = rows => fs.writeFileSync(hbF, rows.map(([a, b, pid]) => J({ from: iso(a), to: iso(b), ms: b - a, pid })).join('\n') + '\n'); const sus = (a, b) => ({ type: 'watch.suspend', ms: b, pid: 7, from_ms: a, to_ms: b }); const sc = (ms, pid) => ({ type: 'selfcheck', ms, pid, why: '정기', sec: 1 });
@@ -2189,7 +2623,7 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     both('U41', 30 * M, () => { fs.writeFileSync(rqF, J([{ id: 'BQ1', at: locT(T - 60 * M), after: 'Doc/none/GATE_PASS', title: 'P5' }])); setSt({ u41: { BQ1: T - 30 * M } }); });
     both('U46', 30 * M, () => fs.writeFileSync(rqF, J([{ id: 'BQ1', at: locT(T - 30 * M), after: '', title: 'P1' }]))); fs.rmSync(rqF, { force: true });
     both('U46', 30 * M, () => B({ endedN: 2, lastEndMs: T - 30 * M }));
-    fs.writeFileSync(opF, J({ par: 3 })); both('U45', 10 * M, () => { PROP = ['p1', 'p2', 'p3'].map((id, i) => PP(id, { targets: ['tools/VibeManager/' + 'abc'[i] + '.js'] })); B({ ids: ['p1', 'p2', 'p3'], order: ['p1', 'p2', 'p3'], deps: {}, endedN: 0, lastEndMs: T - M }); setSt({ u45: { id: 'B20261214_000000', since: T - 10 * M } }); }); fs.rmSync(opF, { force: true }); PROP = [];
+    fs.writeFileSync(opF, J({ par: 3 })); both('U45', 10 * M, () => { PROP = ['p1', 'p2', 'p3'].map((id, i) => PP(id, Object.assign({ targets: ['tools/VibeManager/' + 'abc'[i] + '.js'] }, i ? {} : { status: 'applying' }))) /* 개선안 20261216000441_INC: 반영 중 1건 이상일 때만 판정 */; B({ ids: ['p1', 'p2', 'p3'], order: ['p1', 'p2', 'p3'], deps: {}, endedN: 0, lastEndMs: T - M }); setSt({ u45: { id: 'B20261214_000000', since: T - 10 * M } }); }); fs.rmSync(opF, { force: true }); PROP = [];
     // 12-12 U43 사례: 끝 08:30:07, 판정 08:37:36(449초), 그중 멈춤 403초
     for (const [k, put] of Object.entries(kinds)) { EV = []; fs.rmSync(hbF, { force: true }); PROP = [PP('a1', { status: 'applied' }), PP('a2')]; const t1 = Date.now(); B({ endedN: 1, lastEndMs: t1 - 449 * S }); put(t1 - 420 * S, t1 - 17 * S); v = fails('U43'); chk('U43 12-12 사례(449초 중 ' + k + ' 403초) = fail 0건', v.length === 0, J(v)); }
     fs.rmSync(hbF, { force: true }); EV = []; B({ endedN: 1, lastEndMs: Date.now() - 449 * S }); chk('U43 같은 449초에 멈춤 없음 = fail 1건', fails('U43').length === 1);
@@ -2209,12 +2643,131 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     chk('pauseMiss: 절반 이상 멈춤인 fail 1건만, 두 번 점검해도 1번(절반 미만, warn, 시각 없음, elapsed 쓴 감지기 제외)', pm.length === 1 && pm[0].uid === 'U9001' && pm[0].key === 'S13|U9001|half' && pm[0].pausedMs === 14 * M, J(pm)); chk('pauseMiss 를 남겨도 판정은 그대로 fail', v.filter(i => i.level === 'fail').length === 3, J(v));
     delete uc.DETECTORS.elTestA; delete uc.DETECTORS.elTestB; fs.writeFileSync(lf, l0);
     { const src = fs.readFileSync(path.join(dir, 'orch-usercheck.js'), 'utf8'); chk('감지기 소스에 예전 빼기 함수(sleptBetween, blockOverlap) 호출 없음', !/(?:blockOverlap|sleptBetween)\(/.test(src)); }
-    for (const [p, t] of files) if (t == null) fs.rmSync(p, { force: true }); else fs.writeFileSync(p, t); fs.rmSync(jd, { recursive: true, force: true }); if (fs.existsSync(jk)) fs.renameSync(jk, jd); [INC, PROP, EV] = keep; }
+    for (const [p, t] of files) if (t == null) fs.rmSync(p, { force: true }); else fs.writeFileSync(p, t); fs.rmSync(jd, { recursive: true, force: true }); if (fs.existsSync(jk)) fs.renameSync(jk, jd); [INC, PROP, EV] = keep; CLOCK = now; }
   // 개선안 20261210125021_VISION 단계 1: orch-agent.js 자리 잡기, 놓기 기록(ai.slot)과 반영 Claude 시작 기록(apply.start = claude.start '개선안 반영')
   { const AS = fs.readFileSync(path.join(dir, 'orch-agent.js'), 'utf8');
-    chk('orch-agent.js reserve, release, withLock, drain, 대화 = ai.slot take/free 기록', (AS.match(/slotEv\('take'/g) || []).length === 4 && (AS.match(/slotEv\('free'/g) || []).length === 4, `take ${(AS.match(/slotEv\('take'/g) || []).length} free ${(AS.match(/slotEv\('free'/g) || []).length}`);
+    // 개선안 20261216213338_SELF: reserve 의 따로 잡는 자리(side) take 1개 더함. free 는 release 1곳이 side, 주 자리 둘 다 놓음
+    chk('orch-agent.js reserve, release, withLock, drain, 대화 = ai.slot take/free 기록', (AS.match(/slotEv\('take'/g) || []).length === 5 && (AS.match(/slotEv\('free'/g) || []).length === 4, `take ${(AS.match(/slotEv\('take'/g) || []).length} free ${(AS.match(/slotEv\('free'/g) || []).length}`);
     chk('orch-agent.js apply.start 는 claude.start 바로 다음 줄에서 같은 라벨 조건(개선안 반영)으로 기록', /evt\('claude\.start'[^\n]*\n\s*if \(\/\^개선안 반영\/\.test\(String\(opts\.label \|\| ''\)\)\) evt\('apply\.start'/.test(AS));
     const SS = fs.readFileSync(path.join(dir, 'orch-selfcheck.js'), 'utf8'); chk('orch-selfcheck.js recoverStale = 끊긴 반영 apply.cut 기록', /orchEv\.emit\('apply\.cut'/.test(SS)); }
+  // 개선안 20261213094935_SELF: U110 selfcheckTooOften(창 다시 로드 뒤에도 자가진단이 계속 발생함)
+  { const l110 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U110');
+    chk('원장 U110 selfcheckTooOften active + 감지기 함수 있음', !!l110 && l110.detector === 'selfcheckTooOften' && l110.status === 'active' && typeof uc.DETECTORS.selfcheckTooOften === 'function');
+    const J = v => JSON.stringify(v); const Mn = 60000; const now = Date.now(); const t0 = now - 300 * Mn;
+    const sc = (min, o) => Object.assign({ type: 'selfcheck', ms: t0 + min * Mn + 30000, sec: 30, pid: 110, why: '정기', newIncidents: 0, fail: 3 }, o || {});
+    const det = (ev, o) => uc.DETECTORS.selfcheckTooOften({ id: 'U110', params: {} }, Object.assign({ now, events: ev, activations: [], incidents: [], cfg: { selfIdleMin: 60, selfLightMin: 10 } }, o || {})); let v;
+    v = det([sc(0), sc(65), sc(130)]); chk('U110 통과 표본: 오류 없고 65분 간격 = 0', v.length === 0, J(v));
+    v = det([sc(0), sc(10), sc(20)]); chk('U110 실패 표본: 오류 없는데 10분 간격 = 실패 2', v.length === 2 && v.every(i => i.level === 'fail' && /10분 만에 다시 실행/.test(i.what)) && v[0].key === `S13|U110|${t0 + 10 * Mn}`, J(v));
+    v = det([sc(0, { newIncidents: 2 }), sc(10)]); chk('U110 통과 표본: 앞 점검 새 사건 2건 = 0', v.length === 0, J(v));
+    v = det([sc(0), sc(10, { fail: 3 }), sc(20)].map((e, i) => i === 1 ? Object.assign(e, { fail: 5 }) : e)); chk('U110 앞 점검 실패 3 → 5 = 두 번째 간격 0, 첫 간격 실패 1', v.length === 1 && v[0].ms === t0 + 10 * Mn, J(v));
+    v = det([sc(0), sc(10)], { incidents: [{ ms: t0 + 5 * Mn, status: 'resolved' }] }); chk('U110 통과 표본: 시작 전 60분 안 사건 = 0', v.length === 0, J(v));
+    v = det([sc(0), sc(10)], { incidents: [{ ms: t0 + 5 * Mn, handler: { by: 'autoapply' } }] }); chk('U110 자동 반영 순서 사건은 오류로 안 봄 = 실패 1', v.length === 1, J(v));
+    v = det([sc(0), sc(3, { pid: 111 })]); chk('U110 실패 표본: 다시 로드 직후(pid 바뀜) 3분 만에 실행 = 실패 1, 다시 로드 표기', v.length === 1 && /다시 로드 직후/.test(v[0].what), J(v));
+    v = det([sc(0), sc(3, { pid: 111, newIncidents: 0 })].map((e, i) => i === 0 ? Object.assign(e, { newIncidents: 4 }) : e)); chk('U110 다시 로드 뒤엔 앞 VM 의 새 사건 수를 잇지 않음 = 실패 1', v.length === 1, J(v));
+    v = det([sc(0), sc(10, { why: '개선안 반영 게이트' }), sc(15, { why: 'VM 파일 변경' }), sc(70)]); chk('U110 반영 게이트, VM 파일 변경 점검은 뺌 = 0', v.length === 0, J(v));
+    v = det([sc(0), sc(10)], { activations: [t0 + 5 * Mn] }); chk('U110 사이에 창 활성 기록 = 다시 로드 직후 표기', v.length === 1 && /다시 로드 직후/.test(v[0].what), J(v));
+    v = det([sc(0), sc(59)]); chk('U110 여유 120초 안(59분 간격) = 0', v.length === 0, J(v)); }
+  // 개선안 20261213094929_SELF: U109 pendingWaitShown(프롬프트 전송 뒤 응답 없을 때 Console 에 'VM 대기' 가 나오지 않음)
+  { const l109 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U109');
+    chk('원장 U109 pendingWaitShown active + 감지기 함수 있음', !!l109 && l109.detector === 'pendingWaitShown' && l109.status === 'active' && typeof uc.DETECTORS.pendingWaitShown === 'function');
+    const J = v => JSON.stringify(v); const wbF = path.join(vmd, 'workbench.js'); const real = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
+    const det = s => { if (s === null) { try { fs.rmSync(wbF); } catch { } } else { fs.mkdirSync(vmd, { recursive: true }); fs.writeFileSync(wbF, s); } return uc.DETECTORS.pendingWaitShown({ id: 'U109', params: {} }, { now: Date.now() }); }; let v;
+    v = det(real); chk('U109 통과 표본: 지금 workbench.js 칩 코드 = 0', v.length === 0, J(v));
+    v = det(real.replace("const PEND_REPLY=new Set(['chat',", "const PEND_REPLY=new Set(['hb','chat',")); chk('U109 실패 표본: 살아 있음 신호(hb)가 칩을 지움(12-10 원인) = 실패 1 chip', v.length === 1 && v[0].key === 'S13|U109|chip' && /지워짐/.test(v[0].detail), J(v));
+    v = det(real.replace("else if(w>PEND_MS)PEND.el.textContent=PEND.kind+' · VM 대기 '", "else if(w>PEND_MS)PEND.el.textContent=PEND.kind+' · VM 멈춤 '")); chk('U109 실패 표본: 칩 글이 VM 대기 아님 = 실패 1 chip', v.length === 1 && v[0].key === 'S13|U109|chip' && /VM 멈춤/.test(v[0].detail), J(v));
+    v = det(real.replace("vmPend('첨부 창 여는 중')", "void('첨부 창 여는 중')")); chk('U109 실패 표본: 첨부 때 칩 안 붙임 = 실패 1 pend', v.length === 1 && v[0].key === 'S13|U109|pend' && /첨부/.test(v[0].what), J(v));
+    v = det(real.replace('let HB=Date.now(),FZ=false,PEND=null;', 'let HB2=0;')); chk('U109 실패 표본: 칩 코드 못 찾음 = 실패 1 code', v.length === 1 && v[0].key === 'S13|U109|code', J(v));
+    v = det(null); chk('U109 workbench.js 없음 = 판정 안 함 0', v.length === 0, J(v)); }
+  // 개선안 20261213094924_SELF: U108 nextPromptEcho(방금 입력한 프롬프트가 추천 프롬프트로 다시 보임)
+  { const l108 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U108');
+    chk('원장 U108 nextPromptEcho active + 감지기 함수 있음', !!l108 && l108.detector === 'nextPromptEcho' && l108.status === 'active' && typeof uc.DETECTORS.nextPromptEcho === 'function');
+    const J = v => JSON.stringify(v); const npF = path.join(vmd, 'next-prompt.js'); const wbF = path.join(vmd, 'workbench.js');
+    const npReal = fs.readFileSync(path.join(dir, 'next-prompt.js'), 'utf8'); const wbReal = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
+    const put = (f, s) => { if (s === null) { try { fs.rmSync(f); } catch { } } else { fs.mkdirSync(vmd, { recursive: true }); fs.writeFileSync(f, s); } };
+    const det = (np, wb) => { put(npF, np); put(wbF, wb); return uc.DETECTORS.nextPromptEcho({ id: 'U108', quote: l108 && l108.quote, params: {} }, { now: Date.now() }); }; let v;
+    v = det(npReal, wbReal); chk('U108 통과 표본: 지금 next-prompt.js, workbench.js = 0', v.length === 0, J(v));
+    v = det(npReal.replace('asks.some(a => similar(c, a) >= ECHO_MIN)', 'false'), wbReal); chk('U108 실패 표본: make() 가 보낸 글과 비교하지 않음 = 실패 1 filter', v.length === 1 && v[0].key === 'S13|U108|filter', J(v));
+    v = det(npReal.replace('const ECHO_MIN = 0.6;', 'const ECHO_MIN = 1.5;'), wbReal); chk('U108 실패 표본: 기준이 높아 같은 글도 통과 = 실패 1 similar', v.length === 1 && v[0].key === 'S13|U108|similar', J(v));
+    v = det(npReal, wbReal.replace(/,recent:us\.slice\(-5\)/, ',rec0:us.slice(-5)')); chk('U108 실패 표본: 웹뷰가 최근 보낸 글을 넘기지 않음 = 실패 1 recent', v.length === 1 && v[0].key === 'S13|U108|recent', J(v));
+    v = det('module.exports = {};', wbReal); chk('U108 실패 표본: similar 없음 = 실패 1 code', v.length === 1 && v[0].key === 'S13|U108|code', J(v));
+    v = det(npReal, null); chk('U108 workbench.js 없음 = recent 판정 안 함 0', v.length === 0, J(v));
+    v = det(null, null); chk('U108 next-prompt.js 없음 = 판정 안 함 0', v.length === 0, J(v)); }
+  // 개선안 20261213094917_SELF: U107 needUserRepeat(방금 조치한 것과 같거나 비슷한 건이 확인 필요 알림으로 다시 올라옴)
+  { const l107 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U107');
+    chk('원장 U107 needUserRepeat active + 감지기 함수 있음', !!l107 && l107.detector === 'needUserRepeat' && l107.status === 'active' && typeof uc.DETECTORS.needUserRepeat === 'function');
+    const J = v => JSON.stringify(v); const hF = path.join(vibeDir, 'orch', 'need_handled.json'); const H = 3600000; const t0 = Date.now();
+    const a = { id: 'I_A', rule: 'R7', title: 'Claude 비정상 종료 (exit 1) 2026-12-10 13:50', sig: 'R7|orch', status: 'resolved', ms: t0 - 3 * H };
+    const b = { id: 'I_B', rule: 'R7', title: 'Claude 비정상 종료 (exit 3) 2026-12-10 14:02', sig: 'R7|orch', status: 'need-user', ms: t0 - 30 * M, shownMs: t0 - 20 * M };
+    const det = (handled, incs, cfg) => { if (handled === null) { try { fs.rmSync(hF); } catch { } } else fs.writeFileSync(hF, JSON.stringify(handled)); return uc.DETECTORS.needUserRepeat({ id: 'U107', params: {} }, { now: t0, incidents: incs, cfg: cfg || {} }); }; let v;
+    const key = 'R7|Claude 비정상 종료 (exit #)';
+    v = det([{ key, kind: 'confirm', id: 'I_A', at: t0 - 2 * H, until: t0 + 22 * H }], [a, b]); chk('U107 실패 표본: 확인한 건과 같은 제목 알림이 2시간 뒤 다시 보임 = 실패 1', v.length === 1 && v[0].key === 'S13|U107|I_B' && /확인한 건/.test(v[0].what), J(v));
+    v = det(null, [Object.assign({}, a, { userAsked: true, lastMs: t0 - 2 * H }), b]); chk('U107 실패 표본: 조치 지시 뒤 해결한 사건과 서명 같은 알림 = 실패 1', v.length === 1 && /조치한 건/.test(v[0].what), J(v));
+    v = det([{ key, kind: 'confirm', id: 'I_A', at: t0 - 2 * H, until: t0 + 22 * H }], [a, Object.assign({}, b, { shownMs: 0 })]); chk('U107 통과 표본: 같은 건이어도 확인 필요 줄에 보이지 않음 = 0', v.length === 0, J(v));
+    v = det([{ key, kind: 'confirm', id: 'I_A', at: t0 - 30 * H, until: t0 - 6 * H }], [a, b]); chk('U107 통과 표본: 앞 확인이 24시간보다 오래됨 = 0', v.length === 0, J(v));
+    v = det([{ key, kind: 'snooze', id: 'I_A', at: t0 - 2 * H, until: t0 - H }], [a, b]); chk('U107 통과 표본: 보류(1시간)는 앞 처리로 안 셈 = 0', v.length === 0, J(v));
+    v = det([{ key: 'R1|다른 제목', kind: 'remove', id: 'I_C', at: t0 - 2 * H, until: t0 + 22 * H }], [a, b]); chk('U107 통과 표본: 다른 건 제거 = 0', v.length === 0, J(v));
+    v = det([{ key, kind: 'confirm', id: 'I_A', at: t0 - 2 * H, until: t0 + 22 * H }], [a, b], { needSimilarHours: 0 }); chk('U107 needSimilarHours 0 = 판정 안 함 0', v.length === 0, J(v));
+    det(null, []); }
+  // 개선안 20261213022103_SELF: U106 injectedPromptShown(CONSOLE 에 사용자가 입력하지 않은 프롬프트 글이 많이 보임)
+  { const l106 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U106');
+    chk('원장 U106 injectedPromptShown active + 감지기 함수 있음', !!l106 && l106.detector === 'injectedPromptShown' && l106.status === 'active' && typeof uc.DETECTORS.injectedPromptShown === 'function');
+    const J = v => JSON.stringify(v); const wbF = path.join(vmd, 'workbench.js'); const real = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8'); const hist = path.join(vibeDir, 'history'); const t0 = Date.now(); const H = 3600000;
+    const HD = '[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager) · 룰: tools/VibeManager/rules/10_RULES_KEEP.md — 참고 후: ';
+    const OLD = "function bareQ(t){t=String(t||'');const K=' — 참고 후: ';const i=t.indexOf(K);return t.startsWith('[화면 ')&&i>=0?t.slice(i+K.length):t;}";
+    const put = (wb, rows, ageH) => { fs.rmSync(hist, { recursive: true, force: true }); if (wb === null) { try { fs.rmSync(wbF); } catch { } } else { fs.mkdirSync(vmd, { recursive: true }); fs.writeFileSync(wbF, wb); }
+      const f = path.join(hist, '_공통', '20261210_102300_claude', 'console.jsonl'); fs.mkdirSync(path.dirname(f), { recursive: true });
+      fs.writeFileSync(f, rows.map(x => JSON.stringify({ t: String(t0 - (ageH || 0) * H), m: { type: 'chat', role: 'user', text: x } })).join('\n') + '\n' + JSON.stringify({ t: String(t0), m: { type: 'chat', role: 'assistant', text: HD + 'x' } }) + '\n');
+      if (ageH) { const old = new Date(t0 - ageH * H); fs.utimesSync(f, old, old); } };
+    const det = (wb, rows, ageH) => { put(wb, rows, ageH); return uc.DETECTORS.injectedPromptShown({ id: 'U106', params: {} }, { now: t0 }); }; let v;
+    const at1 = '@Doc/a.md\n' + HD + '원인 찾아서 보완해주세요.';
+    v = det(real, [HD + '원인 찾아서 보완해주세요.', at1, '[화면 SCP0001] 왜 안 열리나요']); chk('U106 통과 표본: 지금 bareQ 가 @경로 앞 머리말까지 걷어냄 = 0', v.length === 0, J(v));
+    v = det(real.split(/\r?\n/).map(l => l.startsWith('function bareQ(') ? OLD : l).join('\n'), [HD + '보완', at1]); chk('U106 실패 표본: @경로가 앞에 오면 머리말을 못 걷어냄(12-10 원인) = 실패 1 shown', v.length === 1 && v[0].key === 'S13|U106|shown' && /1건/.test(v[0].what) && /console\.jsonl:2/.test(v[0].detail), J(v));
+    v = det(real, ['[화면 SCP0005] 대상 = 화면 SCP0005 · 룰: rules/10_RULES_KEEP.md 참고 문구 없음']); chk('U106 실패 표본: 참고 후 문구 없는 VM 머리말 = 실패 1 shown', v.length === 1 && v[0].key === 'S13|U106|shown', J(v));
+    v = det(real.split(/\r?\n/).map(l => l.startsWith('function bareQ(') ? OLD : l).join('\n'), [at1], 30); chk('U106 통과 표본: 24시간 지난 기록 = 0', v.length === 0, J(v));
+    v = det(real.replace(/^function bareQ\(/m, 'function bareQ2('), [at1]); chk('U106 실패 표본: bareQ 코드 못 찾음 = 실패 1 code', v.length === 1 && v[0].key === 'S13|U106|code', J(v));
+    v = det(null, [at1]); chk('U106 workbench.js 없음 = 판정 안 함 0', v.length === 0, J(v));
+    fs.rmSync(hist, { recursive: true, force: true }); }
+  // 개선안 20261216052536_SELF: U112 sourceSyncFail(Source Download & Merge 실패) · 12-15 13:27 지적
+  { const l112 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U112');
+    chk('원장 U112 sourceSyncFail active + 감지기 함수 있음', !!l112 && l112.detector === 'sourceSyncFail' && l112.status === 'active' && typeof uc.DETECTORS.sourceSyncFail === 'function');
+    const J = v => JSON.stringify(v); const sd = path.join(vibeDir, 'common_sync'); const fF = path.join(sd, 'last_summary.json'); const bF = path.join(sd, 'last_summary_be.json');
+    const okS = { ok: true, mode: 'apply', stamp: '20261215_133238', pending: 0, verify: ['공통 원문 적용 380건 — 개행 정규화 후 공통 원문과 불일치 0건', '적용 파일 충돌 마커 잔존 0건', '삭제 0건 — 잔존 0'] };
+    const put = (fe, be, ageH) => { fs.rmSync(sd, { recursive: true, force: true }); fs.mkdirSync(sd, { recursive: true });
+      for (const [f, s] of [[fF, fe], [bF, be]]) { if (s === null) continue; fs.writeFileSync(f, typeof s === 'string' ? s : JSON.stringify(s)); if (ageH) { const o = new Date(Date.now() - ageH * 3600000); fs.utimesSync(f, o, o); } } };
+    const det = (fe, be, ageH, params) => { put(fe, be, ageH); return uc.DETECTORS.sourceSyncFail({ id: 'U112', params: params || {} }, { now: Date.now() }); }; let v;
+    v = det(okS, null); chk('U112 통과 표본: 12-15 13:32 적용 성공 요약(불일치 0, 잔존 0, 결정 대기 0) = 0', v.length === 0, J(v));
+    v = det(null, null); chk('U112 통과 표본: 요약 파일 없음 = 0', v.length === 0, J(v));
+    v = det({ ok: false, mode: 'dry-run', stamp: '20261215_132500', error: 'fetch' }, null); chk('U112 실패 표본: 미리보기 fetch 실패(종료 코드 2) = 실패 1', v.length === 1 && v[0].key === 'S13|U112|fe|20261215_132500' && /미리보기 실패: 실패 종료\(fetch\)/.test(v[0].what), J(v));
+    v = det(okS, { ok: false, mode: 'apply', stamp: 'B1', error: 'be-guard', detail: 'build.gradle' }); chk('U112 실패 표본: BE 적용 가드 실패 = BE 1건', v.length === 1 && v[0].key === 'S13|U112|be|B1' && /\(BE\) 적용 실패/.test(v[0].what) && /build\.gradle/.test(v[0].detail), J(v));
+    v = det(Object.assign({}, okS, { pending: 3 }), null); chk('U112 실패 표본: 결정 대기 3건(병합 충돌) = 실패 1', v.length === 1 && /결정 대기 3건/.test(v[0].what), J(v));
+    v = det(Object.assign({}, okS, { verify: ['적용 파일 충돌 마커 잔존 2건', '공통 원문과 불일치 0건'] }), null); chk('U112 실패 표본: 충돌 마커 잔존 2건 = 실패 1', v.length === 1 && /충돌 마커 잔존 2건/.test(v[0].what), J(v));
+    v = det('{깨진', null); chk('U112 실패 표본: 요약 파일 읽기 실패 = 실패 1', v.length === 1 && /요약 파일을 읽지 못함/.test(v[0].what), J(v));
+    v = det({ ok: false, mode: 'apply', stamp: 'OLD', error: 'fetch' }, null, 30); chk('U112 통과 표본: 24시간 지난 실패 = 0', v.length === 0, J(v));
+    v = det({ ok: false, mode: 'apply', stamp: 'OLD', error: 'fetch' }, null, 30, { winHours: 48 }); chk('U112 winHours 48 = 30시간 전 실패 1', v.length === 1, J(v));
+    fs.rmSync(sd, { recursive: true, force: true }); }
+  // 개선안 20261217042940_SELF: U114 sendWaitChipLost(VMA 프롬프트 입력 뒤 실행까지 대기 메시지, 대기 시간 안 보임) · 12-15 17:01 지적
+  { const l114 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U114');
+    chk('원장 U114 sendWaitChipLost active + 감지기 함수 있음', !!l114 && l114.detector === 'sendWaitChipLost' && l114.status === 'active' && typeof uc.DETECTORS.sendWaitChipLost === 'function');
+    const J = v => JSON.stringify(v); const wbF = path.join(vmd, 'workbench.js'); const real = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
+    const hd = path.join(vibeDir, 'history', '_U114', 'R1'); const T0 = Date.now() - 3600000; const S = 1000;
+    // 12-15 VMA 턴 모양: 보낸 글 돌려보냄(chat user) → claude start → busy → 첫 생각
+    const turn = (t, gapS, extra) => [{ t, m: { type: 'chat', role: 'user', text: '질문' } }, { t: t + 1 * S, m: { type: 'claude', state: 'start' } }, { t: t + 2 * S, m: { type: 'busy', on: true } }].concat(extra || []).concat([{ t: t + gapS * S, m: { type: 'chat', role: 'thinking', text: '' } }, { t: t + gapS * S + 1, m: { type: 'chat', role: 'assistant', text: '답' } }]);
+    const det = (wb, rows, params) => { if (wb === null) { try { fs.rmSync(wbF); } catch { } } else { fs.mkdirSync(vmd, { recursive: true }); fs.writeFileSync(wbF, wb); }
+      fs.mkdirSync(hd, { recursive: true }); fs.writeFileSync(path.join(hd, 'console.jsonl'), (rows || []).map(r => JSON.stringify(r)).join('\n') + '\n');
+      return uc.DETECTORS.sendWaitChipLost({ id: 'U114', params: params || {} }, { now: Date.now() }); }; let v;
+    const lost = real.replace("if(m.role==='user'||(m.role==='cc'&&m.k==='hook'))return 'ai';", "if(m.role==='user')return 'end';");
+    chk('U114 시험 준비: 12-15 원인 재현 치환 적용됨', lost !== real);
+    v = det(real, turn(T0, 40)); chk('U114 통과 표본: 지금 칩 코드, 첫 출력까지 40초 = 0', v.length === 0, J(v));
+    v = det(lost, turn(T0, 40)); chk('U114 실패 표본: 보낸 글 돌려보냄(chat user)이 칩을 지움(12-15 원인) = 실패 1', v.length === 1 && v[0].key === 'S13|U114|_U114/R1/console.jsonl:1' && /칩 지워짐/.test(v[0].detail) && /40초/.test(v[0].what), J(v));
+    v = det(lost, turn(T0, 20)); chk('U114 통과 표본: 첫 출력까지 20초(30초 이하) = 0', v.length === 0, J(v));
+    v = det(real.replace("PEND.el.textContent='AI 응답 대기 '+Math.round((now-PEND.t0)/1000)+'초'", "PEND.el.textContent='AI 응답'"), turn(T0, 40)); chk('U114 실패 표본: 칩 글에 대기 시간 없음 = 실패 1', v.length === 1 && /칩 글 'AI 응답'/.test(v[0].detail), J(v));
+    v = det(lost, turn(T0, 40).concat(turn(T0 + 100 * S, 50))); chk('U114 실패 표본: 긴 턴 2개 = 실패 2', v.length === 2 && v[1].key === 'S13|U114|_U114/R1/console.jsonl:6', J(v));
+    v = det(lost, [{ t: T0, m: { type: 'chat', role: 'user', text: '질문' } }, { t: T0 + 50 * S, m: { type: 'claude', state: 'end' } }, { t: T0 + 60 * S, m: { type: 'chat', role: 'assistant', text: '다른 실행' } }]); chk('U114 통과 표본: 출력 없이 실행 끝난 턴 = 0', v.length === 0, J(v));
+    v = det(lost, turn(Date.now() - 30 * 3600000, 40)); chk('U114 통과 표본: 24시간 지난 턴 = 0', v.length === 0, J(v));
+    v = det(lost, turn(T0, 40), { minGapSec: 60 }); chk('U114 minGapSec 60 = 40초 턴 0', v.length === 0, J(v));
+    v = det(real.replace('let HB=Date.now(),FZ=false,PEND=null;', 'let HB2=0;'), turn(T0, 40)); chk('U114 실패 표본: 칩 코드 못 찾음 = 실패 1 code', v.length === 1 && v[0].key === 'S13|U114|code', J(v));
+    v = det(null, turn(T0, 40)); chk('U114 workbench.js 없음 = 판정 안 함 0', v.length === 0, J(v));
+    fs.rmSync(path.join(vibeDir, 'history', '_U114'), { recursive: true, force: true }); }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

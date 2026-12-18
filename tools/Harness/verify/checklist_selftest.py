@@ -105,7 +105,72 @@ def compare(mid, kinds, od):
     return 0 if all(r['verdict'] in ('검출 증명', '표면화(판정필요)') for r in report) else 1
 
 
+def selftest():
+    """변이 시험 판정(compare)과 binding_of 자가 시험(개선안 20261218031101_SELF). 임시 폴더를 ROOT 로 쓰고 끝나면 원복.
+    subprocess, DB, 네트워크, 저장소 쓰기 없음. --flip = 표본 (4) 기대값을 '검출 증명'으로 뒤집어 SOME FAIL 확인용."""
+    import shutil, tempfile
+    global ROOT
+    flip = '--flip' in sys.argv
+    bad, n = 0, 0
+
+    def ok(cond, label):
+        nonlocal bad, n
+        n += 1
+        bad += 0 if cond else 1
+        print(f"{'OK ' if cond else 'NG '} {label}")
+
+    ok(binding_of('grid.COL_A') == 'COL_A' and binding_of('COL_A') == 'COL_A' and binding_of('abc') == '', '(1) binding_of')
+    saved, tmp = ROOT, tempfile.mkdtemp(prefix='cl_selftest_')
+    try:
+        ROOT = tmp
+        mid = 'T0001'
+        vd = os.path.join(tmp, 'Doc', 'verify', mid)
+        od = os.path.join(vd, 'selftest')
+        os.makedirs(od)
+
+        def put(p, obj):
+            json.dump(obj, open(p, 'w', encoding='utf-8'), ensure_ascii=False)
+
+        cols = ['row_id', 'rule_id', 'target', 'source']
+        led = [('R1', 'A5', 'grid.COL_A', 'RULE'), ('R2', 'G1', 'grid', 'RULE'), ('R3', 'H5', 'grid.COL_B', 'RULE'),
+               ('R4', 'H3', 'grid.COL_C', 'RULE'), ('R5', 'A5', 'grid.COL_A', 'DEFECT')]
+        with open(os.path.join(vd, 'verify_ledger.csv'), 'w', encoding='utf-8-sig', newline='') as f:
+            w = csv.writer(f); w.writerow(cols); w.writerows(led)
+        put(os.path.join(vd, 'e2e_results.json'), [{'row_id': r, 'result': 'PASS', 'evidence': 'base'} for r in ('R1', 'R2', 'R3', 'R4', 'R5')])
+        mut = [{'row_id': 'R1', 'result': 'FAIL', 'evidence': 'mut'}, {'row_id': 'R2', 'result': '판정필요', 'evidence': 'mut'},
+               {'row_id': 'R3', 'result': 'PASS', 'evidence': 'mut'}, {'row_id': 'R5', 'result': 'PASS', 'evidence': 'mut'}]
+        put(os.path.join(od, 'e2e_mutated.json'), mut)
+        mlog = [{'kind': 'A5', 'target': 'COL_A'}, {'kind': 'G1', 'target': 'grid'}, {'kind': 'H5', 'target': 'COL_B'}, {'kind': 'H3', 'target': 'COL_C'}]
+        put(os.path.join(od, 'mutation_log.json'), mlog)
+
+        def verdicts(kinds):
+            rc = compare(mid, kinds, od)
+            rep = load(os.path.join(od, 'checklist_selftest.json'), {}).get('report', [])
+            return rc, {r['kind']: r for r in rep}
+
+        rc, v = verdicts(['A5', 'G1', 'H5', 'H3', 'D1'])
+        ok(v['A5']['verdict'] == '검출 증명', '(2) A5 기준 PASS, 변이 FAIL → 검출 증명')
+        ok(v['G1']['verdict'] == '표면화(판정필요)', '(3) G1 변이 판정필요 → 표면화(판정필요)')
+        ok(v['H5']['verdict'] == ('검출 증명' if flip else '미검출'), '(4) H5 변이 PASS → 미검출')
+        ok(v['H3']['verdict'] == '미측정', '(5) H3 변이 결과 행 없음 → 미측정')
+        ok(v['D1']['verdict'] == '미주입', '(6) D1 주입 기록 없음 → 미주입')
+        ok(v['A5']['rows'] == ['R1'], '(7) source DEFECT 행(R5) 제외')
+        rc_ok, _ = verdicts(['A5', 'G1'])
+        rc_ng, _ = verdicts(['A5', 'G1', 'H5'])
+        ok(rc_ok == 0 and rc_ng == 1, f'(8) rc 검출 증명+표면화 = 0, 미검출 포함 = 1 (실제 {rc_ok}, {rc_ng})')
+        put(os.path.join(od, 'e2e_base.json'), [{'row_id': 'R1', 'result': 'FAIL', 'evidence': 'base2'}])
+        _, v9 = verdicts(['A5'])
+        ok(v9['A5']['verdict'] == '미검출', '(9) e2e_base.json 우선(기준 FAIL 이면 검출 증명 아님)')
+    finally:
+        ROOT = saved
+        shutil.rmtree(tmp, ignore_errors=True)
+    print(f"{n - bad}/{n} {'ALL PASS' if not bad else 'SOME FAIL'}")
+    return 1 if bad else 0
+
+
 def main():
+    if '--selftest' in sys.argv:
+        return selftest()
     ap = argparse.ArgumentParser()
     ap.add_argument('menu_id')
     ap.add_argument('--kinds', default=','.join(KINDS))

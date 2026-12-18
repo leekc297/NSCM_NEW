@@ -3,7 +3,7 @@
 const path = require('path'); const vm = require('vm'); const fs = require('fs'); const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x === undefined ? '' : x); if (!c) ok = false; };
 const src = fs.readFileSync(path.join(dir, 'orchestra.js'), 'utf8'); const i = src.indexOf('function bjRunCards('); const fn = src.slice(i, src.indexOf('function aRun(', i));
-const ctx = { KO: true, bjD: null, BJP: { run: ['순차 진행', ''], plan: ['플랜 수립 중', ''] }, esc: x => String(x == null ? '' : x).replace(/</g, '&lt;'), aDur: s => s + '초' }; vm.createContext(ctx); vm.runInContext(fn, ctx);
+const ctx = { KO: true, bjD: null, BJP: { run: ['순차 진행', ''], plan: ['플랜 수립 중', ''] }, esc: x => String(x == null ? '' : x).replace(/</g, '&lt;'), aDur: s => s + '초' }; vm.createContext(ctx); const bsI = src.indexOf('function bjShow('); const bjShowSrc = bsI < 0 ? '' : src.slice(bsI, src.indexOf('function bjIdle(', bsI)); vm.runInContext(bjShowSrc, ctx); vm.runInContext(fn, ctx);
 { const ni = src.indexOf('function bjStuck('); vm.runInContext(src.slice(ni, src.indexOf('function bjWhy(', ni)), ctx); } // R374: 카드 이름 칸 = bjName
 const ei = src.indexOf('function elT('); const elSrc = ei < 0 ? '' : src.slice(ei, src.indexOf('setInterval(elTick', ei)); vm.runInContext(elSrc, ctx);
 const cards = () => vm.runInContext("bjRunCards(a=>'['+a+']')", ctx);
@@ -53,7 +53,7 @@ chk('R311 1초 타이머와 카드 6곳', /setInterval\(elTick,1000\)/.test(src)
   chk('R311 목록을 다시 그릴 때 부름', src.includes('if(t2) bjKeep(t2,s,R,st);')); }
 // 2026-12-01 R312(개선안 20261130173533_SELF): 상단 실행 중 표시와 VMO 오늘 칩에 BATCH JOB
 { const a = src.indexOf('function drawBusy('); const el = { cbusy: { style: {} }, aRunChip: { style: {} } };
-  const z = { KO: true, bjD: null, lastBoard: null, BJP: ctx.BJP, window: {}, $: id => el[id] }; vm.createContext(z); vm.runInContext(a < 0 ? '' : src.slice(a, src.indexOf('/* 2026-11-30 사용자: ', a)), z);
+  const z = { KO: true, bjD: null, lastBoard: null, BJP: ctx.BJP, window: {}, $: id => el[id] }; vm.createContext(z); vm.runInContext(bjShowSrc, z); vm.runInContext(a < 0 ? '' : src.slice(a, src.indexOf('/* 2026-11-30 사용자: ', a)), z);
   const run = (o) => { Object.assign(z, { bjD: null, lastBoard: null, window: {} }, o); try { vm.runInContext('drawBusy()', z); } catch (e) { return e.message; } if (el.cbusy.style.display !== 'none') hidOk = false; return el.cbusy.textContent; }; let hidOk = true; // 2026-12-07 사용자 'VMO 제일 상단 실행작업 목록은 안보이게': 글은 만들고 늘 숨김
   const bj = (prog, st) => ({ st: Object.assign({ phase: 'run' }, st), prog: Object.assign({ done: 16, total: 39, curs: [] }, prog) }); let t;
   chk('R312 실행 없음 = 숨김', run({}) === '' && el.aRunChip.style.display === 'none');
@@ -67,7 +67,7 @@ chk('R311 1초 타이머와 카드 6곳', /setInterval\(elTick,1000\)/.test(src)
   const pb = src.slice(src.indexOf('function paintBatch('), src.indexOf('document.querySelectorAll(\'input[name=bjPar]\').forEach(i=>i.onchange')); chk('R312 5초 자료가 오면 다시 그림', /drawBusy\(\); \}\s*$/.test(pb)); }
 // 2026-12-02 R312(개선안 20261130173533_SELF_2): 자가진단 점검, BATCH JOB 밖 반영 게이트, 컨설팅 카드
 { const a = src.indexOf('const rtS='); const z = { KO: true, bjD: null, scSt: null, vsMeta: null, props: [], esc: ctx.esc, aMs: s => Date.parse(s) || 0, elT: t => 'T' + t, now: 1000000 }; z.Date = { now: () => z.now, parse: s => Date.parse(s) }; vm.createContext(z);
-  vm.runInContext(a < 0 ? '' : src.slice(a, src.indexOf('function aRun(', a)).replace(/const rt/g, 'var rt'), z);
+  vm.runInContext(bjShowSrc, z); vm.runInContext(a < 0 ? '' : src.slice(a, src.indexOf('function aRun(', a)).replace(/const rt/g, 'var rt'), z);
   const ev = x => { try { return vm.runInContext(x, z); } catch (e) { return e.message; } };
   const reset = () => { for (const k of ['rtS', 'rtA', 'rtV', 'rtC']) ev(`for(const q of Object.keys(${k})) delete ${k}[q]`); Object.assign(z, { bjD: null, scSt: null, vsMeta: null, props: [], now: 1000000 }); };
   const cards2 = (claudes) => { z.d = { claudes: claudes || [] }; const r = ev("etcRunCards(a=>'['+a+']',d)"); return Array.isArray(r) ? r : ['ERR ' + r]; };
@@ -141,7 +141,7 @@ chk('R311 1초 타이머와 카드 6곳', /setInterval\(elTick,1000\)/.test(src)
   btn.onclick && btn.onclick(); vm.runInContext('bjLock(false)', k); chk('R319 응답으로 풂 = 예약 취소', btn.disabled === false && btn.textContent === '시작' && timer === null);
   chk('R319 paintBatch 가 started 값이 있으면 풂', src.includes("function paintBatch(d){ if(!d) return; if('started' in d) bjLock(false);")); }
 // 2026-12-11 R373(개선안 20261204034727_SELF): 상단 실행 중 글(bjBusy)에 BATCH JOB 요청 이름
-{ const a = src.indexOf('function bjBusy('); const b = vm.createContext({ KO: true, BJP: { run: ['순차 진행', 'run'] }, bjD: null }); vm.runInContext(src.slice(a, src.indexOf('function aRunChip(', a)), b);
+{ const a = src.indexOf('function bjBusy('); const b = vm.createContext({ KO: true, BJP: { run: ['순차 진행', 'run'] }, bjD: null }); vm.runInContext(bjShowSrc, b); vm.runInContext(src.slice(a, src.indexOf('function aRunChip(', a)), b);
   const run = d => { b.bjD = d; return vm.runInContext('bjBusy()', b); };
   const pr = { done: 3, total: 9, curs: [{ no: 4, step: 'AI 가 고치는 중' }] };
   const x1 = run({ st: { title: '종전 이름', phase: 'run' }, proj: { title: '보완 요청 <A>' }, prog: pr }); chk('R373 요청 이름(proj.title) = BATCH JOB 뒤, 진행 앞, HTML 아닌 글자', x1 === 'BATCH JOB 보완 요청 <A> 3/9 4번 AI 가 고치는 중', x1);
@@ -170,7 +170,7 @@ chk('R311 1초 타이머와 카드 6곳', /setInterval\(elTick,1000\)/.test(src)
   chk('R586 waits 없음 = 실행 중', ev2('aChainSt({screen:"A"},{})[0]') === 'run');
   chk('R586 BATCH JOB 칩이 공용 함수를 씀', /const chip=aStChip;/.test(src));
   const aRunSrc = src.slice(src.indexOf('function aRun(d){'), src.indexOf('for(const r of d.resume||[])'));
-  chk('R586 체인 카드 이름 뒤 칩, 경과', /<b>'\+esc\(c\.screen\|\|'-'\)\+'<\/b>'\+aStChip\(aChainSt\(c,d\)\)\+'<span class="a-sp">/.test(aRunSrc));
+  chk('R586 체인 카드 이름 뒤 칩, 경과', /<b>'\+esc\(c\.screen\|\|\(c\.win==='vma'\?\(c\.title\|\|'VMA'\):'-'\)\)\+'<\/b>'\+aStChip\(aChainSt\(c,d\)\)\+'<span class="a-sp">/.test(aRunSrc));
   chk('R586 VMW 작업 running 0 = 대기', /<b>'\+'VMW'\+'<\/b>'\+aStChip\(\(j\.running\|\|0\)>0\?aStRun\(\):aStWait\(''\)\)\+'<span class="a-sp">/.test(aRunSrc));
   chk('R586 AI 카드 이름 뒤 칩', /replace\('<\/b>',function\(m\)\{ return m\+aStChip\(aStRun\(\)\)\+'<span class="a-sp">/.test(aRunSrc));
   chk('R586 스크립트 카드 이름 뒤 칩', /'<\/b>'\+aStChip\(aStRun\(\)\)\+'<span class="a-sp">'\+elT\(elAt\('p'/.test(aRunSrc));

@@ -16,7 +16,7 @@ const propState = require('./orch-propstate'); const pt = require('./orch-propta
 const PAR_MAX = 10; /** 마지막 반영 차례의 부하 제한 { n, why, ms } */ let capInfo = null; const setCap = c => { capInfo = c; }; /** 마지막 건수 선택의 처리 결과(카드 표시) */ let parNote = null; const setParNote = t => { parNote = t ? { text: t, ms: Date.now() } : null; };
 /** 개선안 20261203090805_SELF: selfcheck tick 이 BATCH JOB 을 부르지 못한 사유(AI 주간 한도 멈춤, 자동 반영 꺼짐, 반영 중, AI 가 다른 일 중). view() 대기 요청 줄 why 로 보냄. tick 이 불리면 지움, 10분 지난 값은 쓰지 않음 */
 let waitWhy = null; const setWaitWhy = (t, ms) => { waitWhy = t ? { text: String(t), ms: Number(ms) || Date.now() } : null; }; const WAIT_WHY_MS = 600000; const getWaitWhy = t => (waitWhy && Math.abs((Number(t) || Date.now()) - waitWhy.ms) < WAIT_WHY_MS ? waitWhy.text : ''); // 10분 안의 시작 대기 사유. view() 와 U43 감지기(orch-usercheck.js batchJobStall)가 같이 읽음(개선안 20261204090824_INC)
-const DEF = { batchMode: true, batchSettleMin: 10, batchScopeMaxMin: 60, batchStuckHours: 12, batchUrgentTurns: 1 }; // 재시도 상한 = orch.rerunMax(기본 2), batchRetryMax 는 덮어쓸 때만(개선안 20261203002427_SELF)
+const DEF = { batchMode: true, batchSettleMin: 10, batchScopeMaxMin: 60, batchStuckHours: 12, batchUrgentTurns: 1, batchRepairDepthMax: 1 }; // 재시도 상한 = orch.rerunMax(기본 2), batchRetryMax 는 덮어쓸 때만(개선안 20261203002427_SELF)
 let getPaths = null; const init = o => { getPaths = o.paths; }; const ready = () => !!getPaths; const P = () => getPaths();
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } };
 const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); require('./fs-retry').writeFileSyncRetry(f + '.t', JSON.stringify(v, null, 1), 'utf8'); require('./fs-retry').renameSyncRetry(f + '.t', f); } catch (e) { errlog.note('orch-batch', 'writeJson', e); } };
@@ -168,6 +168,13 @@ const claimed = (p, now) => !!p.claimedBy && Number(p.autoWaitMs) > now;
 /** eligible 을 뺀 반영 차례 조건: pending, 자동 시도 전, 사람 보류·park 아님, 맡은 세션 없음, 원인 안 대기 아님, 대기 시각 지남(BATCH JOB 대기 제외) */
 function standable(p, x) { if (!p || p.status !== 'pending' || p.autoTried || p.userHold || p.park || claimed(p, x.now)) return false; if (blocked(p, x.get)) return false; if (Number(p.autoWaitMs) > x.now && !p.batchWait) return false; return true; }
 function waiting(p, x) { return standable(p, x) && !!x.eligible(p); }
+// 2026-12-14 개선안 20261210045513_SELF(사용자 지시 R464): 사용자가 진행하지 않겠다고 한 주제(user_excluded.json) 낱말이 제목, 대상 경로에 든 안은 새로 고르지 않음(자동 묶음, 미룬 항목, 재취합, 요청 범위).
+//   근거 글은 보지 않음(다른 문제를 적으며 낱말만 나온 안이 있음). 급한 안(게이트 실패, 사람이 승인한 안)과 이미 확정된 목록의 안은 그대로 둠. 제목이 그 주제인 요청은 사용자가 다시 시작한 것으로 보고 거르지 않음
+function exWords(x) { if (x && x.exWords) return x.exWords; let w = []; try { w = require('./next-prompt').excluded(P()); } catch (e) { errlog.note('orch-batch', 'exWords', e); } return w; }
+const exText = (t, w) => w.length > 0 && require('./next-prompt').hitExcluded(t, w);
+const exOut = (p, x) => !!p && !urgent(p) && exText([p.title, ...(Array.isArray(p.targets) ? p.targets : [])].join('\n'), exWords(x));
+/** 새로 고를 수 있는 대기 안 = 반영 차례에 설 수 있고 제외 주제가 아님 */
+const pickable = (p, x) => waiting(p, x) && !exOut(p, x);
 // 2026-12-03 사용자 지적 '다시 고침이 진행되고 스킵되어 다음으로 넘어가면 순서에 상관 없었다는 것': 앞 차례(deps) 판정이 세 곳에서 달랐음.
 //   순차 반영(orch-selfcheck depWait)은 superseded(다시 세움)를 끝으로 봐서 다시 세운 안이 반영되기 전에 뒤 차례가 시작됨.
 //   병렬(wave, joinable)은 사람 판단 대기를 끝으로 봐서 결과가 없는 앞 차례 뒤로 넘어감. 앞 차례 끝 = 결과가 있을 때만(depDone) 한 기준으로 맞춤
@@ -181,6 +188,12 @@ function depBlock(st, id, get) {
   if (!st || !st.deps || !Array.isArray(st.order)) return null; const ids = new Set(st.order.map(String));
   for (const d of depsOf(st, id)) { if (!ids.has(d) || depDone(d, get)) continue; const p = get(d); const q = p ? propState.lastOf(p, get, true) || p : null; return { id: d, last: q && q.id !== d ? q.id : '', hold: !!q && propState.stateOf(q, get) === 'hold' }; }
   return null;
+}
+/** 개선안 20261217224654_SELF: 목록 안 항목의 결과 없는 앞 차례 마지막 안(다시 세운 안)이 목록 밖이면 그 id. 아니면 ''.
+ *  ended(이번 묶음 끝 판정)와 orch-selfcheck startable(반영 루프, U3 반영 줄)이 같이 씀 */
+function depNext(st, id, get) {
+  if (!st || !Array.isArray(st.order)) return ''; const ids = new Set(st.order.map(String)); if (!ids.has(String(id))) return '';
+  const b = depBlock(st, String(id), get); const k = b ? (b.last || b.id) : ''; return k && !ids.has(String(k)) ? String(k) : '';
 }
 /** 앞 차례 줄을 따라가 사람 판단 대기에 막힌 id(그 사람 판단 대기 안). 없으면 '' */
 function depHeld(st, id, get, seen) {
@@ -245,13 +258,23 @@ function ended(p, x) {
   if (claimed(p, x.now)) return `세션 ${p.claimedBy} 가 맡음`;
   if (p.status === 'pending') { const h = depHeld(stateC(), p.id, x.get); if (h) return `앞 차례 사람 판단 대기(${h})`; } // 결과가 없는 앞 차례 뒤라 이번 BATCH JOB 에서 반영하지 않음. 마무리 때 남은 항목으로 기록, 다음 BATCH JOB 에서 다시 순서를 정함
   if (p.status === 'pending' && p.blockedBy) { const b = blockOf(p, x.get); if (b && b.s === 'wait' && /^(hold|park)$/.test(propState.stateOf(b.q, x.get))) return `원인 안 보류(${b.id})`; } // 원인 안이 보류면 이번 BATCH JOB 에서 끝나지 않으므로 남은 항목으로 기록
+  { const st = stateC(); const ids = st && Array.isArray(st.order) ? new Set(st.order.map(String)) : null; // 개선안 20261217200632_SELF: 다시 세운 마지막 안이 목록 밖(다음 BATCH JOB)이면 그 앞, 뒤 차례 안을 이번 묶음에서 끝으로 셈. 목록 안 항목에만 적용
+    if (ids && ids.has(String(p.id))) {
+      if (p.status === 'superseded' && p.supersededBy) { const q = propState.lastOf(p, x.get, true); if (q && q.id !== p.id && !ids.has(String(q.id))) return `다시 세운 안 다음 BATCH JOB(${q.id})`; }
+      if (p.status === 'pending') { const k = depNext(st, p.id, x.get); if (k) return `앞 차례 다음 BATCH JOB(${k})`; } // 개선안 20261217224654_SELF: startable 과 같은 depNext
+    } }
   if (p.status === 'planned') return '단계 원장으로 나눔'; if (p.status === 'pending' && !x.eligible(p)) return '승인 대상(자동 반영 제외)';
   return '';
 }
+// 개선안 20261214095605_SELF(R590): 끝 사유 글 배열에서 보류 4종 건수를 셈. view 카드, md 기록, 마무리 이력이 같이 씀
+function heldCount(ends) { const of = k => (ends || []).filter(e => typeof e === 'string' && e.indexOf(k) === 0).length; const h = { slow: of('시간 초과 보류'), skip: of('시간 초과 SKIP'), dep: of('앞 차례 시간 초과 보류'), proj: of('보완 프로젝트로 보류') }; h.n = h.slow + h.skip + h.dep + h.proj; return h; }
+const heldText = h => (h && h.n ? ` · 보류 ${h.n}(SKIP ${h.skip})` : '');
+// 개선안 20261213213047_SELF: 카드에 보이는 끝 판정. 대체된 안은 propState.lastOf 로 찾은 마지막 안으로 판정함. view 의 row 와 st.shownN 이 같이 씀
+function shownEnded(id, x) { const p = x.get(id); if (!p) return ''; const q = propState.lastOf(p, x.get, true); return ended(q || p, x); }
 function mdWrite(st, x, tail) {
-  const row = id => { const p = x.get(id); const q = p ? propState.lastOf(p, x.get, true) : null; return `| ${st.order ? st.order.indexOf(id) + 1 : '-'} | ${id} | ${String((p && p.title) || '').replace(/\|/g, '/').slice(0, 90)} | ${(p && ended(q || p, x)) || (p && p.status) || '없음'} |`; };
-  const sk = skipped(st.id); const L = [`# ${st.topic} BATCH JOB ${st.id}`, '', `- ${st.fixedAt ? `범위 확정 ${st.fixedAt}` : '범위 확정 중'} · 항목 ${st.ids.length}개 · 시작 ${st.at}`, `- 진행 ${(st.order || st.ids).filter(id => ended(x.get(id), x)).length}/${(st.order || st.ids).length} · 단계 ${st.phase} · 기록 시각 ${nowLocal(x.now)}`, `- 플랜: ${st.planNote || '(없음)'}`, ...(st.req ? [`- 요청: ${st.req.title}${st.req.sessions.length ? ` · 세션 ${st.req.sessions.map(s => s.title).join(', ')}` : ''}`, `- 범위: ${st.scopeNote || ''}`, ...((st.human || []).map(h => `- 사람 결정: ${h.title} / ${h.question || ''}`)), ...((st.done || []).map(h => `- 이미 반영: ${h.title} / ${h.why || ''}`)), ...((st.rest || []).map(h => `- 상한을 넘어 남은 것: ${h}`))] : []), '', '| 순서 | 개선안 | 제목 | 상태 |', '|---|---|---|---|', ...(st.order || st.ids).map(row), '', `추가 항목(마무리 뒤 일괄) ${(st.deferred || []).length}개: ${(st.deferred || []).join(', ') || '없음'}`, ...(sk.length ? ['', `등록하지 않은 추가 항목 ${sk.length}개`, ...sk.map(k => `- ${k.title}(${k.why}, ${k.from})`)] : []), ...((st.runItems || []).length ? ['', `실행 단계 항목 ${st.runItems.length}건`, ...st.runItems.map(r => `- ${r.at} ${r.id} ${r.state}${r.why ? `: ${r.why}` : ''}`)] : []), ...((st.retryLog || []).length ? ['', `실패 재시도 ${st.retryLog.length}건`, ...st.retryLog.map(r => `- ${r.at} ${r.id} ${r.n}회: ${r.why}`)] : []), ...(tail ? ['', tail] : []), ''];
-  try { fs.mkdirSync(path.dirname(mdF(st.id)), { recursive: true }); fs.writeFileSync(mdF(st.id), L.join('\n'), 'utf8'); } catch (e) { errlog.note('orch-batch', 'md', e); }
+  const row = id => { const p = x.get(id); return `| ${st.order ? st.order.indexOf(id) + 1 : '-'} | ${id} | ${String((p && p.title) || '').replace(/\|/g, '/').slice(0, 90)} | ${(p && shownEnded(id, x)) || (p && p.status) || '없음'} |`; };
+  const sk = skipped(st.id); const es = (st.order || st.ids).map(id => ended(x.get(id), x)); const L = [`# ${st.topic} BATCH JOB ${st.id}`, '', `- ${st.fixedAt ? `범위 확정 ${st.fixedAt}` : '범위 확정 중'} · 항목 ${st.ids.length}개 · 시작 ${st.at}`, `- 진행 ${es.filter(Boolean).length}/${(st.order || st.ids).length}${heldText(heldCount(es))} · 단계 ${st.phase} · 기록 시각 ${nowLocal(x.now)}`, `- 플랜: ${st.planNote || '(없음)'}`, ...(st.req ? [`- 요청: ${st.req.title}${st.req.sessions.length ? ` · 세션 ${st.req.sessions.map(s => s.title).join(', ')}` : ''}`, `- 범위: ${st.scopeNote || ''}`, ...((st.human || []).map(h => `- 사람 결정: ${h.title} / ${h.question || ''}`)), ...((st.done || []).map(h => `- 이미 반영: ${h.title} / ${h.why || ''}`)), ...((st.rest || []).map(h => `- 상한을 넘어 남은 것: ${h}`))] : []), '', '| 순서 | 개선안 | 제목 | 상태 |', '|---|---|---|---|', ...(st.order || st.ids).map(row), '', `추가 항목(마무리 뒤 일괄) ${(st.deferred || []).length}개: ${(st.deferred || []).join(', ') || '없음'}`, ...(sk.length ? ['', `등록하지 않은 추가 항목 ${sk.length}개`, ...sk.map(k => `- ${k.title}(${k.why}, ${k.from})`)] : []), ...((st.runItems || []).length ? ['', `실행 단계 항목 ${st.runItems.length}건`, ...st.runItems.map(r => `- ${r.at} ${r.id} ${r.state}${r.why ? `: ${r.why}` : ''}`)] : []), ...((st.retryLog || []).length ? ['', `실패 재시도 ${st.retryLog.length}건`, ...st.retryLog.map(r => `- ${r.at} ${r.id} ${r.n}회: ${r.why}`)] : []), ...(tail ? ['', tail] : []), ''];
+  try { fs.mkdirSync(path.dirname(mdF(st.id)), { recursive: true }); require('./fs-retry').writeFileAtomic(mdF(st.id), L.join('\n'), 'utf8'); } catch (e) { errlog.note('orch-batch', 'md', e); }
 }
 function planPrompt(st, x, busyNote) {
   const items = st.ids.map(id => { const p = x.get(id) || {}; return { id, title: p.title, targets: p.targets, evidence: String(p.evidence || '').slice(0, 500), before_after: String(p.before_after || '').slice(0, 700) }; });
@@ -351,9 +374,9 @@ function gateOfIds(ids, get) {
   const want = new Set(reqs().filter(q => q.after).map(q => path.resolve(P().root, q.after))); return c.find(t => want.has(path.resolve(P().root, t))) || c[0] || '';
 }
 /** 막힌 요청: after 파일이 없고 그 파일을 만들 요청(gate 가 같은 요청, 진행 중 BATCH JOB 포함)도 없음 */
-function orphanOf(r, st, get) {
+function orphanOf(r, st, get, c) {
   if (!r.after || isHold(r)) return false; /* hold/ 아래 파일은 사람이 재개할 때 만듦 */ const ap = path.resolve(P().root, r.after); if (fs.existsSync(ap)) return false;
-  return !makerOf(ap, st, { root: P().root, reqs: reqs(), get });
+  return !makerOf(ap, st, { root: P().root, reqs: c && c.reqs ? c.reqs : reqs(), get }); // 개선안 20261215030339_SELF: view 는 1번 읽은 대기 줄(c.reqs)을 넘김
 }
 // 개선안 20261202133236_SELF(규칙 R342): 선행 파일을 만들 요청(진행 중 BATCH JOB 먼저, 다음 대기 줄에서 gate 가 같은 요청)의 id, 제목. 없으면 보류 재개 요청(holderOf, hold 칸), 그것도 없으면 null
 function producerOf(r, st, get, c) {
@@ -364,9 +387,9 @@ function producerOf(r, st, get, c) {
 /** 개선안 20261205201829_INC: 파일 f 를 만들 요청(producerOf 와 같은 조건). orphanOf 와 U41 감지기(orch-usercheck.js batchCtx)가 같이 씀. c = { root, reqs, get } 를 받아 init 없이 판정함 */
 const makerOf = (f, st, c) => producerOf({ id: '', after: f }, st, c.get, c);
 /** 카드 대기 줄에 보낼 만들 요청. 보류 재개 요청이면 제목 자리에 사람 보류 표시, hold/ 파일을 기다리는 요청은 재개 대기 */
-function producerView(r, st, get) {
+function producerView(r, st, get, c) {
   if (isHold(r) && !fs.existsSync(path.resolve(P().root, r.after))) return { id: '', title: '재개 대기', hold: true };
-  const p = producerOf(r, st, get); return p && p.hold ? { id: p.id, title: `선행 단계 사람 보류(재개 요청 ${p.id})`, hold: true } : p;
+  const p = producerOf(r, st, get, c); return p && p.hold ? { id: p.id, title: `선행 단계 사람 보류(재개 요청 ${p.id})`, hold: true } : p;
 }
 // 2026-12-03 사용자 지적 'P4 PROJECT 343건 중 212건 완료인데 왜 P4 가 완료라고 판단하나': 요청 BATCH JOB 이 끝났어도 GATE 파일이 없으면 그 단계는 끝나지 않음.
 //   stuckOf = 선행 파일이 없고 만들 요청도 줄에 없는 요청의 앞 단계(P4) 정보와, 그 단계 결과 폴더(Doc/.../p4)나 단계 이름(제목)을 가리키는 보완 항목의 진행 수
@@ -386,12 +409,13 @@ function producerDone(r, allHist) {
  *  VM 코드만 고치는 안(감지기, 표시)은 단계 결과를 바꾸지 않아 세지 않음 */
 function fixesOf(gate, list) {
   const dir = path.posix.dirname(String(gate).replace(/\\/g, '/')).toLowerCase(); const lab = stageOf(gate); const re = lab ? new RegExp(`\\b${lab}\\b`) : null;
-  const hasDir = v => !!dir && dir !== '.' && new RegExp(`${dir.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:/|\\b)`).test(JSON.stringify(v || '').replace(/\\\\/g, '/').toLowerCase());
+  const dre = !!dir && dir !== '.' ? new RegExp(`${dir.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:/|\\b)`) : null; // 개선안 20261215030339_SELF: 정규식은 fixesOf 1번에 1개만 만듦(종전 안마다 만듦)
+  const hasDir = v => !!dre && dre.test(JSON.stringify(v || '').replace(/\\\\/g, '/').toLowerCase());
   const vmOnly = p => { const t = (p.targets || []).map(s => String(s).replace(/\\/g, '/')); return t.length > 0 && t.every(s => /(^|\/)tools\/VibeManager\//i.test(s)); };
   return (list || []).filter(p => p && p.id && (hasDir(p.targets) || (re && re.test(String(p.title || ''))) || (!vmOnly(p) && hasDir([p.evidence, p.before_after]))));
 }
 function stuckOf(r, st, allHist, x) {
-  if (!r || !r.after || fs.existsSync(path.resolve(P().root, r.after))) return null; const mk = producerOf(r, st, x && x.get); if (mk && !mk.hold) return null; // 사람 보류 단계는 GATE 미통과 표시를 그대로 둠
+  if (!r || !r.after || fs.existsSync(path.resolve(P().root, r.after))) return null; const mk = producerOf(r, st, x && x.get, x && x.rc); if (mk && !mk.hold) return null; // 사람 보류 단계는 GATE 미통과 표시를 그대로 둠
   const pd = producerDone(r, allHist); const lab = stageOf(r.after); if (!pd && !lab) return null;
   const F = x && x.list ? fixesOf(r.after, x.list()) : [];
   const ends = F.map(p => ({ p, e: ended(propState.lastOf(p, x.get, true) || p, x) })); const done = ends.filter(z => z.e);
@@ -438,7 +462,7 @@ function focusPark(st, x, list) {
   const inB = new Set(st ? [...(st.order || []), ...(st.ids || [])].map(String) : []); const out = [];
   const need = new Set(); for (const p of list || []) { const b = p && p.status === 'pending' ? blockOf(p, x.get) : null; if (b) need.add(b.id); } // 다른 안이 기다리는 원인 안은 보류하지 않음
   for (const p of list || []) {
-    if (!p || inB.has(p.id) || need.has(p.id) || p.park || urgent(p) || !waiting(p, x)) continue; const c = focusClass(p); if (c === 'P') continue;
+    if (!p || inB.has(p.id) || need.has(p.id) || p.park || urgent(p) || !pickable(p, x)) continue; const c = focusClass(p); if (c === 'P') continue;
     if (detFix(p)) continue; // 감지기 오판 고침 = 보류하지 않고 반영 줄에 둠
     if (inB.has(String(p.repairOf || '')) || (list || []).some(z => z && z.supersededBy === p.id && inB.has(z.id))) continue; // 묶음 항목을 다시 세운 안은 그 묶음에서 끝냄
     if (inB.has(String(p.plan || ''))) continue; // 2026-12-10 사용자 지시: 다단계 안(L4 단계 원장)의 하위 안은 부모 안이 이 배치 순서에 있으면 보류하지 않음(12-09 하위 안 2건 보류로 부모 2건 정체)
@@ -559,7 +583,7 @@ async function sessionDigests(st) {
 }
 function intakePrompt(st, x, dig) {
   dig = dig || {}; const hasDig = Object.keys(dig).length > 0;
-  const r = st.req; const pend = r.pending ? x.list().filter(p => waiting(p, x) && !urgent(p)).map(p => ({ id: p.id, title: p.title })) : [];
+  const r = st.req; const pend = r.pending ? x.list().filter(p => pickable(p, x) && !urgent(p)).map(p => ({ id: p.id, title: p.title })) : [];
   return ['.claude/agents/vm-orchestra.md 의 지킬 것을 따른다. 파일을 고치지 않는다(읽기만).',
     `이번 일은 사용자가 VMO 에 맡긴 BATCH JOB ${r.id}(${r.title})의 전체 범위 확정이다. 나중에 빠진 것이 나오지 않게 처음부터 전부 찾는다.`,
     '[요청 글]', r.text || '(없음)',
@@ -567,19 +591,20 @@ function intakePrompt(st, x, dig) {
     ...(pend.length ? ['[지금 대기 중인 개선안] 이 BATCH JOB에 넣을 id 를 include 에 적는다.', JSON.stringify(pend)] : []),
     '판정: ① 이미 반영된 것(코드, Doc/verify/_ENGINE_MASTER.md, tools/VibeManager/CHANGELOG.md 로 확인) = done 에 근거와 함께 ② 지금 다른 작업이 고치는 것 = items 에 넣되 evidence 에 적음 ③ 사람 결정이 있어야 하는 것 = human 에 질문과 함께 ④ 할 일 = items.',
     // 2026-12-07 사용자 지시 '권장안이 무슨 일을 하는지 설명이 없어 OK 만 하게 됨. 권장안 밖 선택지도 목록으로': 사람 결정 질문은 선택지(고르면 하는 일)와 권장 번호를 함께 받음(orch-decide.js 팝업이 목록으로 보임)
-    'human 항목마다 options 에 고를 수 있는 것을 2~5개 적는다. 각 선택지 = {"label": 단추 글(20자 안), "does": 고르면 실제로 하는 일과 바뀌는 파일 또는 화면(1문장)}. rec 에 권장 선택지 번호(0부터)를 적고, question 에는 무엇을 정하는지와 권장 이유를 적는다.',
+    'human 항목마다 options 에 고를 수 있는 것을 2~5개 적는다. 각 선택지 = {"label": 단추 글(20자 안), "does": 고르면 하는 일과 바뀌는 파일 또는 화면(1문장)}. rec 에 권장 선택지 번호(0부터)를 적고, question 에는 무엇을 정하는지와 권장 이유를 적는다.',
     `items 는 서로 겹치지 않게 나누고 최대 ${INTAKE_MAX}건. 각 항목: title, evidence(파일:줄 또는 세션 인용), targets(저장소 기준 경로, 새 파일은 '(신규)'), before_after, verify, rollback, impact fix 또는 core. 넘치면 남은 제목을 rest 에 적는다.`,
     require('./orch-improve').VERIFY_RULE,
     '개선이 아닌 작업(조사, 측정, 문서 작성, 자료 정리)도 items 에 넣는다. 이때 targets 는 결과 파일(예: Doc/verify/_REPORT_x.md (신규))이고 before_after 는 만들 내용, verify 는 확인 방법이다.',
     // 개선안 20261205140646_SELF: 작업 항목이 결함을 찾은 것을 반영 실패로 보지 않게 구분 값을 받음
-    '항목마다 work 를 적는다. 산출물만 만드는 작업(조사, 측정, 문서 작성, 자료 정리)은 true, 코드, 설정, 룰을 고치는 항목은 false. work true 항목의 verify 에는 산출물 존재와 형식 확인(산출물 파일 이름 포함)을 1개 이상 적고, 측정 기대값(위반 0, FAIL 0 등)은 다른 문장으로 나눈다.', '대상 아님: 실행 hook, .claude/settings, 작업 모드, DB 객체 적용, GSCM/, DB MODE 의 nscm-fe, nscm-be. 이런 것은 human 에 적는다.',
+    '항목마다 work 를 적는다. 산출물만 만드는 작업(조사, 측정, 문서 작성, 자료 정리)은 true, 코드, 설정, 룰을 고치는 항목은 false. work true 항목의 verify 에는 산출물 존재와 형식 확인(산출물 파일 이름 포함)을 1개 이상 적고, 측정 기대값(위반 0, FAIL 0 등)은 다른 문장으로 나눈다.', (() => { const w = require('./orch-selfcheck').pathWords(', '); /* 개선안 20261218022118_SELF: 프로젝트 경로. 값을 못 읽으면 pathWords 가 NSCM 값 */ return `대상 아님: 실행 hook, .claude/settings, 작업 모드, DB 객체 적용, ${w.asis}, DB MODE 의 ${w.febe}. 이런 것은 human 에 적는다.`; })(),
     '결과는 마지막에 JSON 블록 하나: {"summary": "n건 = 할 일 a, 반영됨 b, 사람 결정 c", "items": [], "include": [], "done": [{"title","why"}], "human": [{"title","question","options":[{"label","does"}],"rec":0}], "rest": []}'].join('\n');
 }
 async function intake(st, x) {
   // 2026-12-03 사용자 지시: 범위가 정해진 요청(컨설팅 결과 작업 = 등록한 개선안 id) = 범위 확정 AI 호출 없이 그 안들로 바로 플랜. 이미 끝났거나 반영 차례에 설 수 없는 안은 사유와 함께 뺌
   if (Array.isArray(st.req.ids) && st.req.ids.length) {
     if (st.req.unpark) for (const id of st.req.ids) { const p = x.get(id); if (p && p.park) { delete p.park; delete p.autoWaitMs; if (p.waitNote === PARK_NOTE) p.waitNote = ''; x.save(p); } } // 재취합 요청이 시작하면 보류를 품
-    const ids = [], out = []; for (const id of st.req.ids) { const p = x.get(id); const why = !p ? '안 없음' : ended(p, x) || (waiting(p, x) ? '' : `대기 아님(${p.status})`); if (why) out.push(`${id} ${why}`); else ids.push(id); }
+    const asked = exText(String(st.req.title || ''), exWords(x)); // 제외 주제를 제목에 적은 요청(예: PowerBuilder 상세 재개)
+    const ids = [], out = []; for (const id of st.req.ids) { const p = x.get(id); const why = !p ? '안 없음' : ended(p, x) || (!waiting(p, x) ? `대기 아님(${p.status})` : !asked && exOut(p, x) ? '사용자 제외 주제' : ''); if (why) out.push(`${id} ${why}`); else ids.push(id); }
     st.ids = uniq(ids); st.scopeNote = `요청에 적힌 안 ${st.req.ids.length}건 중 ${st.ids.length}건${out.length ? `, 뺀 안 ${out.join(' / ')}` : ''}`.slice(0, 400); st.done = []; st.human = []; st.rest = []; st.fixedAt = nowLocal(x.now);
     if (!st.ids.length) { mdWrite(st, x, `마무리 ${nowLocal(x.now)}: 할 일 0건. ${st.scopeNote}`); try { fs.unlinkSync(stF()); } catch { /* 없음 */ } gateCheck(st, x); x.say(`BATCH JOB ${st.req.title}: 할 일 0건(${st.scopeNote})`); return { phase: 'closed', id: st.id, ended: 0, total: 0, deferred: [] }; }
     st.phase = 'plan'; writeJson(stF(), st); mdWrite(st, x); x.say(`BATCH JOB ${st.req.title}: 범위 ${st.ids.length}건(요청에 적힌 안)`); return null;
@@ -596,7 +621,7 @@ async function intake(st, x) {
   }
   const now = new Map(x.list().map(p => [p.id, p])); const ids = [];
   for (const it of out.items.slice(0, INTAKE_MAX)) { if (!it || !it.title || !it.evidence || !Array.isArray(it.targets) || !it.targets.length) continue; const a = x.imp.add(Object.assign({}, it, { selfKey: `BQ|${st.req.id}`, check: 'BQ', work: it.work === true }), 'self'); const id = a && (a.id || (a.status === 'pending' ? a.dup : '')); if (id) ids.push(id); }
-  for (const id of Array.isArray(out.include) ? out.include.map(String) : []) if (now.has(id) && waiting(now.get(id), x)) ids.push(id);
+  for (const id of Array.isArray(out.include) ? out.include.map(String) : []) if (now.has(id) && pickable(now.get(id), x)) ids.push(id);
   st.ids = uniq(ids); st.scopeNote = String(out.summary || '').slice(0, 400); st.done = (out.done || []).slice(0, 60); st.human = (out.human || []).slice(0, 40); st.rest = [...(out.rest || []), ...out.items.slice(INTAKE_MAX).map(i => i && i.title)].filter(Boolean).slice(0, 60); st.fixedAt = nowLocal(x.now);
   if (!st.ids.length) { mdWrite(st, x, `마무리 ${nowLocal(x.now)}: 할 일 0건. ${st.scopeNote}`); try { fs.unlinkSync(stF()); } catch { /* 없음 */ } gateCheck(st, x); x.say(`BATCH JOB ${st.req.title}: 할 일 0건(반영됨 ${st.done.length}, 사람 결정 ${st.human.length})`); return { phase: 'closed', id: st.id, ended: 0, total: 0, deferred: [] }; }
   st.phase = 'plan'; writeJson(stF(), st); mdWrite(st, x); x.say(`BATCH JOB ${st.req.title}: 범위 확정 ${st.ids.length}건(반영됨 ${st.done.length}, 사람 결정 ${st.human.length})`); return null;
@@ -633,6 +658,19 @@ function timesOf(p, q, endWhy, now) {
   if (endWhy) { const h = (z.history || []).map(e => atMs(e.at)).filter(Boolean); end = Number(z.appliedMs) || (h.length ? h[h.length - 1] : 0); }
   const step = endWhy ? '' : stepOf(z); const fixed = !endWhy && aiDone(z); const run = step && start ? (fixed ? Number(z.aiEndMs) : now) - start : 0; return { start, end, sec: end && start && end >= start ? Math.round((end - start) / 1000) : Math.round(Math.max(0, run) / 1000), step, fixed };
 }
+// 개선안 20261213170858_SELF(R587): 항목 소요를 반영 전 점검(autoMs → applyStartMs), AI(→ aiEndMs), 게이트와 대기(→ appliedMs 또는 마지막 기록), PC 절전(watch.suspend 겹침)으로 나눔.
+//   시각이 없는 구간 = null(미측정). 절전과 겹친 시간은 그 구간에서 빼고 sleep 에 더함. 다시 세운 안(q)이 있으면 처음 안(p)과 시도별로 더함
+const sleepsOf = () => { const out = []; try { const ev = require('./orch-events'); for (const e of (ev && ev.tail ? ev.tail(2 * 1024 * 1024) : [])) if (e && e.type === 'watch.suspend' && Number(e.to_ms) > Number(e.from_ms)) out.push([Number(e.from_ms), Number(e.to_ms)]); } catch (e) { errlog.note('orch-batch', 'sleeps', e); } return out; };
+const overlapMs = (a, b, sl) => sl.reduce((s, [f, t]) => s + Math.max(0, Math.min(b, t) - Math.max(a, f)), 0);
+function phasesOf(p, q, sleeps) {
+  const sl = Array.isArray(sleeps) ? sleeps : []; const tries = p ? (q && q !== p ? [p, q] : [p]) : []; const r = { check: null, ai: null, gate: null, sleep: null, tries: tries.length };
+  const add = (k, a, b) => { if (!(a > 0 && b > 0 && b >= a)) return; const ov = overlapMs(a, b, sl); r[k] = (r[k] || 0) + Math.round((b - a - ov) / 1000); r.sleep = (r.sleep || 0) + Math.round(ov / 1000); };
+  for (const z of tries) { const h = (z.history || []).map(e => atMs(e.at)).filter(Boolean); const end = Number(z.appliedMs) || (h.length ? h[h.length - 1] : 0);
+    const a0 = Number(z.autoMs) || 0, a1 = Number(z.applyStartMs) || 0, a2 = Number(z.aiEndMs) || 0; add('check', a0, a1); add('ai', a1, a2); add('gate', a2, end); }
+  const ks = ['check', 'ai', 'gate', 'sleep'].filter(k => r[k] != null); r.longest = ks.length ? ks.reduce((m, k) => (r[k] > r[m] ? k : m), ks[0]) : ''; return r;
+}
+const PHASE_NAME = { check: '반영 전 점검', ai: 'AI', gate: '게이트와 대기', sleep: 'PC 절전' };
+const phaseText = r => ['check', 'ai', 'gate', 'sleep'].map(k => `${PHASE_NAME[k]} ${r[k] == null ? '미측정' : r[k] + '초'}`).join(', ');
 const median = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : 0; };
 /** 남은 시간 계산. 이 BATCH JOB 에서 끝난 반영 3건 이상이면 그 중앙값, 아니면 최근 VMO 반영 20건 중앙값. 표본 3건 미만이면 계산하지 않음 */
 function etaOf(rows, list, now, turns) {
@@ -656,8 +694,17 @@ function projOf(st, q, allHist, x) {
   const left = q.filter(r => reqBase(r.id) === b && !r.gateOf); const done = [...new Set(allHist.filter(h => h.topic === '요청' && !isGate(h.id) && reqBase(h.id) === b).map(h => h.id))];
   const total = done.length + (run && reqBase(run.id) === b ? 1 : 0) + left.length; if (total < 2) continue;
   const title = String((run || head).title || '').replace(/ GATE 판정$/, '');
-  return { base: b, title, group: wordPrefix([title, ...left.map(r => String(r.title || ''))]), running: !!run, gate: !!gateRun && !run, after: run ? '' : String(head.after || ''), ready: !!run || ready(head), done: done.length, total, pct: Math.floor(done.length / total * 100), stuck: !run && !gateRun && !ready(head) ? stuckOf(head, st, allHist, x) : null }; }
+  const dl = deferLeftOf(allHist, b, x);
+  return { base: b, title, group: wordPrefix([title, ...left.map(r => String(r.title || ''))]), running: !!run, gate: !!gateRun && !run, after: run ? '' : String(head.after || ''), ready: !!run || ready(head), done: done.length, total, pct: Math.floor(done.length / total * 100), stuck: !run && !gateRun && !ready(head) ? stuckOf(head, st, allHist, x) : null, deferLeft: dl.length, deferIds: dl, deferNote: dl.length ? `요청 항목 끝, 넘긴 항목 ${dl.length}건 진행 중` : '' }; }
   return null;
+}
+/** 개선안 20261213214132_SELF: 마무리된 요청(batch_history.jsonl 같은 바탕, GATE 판정 뺌)이 다음 BATCH JOB 으로 넘긴 추가 항목(deferred) 중 아직 끝나지 않은 id.
+ *  끝 판정 = ended()(목록 항목과 같은 기준). 안 파일이 없으면 세지 않음. x.get 이 없으면 빈 목록 */
+function deferLeftOf(allHist, b, x) {
+  if (!x || typeof x.get !== 'function') return [];
+  const ids = [...new Set(allHist.filter(h => h.topic === '요청' && !isGate(h.id) && reqBase(h.id) === b).flatMap(h => Array.isArray(h.deferred) ? h.deferred : []).map(String))];
+  const xe = typeof x.eligible === 'function' ? x : Object.assign({}, x, { eligible: () => true }); // eligible 없이 부르면 대기 안을 끝나지 않은 것으로 셈
+  return ids.filter(id => { const p = xe.get(id); if (!p) return false; return !ended(propState.lastOf(p, xe.get, true) || p, xe); });
 }
 /** 개선안 20261216031558_SELF: view 1번 안에서는 x.list() 결과로 id 별 표를 만들어 get 이 표를 먼저 씀. 표에 없는 id 만 1번 읽고 기억함.
  *  계산이 끝나면 표를 버리므로 파일을 바꾸면 다음 계산에 나옴. 사례 = 안 513건 view 1번에 행마다, 남은 안마다, eid 에서 x.get 이 같은 파일을 다시 읽음.
@@ -685,10 +732,11 @@ const view = once(function view(x0) {
   const c = cfg(); const scopeTo = st && st.phase === 'scope' ? Math.min(Number(st.newMs) + c.batchSettleMin * 60000, Number(st.ms) + c.batchScopeMaxMin * 60000) : 0;
   const drow = id => { const p = x.get(id); return { id, title: (p && p.title) || '' }; };
   // 2026-12-11 사용자 지시 'VMO 창 BATCH JOB 카드에 보류 건수 표시': 끝난 항목 중 보류 4종 건수(orch-slow.js 시간 초과 보류, 시간 초과 SKIP, 앞 차례 보류, 보완 프로젝트 보류)
-  const heldOf = k => rows.filter(r => typeof r.ended === 'string' && r.ended.indexOf(k) === 0).length; const held = { slow: heldOf('시간 초과 보류'), skip: heldOf('시간 초과 SKIP'), dep: heldOf('앞 차례 시간 초과 보류'), proj: heldOf('보완 프로젝트로 보류') }; held.n = held.slow + held.skip + held.dep + held.proj;
+  const held = heldCount(rows.map(r => r.ended));
   const prog = st ? { held, total: rows.length, done: fin, applied: rows.filter(r => r.ended === '반영').length, other: fin - rows.filter(r => r.ended === '반영').length, failed: rows.filter(r => !r.ended && r.status === 'apply-failed').length, retried: (st && st.retried) || 0, pct: rows.length ? Math.floor(fin / rows.length * 100) : 0, stages: order, stage: pi, cur, next, eta: st.phase === 'run' && !st.paused ? etaOf(rows, list, now, turns) : null, par: parInfo, curs: rows.filter(r => !r.ended && r.step), since: Number(st.ms) || 0, scopeTo, deferredRows: [...(st.deferred || []).map(drow), ...skipped(st.id).map(k => ({ id: k.from, title: `${k.title} (등록 안 함: ${k.why})` }))], now } : null;
-  let proj = null; try { proj = projOf(st, reqs(), allHist, x); } catch (e) { errlog.note('orch-batch', 'proj', e); }
-  return { proj, on: on(), par: par(), parMax: PAR_MAX, parNote: parNote && now - parNote.ms < 600000 ? parNote.text : '', prog, st: st ? { id: st.id, topic: st.topic, phase: st.phase, at: st.at, fixedAt: st.fixedAt || '', title: (st.req && st.req.title) || '', paused: !!st.paused, scopeNote: st.scopeNote || '', planNote: st.planNote || '', rows, deferred: (st.deferred || []).length, human: st.human || [], done: (st.done || []).length, file: `.vibe/orch/batches/${st.id}.md` } : null, reqs: reqs().map(r => ({ id: r.id, title: r.title, at: r.at, after: r.after || '', gate: r.gate || '', ready: !r.after || fs.existsSync(path.resolve(P().root, r.after)), orphan: orphanOf(r, st, x.get), producer: producerView(r, st, x.get), why: getWaitWhy(now) })), hist };
+  const rq = reqs(); x.rc = { root: P().root, reqs: rq, get: x.get }; // 개선안 20261215030339_SELF: view 1번에 batch_requests.json 을 1번만 읽음(종전 대기 줄 8건에 14번)
+  let proj = null; try { proj = projOf(st, rq, allHist, x); } catch (e) { errlog.note('orch-batch', 'proj', e); }
+  return { proj, on: on(), par: par(), parMax: PAR_MAX, parNote: parNote && now - parNote.ms < 600000 ? parNote.text : '', prog, st: st ? { id: st.id, topic: st.topic, phase: st.phase, at: st.at, fixedAt: st.fixedAt || '', title: (st.req && st.req.title) || '', paused: !!st.paused, scopeNote: st.scopeNote || '', planNote: st.planNote || '', rows, deferred: (st.deferred || []).length, human: st.human || [], done: (st.done || []).length, file: `.vibe/orch/batches/${st.id}.md` } : null, reqs: rq.map(r => ({ id: r.id, title: r.title, at: r.at, after: r.after || '', gate: r.gate || '', ready: !r.after || fs.existsSync(path.resolve(P().root, r.after)), orphan: orphanOf(r, st, x.get, x.rc), producer: producerView(r, st, x.get, x.rc), why: getWaitWhy(now) })), hist };
 });
 /** BATCH JOB을 한 단계 진행한다. x = { list(), get(id), save(p), eligible(p), agent, detect?() → {more}, say?, now? } 반환 { phase, id, … } */
 let running = false;
@@ -710,8 +758,8 @@ async function closeIfDone(x0) {
 async function tickOnce(x0) {
   if (!on() || running) return { off: true }; running = true;
   try {
-    const x = Object.assign({ say() { } }, x0); x.now = x.now || Date.now(); const c = cfg(); const all = x.list(); let st = state();
-    const free = () => all.filter(p => waiting(p, x) && !urgent(p));
+    const x = Object.assign({ say() { } }, x0); x.now = x.now || Date.now(); x.exWords = exWords(); const c = cfg(); const all = x.list(); let st = state(); // 제외 낱말은 호출마다 1번 읽음
+    const free = () => all.filter(p => pickable(p, x) && !urgent(p));
     // 2026-12-02 사용자 지시('설치와 상관없이 진행할 수 있는 부분은 전체 진행'): 요청 after = 저장소 기준 파일. 그 파일이 생겨야 시작(앞 단계 결과). 줄 순서는 그대로, 조건이 안 된 요청은 건너뜀
     const readyIdx = () => reqs().findIndex(r => !r.after || fs.existsSync(path.resolve(P().root, r.after)));
     if (!st && readyIdx() >= 0) {
@@ -744,8 +792,8 @@ async function tickOnce(x0) {
       let more = false; if (st.topic === '속도' && x.detect) { try { const d = await x.detect(); more = !!(d && d.more); if (d && d.added) st.newMs = Date.now(); } catch (e) { errlog.note('orch-batch', 'detect', e); } if (!afterWait(st)) return goneRes(st); if (st.paused) { writeJson(stF(), st); return { phase: st.phase, paused: true, id: st.id }; } }
       const over = x.now - st.ms >= c.batchScopeMaxMin * 60000;
       if (!over && (more || x.now - st.newMs < c.batchSettleMin * 60000)) { writeJson(stF(), st); return { phase: 'scope', id: st.id, n: st.ids.length }; }
-      const now2 = x.list().filter(p => waiting(p, x) && !urgent(p) && topicOf(p) === st.topic && !st.ids.includes(p.id)).map(p => p.id); st.ids = uniq([...st.ids, ...now2]);
-      st.phase = 'plan'; st.fixedAt = nowLocal(x.now); writeJson(stF(), st); mdWrite(st, x); x.say(`${st.topic} BATCH JOB ${st.id}: 범위 확정 ${st.ids.length}건`);
+      const now2 = x.list().filter(p => pickable(p, x) && !urgent(p) && topicOf(p) === st.topic && !st.ids.includes(p.id)).map(p => p.id); st.ids = uniq([...st.ids, ...now2]);
+      st.phase = 'plan'; st.fixedAt = nowLocal(Date.now()); writeJson(stF(), st); mdWrite(st, x); x.say(`${st.topic} BATCH JOB ${st.id}: 범위 확정 ${st.ids.length}건`);
     }
     if (st.phase === 'plan') {
       let order = null; const left = st.ids.filter(id => !ended(x.get(id), x));
@@ -759,24 +807,31 @@ async function tickOnce(x0) {
         else if (st.planTries < 2) { writeJson(stF(), st); return { phase: 'plan', retry: true, id: st.id }; }
       }
       st.order = order || st.ids.slice(); if (!order) st.planNote = left.length > 1 ? '플랜 결과 없음, 등록 순서로 진행' : '항목 1건 이하, 등록 순서';
+      l4Front(st, x.get); // 앞선 L4 안 먼저(개선안 20261205140212_VISION)
       if (st.req && st.req.confirm) { st.phase = 'confirm'; writeJson(stF(), st); mdWrite(st, x); x.say(`BATCH JOB ${st.req.title}: 플랜 ${st.order.length}건. 사용자 확인 대기`); return { phase: 'confirm', id: st.id }; }
-      st.phase = 'run'; st.runMs = x.now; st.lastEndMs = x.now; st.endedN = 0; startSha(st, x); writeJson(stF(), st); mdWrite(st, x); x.say(`${st.topic} BATCH JOB ${st.id}: 플랜 확정, ${st.order.length}건 순차 진행`);
+      // 개선안 20261217231547_INC: x.now 는 tick 시작 값이라 intake, 플랜 Claude 대기(23:00:04 → 23:08:39)가 빠짐. run 시작은 대기 뒤 지금 시각
+      const runAt = Date.now(); st.phase = 'run'; st.runMs = runAt; st.lastEndMs = runAt; st.endedN = 0; startSha(st, x); writeJson(stF(), st); mdWrite(st, x); x.say(`${st.topic} BATCH JOB ${st.id}: 플랜 확정, ${st.order.length}건 순차 진행`);
     }
     if (st.paused) return { phase: st.phase, paused: true, id: st.id }; // AI 대기 중 사람이 멈춤 = 플랜 결과까지 쓰고 진행은 다음 resume 뒤
     if (st.phase === 'run') {
       const list = x.list();
       // 실패해 다시 세운 안은 같은 목록의 끝에
-      for (const p of list) if (!st.order.includes(p.id) && (st.order.includes(p.repairOf) || list.some(q => q.supersededBy === p.id && st.order.includes(q.id)))) { st.order.push(p.id); if (p.batchWait) { release(p, x); } }
+      // 2026-12-17 사용자 지시 'BATCH JOB 진행속도가 너무 느립니다. 전체 마무리': B20261216_051801 이 반영 시작 뒤 다시 세운 안 48건을 목록 끝에 더해(2단계 8건, 3단계 1건) 끝나지 않음.
+      //   다시 세운 안의 단계(repairOf 를 거슬러 센 수)가 orch.batchRepairDepthMax(기본 1)를 넘으면 목록에 넣지 않고 마무리 뒤 일괄(아래 deferred)로 넘김
+      const rMax = Number(cfg().batchRepairDepthMax); const rDepth = p => { let d = 0, c = p; while (c && c.repairOf && d < 20) { d++; c = x.get(c.repairOf); } return d; };
+      for (const p of list) if (!st.order.includes(p.id) && (st.order.includes(p.repairOf) || list.some(q => q.supersededBy === p.id && st.order.includes(q.id)))) { if (rMax >= 0 && rDepth(p) > rMax) continue; st.order.push(p.id); if (p.batchWait) { release(p, x); } }
       // 2026-12-10 사용자 지시: 다단계 안의 하위 안(plan = 부모 안 id)은 부모 안이 이 순서에 있으면 같은 목록 끝에. 이미 재취합 보류된 하위 안은 보류를 풀어 넣음
       for (const p of list) if (p && p.plan && !st.order.includes(p.id) && st.order.includes(String(p.plan)) && p.status === 'pending') { if (p.park) unparkPlanChild(p, st, x); st.order.push(p.id); if (p.batchWait) release(p, x); }
       { const rt = retryFailed(st, x); if (rt.length) { st.retried = (st.retried || 0) + rt.length; st.retryLog = [...(st.retryLog || []), ...rt.map(r => ({ at: nowLocal(x.now), id: r.id, n: r.n, why: r.why }))].slice(-50); } }
       const ends = st.order.map(id => ended(x.get(id), x)); const n = ends.filter(Boolean).length; if (n !== st.endedN) { st.endedN = n; st.lastEndMs = x.now; }
+      st.shownN = st.order.filter(id => shownEnded(id, x)).length; // 개선안 20261213213047_SELF: 카드와 같은 셈(U37 비교용). endedN, 마무리 조건은 그대로
       // 개선안 20261216000730_INC: AI 한도, 메모리 부족 멈춤(markHold) 뒤 첫 tick = 정체 시계를 지금으로. 멈춤 구간은 정체 시간에 넣지 않음
       if (st.held && typeof st.held === 'object') { st.holdLog = [...(Array.isArray(st.holdLog) ? st.holdLog : []), { from: st.held.at, to: nowLocal(x.now), why: st.held.why }].slice(-50); delete st.held; st.lastEndMs = x.now; writeJson(stF(), st); }
       // 마지막으로 목록 항목이 끝난 뒤(없으면 run 시작 뒤) 반영된 긴급 안(hardUrgent 제외). pick 이 urgentTurns 건 이상이면 목록 항목에 차례를 줌
       { const since = Math.max(Number(st.lastEndMs) || 0, Number(st.runMs) || 0); const ui = list.filter(p => p && p.status === 'applied' && Number(p.appliedMs) > since && !st.order.includes(p.id) && urgent(p) && !hardUrgent(p)).map(p => p.id); st.urgentN = ui.length; st.urgentIds = ui.slice(-10); }
       // 목록에 없는 새 안 = 마무리 뒤 일괄. 이 BATCH JOB 대기로 한 번 적은 안은 다시 저장하지 않음(2026-12-14: 15분마다 245건을 다시 저장하고 저장마다 개선안 목록을 다시 그려 VM 창이 4~14분 멈춤). 대기 시각이 지나도 pick 이 목록 밖 안을 반영 차례에 넣지 않음
-      for (const p of list) { if (st.order.includes(p.id) || urgent(p) || !waiting(p, x)) continue; if (!st.deferred.includes(p.id)) st.deferred.push(p.id); if (p.batchWait !== st.id) { const q = x.get(p.id); if (q) { q.autoWaitMs = x.now + 1200000; q.batchWait = st.id; q.waitNote = `BATCH JOB ${st.id} 마무리 뒤 일괄 진행`; x.save(q); } } }
+      st.deferred = (st.deferred || []).filter(id => !exOut(x.get(id), x)); // 제외 주제 안은 미룬 항목에서도 뺌(R464)
+      for (const p of list) { if (st.order.includes(p.id) || urgent(p) || !pickable(p, x)) continue; if (!st.deferred.includes(p.id)) st.deferred.push(p.id); if (p.batchWait !== st.id) { const q = x.get(p.id); if (q) { q.autoWaitMs = x.now + 1200000; q.batchWait = st.id; q.waitNote = `BATCH JOB ${st.id} 마무리 뒤 일괄 진행`; x.save(q); } } }
       const stuck = x.now - st.lastEndMs >= c.batchStuckHours * 3600000; const force = stuck || !!st.closeAsked;
       // 개선안 20261204092412_SELF(R394): 진행 중 = stepOf 단계가 있는 항목(반영 전 점검, 실행 결과 대기 포함). 종전 applying 만 봄
       //   사용자 중단 뒤에는 runStageNext 가 실행 단계를 부르지 않아 runItem 항목을 기다리면 닫히지 않으므로 뺌
@@ -788,8 +843,11 @@ async function tickOnce(x0) {
         //   (12-05 15:09:05 마무리 때 179건이 대기 시한 15:29:05 로 남음). 파일을 다시 읽어 표시가 있는 안을 전부 풀고, 새로 붙었다 풀린 수를 기록(lateMarked)
         const ids0 = new Set(list.filter(p => p.batchWait === st.id).map(p => p.id)); let fresh = list; try { fresh = x.list(); } catch (e) { errlog.note('orch-batch', 'closeRelist', e); }
         let relN = 0; let lateN = 0; for (const p of fresh) if (p && p.batchWait === st.id) { release(p, x); relN++; if (!ids0.has(p.id)) lateN++; }
-        mdWrite(st, x, `마무리 ${nowLocal(x.now)} · 끝 ${n}/${st.order.length}건${left.length ? ` · 끝나지 않음 ${left.map(id => `${id}[${leftSteps[id]}]`).join(', ')}(${st.closeAsked ? `사용자 중단 ${st.closeAsked}` : `${c.batchStuckHours}시간 동안 끝난 항목 없음`})` : ''}${(st.extraNotes || []).length ? ` · 플랜이 적은 범위 밖: ${st.extraNotes.join(' / ')}` : ''}`);
-        try { fs.appendFileSync(path.join(orch(), 'batch_history.jsonl'), JSON.stringify({ id: st.id, topic: st.topic, at: st.at, end: nowLocal(x.now), ...(st.req ? { title: st.req.title || '', gate: st.req.gate || '', ...(st.req.role ? { role: st.req.role } : {}) } : {}), n: st.order.length, done: ends.filter(e => e === '반영').length, ended: n, left, ...(left.length ? { leftSteps } : {}), deferred: st.deferred, released: relN, lateMarked: lateN }) + '\n', 'utf8'); } catch (e) { errlog.note('orch-batch', 'history', e); }
+        // 개선안 20261213170858_SELF: 항목별 구간 소요(phasesOf)와 소요 상위 5건의 가장 긴 구간
+        let phases = {}; let phTop = []; try { const sl = sleepsOf(); for (const id of st.order) { const p = x.get(id); if (!p) continue; const q = propState.lastOf(p, x.get, true) || p; phases[id] = phasesOf(p, q, sl); }
+          phTop = Object.entries(phases).map(([id, r]) => ({ id, sec: ['check', 'ai', 'gate', 'sleep'].reduce((s, k) => s + (r[k] || 0), 0), longest: r.longest })).filter(e => e.sec > 0).sort((a, b) => b.sec - a.sec).slice(0, 5); } catch (e) { errlog.note('orch-batch', 'phases', e); phases = {}; phTop = []; }
+        const hc = heldCount(ends); mdWrite(st, x, `마무리 ${nowLocal(x.now)} · 끝 ${n}/${st.order.length}건${heldText(hc)}${phTop.length ? ` · 소요 상위 ${phTop.map(e => `${e.id} ${e.sec}초(가장 긴 구간 ${PHASE_NAME[e.longest] || '미측정'}; ${phaseText(phases[e.id])})`).join(' / ')}` : ''}${left.length ? ` · 끝나지 않음 ${left.map(id => `${id}[${leftSteps[id]}]`).join(', ')}(${st.closeAsked ? `사용자 중단 ${st.closeAsked}` : `${c.batchStuckHours}시간 동안 끝난 항목 없음`})` : ''}${(st.extraNotes || []).length ? ` · 플랜이 적은 범위 밖: ${st.extraNotes.join(' / ')}` : ''}`);
+        try { fs.appendFileSync(path.join(orch(), 'batch_history.jsonl'), JSON.stringify({ id: st.id, topic: st.topic, at: st.at, end: nowLocal(x.now), ...(st.req ? { title: st.req.title || '', gate: st.req.gate || '', ...(st.req.role ? { role: st.req.role } : {}) } : {}), n: st.order.length, done: ends.filter(e => e === '반영').length, ended: n, held: hc, left, ...(left.length ? { leftSteps } : {}), deferred: st.deferred, released: relN, lateMarked: lateN, phases, phaseTop: phTop }) + '\n', 'utf8'); } catch (e) { errlog.note('orch-batch', 'history', e); }
         try { fs.unlinkSync(stF()); } catch { /* 없음 */ }
         gateCheck(st, x);
         try { regateOnClose(st, x); } catch (e) { errlog.note('orch-batch', 'regateOnClose', e); }
@@ -862,9 +920,26 @@ function failInfo(p, q, get) {
   const d = rp && rp.decision; const act = (q && q.status === 'apply-failed') ? (d === 'stop' ? '사람 판단 필요' : d === 'retry' ? '다시 시도 대기' : '원인 확인 중') : (q && q.status === 'applied') ? '보완 뒤 반영' : (q && q.id !== p.id) ? '고친 안으로 다시 시도' : '다시 시도';
   return { what: failWhat(last).replace(/^반영 실패\s*/, '').slice(0, 300), cause: String((rp && rp.cause) || '').slice(0, 300), act, retries, fixes: chain.length - 1 };
 }
+// 개선안 20261205140212_VISION: 진단 사다리가 같은 묶음 L4 안을 다시 만들지 않고 앞선 안을 먼저 반영하게 함(orch-ladder.js update)
+/** l4First 표시가 붙은 대기 L4 안과 그 안의 끝나지 않은 앞 차례(deps)를 순서의 첫 남은 자리로 옮김. 반환 옮긴 id 목록(이미 맨 앞이면 빈 목록) */
+function l4Front(st, get) {
+  if (!st || !Array.isArray(st.order)) return []; const on1 = new Set(st.order); const ps = st.order.map(id => get(id)).filter(p => p && p.l4First && p.level === 'L4' && p.status === 'pending' && !p.park).sort((a, b) => Number(a.l4First) - Number(b.l4First)); if (!ps.length) return [];
+  const block = []; const seen = new Set(); const put = id => { if (seen.has(id) || !on1.has(id)) return; seen.add(id); for (const d of depsOf(st, id)) if (!depDone(d, get)) put(d); block.push(id); };
+  for (const p of ps) put(p.id); const rest = st.order.filter(id => !seen.has(id)); let i = rest.findIndex(id => !depDone(id, get)); if (i < 0) i = rest.length;
+  const next = [...rest.slice(0, i), ...block, ...rest.slice(i)]; const was = st.order.filter(id => !depDone(id, get)); const will = next.filter(id => !depDone(id, get)); if (was.every((id, k) => id === will[k])) return [];
+  st.order = next; return block;
+}
+/** 대기 L4 안 1건의 차례 올림. 지금 목록에 있으면 바로 옮기고, 없으면 표시만 남겨 다음 BATCH JOB 플랜에서 맨 앞에 섬. 반환 { ok, moved, why } */
+function l4First(id, imp) {
+  if (!on() || !imp) return { ok: false, moved: [], why: 'BATCH JOB 꺼짐' }; const p = imp.get(id); if (!p || p.status !== 'pending' || p.level !== 'L4') return { ok: false, moved: [], why: '대기 L4 안 아님' };
+  if (!p.l4First) { p.l4First = Date.now(); (p.history = p.history || []).push({ at: nowLocal(), by: 'VMO', what: '같은 묶음 재발: 새 L4 진단 대신 이 안을 BATCH JOB 맨 앞으로 올림' }); imp.save(p); }
+  if (running) return { ok: true, moved: [], why: 'BATCH JOB 점검 중, 다음 사다리 점검에서 옮김' }; // 점검 중 쓰면 그 점검이 처음 읽은 순서로 덮어씀
+  const st = state(); if (!st || st.phase !== 'run' || !(st.order || []).includes(id)) return { ok: true, moved: [], why: '지금 목록에 없음, 다음 플랜에서 맨 앞' };
+  const moved = l4Front(st, i => imp.get(i)); if (moved.length) writeJson(stF(), st); return { ok: true, moved, why: '' };
+}
 /** 재취합 보류된 다단계 하위 안의 보류를 풂(보류 표시, 대기 시한, 대기 사유, 재취합 요청 ids). 2026-12-10 사용자 지시 */
 function unparkPlanChild(p, st, x) {
-  const q = x.get(p.id); if (!q || !q.park) return; unparkAs(q, x, `BATCH JOB ${st.id}: 부모 안 ${q.plan} 이 이 배치 순서에 있어 재취합 보류를 풀고 목록 끝에 넣음`);
+  const q = x.get(p.id); if (!q || !q.park) return; unparkAs(q, x, `BATCH JOB ${st.id}: 부모 안 ${q.plan} 이 이 배치 순서에 들어서 재취합 보류를 풀고 목록 끝에 넣음`);
   p.park = undefined; p.autoWaitMs = 0; x.say(`BATCH JOB ${st.id}: 다단계 하위 안 ${p.id} 보류 풀고 목록 끝에 넣음(부모 ${q.plan})`);
 }
 /** 안 q 의 재취합 보류(보류 표시, 대기 시한, 대기 사유, 재취합 요청 ids)를 풀고 이력에 what 을 적음 */
@@ -952,7 +1027,9 @@ const SHARED = /^doc\/verify\/_(?:engine_master|checker_defects)\.md$|\/changelo
 /** 겹침 판정용 대상. own = 직접 대상, all = 자동으로 더한 시험까지(기록 문서 SHARED 제외) */
 const filesOf = memoOf('files', p => { const own = tgt(p).filter(f => !SHARED.test(f)); return { own, all: [...own, ...(p.testsAdded || []).map(t => pt.norm(t).toLowerCase()).filter(f => f && !SHARED.test(f))] }; });
 /** 두 안의 대상(filesOf)이 겹치는가 */
-const overlap = (a, b) => a.own.some(f => b.all.includes(f)) || b.own.some(f => a.all.includes(f));
+// 개선안 20261217155455_SELF: 폴더 대상과 그 폴더 안 파일 대상도 겹침(종전 = 경로 글자가 같을 때만)
+const samePath = (x, y) => { const a = String(x).replace(/\/+$/, ''), b = String(y).replace(/\/+$/, ''); return a === b || pt.under(a, b) || pt.under(b, a); };
+const overlap = (a, b) => a.own.some(f => b.all.some(g => samePath(f, g))) || b.own.some(f => a.all.some(g => samePath(f, g)));
 /** 병렬 대상 아님 사유. 병렬로 할 수 있으면 '' */
 function noPar(p) {
   if (!p) return '안 없음'; if (p.runStage) return '실행 단계 항목'; if (p.noWave) return '병렬에서 되돌려져 1건씩'; if (p.level === 'L4') return 'L4'; const t = tgt(p); if (!t.length) return '대상 없음'; if (t.some(x => /[*/]$/.test(x))) return '폴더 대상';
@@ -1028,7 +1105,7 @@ function writeOpen() {
   try {
     const dir = path.join(orch(), 'proposals'); const rows = [];
     for (const n of fs.readdirSync(dir).filter(x => x.endsWith('.json')).sort()) { const p = readJson(path.join(dir, n), null); if (!p || !p.id || !OPEN_ST.test(String(p.status || ''))) continue; rows.push(`- ${p.id} | ${String(p.title || '').replace(/\s+/g, ' ').slice(0, 200)} | 대상: ${(p.targets || []).map(String).filter(t => !isTestT(t)).join(', ')}`); }
-    fs.writeFileSync(openF(), [`# 끝나지 않은 개선안 ${rows.length}건(${nowLocal()})`, '', ...rows, ''].join('\n'), 'utf8'); return true;
+    require('./fs-retry').writeFileAtomic(openF(), [`# 끝나지 않은 개선안 ${rows.length}건(${nowLocal()})`, '', ...rows, ''].join('\n'), 'utf8'); return true;
   } catch (e) { errlog.note('orch-batch', 'writeOpen', e); return false; }
 }
 /** opt.incident(사건 조치, 개선안 20261130142048_INC) = 사건 번호. 이때 출처 incident, sig 제목, impact core 는 등록하지 않고 제목만 기록. 없으면 반영 경로 그대로 */
@@ -1087,4 +1164,4 @@ function note() {
     st ? `지금 BATCH JOB ${st.id}(${st.topic}) 단계 ${st.phase}, 항목 ${(st.order || st.ids).length}개.${fs.existsSync(mdF(st.id)) ? ` 목록 .vibe/orch/batches/${st.id}.md` : ''}` :'지금 진행 중인 BATCH JOB 없음.',
     '개선안을 반영하는 중에 이 안의 대상 밖에서 더 필요한 것을 찾으면 고치지 않고 결과 JSON 에 "followups": [{"title","evidence","targets","newFiles","deletes","before_after","verify","rollback","impact":"fix"}] 로 적는다. ' + pt.FIELDS_RULE + ' verify 에는 확인 명령과 지금 잰 값, 이 안의 변경만으로 달라지는 기대값을 적고 지금 재지 못했으면 반영 전 미측정으로 적는다. 진단은 중간에 일부만 올리지 않고 입력 항목 전체를 보고 올린다.' + (writeOpen() ? ' 끝나지 않은 개선안 목록 .vibe/orch/open_proposals.md 를 먼저 읽는다. 이 목록에 원인과 대상이 같은 안이 있으면 새 안을 적지 말고 그 항목의 "dupOf" 에 그 id 를 적는다. 일부만 같으면 dupOf 를 쓰지 않는다.' : ''), ''].join('\n');
 }
-module.exports = { standable, hardUrgent, urgentTurns, BLOCK_NOTE, blockOf, blocked, waitsOn, settleBlocked, raiseBlockers, makerOf, isHold, runStageNext, runPick, runVerdict, runPrompt, RUN_CALL_MAX, coreClash, isCore, SOLO_PATH, parkRole, releaseRole, parked, closeIfDone, markHold, regate, regateOnClose, focusPark, focusClass, detFix, urgent, gateBlockFix, gateFixInc, noteGateInc, stallFix, recurFix, mergeTestFix, noteBad, PARK_NOTE, stuckOf, fixesOf, producerDone, rejudgeCheck, stageOf, depDone, depBlock, depHeld, _ended: ended, startSha, projOf,reqBase, retryFailed, retryMax, retriesOf, retryCause, failInfo, readyReq, gateCheck, orphanOf, producerOf, producerView, gateOfIds, orphanCheck, gatePrompt, GATE_TRY_MAX, PAR_MAX, joinable, openable, setParNote, setWaitWhy, getWaitWhy, setCap, par, setPar, wave, waves, group, noPar, lessWhy, timesOf, etaOf, request, cancelRequest, control, view, intakePrompt, reqs, init, ready, on, tick, pick, topicOf, dupTarget, takeFollowups, holdFollowups, releaseHeld, FOLLOW_MAX, note, state, planPrompt, DEF };
+module.exports = { l4First, l4Front, pickable, exOut, standable, hardUrgent, urgentTurns, BLOCK_NOTE, blockOf, blocked, waitsOn, settleBlocked, raiseBlockers, makerOf, isHold, runStageNext, runPick, runVerdict, runPrompt, RUN_CALL_MAX, coreClash, isCore, SOLO_PATH, parkRole, releaseRole, parked, closeIfDone, markHold, regate, regateOnClose, focusPark, focusClass, detFix, urgent, gateBlockFix, gateFixInc, noteGateInc, stallFix, recurFix, mergeTestFix, noteBad, PARK_NOTE, stuckOf, fixesOf, producerDone, rejudgeCheck, stageOf, depDone, depBlock, depNext, depHeld,_ended: ended, _shownEnded: shownEnded, startSha, projOf,reqBase, retryFailed, retryMax, retriesOf, retryCause, failInfo, readyReq, gateCheck, orphanOf, producerOf, producerView, gateOfIds, orphanCheck, gatePrompt, GATE_TRY_MAX, PAR_MAX, joinable, openable, setParNote, setWaitWhy, getWaitWhy, setCap, par, setPar, wave, waves, group, noPar, lessWhy, timesOf, phasesOf, etaOf, request, cancelRequest, control, view, intakePrompt, reqs, init, ready, on, tick, pick, topicOf, dupTarget, takeFollowups, holdFollowups, releaseHeld, FOLLOW_MAX, note, state, planPrompt, DEF, heldCount, heldText };

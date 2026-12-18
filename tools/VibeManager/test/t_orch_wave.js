@@ -134,6 +134,11 @@ const modes = m => fs.writeFileSync(path.join(vibeDir, 'modes.json'), JSON.strin
     const bf = path.join(vibeDir, 'orch', 'batch.json'); const old = fs.existsSync(bf) ? fs.readFileSync(bf, 'utf8') : null; const p0 = bt.par(); fs.writeFileSync(bf, JSON.stringify({ id: 'BTA', phase: 'run', order: TS.order, deps: {} })); bt.setPar(4);
     const j = (pend, running, held) => bt.joinable(pend, { get: id => [A, B, D].find(q => q.id === id), running, held, max: 4 }).add.map(x => x.id).join(); const r1 = [j([B, D], [A]), j([A, D], [B]), j([A], [mk('tz', ['tools/tz.js'])], [B])];
     chk('더하기: 진행 중, 먼저 종료한 안과 같은 기준', r1.join('/') === '/td/', r1); bt.setPar(p0 >= 2 ? p0 : 1); if (old != null) fs.writeFileSync(bf, old); else fs.unlinkSync(bf);
+  }
+  { // 개선안 20261217155455_SELF: 폴더 대상(끝 / 없음)과 그 안 파일 대상은 겹침
+    const PA = mk('pdir', ['tools/packs']); const PB = mk('pfile', ['tools/packs/x.json']); const PS = { order: ['pdir', 'pfile'], deps: {} };
+    const gp = bt.group(PS, [PA, PB], 4, () => false).map(x => x.id).join(); chk('폴더 대상과 그 안 파일 대상 같은 묶음 아님', gp === 'pdir', gp);
+    const cx = im._waveCtx([{ id: 'w1', targets: ['tools/packs'] }, { id: 'w2', targets: ['tools/other.js'] }]); chk('waveCtx others() 폴더 대상 아래 파일 겹침 true', cx.others('w2')('tools/packs/x.json') === true && cx.others('w1')('tools/packs/x.json') === false);
   } chk('플랜에 선후 관계가 없으면 순차',bt.group({ order: S.order }, L, 3, () => false).length === 1);
   { // 개선안 20261215000632_SELF: 목록 밖 급한 안이 줄 맨 앞이어도 파일이 겹치지 않는 목록 항목과 같이 묶음. 게이트를 막는 안(S1, S2, S4, 게이트를 막는 시험 고침)은 종전대로 단독
     const bf = path.join(vibeDir, 'orch', 'batch.json'); const old = fs.existsSync(bf) ? fs.readFileSync(bf, 'utf8') : null; const p0 = bt.par();
@@ -181,10 +186,12 @@ const modes = m => fs.writeFileSync(path.join(vibeDir, 'modes.json'), JSON.strin
   await wait(() => !sc.status().applying); J = seed(['a', 'b', 'c', 'd', 'e', 'f', 'g']); for (const i of J) { const q = im.get(i); q.waveMax = 5; im.save(q); } bt.setPar(10); { const vr = bt.view(sc.batchX()).prog ? bt.view(sc.batchX()).st.rows : [];
     chk('waveMax 5 행 = 되돌려져 5건 이하 묶음 사유', vr.length === 7 && vr.every(r => r.lessWhy === '되돌려져 5건 이하 묶음'), vr.map(r => [r.wave, r.lessWhy])); }
   // 개선안 20261202174939_SELF(R346): 병렬 반영 상한 하한 1, 빼는 기준 = max(jobLoadMemFreeMinMB, memReserveMB)
-  { const hf = 'tools/Harness/harness.json'; const h0 = R(hf); const hj = JSON.parse(h0); Object.assign(hj.orch, { jobLoadCpuMax: 80, jobLoadMemFreeMinMB: 3072, memReserveMB: 6144, batchWaveMemMB: 600 }); W(hf, JSON.stringify(hj));
+  { const hf = 'tools/Harness/harness.json'; const h0 = R(hf); const hj = JSON.parse(h0); Object.assign(hj.orch, { jobLoadCpuMax: 80, jobLoadMemFreeMinMB: 3072, memReserveMB: 6144, batchWaveMemMB: 600, batchMemHold: true }); W(hf, JSON.stringify(hj)); /* 2026-12-17: 메모리 셈은 batchMemHold true 일 때(종전 기준). 기본은 BATCH JOB 메모리 기준 없음 */
     st0.load = () => ({ cpu: 10, memFreeMB: 6500 }); const c1 = sc._waveCap({}, 0);
     st0.load = () => ({ cpu: 10, memFreeMB: 20000 }); const c2 = sc._waveCap({}, 0);
-    chk('여유 메모리가 사용자 몫 바로 위 = 1건(종전 최소 3건)', c1 === 1, c1); chk('여유 메모리 20000MB = 1 + (20000-6144)/600 = 24건', c2 === 24, c2); W(hf, h0); }
+    chk('여유 메모리가 사용자 몫 바로 위 = 1건(종전 최소 3건)', c1 === 1, c1); chk('여유 메모리 20000MB = 1 + (20000-6144)/600 = 24건', c2 === 24, c2);
+    { const h2 = JSON.parse(R(hf)); h2.orch.batchMemHold = false; W(hf, JSON.stringify(h2)); st0.load = () => ({ cpu: 10, memFreeMB: 500 }); const c3 = sc._waveCap({ PAR_MAX: 10 }, 0); chk('BATCH JOB 메모리 기준 없음(기본) = 여유 메모리 500MB 에도 상한 PAR_MAX 10', c3 === 10, c3); }
+    W(hf, h0); }
   st0.load = load0;
   fs.rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })();

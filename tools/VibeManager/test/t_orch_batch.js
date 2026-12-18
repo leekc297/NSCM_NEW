@@ -172,6 +172,8 @@ const min = m => { t += m * 60000; };
     const os2 = fs.readFileSync(path.join(dir, 'orchestra.js'), 'utf8'); const ob = fs.readFileSync(path.join(dir, 'orch-batch.js'), 'utf8');
     chk('카드 막힌 요청 줄에 GATE 다시 판정 링크, regate 동작', /r\.orphan\?' <a href="#" data-bjg=/.test(os2) && os2.includes("act:'regate:'+a.dataset.bjg"));
     chk('카드 대기 줄에 만들 요청 표시', os2.includes('!r.orphan&&r.producer&&r.producer.title') && os2.includes('만들 요청: '));
+    // 2026-12-16 개선안 20261213185645_SELF: 사람 보류(producer.hold) = '(<title>: <파일>)', '만들 요청' 괄호 없음
+    chk('카드 대기 줄 사람 보류 = 제목 앞에 두고 만들 요청 괄호 뺌', os2.includes("r.producer&&r.producer.hold&&r.producer.title?esc(r.producer.title)+': '") && os2.includes('r.producer.title&&!r.producer.hold?'));
     // 2026-12-13 개선안 20261209074722_SELF(R443): 짧은 값 열은 좁게, 상태 열은 줄바꿈, 남는 폭은 항목 열
     const bw = n => Number((new RegExp('\\}\\.bj-t th:nth-child\\(' + n + '\\)\\{width:(\\d+)px\\}').exec(os2) || [])[1] || 0); const bs = [1, 3, 4, 5, 6].map(bw);
     chk('전체 목록 표 고정 열 5개 합 260px 이하, 항목 열은 너비 없음', bs.every(v => v > 0) && bs.reduce((a, v) => a + v, 0) <= 260 && bw(2) === 0, bs);
@@ -309,5 +311,32 @@ const min = m => { t += m * 60000; };
   chk('등록하지 않은 제목이 BATCH JOB 추가 항목 목록과 기록 문서에 있음', pv.prog.deferredRows.length === 2 && /^근거 빠진 것 /.test(pv.prog.deferredRows[1].title) && /- 근거 빠진 것\(근거 없음, P9\)/.test(fs.readFileSync(path.join(vibeDir, 'orch', 'batches', `${B.state().id}.md`), 'utf8')), pv.prog.deferredRows);
   db.d.status = 'rejected'; pv = B.view(X2()); chk('반려는 그 밖 끝으로 셈, 100%', pv.prog.applied === 3 && pv.prog.other === 1 && pv.prog.pct === 100); chk('기록 문서에 진행 건수', /진행 3\/4/.test(fs.readFileSync(path.join(vibeDir, 'orch', 'batches', `${B.state().id}.md`), 'utf8')));
   fs.writeFileSync(HJ, JSON.stringify({ orch: { batchMode: false } })); mk('z1', {}); chk('끄기(batchMode false) = 종전 순서 그대로', (await go()).off && B.pick([db.z1]).length === 1 && B.note() === '');
+  { const h = B.heldCount(['반영', '시간 초과 보류(30분)', '시간 초과 SKIP', '앞 차례 시간 초과 보류', '보완 프로젝트로 보류', '', null]); chk('R590 보류 건수 집계: 보류 4종 각 1건, 반영은 보류로 세지 않음', h.slow === 1 && h.skip === 1 && h.dep === 1 && h.proj === 1 && h.n === 4, h); chk('R590 보류 표시: 보류 있으면 " · 보류 4(SKIP 1)", 없으면 빈 글', B.heldText(h) === ' · 보류 4(SKIP 1)' && B.heldText(B.heldCount(['반영'])) === '' && B.heldText(null) === ''); }
+  { // 개선안 20261217162624_SELF: VMO 카드 완료 수에서 보류 빼기(orchestra.js bjShow)
+    const os = fs.readFileSync(path.join(process.argv[2] || path.join(__dirname, '..'), 'orchestra.js'), 'utf8'); const oi = os.indexOf('function bjShow('); const vmm = require('vm'); const k = { KO: true }; vmm.createContext(k); vmm.runInContext(oi < 0 ? '' : os.slice(oi, os.indexOf('function bjIdle(', oi)), k);
+    const sh = p => { k.P = p; try { return vmm.runInContext('bjShow(P)', k); } catch (e) { return { err: e.message }; } };
+    const a = sh({ done: 6, total: 10, other: 4, held: { n: 3, skip: 1, slow: 1, dep: 1, proj: 0 } });
+    chk('R590 카드 표시: 보류 3건이면 완료 3/10 30%, 그 밖 끝 1, " · 보류 3(SKIP 1)"', a.done === 3 && a.pct === 30 && a.other === 1 && a.held === ' · 보류 3(SKIP 1)', a);
+    const b2 = sh({ done: 6, total: 10, other: 4 }); chk('R590 카드 표시: 보류 없으면 완료 수 그대로 6/10 60%, 빈 글', b2.done === 6 && b2.pct === 60 && b2.other === 4 && b2.held === '', b2);
+    const idl = os.slice(os.indexOf('function bjIdle('), os.indexOf('\n', os.indexOf('function bjIdle('))); const sr = os.slice(os.indexOf('function bjShownReport('), os.indexOf('function bjShownReport(') + 600);
+    chk('R590 카드 숨김(bjIdle)과 U37 보고(bjShownReport)는 종전 p.done', /p\.done>=p\.total/.test(idl) && !/bjShow\(/.test(idl) && /bjdone:p\.done/.test(sr) && !/bjShow\(/.test(sr), idl); }
+  { // 개선안 20261213214132_SELF: 마무리된 요청이 넘긴 추가 항목이 다음 BATCH JOB 에 남아 있으면 요청 진척에 함께 표시
+    const H = [{ id: 'B20261202_110738', topic: '요청', deferred: [] }, { id: 'B20261202_110738xxx', topic: '요청', deferred: ['dA', 'dB', 'dC'] }, { id: 'B20261202_110738xxxg1', topic: '요청', deferred: ['dG'] }, { id: 'B20261203_045209', topic: '보완', deferred: ['dS'] }];
+    const Q = [{ id: 'BQ20261202_110738xxxx', title: 'VM 멀티 프로젝트 P5 팩 구분' }];
+    const pd = { dA: { id: 'dA', status: 'pending' }, dB: { id: 'dB', status: 'applied' }, dC: { id: 'dC', status: 'pending' }, dG: { id: 'dG', status: 'pending' }, dS: { id: 'dS', status: 'pending' } };
+    const XP = { get: id => pd[id] ? JSON.parse(JSON.stringify(pd[id])) : null, now: t };
+    let j = B.projOf(null, Q, H, XP);
+    chk('넘긴 항목이 남은 표본: 끝 안 된 2건 표시(반영 1건, GATE 판정, 다른 바탕 뺌)', j && j.deferLeft === 2 && j.deferIds.join() === 'dA,dC' && j.deferNote === '요청 항목 끝, 넘긴 항목 2건 진행 중', j);
+    pd.dA.status = 'applied'; pd.dC.status = 'rejected'; j = B.projOf(null, Q, H, XP);
+    chk('넘긴 항목이 다 끝나면 0건, 표시 없음', j && j.deferLeft === 0 && j.deferNote === '', j);
+    j = B.projOf(null, Q, H); chk('x 없이 부르면 0건(종전 호출 그대로)', j && j.deferLeft === 0 && j.done === 2, j);
+  }
+  { // 개선안 20261212143510_SELF: BATCH JOB 카드에 깨어 있기 도우미 상태, 1시간 멈춤 횟수 1줄
+    const W = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8'), O = fs.readFileSync(path.join(dir, 'orchestra.js'), 'utf8');
+    chk('postBatch 가 orch-awake status 를 awake 로 보냄', /wb\.postBatch = [^\n]*require\('\.\/orch-awake'\)\.status\(\)[^\n]*\{ agent, awake \}/.test(W));
+    const m = /function bjAwake\(d\)\{[^\n]*\n/.exec(O); let f = null; try { f = new Function('esc', 'KO', m[0] + 'return bjAwake;')(s => String(s), true); } catch { f = null; }
+    chk('카드 줄: 켬(PID n) · 1시간 멈춤 n번', !!f && /깨어 있기<\/span><span>켬\(PID 4321\) · 1시간 멈춤 1번/.test(f({ awake: { on: true, pid: 4321, why: 'x', n: 1, sec: 30 } })) && /꺼짐/.test(f({ awake: { on: false, pid: 0, why: 'BATCH JOB 없음', n: 0, sec: 0 } })) && f({}) === '');
+    chk('진행 중, 없음 두 경우 모두 카드에 붙임', (O.match(/bjAwake\(d\)/g) || []).length >= 3);
+  }
   fs.rmSync(root, { recursive: true, force: true }); console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })();

@@ -1,0 +1,41 @@
+-- SCP0031_TEMPUNDO_CLOUD_20261217 10_TEMP_UNDO_ON v1
+-- 임시 표 undo 를 임시 공간에 쓰도록 TEMP_UNDO_ENABLED = TRUE. 임시 표 DELETE, INSERT 때 redo 와 undo 표 공간 쓰기가 없어짐
+-- 실행: ALTER SYSTEM 권한 계정(DBA)으로 F5. 이미 같은 값이면 바꾸지 않음. 권한이 없으면 오류 줄만 출력하고 바꾼 설정 0개
+-- 적용 범위: 설정 뒤 새로 접속한 세션부터. 화면 서버 접속 풀을 다시 연결해야 화면 세션에 적용됨
+SET DEFINE OFF
+SET ECHO OFF
+SET FEEDBACK OFF
+SET SERVEROUTPUT ON SIZE UNLIMITED
+SET LINESIZE 32767
+SET TRIMSPOOL ON
+WHENEVER SQLERROR CONTINUE
+SPOOL SCP0031_TEMPUNDO_10_20261217.log
+DECLARE
+    N NUMBER;
+    PROCEDURE W(P_TXT VARCHAR2) IS BEGIN DBMS_OUTPUT.PUT_LINE(P_TXT); END;
+    PROCEDURE SHOW(P_TAG VARCHAR2) IS
+        C SYS_REFCURSOR; V VARCHAR2(400);
+    BEGIN
+        OPEN C FOR 'SELECT ''인스턴스 '' || INST_ID || ''|temp_undo_enabled|'' || VALUE || ''|기본값 '' || ISDEFAULT FROM GV$PARAMETER WHERE NAME = ''temp_undo_enabled'' ORDER BY INST_ID';
+        LOOP FETCH C INTO V; EXIT WHEN C%NOTFOUND; W('VQ|' || P_TAG || '|' || V); END LOOP;
+        CLOSE C;
+    EXCEPTION WHEN OTHERS THEN W('VQ|' || P_TAG || '|오류|' || SQLERRM);
+    END;
+BEGIN
+    W('VQ|HEAD|SCP0031|TEMPUNDO_10_TEMP_UNDO_ON|' || SYS_CONTEXT('USERENV','DB_NAME') || '|' || USER || '|' || TO_CHAR(SYSDATE,'YYYY-MM-DD HH24:MI:SS'));
+    SHOW('T1');
+    EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM GV$PARAMETER WHERE NAME = ''temp_undo_enabled'' AND VALUE <> ''TRUE''' INTO N;
+    IF N = 0 THEN
+        W('VQ|T2|[건너뜀] 전 인스턴스 이미 TRUE');
+    ELSE
+        BEGIN
+            EXECUTE IMMEDIATE 'ALTER SYSTEM SET TEMP_UNDO_ENABLED = TRUE SCOPE = BOTH SID = ''*''';
+            W('VQ|T2|[적용] TEMP_UNDO_ENABLED = TRUE SCOPE = BOTH SID = *');
+        EXCEPTION WHEN OTHERS THEN W('VQ|T2|오류|' || SQLERRM || '|바꾼 설정 0개');
+        END;
+    END IF;
+    SHOW('T3');
+    W('VQ|END|' || TO_CHAR(SYSDATE,'YYYY-MM-DD HH24:MI:SS'));
+END;
+/
+SPOOL OFF

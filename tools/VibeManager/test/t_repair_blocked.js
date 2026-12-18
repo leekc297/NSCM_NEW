@@ -81,6 +81,19 @@ const batch = o => W('.vibe/orch/batch.json', Object.assign({ id: 'B1', topic: '
     clean(); failed(A, 'a', [bad('1')]); answer = { decision: 'retry', cause: 'x' }; await rep(); chk('⑧ retry = pending, retryN 1 늘어남', im.get(A).status === 'pending' && im.get(A).retryN === 2 && !im.get(A).blockedBy);
     clean(); failed(A, 'a', [bad('1')]); answer = { decision: 'reject', cause: 'x', reason: '할 일 없음' }; await rep(); chk('⑧ reject = rejected', im.get(A).status === 'rejected');
     clean(); failed(A, 'a', [bad('1')]); answer = { decision: 'revise', cause: 'x', proposal: { title: '고친 안', evidence: 'e', targets: ['tools/VibeManager/a.js'], before_after: 'b' } }; r = await rep(); chk('⑧ revise = 새 안 1건, 원래 안 superseded', im.get(A).status === 'superseded' && im.get(A).supersededBy === r.next && im.get(r.next).repairOf === A && im.get(r.next).repairDepth === 1, r);
+    // ⑨ 개선안 20261217032908_INC: 깊이 한도에서 기대값 바로잡음만 실패한 안 = 반려 대신 새 원래 안으로 1회 다시 올림(사슬 20261213195723_SELF 3회차 모양)
+    const expRes = (note2) => ({ applied: true, verified: false, verify_result: '반영 전 1569행 → 반영 뒤 1613행', verify_items: [{ n: 1, result: 'pass', note: note2 || '기대값 바로잡음 인정 안 됨. index.csv 1569 → 1613행', expect: '1613행' }, { n: 2, result: 'pass', note: 'node t.js PASS' }] });
+    const deep = (o) => failed(A, 'a', [bad('1')],Object.assign({ repairDepth: 3, repairRoot: 'R0', gate: { ok: true, text: '', newBad: [] }, result: expRes() }, o));
+    clean(); deep(); answer = { decision: 'revise', cause: '고정 숫자 기대값', proposal: { title: '상대 기대값으로 고친 안', evidence: 'e', targets: ['tools/VibeManager/a.js'], before_after: 'b', verify: '반영 직전 행 수 N → 반영 뒤 N+44' } }; calls = 0; r = await rep();
+    { const nx = r.next && im.get(r.next); chk('⑨ v1 깊이 3, 기대값 바로잡음만 실패 = 반려 아님, 새 안 1건(새 원래 안, 깊이 0, 다시 시작 표시)', calls === 1 && r.decision === 'revise' && im.get(A).status === 'superseded' && nx && nx.repairRoot === nx.id && nx.repairDepth === 0 && nx.repairRestartOf === 'R0' && nx.repairRestarted === true && props().length === 2 && /반영 직전에 잰 값 기준 상대 기대값/.test(prompt), [calls, r, nx && [nx.repairRoot, nx.repairDepth, nx.repairRestartOf]]); }
+    clean(); deep({ result: { applied: true, verified: false, verify_result: '반영 전 3 → 반영 뒤 2', verify_items: [{ n: 1, result: 'fail', note: '시험 FAIL 2건' }] } }); calls = 0; r = await rep();
+    chk('⑨ v2 깊이 3, 다른 실패 = 반려', calls === 0 && r.decision === 'reject' && im.get(A).status === 'rejected' && props().length === 1, [calls, r]);
+    clean(); deep({ repairRestarted: true }); calls = 0; r = await rep();
+    chk('⑨ 이미 한 번 다시 시작한 사슬 = 깊이 한도에서 반려', calls === 0 && r.decision === 'reject' && im.get(A).status === 'rejected', [calls, r]);
+    clean(); deep({ gate: { ok: false, text: '', newBad: [bad('1')] } }); calls = 0; r = await rep();
+    chk('⑨ 게이트 새 실패가 있으면 반려', calls === 0 && r.decision === 'reject', [calls, r]);
+    clean(); deep({ result: expRes('기대값 바로잡음 인정 안 됨. 값 없음') }); im.save(Object.assign(im.get(A), { result: Object.assign(expRes('기대값 바로잡음 인정 안 됨. 값 없음'), { verify_result: '' }) })); calls = 0; r = await rep();
+    chk('⑨ 반영 전 값이 없으면 반려', calls === 0 && r.decision === 'reject', [calls, r]);
   } catch (e) { chk('예외 없음', false, String(e && e.stack)); }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { /* 임시 폴더 */ }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

@@ -12,13 +12,18 @@ const lsDir = d => { try { return fs.readdirSync(d, { withFileTypes: true }); } 
 const vmJsFiles = dir => lsDir(dir).filter(e => e.isFile() && /\.js$/.test(e.name)).map(e => e.name).sort();
 
 // 2026-11-27 09:50 창 다시 로드 뒤 workbench.postVision 'p is not defined'(정의 안 된 이름). node 구문 검사(vm.Script)는 이런 이름을 잡지 못함.
-//   nscm-fe 에 설치된 eslint 의 Linter 로 no-undef 규칙 1개만 VM .js 에 적용(46개 파일 1.2초 실측 10:1x). eslint 가 없으면 이 검사만 건너뜀.
+//   FE 폴더(harness feRoot)에 설치된 eslint 의 Linter 로 no-undef 규칙 1개만 VM .js 에 적용(46개 파일 1.2초 실측 10:1x). eslint 가 없으면 이 검사만 건너뜀.
 //   허용 = node, ES2021 전역 + 웹뷰 HTML 안 스크립트 이름(UNDEF_WEBVIEW). 타입 검사, 린트 전체 실행 아님(사용자 지시 2026-09-02 FE type-check, lint 자동 실행 금지와 별개)
 //   개선안 20261202040955_SELF: 함수 글을 웹뷰에 넣는 코드의 브라우저 이름을 더함. 변수 이름과 겹치는 전역(name, event, status, parent, open, close)은 넣지 않음
 const UNDEF_WEBVIEW = ['document', 'window', 'acquireVsCodeApi', 'navigator', 'MutationObserver', 'ResizeObserver', 'IntersectionObserver', 'requestAnimationFrame', 'cancelAnimationFrame', 'getComputedStyle', 'KeyboardEvent', 'MouseEvent', 'HTMLElement', 'Element', 'Node', 'CSS'];
 let undefLinter = null;
+// 개선안 20261217230654_SELF: FE 폴더와 harness.json 을 프로젝트 고정 경로 대신 vibe-ctx 로 풂(feRoot = 절대 경로로 풀린 값)
+const harnessOf = root => { try { return require('./vibe-ctx').readHarnessOf(root) || {}; } catch { return {}; } };
+// 개선안 20261218001922_INC: resolve 가 고른 프로젝트 root 가 받은 root 와 다르면(등록 안 된 임시 폴더 등) 선택 프로젝트 FE 를 쓰지 않고 '' 를 돌림
+const sameDir = (a, b) => path.resolve(String(a || '')).replace(/[\\/]+$/, '').toLowerCase() === path.resolve(String(b || '')).replace(/[\\/]+$/, '').toLowerCase();
+const tobeDirOf = root => { const fe = harnessOf(root).feRoot; if (fe) return path.isAbsolute(fe) ? fe : path.join(root, fe); try { const r = require('./vibe-ctx').resolve({ cwd: root }); return r && sameDir(r.root, root) ? (r.tobeDir || '') : ''; } catch { return ''; } };
 function undefNames(dir, root, files) {
-  const t0 = Date.now(); const base = path.join(root, 'nscm-fe', 'node_modules');
+  const t0 = Date.now(); const fe = tobeDirOf(root); if (!fe) return { hits: [], skip: 'FE 폴더 없음(harness feRoot)' }; const base = path.join(fe, 'node_modules');
   if (!undefLinter) { try { const { Linter } = require(path.join(base, 'eslint', 'lib', 'api.js')); const g = require(path.join(base, 'globals')); const globals = Object.assign({}, g.node, g.es2021); for (const n of UNDEF_WEBVIEW) globals[n] = 'readonly'; undefLinter = { linter: new Linter({ configType: 'flat' }), config: [{ files: ['**/*.js'], languageOptions: { ecmaVersion: 'latest', sourceType: 'commonjs', globals }, rules: { 'no-undef': 'error' } }] }; } catch (e) { return { hits: [], skip: `eslint 없음(${String(e.message).slice(0, 80)})` }; } }
   const by = new Map();
   for (const f of files) { let msgs = []; try { msgs = undefLinter.linter.verify(readText(path.join(dir, f)), undefLinter.config, { filename: f }); } catch { continue; } for (const m of msgs) { if (m.ruleId == null && m.fatal) { const k = `${f}|구문`; if (!by.has(k)) by.set(k, { file: f, name: `해석 실패: ${String(m.message).slice(0, 60)}`, lines: [m.line || 0] }); continue; } if (m.ruleId !== 'no-undef') continue; /* filename 은 상대 이름(설정 files '**' + '/*.js' 가 실행 폴더 기준이라 절대 경로면 '설정 없음'으로 0건, 11-27 10:2x 시험에서 확인) */ const nm = (/'([^']+)'/.exec(m.message) || [])[1] || m.message; const k = `${f}|${nm}`; if (!by.has(k)) by.set(k, { file: f, name: nm, lines: [] }); by.get(k).lines.push(m.line); } }
@@ -82,15 +87,17 @@ function scan(a) {
     for (const f of [...files, ...tests]) { const src = readText(path.join(dir, f)); const m = CTRL.exec(src); if (!m) continue; const line = src.slice(0, m.index).split('\n').length; add(`${f} 제어 문자`, `${line}줄 0x${m[0].charCodeAt(0).toString(16).padStart(2, '0')} · 쓰기 스크립트 이스케이프 확인(\\b, \\x08 등)`, `S1|ctrl|${f}`, f); } }
   for (const f of ['package.json', 'quick.json', 'steps.json']) { const t = readText(path.join(dir, f)); if (!t) continue; try { JSON.parse(t.replace(/^﻿/, '')); } catch (e) { add(`${f} JSON 오류`, e.message, `S1|${f}`, f); } }
   const u = a.undef ? undefNames(dir, a.root, files) : { hits: [], skip: '꺼짐(harness orch.selfUndefCheck · 로컬 lint 실행 금지 지시 2026-06-17 과 겹쳐 사용자 결정 대기)' };
-  for (const h of u.hits) add(`${h.file} 정의 안 된 이름 '${h.name}'`, `${h.lines.slice(0, 5).join(', ')}줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음)`, `S1|undef|${h.file}|${h.name}`, h.file);
+  // 개선안 20261218001919_INC: 구문 오류로 이미 S1|<파일> 이 올라간 파일은 eslint '해석 실패' 항목을 다시 올리지 않음(파일 1개 = 키 2개, R12 사건 2건이던 중복)
+  const synBad = new Set(items.filter(i => i.key === `S1|${i.file}`).map(i => i.file));
+  for (const h of u.hits) if (!(/^해석 실패: /.test(h.name) && synBad.has(h.file))) add(`${h.file} 정의 안 된 이름 '${h.name}'`, `${h.lines.slice(0, 5).join(', ')}줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음)`, `S1|undef|${h.file}|${h.name}`, h.file);
   const hs = hiddenScan(dir, files);
   for (const h of hs.hits) add(`${h.file} 숨김 덮어씀 .${h.cls}`, `${h.line}줄 id=${h.ids.join(', ')} · .${h.cls}{display:${h.display}} 이 hidden 을 덮어써 빈 상자로 보임 · .${h.cls}[hidden]{display:none} 추가`, `S1|hidden|${h.file}|${h.cls}`, h.file);
   return { items, files: files.length, undef: u.skip || `${u.hits.length}건 · ${u.ms}ms`, hidden: `${hs.hits.length}건 · ${hs.ms}ms` };
 }
 // 2026-12-14 개선안 20261210200115_SELF: 편집 직후 hook(.claude/hooks/check-vm-doc-style.py)이 고친 파일 1개만 검사할 때 부름
-/** 파일 1개의 정의 안 된 이름 검사. root = nscm-fe 가 있는 저장소 루트. 반환 { hits: [{ file, name, lines }], ms } 또는 { hits: [], skip } */
+/** 파일 1개의 정의 안 된 이름 검사. root = 프로젝트 루트. 반환 { hits: [{ file, name, lines }], ms } 또는 { hits: [], skip } */
 function undefFile(file, root) {
-  let on = false; try { on = JSON.parse(readText(path.join(root, 'tools', 'Harness', 'harness.json')).replace(/^﻿/, '')).orch.selfUndefCheck === true; } catch { /* 설정을 못 읽으면 꺼짐(orch-selfcheck.js 기본값과 같음) */ }
+  let on = false; try { on = harnessOf(root).orch.selfUndefCheck === true; } catch { /* 설정을 못 읽으면 꺼짐(orch-selfcheck.js 기본값과 같음) */ }
   if (!on) return { hits: [], skip: '꺼짐(harness orch.selfUndefCheck)' };
   return undefNames(path.dirname(file), root, [path.basename(file)]);
 }

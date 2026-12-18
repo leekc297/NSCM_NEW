@@ -1,6 +1,6 @@
 {
   "name": "vibe-manager",
-  "displayName": "VIMAESTRO",
+  "displayName": "VibeManager",
   "description": "프로젝트 전환(AS-IS → TO-BE) 6단계 작업을 VS Code 에서 실행·판정하는 관리 패널 — 프로그램 ID 하나로 단계별 작업, 룰·Hook·하네스 관리, 환경설정, 실행 이력",
   "version": "3.0.0",
   "publisher": "marisoft",
@@ -13,7 +13,7 @@
     "Other"
   ],
   "keywords": [
-    "VIMAESTRO",
+    "VibeManager",
     "Claude Code",
     "migration",
     "AsisFacts"
@@ -34,7 +34,7 @@
       "activitybar": [
         {
           "id": "vibeManager",
-          "title": "VIMAESTRO 3.0.0",
+          "title": "VibeManager 3.0.0",
           "icon": "media/vibe.svg"
         }
       ]
@@ -43,17 +43,17 @@
       "vibeManager": [
         {
           "id": "vibeManager.menu",
-          "name": "VIMAESTRO 3.0.0",
+          "name": "VibeManager 3.0.0",
           "icon": "media/vibe.svg",
-          "contextualTitle": "VIMAESTRO",
+          "contextualTitle": "VibeManager",
           "type": "webview",
           "when": "vibeManager.menuStyle != 'tree'"
         },
         {
           "id": "vibeManager.menuTree",
-          "name": "VIMAESTRO 3.0.0",
+          "name": "VibeManager 3.0.0",
           "icon": "media/vibe.svg",
-          "contextualTitle": "VIMAESTRO",
+          "contextualTitle": "VibeManager",
           "when": "vibeManager.menuStyle == 'tree'"
         }
       ]
@@ -68,8 +68,8 @@
     "commands": [
       {
         "command": "vibeManager.openWorkbench",
-        "title": "VMU - VimaestroUI 열기",
-        "category": "VIMAESTRO",
+        "title": "VMU - VibeManagerUI 열기",
+        "category": "VibeManager",
         "icon": {
           "light": "media/tb-workbench-light.svg",
           "dark": "media/tb-workbench-dark.svg"
@@ -77,32 +77,32 @@
       },
       {
         "command": "vibeManager.openWorkbenchNew",
-        "title": "VMU - VimaestroUI 새 창 (멀티 인스턴스)",
-        "category": "VIMAESTRO",
+        "title": "VMU - VibeManagerUI 새 창 (멀티 인스턴스)",
+        "category": "VibeManager",
         "icon": "$(split-horizontal)"
       },
       {
         "command": "vibeManager.openWorkbenchFree",
-        "title": "VMA - VimaestroAgent (화면 ID 없이 BATCH JOB, VM 작업)",
-        "category": "VIMAESTRO",
+        "title": "VMA - VibeManagerAgent (화면 ID 없이 BATCH JOB, VM 작업)",
+        "category": "VibeManager",
         "icon": "$(server-process)"
       },
       {
         "command": "vibeManager.selectProject",
         "title": "VM 프로젝트 선택",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": "$(folder)"
       },
       {
         "command": "vibeManager.newProject",
         "title": "VM 새 프로젝트 만들기",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": "$(new-folder)"
       },
       {
         "command": "vibeManager.openOrchestra",
-        "title": "VMO - VimaestroOrchestra (기능, BE/FE Log, 상황판)",
-        "category": "VIMAESTRO",
+        "title": "VMO - VibeManagerOrchestra (기능, BE/FE Log, 상황판)",
+        "category": "VibeManager",
         "icon": {
           "light": "media/tb-orch-light.svg",
           "dark": "media/tb-orch-dark.svg"
@@ -110,8 +110,8 @@
       },
       {
         "command": "vibeManager.openJobs",
-        "title": "VMW - VimaestroWork (업무 1개를 화면 여러 개에 실행)",
-        "category": "VIMAESTRO",
+        "title": "VMW - VibeManagerWork (업무 1개를 화면 여러 개에 실행)",
+        "category": "VibeManager",
         "icon": {
           "light": "media/tb-jobs-light.svg",
           "dark": "media/tb-jobs-dark.svg"
@@ -120,99 +120,99 @@
       {
         "command": "vibeManager.runTask",
         "title": "작업 실행",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": "$(play)"
       },
       {
         "command": "vibeManager.refresh",
         "title": "게이트 다시 판정",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": "$(refresh)"
       },
       {
         "command": "vibeManager.openDashboard",
         "title": "전환 흐름 대시보드",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": "$(dashboard)"
       },
       {
         "command": "vibeManager.gateReport",
         "title": "Agent 게이트 집계 리포트",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": "$(checklist)"
       },
       {
         "command": "vibeManager.openOutputFolder",
         "title": "산출물 폴더 열기",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": "$(folder-opened)"
       },
       {
         "command": "vibeManager.editSteps",
         "title": "단계 정의(steps.json) 편집",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": "$(edit)"
       },
       {
         "command": "vibeManager.openSettings",
         "title": "설정",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": "$(gear)"
       },
       {
         "command": "vibeManager.openTaskLog",
         "title": "최근 실행 기록",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": "$(history)"
       },
       {
         "command": "vibeManager.quickScreen",
         "title": "프로그램 ID 로 단계 작업 실행",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": "$(zap)"
       },
       {
         "command": "vibeManager.toggleHook",
         "title": "Hook 켜기/끄기",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": "$(circle-slash)"
       },
       {
         "command": "vibeManager.openItem",
         "title": "열기",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": "$(go-to-file)"
       },
       {
         "command": "vibeManager.checkEnv",
         "title": "환경 점검",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": "$(beaker)"
       },
       {
         "command": "vibeManager.startBE",
         "title": "BE 서버 기동 (local 프로파일)",
-        "category": "VIMAESTRO"
+        "category": "VibeManager"
       },
       {
         "command": "vibeManager.startFE",
         "title": "FE 서버 기동 (vite 5173)",
-        "category": "VIMAESTRO"
+        "category": "VibeManager"
       },
       {
         "command": "vibeManager.claudeNew",
         "title": "Claude Code 새 세션 터미널",
-        "category": "VIMAESTRO"
+        "category": "VibeManager"
       },
       {
         "command": "vibeManager.refreshPrompt",
         "title": "프롬프트 패널 새로고침",
-        "category": "VIMAESTRO"
+        "category": "VibeManager"
       },
       {
         "command": "vibeManager.openFlow",
         "title": "FLOW 진척 보기",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": {
           "light": "media/tb-flow-light.svg",
           "dark": "media/tb-flow-dark.svg"
@@ -221,13 +221,13 @@
       {
         "command": "vibeManager.openHistory",
         "title": "Revision (수정 전후 비교)",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": "$(history)"
       },
       {
         "command": "vibeManager.openTaskHistory",
         "title": "Task History (메뉴·프롬프트 실행 내역)",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": "$(history)"
       },
       {
@@ -238,7 +238,7 @@
       {
         "command": "vibeManager.qRestart",
         "title": "BE & FE Finish & Start (재기동)",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": {
           "light": "media/tb-restart-light.svg",
           "dark": "media/tb-restart-dark.svg"
@@ -247,7 +247,7 @@
       {
         "command": "vibeManager.qSourceSync",
         "title": "Source Download & Merge (공통소스 반영)",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": {
           "light": "media/tb-sync-light.svg",
           "dark": "media/tb-sync-dark.svg"
@@ -256,7 +256,7 @@
       {
         "command": "vibeManager.qFullChain",
         "title": "ID 하나로 전체 (파싱→분석→생성→자동보완→테스트→문서)",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": {
           "light": "media/tb-full-light.svg",
           "dark": "media/tb-full-dark.svg"
@@ -265,7 +265,7 @@
       {
         "command": "vibeManager.qCheckList",
         "title": "CheckList (AS-IS vs TO-BE → CheckList·ActionItemList)",
-        "category": "VIMAESTRO",
+        "category": "VibeManager",
         "icon": {
           "light": "media/tb-checklist-light.svg",
           "dark": "media/tb-checklist-dark.svg"
@@ -318,6 +318,11 @@
           "command": "vibeManager.qCheckList",
           "when": "view =~ /^vibeManager\\.menu(Tree)?$/",
           "group": "navigation@8"
+        },
+        {
+          "command": "vibeManager.selectProject",
+          "when": "view =~ /^vibeManager\\.menu(Tree)?$/",
+          "group": "navigation@9"
         },
         {
           "command": "vibeManager.openOutputFolder",
@@ -376,13 +381,13 @@
         "properties": {
           "task": {
             "type": "string",
-            "description": "VIMAESTRO 작업 ID"
+            "description": "VibeManager 작업 ID"
           }
         }
       }
     ],
     "configuration": {
-      "title": "VIMAESTRO",
+      "title": "VibeManager",
       "properties": {
         "vibeManager.projectRoot": {
           "type": "string",
@@ -435,7 +440,7 @@
             "한국어 메뉴·라벨"
           ],
           "default": "en",
-          "description": "VIMAESTRO menu / label language. 사이드바 메뉴는 즉시, VMU 는 새 창부터 적용."
+          "description": "VibeManager menu / label language. 사이드바 메뉴는 즉시, VMU 는 새 창부터 적용."
         },
         "vibeManager.menuStyle": {
           "type": "string",
@@ -602,7 +607,7 @@
         "vibeManager.autoOpenWorkbench": {
           "type": "boolean",
           "default": true,
-          "description": "VS Code 시작/활성화 시 VIMAESTRO VMU 를 자동으로 엽니다 (1.6+ 기본). 끄려면 false."
+          "description": "VS Code 시작/활성화 시 VibeManager VMU 를 자동으로 엽니다 (1.6+ 기본). 끄려면 false."
         },
         "vibeManager.consoleStyle": {
           "type": "string",
@@ -647,22 +652,11 @@
           "default": true,
           "description": "VMO 자가진단(S7 VMO 자기 상태, S8 재발 점검을 뺀 15개)과 작업 이력 취합을 별도 VMO 엔진 프로세스에서 돌립니다. 켜면(기본) 도는 동안 VM 창과 Claude Code 창이 멈추지 않습니다. 끄면 확장 프로세스에서 돕니다. 엔진 호출이 실패하면 확장 프로세스에서 다시 돌립니다. 바꾸면 바로 반영."
         },
-        "vibeManager.orch.visionEnabled": {
-          "type": "boolean",
-          "default": true,
-          "description": "VMO 큰 그림 점검 적용 여부. 적용(true) = visionEveryDays 일마다 VM, VMO 가 목적에 맞는지 점검하고 개선안을 올립니다(반영은 승인 뒤). 미적용(false) = 주기 점검을 하지 않습니다. Overview 의 큰 그림 점검 단추는 설정과 상관없이 실행됩니다."
-        },
         "vibeManager.jobs.interruptedKeepHours": {
           "type": "number",
           "default": 24,
           "minimum": 0,
           "description": "중단된 작업 보관 시간(시간). VMW 작업과 VMU 체인이 창 다시 로드, VS Code 종료로 중단된 뒤 이 시간이 지나면 작업 목록과 재개 기록을 자동 삭제합니다. 기본 24. 0 = 자동 삭제 안 함."
-        },
-        "vibeManager.orch.visionEveryDays": {
-          "type": "number",
-          "default": 1,
-          "minimum": 1,
-          "description": "VMO 큰 그림 점검 주기(일). 기본 1 = 하루 1회. 마지막 점검 뒤 이 일수가 지나면 점검합니다."
         }
       }
     }

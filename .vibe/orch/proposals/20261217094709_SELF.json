@@ -1,0 +1,121 @@
+{
+  "id": "20261217094709_SELF",
+  "at": "2026-12-17T09:47:09+09:00",
+  "ms": 1797468429770,
+  "source": "self",
+  "status": "applied",
+  "sig": "t_wb_vma_style.js 의 번호 중복 정리",
+  "title": "t_wb_vma_style.js 의 ⑱ 번호 중복 정리",
+  "evidence": "t_wb_vma_style.js:92~93 추천 글 제외 주제 시험이 ⑱ 을 쓰고, 이번에 더한 R429 시험 13개도 ⑱ 을 씀",
+  "targets": [
+    "tools/VibeManager/test/t_wb_vma_style.js"
+  ],
+  "before_after": "R429 시험 13개의 표지 ⑱ → ⑲. 검사 내용은 그대로 둠",
+  "verify": "node tools/VibeManager/test/t_wb_vma_style.js tools/VibeManager : 지금 ⑱ 표지 PASS 줄 15개 → 기대 ⑱ 2개, ⑲ 13개, ALL PASS",
+  "rollback": "표지를 ⑱ 로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T07:57:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T07:57:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 352/352개 파일 통과(PASS 10967, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:47:29), 정의 정합 통과 · 백업 태그 20261218_self0757"
+    },
+    {
+      "at": "2026-12-18T07:58:43+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T08:01:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(47.4초) · 48.1초(검사별 ms 구문 688, 시험 47370, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18T08:01:20+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-18 07:5x node --check t_wb_vma_style.js 오류 없음. node tools/VibeManager/test/t_wb_vma_style.js tools/VibeManager: 반영 전 ⑱ PASS 15, ⑲ 0, ALL PASS → 반영 뒤 ⑱ PASS 2, ⑲ PASS 13, FAIL 0, ALL PASS. run_all.js 전체는 묶음 지시대로 미실행(VMO 게이트가 실행) · 변경 7개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T07-58-43_20261217094709SELF_claude_orch.log",
+      "sec": 79,
+      "costUsd": 0.6639990000000001,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/run_all.js",
+        "tools/VibeManager/test/t_claude_login.js",
+        "tools/VibeManager/test/t_git_dirty.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_wb_vma_style.js",
+        "tools/VibeManager/test/t_vm_freeze.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261214090406_SELF",
+  "kind": "detector",
+  "changeKind": "propagate",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797548231207,
+  "autoFp": "b78eb82899",
+  "applyStartMs": 1797548323464,
+  "aiEndMs": 1797548403042,
+  "verifyJudge": {
+    "at": "2026-12-18T08:00:32+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(47.4초) · 48.1초(검사별 ms 구문 688, 시험 47370, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0757",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797548480385,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_wb_vma_style.js tools/VibeManager: 반영 전 ⑱ PASS 15줄 → 반영 뒤 ⑱ 2줄, ⑲ 13줄, ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "⑱ 15 → 2(103, 104줄 추천 글 제외 주제 시험)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "⑲ 0 → 13(Thinking 1, VMA 4, VMU 4, VMA board 4), 마지막 줄 ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_wb_vma_style.js"
+    ],
+    "verify_result": "2026-12-18 07:5x node --check t_wb_vma_style.js 오류 없음. node tools/VibeManager/test/t_wb_vma_style.js tools/VibeManager: 반영 전 ⑱ PASS 15, ⑲ 0, ALL PASS → 반영 뒤 ⑱ PASS 2, ⑲ PASS 13, FAIL 0, ALL PASS. run_all.js 전체는 묶음 지시대로 미실행(VMO 게이트가 실행)",
+    "obsolete": null,
+    "note": "표지만 바꿈(130, 132 SKIP 문구, 138, 140~143줄). 검사 조건은 그대로임",
+    "followups": []
+  },
+  "snap": "prop_20261217094709_SELF",
+  "earlyClosed": "2026-12-18T08:01:20+09:00"
+}

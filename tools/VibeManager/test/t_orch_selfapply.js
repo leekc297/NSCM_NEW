@@ -48,6 +48,7 @@ const baks = (d, re) => fs.readdirSync(d).filter(f => re.test(f));
   setMode('bad'); let r = await im.approve(a.id, '사용자'); pr = im.get(a.id);
   chk('게이트 실패 = 반영 실패 · 저장소 복원 · 설치 폴더 그대로', r.ok === false && pr.status === 'apply-failed' && R('tools/VibeManager/a.js') === A0 && fs.readFileSync(path.join(inst, 'a.js'), 'utf8') === A0, pr.status);
   chk('실패 기록에 새로 어긋난 항목(S2 t_a.js)', pr.gate && pr.gate.ok === false && pr.gate.newBad.some(x => /S2 t_a\.js/.test(x)) && pr.history.some(h => /게이트에서 새로 어긋난 항목 1건/.test(h.what)), JSON.stringify(pr.gate));
+  chk('실패 기록에 반영 전 항목 문장 목록(gate.pre, 최대 20건)', pr.gate && Array.isArray(pr.gate.pre) && pr.gate.pre.length <= 20, JSON.stringify(pr.gate && pr.gate.pre)); // 개선안 20261213161121_SELF
   chk('실패 때 CHANGELOG 그대로', !/VMO 자가 보완/.test(R('tools/VibeManager/CHANGELOG.md')));
   chk('프롬프트 = 자가 보완용(백업 · 설치 폴더 · CHANGELOG 는 VMO)', fs.readFileSync(path.join(vibeDir, 'calls.txt'), 'utf8').trim().split(NL).pop() === 'bad|selfprompt');
   // ② 통과: 설치 폴더 복사 · 백업 · CHANGELOG 절

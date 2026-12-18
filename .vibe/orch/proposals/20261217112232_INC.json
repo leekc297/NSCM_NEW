@@ -1,0 +1,207 @@
+{
+  "id": "20261217112232_INC",
+  "at": "2026-12-17T11:22:32+09:00",
+  "ms": 1797474152606,
+  "source": "incident",
+  "status": "applied",
+  "sig": "재발 서명의 selfcheck.autoapply 조건이 ok status 밖 칸으로 좁혀지지 않으면 넓은 조건으로 보고 셈에서 뺌",
+  "title": "재발 서명의 selfcheck.autoapply 조건이 ok, status 밖 칸으로 좁혀지지 않으면 넓은 조건으로 보고 셈에서 뺌",
+  "evidence": "S8|20261217043754_INC, S8|20261216235857_INC: 효력 뒤 3건이 모두 applyFailKind cause '검증'(20261213092014_SELF, 20261214110718_SELF, 20261212184305_SELF)이고 서명 규칙 R12|S13|U21|게이트 시험 사건은 0건임. orch-recursig.js:89 isBroadEvent 는 incident 와 조건 없는 claude.end, chain.start, chain.end 만 넓은 조건으로 봄. orch-selfcheck.js:2354 emit 칸 = id, ok, status, title 이라 원인 부류로 좁힐 칸이 없음. 같은 종류 조건을 쓴 개선안 7건(20261202201841_SELF, 20261202201843_SELF, 20261205145344_INC, 20261211160454_SELF, 20261211160456_SELF, 20261216235857_INC, 20261217043754_INC)",
+  "targets": [
+    "tools/VibeManager/orch-recursig.js",
+    "tools/VibeManager/test/t_orch_recursig.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "before_after": "전: {type:selfcheck.autoapply, where:{ok:false,status:apply-failed}} 조건이 원인 부류와 상관없이 반영 실패를 다 세어 S8 오판 2건이 남. 후: isBroadEvent 가 type selfcheck.autoapply 이고 where 칸이 ok, status 밖에 없으면(where 없음 포함) 넓은 조건으로 표시함(broad event:selfcheck.autoapply). 셈은 rules(R12|S13|U21|게이트 시험)로만 함. where 에 id, title, cause 같은 다른 칸이 있으면 그대로 셈.",
+  "verify": "1) node tools/VibeManager/test/t_orch_recursig.js 에 시험 추가: 원인 부류 '검증' 실패 이벤트 3줄과 '게이트 시험' 사건 0건을 넣으면 n 0, broad 에 event:selfcheck.autoapply. where {ok:false,status:'apply-failed',id:'X'} 는 broad 아님. 2) node -e 재현(지금 값 2026-12-17 11:2x: 20261217043754_INC, 20261216235857_INC 둘 다 n 3, base 2, recur true) → 반영 뒤 기대값 n 0, base 1, recur false. 3) 자가진단 S8 에서 S8|20261217043754_INC, S8|20261216235857_INC 항목이 없어짐(반영 전 fail 2건).",
+  "rollback": "orch-recursig.js isBroadEvent 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 규칙(S8)의 오판 2건(20261217043754_INC, 20261216235857_INC)이 같은 원인임. 원인 = 원인 부류 칸 없는 selfcheck.autoapply 이벤트 조건. 같은 종류 조건을 쓴 개선안 7건",
+  "incident": "20261217_105704_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-17T11:24:16+09:00",
+      "by": "VMO",
+      "what": "이 안과 같다고 적은 안(출처 incident). 새 안 대신 이 안에 붙임: 재발 서명의 selfcheck.autoapply 실패 조건을 원인 부류로 좁히지 못하면 셈에서 뺌 · 근거 효력 뒤 3건 applyFailKind cause '검증'(20261213092014_SELF, 20261214110718_SELF, 20261212184305_SELF), 서명 규칙 R12|S13|U21|게이트 시험 사건 0건. orch-recursig.js:89 isBroadEvent, orch-selfcheck.js:2329/2350/2374 emit 칸 id, ok, status, title · 사건 20261217_105704_R12_ALL_2"
+    },
+    {
+      "at": "2026-12-17T12:03:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T12:03:13+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 1개 더함: tools/VibeManager/test/t_run_end.js"
+    },
+    {
+      "at": "2026-12-17T12:03:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10710, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:02:51), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self1203"
+    },
+    {
+      "at": "2026-12-17T12:03:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17 12:08:02",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-17T12:08:04+09:00",
+      "by": "VMO",
+      "what": "같은 대상 파일 대기 안 1건 함께 확인해 대체 처리: 20261211154921_INC"
+    },
+    {
+      "at": "2026-12-17T12:08:11+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(6.9초), 문장 규칙 위반 0 · 7.1초(검사별 ms 구문 228, 시험 6902, 문장 규칙 98, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-recursig.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17 12:08:13",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261217120812_SELF"
+    },
+    {
+      "at": "2026-12-17T12:08:13+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-17 12:07. node --check tools/VibeManager/orch-recursig.js → CHECK_OK. 고친 모듈 시험(t_orch_recursig, t_run_end): 반영 전 미측정 → 반영 뒤 'OK t_orch_recursig.js PASS 57', 'OK t_run_end.js PASS 65', FAIL 0. 같은 실행에 t_orch_selfcheck 를 더함: 첫 판(where 없음 포함) 'FAIL t_orch_selfcheck.js PASS 122 FAIL 2'(283줄 'S8:  · 변경 6개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/workbench.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-17T12-03-42_20261217112232INC_claude_orch.log",
+      "sec": 257,
+      "costUsd": 1.6985796,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-recursig.js",
+        "tools/VibeManager/test/t_orch_recursig.js",
+        "tools/VibeManager/test/t_sugg_reply.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T12:10:58+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10718, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+    },
+    {
+      "at": "2026-12-17T12:51:06+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T12:49:55+09:00"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S8"
+    ],
+    "funcs": [
+      {
+        "file": "orch-recursig.js",
+        "fn": "isBroadEvent"
+      },
+      {
+        "file": "orch-recursig.js",
+        "fn": "hits"
+      }
+    ],
+    "events": [],
+    "broad": [
+      "rule:R12|S8"
+    ]
+  },
+  "kind": "fix",
+  "changeKind": "defect",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797476590169,
+  "autoFp": "5b83c5845b",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "applyStartMs": 1797476622149,
+  "aiEndMs": 1797476879249,
+  "verifyJudge": {
+    "at": "2026-12-17T12:08:02+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(6.9초), 문장 규칙 위반 0 · 7.1초(검사별 ms 구문 228, 시험 6902, 문장 규칙 98, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261217_self1203",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-recursig.js"
+  ],
+  "appliedMs": 1797476891536,
+  "synced": [
+    "orch-recursig.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/run_all.js tools/VibeManager --only t_orch_recursig,t_run_end,t_orch_selfcheck (12:07) → 'OK t_orch_recursig.js PASS 57', 'OK t_run_end.js PASS 65', 'OK t_orch_selfcheck.js PASS 124', 'ALL OK 파일 3/3 PASS 246 FAIL 0'. 9절 시험: '검증' 실패 3줄 + 게이트 시험 사건 0건 = n0, broad event:selfcheck.autoapply. where {ok:false,status:'apply-failed',id:'X'} 는 broad 아님. id 칸 조건은 1건 셈. 게이트 시험 사건 1건은 규칙으로 1건 셈. where 없는 조건은 종전대로 broad 아님"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "S8 과 같은 방식으로 hits 를 부르는 재현 스크립트(%TEMP%/vmo_repro/r.js: 효력 시각, 24시간 창, events.jsonl 끝 6MB). 반영 전 12:04: 두 안 모두 {n:3,base:4,recur:false}. 11:2x 기록은 base 2, recur true 였고 구간이 길어져 base 가 4가 됨. 반영 뒤 12:07: 두 안 모두 {n:0,base:1,recur:false,broad:['event:selfcheck.autoapply']}. 기대값 n 0, base 1, recur false 와 맞음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "orch-selfcheck.js s8() 을 원본 경로로 컴파일해 직접 부름(%TEMP%/vmo_repro/s8.js, 파일 쓰기 없음). 반영 전: result.json(11:2x) 에 S8|20261217043754_INC, S8|20261216235857_INC fail 2건. 12:04 직접 실행은 이미 'S8 items total 0 target 0'. 반영 뒤 12:07: 'S8 items total 0 target 0 []'. 두 항목 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-recursig.js",
+      "tools/VibeManager/test/t_orch_recursig.js"
+    ],
+    "verify_result": "2026-12-17 12:07. node --check tools/VibeManager/orch-recursig.js → CHECK_OK. 고친 모듈 시험(t_orch_recursig, t_run_end): 반영 전 미측정 → 반영 뒤 'OK t_orch_recursig.js PASS 57', 'OK t_run_end.js PASS 65', FAIL 0. 같은 실행에 t_orch_selfcheck 를 더함: 첫 판(where 없음 포함) 'FAIL t_orch_selfcheck.js PASS 122 FAIL 2'(283줄 'S8: selfcheck.autoapply 효력 뒤 23건, 기준 구간 22건 = 실패 항목 1건', 284줄) → 범위 좁힌 뒤 'OK t_orch_selfcheck.js PASS 124', 'ALL OK 파일 3/3 PASS 246 FAIL 0'. 재현: 20261217043754_INC, 20261216235857_INC {n:3,base:4,recur:false} → {n:0,base:1,recur:false}. S8 직접 실행: 두 항목 0건 → 0건(result.json 11:2x 기록은 fail 2건). 문장 규칙: python tools/Docs/doc_style.py tools/VibeManager/orch-recursig.js --quiet → 'orch-recursig.js | 문장 1 | 위반 0'(반영 전 0). 전체 run_all.js 는 묶음 끝 게이트가 돌리므로 미실행. 새 시험을 변경 전 코드로 돌려 실패를 보는 확인은 미실행",
+    "obsolete": null,
+    "also_resolved": [
+      {
+        "id": "20261211154921_INC",
+        "resolved_by": "20261213210557_INC",
+        "verify_result": "node tools/VibeManager/test/run_all.js tools/VibeManager --only t_orch_recursig,t_run_end,t_orch_selfcheck (12:07) → 'OK t_orch_selfcheck.js PASS 124'. 289줄 'R12 + 조건 없는 claude.end 효력 뒤 23건, 기준 구간 28건 = 0건', 290줄 '기준 구간 0건 = 넓은 조건이라 0건', 295줄 'R7 서명 효력 뒤 2건, 기준 구간 0건 = 항목 1건' 통과. 실데이터 S8 직접 실행: 'S8 items total 0'(S8|20261205142606_INC 없음)",
+        "note": "S8 판정에 recur, '효력 뒤 n건, 기준 base건', baseCut 일 때 W 항목이 있음(orch-selfcheck.js:876-877, 20261212213929_INC). 조건 없는 claude.end, chain.start, chain.end 가 넓은 조건(orch-recursig.js:88, 94, 20261213210557_INC)"
+      }
+    ],
+    "followups": [
+      {
+        "title": "where 없는 selfcheck.autoapply 재발 조건을 넓은 조건으로 볼지 결정하고 t_orch_selfcheck.js 표본을 맞춤",
+        "evidence": "20261217112232_INC before_after 는 'where 없음 포함' 이었음. 그대로 반영하면 t_orch_selfcheck.js:279-284(20261210202522_INC 표본, recurSig events [{type:'selfcheck.autoapply'}]) 2건이 FAIL(2026-12-17 12:06 'FAIL t_orch_selfcheck.js PASS 122 FAIL 2'). 이 시험이 이번 안 대상 밖이라 where 칸이 ok, status 뿐인 조건만 넓은 조건으로 반영함(orch-recursig.js:89-94)",
+        "targets": [
+          "tools/VibeManager/orch-recursig.js",
+          "tools/VibeManager/test/t_orch_selfcheck.js",
+          "tools/VibeManager/test/t_orch_recursig.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: where 없는 selfcheck.autoapply 조건은 반영 시도 이벤트 전부(성공 포함)를 셈. t_orch_selfcheck.js:279-284 가 그 셈을 기대함. 후: isBroadAutoapply 가 where 없음도 넓은 조건으로 봄. t_orch_selfcheck.js 표본을 where {ok:false, cause:'게이트'} 처럼 원인 칸 있는 조건으로 바꿔 효력 전후 비교 시험을 유지함. t_orch_recursig.js 'where 없는 selfcheck.autoapply 는 종전대로 broad 아님' 시험을 broad 로 바꿈",
+        "verify": "node tools/VibeManager/test/run_all.js tools/VibeManager --only t_orch_recursig,t_orch_selfcheck. 지금 값(12:07): PASS 57, PASS 124, FAIL 0. 기대값: FAIL 0, rs.norm({events:[{type:'selfcheck.autoapply'}]}).broad = ['event:selfcheck.autoapply']",
+        "rollback": "orch-recursig.js isBroadAutoapply 의 '!!e.where && length > 0' 조건을 되돌리고 시험 표본을 원래대로 둠",
+        "impact": "fix"
+      }
+    ],
+    "note": "where 없는 조건은 승인안과 달리 종전대로 둠. 그대로 넣으면 대상 밖 시험 t_orch_selfcheck.js 283, 284줄이 새로 FAIL 해 게이트가 되돌림. 해당 부분은 followups 1건으로 올림. 대기 안 20261216123548_SELF 는 unproven 표시가 코드에 없어(orch-recursig.js, orch-ladder.js grep 0건) 해결되지 않았고 대기 그대로 둠. 반영 전 재현값은 11:2x 기록(base 2, recur true)과 달리 12:04 에 base 4, recur false 였음. 효력 뒤 감시 창이 길어져 기준 구간도 같이 길어졌기 때문임. 설치 폴더와 CHANGELOG.md 는 건드리지 않음."
+  },
+  "snap": "prop_20261217112232_INC",
+  "earlyClosed": "2026-12-17T12:08:11+09:00",
+  "effectiveMs": 1797479395126,
+  "effectiveAt": "2026-12-17T12:49:55+09:00"
+}

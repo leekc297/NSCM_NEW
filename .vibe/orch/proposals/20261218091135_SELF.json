@@ -1,0 +1,31 @@
+{
+  "id": "20261218091135_SELF",
+  "at": "2026-12-18T09:11:35+09:00",
+  "ms": 1797552695810,
+  "source": "self",
+  "status": "pending",
+  "sig": "기대값 차이 sspn analysis lockrangen 칸의 raw fps.activesheet.columns.get xcoln .visible true 조건 빠짐 확인",
+  "title": "기대값 차이: SSP0015 analysis LockRange2 칸의 RAW(fps.ActiveSheet.Columns.Get(xCol1).Visible == true) 조건 빠짐 확인",
+  "evidence": "compare_v4.py after_dot.json after_dot2.json 반영 뒤 business_number_lost 1. 남은 1건 = SSP0015 analysis 'EditButton:1826 LockRange2 잠금 <DYNAMIC:LOOP>' 칸에서 xCol1 의 '1'(v4_pre_20261218.txt:26~27). 개선안 기대값 0 과 바로잡은 기대값 1 의 차이",
+  "targets": [
+    "tools/Docs/make_docs.py"
+  ],
+  "before_after": "after_dot2.json 생성 때 RAW 조건 절이 빠진 이유를 확인함. 의도한 정리면 비교 정의에 RAW(...) 절 제거를 줄 번호 외 정리로 따로 셈. 누락이면 생성기를 고쳐 조건을 다시 넣음. 원인 위치는 미확인",
+  "verify": "python compare_v4.py after_dot.json after_dot2.json. 지금 잰 값 business_number_lost 1, 기대값 0. 반영 전 미측정",
+  "rollback": "고친 파일을 이번 판으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216072300_SELF_2",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797554674770,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

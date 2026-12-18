@@ -1,0 +1,214 @@
+{
+  "id": "20261217_105705_R12_ALL_2",
+  "at": "2026-12-17T10:57:05+09:00",
+  "ms": 1797472625891,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 308초(기준 300초) 20261214081532_SELF",
+  "screen": "",
+  "sig": "R12|S13|U49|20261214081532_SELF|1797469959026",
+  "count": 1,
+  "repeat": null,
+  "detail": "2026-12-17 10:12~2026-12-17 10:17 회차 1개: 2026-12-17 10:17 S1,S2,S4 308초(VM 밖 파일 변경: tools/Docs/design_doc_words.json, tools/Docs/design_words.py, tools/) · 검사별 소요 상위 S2 229.2초, S1 2.5초, S4 0.9초(events.jsonl msBy) · 기록 events.jsonl selfcheck",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U49|20261214081532_SELF|1797469959026",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "open",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T11:24:25+09:00",
+      "by": "VMO",
+      "what": "PC 메모리 부족(커밋 88.6%(기준 85%), 측정 2026-12-17 11:22:54). 자동 조치 보류(사건 기록, 감시는 계속. 사건 탭 에이전트 단추로 직접 실행 가능)"
+    },
+    {
+      "at": "2026-12-17T12:37:25+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 72분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-17T12:41:49+09:00",
+      "by": "VMO",
+      "what": "PC 메모리 부족(커밋 85%(기준 85%), 측정 2026-12-17 12:40:45). 자동 조치 보류(사건 기록, 감시는 계속. 사건 탭 에이전트 단추로 직접 실행 가능)"
+    },
+    {
+      "at": "2026-12-17T17:53:54+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 311분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(2번째)"
+    },
+    {
+      "at": "2026-12-17T18:07:08+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T18:11:34+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: 게이트 1회차 307.4초(history.jsonl 10:17:46, 반영 뒤 게이트 S1,S2,S4)가 기준 300초를 넘음. S2 229.2초(반영 전 161.4초, CPU 평균 52→44%로 부하 원인 아님)는 동시 실행에서 실패한 t_orch_usercheck.js U3 ②(flaky_tests.jsonl 10:18:15 gate)를 run_all.js:140~156 이 끝에 혼자 다시 돌려 직전 소요 38.9초가 붙은 것이 확인된 부분임. 나머지 75초(307.4 - 232.6)는 orch-selfcheck.js run() · 감지기 판정 맞음(detectorVerdict real) · 허용 범위 밖 파일 변경 5개: tools/VibeManager/orch-batch.js, tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_wave.js, _artifacts/_apply_corporate/SCP0031_PERF_20261217/calls_after.json, _artifacts/_apply_corporate/SCP0031_PERF_20261217/calls_after.out · 개선안 등록 20261217181131_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261217181132_INC, 20261217181134_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T18-07-29_claude_orch.log",
+      "sec": 233,
+      "turns": 24,
+      "costUsd": 1.4314098,
+      "files": []
+    },
+    {
+      "at": "2026-12-17T18:11:36+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261217181131_INC 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-17T20:46:31+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 155분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(VMO)에게 다시 넘김(3번째). need-user 계약(개선안 20261217181131_INC applied), 다음 행동 '개선안 결과 확인 뒤 사건 닫기'"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "게이트 1회차 307.4초(history.jsonl 10:17:46, 반영 뒤 게이트 S1,S2,S4)가 기준 300초를 넘음. S2 229.2초(반영 전 161.4초, CPU 평균 52→44%로 부하 원인 아님)는 동시 실행에서 실패한 t_orch_usercheck.js U3 ②(flaky_tests.jsonl 10:18:15 gate)를 run_all.js:140~156 이 끝에 혼자 다시 돌려 직전 소요 38.9초가 붙은 것이 확인된 부분임. 나머지 75초(307.4 - 232.6)는 orch-selfcheck.js run() 의 freezeMake(1446줄), s2ExtPatch(1468줄), s2Holds(1489줄) 구간이고 구간별 소요가 기록에 없어 미확인.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 10:06~10:18 selfcheck, host.block 줄과 selfcheck/history.jsonl 대조",
+        "result": "반영 전 169초(S2 161.4초), 반영 뒤 308초(S2 229.2초, S2 fail 4), 회차 1개라 합침 오판 아님"
+      },
+      {
+        "grade": "A",
+        "what": "cpu/samples.jsonl 반영 전후 게이트 구간 CPU 비교",
+        "result": "반영 전 n168 평균 52%, 반영 뒤 n311 평균 44%"
+      },
+      {
+        "grade": "A",
+        "what": "최근 3일 S2 포함 게이트 소요 분포",
+        "result": "337회, 중앙 169초, p90 193초, 300초 초과 3회(12-16 15:09 413초, 15:33 360초, 12-17 10:17 308초)"
+      },
+      {
+        "grade": "A",
+        "what": "flaky_tests.jsonl 와 시험 소요 표(vm_run_all_ms_ea0a5417430f.json) 확인",
+        "result": "t_orch_usercheck.js 12-16 10:47~12-17 16:45 8회 동시 실행 실패, 직전 소요 38.9초"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 파일을 고치지 않음(대상 tools/VibeManager 는 개선안으로만 올림). 근거 조회는 2026-12-17 18:08~18:20 에 실행함",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "proposal": {
+      "title": "개선안 반영 게이트 회차에 검사 밖 구간(사본 만들기, VM 밖 변경 시험 다시 실행, 사건 보류 확인) 소요를 남기고 U49 항목에 표시",
+      "level": "L2",
+      "levelWhy": "U49 실제 초과 1건(20261214081532_SELF 307.4초). 같은 원인의 해결 뒤 재발 기록 없음. 열린 U49 안 2건은 원인이 다름(회차 합침 오판, 같은 구간 재등록)",
+      "evidence": "events.jsonl 10:17:47 selfcheck sec 308, msBy 합 232.6초. orch-selfcheck.js:1446 freezeMake, :1468 s2ExtPatch, :1489 s2Holds 소요를 selfcheckEv(:1428~1433)가 남기지 않음. orch-usercheck.js:1902 top 은 msBy 만 표시해 75초 출처가 항목에 없음",
+      "targets": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "전: U49 항목에 검사별 상위 3개(S2 229.2초 등)만 나오고 검사 밖 75초 출처 없음. 후: run() 이 const gapBy = {}; 에 freeze, extPatch, holds ms 를 재서 res.gapBy 와 selfcheck 이벤트 gapBy 칸에 남기고, gateDurationLong 이 '검사 밖 N초(사본 a초, VM 밖 변경 시험 b초, 보류 확인 c초)'를 detail 에 붙임. gapBy 없는 옛 줄은 '검사 밖 N초(구간 기록 없음)'",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 gapBy 있는 줄, 없는 줄 표본 추가 후 통과. node tools/VibeManager/test/run_all.js tools/VibeManager --only t_orch_selfcheck_stale.js,t_orch_usercheck.js 통과. 지금 값: 10:17 회차 검사 밖 75초 출처 미측정. 반영 뒤 기대값: 다음 게이트 이벤트에 gapBy 칸이 있고 sec - (msBy 합 + gapBy 합)이 5초 이하",
+      "rollback": "세 파일을 반영 전 백업으로 되돌림. gapBy 칸은 기존 판정에 쓰이지 않아 옛 이벤트와 같이 읽힘",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U49"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-selfcheck.js:run",
+          "tools/VibeManager/orch-selfcheck.js:selfcheckEv",
+          "tools/VibeManager/orch-usercheck.js:gateDurationLong"
+        ],
+        "events": []
+      },
+      "doneProbe": [
+        {
+          "file": "tools/VibeManager/orch-selfcheck.js",
+          "has": "const gapBy = {};"
+        },
+        {
+          "file": "tools/VibeManager/orch-usercheck.js",
+          "has": "검사 밖"
+        },
+        {
+          "file": "tools/VibeManager/test/t_orch_usercheck.js",
+          "has": "U49 gapBy"
+        }
+      ]
+    },
+    "followups": [
+      {
+        "title": "t_orch_usercheck.js U3 ② 가 동시 실행에서만 실패해 게이트 S2 끝에 단독 재실행 38.9초가 붙음",
+        "evidence": "flaky_tests.jsonl t_orch_usercheck.js 12-16 10:47, 12-17 09:23, 09:34, 09:47, 10:18(gate 20261214081532_SELF), 10:36, 14:14, 16:45 8회. 첫 실패 'FAIL U3 ② 00:59 이후 무활동(173분) + 반영 줄 1건 = slotIdle fail 1건'(t_orch_usercheck.js:2520). run_all.js:148~156 이 실패 시험을 끝에 단독 재실행. 동시 실행에서만 slotIdle 이 빠지는 원인은 소스로 확인하지 못함(미확인)",
+        "targets": [
+          "tools/VibeManager/test/t_orch_usercheck.js",
+          "tools/VibeManager/orch-usercheck.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: 동시 실행 중 U3 ② 가 실패하면 단독 재실행에 38.9초가 추가됨. 후: U3 ② 가 쓰는 시각, 상태 파일(usercheck/state.json, elapsed 의 PC 절전 기록)을 시험 전용 값으로 고정해 동시 실행에서도 통과",
+        "verify": "node tools/VibeManager/test/run_all.js tools/VibeManager 를 3회 돌려 flaky_tests.jsonl 에 t_orch_usercheck.js 새 줄 0. 지금 값: 최근 2일 8회. 반영 전 동시 실행 재현은 미측정",
+        "rollback": "t_orch_usercheck.js 를 반영 전 백업으로 되돌림",
+        "impact": "fix",
+        "level": "L2",
+        "levelWhy": "같은 시험 1개, 같은 첫 실패 줄 8회. 시험 격리 결함 1건",
+        "recurSig": {
+          "rules": [],
+          "funcs": [
+            "tools/VibeManager/orch-usercheck.js:slotIdle"
+          ],
+          "events": []
+        },
+        "doneProbe": [
+          {
+            "file": "tools/VibeManager/test/t_orch_usercheck.js",
+            "has": "U3 ② 동시 실행 격리"
+          }
+        ]
+      },
+      {
+        "title": "%TEMP% 에 시험이 만든 vm_run_all_ms_*.json 42,374개가 남음",
+        "evidence": "os.tmpdir() 의 vm_run_all_ms_* 42,374개, 대부분 t_a.js, t_all.js 같은 시험 표본 1~4행(2026-12-02~12-17). run_all.js:30 MSFILE 이 시험 폴더마다 새 이름을 만들고 시험이 지우지 않음",
+        "targets": [
+          "tools/VibeManager/test/run_all.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: run_all.js 를 임시 폴더로 부르는 시험마다 %TEMP% 에 파일 1개가 쌓임. 후: VM_TEST_MS_DIR 이 %TEMP% 아래이면 MSFILE 을 쓰지 않거나 끝날 때 지움. 기존 파일 정리는 7일 지난 것만 delete_log.jsonl 에 남기고 지움",
+        "verify": "node tools/VibeManager/test/run_all.js tools/VibeManager 전후 vm_run_all_ms_* 개수 비교. 지금 값 42,374개. 기대값: 시험 1회 뒤 늘어난 개수 0",
+        "rollback": "run_all.js 를 반영 전 백업으로 되돌림",
+        "impact": "fix",
+        "level": "L1",
+        "levelWhy": "임시 파일 정리 누락 1곳",
+        "recurSig": {
+          "rules": [],
+          "funcs": [
+            "tools/VibeManager/test/run_all.js:MSFILE"
+          ],
+          "events": []
+        },
+        "doneProbe": [
+          {
+            "file": "tools/VibeManager/test/run_all.js",
+            "has": "MSFILE_TMP_SKIP"
+          }
+        ]
+      }
+    ]
+  },
+  "proposal": "20261217181131_INC",
+  "autoRec": "2026-12-17T18:11:36+09:00",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217181131_INC",
+    "at": "2026-12-17T18:11:36+09:00"
+  },
+  "progressAt": "2026-12-17T18:11:36+09:00"
+}

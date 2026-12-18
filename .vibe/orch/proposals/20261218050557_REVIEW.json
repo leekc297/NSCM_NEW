@@ -1,0 +1,34 @@
+{
+  "id": "20261218050557_REVIEW",
+  "at": "2026-12-18T05:05:57+09:00",
+  "ms": 1797537957456,
+  "source": "review",
+  "status": "pending",
+  "sig": "gate sn pick by trace",
+  "title": "개선안 반영 게이트 시험(S2)을 시험별 읽은 파일 표로 바뀐 VM 파일을 읽는 시험만 돌리고, 표가 지금 VM 과 맞지 않으면 전체 실행",
+  "evidence": ".vibe/orch/events.jsonl selfcheck 이벤트(12-11 이후, 이유 '개선안 반영 게이트') 770건 중 msBy.S2 가 있는 201건: 합 33,465초, 중앙값 160.6초, 상위 10% 181.8초. 예: 2026-12-18T04:28:09 propId 20261218041956_INC 게이트 160초 중 S2 155,679ms. 집계 selfchecks '개선안 반영 게이트' withS2 677회, 108,998초. orch-selfcheck.js:1240 s2ReuseWhy 가 fp !== fingerprint() 면 'VM 파일 변경' 으로 재사용을 거절하므로 반영 뒤 게이트는 늘 전체 run_all.js 를 돌림(orch-selfcheck.js:233). .vibe/orch/selfcheck/s2_ext_deps.json(04:28 갱신)에 시험 351개의 읽은 파일(VM 안 파일 포함)이 있음. 12-14~12-18 applied 개선안 198건의 .js 대상으로 고르면 시험 수 중앙값 142, 상위 10% 225, 최대 285(전체 351). 부분 실행 경로(run_all.js --only, orch-selfcheck.js:294~308)는 이미 있음. 겹치는 대기안 20261217011022_VISION 은 VM 밖 파일 변경만 다룸(dupOf 아님)",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_gate_pick.js"
+  ],
+  "before_after": "반영 게이트 = VM 파일이 바뀌면 시험 351개 전체 실행 → 반영 게이트 = s2_ext_deps.json 의 fp 가 반영 직전 지문과 같으면 바뀐 VM 파일(반영 diff)을 읽은 시험과 새로 생긴 시험만 --only 로 실행하고, 결과 키를 앞 S2 결과에 덮어 새 실패를 비교함. 표가 없거나 fp 가 다르거나, 바뀐 파일이 표 어디에도 없거나, 부분 실행 결과가 null 이면 전체 실행. 정기 무거운 점검과 하루 1회 점검은 종전처럼 전체 실행",
+  "verify": "node tools/VibeManager/test/t_orch_selfcheck_gate_pick.js: 반영 전 파일 없음 → 반영 뒤 사례 4개 통과(표 fp 일치 시 고른 시험만, fp 불일치 시 전체, 표에 없는 파일이면 전체, 부분 결과 null 이면 전체). events.jsonl 반영 게이트 msBy.S2 중앙값: 반영 전 160.6초(201회) → 반영 뒤 기대 = 고른 시험 수 비율(중앙값 142/351)만큼 감소, 실제 초는 반영 전 미측정",
+  "rollback": "orch-selfcheck.js 를 .bak 으로 되돌리고 새 시험 파일 삭제. 또는 harness.json orch.gatePickTests false 로 전체 실행 복귀",
+  "impact": "core",
+  "level": "L3",
+  "levelWhy": "같은 비용이 게이트마다 되풀이됨. S2 를 잰 게이트 201회 합 33,465초, 1회 중앙값 160.6초. 반영할 때마다 VM 지문이 바뀌어 재사용이 막히는 구조라 사례 하나를 막는 수정으로는 줄지 않음",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_orch_selfcheck_gate_pick.js"
+  ],
+  "plain": {
+    "what": "개선안을 반영한 뒤 하는 확인 시험을 전체 351개 대신 고친 파일과 관련 있는 시험만 돌려 1회 약 160초를 줄임",
+    "risk": "관련 시험 고르기가 빠지면 고친 파일 때문에 깨진 시험을 다음 정기 전체 점검 때에야 발견함",
+    "undo": "설정에서 관련 시험만 돌리기를 끄면 종전처럼 전체 시험을 돌림"
+  },
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": "앞 차례 대기: 20261217011022_VISION"
+}

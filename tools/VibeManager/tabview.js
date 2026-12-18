@@ -1,6 +1,6 @@
 'use strict';
 const dfmt = require('./date-fmt'); // 2026-11-23 사용자: VM 일자 = Windows 일자 형식
-// VIMAESTRO 1.9.0 — Workbench 내부 탭 뷰어(열기 류를 새 창/에디터 대신 Workbench 탭으로)
+// VibeManager 1.9.0 — Workbench 내부 탭 뷰어(열기 류를 새 창/에디터 대신 Workbench 탭으로)
 //   md → 렌더링 · csv → 표 · json/sql/ts/js/log/txt… → 코드 보기(줄번호) · 폴더 → 목록 · 두 텍스트 → 줄 단위 diff
 //   제외(외부 프로그램): xlsx/docx/pdf/zip 등 바이너리 → OS 기본 프로그램, http(s) → 브라우저
 const fs = require('fs'); const path = require('path');
@@ -22,6 +22,9 @@ function kindOf(file) {
 }
 
 // ── Markdown(생성 문서 수준: 제목·표·목록·코드펜스·인용·구분선·강조·링크·체크) ──
+// 개선안 20261217230707_SELF: 생문자 경로 정규식. FE, BE 폴더 = 선택한 프로젝트 paths.fe, paths.be(orch-proptarget.feBeAlt · 종전 글자 고정)
+function pathRe(root) { let fb = '(?!)'; try { fb = require('./orch-proptarget').feBeAlt(root || undefined); } catch { fb = '(?!)'; }
+  return new RegExp(`(?<![\\w"=/\\\\>])((?:[A-Za-z]:[\\\\/]|(?:Doc|tools|${fb}|_artifacts)[\\\\/])[^\\s<>"'\`|)\\]]+)`, 'g'); }
 function mdToHtml(md, opts = {}) {
   const baseDir = opts.baseDir || '.'; const root = opts.root || '';
   // 인라인: 코드·굵게·기울임·취소 · 링크(http → 브라우저, 그 외 → 탭) · 생문자 경로(Doc/… C:\… — 실존할 때만 클릭) · ✅/❌ 색
@@ -29,7 +32,7 @@ function mdToHtml(md, opts = {}) {
     t = t.replace(/`([^`]+)`/g, (m, c) => `<code>${c}</code>`);
     t = t.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, '$1<i>$2</i>').replace(/~~([^~]+)~~/g, '<s>$1</s>');
     t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, txt, href) => { if (/^https?:\/\//i.test(href)) return `<a tabindex="0" role="link" data-ext="${esc(href)}">${txt}</a>`; const abs = path.isAbsolute(href) ? href : path.resolve(baseDir, href); return `<a tabindex="0" role="link" data-open="${esc(abs)}" title="${esc(abs)}">${txt}</a>`; });
-    t = t.replace(/(?<![\w"=/\\>])((?:[A-Za-z]:[\\/]|(?:Doc|tools|nscm-fe|nscm-be|_artifacts)[\\/])[^\s<>"'`|)\]]+)/g, (m, pth) => { const abs = path.isAbsolute(pth) ? pth : path.join(root || baseDir, pth); return fs.existsSync(abs) ? `<a tabindex="0" role="link" data-open="${esc(abs)}" class="pth">${m}</a>` : m; });
+    t = t.replace(pathRe(root), /* 개선안 20261217230707_SELF: FE, BE 폴더 = 선택한 프로젝트 paths.fe, paths.be */ (m, pth) => { const abs = path.isAbsolute(pth) ? pth : path.join(root || baseDir, pth); return fs.existsSync(abs) ? `<a tabindex="0" role="link" data-open="${esc(abs)}" class="pth">${m}</a>` : m; });
     return t.replace(/✅/g, '<span class="okk">✅</span>').replace(/❌|✖/g, m => `<span class="badd">${m}</span>`); };
   const lines = String(md || '').replace(/\r\n?/g, '\n').split('\n'); const out = []; let i = 0;
   const listStack = []; // {indent, type}

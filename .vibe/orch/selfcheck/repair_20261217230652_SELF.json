@@ -1,0 +1,133 @@
+{
+ "proposal": {
+  "id": "20261217230652_SELF",
+  "title": "orch-dict.js 팩 계약이 vibe/project.json 대신 루트 project.json 을 읽는 결함",
+  "evidence": "orch-dict.js:21 readJson(path.join(r,'project.json')), 36, 37 같은 식. NSCM 저장소의 project.json 은 vibe/project.json 1개(Glob). REPO_ROOT(17줄) = __dirname 기준이라 VIBE_PROJECT 를 보지 않음. server-service.js:24 포트, S10 BE 로그 폴더가 이 값을 씀",
+  "targets": [
+   "tools/VibeManager/orch-dict.js",
+   "tools/VibeManager/test/t_orch_dict_pack.js",
+   "tools/VibeManager/test/t_orch_dict.js",
+   "tools/VibeManager/test/t_orch_hotreload.js",
+   "tools/VibeManager/test/t_orch_selfapply.js",
+   "tools/VibeManager/test/t_orch_watch_fecpu.js",
+   "tools/VibeManager/test/t_tokwatch.js"
+  ],
+  "before_after": "전: 팩 이름이 언제나 PACK_DEF(NSCM). 후: vibe-ctx loadProject(root) 와 projectRoot() 로 선택한 프로젝트의 packs, tools 값을 읽음. NSCM 값 같음",
+  "verify": "2번째 시험 프로젝트를 VIBE_PROJECT 로 고르고 node -e 로 require('./tools/VibeManager/orch-dict').pack.beLogDir() 출력: 반영 전 미측정 → 반영 뒤 시험 프로젝트 팩 값. NSCM 은 'nscm-be/logs' 그대로",
+  "sig": "orch dict.js 팩 계약이 vibe/project.json 대신 루트 project.json 을 읽는 결함",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261217_161711"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "%TEMP% 임시 프로젝트(vibe/project.json packs.tobeBe=tmp-be, tools/packs/tobe-be/tmp-be/contract.js logDir='srv/logs')를 VIBE_PROJECT 로 고르고 node od_v12.js 로 pack.beLogDir() 출력: 'v1 srv/logs'. 반영 전 미측정(디스크에 vibe/project.json 을 가진 2번째 프로젝트 없음, C:/Projects/SAMWON_PartnerERP/vibe 없음)"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "VIBE_PROJECT 없이 같은 스크립트 출력 'v2 nscm-be/logs'. t_orch_dict_pack 'NSCM 그대로' PASS(8080, 5173 포함)"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/orch-dict.js",
+   "tools/VibeManager/test/t_orch_dict_pack.js",
+   "tools/VibeManager/test/t_orch_watch_fecpu.js"
+  ],
+  "verify_result": "2026-12-17 23:26. node --check orch-dict.js 통과. node tools/VibeManager/test/run_all.js tools/VibeManager --only t_orch_dict,t_orch_dict_pack,t_orch_hotreload,t_orch_selfapply,t_orch_watch_fecpu,t_tokwatch → 'ALL OK  파일 6/6  PASS 255  FAIL 0'(1차 'FAIL t_orch_watch_fecpu.js ... 팩 포트 5199, 5173 만 up = 재지 않음' 시험이 루트 project.json 을 써서 실패 → vibe/project.json 으로 고친 뒤 통과). v1 반영 전 미측정 → 'v1 srv/logs'. v2 'nscm-be/logs' → 'v2 nscm-be/logs'. python tools/Docs/doc_style.py tools/VibeManager/orch-dict.js --quiet → 'orch-dict.js | 문장 213 | 위반 0'(반영 전 0). 전체 시험은 묶음 마지막 게이트가 실행",
+  "obsolete": null,
+  "note": "packOf, screenSync, checkerScan 이 루트 project.json 대신 vibe-ctx loadProject(root) 를 읽고, root 가 없으면 vibe-ctx projectRoot(VIBE_PROJECT, 작업 폴더)를 씀. 대기 안 20261210203938_INC 는 orch-usercheck.js U3 판정 안이라 이 변경과 관련 없어 also_resolved 에 넣지 않음",
+  "also_resolved": [],
+  "followups": [
+   {
+    "title": "express-mssql 팩 계약에 tobeBe.logDir, port 함수 없음",
+    "evidence": "tools/packs/tobe-be/express-mssql/contract.js:113-125 module.exports 의 tobeBe = { endpoints, spCalls } 뿐. orch-dict pack.beLogDir 가 null 을 받아 NSCM 값 nscm-be/logs 로 돌아감",
+    "targets": [
+     "tools/packs/tobe-be/express-mssql/contract.js"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "전: express-mssql 프로젝트의 BE 로그 폴더, 포트 = NSCM 값. 후: 팩 values 의 logDir, port 를 돌려줌",
+    "verify": "express-mssql 팩을 쓰는 프로젝트를 VIBE_PROJECT 로 고르고 require('./tools/VibeManager/orch-dict').pack.beLogDir() 출력. 반영 전 미측정",
+    "rollback": ".bak 복원",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 116개 파일 통과, 시험 347/348개 파일 통과(PASS 10853, FAIL 3), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 14.2초(다시 실패 1)",
+  "newBad": [
+   "S2 t_server_service.js 실패: exit 1 · PASS 15 · FAIL 3 · FAIL 진행 중이던 예전 포트 측정이 상태를 남기지 않음 [[8080,\"BE\"],[5173,\"FE\"],[55571,\"포트 55571\"]] / FAIL 팩 포트로 상태 측정 BE 8080, FE 5173 / FAIL 팩 포트로 로그 구분  / SOME FAIL"
+  ],
+  "pre": []
+ },
+ "history": [
+  "23:30:26 VMO: 먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_server_service.js 실패: exit 1 · PASS 15 · FAIL 3 · FAIL 진행 중이던 예전 포트 측정이 상태를 남기지 않음 [[8080,\"BE\"],[5173,\"FE\"],[59214,\"포트 59214\"]] / FAIL 팩 포트로 상태 측정 BE 8080, FE 5173 / FAIL 팩 포트로 로그 구분  / SOME FAIL · AI 편집 되돌림(대상 파일 7개) · 설치 폴더 다시 복사 1개 · 1건씩 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_server_service.js 관련 안을 찾지 못함",
+  "23:56:40 VMO 자동(게이트 통과 조건): 승인",
+  "23:56:52 VMO: 반영 전 게이트:구문 검사 116개 파일 통과, 시험 348/348개 파일 통과(PASS 10853, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:56:17), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self2356",
+  "23:57:01 VMO: 반영 시작",
+  "23:57:01 VMO: AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-17T14:30:26.224Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 7개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎",
+  "23:57:07 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "00:00:18 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_server_service.js 14.2초 · 다시 실패 1건",
+  "00:00:22 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_server_service.js 실패: exit 1 · PASS 15 · FAIL 3 · FAIL 진행 중이던 예전 포트 측정이 상태를 남기지 않음 [[8080,\"BE\"],[5173,\"FE\"],[55571,\"포트 55571\"]] / FAIL 팩 포트로 상태 측정 BE 8080, FE 5173 / FAIL 팩 포트로 로그 구분  / SOME FAIL · 구문 검사 116개 파일 통과, 시험 347/348개 파일 통과(PASS 10853, FAIL 3), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 14.2초(다시 실패 1) · 대상 파일 7개 복원(orch-dict.js AI 편집 2건만 되돌림(반영 전과 같음) / t_orch_dict_pack.js AI 편집 1건만 되돌림(반영 전과 같음) / t_orch_watch_fecpu.js AI 편집 2건만 되돌림(반영 전과 같음))"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261217230652_SELF",
+ "heldFollowups": [
+  {
+   "title": "express-mssql 팩 계약에 tobeBe.logDir, port 함수 없음",
+   "evidence": "tools/packs/tobe-be/express-mssql/contract.js:113-125 module.exports 의 tobeBe = { endpoints, spCalls } 뿐. orch-dict pack.beLogDir 가 null 을 받아 NSCM 값 nscm-be/logs 로 돌아감",
+   "targets": [
+    "tools/packs/tobe-be/express-mssql/contract.js"
+   ]
+  }
+ ],
+ "followups": [
+  {
+   "id": "20261217232708_SELF",
+   "title": "express-mssql 팩 계약에 tobeBe.logDir, port 함수 없음",
+   "before_after": "전: express-mssql 프로젝트의 BE 로그 폴더, 포트 = NSCM 값. 후: 팩 values 의 logDir, port 를 돌려줌",
+   "verify": "express-mssql 팩을 쓰는 프로젝트를 VIBE_PROJECT 로 고르고 require('./tools/VibeManager/orch-dict').pack.beLogDir() 출력. 반영 전 미측정",
+   "targets": [
+    "tools/packs/tobe-be/express-mssql/contract.js"
+   ]
+  }
+ ],
+ "openFixes": [],
+ "blockers": [
+  {
+   "id": "20261216223546_SELF",
+   "title": "사전 진단 대상 찾기, 사건 시작 판단의 liveScreen 을 orch-state 가벼운 조회로 바꿈",
+   "status": "pending"
+  },
+  {
+   "id": "20261217021542_SELF",
+   "title": "사용자 지시 R599 같은 문제: tools/VibeManager/server-service.js:273 BE 서버를 띄울 때 최대 힙(-Xmx, JAVA_TOOL_OPTIONS)을 정하지 않음. 정지(321~336줄)는 포트 점유 트리만 끊고 Gradle 데몬 종료",
+   "status": "pending"
+  },
+  {
+   "id": "20261217172148_SELF",
+   "title": "cpu_check.jsonl 쓰는 쪽(orch-state.js cpuCheck)도 날짜 파일로 나누기",
+   "status": "pending"
+  },
+  {
+   "id": "20261217230653_SELF",
+   "title": "orch-state.js harness.json 직접 읽기와 Doc/e2e 고정",
+   "status": "pending"
+  },
+  {
+   "id": "20261217230657_SELF",
+   "title": "server-service.js BE 앱 로그, 서버 로그 경로 고정",
+   "status": "pending"
+  }
+ ],
+ "relExpect": false,
+ "restart": false
+}

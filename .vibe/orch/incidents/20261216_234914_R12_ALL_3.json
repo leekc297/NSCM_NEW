@@ -1,0 +1,103 @@
+{
+  "id": "20261216_234914_R12_ALL_3",
+  "at": "2026-12-16T23:49:14+09:00",
+  "ms": 1797432554781,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 302초(기준 300초) 20261215033538_SELF",
+  "screen": "",
+  "sig": "R12|S13|U49|20261215033538_SELF|1797401509895",
+  "count": 1,
+  "repeat": null,
+  "detail": "2026-12-16 15:11~2026-12-16 15:16 회차 2개: 2026-12-16 15:13 S1,S2 93초(VM 밖 파일 변경: tools/Docs/make_docs.py) · 2026-12-16 15:16 S1,S2,S4 183초 다시 잼 1 · 검사별 소요 기록 없음(selfcheck/result.json 이 뒤 점검으로 바뀜, 회차 기록에 검사별 소요 칸 없음) · 기록 events.jsonl selfcheck",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U49|20261215033538_SELF|1797401509895",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-16T23:59:12+09:00",
+      "by": "VMO",
+      "what": "PC 메모리 부족(커밋 85.1%(기준 85%), 측정 2026-12-16 23:56:24). 자동 조치 보류(사건 기록, 감시는 계속. 사건 탭 에이전트 단추로 직접 실행 가능)"
+    },
+    {
+      "at": "2026-12-17T01:05:53+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 66분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-17T01:28:35+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-17T03:19:49+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 111분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(2번째)"
+    },
+    {
+      "at": "2026-12-17T03:33:25+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T03:34:47+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 게이트 302초 = 첫 회차 93초(S2 도중 VM 밖 파일 tools/Docs/make_docs.py 변경으로 멈춤, history.jsonl 15:13:22 S2 skip) + 대기 25.6초 + 전체 다시 잼 182.5초(events.jsonl 12072, 12076). 두 회차 VM 지문 9347db4e59 로 같은데 일부 다시 실행 기록 없음. orch-selfcheck.js:317 이 읽기 표 지문과 반영 뒤 지문이 다르면 전체로 판정하고 :336 s2StopWhy 가 시험을 멈춤. 20261216020630_INC 반영 · 감지기 판정 맞음(detectorVerdict real) · 같이 도는 반영이 바꾼 파일 2개: tools/VibeManager/extension.js, tools/VibeManager/test/t_model_list.js · 같은 개선안에 연결 20261217011022_VISION(pending)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T03-33-34_inc20261216234914R12ALL3_claude_orch.log",
+      "sec": 67,
+      "turns": 11,
+      "costUsd": 0.8147932,
+      "files": []
+    },
+    {
+      "at": "2026-12-17T17:53:50+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261217011022_VISION 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217011022_VISION",
+    "at": "2026-12-17T03:34:47+09:00"
+  },
+  "progressAt": "2026-12-17T03:34:47+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "게이트 302초 = 첫 회차 93초(S2 도중 VM 밖 파일 tools/Docs/make_docs.py 변경으로 멈춤, history.jsonl 15:13:22 S2 skip) + 대기 25.6초 + 전체 다시 잼 182.5초(events.jsonl 12072, 12076). 두 회차 VM 지문 9347db4e59 로 같은데 일부 다시 실행 기록 없음. orch-selfcheck.js:317 이 읽기 표 지문과 반영 뒤 지문이 다르면 전체로 판정하고 :336 s2StopWhy 가 시험을 멈춤. 20261216020630_INC 반영 뒤 같은 현상 4건(사건 20261217_010538_R12_ALL)",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 12036, 12066, 12072, 12076 줄과 selfcheck/history.jsonl 15:10~15:17 줄 3건 조회, orch-usercheck.js gateDurationLong(1778~1810줄)과 orch-selfcheck.js extRerunPlan, s2StopWhy(301~338줄) 읽음",
+        "result": "302초는 감지기 묶음 규칙(restaleNo 1 이어짐)대로 잰 실제 소요. 93초 회차는 VM 밖 변경으로 멈춘 뒤 버려짐"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 와 proposals/20261217011022_VISION.json 대조",
+        "result": "같은 원인, 같은 대상(orch-selfcheck.js)의 pending 안 있음. 새 안 대신 dupOf 로 붙임. 기다림 사유 = 그 안 반영"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-17 03:3x 기록 대조만 함. 코드 수정이 없어 시험 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "level": "L3",
+    "levelWhy": "개선안 20261216020630_INC(12-16 03:45 반영) 뒤 같은 원인 재발 4건, 효과 점검 반영 뒤 8건, 기준 4건(사건 20261217_010538_R12_ALL)",
+    "dupOf": "20261217011022_VISION",
+    "proposal": null,
+    "followups": []
+  },
+  "proposal": "20261217011022_VISION",
+  "gone": true
+}

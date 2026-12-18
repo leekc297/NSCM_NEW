@@ -9,3 +9,12 @@
 - 적용 전 원문: body_before.sql, 적용 뒤 원문: body_after_ds.sql
 - 측정: 6개 조건 결과 행 묶음 해시 일치. 적용 전후 합계 7.47~8.23초, 7.57~9.13초
 - 되돌림: body_before.sql 로 CREATE OR REPLACE
+
+## 2. 미등록 분기 힌트 보완
+
+- 표시: [E20261216-SCP0027HINT]
+- 변경: INDEX(XA IX03_SCM_MST_MODEL_BOM) 삭제, USE_NL(XA XB XC) → USE_NL(XB XC)
+- 적용 전 확인: LAST_DDL 2026-12-16 17:04:41, DB 원문과 body_after_ds.sql 일치
+- 적용: 2026-12-16 17:34:58, VALID, 컴파일 오류 0건. 적용 뒤 원문 body_after_hint.sql
+- 측정: 6개 조건 결과 행 묶음 일치, 합계 7.57초 → 7.92초
+- 되돌림: body_after_ds.sql 로 CREATE OR REPLACE

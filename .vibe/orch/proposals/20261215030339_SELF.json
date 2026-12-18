@@ -3,7 +3,7 @@
   "at": "2026-12-15T03:03:39+09:00",
   "ms": 1797271419941,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "postbatch view 반복 읽기 확장 멈춤 프로파일 근거",
   "title": "BATCH JOB 카드 계산(view)의 반복 읽기가 확장 멈춤의 원인 경로임을 프로파일로 확인(20261214230646_VISION 근거 추가)",
   "evidence": "기존 안이 미측정으로 남긴 부분의 실측. (1) .vibe/orch/host_block.jsonl 의 2026-12-15 00:00~02:58 proc ext 멈춤 763건, 합계 2,602초, 최대 31,451ms, 10초 이상 32건(awk 집계). 12-14 21~23시대는 860건. 02:50:50~02:51:51 기록은 약 5초 간격으로 2.0~4.9초씩 멈춤. (2) Temp 의 exthost-bacad6, cb359a, c560d9, 558309, f4c879, 8b69b9, 05ee7f.cpuprofile 7개에 wb.postBatch 가 있음. 내용을 읽은 05ee7f, f4c879 는 workbench.js 5초 타이머(저장소 4709줄) → wb.postBatch → orch-batch.js view 경로임. (3) 05ee7f 에서 view 아래 표본은 stuckOf → propList 파일 읽기, stuckOf → fixesOf 의 hasDir(안마다 JSON.stringify 와 정규식 생성), ended → autoEligible → cfg 의 harness.json 읽기임. f4c879 에서는 요청마다 orphanOf, producerView 가 reqs()(batch_requests.json 해석)와 holderOf 의 x.get 을 다시 부름. (4) 저장소 orch-batch.js:352~364, 306~328, 638 에 같은 코드가 남아 있음. 프로파일은 멈춤의 일부 구간만 담아 전체 멈춤 중 비율은 미확인",
@@ -120,7 +120,52 @@
   "levelWhy": "원인 경로 1곳(5초 타이머 postBatch → view). 고친 뒤 재발한 기록은 확인하지 않아 L3 로 올리지 않음",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T02:02:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T02:02:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10364, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 02:02:04), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self0202"
+    },
+    {
+      "at": "2026-12-17T02:03:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T02:12:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10365, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T02:12:44+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 창 다시 로드 뒤 VMO 창을 연 3시간의 host_block.jsonl proc ext 합계 초: 반영 전 2,602초(2026-12-15 00:00~02:58) → 반영 뒤 감소. (창 다시 로드 뒤 확인)"
+    },
+    {
+      "at": "2026-12-17T02:12:44+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 반영 뒤 확인 1건. 2026-12-17 02:06~02:09. 반영 전 → 반영 뒤: view 1번 batch_requests.json 읽기 14번 → 1번, 결과 동일. t_batch_view_reads 11/0 → 12/0(시험 1건 추가). t_orch_batch 181/0, t_orch_wave 73/0, t_batch_start_fast 13/0, t_orch_usercheck 1183/0, t_orch_batch_park 41/0. node --check orch-batch.js CHECK_OK. run_all: 'ALL OK  파일 343 · 변경 4개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-batch.js.style.csv, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-17T02-03-08_20261215030339SELF_claude_orch.log",
+      "sec": 396,
+      "costUsd": 1.4820314000000006,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_batch_view_reads.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
+    }
+  ],
   "newFiles": [
     "tools/VibeManager/test/t_batch_view_reads.js"
   ],
@@ -236,5 +281,66 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797440545760,
+  "autoFp": "2515632f29",
+  "applyStartMs": 1797440588141,
+  "aiEndMs": 1797440983988,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "창 다시 로드 뒤 VMO 창을 연 3시간의 host_block.jsonl proc ext 합계 초: 반영 전 2,602초(2026-12-15 00:00~02:58) → 반영 뒤 감소.",
+      "why": "창 다시 로드 뒤 확인",
+      "status": "open",
+      "at": "2026-12-17T02:09:48+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-17T02:09:48+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10365, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261217_self0202",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-batch.js"
+  ],
+  "appliedMs": 1797441162178,
+  "synced": [
+    "orch-batch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "줄어드는 양 측정: node %TEMP%/vr_probe/probe.js tools/VibeManager(대기 줄 8건, 안 60건 view 1번) 반영 전 'batch_requests.json 읽기 14 번' → 반영 뒤 '읽기 1 번', 카드 결과(reqs, proj) cmp 동일(RESULT_SAME). node test/t_batch_view_reads.js 'PASS view 1번의 대기 줄 파일 읽기 1번(대기 줄 8건, 이번 1번)' ALL PASS 12/0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/test/t_batch_view_reads.js"
+    ],
+    "verify_result": "2026-12-17 02:06~02:09. 반영 전 → 반영 뒤: view 1번 batch_requests.json 읽기 14번 → 1번, 결과 동일. t_batch_view_reads 11/0 → 12/0(시험 1건 추가). t_orch_batch 181/0, t_orch_wave 73/0, t_batch_start_fast 13/0, t_orch_usercheck 1183/0, t_orch_batch_park 41/0. node --check orch-batch.js CHECK_OK. run_all: 'ALL OK  파일 343/343  PASS 10365  FAIL 0  재실행 0 ... 150.4s'. doc_style: 'orch-batch.js | 문장 219 | 위반 2', 'orch-selfcheck.js | 문장 523 | 위반 0'(반영 전 2, 0 과 같음). v1(창 다시 로드 뒤 host_block 합계 초)은 반영 뒤 확인 항목이라 실행 안 함",
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [],
+    "note": "기존 안 20261214230646_VISION 은 superseded 상태이고, 같은 변경(view 1번 개선안 파일 1번 읽기, propList 재사용)은 20261216031558_SELF 로 이미 반영돼 있음(orch-batch.js:700 viewTab, t_batch_view_reads.js). 이번에는 before_after 의 남은 확인 2건만 반영함. (1) view 가 대기 줄을 1번 읽어 x.rc 로 넘기고 orphanOf, producerView, stuckOf→producerOf 가 그 값을 씀(orch-batch.js:366, 379, 407, 726). (2) fixesOf 의 폴더 정규식을 안마다 만들지 않고 fixesOf 1번에 1개만 만듦(orch-batch.js:401). orch-selfcheck.js 는 고칠 부분이 없어 그대로 둠. 추가 확인 후보: 증거 (3)의 ended→autoEligible→cfg harness.json 읽기 횟수는 이번 범위 밖이라 재지 않음(미확인). 같은 파일 대기 안 11건은 시간 제한 때문에 verify 를 돌리지 않아 also_resolved 에 적지 않음"
+  },
+  "snap": "prop_20261215030339_SELF",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

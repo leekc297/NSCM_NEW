@@ -211,7 +211,22 @@ async function pollNow() {
 // ── server_guard.py 가 띄운 서버 로그 ──
 // 2026-11-20 사용자 지적 'NSCM 실행 후 조회를 하였는데 FE, BE LOG 에 아무것도 찍히지 않음': VM 밖(server_guard, 터미널)에서 띄운 BE 의 화면 출력은 _server_8080.log 에 오지 않았다
 //   (실측 11:33: _server_8080.log = 기동 머리줄 1줄뿐 · BE 는 nscm-be/logs/nscm.log 에 같은 내용을 씀, logback-spring.xml local = CONSOLE + FILE) → VM 이 띄운 BE 가 아니면 BE 파일 로그를 지금 끝에서부터 따라 읽는다
-const BE_APP_LOG = () => path.join(root, 'nscm-be', 'logs', 'nscm.log');
+// 2026-12-18 개선안 20261217230657_SELF: BE 파일 로그 = 팩 beLogDir(root)/팩 logFile(없으면 nscm.log). 팩 값을 못 읽으면 orch-dict 기본값(nscm-be/logs)
+function beAppLog() {
+  let dir = 'nscm-be/logs', file = 'nscm.log';
+  try { const pk = require('./orch-dict').pack; dir = pk.beLogDir(root) || dir; const lf = typeof pk.beLogFile === 'function' ? pk.beLogFile(root) : null; if (typeof lf === 'string' && lf) file = lf; } catch (ex) { errlog.note('server-service', 'beLogDir', ex); }
+  return path.resolve(root || '', dir, file);
+}
+const BE_APP_LOG = () => beAppLog();
+// 2026-12-18 개선안 20261217230657_SELF: 서버 로그 폴더 = vibe-ctx resolve 의 e2eOutDir/logs. 해석 실패면 종전 Doc/e2e
+const E2E_DEF = 'Doc/e2e'; // 해석 실패 때 쓰는 NSCM 기본값(orch-dict NSCM_VAL 과 같은 쓰임)
+let e2eAt = { root: null, dir: '' };
+function e2eOutDir() {
+  if (e2eAt.root === root && e2eAt.dir) return e2eAt.dir;
+  let d = ''; try { d = require('./vibe-ctx').resolve({ cfg: { projectRoot: root }, env: {} }).e2eOutDir || ''; } catch (ex) { errlog.note('server-service', 'e2eOutDir', ex); d = ''; }
+  if (!d) d = path.join(root || '', E2E_DEF);
+  e2eAt = { root, dir: d }; return d;
+}
 // 2026-11-20 사용자 지시 'BE LOG, FE LOG 는 켜고/꺼는 버턴 ... BE LOG 는 양이 많아서 필요할때만': 꺼 둔 로그는 VM 밖 서버 로그 파일을 읽지 않는다(자원 아낌).
 //   켜면 최근 RECENT_BYTES 부터 다시 읽는다. 기본 BE · FE 모두 꺼짐(VMO 창이 저장한 값으로 setLogOn). VM 이 띄운 서버 출력은 VMO 창에 보낼 때 거른다(workbench.js)
 const RECENT_BYTES = 256 * 1024;
@@ -222,7 +237,7 @@ function watchGuardLogs(recent) {
   for (const port of BAR_PORTS) {
     if (guardTail[port]) continue;
     const stream = streamOf(port, ''); if (logOn[stream] === false) continue;
-    const f = path.join(root, 'Doc', 'e2e', 'logs', `_server_${port}.log`);
+    const f = path.join(e2eOutDir(), 'logs', `_server_${port}.log`);
     const from = file => { let s = 0; try { s = fs.statSync(file).size; } catch { return 0; } return recent ? Math.max(0, s - RECENT_BYTES) : s; };
     const appLog = port === BE_PORT && fs.existsSync(BE_APP_LOG());
     const tl = tailFile(f, ln => { if (ownerOf(port)) return; if (appLog && !/^====/.test(ln)) return; out(stream, ln + '\n'); }, from(f), { skipPartial: !!recent });   // VM 이 띄운 서버가 있으면 그 로그만 보인다 · BE 파일 로그를 읽으면 server_guard 기동 머리줄(====)만
@@ -285,7 +300,7 @@ function start(p, it, cwd, name, say) {
     evt('server.state', { name, port: it.port || null, state: ok ? 'ready' : 'failed', ms_boot: Date.now() - t0, msg: String(msg || '').slice(0, 300), source: 'start' });
     if (ok) { s.ready = true; saveReg(); if (it.port) { const pv = states[it.port] || {}; states[it.port] = Object.assign({ port: it.port, label: LABEL[it.port] || `포트 ${it.port}`, state: 'listen', since: Date.now(), owner: 'vm', name }, pv, { bootSec: sec, owner: 'vm', name }); } pollOnce(); }
     // 기동 완료 알림 = 웹뷰 note(post type 'server') 한 경로만(R142). VS Code 알림은 실패 경고만 남김
-    if (!ok) Promise.resolve(vscode.window.showWarningMessage(`VIMAESTRO ${name} ${String(msg).split('\n')[0]}`, 'Log 보기')).then(a => { if (a) vscode.commands.executeCommand('vibeManager.openOrchestra', stream === 'be' ? 'belog' : stream === 'fe' ? 'felog' : 'board'); }, () => { });
+    if (!ok) Promise.resolve(vscode.window.showWarningMessage(`VibeManager ${name} ${String(msg).split('\n')[0]}`, 'Log 보기')).then(a => { if (a) vscode.commands.executeCommand('vibeManager.openOrchestra', stream === 'be' ? 'belog' : stream === 'fe' ? 'felog' : 'board'); }, () => { });
   };
   const onLine = ln => {
     out(stream, ln + '\n');
@@ -325,8 +340,8 @@ async function stop(p, it, name, say) {
   let acted = false;
   const occ = it.port ? portOwnerInfo(it.port) : null;
   if (occ) {
-    if (PROTECTED_PROC.test(occ.name)) { out(stream, `${name} 종료 중단: 포트 ${it.port} 점유 프로세스 ${occ.name}(${occ.pid}) 는 보호 대상(VPN/시스템). 수동 확인 필요.\n`, 'bad'); vscode.window.showErrorMessage(`VIMAESTRO ${name}: 포트 ${it.port} 점유자 ${occ.name} 는 종료 금지 대상입니다.`); return { ok: false, why: 'protected' }; }
-    if (!expect.test(occ.name)) { out(stream, `${name} 종료 보류. 포트 ${it.port} 점유 프로세스가 예상(${it.expectProc || 'java|node'})과 다름: ${occ.name}(${occ.pid}). 직접 확인 후 종료하세요.\n`, 'warn'); vscode.window.showWarningMessage(`VIMAESTRO ${name}: 포트 ${it.port} 점유자 ${occ.name}(${occ.pid}) 가 예상 프로세스와 달라 종료하지 않았습니다.`); return { ok: false, why: 'unexpected' }; }
+    if (PROTECTED_PROC.test(occ.name)) { out(stream, `${name} 종료 중단: 포트 ${it.port} 점유 프로세스 ${occ.name}(${occ.pid}) 는 보호 대상(VPN/시스템). 수동 확인 필요.\n`, 'bad'); vscode.window.showErrorMessage(`VibeManager ${name}: 포트 ${it.port} 점유자 ${occ.name} 는 종료 금지 대상입니다.`); return { ok: false, why: 'protected' }; }
+    if (!expect.test(occ.name)) { out(stream, `${name} 종료 보류. 포트 ${it.port} 점유 프로세스가 예상(${it.expectProc || 'java|node'})과 다름: ${occ.name}(${occ.pid}). 직접 확인 후 종료하세요.\n`, 'warn'); vscode.window.showWarningMessage(`VibeManager ${name}: 포트 ${it.port} 점유자 ${occ.name}(${occ.pid}) 가 예상 프로세스와 달라 종료하지 않았습니다.`); return { ok: false, why: 'unexpected' }; }
     out(stream, `⏹ ${name} 종료: 포트 ${it.port} 점유 ${occ.name}(${occ.pid}) 트리 종료 ${killTree(occ.pid) ? '요청됨' : '실패(권한?)'}\n`, 'warn'); acted = true;
   }
   for (const s of [...servers.values()]) {
@@ -341,7 +356,7 @@ async function stop(p, it, name, say) {
   for (let i = 0; it.port && i < 20; i++) { await new Promise(r => setTimeout(r, 1000)); if (!portOwnerInfo(it.port)) { freed = true; break; } }
   const sec = Math.round((Date.now() - t0) / 1000);
   if (freed) { out(stream, `${name} 종료 완료 (${sec}s)${it.port ? `, 포트 ${it.port} 해제` : ''}\n`, 'ok'); post({ type: 'server', name, state: 'stopped', sec }); }   // 종료 완료 알림 = 웹뷰 note 한 경로만(R142)
-  else { const still = portOwnerInfo(it.port); out(stream, `${name} 종료 요청 후 ${sec}s, 포트 ${it.port} 아직 점유: ${still ? still.name + ' ' + still.pid : '?'}\n`, 'bad'); vscode.window.showWarningMessage(`VIMAESTRO ${name}: 포트 ${it.port} 가 아직 점유 중입니다 (${still ? still.name + ' ' + still.pid : '?'}).`); }
+  else { const still = portOwnerInfo(it.port); out(stream, `${name} 종료 요청 후 ${sec}s, 포트 ${it.port} 아직 점유: ${still ? still.name + ' ' + still.pid : '?'}\n`, 'bad'); vscode.window.showWarningMessage(`VibeManager ${name}: 포트 ${it.port} 가 아직 점유 중입니다 (${still ? still.name + ' ' + still.pid : '?'}).`); }
   evt('server.state', { name, port: it.port || null, state: freed ? 'stopped' : 'stop-failed', ms_stop: Date.now() - t0, source: 'stop' });
   pollOnce();
   return { ok: freed, sec };
@@ -370,7 +385,7 @@ async function ensure(p, ports, serverItems, resolveCwd, say) {
   const missing = ports.filter(pt => !portOwnerInfo(pt));
   if (rs.every(Boolean) && !missing.length) { say(`선행 완료: ${ports.map(label).join(' · ')} LISTEN\n`, 'ok'); return true; }
   say(`선행 실패: ${missing.map(label).join(' · ') || '기동 실패'} (VMO 창 BE Log / FE Log 확인) → E2E 를 실행하지 않습니다\n`, 'bad');
-  try { vscode.window.showWarningMessage(`VIMAESTRO E2E 선행 실패: ${missing.map(label).join(' · ') || '서버 기동 실패'} (VMO 창 BE/FE Log 확인)`); } catch { }
+  try { vscode.window.showWarningMessage(`VibeManager E2E 선행 실패: ${missing.map(label).join(' · ') || '서버 기동 실패'} (VMO 창 BE/FE Log 확인)`); } catch { }
   return false;
 }
 
@@ -386,7 +401,7 @@ function init(p, ctx) {
     let prio = 49;
     for (const port of BAR_PORTS) {
       const b = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, prio--);
-      b.command = { command: 'vibeManager.openOrchestra', title: 'VIMAESTRO VMO', arguments: [port === BE_PORT ? 'belog' : 'felog'] };
+      b.command = { command: 'vibeManager.openOrchestra', title: 'VibeManager VMO', arguments: [port === BE_PORT ? 'belog' : 'felog'] };
       b.text = `$(sync~spin) ${LABEL[port]} ${port}`; b.show(); bars[port] = b;
       if (ctx && ctx.subscriptions) ctx.subscriptions.push(b);
     }

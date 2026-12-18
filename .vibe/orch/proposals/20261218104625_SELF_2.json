@@ -1,0 +1,33 @@
+{
+  "id": "20261218104625_SELF_2",
+  "at": "2026-12-18T10:46:25+09:00",
+  "ms": 1797558385814,
+  "source": "self",
+  "status": "pending",
+  "sig": "검증 기대값 n건에서 현재 분류표에 없는 quick 항목 n행 제외",
+  "title": "검증 기대값 0건에서 현재 분류표에 없는 quick 항목 6행 제외",
+  "evidence": "questions.csv 의 Q050 계정 확인, Q057 산출물 폴더, Q092 환경 요약, Q093 DB 접속 확인, Q095 환경 노트, Q099 Source Backup 제목이 p0/asset_class.csv 에 없음(%TEMP%/fix83640.py 미해결 출력). tpl rows Q099 와 line_map Q057 2행도 quick.json 에 메뉴 없음",
+  "targets": [
+    "Doc/vm_multi_project/p3/questions.csv",
+    "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+    "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json"
+  ],
+  "before_after": "없어진 메뉴 6개 행이 옛 줄 번호를 그대로 가짐 → '없어진 항목'으로 표시(대기 안 20261214181911_SELF, 20261216080109_SELF 와 함께 처리)",
+  "verify": "python %TEMP%/v83640.py 의 '분류표에 없는 항목 행'. 지금 6(2026-12-18 09:20), 표시 뒤 기대 0",
+  "rollback": "대상 파일 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216083640_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797559798536,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

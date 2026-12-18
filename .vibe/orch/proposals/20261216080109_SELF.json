@@ -20,13 +20,146 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-18T09:42:08+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T09:43:12+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11036, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:41:05), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0942"
+    },
+    {
+      "at": "2026-12-18T09:46:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 09:50:38",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T09:50:38+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-18 09:46 반영 전: '교체 문장 86행, 문장 없음(신규 대상 아님) 19행, 오류 1건', '오류 tools/VibeManager/quick.json Q057: 행 키를 찾지 못함'. 09:48 반영 뒤 2회 실행: '교체 문장 86행, 문장 없음(신규 대상 아님) 18행, 오류 0건', EXIT0. diff 결과 반영 전후 출력 차이는 첫 줄과 Q057 오류 줄뿐이고 '계층 파일에서 못 찾음' 14줄(Q025, Q026 steps)은 반영 전부터 있었음. 검증 명령 · AI 편집만 되돌림(대상 파일 3개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-18T09-46-11_20261216080109SELF_claude_orch.log",
+      "sec": 185,
+      "costUsd": 1.2690772000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-18 10:58:36",
+      "by": "VMO",
+      "what": "BATCH JOB B20261218_073953 재시도 1/2: 실패 뒤 같은 목록 항목 20261218104625_SELF 가 같은 파일을 반영함(doc/vm_multi_project/p3/tpl_draft/rows/quick.json)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261213115858_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797377293103,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": false,
+  "autoTries": 0,
+  "autoMs": 1797554515503,
+  "autoFp": "",
+  "applyStartMs": 1797554771747,
+  "aiEndMs": 1797554956413,
+  "heldFollowups": [
+    {
+      "title": "교체 문장 기대값 86 → 87 행은 원문에서 Q057 항목이 없어져 나올 수 없음",
+      "evidence": "tools/VibeManager/quick.json 에 '📂 산출물 폴더' label 0건. asset_class.csv:1405 Q057 = '🟥 BE Finish'(asis_dep N). 반영 뒤 '교체 문장 86행 … 오류 0건'",
+      "targets": [],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "개선안의 기대값을 '교체 문장 87행'에서 '오류 0건, 교체 문장 86행'으로 바로잡음. 파일 변경 없음",
+      "verify": "python Doc/vm_multi_project/p3/spec_draft/_build_spec_draft.py --text. 지금 교체 문장 86행, 오류 0건",
+      "rollback": "해당 없음",
+      "impact": "fix"
+    },
+    {
+      "title": "line_map.csv 에 원문에서 없어진 Q057(색인 순번 99) 대응 줄 2행이 남음",
+      "evidence": "Doc/vm_multi_project/p3/spec_draft/line_map.csv:474-475 '99,Q057,tools/VibeManager/quick.json,2621,label,📂 산출물 폴더 (Doc/asisfacts)'. 색인에는 그 행이 더는 없음",
+      "targets": [
+        "Doc/vm_multi_project/p3/spec_draft/line_map.csv"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "색인 순번 99 Q057 대응 줄 2행을 지우거나 '원문에서 없어진 항목'으로 표시함. 번호를 다시 매기는 대기 안 20261214181911_SELF, 20261216083640_SELF 와 함께 처리함",
+      "verify": "Grep '^99,Q057' line_map.csv. 지금 2건, 기대 0건",
+      "rollback": "line_map.csv 를 .bak 사본으로 되돌림",
+      "impact": "fix"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-18T09:50:38+09:00",
+    "verified": false,
+    "text": "실행 통과 1건, 실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "expect": "오류 0건, 교체 문장 86행 유지(원문에서 없어진 Q057 은 문장을 만들 수 없음)",
+        "note": "기대값 바로잡음 인정 안 됨. python Doc/vm_multi_project/p3/spec_draft/_build_spec_draft.py --text. 반영 전 09:46 '교체 문장 86행, 문장 없음(신규 대상 아님) 19행, 오류 1건' + '오류 tools/VibeManager/quick.json Q057: 행 키를 찾지 못함' → 반영 뒤 09:48 '교체 문장 86행, 문장 없음(신규 대상 아님) 18행, 오류 0건', 종료 코드 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "1번과 같은 명령. 오류 건수 1 → 0(기대 0)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/spec_draft_index.csv"
+    ],
+    "verify_result": "2026-12-18 09:46 반영 전: '교체 문장 86행, 문장 없음(신규 대상 아님) 19행, 오류 1건', '오류 tools/VibeManager/quick.json Q057: 행 키를 찾지 못함'. 09:48 반영 뒤 2회 실행: '교체 문장 86행, 문장 없음(신규 대상 아님) 18행, 오류 0건', EXIT0. diff 결과 반영 전후 출력 차이는 첫 줄과 Q057 오류 줄뿐이고 '계층 파일에서 못 찾음' 14줄(Q025, Q026 steps)은 반영 전부터 있었음. 검증 명령이 생성물 spec_text.json(count rows 104, text 86, noText 18)과 line_map.csv 를 다시 씀",
+    "obsolete": null,
+    "note": "원인: tools/VibeManager/quick.json 에 '📂 산출물 폴더 (Doc/asisfacts)' label 0건(HEAD 748a493fc, aaba2b627, 94402ce51 에도 0건). Doc/vm_multi_project/p0/asset_class.csv 1405행 Q057 = '🟥 BE Finish'(asis_dep N). 옛 Q057 행은 asset_class.csv.bak_20261214_self1811:1397 에만 있음. 색인은 _build_spec_draft.py:187-224 main() 이 분류표 asis_dep=Y, BASE/BASE-TPL 행으로 만들므로 원문에서 없어진 항목인 색인 99행(Q057)을 지움. 계층 행을 되살리면 지운 메뉴가 판에 다시 들어가므로 rows_BASE.json 과 tpl_draft/rows/quick.json 은 고치지 않음. 대기 안 20261214181911_SELF 는 해결 안 됨(색인의 Q055, Q074, Q075 옛 번호가 남음). 대상 파일이 다른 대기 안 20261216105717_SELF(spec_text.json Q057 빈 행 키)는 반영 뒤 spec_text.json 에 Q057 행 0건, 빈 key 행 0건임.",
+    "followups": [
+      {
+        "title": "교체 문장 기대값 86 → 87 행은 원문에서 Q057 항목이 없어져 나올 수 없음",
+        "evidence": "tools/VibeManager/quick.json 에 '📂 산출물 폴더' label 0건. asset_class.csv:1405 Q057 = '🟥 BE Finish'(asis_dep N). 반영 뒤 '교체 문장 86행 … 오류 0건'",
+        "targets": [],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "개선안의 기대값을 '교체 문장 87행'에서 '오류 0건, 교체 문장 86행'으로 바로잡음. 파일 변경 없음",
+        "verify": "python Doc/vm_multi_project/p3/spec_draft/_build_spec_draft.py --text. 지금 교체 문장 86행, 오류 0건",
+        "rollback": "해당 없음",
+        "impact": "fix"
+      },
+      {
+        "title": "line_map.csv 에 원문에서 없어진 Q057(색인 순번 99) 대응 줄 2행이 남음",
+        "evidence": "Doc/vm_multi_project/p3/spec_draft/line_map.csv:474-475 '99,Q057,tools/VibeManager/quick.json,2621,label,📂 산출물 폴더 (Doc/asisfacts)'. 색인에는 그 행이 더는 없음",
+        "targets": [
+          "Doc/vm_multi_project/p3/spec_draft/line_map.csv"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "색인 순번 99 Q057 대응 줄 2행을 지우거나 '원문에서 없어진 항목'으로 표시함. 번호를 다시 매기는 대기 안 20261214181911_SELF, 20261216083640_SELF 와 함께 처리함",
+        "verify": "Grep '^99,Q057' line_map.csv. 지금 2건, 기대 0건",
+        "rollback": "line_map.csv 를 .bak 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "batchRetryN": 1,
+  "batchRetry": [
+    {
+      "at": "2026-12-18 10:58:36",
+      "why": "실패 뒤 같은 목록 항목 20261218104625_SELF 가 같은 파일을 반영함(doc/vm_multi_project/p3/tpl_draft/rows/quick.json)",
+      "batch": "B20261218_073953"
+    }
+  ]
 }

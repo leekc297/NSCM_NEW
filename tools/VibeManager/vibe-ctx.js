@@ -250,7 +250,7 @@ function resolve(o) {
   };
   const out = {
     root, toolsDir: abs(val('toolsDir', 'asisTools', t('AsisFacts'))), harnessDir,
-    outDir: abs(val('outDir', 'asisOut', d('asisfacts'))), tobeDir: abs(val('tobeDir', 'fe', 'nscm-fe')), tobeOutDir: abs(val('tobeOutDir', 'tobeOut', d('tobefacts'))),
+    outDir: abs(val('outDir', 'asisOut', d('asisfacts'))), tobeDir: abs(legacy ? (get('tobeDir') || 'nscm-fe') : (pjPaths.fe || '')), /* 개선안 20261217235625_SELF: non-legacy paths.fe 없음 = 빈 값(beDir 와 같은 식) */ tobeOutDir: abs(val('tobeOutDir', 'tobeOut', d('tobefacts'))),
     rulesDir: abs(val('rulesDir', 'rules', t('Harness/rules'))), gapDir: abs(val('gapDir', 'gap', d('gap'))), genDir: abs(val('genDir', 'gen', d('gen'))),
     vibeDir: path.join(root, '.vibe'), extDir: o.extensionPath || __dirname, promptsDir: path.join(harnessDir, 'prompts'),
     dbconnDir: abs(val('dbconnDir', 'dbconn', t('DbConn'))), reconDir: abs(val('reconDir', 'recon', t('Recon'))), e2eDir: abs(val('e2eDir', 'e2e', t('E2E'))),
@@ -259,7 +259,10 @@ function resolve(o) {
     python: get('pythonCommand') || 'python', powershell: get('powershell') || 'powershell', node: get('nodeCommand') || 'node', claude: claudeOf(), claudeModelSet: get('claudeModel') || '', planModel: get('planModel') || '', modelList: Array.isArray(get('modelList')) ? get('modelList') : [], get claudeModel() { try { return require('./model-list').defaultModel(this); } catch { return this.claudeModelSet || ''; } }, /* 2026-12-08 사용자 지시: 비어 있으면 최상위 Opus(목록 modelList 기준) */ permissionMode: get('defaultPermissionMode') || 'bypassPermissions',
     language: (get('language') === 'ko' ? 'ko' : 'en'),
     claudeDelay: Number(get('claudeStartupDelayMs') || 6000), agentDriver: get('agentDriver') || 'claude-cli', agentModel: (() => { const v = String(get('agentModel') || '').trim(); try { return require('./model-list').defaultModel({ claudeModelSet: v, modelList: get('modelList') }); } catch { return v || 'opus'; } })(), /* 비어 있으면 목록 modelList 의 최상위 Opus, 목록도 비면 opus 별칭(R492) */
-    excludeScreens: (get('excludeScreenPatterns') || []).map(s => new RegExp(s)), envFiles: get('envFiles') || []
+    excludeScreens: (get('excludeScreenPatterns') || []).map(s => new RegExp(s)), envFiles: get('envFiles') || [],
+    // 검증 폴더, BE 폴더(개선안 20261217230651_SELF). legacy = harness.json verifyDir → Doc/verify, VS Code beDir → nscm-be. 그 밖 = project.json paths.verify → <doc>/verify, paths.be → 빈 값
+    verifyDir: abs(legacy ? (readObj(projHarnessFile(root, pj)).verifyDir || 'Doc/verify') : (pjPaths.verify || d('verify'))),
+    beDir: abs(legacy ? (get('beDir') || 'nscm-be') : (pjPaths.be || ''))
   };
   // 프로젝트 값 중 경로가 아닌 2개(excludeScreenPatterns, envFiles). legacy-in-repo 가 아니고 project.json 에 문자열 배열이 있으면 그 값
   if (!legacy) {

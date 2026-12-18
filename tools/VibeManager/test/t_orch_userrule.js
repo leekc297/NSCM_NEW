@@ -58,6 +58,15 @@ const uc = require(path.join(dir, 'orch-usercheck')); uc.init({ paths: () => p, 
   const s2 = await ur.sweep(true); chk('같은 곳 다시 찾으면 개선안 중복 없음', s2.ok && s2.added === 0 && s2.dup === 2, JSON.stringify(s2));
   const st = JSON.parse(fs.readFileSync(path.join(vibeDir, 'orch', 'userrule', 'state.json'), 'utf8')); st.lastMs = Date.now() - 25 * 3600000; fs.writeFileSync(path.join(vibeDir, 'orch', 'userrule', 'state.json'), JSON.stringify(st));
   chk('24시간 지나면 전체 다시 점검', ur.sweepDue().due === true && /주기/.test(ur.sweepDue().why));
+  // 5-1) 개선안 20261218060120_SELF: orch-proptarget 에 feBeAlt 가 없어도(옛 판) sweep 이 끝까지 돌고 lastResult 를 씀
+  { const ptf = require.resolve(path.join(dir, 'orch-proptarget')); const ptOld = require.cache[ptf];
+    require.cache[ptf] = { id: ptf, filename: ptf, loaded: true, exports: {} };
+    ur.init({ paths: () => p, vmDir: vm, mods: { 'orch-agent': agent, 'orch-improve': imp, 'orch-proptarget': {} } });
+    claudeOut = { items: [{ rule: 'R1', file: 'orchestra.js', line: 7, quote: 'q', what: 'feBeAlt 없는 대역', fix: 'f' }] };
+    let s3; try { s3 = await ur.sweep(true); } catch (e) { s3 = { thrown: e.message }; } finally { if (ptOld) require.cache[ptf] = ptOld; else delete require.cache[ptf]; }
+    const st3 = JSON.parse(fs.readFileSync(path.join(vibeDir, 'orch', 'userrule', 'state.json'), 'utf8'));
+    chk('feBeAlt 없는 orch-proptarget 대역에서도 sweep ok, lastResult 기록', s3.ok === true && s3.found === 1 && /규칙 \d+개 점검: 남은 곳 1/.test(st3.lastResult || ''), `${JSON.stringify(s3)} ${st3.lastResult}`);
+    ur.init({ paths: () => p, vmDir: vm, mods: { 'orch-agent': agent, 'orch-improve': imp } }); }
   // 6) 새 규칙 번호 = 마지막 번호 + 1(2026-11-30 개선안 20261130104103_SELF_2)
   const lf = path.join(vm, 'user_rules.json'); const setL = ids => fs.writeFileSync(lf, JSON.stringify({ about: '', items: ids.map(i => ({ id: i, rule: `규칙 ${i}`, status: 'active' })) }));
   setL(['R1', 'R3']); const g1 = ur.addRule({ rule: '빈 번호 뒤 새 규칙' });

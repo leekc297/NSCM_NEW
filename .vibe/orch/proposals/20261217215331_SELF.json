@@ -1,0 +1,136 @@
+{
+  "id": "20261217215331_SELF",
+  "at": "2026-12-17T21:53:31+09:00",
+  "ms": 1797512011635,
+  "source": "self",
+  "status": "applied",
+  "sig": "사용자 지시 rn 범위와 확인 방법에 gradle init 스크립트 경로 be_memory.init.gradle 추가 이미 고친 곳에 n n 세션 기록",
+  "title": "사용자 지시 R599 범위와 확인 방법에 Gradle init 스크립트 경로(be_memory.init.gradle) 추가, 이미 고친 곳에 12-17 세션 기록",
+  "evidence": "세션 0af975be 12-17 15:53 요청 '로컬BE 가 재기동하지 않아도 필요한 메모리 이외에는 점유하지 않도록 보완해주세요.' · tools/CommonSync/be_memory.init.gradle:12-20 bootRun jvmArgs -Xmx4g, G1PeriodicGCInterval=20000, MaxHeapFreeRatio=30 · C:/Users/LG/.gradle/init.d/nscm_be_memory.gradle:2-3 apply · tools/CommonSync/README.md:131-133 · tools/VibeManager/user_rules.json:7458-7469 R599 scope 'tools/VibeManager 서버 기동 경로(bootRun 인자, gradle.properties org.gradle.jvmargs)', check 'bootRun, gradlew 호출부에 -Xmx 또는 JAVA_TOOL_OPTIONS', fixedIn 에 be_memory 없음 · tools/VibeManager/orch-userrule.js:77 점검 지시문이 rule, scope, check, fixedIn 을 그대로 씀 · 12-17 02:15 대기 안 20261217021542_SELF, 20261217021543_SELF(-Xmx1g 추가)가 16:09 세션 수정보다 먼저 만들어짐 · user_rules.json 에서 '재기동하지 않아도', 'be_memory' 검색 0건",
+  "targets": [
+    "tools/VibeManager/user_rules.json"
+  ],
+  "before_after": "전: R599 scope 는 VM 서버 기동 경로뿐이고 check 는 호출부의 -Xmx 만 인정함. fixedIn 은 12-15 기록 1개임. 후: scope 에 'tools/CommonSync/be_memory.init.gradle(~/.gradle/init.d/nscm_be_memory.gradle 이 apply)' 를 더함. check 에 'init.d 가 apply 하는 be_memory.init.gradle 의 bootRun jvmArgs -Xmx 와 주기 GC 설정도 상한으로 인정' 을 더함. fixedIn 에 'Claude Code 2026-12-17T16:09 tools/CommonSync/be_memory.init.gradle, tools/CommonSync/README.md' 를 덧붙이고, also 에 12-17 15:53 원문을 더함. rule 문장의 상한 값(1GB)은 바꾸지 않음. 1GB 와 be_memory 4GB 중 무엇을 쓸지는 결정 목록 Doc/verify/_TWO_SCREENS_DECISIONS.md 에 항목으로 남김(권장안: 측정 전까지 be_memory 4GB 유지, be_gc.log 측정 뒤 조정). 다음 S13 실행에서 대기 안 20261217021542_SELF, 20261217021543_SELF 는 같은 서명으로 다시 오르지 않아야 함.",
+  "verify": "node -e \"const L=require('./tools/VibeManager/user_rules.json');const r=(L.items||L).find(x=>x.id==='R599');console.log(/be_memory\\.init\\.gradle/.test(r.scope)?1:0,/be_memory\\.init\\.gradle/.test(r.fixedIn)?1:0)\" → 반영 전 '0 0'(user_rules.json 7458~7469줄 읽어 확인, 명령은 미실행) → 반영 뒤 기대 '1 1' · node -e \"JSON.parse(require('fs').readFileSync('tools/VibeManager/user_rules.json','utf8'))\" rc 0 · python tools/Harness/verify/session_work_scan.py 반영 전 미측정(TOOLS 는 status covered 라 이 안으로 W/G 구분이 바뀌지 않음) · python tools/Harness/verify/engine_selfcheck.py 반영 전 미측정",
+  "rollback": "tools/VibeManager/user_rules.json.bak_<yyyymmdd>_self<시각> 로 되돌림",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T08:05:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:06:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 352/352개 파일 통과(PASS 10967, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:47:29), 정의 정합 통과 · 백업 태그 20261218_self0806"
+    },
+    {
+      "at": "2026-12-18T08:08:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 08:11:38",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T08:11:38+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18 08:11:39",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218081139_SELF"
+    },
+    {
+      "at": "2026-12-18T08:11:39+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-18 08:0x node -e R599 scope/fixedIn be_memory 확인: 반영 전 '0 0' → 반영 뒤 '1 1'. node -e JSON.parse user_rules.json → 'json ok'. 08:10:54 timeout 90 python -u tools/Harness/verify/session_work_scan.py 출력 16줄(DISCOVER, FACTS, HARNESS, LOCKFACTS 는 covered, DOCS_TOOL, HARNESS_NEXT, HOOKS 는 human), 반환 · 변경 8개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_engine_selfcheck.json, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T08-08-00_20261217215331SELF_claude_orch.log",
+      "sec": 193,
+      "costUsd": 0.6540562000000001,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/rules/toolhealth_t6_ok.csv",
+        "tools/Harness/verify/snap_expect.py",
+        "tools/Harness/verify/titleset_check.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-checkerscan.js",
+        "tools/VibeManager/orch-sessionwork.js",
+        "tools/VibeManager/user_rules.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|G|TOOLS",
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797548757953,
+  "autoFp": "2b9bb43975",
+  "applyStartMs": 1797548880459,
+  "aiEndMs": 1797549073654,
+  "verifyJudge": {
+    "at": "2026-12-18T08:11:38+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0806",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797549098718,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e R599 확인 명령: 반영 전 '0 0' → 반영 뒤 '1 1'. JSON.parse 출력 'json ok'. session_work_scan.py: 반영 뒤에만 실행, 08:10:54 에 끝나 출력 16줄, 반환 코드 미확인, 반영 전 미측정. engine_selfcheck.py: 묶음 지시(전체 시험은 VMO 게이트가 1회 실행)로 미실행, blocked 사유와 같음. t_orch_userrule.js: 같은 묶음 다른 안이 고치는 중이라 미실행"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/user_rules.json"
+    ],
+    "verify_result": "2026-12-18 08:0x node -e R599 scope/fixedIn be_memory 확인: 반영 전 '0 0' → 반영 뒤 '1 1'. node -e JSON.parse user_rules.json → 'json ok'. 08:10:54 timeout 90 python -u tools/Harness/verify/session_work_scan.py 출력 16줄(DISCOVER, FACTS, HARNESS, LOCKFACTS 는 covered, DOCS_TOOL, HARNESS_NEXT, HOOKS 는 human), 반환 코드 미확인, 반영 전 미측정. engine_selfcheck.py 전체는 묶음 지시로 미실행",
+    "obsolete": null,
+    "note": "rule 문장의 상한 1GB 는 바꾸지 않음. before_after 의 결정 목록 항목(최대 힙 1GB 와 be_memory 4GB 중 선택)은 Doc/verify/_TWO_SCREENS_DECISIONS.md 가 이 안의 대상이 아니고 같은 묶음 다른 안이 고치는 중이라 followups 로 넘김. 대기 안 20261217021542_SELF, 20261217021543_SELF 가 다시 오르지 않는지는 다음 S13 실행 뒤 확인(VM 실행 필요).",
+    "followups": [
+      {
+        "title": "R599 최대 힙 상한 결정 항목(1GB, be_memory 4GB) 결정 목록에 추가",
+        "evidence": "user_rules.json R599 rule '최대 힙(1GB)' · tools/CommonSync/be_memory.init.gradle:12-20 bootRun jvmArgs -Xmx4g · 개선안 20261217215331_SELF before_after 의 결정 목록 기록 항목",
+        "targets": [
+          "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: 결정 목록에 R599 힙 상한 항목 없음. 후: 항목 'R599 BE 최대 힙 1GB 와 be_memory 4GB 중 선택', 선택 '측정 전까지 be_memory 4GB 유지, be_gc.log 측정 뒤 조정', 근거 be_memory.init.gradle:12-20, 되돌리는 방법 추가",
+        "verify": "grep -c R599 Doc/verify/_TWO_SCREENS_DECISIONS.md 반영 전 미측정, 반영 뒤 1 이상",
+        "rollback": "추가한 항목 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261217215331_SELF",
+  "earlyClosed": "2026-12-18T08:11:38+09:00"
+}

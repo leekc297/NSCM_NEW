@@ -15,7 +15,7 @@ const q = JSON.parse(fs.readFileSync(path.join(dir, 'quick.json'), 'utf8').repla
 const G = t => q.groups.find(t);
 const env = G(g => g.title === '환경설정'), sg = G(g => g.area === 'settings'), hg = G(g => g.area === 'harness'), git = G(g => /^Git/.test(g.title)), ov = G(g => g.title === 'Module'); // 2026-12-08 'VM 모듈' → 'Module' // 2026-12-07 'Overview & Reports' → 'VM 모듈'
 // 2026-12-07 사용자 '새 AI 터미널 도 메뉴 삭제. VMO, VMW, VMU, VMA 까지 4개의 메뉴만', 'Overview & Reports 라는 이름을 하위의 메뉴에 맞춰서 변경'
-chk('Module(예전 VM 모듈, Overview & Reports) = VMO, VMW, VMU, VMA 4개, 영문 Module, 하위 = 약어 - Vimaestro 풀네임', ov && ov.title_en === 'Module' && ov.items.map(x => x.label.replace(/^\S+ /, '')).join() === 'VMO - VimaestroOrchestra,VMW - VimaestroWork,VMU - VimaestroUI,VMA - VimaestroAgent' && ov.items.map(x => x.command).join() === 'vibeManager.openOrchestra,vibeManager.openJobs,vibeManager.openWorkbench,vibeManager.openWorkbenchFree' && !q.groups.some(g => /^Overview/.test(g.title)));
+chk('Module(예전 VM 모듈, Overview & Reports) = VMO, VMW, VMU, VMA 4개, 영문 Module, 하위 = 약어 - VibeManager 풀네임', ov && ov.title_en === 'Module' && ov.items.map(x => x.label.replace(/^\S+ /, '')).join() === 'VMO - VibeManagerOrchestra,VMW - VibeManagerWork,VMU - VibeManagerUI,VMA - VibeManagerAgent' && ov.items.map(x => x.command).join() === 'vibeManager.openOrchestra,vibeManager.openJobs,vibeManager.openWorkbench,vibeManager.openWorkbenchFree' && !q.groups.some(g => /^Overview/.test(g.title)));
 chk('환경설정 그룹 = ⚙️ 설정 1개(openSettings)', env && env.items.length === 1 && env.items[0].command === 'vibeManager.openSettings' && env.area === 'common');
 const steps = JSON.parse(fs.readFileSync(path.join(dir, 'steps.json'), 'utf8'));
 const tasks = []; (function w(x) { if (Array.isArray(x)) x.forEach(w); else if (x && typeof x === 'object') { if (x.id && x.kind) tasks.push(x); Object.values(x).forEach(w); } })(steps);
@@ -51,6 +51,7 @@ chk('VMO 공통 메뉴 = area common 만(설정 항목 그룹 안 보임), 환�
 chk('설정 화면 탭 = 환경설정(처음) · VM 설정 · VS Code 설정', /<button data-t="env" class="on">환경설정<\/button><button data-t="vm">VM 설정<\/button><button data-t="code">VS Code 설정<\/button>/.test(pn));
 chk('현재 값 표시 = 현재 값 배지 + 지금 값 단추 ✓, 같은 값 다시 누르면 실행 안 함', /현재 값 <b>/.test(pn) && /\(on\?'✓ ':''\)/.test(pn) && /aria-pressed/.test(pn) && /if\(b\.classList\.contains\('cur'\)\)return;/.test(pn));
 chk('작업 모드 바꾸면 열린 VM 창 표시 맞춤(broadcastWorkMode)', /module\.exports\.broadcastWorkMode = p =>/.test(wb) && /api\.broadcastWorkMode\(api\.paths\(\)\)/.test(pn));
+chk('작업 이력 자동 수집 바꾸면 열린 VMO 이력 탭 맞춤(broadcastHistory)', /module\.exports\.broadcastHistory = \(\) =>[^\n]*w\.postHist\(\)/.test(wb) && /row\.key === 'orch\.historyAuto' \|\| row\.key === 'orch\.historyAutoMin'\) && r\.ok\)[^\n]*api\.broadcastHistory \|\| require\('\.\/workbench'\)\.broadcastHistory/.test(pn));
 chk('현재 설정값(루트, Claude CLI, 설정 파일 값) = envSnapshot, 비밀 키 ••••••', /function envSnapshot\(\) \{/.test(ext) && /SECRET\.test\(k\) \? '••••••'/.test(ext.slice(ext.indexOf('function envSnapshot'))));
 
 // 3. rows(): 임시 harness.json 값 읽기
@@ -92,6 +93,16 @@ chk('하위 프로세스 = proc-registry 경유(child_process 직접 require 없
     chk('값 바꾸기 = 메뉴와 같은 스크립트·인자(set_harness_flag.py snapAutoApprove OFF)', r1.ok && runs[0] && path.basename(runs[0].args[0]) === 'set_harness_flag.py' && runs[0].args.slice(1).join(' ') === 'snapAutoApprove OFF' && runs[0].enc === 'utf-8', JSON.stringify(runs[0]));
     const r2 = await E.runOption(api, by(/작업 모드/), 'DB_ONLY');
     chk('작업 모드 = set_scope.py DB_ONLY', r2.ok && path.basename(runs[1].args[0]) === 'set_scope.py' && runs[1].args[1] === 'DB_ONLY');
+    { // 개선안 20261217230704_SELF_2: non-legacy 프로젝트 = 값 파일 <root>/vibe/harness.json, 스크립트 = p.harnessDir/verify
+      const nr = fs.mkdtempSync(path.join(os.tmpdir(), 'vmenv-nl-')); const nh = path.join(nr, 'tools', 'Harness');
+      fs.mkdirSync(path.join(nh, 'verify'), { recursive: true }); fs.mkdirSync(path.join(nr, 'vibe'), { recursive: true });
+      fs.writeFileSync(path.join(nh, 'verify', 'set_scope.py'), '# 가짜\n'); fs.writeFileSync(path.join(nr, 'vibe', 'harness.json'), '{"repairScope":"DB_FE"}');
+      const pj = { layout: 'project', paths: {} }; fs.writeFileSync(path.join(nr, 'vibe', 'project.json'), JSON.stringify(pj));
+      const api2 = Object.assign({}, api, { paths: () => ({ root: nr, project: pj, harnessDir: nh, python: 'python', language: 'ko' }), _execFile: api._execFile });
+      const n0 = runs.length; const m0 = recs.length; const rn = await E.runOption(api2, by(/작업 모드/), 'DB_ONLY'); const ran = runs[n0] || {};
+      chk('non-legacy 작업 모드 = <harnessDir>/verify/set_scope.py(값 파일 폴더 vibe 아님)', rn.ok && path.normalize(ran.args[0]) === path.join(nh, 'verify', 'set_scope.py') && require(path.join(dir, 'vibe-ctx')).harnessFileOf(api2.paths()) === path.join(nr, 'vibe', 'harness.json'), JSON.stringify(rn) + ' ' + JSON.stringify(ran));
+      runs.splice(n0); recs.splice(m0); try { fs.rmSync(nr, { recursive: true, force: true }); } catch { /* 정리 실패 무시 */ }
+    }
     const r3 = await E.runOption(api, by(/공용 결함/), 'STATUS');
     chk('선택지 밖 값 = 실행 안 함', !r3.ok && runs.length === 2);
     chk('실행 기록 남김', recs.length === 2 && /설정 화면/.test(recs[0][1]));
@@ -172,6 +183,10 @@ chk('하위 프로세스 = proc-registry 경유(child_process 직접 require 없
       const T = require(path.join(dir, 'extension'))._taskHist; const wbm = require(path.join(dir, 'workbench')); const panels = wbm._done.panels;
       const src = fs.readFileSync(path.join(dir, 'extension.js'), 'utf8');
       for (const c of ['openFlow', 'openTaskHistory', 'openHistory']) { const l = src.split('\n').find(x => x.includes(`registerCommand('vibeManager.${c}'`)) || ''; chk(`${c} = openWorkbench 먼저 부르지 않음, 열린 VMU 확인 뒤 단독 패널`, /showInOpenVmu\(wbApi\(\)/.test(l) && !/openWorkbench/.test(l), l.trim()); }
+      { // 개선안 20261214043935_SELF: 전환 흐름 대시보드도 VMU 를 새로 띄우지 않음
+        const fb = (src.match(/async function openDashboard\([^)]*\) \{[\s\S]*?\n\}/) || [''])[0]; const reg = src.split('\n').find(x => x.includes("registerCommand('vibeManager.openDashboard'")) || '';
+        chk('openDashboard = openWorkbench 먼저 부르지 않음, 열린 VMU 확인 뒤 단독 패널', !!fb && !/openWorkbench/.test(fb) && /showInOpenVmu\(api,/.test(fb) && /createWebviewPanel\('vibeManager\.dashboard'/.test(fb), fb.split('\n').slice(0, 4).join(' | '));
+        chk('openDashboard 명령 등록 = wbApi() 넘김', /openDashboard\(wbApi\(\)\)/.test(reg), reg.trim()); }
       const r6 = path.join(tmp, 'R6'); const vibeDir = path.join(r6, '.vibe'); const hd = path.join(vibeDir, 'history', 'SCP0028', '20261212_100000_t'); fs.mkdirSync(hd, { recursive: true });
       fs.writeFileSync(path.join(hd, 'meta.json'), JSON.stringify({ id: 'SCP0028', task: 'claude', label: '시험 실행', scope: 'none', start: '2026-12-12T10:00:00+09:00', end: '2026-12-12T10:01:00+09:00', exit: 0, afterMode: 'end' }));
       fs.writeFileSync(path.join(hd, 'console.jsonl'), [{ type: 'chat', role: 'user', text: '질문' }, { type: 'claude', state: 'start' }, { type: 'chat', role: 'thinking', text: '생각' }, { type: 'out', stream: 'task', text: '출력\n', cls: 'ok' }].map(m => JSON.stringify({ t: 1, m })).join('\n'));

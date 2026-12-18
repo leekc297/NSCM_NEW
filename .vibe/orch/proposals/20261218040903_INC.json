@@ -1,0 +1,62 @@
+{
+  "id": "20261218040903_INC",
+  "at": "2026-12-18T04:09:03+09:00",
+  "ms": 1797534543263,
+  "source": "incident",
+  "status": "pending",
+  "sig": "vm 파일 변경 뒤 무거운 점검이 정기 로 기록되어 un 감지기가 오판하는 문제 수정",
+  "title": "VM 파일 변경 뒤 무거운 점검이 '정기'로 기록되어 U110 감지기가 오판하는 문제 수정",
+  "evidence": "events.jsonl 12-17 21:38:53, 12-18 02:46:48, 03:04:30 selfcheck why '정기' ran [S1,S4,S11,S12,S3,...]. orch-selfcheck.js:1568 why = fp !== (result().fp || '') 비교. orch-selfcheck.js:1485 res.fp = fp. orch-selfcheck.js:2621 무거운 점검 시작 조건 fp !== fpChecked. orch-usercheck.js:2326 why === '정기' 만 거름",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js"
+  ],
+  "before_after": "전: heavyRun 이 result().fp 와 비교해 VM 파일 변경 뒤 무거운 점검도 '정기'로 기록함. 감지기는 무거운 점검까지 60분 간격으로 잼. 후: heavyRun 이 fpChecked 를 덮기 전 값으로 이름표를 정함(const vmChanged = fp !== fpChecked; why = vmChanged ? 'VM 파일 변경' : '정기'). 감지기는 ran 에 'S1' 이 있는 무거운 점검을 판정 대상(cur)에서 빼고 앞 점검(prev)으로만 씀. 이미 잘못 기록된 24시간 안 기록도 무거운 점검이면 걸리지 않음",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js: 무거운 점검(ran S1 포함, why '정기')이 가벼운 정기 점검 2분 뒤에 있는 표본은 fail 0건, 가벼운 정기 점검끼리 2분 간격은 fail 1건. node tools/VibeManager/test/t_orch_selfcheck.js: fp 가 바뀐 뒤 가벼운 점검 → heavyRun 순서에서 heavyRun why = 'VM 파일 변경'. 지금 값 = U110 시험 운영 표본 3건 fail. 기대값 = 같은 events.jsonl 로 감지기를 돌렸을 때 fail 0건",
+  "rollback": "orch-selfcheck.js heavyRun 의 why 줄과 orch-usercheck.js selfcheckTooOften 의 무거운 점검 빼기 줄을 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "감지기 시험 운영 첫 사건(같은 서명 과거 사건 0건). 원인은 heavyRun 이름표 1곳과 감지기 대상 고르기 1곳의 결함이고, 해결 뒤 재발 기록 없음",
+  "incident": "20261218_040312_R12_ALL",
+  "screen": "",
+  "history": [],
+  "doneProbe": [
+    {
+      "file": "tools/VibeManager/orch-selfcheck.js",
+      "has": "const why = vmChanged ? 'VM 파일 변경' : '정기';"
+    },
+    {
+      "file": "tools/VibeManager/orch-usercheck.js",
+      "has": "heavy: Array.isArray(e.ran) && e.ran.includes('S1')"
+    },
+    {
+      "file": "tools/VibeManager/test/t_orch_usercheck.js",
+      "has": "U110 무거운 점검은 정기 간격 판정에서 뺌"
+    },
+    {
+      "file": "tools/VibeManager/test/t_orch_selfcheck.js",
+      "has": "heavyRun VM 파일 변경 뒤 이름표"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U110"
+    ],
+    "funcs": [
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "heavyRun"
+      },
+      {
+        "file": "orch-usercheck.js",
+        "fn": "selfcheckTooOften"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": ""
+}

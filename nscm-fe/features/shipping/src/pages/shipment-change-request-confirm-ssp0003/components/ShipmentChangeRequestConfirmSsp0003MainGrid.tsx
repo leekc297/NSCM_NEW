@@ -109,12 +109,12 @@ export const ShipmentChangeRequestConfirmSsp0003MainGrid = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [changeTypeMap, changeStatusMap, columns]);
 
-  // 마스터행 더블클릭 -> 디테일 로드(진입가드: 데이터 셀 + 행 존재, G2/G3). AS-IS IsLock==true 는 조회전용 상시 성립.
+  // 마스터행 더블클릭 -> 디테일 로드(진입가드: 데이터 셀/No(행헤더) 셀 + 행 존재, G2/G3). AS-IS IsLock==true 는 조회전용 상시 성립.
   const handleDblClick = (e: MouseEvent) => {
     const g = gridRef.current;
     if (!g) return;
     const ht = g.hitTest(e);
-    if (ht.cellType !== CellType.Cell) return;
+    if (ht.cellType !== CellType.Cell && ht.cellType !== CellType.RowHeader) return;
     const row = GridUtils.getRow(g, ht.row) as Record<string, unknown> | undefined;
     if (!row) return;
     onRowDblClick(row);

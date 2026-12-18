@@ -3,7 +3,7 @@
   "at": "2026-12-16T09:19:52+09:00",
   "ms": 1797380392052,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "종전 정규식에 버려진 사건 결과 n건의 규칙 조건이 저장 개선안에 빠졌는지 확인",
   "title": "종전 정규식에 버려진 사건 결과 3건의 규칙 조건이 저장 개선안에 빠졌는지 확인",
   "evidence": "%TEMP%/rs_scan_20261216.js 출력 old drop: 20261212_212917_R12_ALL_2 'R12|S13|U21|게이트 시험', 20261213_160222_R12_ALL 'R12|S5|orch-usercheck.vmoCadence | undefined is not a function', 20261214_193550_R12_ALL 'R12|S13|U21|실행 끊김'. 이 사건에서 나온 개선안의 recurSig.rules 저장값은 미확인",
@@ -18,13 +18,106 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-18T09:58:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T09:59:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 118개 파일 통과, 시험 353/354개 파일 통과(PASS 11041, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 09:56:14), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261218_self0959"
+    },
+    {
+      "at": "2026-12-18T10:00:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T10:02:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18T10:02:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-18 10시대 실행. 반영 전 → 반영 뒤: 20261212214759_INC rules [] → [\"R12|S13|U21|게이트 시험\"], 20261213160613_INC [] → [\"R12|S5|orch-usercheck.vmoCadence | undefined is not a function\"], 20261214193913_INC [] → [\"R12|S13|U21|실행 끊김\"]. 사건 원문과 3건 MATCH. 스캔 rule conditions 387 → 390, new dropped 1 → 1. JSON.par · 변경 18개 파일 · 대상 목록 밖 변경 11개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/vm_multi_project/p12/scale_compare.json, Doc/vm_multi_project/p4/B1/gate3.json, Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json, Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json, Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json",
+      "log": ".vibe\\logs\\2026-12-18T10-00-42_20261216091952SELF_claude_orch.log",
+      "sec": 89,
+      "costUsd": 0.7854592,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/vm_multi_project/p0/p0_paths.js",
+        "Doc/vm_multi_project/p12/scale_compare.json",
+        "Doc/vm_multi_project/p4/B1/gate3.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/summary.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "Doc/vm_multi_project/p9/patches/manual/SOURCE.md"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261212213934_INC",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797382098872,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797555515897,
+  "autoFp": "a51edbc4ca",
+  "applyStartMs": 1797555642687,
+  "aiEndMs": 1797555731468,
+  "verifyJudge": {
+    "at": "2026-12-18T10:02:56+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0959",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797555776411,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node C:/Users/LG/AppData/Local/Temp/rs_scan_20261216.js C:/Projects/NSCM 실행. 반영 전: rule conditions 387, 세 개선안(20261212214759_INC, 20261213160613_INC, 20261214193913_INC) recurSig.rules 모두 []. 반영 뒤: rule conditions 390 old dropped 33 new dropped 1(incidents/20261216_234915_R12_ALL.json \"S13|U49\", 대상 밖) · 세 개선안 old drop 줄에 사건 원문 규칙 표시. 대조 스크립트: rs.norm(p.recurSig).rules 와 사건 agent.proposal.recurSig.rules 3건 MATCH"
+      }
+    ],
+    "changed_files": [
+      ".vibe/orch/proposals/20261212214759_INC.json",
+      ".vibe/orch/proposals/20261213160613_INC.json",
+      ".vibe/orch/proposals/20261214193913_INC.json"
+    ],
+    "verify_result": "2026-12-18 10시대 실행. 반영 전 → 반영 뒤: 20261212214759_INC rules [] → [\"R12|S13|U21|게이트 시험\"], 20261213160613_INC [] → [\"R12|S5|orch-usercheck.vmoCadence | undefined is not a function\"], 20261214193913_INC [] → [\"R12|S13|U21|실행 끊김\"]. 사건 원문과 3건 MATCH. 스캔 rule conditions 387 → 390, new dropped 1 → 1. JSON.parse 3파일 성공. VM .js 변경 없음, S1, S2 해당 없음",
+    "obsolete": null,
+    "note": "사건 파일 proposal 필드로 개선안 id 확인. rules 줄만 Edit, funcs와 events 는 유지. 20261212214759_INC 는 status superseded 이나 before_after 대상 사건이라 채움. 대상 밖 incidents/20261216_234915_R12_ALL.json 의 \"S13|U49\" 는 R 번호가 없어 새 정규식에서도 버려짐, 고치지 않음"
+  },
+  "snap": "prop_20261216091952_SELF",
+  "earlyClosed": "2026-12-18T10:02:56+09:00"
 }

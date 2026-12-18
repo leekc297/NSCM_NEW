@@ -46,6 +46,18 @@ diff --git a/tools/Docs/md2xlsx.py b/tools/Docs/md2xlsx.py
      TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
  try:
      import openpyxl
+diff --git a/tools/Docs/ops_struct.py b/tools/Docs/ops_struct.py
+--- a/tools/Docs/ops_struct.py
++++ b/tools/Docs/ops_struct.py
+@@ -27,7 +27,7 @@
+     ROOT = _vc.project_root()
+     TOOLS = _vc.tools_root()
+ except Exception:
+-    ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
++    raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
+     TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ # 2026-11-24 13:5x 사용자: 매뉴얼 취지 = 운영자가 운영하며 쓰는 정보. 나열식 목록은 본문에서 빼고 부록으로. TO-BE(NSCM) 변경점과 개선점 장 추가
+ #   (id, 장 이름, 담당, 본문/부록). 장 번호는 위치로 매김(본문 1.., 부록 A..), 장표 제목 번호도 compose 가 다시 매김
 diff --git a/tools/Docs/ops_tobe.py b/tools/Docs/ops_tobe.py
 --- a/tools/Docs/ops_tobe.py
 +++ b/tools/Docs/ops_tobe.py

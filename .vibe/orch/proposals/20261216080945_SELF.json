@@ -3,7 +3,7 @@
   "at": "2026-12-16T08:09:45+09:00",
   "ms": 1797376185222,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "asset_class_summary.md 부분표별 건수 표를 지금 합본 기준으로 다시 셈",
   "title": "asset_class_summary.md 부분표별 건수 표를 지금 합본 기준으로 다시 셈",
   "evidence": "asset_class_summary.md:15 부분표 5 = 143행, BASE 75, BASE-TPL 22, PROJECT 28, :20 합계 1,482. 2026-12-16 08:02 측정 합본 part 5 = 135행, BASE 66, BASE-TPL 22, PACK 18, PROJECT 29, asset_class.csv 1,475줄(머리 포함)",
@@ -18,13 +18,74 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-18T09:58:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T10:00:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 118개 파일 통과, 시험 353/354개 파일 통과(PASS 11041, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 09:56:14), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261218_self0959"
+    },
+    {
+      "at": "2026-12-18T10:01:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T10:01:53+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261216084238_SELF 으로 이미 해결됨(AI 확인: asset_class_summary.md:3 '건수 갱신 2026-12-16 13:41(asset_class.csv 2026-12-16 08:14 판 기준)'. 앞선 반영 20261216084238_SELF 가 표를 합본 판 셈으로 다시 써서 이 안의 before_after(5행 135/66/22/18/29, 합계, 검증 절 식)가 이미 들어 있음(:15,). 고치지 않고 대체 처리 · 반영 중 바뀐 다른 파일 5개(AI 편집 아님)는 그대로 둠: Doc/vm_multi_project/p12/scale_compare.json, tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js, Doc/vm_multi_project/p9/patches/manual/SOURCE.md"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261213204526_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797377393726,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797555515883,
+  "autoFp": "a51edbc4ca",
+  "applyStartMs": 1797555665334,
+  "aiEndMs": 1797555700684,
+  "verifyJudge": {
+    "at": "2026-12-18T10:01:51+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "supersededBy": "20261216084238_SELF",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261216084238_SELF",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python csv.DictReader(asset_class.csv) part별 class, asis_dep Y, confirm Y, confirm 빈칸 집계 뒤 asset_class_summary.md:11~16 표와 대조. part 1~5, 합계 행의 모든 칸이 집계 값과 같고 어긋남 0칸. 2026-12-18 10:01:21"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "합본 part 5 집계 = n 135, BASE 66, BASE-TPL 22, PACK 18, PROJECT 29, asis_dep Y 27, confirm Y 37. 표 :15 = 135/66/22/18/29/27/37. 개선안 작성 때 적힌 표 143행은 지금 파일에 없음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "기대 표 = 합본 값. 합본 1,482행 = 표 합계 :16 1,482 = 검증 절 :37 식(157 + 357 + 520 + 313 + 135)"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-18 10:01:21 python 집계 실행. 출력: total 1482 · 5 {'n': 135, 'BASE': 66, 'BASE-TPL': 22, 'PACK': 18, 'PROJECT': 29, 'dep': 27, 'Y': 37, 'blank': 0} · 표 5행 ['135','66','22','18','29','27','37'] · 합계 ['1,482','485','254','301','442','785','430']. 반영 전 → 반영 뒤: 수정하지 않아 둘 다 같은 값(표 = 합본)",
+    "obsolete": null,
+    "note": "asset_class_summary.md:3 '건수 갱신 2026-12-16 13:41(asset_class.csv 2026-12-16 08:14 판 기준)'. 앞선 반영 20261216084238_SELF 가 표를 합본 판 셈으로 다시 써서 이 안의 before_after(5행 135/66/22/18/29, 합계, 검증 절 식)가 이미 들어 있음(:15, :16, :37). 근거에 적힌 합본 1,475줄 판 뒤로 3번 부분표에 10행이 더해져 지금 합본은 1,482행이고, 합계 기대값은 지금 합본 행 수 1,482 로 판정함."
+  }
 }

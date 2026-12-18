@@ -3,7 +3,7 @@
   "at": "2026-12-16T05:53:12+09:00",
   "ms": 1797367992674,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "ssp 사전점검 일괄 실행 spool 폴더 c tranfile receive ssp_vq 가 클라우드 pc 에 있는지와 sql plus spool 열기 확인",
   "title": "SSP 사전점검 일괄 실행 SPOOL 폴더 C:\\TRANFILE\\RECEIVE\\SSP_VQ 가 클라우드 PC 에 있는지와 SQL*Plus SPOOL 열기 확인",
   "evidence": "SQL*Plus 는 SPOOL 대상 폴더를 만들지 않음. 메모리 reference_cloud_pc_receive_folder 에 'HOST mkdir 에 기대지 않는다'로 적혀 있음. 이번 반영에서 SQL*Plus /nolog 시험이 권한 승인 필요로 막힘",
@@ -18,13 +18,110 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-18T08:47:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:49:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:38:47), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0849"
+    },
+    {
+      "at": "2026-12-18T08:52:15+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T08:55:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18T08:55:25+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 sqlplus -S /nolog 로 SPOOL <SPOOL_DIR>x.log → SP2-0556, SP2-0606 없음. (sqlplus -S /nolog @vq_pre.sql(SPOOL C:\\TRANFILE\\RECEIVE\\SSP_)"
+    },
+    {
+      "at": "2026-12-18T08:55:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. python -m py_compile gen_sql_files.py → COMPILE_OK, SPOOL_DIR= C:\\\\TRANFILE\\\\RECEIVE\\\\ (08:53:04). tools 아래 'RECEIVE\\\\SSP_VQ' 참조 = .bak 1건뿐. 326줄 SPOOL 건수 검사 정규식은 re.escape(SPOOL_DIR)+'SSP_VQ_\\d+_VQ-' 라 변경 뒤에도 맞음. 파일에 selftest 없음. 생성기 실행은 입력 파일과 산출물 쓰기가 필요해 미실행. sqlplus SPOOL 시험은 권한 승인 필요로 미실행 · 변경 5개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T08-52-15_20261216055312SELF_claude_orch.log",
+      "sec": 75,
+      "costUsd": 0.7110023999999999,
+      "files": [
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/CloudPkg/patchgen.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/rules/10_RULES_KEEP.md"
+      ]
+    },
+    {
+      "at": "2026-12-18T09:07:47+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261216005311_SELF",
   "kind": "fix",
   "changeKind": "propagate",
-  "autoWaitMs": 1797370119088,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797551278387,
+  "autoFp": "db532fabb5",
+  "applyStartMs": 1797551535777,
+  "aiEndMs": 1797551610839,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "sqlplus -S /nolog 로 SPOOL <SPOOL_DIR>x.log → SP2-0556, SP2-0606 없음.",
+      "why": "sqlplus -S /nolog @vq_pre.sql(SPOOL C:\\TRANFILE\\RECEIVE\\SSP_VQ\\x.log), @vq_post.sql(SPOOL C:\\TRANFILE\\RECEIVE\\x.log) 실행이 권한 승인 필요(This command requires approval)로 막힘. Bash, PowerShell 2경로 같음. 반영 전 → 반",
+      "status": "open",
+      "at": "2026-12-18T08:55:25+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-18T08:55:25+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0849",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797551725744,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "sqlplus -S /nolog @vq_pre.sql(SPOOL C:\\TRANFILE\\RECEIVE\\SSP_VQ\\x.log), @vq_post.sql(SPOOL C:\\TRANFILE\\RECEIVE\\x.log) 실행이 권한 승인 필요(This command requires approval)로 막힘. Bash, PowerShell 2경로 같음. 반영 전 → 반영 뒤 = 미측정 → 미측정. 로컬 C:\\TRANFILE\\RECEIVE 있음, SSP_VQ 폴더 없음(ls 08:52:26)이라 실행 허용되면 바로 대조 가능"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/ssp_it_precheck/gen_sql_files.py"
+    ],
+    "verify_result": "python -m py_compile gen_sql_files.py → COMPILE_OK, SPOOL_DIR= C:\\\\TRANFILE\\\\RECEIVE\\\\ (08:53:04). tools 아래 'RECEIVE\\\\SSP_VQ' 참조 = .bak 1건뿐. 326줄 SPOOL 건수 검사 정규식은 re.escape(SPOOL_DIR)+'SSP_VQ_\\d+_VQ-' 라 변경 뒤에도 맞음. 파일에 selftest 없음. 생성기 실행은 입력 파일과 산출물 쓰기가 필요해 미실행. sqlplus SPOOL 시험은 권한 승인 필요로 미실행",
+    "obsolete": null,
+    "note": "101줄 SPOOL_DIR 을 클라우드 PC 작업 폴더 C:\\TRANFILE\\RECEIVE\\ 바로 아래로 옮김(결과 파일은 이름 앞머리 SSP_VQ_<시험일>_ 로 구분). 일괄 실행 파일 머리 문구 '폴더가 있어야 함(없으면 만든 뒤 실행)'을 결과 폴더 안내로 바꿈. sqlplus 실행 권한이 이번에도 막혀 v1 은 blocked"
+  },
+  "snap": "prop_20261216055312_SELF",
+  "earlyClosed": "2026-12-18T08:55:25+09:00"
 }

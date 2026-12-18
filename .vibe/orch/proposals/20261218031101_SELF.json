@@ -1,0 +1,126 @@
+{
+  "id": "20261218031101_SELF",
+  "at": "2026-12-18T03:11:01+09:00",
+  "ms": 1797531061674,
+  "source": "self",
+  "status": "applied",
+  "sig": "checklist_selftest.py 에 selftest 추가 변이 시험 판정 compare 와 binding_of",
+  "title": "checklist_selftest.py 에 --selftest 추가(변이 시험 판정 compare 와 binding_of)",
+  "evidence": "입력 key S1|tools/Harness/verify/checklist_selftest.py(130줄, prio 3). 시험할 함수와 줄: binding_of checklist_selftest.py:62, compare :67-105(검출 증명, 표면화(판정필요), 미측정, 미검출, 미주입, source DEFECT/GENERAL/CONFIRMED 제외 :82, rc :105). run_mutated :40 은 node, playwright 를 띄우므로 시험하지 않음. 분기 위치: main :114 ap.parse_args() 의 필수 인자 menu_id 가 --selftest 를 막으므로 :109 앞에 둠. compare 는 ROOT 전역(:68,:70)과 인자 od 만 씀.",
+  "targets": [
+    "tools/Harness/verify/checklist_selftest.py",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: --selftest 이면 argparse 오류(menu_id 없음 또는 모르는 인자)로 rc 2(소스 :110-114, 실행 미확인). 후: main 첫 줄에 if '--selftest' in sys.argv: return selftest() 추가. selftest() 는 tempfile.mkdtemp 를 ROOT 로 쓰고 try/finally 로 원복. Doc/verify/T0001/verify_ledger.csv, e2e_results.json 과 od 의 e2e_mutated.json, mutation_log.json 을 임시 폴더에 씀. 기대값: (1) binding_of('grid.COL_A')='COL_A', binding_of('COL_A')='COL_A', binding_of('abc')='' (2) A5 주입 COL_A, 기준 PASS, 변이 FAIL → '검출 증명' (3) G1 기준 PASS, 변이 '판정필요' → '표면화(판정필요)' (4) H5 주입 COL_B, 변이 PASS → '미검출' (5) H3 주입했으나 변이 결과에 행 없음 → '미측정' (6) D1 주입 기록 없음 → '미주입' (7) source DEFECT 행은 대상에서 빠짐 (8) (2), (3) 만 넣으면 rc 0, (4) 를 더하면 rc 1 (9) od/e2e_base.json 이 있으면 공식 결과 대신 그 값을 기준으로 씀. 끝에 ALL PASS 또는 SOME FAIL 을 출력하고 0 또는 1 로 끝냄. subprocess, DB, 네트워크, 저장소 쓰기 없음. 판정, 출력 파일, 종료 코드 변경 없음. _ENGINE_MASTER.md 에 1줄 추가.",
+  "verify": "1) python tools/Harness/verify/checklist_selftest.py --selftest: 반영 전 미측정(소스상 argparse rc 2) → 반영 뒤 기대 ALL PASS rc 0. python -m py_compile tools/Harness/verify/checklist_selftest.py rc 0. 뒤집기 확인: 표본 (4) 의 기대값을 '검출 증명' 으로 바꾸면 SOME FAIL rc 1. 2) python tools/Harness/verify/selftest_scan.py --selftest ALL PASS. 이어 clusters 에서 key S1|tools/Harness/verify/checklist_selftest.py 가 빠지고, 이 안만 반영하면 1묶음 줄어듦. 3) python tools/Harness/verify/engine_selfcheck.py: SELFTEST_PY 에 checklist_selftest.py 추가, 신규 실패 0. 반영 전 미측정.",
+  "rollback": "selftest() 함수와 main 첫 줄 --selftest 분기를 지움. _ENGINE_MASTER.md 의 추가 1줄을 지움.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T03:27:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T03:28:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10920, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 03:26:54), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0328"
+    },
+    {
+      "at": "2026-12-18T03:28:56+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T03:35:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10920, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18T03:35:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건. 2026-12-18 03:2x~03:31. checklist_selftest --selftest 반영 전 rc 2 → 9/9 ALL PASS rc 0. --flip 8/9 SOME FAIL rc 1. py_compile rc 0. 저장소 Doc/verify/T0001 에 남은 파일 0건(git status 빈 값). selftest_scan --selftest ALL PASS. 자가 시험 없는 도구 묶음 44 → 43. engine_selfcheck 03:31:15 full PASS, 신규 실패 0, SELFTEST_PY 실행 12 · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-18T03-28-56_claude_orch.log",
+      "sec": 161,
+      "costUsd": 1.0486678,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/checklist_selftest.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S1|tools/Harness/verify/checklist_selftest.py",
+  "kind": "fix",
+  "changeKind": "defect",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797532074726,
+  "autoFp": "decdd8075e",
+  "applyStartMs": 1797532136132,
+  "aiEndMs": 1797532297011,
+  "verifyJudge": {
+    "at": "2026-12-18T03:31:41+09:00",
+    "verified": true,
+    "text": "실행 통과 5건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10920, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261218_self0328",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797532501537,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/checklist_selftest.py --selftest: 반영 전 rc 2 'the following arguments are required: menu_id' → 반영 뒤 '9/9 ALL PASS' rc 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -m py_compile tools/Harness/verify/checklist_selftest.py rc 0. 뒤집기: --selftest --flip(표본 (4) 기대 '검출 증명') → 'NG  (4) H5 변이 PASS → 미검출', '8/9 SOME FAIL' rc 1"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "표본 (4) 기대값을 '검출 증명'으로 바꾸는 --flip 실행 결과 SOME FAIL rc 1"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python tools/Harness/verify/selftest_scan.py --selftest: 반영 전 ALL PASS → 반영 뒤 ALL PASS rc 0. selftest_scan --out 으로 묶음 수를 셈: 반영 전 44(S1|tools/Harness/verify/checklist_selftest.py 있음) → 반영 뒤 43(없음)"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py: 반영 전 미측정 → 반영 뒤 2026-12-18 03:31:15 full PASS 44.9초, 신규 실패 0, SELFTEST_PY 실행 121(engine_selfcheck.py:257 정규식으로 checklist_selftest.py 자동 포함), DB 필요라 건너뜀 4개(gen_param_map, orch_event, safe_io, toolhealth_scan)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/checklist_selftest.py",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-18 03:2x~03:31. checklist_selftest --selftest 반영 전 rc 2 → 9/9 ALL PASS rc 0. --flip 8/9 SOME FAIL rc 1. py_compile rc 0. 저장소 Doc/verify/T0001 에 남은 파일 0건(git status 빈 값). selftest_scan --selftest ALL PASS. 자가 시험 없는 도구 묶음 44 → 43. engine_selfcheck 03:31:15 full PASS, 신규 실패 0, SELFTEST_PY 실행 121.",
+    "obsolete": null,
+    "note": "selftest() 는 인자 없는 함수로 만듦. engine_selfcheck.py:259 가 'def selftest\\(\\)' 만 실행 대상으로 잡음. 뒤집기는 --flip 인자로 읽음. 표본 (9) 는 e2e_base.json 이 R1 FAIL 이면 공식 결과 PASS 를 쓰지 않아 '검출 증명'이 아닌 '미검출'이 됨을 확인함. _ENGINE_MASTER.md 2069행 1줄 추가(직전에 끝 3행을 다시 읽고 추가만 함). 다른 세션 작업과 겹치는 파일 없음. followups 없음."
+  },
+  "snap": "prop_20261218031101_SELF"
+}

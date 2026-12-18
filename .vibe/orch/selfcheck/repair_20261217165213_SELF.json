@@ -1,0 +1,73 @@
+{
+ "proposal": {
+  "id": "20261217165213_SELF",
+  "title": "t_orch_usercheck_u21_cause.js ② 기대값을 부류 거름(20261209194953_SELF) 뒤 동작으로 맞춤",
+  "evidence": "run_all --only 출력 'FAIL t_orch_usercheck_u21_cause.js ② L4|struct|usercheck|U21 미생성, L3 유지(고친 부류 게이트 시험 밖 근거 제외) L2|usercheck|U21' · 시험 58행이 b2(L3 묶음)와 why '고친 부류 게이트 시험'을 요구함",
+  "targets": [
+   "tools/VibeManager/test/t_orch_usercheck_u21_cause.js"
+  ],
+  "before_after": "전: ② = L4 없음 + L3|usercheck|U21 유지. 후: ② = L4 없음 + L3|usercheck|U21 없음 + L2|usercheck|U21 '같은 항목 반영 안 없음'(고친 부류 게이트 시험, 걸린 부류 실행 끊김). ② 대조(고친 부류 실행 끊김이면 L4 생성)는 그대로",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck_u21_cause.js · 지금(이번 반영 뒤) FAIL 1 · 기대 ALL PASS",
+  "sig": "t_orch_usercheck_un_cause.js 기대값을 부류 거름 n_self 뒤 동작으로 맞춤",
+  "check": "FU",
+  "selfKey": "FU|20261209194953_SELF"
+ },
+ "result": {
+  "applied": false,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "node tools/VibeManager/test/t_orch_usercheck_u21_cause.js 반영 전(파일 수정 없음) 출력 ALL PASS. ② 줄 'PASS ② L4|struct|usercheck|U21 미생성, L3 유지 ... L3|usercheck|U21 ... 고친 부류 게이트 시험 밖 근거 1건 제외, L4 올림 보류'. 개선안 측정값 FAIL 1 은 20261209194953_SELF 가 반영돼 있던 16:55 상태 값임"
+   }
+  ],
+  "changed_files": [],
+  "verify_result": "2026-12-17 17:0x node tools/VibeManager/test/t_orch_usercheck_u21_cause.js → ALL PASS(반영 전 = 반영 뒤, 파일 수정 없음). 선행 안 20261209194953_SELF 상태 pending, 이력 2026-12-17T16:55:38 '묶음 끝 게이트에서 새로 어긋남: S2 t_orch_usercheck_u21_cause.js ... FAIL ② ... L2|usercheck|U21'. orch-ladder.js 에 20261209194953_SELF 코드 없음(Grep 0건)",
+  "obsolete": null,
+  "note": "선행 안 20261209194953_SELF(orch-ladder.js 부류 거름 L3 → L2)가 게이트에서 되돌려져 orch-ladder.js 가 종전 동작(L3 유지)임. 지금 58행을 L2 기대로 바꾸면 시험 ② 가 FAIL 로 바뀌어 게이트 새 어긋남이 생기므로 고치지 않음. 이 시험 수정은 20261209194953_SELF 재반영과 같은 묶음에서 함께 반영해야 함",
+  "followups": [
+   {
+    "title": "20261209194953_SELF 재반영 때 t_orch_usercheck_u21_cause.js 58행 ② 기대값(L3 → L2 '같은 항목 반영 안 없음')을 같은 묶음으로 반영",
+    "evidence": ".vibe/orch/proposals/20261209194953_SELF.json status pending, history 2026-12-17T16:55:38 게이트 S2 t_orch_usercheck_u21_cause.js FAIL ②. 지금 orch-ladder.js 기준 시험 ALL PASS",
+    "targets": [
+     "tools/VibeManager/orch-ladder.js",
+     "tools/VibeManager/test/t_orch_usercheck_u21_cause.js"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "전: 두 안이 따로 반영돼 하나만 들어가면 시험 ② 실패. 후: orch-ladder.js 부류 거름과 시험 ② 기대값(L4 없음, L3|usercheck|U21 없음, L2|usercheck|U21 why '고친 부류 게이트 시험')을 한 번에 반영",
+    "verify": "node tools/VibeManager/test/t_orch_usercheck_u21_cause.js 지금 ALL PASS(종전 코드). node tools/VibeManager/test/t_orch_ladder.js 반영 전 미측정. 기대 두 시험 ALL PASS",
+    "rollback": "orch-ladder.js 와 시험 58행을 보관 사본으로 함께 원복",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "16:55:53 VMO 자동(게이트 통과 조건): 승인",
+  "16:58:57 VMO: 반영 전 게이트:구문 검사 116개 파일 통과, 시험 346/346개 파일 통과(PASS 10781, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과 · 백업 태그 20261217_self1656",
+  "16:59:07 VMO: 반영 시작",
+  "17:02:10 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "17:02:10 VMO: 반영 실패. 반영 안 됨: 선행 안 20261209194953_SELF(orch-ladder.js 부류 거름 L3 → L2)가 게이트에서 되돌려져 orch-ladder.js 가 종전 동작(L3 유지)임. 지금 58행을 L2 기대로 바꾸면 시험 ② 가 FAIL 로 바뀌어 게이트 새 어긋남이 생기므로 고치지 않음. 이 시험 수정은 20261209194953_SELF 재반영과 같은 묶음에 · 대상 파일 1개 복원 · 대상 밖 변경 tools/Harness/plan_state.json, tools/VibeManager/orch-agent.js, tools/VibeManager/orch-selfcheck.js, _artifacts/_apply_corporate/SCP0031_PERF_20261217/base.json, _artifacts/_apply_corporate/SCP0031_PERF_20261217/getsql.py, _artifacts/_apply_corporate/SCP0031_PERF_20261217/plan82.txt 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261217165213_SELF",
+ "heldFollowups": [
+  {
+   "title": "20261209194953_SELF 재반영 때 t_orch_usercheck_u21_cause.js 58행 ② 기대값(L3 → L2 '같은 항목 반영 안 없음')을 같은 묶음으로 반영",
+   "evidence": ".vibe/orch/proposals/20261209194953_SELF.json status pending, history 2026-12-17T16:55:38 게이트 S2 t_orch_usercheck_u21_cause.js FAIL ②. 지금 orch-ladder.js 기준 시험 ALL PASS",
+   "targets": [
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js"
+   ]
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": [],
+ "relExpect": false,
+ "restart": false
+}

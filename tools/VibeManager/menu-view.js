@@ -1,5 +1,5 @@
 'use strict';
-// VIMAESTRO 2.0.0 — 사이드바 "전체 메뉴" 웹뷰 (2026-11-11 사용자 지시 · 2026-11-12 배치 = 아코디언)
+// VibeManager 2.0.0 — 사이드바 "전체 메뉴" 웹뷰 (2026-11-11 사용자 지시 · 2026-11-12 배치 = 아코디언)
 //   · 항목 원천 = 기존 MenuProvider(트리) 그대로. 이 파일은 트리 항목을 읽어 그리기만 한다 → 항목·명령 누락 없음.
 //     (quick.json 그룹 · 서브그룹 · NSCM 전환 단계 · DoD · 룰/Hook/하네스 · 환경설정 모두 같은 getChildren 결과)
 //   · 클릭 = 트리 항목의 command 를 그대로 executeCommand. 트리의 인라인 버튼(Hook 켜기/끄기 · 열기)은 행 오른쪽 버튼.
@@ -211,7 +211,7 @@ class MenuViewProvider {
       if (m.type === 'run' && el.command && el.command.command) await vscode.commands.executeCommand(el.command.command, ...(el.command.arguments || []));
       else if (m.type === 'act' && m.act === 'toggle') await vscode.commands.executeCommand('vibeManager.toggleHook', el);
       else if (m.type === 'act' && m.act === 'open') await vscode.commands.executeCommand('vibeManager.openItem', el);
-    } catch (e) { vscode.window.showErrorMessage(`VIMAESTRO 메뉴: ${e.message}`); }
+    } catch (e) { vscode.window.showErrorMessage(`VibeManager 메뉴: ${e.message}`); }
   }
   html() {
     const nonce = Array.from({ length: 24 }, () => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('');
@@ -237,7 +237,7 @@ const CSS = `
 :root{--acc:var(--fg);--fg:var(--vscode-sideBar-foreground,var(--vscode-foreground));--dim:var(--vscode-descriptionForeground,#8b8b8b);
 --bg:var(--vscode-sideBar-background,var(--vscode-editor-background));--line:var(--vscode-widget-border,var(--vscode-sideBarSectionHeader-border,rgba(128,128,128,.28)));
 --card:color-mix(in srgb,var(--fg) 5%,transparent);--tint:color-mix(in srgb,var(--acc) 13%,transparent);--tint2:color-mix(in srgb,var(--acc) 24%,transparent);
---ok:var(--vscode-testing-iconPassed,#3fb950);--bad:var(--vscode-testing-iconFailed,#f85149);--warn:var(--vscode-testing-iconQueued,#d29922);
+--ok:${require('./webview-kit').OK_COLOR};--bad:var(--vscode-testing-iconFailed,#f85149);--warn:var(--vscode-testing-iconQueued,#d29922);
 --g1:color-mix(in srgb,var(--fg) 5%,transparent);--g2:color-mix(in srgb,var(--fg) 9%,transparent);--gb:color-mix(in srgb,var(--fg) 14%,transparent)}
 /* 2026-11-26 R181: VMO 와 같은 글래스모피즘 양식(--g1 · --gb · .glass) · 묶음 상자(.ai) · 머리줄(.ah · #hd) */
 .glass{background:var(--g1);border:1px solid var(--gb);border-radius:12px;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:0 6px 22px rgba(0,0,0,.16)}

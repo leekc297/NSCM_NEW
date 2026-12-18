@@ -1,0 +1,79 @@
+{
+  "id": "20261217_194023_R12_ALL",
+  "at": "2026-12-17T19:40:23+09:00",
+  "ms": 1797504023171,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U75 AI 답변 영어 1건 2026-12-17 16:37",
+  "screen": "",
+  "sig": "R12|S13|U75|20261217_163727_claude",
+  "count": 1,
+  "repeat": null,
+  "detail": "_공통\\20261217_163727_claude console.jsonl, 판정한 답변 3건 중 한글 30% 미만 1건 · 마지막 2026-12-17 16:37 한글 0% 'The rerun script already exists. Let me check its contents and README run order.'",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U75|20261217_163727_claude",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T19:43:02+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T19:45:13+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 unknown: VMA 실행 _공통/20261217_163727_claude 가 2026-12-17 16:37:46 에 영문 진행 문장 1건 'The rerun script already exists. Let me check its contents and README run order.' 를 냄(.vibe/history/_공통/20261217_163727_claude/console.jsonl:16). 같은 시각 workbench.js:1749 의 영문 정정 지시가 1번 들어감(console.jsonl:18). 진행 문장도 한국어로 쓰라는 실행 룰  · 감지기 판정 맞음(detectorVerdict real) · 같은 개선안이 이미 있음 20261217175807_SELF(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T19-43-13_claude_orch.log",
+      "sec": 105,
+      "turns": 24,
+      "costUsd": 1.0593316000000002,
+      "files": []
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "unknown",
+    "cause": "VMA 실행 _공통/20261217_163727_claude 가 2026-12-17 16:37:46 에 영문 진행 문장 1건 'The rerun script already exists. Let me check its contents and README run order.' 를 냄(.vibe/history/_공통/20261217_163727_claude/console.jsonl:16). 같은 시각 workbench.js:1749 의 영문 정정 지시가 1번 들어감(console.jsonl:18). 진행 문장도 한국어로 쓰라는 실행 룰 문구 보완(개선안 20261217124144_INC)은 17:58 에 반영돼(tools/VibeManager/CHANGELOG.md:66-70) 이번 기록은 보완 전 실행임. 보완 뒤 18:47:03 실행 20261217_184424_claude 에서 영문 1건이 다시 나옴. 이 실행의 Claude 실행 명령에 한국어 지시(--append-system-prompt)가 있었고 머리글은 3053자였음(.vibe/logs/2026-12-17T18-44-24_claude_wb1.log:1-2). 그래도 첫 영문 1줄을 막지 못한 원인은 모델 출력 쪽이라 소스로 확인하지 못함(미확인).",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "console.jsonl 답변 줄과 정정 지시 줄, U75 감지기(orch-usercheck.js:2586-2612), 자가진단 결과 U75 3건, 두 실행 로그의 실행 명령과 머리글 길이 대조",
+        "result": "16:37 건은 보완 전 기록, 18:47 건은 보완 뒤 재발로 확인. 감지기 계산(한글 0%)은 원문과 일치"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 파일을 고치지 않아 검증할 변경이 없음. 판정 근거는 2026-12-17 19:4x 에 읽은 .vibe/orch/selfcheck/result.json(19:40:21 판)의 U75 키 3건(163727, 165901, 184424)과 각 console.jsonl 원문",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "dupOf": "20261217175807_SELF",
+    "level": "L3",
+    "levelWhy": "U75 감지기가 보완 반영(17:58) 뒤 18:47 실행 20261217_184424_claude 에서 다시 걸림. 사다리 조건 '같은 사용자 지적 감지기가 해결 뒤 다시 걸렸다' 1건 충족. 이번 16:37 건만 보면 보완 전 기록이라 L2 이고 열린 안 20261217175807_SELF(보완 뒤 실행만 셈)와 원인, 대상이 같음",
+    "summary": "이번 사건은 보완 전 기록이라 dupOf 20261217175807_SELF 로 처리함. 18:47 재발은 별도 사건 키 S13|U75|20261217_184424_claude 로 L3 진단 대상임. 그 실행에는 Claude 실행 명령의 한국어 지시와 실행 중 정정이 있었음. 정정은 첫 영문 줄이 나간 뒤에만 들어가는 구조임(workbench.js:1749).",
+    "proposal": {
+      "title": "U75 판정에서 보완 반영 뒤 시작한 실행만 세기(기존 안 20261217175807_SELF 와 같음)",
+      "evidence": "16:37:46 영문 줄은 run-rule.js 보완(17:58) 전 기록(console.jsonl:16, CHANGELOG.md:66-70). 감지기는 24시간 안의 기록을 모두 읽음(orch-usercheck.js:2587, 2598)",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js"
+      ],
+      "before_after": "변경 전: 보완 전 실행의 영문 답변도 U75 실패로 셈. 변경 후: 보완 반영 시각 뒤에 시작한 실행만 셈",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js. 지금 U75 3건 중 보완 전 기록 2건(163727, 165901)은 빠지고 184424 1건이 남는 것이 기대값. 반영 전 미측정",
+      "rollback": "orch-usercheck.js 를 반영 전 사본으로 되돌림"
+    },
+    "followups": []
+  },
+  "proposal": "20261217175807_SELF",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217175807_SELF",
+    "at": "2026-12-17T19:45:13+09:00"
+  },
+  "progressAt": "2026-12-17T19:45:13+09:00"
+}

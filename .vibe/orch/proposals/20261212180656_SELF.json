@@ -3,7 +3,7 @@
   "at": "2026-12-12T18:06:56+09:00",
   "ms": 1797066416428,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "vmu 재개 단추가 vmw 작업을 다시 시작할 때 시작 주체 by why 를 넘기기",
   "title": "VMU 재개 단추가 VMW 작업을 다시 시작할 때 시작 주체(by, why)를 넘기기",
   "evidence": "tools/VibeManager/workbench.js:4592 jrm.start(rec.job) 에 by, why 인자 없음. 20261209195750_SELF 반영 뒤 이 경로의 job.start 만 by 빈 값으로 남고, 시작 전 120초 안 재수행 요청 기록이 없으면 U48 fail 대상",
@@ -118,7 +118,57 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T13:36:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T13:37:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10742, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:27:04), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self1336"
+    },
+    {
+      "at": "2026-12-17T13:37:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17 13:41:44",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-17T13:41:46+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 검증 실패: 실행한 항목 실패 1건(v1). v1 t_job_runner.js: PASS 71 FAIL 0 → PASS 72 FAIL 0 ALL PASS(13:38:32 → 13:39:14). 주체 없는 jrm.start 1건 → 0건. node --check workbench.js 통과(CHECK_OK). 고친 모듈 시험: run_all.js --only 113개 'ALL OK  파일 113/113 · 대상 파일 101개 복원(workbench.js AI 편집 1건만 되돌림(반영 전과 같음) / t_job_runner.js AI 편집 1건만 되돌림(반영 전과 같음)) · 대상 밖 변경 Doc/_doc_style/workbench.js.style.csv, Doc/verify/_vq/INDEX.csv, Doc/verify/_vq/runs.jsonl, Doc/verify/_common/VQ_REPLY_COMMON_20261217_133920.xlsx, _artifacts/_diagnostics/SCP_CREATE_DATA_PERF_20261217/src/PR_SCP_ANL_TACT_TIME.DOCKER.sql 는 AI 가 고치지 않아 그대로 남음",
+      "kind": "fail",
+      "cause": "검증",
+      "log": ".vibe\\logs\\2026-12-17T13-37-51_20261212180656SELF_claude_orch.log",
+      "sec": 229,
+      "costUsd": 0.7775248000000001,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "Doc/verify/_vq/INDEX.csv",
+        "Doc/verify/_vq/runs.jsonl",
+        "tools/VibeManager/test/t_job_runner.js",
+        "tools/VibeManager/workbench.js",
+        "Doc/verify/_common/VQ_REPLY_COMMON_20261217_133920.xlsx",
+        "_artifacts/_diagnostics/SCP_CREATE_DATA_PERF_20261217/src/PR_SCP_ANL_TACT_TIME.DOCKER.sql"
+      ]
+    },
+    {
+      "at": "2026-12-17T13:57:30+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261217135729_SELF 로 다시 올림(자동 반영). 원인 편집과 검증은 통과함(t_job_runner.js 13:38:32 PASS 71 FAIL 0 → 13:39:14 PASS 72 FAIL 0, run_all.js --only 113개 PASS 5142 FAIL 0). 안의 verify 가 'PASS 63 → 기대값 PASS 64' 고정 숫자였고, 안 작성 뒤 다른 작업이 시험을 8건 더해 반영 직전 71이 됨. 실제 72와 맞지 않아 v1 이 '기대값 바로잡음 인정 안 됨'으로 실패함(history 13:41:46). 되돌린 뒤 지금 workbench.js:4869 는 jrm.start(rec.job) 그대로이고, job-runner.js:429 start(id, by, why) 는 인자를 받음. targets 101개 중 실제 편집 대상은 2개임"
+    },
+    {
+      "at": "2026-12-17 13:57:30",
+      "by": "VMO",
+      "what": "보관한 추가 항목 1건은 고친 안 20261217135729_SELF 에 포함됨(등록 안 함): 개선안 20261212180656_SELF 검증 기대값 바로잡음 기록"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209195750_SELF",
@@ -224,5 +274,63 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797482191139,
+  "autoFp": "97c05bc057",
+  "applyStartMs": 1797482271637,
+  "aiEndMs": 1797482500500,
+  "verifyJudge": {
+    "at": "2026-12-17T13:41:45+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "expect": "PASS 72, 주체 없는 호출 0건",
+        "note": "기대값 바로잡음 인정 안 됨. node tools/VibeManager/test/t_job_runner.js tools/VibeManager · 반영 전 13:38:32 PASS 71 FAIL 0, 주체 없는 jrm.start 1건(jrm.start(rec.job)) → 반영 뒤 13:39:14 PASS 72 FAIL 0 ALL PASS, 'PASS workbench.js jrm.start 호출 = 주체 넘김(주체 없는 호출 0건) [\"jrm.start(rec.job, '사용자', 'VMU 작업재개 단추')\"]'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_job_runner.js"
+    ],
+    "verify_result": "v1 t_job_runner.js: PASS 71 FAIL 0 → PASS 72 FAIL 0 ALL PASS(13:38:32 → 13:39:14). 주체 없는 jrm.start 1건 → 0건. node --check workbench.js 통과(CHECK_OK). 고친 모듈 시험: run_all.js --only 113개 'ALL OK  파일 113/113  PASS 5142  FAIL 0  재실행 0' (13:39:47~13:41:15). 문장 규칙: 'workbench.js | 문장 846 | 위반 2 | 수식어 1 기호 1', 반영 전 2 → 반영 뒤 2",
+    "obsolete": null,
+    "note": "개선안 근거 줄 workbench.js:4592 는 지금 4869 로 옮겨졌고 내용은 같음. 그 호출만 Edit 함. 기대값 PASS 64 는 안을 만든 뒤 시험이 늘어 반영 전 PASS 71 이었으므로 72 로 바로잡음. 대기 안 7건은 해결되지 않음: 20261212180205(dropAsisSteps(item.steps) 남음), 20261212130851(.38 테두리 남음), 20261211040252(orch-busy.note 동기 2건), 20261216201339(orch:propSnooze 없음), 20261217021545(commonFail 없음), 20261217054143(waitShownMs 없음), 20261216113948(onGateBaseline 없음). 20261212130849, 20261213133424, 20261216235558 은 미확인.",
+    "followups": [
+      {
+        "title": "개선안 20261212180656_SELF 검증 기대값 바로잡음 기록",
+        "evidence": "t_job_runner.js 반영 전 실행 13:38:32 PASS 71(안 작성 때 63)",
+        "targets": [],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "기대값 PASS 64 → PASS 72(안 작성 뒤 시험 8건 증가, 이번 안 1건 추가)",
+        "verify": "node tools/VibeManager/test/t_job_runner.js tools/VibeManager · 지금 PASS 72",
+        "rollback": "없음",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "repair": {
+    "at": "2026-12-17T13:57:28+09:00",
+    "decision": "revise",
+    "cause": "편집과 검증은 통과함(t_job_runner.js 13:38:32 PASS 71 FAIL 0 → 13:39:14 PASS 72 FAIL 0, run_all.js --only 113개 PASS 5142 FAIL 0). 안의 verify 가 'PASS 63 → 기대값 PASS 64' 고정 숫자였고, 안 작성 뒤 다른 작업이 시험을 8건 더해 반영 직전 71이 됨. 실제 72와 맞지 않아 v1 이 '기대값 바로잡음 인정 안 됨'으로 실패함(history 13:41:46). 되돌린 뒤 지금 workbench.js:4869 는 jrm.start(rec.job) 그대로이고, job-runner.js:429 start(id, by, why) 는 인자를 받음. targets 101개 중 실제 편집 대상은 2개임",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-17T13-56-15_claude_orch.log",
+    "costUsd": 0.7533723999999999,
+    "sec": 72
+  },
+  "supersededBy": "20261217135729_SELF"
 }

@@ -1182,7 +1182,9 @@
    "title": "개념 재정립: 진단 사다리의 재발을 '지금 유효한 개념이 전환을 끝낸 뒤 다시 참' 으로 세고, 개념 문서의 단계를 원장이 읽게 함(U3 판정 기준은 유지)",
    "axis": "",
    "keys": [
-    "L4|struct|usercheck|U3"
+    "L4|struct|usercheck|U3",
+    "L4|struct|usercheck|U21",
+    "L4|struct|edits|orch-usercheck.js"
    ],
    "doc": ".vibe/orch/vision/concept_20261212_L4_struct_usercheck_U3.md",
    "targets": [
@@ -1205,7 +1207,9 @@
     "20261211194510_VISION"
    ],
    "absorbed": [
-    "20261211194510_VISION"
+    "20261211194510_VISION",
+    "20261217110120_VISION",
+    "20261217110356_VISION"
    ],
    "history": [
     {
@@ -1231,6 +1235,16 @@
      "at": "2026-12-16T12:50:28+09:00",
      "what": "VMO 원장 진행: 단계 2 하위 안 20261216125028_SELF 등록",
      "step": 2
+    },
+    {
+     "at": "2026-12-17T11:01:21+09:00",
+     "what": "20261217110120_VISION 흡수 → 단계 6",
+     "step": 6
+    },
+    {
+     "at": "2026-12-17T11:03:59+09:00",
+     "what": "20261217110356_VISION 흡수 → 단계 7",
+     "step": 7
     }
    ],
    "steps": [
@@ -1287,6 +1301,48 @@
      ]
     },
     {
+     "n": 6,
+     "text": "20261217110120_VISION 내용: 지금: 개선안 history 의 반영 실패 줄 하나를 실패 1건으로 세고, 게이트 시험이 깨지면 바로 되돌려 반영 실패로 끝내며, 고친 부류를 모르는 L3 안 뒤 실패도 전부 L4 근거로 셈. 바뀐 뒤: 원래 안부터 고친 안까지 사슬이 닫히지 않은 때만 실패로 세고, 반영 대상 파일을 원문으로 읽는 시험이 깨지면 같은 반영 세션에서 1회 맞춘 뒤 판정하며, 고친 부류를 모르는 L3 안으로는 U21 을 L4 로 올리지 않음",
+     "change": "지금: 개선안 history 의 반영 실패 줄 하나를 실패 1건으로 세고, 게이트 시험이 깨지면 바로 되돌려 반영 실패로 끝내며, 고친 부류를 모르는 L3 안 뒤 실패도 전부 L4 근거로 셈. 바뀐 뒤: 원래 안부터 고친 안까지 사슬이 닫히지 않은 때만 실패로 세고, 반영 대상 파일을 원문으로 읽는 시험이 깨지면 같은 반영 세션에서 1회 맞춘 뒤 판정하며, 고친 부류를 모르는 L3 안으로는 U21 을 L4 로 올리지 않음",
+     "check": "node tools/VibeManager/test/t_orch_ladder.js, t_orch_usercheck.js, t_orch_selfapply.js 에 재현 표본 추가. 지금 잰 값: U21 게이트 시험 부류 근거 4건(ladder.json 2026-12-17 10:56). 이 안만으로 기대값: 같은 원장 입력에서 사슬 기준 게이트 시험 셈 0건, 20261212215619_SELF 를 L3 안으로 둔 사다리 판정 L4 아님. 맞춤 턴 성공 비율은 반영 전 미측정, 관찰 단계 6에서 7일 측정",
+     "observe": false,
+     "status": "todo",
+     "absorbed": "20261217110120_VISION",
+     "targets": [
+      "tools/VibeManager/orch-ladder.js",
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/orch-propstate.js",
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/user_checks.json",
+      ".claude/skills/vmo-diagnosis-ladder/SKILL.md",
+      "tools/VibeManager/test/t_orch_ladder.js",
+      "tools/VibeManager/test/t_orch_usercheck.js",
+      "tools/VibeManager/test/t_orch_selfapply.js"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "20261217110356_VISION 내용: 전: 감지기 90개가 events.jsonl 과 원장 파일에서 대기, 보류, 멈춤을 각자 추론하고 사다리는 orch-usercheck.js 파일의 결함 절 수와 pauseMiss 로 재발을 셈. 후: 생산 모듈이 대기 사유와 기한을 orch-expect 원장에 적고 감지기는 선언과 결과만 대조하며, 경과 시간, 다른 창 pid, 재상신 막기, 날짜 파일 읽기는 공용 함수 1벌을 쓰고, 재발은 감지기 id 와 원인 부류로 셈.",
+     "change": "전: 감지기 90개가 events.jsonl 과 원장 파일에서 대기, 보류, 멈춤을 각자 추론하고 사다리는 orch-usercheck.js 파일의 결함 절 수와 pauseMiss 로 재발을 셈. 후: 생산 모듈이 대기 사유와 기한을 orch-expect 원장에 적고 감지기는 선언과 결과만 대조하며, 경과 시간, 다른 창 pid, 재상신 막기, 날짜 파일 읽기는 공용 함수 1벌을 쓰고, 재발은 감지기 id 와 원인 부류로 셈.",
+     "check": "단계마다: node tools/VibeManager/test/run_all.js 새 실패 0. t_orch_expect.js 통과. t_orch_usercheck.js 에 U32 consult.hold, U43 park, U45 waveCap, slotLedger 다른 창 pid, U101 pauseMiss 표본을 넣고 거짓 fail 0, 실제 정체 표본 fail 유지. 지금 값(반영 전): 효력 뒤 pauseMiss 1건(U101), orch-usercheck.js 대상 대기 안 37건. 기대값: U101 표본 pauseMiss 0건. 효력 뒤 7일 대기 추론, 다른 창, 재상신, 원장 읽기 부류 개선안 수는 반영 전 미측정(부류 집계를 단계 5 에서 만듦).",
+     "observe": false,
+     "status": "todo",
+     "absorbed": "20261217110356_VISION",
+     "targets": [
+      "tools/VibeManager/orch-expect.js",
+      "tools/VibeManager/test/t_orch_expect.js",
+      "tools/VibeManager/orch-consult.js",
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/orch-ladder.js",
+      "tools/VibeManager/test/t_orch_usercheck.js",
+      "tools/VibeManager/test/t_orch_ladder.js"
+     ]
+    },
+    {
      "n": 5,
      "text": "앞 단계 효력 뒤 24시간 동안 S13|U3|slotIdle fail 0건.",
      "change": "앞 단계 효력 뒤 24시간 동안 S13|U3|slotIdle fail 0건",
@@ -1295,7 +1351,8 @@
      "status": "todo",
      "proposal": ""
     }
-   ]
+   ],
+   "lastSeenAt": "2026-12-18T05:40:31+09:00"
   },
   "20261213190743_VISION": {
    "id": "20261213190743_VISION",
@@ -1398,6 +1455,115 @@
     }
    ],
    "lastSeenAt": "2026-12-16T14:38:36+09:00"
+  },
+  "20261218070316_VISION": {
+   "id": "20261218070316_VISION",
+   "proposal": "20261218070316_VISION",
+   "title": "개념 재정립: 남은 항목을 주인(AI, 사용자, 반영 조건)별로 판정해 추천 프롬프트에는 AI 몫만 넣음",
+   "axis": "reloadInRemaining",
+   "keys": [
+    "L4|useraxis|reloadInRemaining"
+   ],
+   "doc": ".vibe/orch/vision/concept_20261218_L4_useraxis_reloadInRemaining.md",
+   "targets": [
+    "tools/VibeManager/webview-kit.js",
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/next-prompt.js",
+    "tools/VibeManager/run-rule.js",
+    "tools/VibeManager/test/t_sugg_owner.js",
+    "tools/VibeManager/test/t_sugg_reply.js",
+    "tools/VibeManager/test/t_next_prompt_echo.js",
+    "tools/VibeManager/test/t_orch_busy.js"
+   ],
+   "rollback": "대상 파일 .bak_<yyyymmdd>_orch 백업으로 복원. 빠르게 끄려면 itemOwner 가 항상 ai 를 돌려주게 1줄 바꿈",
+   "status": "open",
+   "at": "2026-12-18T07:04:53+09:00",
+   "ms": 1797545093382,
+   "by": "VMO 자동(게이트 통과 조건)",
+   "related": [],
+   "absorbed": [],
+   "history": [
+    {
+     "at": "2026-12-18T07:04:53+09:00",
+     "what": "원장 생성(단계 6개)"
+    },
+    {
+     "at": "2026-12-18T07:05:05+09:00",
+     "what": "VMO 원장 진행: 단계 1 하위 안 20261218070504_SELF 등록",
+     "step": 1
+    },
+    {
+     "at": "2026-12-18T08:39:58+09:00",
+     "what": "단계 1 applied(20261218070504_SELF applied)",
+     "step": 1
+    },
+    {
+     "at": "2026-12-18T08:39:59+09:00",
+     "what": "VMO 원장 진행: 단계 2 하위 안 20261218083959_SELF 등록",
+     "step": 2
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "text": "webview-kit.js 에 itemOwner(항목) 추가. 결과는 ai, user, reload, mixed 중 하나이고 mixed 는 다시 로드 구절을 뗀 AI 몫 글을 함께 돌려줌. 확인 = 새 시험 t_sugg_owner.js 에 U115, U117, U119, U120 원문과 AI 몫 표본 5건 넣고 node tools/VibeManager/test/t_sugg_owner.js 통과",
+     "change": "webview-kit.js 에 itemOwner(항목) 추가. 결과는 ai, user, reload, mixed 중 하나이고 mixed 는 다시 로드 구절을 뗀 AI 몫 글을 함께 돌려줌",
+     "check": "새 시험 t_sugg_owner.js 에 U115, U117, U119, U120 원문과 AI 몫 표본 5건 넣고 node tools/VibeManager/test/t_sugg_owner.js 통과",
+     "observe": false,
+     "status": "applied",
+     "proposal": "20261218070504_SELF",
+     "readyMs": 1797545103784,
+     "proposedAt": "2026-12-18T07:05:05+09:00"
+    },
+    {
+     "n": 2,
+     "text": "workbench.js remainItems, addItems, suggRec 와 orchestra.js sgPick 이 itemOwner 결과 ai 와 mixed 의 AI 몫만 씀. 확인 = node test/t_sugg_reply.js, t_wb_vma_style.js, t_vma_vmo_label.js 통과, node test/t_webview_syntax.js tools/VibeManager 통과",
+     "change": "workbench.js remainItems, addItems, suggRec 와 orchestra.js sgPick 이 itemOwner 결과 ai 와 mixed 의 AI 몫만 씀",
+     "check": "node test/t_sugg_reply.js, t_wb_vma_style.js, t_vma_vmo_label.js 통과, node test/t_webview_syntax.js tools/VibeManager 통과",
+     "observe": false,
+     "status": "proposed",
+     "proposal": "20261218083959_SELF",
+     "readyMs": 1797550798019,
+     "proposedAt": "2026-12-18T08:39:59+09:00"
+    },
+    {
+     "n": 3,
+     "text": "next-prompt.js PROMPT 에 '창 다시 로드, 사용자 할 일은 지시문으로 쓰지 않음' 1줄 추가, clean() 이 itemOwner 가 ai 가 아닌 글을 버림. 확인 = t_next_prompt_echo.js 에 U115 원문 표본 추가 후 통과",
+     "change": "next-prompt.js PROMPT 에 '창 다시 로드, 사용자 할 일은 지시문으로 쓰지 않음' 1줄 추가, clean() 이 itemOwner 가 ai 가 아닌 글을 버림",
+     "check": "t_next_prompt_echo.js 에 U115 원문 표본 추가 후 통과",
+     "observe": false,
+     "status": "todo",
+     "proposal": ""
+    },
+    {
+     "n": 4,
+     "text": "run-rule.js 1번 문구를 '남은 항목 = AI 가 할 일만. 사용자 할 일은 사용자 할 일 줄, 다시 로드는 본문 1줄'로 바꿈. 확인 = t_orch_busy.js 문구 검사 통과",
+     "change": "run-rule.js 1번 문구를 '남은 항목 = AI 가 할 일만. 사용자 할 일은 사용자 할 일 줄, 다시 로드는 본문 1줄'로 바꿈",
+     "check": "t_orch_busy.js 문구 검사 통과",
+     "observe": false,
+     "status": "todo",
+     "proposal": ""
+    },
+    {
+     "n": 5,
+     "text": "감지기 reloadInRemaining 을 개선안 20261218024830_SELF 로 반영하고 판정을 itemOwner 로 맞춤. 확인 = test/t_orch_usercheck.js 통과·실패 표본, user_checks.json U115, U117, U119, U120 상태 active",
+     "change": "감지기 reloadInRemaining 을 개선안 20261218024830_SELF 로 반영하고 판정을 itemOwner 로 맞춤",
+     "check": "test/t_orch_usercheck.js 통과·실패 표본, user_checks.json U115, U117, U119, U120 상태 active",
+     "observe": false,
+     "status": "todo",
+     "proposal": ""
+    },
+    {
+     "n": 6,
+     "text": "효력 뒤 7일 동안 .vibe/history 보낸 글 중 '남은 항목 진행해 주세요' 안에 다시 로드가 든 글 수와, 다시 로드가 빠진 뒤 AI 몫 항목이 남은 글 수를 셈. 확인 = Grep 건수 0건, U119 형 글에서 AI 몫 유지",
+     "change": "효력 뒤 7일 동안 .vibe/history 보낸 글 중 '남은 항목 진행해 주세요' 안에 다시 로드가 든 글 수와, 다시 로드가 빠진 뒤 AI 몫 항목이 남은 글 수를 셈",
+     "check": "Grep 건수 0건, U119 형 글에서 AI 몫 유지",
+     "observe": true,
+     "status": "todo",
+     "proposal": ""
+    }
+   ]
   }
  }
 }

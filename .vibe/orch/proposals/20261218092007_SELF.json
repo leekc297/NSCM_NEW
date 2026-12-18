@@ -1,0 +1,31 @@
+{
+  "id": "20261218092007_SELF",
+  "at": "2026-12-18T09:20:07+09:00",
+  "ms": 1797553207067,
+  "source": "self",
+  "status": "pending",
+  "sig": "대기 안 n_self 의 기준 값 make_local_wsl.py 행 n 이 지금 split_list 와 다름",
+  "title": "대기 안 20261216111035_SELF 의 기준 값(make_local_wsl.py 행 7)이 지금 split_list 와 다름",
+  "evidence": "2026-12-18 09:19 split_list.csv 의 tools/AsisLocal/make_local_wsl.py 행 수 1. 그 안은 지금 값을 7, 기대값을 8로 적음",
+  "targets": [
+    "Doc/vm_multi_project/p9/split_list.csv"
+  ],
+  "before_after": "대기 안의 기대값을 지금 값(1행) 기준 상대값으로 다시 적음",
+  "verify": "python -I 로 split_list.csv 의 make_local_wsl.py 행 수 집계. 지금 1. 대기 안 기대값 재설정 전이라 기대값 미측정",
+  "rollback": "대기 안 문구를 원래대로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216085928_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797554674770,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

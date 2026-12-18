@@ -18,8 +18,11 @@ const nowLocal = (ms) => { const d = ms ? new Date(ms) : new Date(); return `${d
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } };
 const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); require('./fs-retry').writeFileSyncRetry(f + '.t', JSON.stringify(v, null, 1), 'utf8'); require('./fs-retry').renameSyncRetry(f + '.t', f); } catch (e) { errlog.note('orch-sessionwork', 'writeJson', e); } };
 const selfDir = () => path.join(P().vibeDir, 'orch', 'selfcheck');
-const SW_SCRIPT = 'tools/Harness/verify/session_work_scan.py';
-const AREAS = 'tools/Harness/rules/vmo_work_areas.csv';
+// 개선안 20261217230708_SELF: 하네스 폴더 = paths().harnessDir, 규칙 폴더 = paths().rulesDir(없으면 harness.json 위치 기준)
+const harnessDirOf = () => { const p = P(); return (p && p.harnessDir) || path.dirname(require('./vibe-ctx').harnessFileOf(p)); };
+const rulesDirOf = () => { const p = P(); return (p && p.rulesDir) || path.join(harnessDirOf(), 'rules'); };
+const SW_SCRIPT = () => path.join(harnessDirOf(), 'verify', 'session_work_scan.py');
+const AREAS = () => path.join(rulesDirOf(), 'vmo_work_areas.csv');
 const swOut = () => path.join(selfDir(), 'session_work.json');
 const swMeta = () => path.join(selfDir(), 'session_work_diag.json');
 const areaOut = a => path.join(selfDir(), `work_${a}.json`);
@@ -47,14 +50,14 @@ function parseCsv(text) {
 // 개선안 20261205162004_SELF(플랜 3.8.3): kinds 열 = 그 프로젝트 종류에서만 켬(빈칸 = 모든 종류, 여러 종류는 공백으로 나눔). 종류 = 맥락 project.kind, 없으면 conversion
 const kindOf = () => { try { const p = P(); return (p && p.project && p.project.kind) || 'conversion'; } catch { return 'conversion'; } };
 const kindOk = (a, kind) => { const ks = String(a.kinds || '').split(/[\s;|]+/).filter(Boolean); return !ks.length || ks.includes(kind); };
-function areas(kind) { try { const k = kind || kindOf(); return parseCsv(fs.readFileSync(path.join(P().root, AREAS), 'utf8')).filter(a => kindOk(a, k)); } catch { return []; } }
+function areas(kind) { try { const k = kind || kindOf(); return parseCsv(fs.readFileSync(AREAS(), 'utf8')).filter(a => kindOk(a, k)); } catch { return []; } }
 function areaOn(a, c) { if (a.status !== 'covered' || !a.scan_cmd) return false; if (a.area === 'LOCKFACTS' && c.lockfactsScanEnabled === false) return false; return c[`work_${a.area}_enabled`] !== false; }
 
 function runPy(script, args, timeoutSec) {
   return new Promise(resolve => {
     let out = ''; let done = false;
     const fin = code => { if (done) return; done = true; clearTimeout(t); resolve({ code, out }); };
-    let ch; try { ch = spawn('python', [path.join(P().root, script), ...args], { cwd: P().root, windowsHide: true }); } catch (e) { resolve({ code: -1, out: String(e.message || e) }); return; }
+    let ch; try { ch = spawn('python', [path.resolve(P().root, script), ...args], { cwd: P().root, windowsHide: true }); } catch (e) { resolve({ code: -1, out: String(e.message || e) }); return; }
     ch.stdout.on('data', d => { out += d; }); ch.stderr.on('data', d => { out += d; });
     ch.on('error', e => { out += String(e.message || e); fin(-1); }); ch.on('close', c => fin(c));
     const t = setTimeout(() => { try { ch.kill(); } catch { } fin(-2); }, (timeoutSec || 600) * 1000);
@@ -72,7 +75,7 @@ async function check() {
   const c = cfg(); const items = []; const info = { areas: {} };
   // 세션 작업 먼저(보완 대상 발굴 DISCOVER 의 D7 이 이 결과를 읽음)
   if (c.sessionWorkEnabled !== false) {
-    const r = await runPy(SW_SCRIPT, ['--if-changed', '--out', swOut(), '--days', String(c.sessionWorkDays || 7)], 900);
+    const r = await runPy(SW_SCRIPT(), ['--if-changed', '--out', swOut(), '--days', String(c.sessionWorkDays || 7)], 900);
     const j = r.code === 0 ? readJson(swOut(), null) : null;
     if (j) { items.push(...workItems(j)); info.sessionWork = { at: j.at, sessions: j.sessions_human, areas: (j.areas || []).length, totals: j.totals }; }
     else info.sessionWork = { skip: `session_work_scan.py exit ${r.code} · ${String(r.out).slice(-160)}` };
@@ -98,28 +101,34 @@ const HEAD = [
 ];
 const TAIL = [
   '- 개선안마다 근거(입력 항목 key, 파일:줄, 세션 id 앞 8자와 요청 인용, T번호)를 적는다. 확인하지 못한 것은 올리지 않고 summary 에 적는다. 최대 3건.',
-  '- 대상 아님: 실행 hook·.claude/settings·작업 모드·DB 객체 적용·AS-IS 원문(GSCM/)·원장과 CheckList 결과물 직접 수정·DB MODE 의 nscm-fe·nscm-be. 계정·비밀값은 옮기지 않는다.',
+  '- 대상 아님: 실행 hook·.claude/settings·작업 모드·DB 객체 적용·AS-IS 원문({ASIS})·원장과 CheckList 결과물 직접 수정·DB MODE 의 {FEBE}. 계정·비밀값은 옮기지 않는다.',
   '- targets 는 저장소 기준 경로. impact = fix(결함 수정·기능 추가) 또는 core(판정 기준 자체를 바꿈).',
   "- 3건에 들지 못해 올리지 못한 원인의 입력 항목 key 는 remaining 배열에 입력의 key 그대로 적는다(summary 에 '남은 원인'을 적었어도 적는다). 다음 진단 입력에 다시 오른다. 올릴 것이 없는 항목과 미확인 항목은 넣지 않는다. 남은 것이 없으면 빈 배열.",
   `- ${require('./orch-proptarget').FIELDS_RULE}`,
   '- 결과는 마지막에 JSON 블록 하나: {"summary": "…", "remaining": ["입력 항목 key"], "proposals": [{"key": "…", "title": "…", "evidence": "…", "targets": ["…"], "newFiles": [], "deletes": [], "before_after": "…", "verify": "…", "rollback": "…", "impact": "fix"}]}',
 ];
 // 개선안 20261201162150_SELF: verify 작성 규칙을 결과 형식 줄 앞에 둠. TAIL 은 모듈을 읽을 때 만들어지므로 orch-improve 는 부를 때 불러 순환 참조를 피함
-function tail() { return [...TAIL.slice(0, -1), `- ${require('./orch-improve').VERIFY_RULE}`, TAIL[TAIL.length - 1]]; }
+// 개선안 20261218022118_SELF: {ASIS}, {FEBE} = 선택한 프로젝트 경로(orch-selfcheck pathWords). 못 읽으면 NSCM 값
+function tail() {
+  const w = require('./orch-selfcheck').pathWords('·'); // 값을 못 읽으면 pathWords 가 NSCM 값
+  const T = TAIL.map(s => s.replace('{ASIS}', w.asis).replace('{FEBE}', w.febe));
+  return [...T.slice(0, -1), `- ${require('./orch-improve').VERIFY_RULE}`, T[T.length - 1]];
+}
 function areaPrompt(a, inRel) {
   let hint = ''; try { hint = fs.readFileSync(path.join(P().root, a.hint), 'utf8'); } catch { hint = `(진단 지시 파일 ${a.hint || '없음'} 을 읽지 못함 · 영역 이름과 탐지기 출력만으로 판단)`; }
   return [...HEAD, `이번 일은 VMO 작업 영역 ${a.area}(${a.name}) 진단이다. 입력 파일 ${inRel} 을 읽는다(items = 탐지기 ${a.scan_cmd} 의 새 묶음).`, '아래는 이 영역 진단 지시다.', hint, '공통 규칙', ...tail()].join('\n');
 }
 function workPrompt(inRel) {
+  const H = rel(harnessDirOf()); // 개선안 20261218011815_SELF: 지시 문구 속 하네스 폴더 = 선택한 프로젝트 값
   return [...HEAD,
-    `이번 일은 사람 세션 작업 이어받기 진단이다. 입력 파일 ${inRel} 을 읽는다. items = tools/Harness/verify/session_work_scan.py 가 최근 사람 세션(데스크톱·VS Code)에서 모은 작업 영역별 기록(세션 요청, 고친 파일과 횟수, 실행한 검증 명령, 결함 기록 T번호 행)이다. 영역 목록 = ${AREAS}.`,
+    `이번 일은 사람 세션 작업 이어받기 진단이다. 입력 파일 ${inRel} 을 읽는다. items = ${rel(SW_SCRIPT())} 가 최근 사람 세션(데스크톱·VS Code)에서 모은 작업 영역별 기록(세션 요청, 고친 파일과 횟수, 실행한 검증 명령, 결함 기록 T번호 행)이다. 영역 목록 = ${rel(AREAS())}.`,
     '필요하면 세션 기록 원문 ~/.claude/projects/c--Projects-NSCM/<세션 id>.jsonl 을 Grep 으로 더 본다(요청·고친 내용 확인용).',
     'kind W = VMO 가 맡지 않은 영역에서 사람이 반복해 보완한 작업. 셋 중 하나로 판정한다.',
-    '  (가) 같은 방식으로 다시 찾을 수 있는 보완(결함 찾기 → 원인 확인 → 고침 → 검증 → 기록이 반복됨) → VMO 가 맡도록 세 가지를 한 개선안으로: ① 탐지기 tools/Harness/verify/<영역 소문자>_scan.py (계약: --if-changed --out <json> · --selftest · 출력 {at, totals, clusters:[{key, kind, what, count, screens, refs, samples}], cluster_count, ignored, fingerprint} · 읽기만) ② 진단 지시 tools/Harness/prompts/vmo_work_<영역 소문자>.md (입력·할 일·고칠 때 조건·verify 순서·기록 · 예시 tools/Harness/prompts/vmo_work_lockfacts.md · 참고 탐지기 tools/Harness/verify/lockfacts_scan.py) ③ 영역 목록의 그 행 status=covered, detector, scan_cmd, hint. VM 코드(tools/VibeManager)는 고칠 필요 없다(orch-sessionwork.js 가 목록을 읽어 돈다). 탐지기는 세션이 고친 결함(T번호 행·고친 파일)을 다시 찾아내는지로 검증한다.',
+    `  (가) 같은 방식으로 다시 찾을 수 있는 보완(결함 찾기 → 원인 확인 → 고침 → 검증 → 기록이 반복됨) → VMO 가 맡도록 세 가지를 한 개선안으로: ① 탐지기 ${H}/verify/<영역 소문자>_scan.py (계약: --if-changed --out <json> · --selftest · 출력 {at, totals, clusters:[{key, kind, what, count, screens, refs, samples}], cluster_count, ignored, fingerprint} · 읽기만) ② 진단 지시 ${H}/prompts/vmo_work_<영역 소문자>.md (입력, 할 일, 고칠 때 조건, verify 순서, 기록. 예시 ${H}/prompts/vmo_work_lockfacts.md, 참고 탐지기 ${H}/verify/lockfacts_scan.py) ③ 영역 목록의 그 행 status=covered, detector, scan_cmd, hint. VM 코드(tools/VibeManager)는 고칠 필요 없다(orch-sessionwork.js 가 목록을 읽어 돈다). 탐지기는 세션이 고친 결함(T번호 행·고친 파일)을 다시 찾아내는지로 검증한다.`,
     '  (나) 세션마다 사람 판단이 필요한 일(화면별 업무 판단·사용자 결정·승인 대상) → 영역 목록의 그 행 status=human, note 에 근거(세션 요청 인용).',
     '  (다) 세션이 남긴 미완료(기록의 남은 것·미확인·다음 단계)가 있고 VMO 가 할 수 있으면 그 일을 이어 하는 개선안.',
     'kind G = VMO 가 맡은 영역인데 사람이 계속 고친 곳. 맡은 점검 결과(.vibe/orch/selfcheck/work_<영역>.json, S16 원장 판정 결함은 checker_scan.json, VM 자가진단은 .vibe/orch/selfcheck 결과)가 세션이 고친 결함을 잡았는지 세션 기록(T번호 행·고친 파일)과 대조한다. 못 잡은 유형이면 탐지기·진단 지시를 보완하는 개선안. 잡고 있었으면 summary 에만 적는다.',
-    "verify 에 넣을 것: 새로 만들거나 고친 탐지기 '--selftest ALL PASS' · 탐지기 실행 결과 JSON 생성 · 'python tools/Harness/verify/session_work_scan.py' 에서 그 영역이 W 에서 빠짐(covered 또는 human) · 'python tools/Harness/verify/engine_selfcheck.py PASS'.",
+    `verify 에 넣을 것: 새로 만들거나 고친 탐지기 '--selftest ALL PASS' · 탐지기 실행 결과 JSON 생성 · 'python ${rel(SW_SCRIPT())}' 에서 그 영역이 W 에서 빠짐(covered 또는 human) · 'python ${H}/verify/engine_selfcheck.py PASS'.`,
     '공통 규칙', ...tail()].join('\n');
 }
 

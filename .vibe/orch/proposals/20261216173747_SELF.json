@@ -1,0 +1,30 @@
+{
+  "id": "20261216173747_SELF",
+  "at": "2026-12-16T17:37:47+09:00",
+  "ms": 1797410267083,
+  "source": "self",
+  "status": "pending",
+  "sig": "refs.csv 에서 가리키던 코드가 지워진 n행 정리",
+  "title": "refs.csv 에서 가리키던 코드가 지워진 5행 정리",
+  "evidence": "refs 1467(t_harness_ps1_parse.js:5), 1521(t_wizard_panel.js:316), 1528(vm-project-create.js:225), 1531(vm-wizard-model.js:230), 1532(vm-wizard-panel.js:35). 원문 줄이 파일에 없음(Grep __dirname, '..' 0건)",
+  "targets": [
+    "Doc/vm_multi_project/p9/refs.csv",
+    "Doc/vm_multi_project/p9/patches/index.csv",
+    "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py"
+  ],
+  "before_after": "사유 '줄 원문이 refs.csv 와 다름'으로 수동 처리 → 행을 '그대로(참조 줄 지워짐)'로 판정하거나 refs.csv 에서 뺌",
+  "verify": "index.csv 의 '줄 원문이 refs.csv 와 다름' 행 수: 지금 5, 기대 0",
+  "rollback": "refs.csv, index.csv, gen_patches.py 를 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213194612_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "waitNote": "앞 차례 대기: 20261216143313_SELF"
+}

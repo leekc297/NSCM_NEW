@@ -1,0 +1,128 @@
+{
+  "id": "20261217230712_SELF",
+  "at": "2026-12-17T23:07:12+09:00",
+  "ms": 1797516432161,
+  "source": "self",
+  "status": "applied",
+  "sig": "n번째 시험 프로젝트 전환 시험 temp vibe_project",
+  "title": "2번째 시험 프로젝트 전환 시험(%TEMP%, VIBE_PROJECT)",
+  "evidence": "요청 3). 기존 t_project_switch.js, t_project_roundtrip.js 는 바뀐 곳 전수를 보지 않음(파일 이름만 확인, 내용 미확인)",
+  "targets": [
+    "tools/VibeManager/test/t_proj_cfg.js (신규)"
+  ],
+  "before_after": "없음 → %TEMP% 에 vibe/project.json(paths.fe 'web', be 'api', doc 'docs', asisSrc 'LEGACY', packs 다른 이름)과 vibe/harness.json(repairScope DB_FE, asisLiveUser 'tester', orch 값)을 만들고 VIBE_PROJECT 로 고른 뒤 항목 2~24 의 바뀐 곳이 그 값을 읽는지 확인. NSCM 으로 다시 고르면 종전 값과 같은지 확인",
+  "verify": "node tools/VibeManager/test/t_proj_cfg.js ALL PASS. node tools/VibeManager/test/run_all.js 실패 0(반영 전 미측정)",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T02:32:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T02:32:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 349/349개 파일 통과(PASS 10889, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 02:31:56), 정의 정합 통과 · 백업 태그 20261218_self0232"
+    },
+    {
+      "at": "2026-12-18T02:32:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 02:36:16",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T02:39:03+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10913, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18 02:39:05",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218023905_SELF"
+    },
+    {
+      "at": "2026-12-18T02:39:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 게이트 판정 1건. 반영 전: t_proj_cfg.js 없음 → 반영 뒤: node tools/VibeManager/test/t_proj_cfg.js ALL PASS 24/24(P2 FE=web, BE=api, 검증=docs/verify, NSCM 경로 남은 값 0건 · P3 repairScope=DB_FE asisLiveUser=tester orch rerunMax=7 · P4 beLogDir=api/logs bePort=9090 fePort=3300 · P5 NSCM 다시 고른 값 21개 중 다른 값 0개 · 시험 폴더 지움, VIBE_PROJEC · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-18T02-32-32_20261217230712SELF_claude_orch.log",
+      "sec": 221,
+      "costUsd": 1.1663358,
+      "files": [
+        "tools/VibeManager/test/t_proj_cfg.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261217_161711",
+  "kind": "detector",
+  "changeKind": "request",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797528733452,
+  "autoFp": "6726fab832",
+  "applyStartMs": 1797528752154,
+  "aiEndMs": 1797528973140,
+  "verifyJudge": {
+    "at": "2026-12-18T02:36:17+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10913, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261218_self0232",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797529143657,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/test/t_proj_cfg.js 출력 없음. node tools/VibeManager/test/t_proj_cfg.js → P1~P5 24줄 PASS, 'ALL PASS 24/24'. 반영 전 = 파일 없음(t_proj*.js 3개 중 없음)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_proj_cfg.js"
+    ],
+    "verify_result": "반영 전: t_proj_cfg.js 없음 → 반영 뒤: node tools/VibeManager/test/t_proj_cfg.js ALL PASS 24/24(P2 FE=web, BE=api, 검증=docs/verify, NSCM 경로 남은 값 0건 · P3 repairScope=DB_FE asisLiveUser=tester orch rerunMax=7 · P4 beLogDir=api/logs bePort=9090 fePort=3300 · P5 NSCM 다시 고른 값 21개 중 다른 값 0개 · 시험 폴더 지움, VIBE_PROJECT 원래 값). 2026-12-18 02:4x. run_all.js 는 VMO 게이트 판정이라 미실행",
+    "obsolete": null,
+    "note": "시험 범위 = 해석기(vibe-ctx.js resolve, readHarnessOf, loadHarness, packList)와 팩 계약(orch-dict.js pack). 항목 4~24 소비 파일별 확인은 followups",
+    "followups": [
+      {
+        "title": "항목 4~24 소비 파일(orch-watch.js, orch-usercheck.js, log-retention.js, server-service.js, workbench.js 등)이 시험 프로젝트 값을 쓰는지 파일별 확인 사례 추가",
+        "evidence": "t_proj_cfg.js 는 vibe-ctx.js, orch-dict.js 반환 값만 확인함. 소비 파일의 공개 함수(log-retention.candidates, orch-dict build 문구 등) 호출 결과는 미확인",
+        "targets": [
+          "tools/VibeManager/test/t_proj_cfg.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "P1~P5 24건 → 소비 파일별 사례(P6) 추가, 시험 프로젝트에서 nscm-fe, nscm-be, Doc/verify, GSCM/, 8080, 5173 이 결과에 0건",
+        "verify": "node tools/VibeManager/test/t_proj_cfg.js ALL PASS. 지금 24/24, 추가 사례 반영 전 미측정",
+        "rollback": "P6 사례 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261217230712_SELF"
+}

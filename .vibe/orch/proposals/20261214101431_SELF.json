@@ -3,7 +3,7 @@
   "at": "2026-12-14T10:14:31+09:00",
   "ms": 1797210871273,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "batchmode 꺼짐 started false 응답과 linkincidents acting 조건 rn",
   "title": "batchMode 꺼짐일 때도 웹뷰에 started false 를 보내고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침",
   "evidence": "level L2. levelWhy: 응답 누락 1곳과 원인이 확인된 기존 시험 실패 1건. 2026-12-14 소스 확인: tools/VibeManager/workbench.js:4965 의 orch:batchStart 는 bt.on() 이 false 면 알림만 띄우고 break 함. 시작 단추는 orchestra.js:1020 에서 잠기고, orchestra.js:975 가 started 값을 받아야 풀림. 응답이 없으면 orchestra.js:1019 의 15000ms 타이머까지 잠긴 채 남음. 앞 반영은 편집 검증 통과 뒤 t_orch_agent.js 때문에 10:07:28 에 되돌려짐. 시험 실패 원인은 orch-improve.js:186~197 linkIncidents 임. 조건 1줄을 바꾸면 t_orch_agent.js FAIL 3 → 0, t_orch_improve.js PASS 114 FAIL 0 이라는 값이 대기 안 20261212210900_SELF 이력(2026-12-12 21:45)에 있음. 게이트 비교에서 개선안 번호를 빼는 일은 그 대기 안에 있어 넣지 않음 (반영 실패한 20261210180620_SELF 를 고친 안 · 원인 이 안의 편집과 무관한 기존 시험 실패를 게이트가 새 실패로 셈. (1) 반영 전 게이트(2026-12-14 10:02:53 기록)와 반영 뒤 게이트(10:07:28 기록)가 둘 다 시험 304/306, PASS 8887, FAIL 5 임. 이 안의 편집은 workbench.js 1곳이고 검증은 통과했음. (2) t_orch_agent.js FAIL 3 의 원인은 tools/VibeManager/orch-improve.js:186~197 linkIncidents 임. :190 이 조치 중(acting) 사건도 대상으로 하고 :193 이 pr.incident 일치만으로 통과시켜 :194 가 handler 를 붙임. t_orch_agent.js:79, :99 는 handler 가 없어야 통과함. (3) 실패 문장에 실행마다 새로 만드는 개선안 번호(20261214100505_INC)가 들어 있는데 orch-improve.js:613 gateKey 는 건수, 줄 번호, 초 값만 빼므로 반영 전 문장과 다른 항목으로 비교됨. (2)의 코드가 지금 소스에 그대로 있어 같은 안을 다시 시도하면 다시 실패함. t_orch_agent.js 는 이번 진단에서 실행 승인이 없)",
@@ -141,6 +141,43 @@
           "tools/vibemanager/test/t_orch_improve.js"
         ]
       }
+    },
+    {
+      "at": "2026-12-17T08:40:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T08:43:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10640, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self0841"
+    },
+    {
+      "at": "2026-12-17T08:43:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T08:50:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10640, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T08:50:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-17 08:44~08:52. v1 grep 0 → 1. v2 t_orch_agent ALL PASS → ALL PASS. v3 t_orch_improve ALL PASS(반영 전). node --check workbench.js 통과(CHECK_OK). python tools/Docs/doc_style.py workbench.js --quiet: '위반 2 | 수식어 1 기호 1'(반영 전 2 → 반영 뒤 2). 고친 모듈 시험 run_all --only 113개: 'ALL OK  파일 113/113  PASS 504 · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T08-43-49_20261214101431SELF_claude_orch.log",
+      "sec": 229,
+      "costUsd": 0.981832,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T08:56:44+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T08:55:24+09:00"
     }
   ],
   "self": true,
@@ -267,5 +304,65 @@
   "waitNote": "",
   "trimmed": [
     "20261212192641_INC"
-  ]
+  ],
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797464451913,
+  "autoFp": "137685cb57",
+  "applyStartMs": 1797464629822,
+  "aiEndMs": 1797464859202,
+  "verifyJudge": {
+    "at": "2026-12-17T08:47:45+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10640, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261217_self0841",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1797465022453,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c 'postBatch({ started: false })' tools/VibeManager/workbench.js: 반영 전 0 → 반영 뒤 1"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_agent.js tools/VibeManager: 반영 전 ALL PASS(20261212192641_INC 로 orch-improve.js:338 조치 중 사건 제외가 먼저 반영됨) → 반영 뒤 PASS 75줄, ALL PASS"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_improve.js tools/VibeManager: 반영 전 ALL PASS. 'PASS selfKey S8|X 개선안 = R12|S8|X 사건(open, acting)의 handler.ref 가 그 안 id', 'PASS incident 로 가리킨 사건: acting = handler 없음, open = handler.ref 가 그 안 id' 확인. 반영 뒤 run_all --only 묶음 안에서 FAIL 0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js"
+    ],
+    "verify_result": "2026-12-17 08:44~08:52. v1 grep 0 → 1. v2 t_orch_agent ALL PASS → ALL PASS. v3 t_orch_improve ALL PASS(반영 전). node --check workbench.js 통과(CHECK_OK). python tools/Docs/doc_style.py workbench.js --quiet: '위반 2 | 수식어 1 기호 1'(반영 전 2 → 반영 뒤 2). 고친 모듈 시험 run_all --only 113개: 'ALL OK  파일 113/113  PASS 5048  FAIL 0  재실행 0  삭제 0  동시 8  동시실패 단독통과 0  75.5s'",
+    "obsolete": null,
+    "note": "(1) workbench.js:5177 orch:batchStart 의 bt.on() false 분기에 알림 뒤 wb.postBatch({ started: false }) 를 추가함. (2)(3) 은 before_after 대로 이미 반영됨(20261212192641_INC, orch-improve.js:338). 다른 작업이 함께 고치는 workbench.js 는 해당 줄만 Edit 로 고침. 같은 대상 파일의 대기 안 10건은 이번 1줄 변경과 내용이 겹치지 않아 also_resolved 에 적지 않음. 소요 약 6분, 가장 오래 걸린 단계 = 고친 모듈 시험 묶음(t_orch_wave.js 75.5초)",
+    "followups": []
+  },
+  "snap": "prop_20261214101431_SELF",
+  "effectiveMs": 1797465324755,
+  "effectiveAt": "2026-12-17T08:55:24+09:00"
 }

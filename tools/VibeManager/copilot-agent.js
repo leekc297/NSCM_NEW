@@ -194,7 +194,7 @@ async function run(o) {
   for (const h of (o.hist || []).slice(-cl.HIST_MAX)) msgs.push(h.role === 'assistant' ? M.Assistant(String(h.text || '')) : M.User(String(h.text || '')));
   msgs.push(M.User(head.join('\n\n') + '\n\n' + String(o.prompt || '')));
   const canTools = !!(vscode.LanguageModelToolCallPart && vscode.LanguageModelToolResultPart && vscode.LanguageModelTextPart);
-  const opts = { justification: 'VIMAESTRO VMU, VMA 채팅 프롬프트를 Copilot 모델에 보냄(읽기 도구 Read, Glob, Grep, LS)' };
+  const opts = { justification: 'VibeManager VMU, VMA 채팅 프롬프트를 Copilot 모델에 보냄(읽기 도구 Read, Glob, Grep, LS)' };
   const allow = Array.isArray(o.tools) ? TOOLS.filter(x => o.tools.includes(x.name)) : TOOLS; // claude 인자 --tools 로 좁힌 경우(llm_call.py = Read, Glob, Grep)
   if (canTools && allow.length) opts.tools = allow;
   let text = ''; let rounds = 0; let nTools = 0; let stopTried = false;

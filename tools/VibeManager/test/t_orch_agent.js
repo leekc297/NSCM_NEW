@@ -226,6 +226,14 @@ const R = f => fs.readFileSync(path.join(root, f), 'utf8');
     const sl = nw.filter(e => e.type === 'ai.slot').map(e => `${e.state}:${e.owner}:${e.kind}`);
     chk('apply.start 수 = claude.start(source orch, 개선안 반영) 수 = 2', cs === 2 && as === 2, `claude.start ${cs} apply.start ${as}`);
     chk('ai.slot = reserve take, release free(kind apply) · withLock 다른 일 take/free(kind other)', JSON.stringify(sl) === JSON.stringify(['take:prop_TSLOT:apply', 'free:prop_TSLOT:apply', 'take:selfdiag_T:other', 'free:selfdiag_T:other']) && nw.filter(e => e.type === 'ai.slot' && e.state === 'free').every(e => Number.isFinite(e.ms_run)), JSON.stringify(sl)); }
+  { // 개선안 20261213170850_SELF(R584): snapshot, diffAfter 는 비동기 git 점검(gitDirtyAsync). before.json 기록 뒤 반환, 범위 밖 변경 감지 유지
+    const sp = agent.snapshot('T_ASYNC_GIT'); chk('snapshot = Promise(메인 스레드 막는 동기 git status 없음)', sp && typeof sp.then === 'function');
+    const sn = await sp; const bj = JSON.parse(fs.readFileSync(path.join(sn.dir, 'before.json'), 'utf8'));
+    chk('snapshot 반환 때 before.json git 기록 있음', bj.git && typeof bj.git === 'object', JSON.stringify(bj.git).slice(0, 200));
+    W('Doc/out_async.txt', 'X ' + Date.now());
+    const dp = agent.diffAfter(sn); chk('diffAfter = Promise', dp && typeof dp.then === 'function');
+    const df = await dp; chk('diffAfter 범위 밖 변경 감지(Doc/out_async.txt)', Array.isArray(df.outside) && df.outside.includes('Doc/out_async.txt'), JSON.stringify(df.outside));
+  }
   agent.dispose(); watch.dispose(); st.dispose(); await sleep(100);
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

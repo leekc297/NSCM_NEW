@@ -1,0 +1,181 @@
+{
+  "id": "20261217230657_SELF",
+  "at": "2026-12-17T23:06:57+09:00",
+  "ms": 1797516417168,
+  "source": "self",
+  "status": "applied",
+  "sig": "server service.js be 앱 로그 서버 로그 경로 고정",
+  "title": "server-service.js BE 앱 로그, 서버 로그 경로 고정",
+  "evidence": "server-service.js:214 path.join(root,'nscm-be','logs','nscm.log'), 225 path.join(root,'Doc','e2e','logs',…)",
+  "targets": [
+    "tools/VibeManager/server-service.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_proc_registry.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_server_belog.js",
+    "tools/VibeManager/test/t_server_probe_lag.js",
+    "tools/VibeManager/test/t_server_service.js",
+    "tools/VibeManager/test/t_spawn_logcap.js"
+  ],
+  "before_after": "전: NSCM 경로. 후: pack.beLogDir(root)/nscm.log 는 팩 값 logFile(없으면 종전), e2eOutDir/logs",
+  "verify": "Grep \"'nscm-be'|'Doc', 'e2e'\" server-service.js: 반영 전 2 → 반영 뒤 0",
+  "rollback": ".bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T01:11:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T01:11:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 348/348개 파일 통과(PASS 10857, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 01:11:07), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0111"
+    },
+    {
+      "at": "2026-12-18T01:12:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 01:14:44",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T01:15:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 10개 파일 통과, 시험 8개 통과(21.7초), 문장 규칙 위반 0 · 22.8초(검사별 ms 구문 1098, 시험 21655, 문장 규칙 151, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 server-service.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-18 01:15:09",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218011509_SELF"
+    },
+    {
+      "at": "2026-12-18T01:15:09+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-18 01:1x 실행. (1) Grep 반영 전 2 → 반영 뒤 0. (2) node --check tools/VibeManager/server-service.js → CHECK_OK. (3) python tools/Docs/doc_style.py tools/VibeManager/server-service.js --quiet → 'server-service.js | 문장 40 | 위반 0 |'(반영 전 0 → 반영 뒤 0). (4) node tools/VibeManager/test/run_all.js tools/Vib · 변경 16개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/extension.js.style.csv, Doc/_doc_style/workbench.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T01-12-30_20261217230657SELF_claude_orch.log",
+      "sec": 127,
+      "costUsd": 0.8125272000000001,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/log-retention.js",
+        "tools/VibeManager/orch-agent.js",
+        "tools/VibeManager/orch-checkerscan.js",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-sessionwork.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/prompt-panel.js",
+        "tools/VibeManager/server-service.js",
+        "tools/VibeManager/test/t_log_retention.js",
+        "tools/VibeManager/workbench.js",
+        "tools/VibeManager/test/t_path_vars_subst.js"
+      ]
+    },
+    {
+      "at": "2026-12-18T01:22:59+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 116개 파일 통과, 시험 349/349개 파일 통과(PASS 10871, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-18T06:24:27+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-18T06:23:35+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261217_161711",
+  "kind": "fix",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_proc_registry.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_server_belog.js",
+    "tools/VibeManager/test/t_server_probe_lag.js",
+    "tools/VibeManager/test/t_server_service.js",
+    "tools/VibeManager/test/t_spawn_logcap.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797523884731,
+  "autoFp": "3fdc25dffe",
+  "applyStartMs": 1797523950433,
+  "aiEndMs": 1797524077208,
+  "verifyJudge": {
+    "at": "2026-12-18T01:14:44+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 10개 파일 통과, 시험 8개 통과(21.7초), 문장 규칙 위반 0 · 22.8초(검사별 ms 구문 1098, 시험 21655, 문장 규칙 151, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0111",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "server-service.js"
+  ],
+  "appliedMs": 1797524107350,
+  "synced": [
+    "server-service.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "Grep \"'nscm-be'|'Doc', 'e2e'\" tools/VibeManager/server-service.js: 반영 전 2건(214 path.join(root, 'nscm-be', 'logs', 'nscm.log'), 225 path.join(root, 'Doc', 'e2e', 'logs', ...)) → 첫 편집 뒤 1건(e2eOutDir 해석 실패 때 쓰는 path.join(root || '', 'Doc', 'e2e')) → 그 기본값을 상수 E2E_DEF = 'Doc/e2e' 로 옮긴 뒤 0건(No matches). 예비 경로는 남아 있고, beAppLog 의 'nscm-be/logs' 예비값도 같은 방식임"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/server-service.js"
+    ],
+    "verify_result": "2026-12-18 01:1x 실행. (1) Grep 반영 전 2 → 반영 뒤 0. (2) node --check tools/VibeManager/server-service.js → CHECK_OK. (3) python tools/Docs/doc_style.py tools/VibeManager/server-service.js --quiet → 'server-service.js | 문장 40 | 위반 0 |'(반영 전 0 → 반영 뒤 0). (4) node tools/VibeManager/test/run_all.js tools/VibeManager --only t_orch_hotreload,t_proc_registry,t_project_roundtrip,t_project_switch,t_server_belog,t_server_probe_lag,t_server_service,t_spawn_logcap → 'ALL OK  파일 8/8  PASS 182  FAIL 0  재실행 0 ... 19.3s'. (5) node -e 로 NSCM 해석값 확인: vibe-ctx resolve e2eOutDir = C:\\Projects\\NSCM\\Doc\\e2e, orch-dict pack.beLogDir = nscm-be/logs. NSCM 경로는 반영 전과 같음. 편집 중간에 나온 '정의 안 된 이름 E2E_DEF 226줄' 경고는 선언(222줄)을 넣기 전 상태였음. 지금은 선언이 있고 구문 검사와 시험 통과. 전체 시험은 이 지시대로 실행하지 않았고 VMO 게이트가 돌림",
+    "obsolete": null,
+    "note": "BE 파일 로그 경로 = path.resolve(root, pack.beLogDir(root), 파일 이름). 파일 이름은 orch-dict pack.beLogFile(root) 가 있으면 그 값, 없으면 nscm.log. 서버 로그 = vibe-ctx resolve e2eOutDir/logs/_server_<port>.log, 해석 실패면 E2E_DEF('Doc/e2e'). 루트별로 1번 계산하는 방식은 orch-state.js e2eOut 과 같음. 같은 파일의 대기 안 20261217021542_SELF(BE 최대 힙, gradlew --stop)는 이번 변경과 무관해 also_resolved 에 넣지 않음",
+    "followups": [
+      {
+        "title": "팩 계약에 BE 로그 파일 이름(logFile) 값과 orch-dict pack.beLogFile 추가",
+        "evidence": "tools/VibeManager/orch-dict.js:36~44 pack 에 beLogFile 없음. tools/packs/tobe-be/springboot35-mybatis/contract.js:106 tobeBe = { endpoints, logDir, port } 에 logFile 없음. 지금 server-service.js beAppLog 는 늘 기본값 nscm.log 를 씀",
+        "targets": [
+          "tools/VibeManager/orch-dict.js",
+          "tools/packs/tobe-be/springboot35-mybatis/contract.js",
+          "tools/packs/tobe-be/springboot35-mybatis/pack.json",
+          "tools/packs/tobe-be/express-mssql/contract.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: 팩에서 BE 로그 파일 이름을 줄 수 없음. 후: contract tobeBe.logFile() = PACK.values.logFile || null, orch-dict pack.beLogFile = root => callPack('tobeBe','logFile',root) || 'nscm.log'",
+        "verify": "node -e \"console.log(require('./tools/VibeManager/orch-dict').pack.beLogFile)\" 지금 undefined → 반영 뒤 function. NSCM 에서 beLogFile(root) = 'nscm.log'",
+        "rollback": ".bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261217230657_SELF",
+  "earlyClosed": "2026-12-18T01:15:07+09:00",
+  "effectiveMs": 1797542615215,
+  "effectiveAt": "2026-12-18T06:23:35+09:00"
+}

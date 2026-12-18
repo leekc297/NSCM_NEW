@@ -1,0 +1,150 @@
+{
+  "id": "20261218_040311_R12_ALL",
+  "at": "2026-12-18T04:03:11+09:00",
+  "ms": 1797534191911,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S5 실행 오류: orch-userrule.sweep 오류 1회(새 서명)",
+  "screen": "",
+  "sig": "R12|S5|orch-userrule.sweep | require(...).feBeAlt is not a function",
+  "count": 1,
+  "repeat": null,
+  "detail": "require(...).feBeAlt is not a function · at c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\orch-userrule.js:102:79 < at process.processTicksAndRejections (node:internal/process/task_queues:104:5) · 마지막 2026-12-18T03:05:19+09:00",
+  "evidence": {
+    "check": "S5",
+    "key": "S5|orch-userrule.sweep | require(...).feBeAlt is not a function",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-18T04:05:30+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-18T04:07:38+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 02:05:04 자가 보완이 orch-proptarget.js, orch-userrule.js 등 6개를 설치 폴더로 복사했으나 다시 읽기 대상이 아니어서 실행 창(pid 51900)은 feBeAlt 가 없는 옛 orch-proptarget 을 쓰고 있었음(events.jsonl 19235행, 같은 시각 selfcheck.hotreload 없음). 그 뒤 처음 불린 새 orch-userrule.js:102 가 feBeAlt 를 불러 오류가 남. 옛 판 의존 확인 coldLoadWait 는 orch-selfcheck.js:178 mo · 작업 이력 수집이 쓴 파일: tools/VibeManager/WORKLOG.md · 같은 개선안이 이미 있음 20261218040529_SELF(applying, 자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218040738_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-18T04-05-35_claude_orch.log",
+      "sec": 115,
+      "turns": 16,
+      "costUsd": 0.967322,
+      "files": []
+    },
+    {
+      "at": "2026-12-18T04:15:37+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S5 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261218040529_SELF",
+    "at": "2026-12-18T04:07:38+09:00"
+  },
+  "progressAt": "2026-12-18T04:07:38+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "02:05:04 자가 보완이 orch-proptarget.js, orch-userrule.js 등 6개를 설치 폴더로 복사했으나 다시 읽기 대상이 아니어서 실행 창(pid 51900)은 feBeAlt 가 없는 옛 orch-proptarget 을 쓰고 있었음(events.jsonl 19235행, 같은 시각 selfcheck.hotreload 없음). 그 뒤 처음 불린 새 orch-userrule.js:102 가 feBeAlt 를 불러 오류가 남. 옛 판 의존 확인 coldLoadWait 는 orch-selfcheck.js:178 mod 에만 있고 orch-usercheck.js:33, orch-userrule.js:21 등 다른 mod 에는 없음. 어느 경로가 처음 불렀는지는 미확인.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "설치본과 저장소 orch-proptarget.js 비교, module.exports 확인",
+        "result": "두 파일 같음(cmp), 134행 exports 에 feBeAlt 있음. 디스크 판은 정상이고 실행 중 캐시만 옛 판"
+      },
+      {
+        "grade": "A",
+        "what": "events.jsonl 12-18 01~04시 selfcheck.sync, hotreload 조회",
+        "result": "02:05:04 6개 파일 복사, hotreload 없음. 창 다시 로드 기록 없음(pid 51900 유지, 04:03:11까지)"
+      },
+      {
+        "grade": "A",
+        "what": "node 로 orch-selfcheck._depCalls(orch-userrule.js 원문) 실행",
+        "result": "orch-proptarget.js:feBeAlt 를 잡음. 확인 함수는 정상이고 확인을 거치지 않는 불러오기 경로가 원인"
+      },
+      {
+        "grade": "A",
+        "what": "vm_errors.jsonl 에서 같은 종류 오류 조회",
+        "result": "EK.userEnd is not a function 7건(12-16 23:48 ~ 12-17 06:46, orch-usercheck.reloadResumeMissing), 이번 feBeAlt 1건"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 에서 중복 확인",
+        "result": "20261218040529_SELF(옛 판 의존 확인을 mod 9곳에 적용, mod-load.js 신설)가 원인과 대상이 같음. orch-afterwork.js 는 그 대상에 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-18 04:1x 정적 확인. cmp 설치본=저장소 orch-proptarget.js 같음. node -e _depCalls(orch-userrule.js) → 'orch-proptarget.js:feBeAlt' 출력. grep 결과 const mod 정의 11곳 중 coldLoadWait 를 쓰는 곳은 orch-selfcheck.js 1곳. 코드를 고치지 않아 시험은 미실행.",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "dupOf": "20261218040529_SELF",
+      "level": "L3",
+      "levelWhy": "같은 종류 결함(옛 판 의존 모듈에 없는 함수 호출)이 20261217032331_SELF 반영 뒤 다른 불러오기 경로에서 다시 남. EK.userEnd 7건(12-16~17) 다음 feBeAlt 1건(12-18 03:05)",
+      "title": "옛 판 의존 모듈 확인을 orch-selfcheck 의 mod() 밖 모듈 불러오기 함수에도 적용(20261218040529_SELF 와 같음)",
+      "evidence": "vm_errors.jsonl 2026-12-18T03:05:19 orch-userrule.sweep 'require(...).feBeAlt is not a function' · events.jsonl 19235행 02:05:04 selfcheck.sync 6파일, hotreload 없음 · orch-selfcheck.js:170-187 coldLoadWait 는 자체 mod 에만 있음 · orch-usercheck.js:33, 3903, 3917 확인 없이 orch-userrule 을 불러옴",
+      "targets": [
+        "tools/VibeManager/mod-load.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orch-userrule.js"
+      ],
+      "before_after": "변경 전: selfcheck 밖 mod 가 새 판 파일을 확인 없이 불러와 옛 판 의존 함수를 부르면 실행 오류. 변경 후: 같은 확인을 거쳐 창 로드 대기면 null 을 돌려주고, 기록 1회와 창 다시 로드 알림을 남김",
+      "verify": "node tools/VibeManager/test/t_orch_hotreload.js, node tools/VibeManager/test/run_all.js. 기대: 옛 판 의존 + 새 판 첫 불러오기 표본에서 mod 가 null 을 돌려주고 errlog 에 '창 로드 대기' 1건. 지금 값 = 반영 전 미측정",
+      "rollback": "대상 파일을 .bak 판으로 되돌림",
+      "recurSig": {
+        "rules": [
+          "R12|S5|orch-userrule.sweep"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-usercheck.js:mod",
+          "tools/VibeManager/orch-userrule.js:mod"
+        ],
+        "events": []
+      },
+      "doneProbe": [
+        {
+          "file": "tools/VibeManager/orch-usercheck.js",
+          "has": "mod-load"
+        }
+      ]
+    },
+    "followups": [
+      {
+        "title": "orch-afterwork.js 모듈 불러오기에도 옛 판 의존 확인 적용(20261218040529_SELF 대상 9곳에서 빠짐)",
+        "evidence": "grep 결과 const mod 정의 11곳: afterwork, consult, dict, ladder, ledger, roles, selfcheck, usercheck, userrule, vision, worklist. 20261218040529_SELF 대상에 orch-afterwork.js 없음(open_proposals.md 376행). orch-afterwork.js:15 mod 는 require('./'+n) 만 함",
+        "targets": [
+          "tools/VibeManager/orch-afterwork.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "변경 전: orch-afterwork 가 복사 뒤 처음 불러온 모듈이 옛 판 의존 함수를 부르면 실행 오류. 변경 후: 20261218040529_SELF 의 공용 불러오기를 써서 창 로드 대기면 null",
+        "verify": "node tools/VibeManager/test/run_all.js 통과, grep mod-load tools/VibeManager/orch-afterwork.js 1건. 지금 값 = 0건(반영 전)",
+        "rollback": "orch-afterwork.js 를 .bak 판으로 되돌림",
+        "impact": "fix",
+        "level": "L2",
+        "levelWhy": "L3 안의 대상 누락 1곳. 이 파일로 난 오류 기록은 0건",
+        "recurSig": {
+          "rules": [],
+          "funcs": [
+            "tools/VibeManager/orch-afterwork.js:mod"
+          ],
+          "events": []
+        },
+        "doneProbe": [
+          {
+            "file": "tools/VibeManager/orch-afterwork.js",
+            "has": "mod-load"
+          }
+        ]
+      }
+    ]
+  },
+  "proposal": "20261218040529_SELF"
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-14T09:38:10+09:00",
   "ms": 1797208690811,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "사용자 지시 rn 같은 문제 prompt panel.js gitaction 의 git fetch git merge 가 원격 이름만으로 실행됨",
   "title": "사용자 지시 R10 같은 문제: prompt-panel.js gitAction 의 git-fetch, git-merge 가 원격 이름만으로 실행됨",
   "evidence": "tools/VibeManager/prompt-panel.js:78 t.sendText(`git fetch ${item.remote} && git branch -r ...`), :83 t.sendText(`git fetch ${item.remote} && git merge --no-ff ${item.remote}/${br}`). 계정과 URL 지정 없음. 호출처는 prompt-panel.js:123",
@@ -22,7 +22,56 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T09:07:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T09:07:54+09:00",
+      "by": "VMO",
+      "what": "반영 시작 전에 VMO 가 다시 시작됨(창 다시 로드). 다시 대기"
+    },
+    {
+      "at": "2026-12-17T09:09:06+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T09:09:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10649, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:07:19), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self0909"
+    },
+    {
+      "at": "2026-12-17T09:09:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T09:11:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 7개 파일 통과, 시험 4개 통과(2.9초), 문장 규칙 위반 0 · 3.2초(검사별 ms 구문 301, 시험 2937, 문장 규칙 289, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 prompt-panel.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T09:11:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-17 09:1x. v1 grep 2건 → 0건. v2 t_quick_tpl 종료 0 → 0(PASS ④-3 git-upload, ④-3 git-status, ④-3b git-fetch/git-merge = runQuick). node --check prompt-panel.js, t_quick_tpl.js 통과. run_all.js --only t_quick_common,t_quick_tpl,t_tiptheme,t_vm_settings_env,t_webview_theme_sel: 'ALL OK  파일 5/5  PASS  · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-17T09-09-39_20261214093810SELF_claude_orch.log",
+      "sec": 81,
+      "costUsd": 0.7471446,
+      "files": [
+        "tools/VibeManager/prompt-panel.js",
+        "tools/VibeManager/test/t_quick_tpl.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T09:12:48+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T09:11:54+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261211092839_SELF",
@@ -33,5 +82,62 @@
     "tools/VibeManager/test/t_tiptheme.js",
     "tools/VibeManager/test/t_webview_theme_sel.js"
   ],
-  "waitNote": "앞 차례 대기: 20261214093806_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1797466145839,
+  "autoFp": "6f1293b41c",
+  "applyStartMs": 1797466179756,
+  "aiEndMs": 1797466261261,
+  "verifyJudge": {
+    "at": "2026-12-17T09:11:04+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 7개 파일 통과, 시험 4개 통과(2.9초), 문장 규칙 위반 0 · 3.2초(검사별 ms 구문 301, 시험 2937, 문장 규칙 289, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261217_self0909",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "prompt-panel.js"
+  ],
+  "appliedMs": 1797466268621,
+  "synced": [
+    "prompt-panel.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "Grep 'git fetch \\$\\{item\\.remote\\}' tools/VibeManager/prompt-panel.js: 반영 전 2건(78, 83줄) → 반영 뒤 0건"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_quick_tpl.js tools/VibeManager: 반영 전 종료 코드 0 → 반영 뒤 종료 코드 0, 'PASS ④-3b git-fetch, git-merge = runQuick, 터미널 명령 0' 포함"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/prompt-panel.js",
+      "tools/VibeManager/test/t_quick_tpl.js"
+    ],
+    "verify_result": "2026-12-17 09:1x. v1 grep 2건 → 0건. v2 t_quick_tpl 종료 0 → 0(PASS ④-3 git-upload, ④-3 git-status, ④-3b git-fetch/git-merge = runQuick). node --check prompt-panel.js, t_quick_tpl.js 통과. run_all.js --only t_quick_common,t_quick_tpl,t_tiptheme,t_vm_settings_env,t_webview_theme_sel: 'ALL OK  파일 5/5  PASS 155  FAIL 0'. doc_style.py prompt-panel.js: '문장 15 | 위반 0 |'(반영 전 0). 전체 시험은 묶음 마지막 VMO 게이트가 실행.",
+    "obsolete": null,
+    "note": "gitAction 은 git-upload, git-fetch, git-merge 를 vibeManager.runQuick 으로 넘기고 git-status 만 터미널로 실행함. workbench.js:5739-5765 가 gitRemoteTarget(계정, URL)과 gitFetchArgs 로 fetch, merge 를 실행하는 것을 확인함. 앞선 반영 20261214140323_SELF 는 kinds 거르기 변경이고 gitAction 78, 83줄은 그대로였음. 하지 않은 것 없음.",
+    "followups": []
+  },
+  "snap": "prop_20261214093810_SELF",
+  "earlyClosed": "2026-12-17T09:11:08+09:00",
+  "effectiveMs": 1797466314747,
+  "effectiveAt": "2026-12-17T09:11:54+09:00"
 }

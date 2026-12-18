@@ -1,0 +1,127 @@
+{
+  "id": "20261218031059_SELF",
+  "at": "2026-12-18T03:10:59+09:00",
+  "ms": 1797531059994,
+  "source": "self",
+  "status": "applied",
+  "sig": "asis_live_ingest.py 에 selftest 추가 sp 이름 정규화 fp 분배 풀기 실측 정적 대조 판정",
+  "title": "asis_live_ingest.py 에 --selftest 추가(SP 이름 정규화, FP 분배 풀기, 실측↔정적 대조 판정)",
+  "evidence": "입력 key S1|tools/Harness/verify/asis_live_ingest.py(214줄, prio 3). 시험할 함수: norm_sp asis_live_ingest.py:55, live_key :63, FRAMEWORK_SP :47, arg_guard :73, main 대조 판정 :129-135(MATCH, FRAMEWORK, INLINE, LIVE_ONLY, NOT_CALLED), 미측정 rc 3 :96-102. main :88 arg_guard(allow 없음)가 --selftest 를 모르는 옵션 rc 2 로 처리하므로 분기를 :88 앞에 둠. ROOT 는 P 람다(:20)가 호출 때 읽음.",
+  "targets": [
+    "tools/Harness/verify/asis_live_ingest.py",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: --selftest 이면 '모르는 옵션' 출력 뒤 rc 2(소스 :81-82, 실행 미확인). 후: main 첫 줄에 if '--selftest' in sys.argv: return selftest() 추가. selftest() 표본과 기대값: (1) norm_sp('dbo.[UP_SCP_GET_X]')='UP_SCP_GET_X' (2) norm_sp('SELECT a.PROGRAM_ID FROM t') 가 'SQL: SELECT' 로 시작 (3) norm_sp('TH_UIS_SQL_LOG')='FP_SQL_LOG(로그 기록)' (4) norm_sp(None)='' (5) live_key({'sp':'PR_UI_GENERAL_COMMAND2','params':{'p_proc_name':'pkg.PR_X'}})='PR_X' (6) p_proc_name 없으면 'PR_UI_GENERAL_COMMAND2' (7) FRAMEWORK_SP 가 'UP_FX_A' 는 맞고 'UP_SCP_A' 는 안 맞음 (8) arg_guard(['--x'])=2, arg_guard(['SCP0001']) 은 None (9) tempfile.mkdtemp 를 ROOT 로 바꾸고(try/finally 로 원복) latest.json 이 없으면 main rc 3 (10) run.json status 'FAIL' 이면 rc 3 (11) status OK, calls 3건(load UP_A, find UP_B, save UP_C), endpoints.csv 가 UP_A, UP_D 이면 rc 0. live_calls.csv 2행이고 live_vs_static.csv 판정은 UP_A MATCH, UP_B LIVE_ONLY, UP_D NOT_CALLED. 끝에 ALL PASS 또는 SOME FAIL 을 출력하고 0 또는 1 로 끝냄. DB, 네트워크, 저장소 쓰기 없음. 판정, 출력 파일, 종료 코드 변경 없음. _ENGINE_MASTER.md 에 '- MM-DD HH:MM 추가: asis_live_ingest.py --selftest(표본 11)' 1줄(시각은 date 실행값).",
+  "verify": "1) python tools/Harness/verify/asis_live_ingest.py --selftest: 반영 전 미측정(소스상 rc 2) → 반영 뒤 기대 ALL PASS rc 0. python -m py_compile tools/Harness/verify/asis_live_ingest.py rc 0. 뒤집기 확인: 표본 (1) 기대값을 'UP_SCP_GET_Y' 로 바꾸면 SOME FAIL rc 1. 2) python tools/Harness/verify/selftest_scan.py --selftest ALL PASS. 이어 selftest_scan.py --out 결과 clusters 에서 key S1|tools/Harness/verify/asis_live_ingest.py 가 빠짐. 02:06 스캔 S1 46묶음 기준으로 이 안만 반영하면 1묶음 줄어듦. 3) python tools/Harness/verify/engine_selfcheck.py: SELFTEST_PY 실행 목록에 asis_live_ingest.py 추가, 신규 실패 0. 반영 전 미측정.",
+  "rollback": "selftest() 함수와 main 첫 줄 --selftest 분기를 지움. _ENGINE_MASTER.md 의 추가 1줄을 지움.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T03:11:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T03:12:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10920, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 03:01:42), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0311"
+    },
+    {
+      "at": "2026-12-18T03:12:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T03:18:52+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10920, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18T03:18:52+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건. 반영 전 → 반영 뒤: --selftest rc 2 → 11/11 ALL PASS rc 0(03:13:57) · py_compile rc 0 · 뒤집기 사본 10/11 SOME FAIL 종료 코드 0 아님 · selftest_scan --selftest ALL PASS, 묶음 46 → 45(asis_live_ingest 빠짐) · engine_selfcheck 03:12:47 PASS(PY 118) → 03:15:11 PASS 45.0초 신규 실패 0(PY 119) · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-18T03-12-52_20261218031059SELF_claude_orch.log",
+      "sec": 155,
+      "costUsd": 1.1441891999999998,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/asis_live_ingest.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S1|tools/Harness/verify/asis_live_ingest.py",
+  "kind": "fix",
+  "changeKind": "defect",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797531069205,
+  "autoFp": "decdd8075e",
+  "applyStartMs": 1797531172553,
+  "aiEndMs": 1797531327728,
+  "verifyJudge": {
+    "at": "2026-12-18T03:15:31+09:00",
+    "verified": true,
+    "text": "실행 통과 5건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10920, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261218_self0311",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797531532544,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/asis_live_ingest.py --selftest: 반영 전 '모르는 옵션 --selftest' rc 2 → 반영 뒤 PASS (1)~(11), '11/11 ALL PASS', RC0 (03:13:57)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -m py_compile tools/Harness/verify/asis_live_ingest.py → COMPILE_RC0"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "표본 (1) 기대값을 'UP_SCP_GET_Y' 로 바꾼 %TEMP%/flipst 사본 실행: 'FAIL (1) norm_sp 스키마, 대괄호 제거', '10/11 SOME FAIL', 종료 코드 0 아님(코드 return 0 if ok else 1). 사본 삭제"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "selftest_scan.py --selftest ALL PASS. --out clusters 46 → 45, S1|tools/Harness/verify/asis_live_ingest.py 있음 → 없음"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "engine_selfcheck.py 03:15:11 full PASS 45.0초, SELFTEST_PY 0(신규 0), 모든 검사 신규 0, PY selftest 118 → 119개 실행(DB 필요 4개 미실행)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/asis_live_ingest.py",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: --selftest rc 2 → 11/11 ALL PASS rc 0(03:13:57) · py_compile rc 0 · 뒤집기 사본 10/11 SOME FAIL 종료 코드 0 아님 · selftest_scan --selftest ALL PASS, 묶음 46 → 45(asis_live_ingest 빠짐) · engine_selfcheck 03:12:47 PASS(PY 118) → 03:15:11 PASS 45.0초 신규 실패 0(PY 119)",
+    "obsolete": null,
+    "followups": [],
+    "note": "selftest 는 전역 ROOT 와 sys.argv 를 임시 값으로 바꾸고 try/finally 로 되돌림. 임시 폴더는 끝에 지움. 판정, 출력 파일, 종료 코드 0/2/3 그대로. _ENGINE_MASTER.md 끝에 '12-18 03:15 추가' 1줄. 설치 폴더, CHANGELOG 미변경."
+  },
+  "snap": "prop_20261218031059_SELF"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-18T09:39:29+09:00",
+  "end": "2026-12-18T09:42:37+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": " 대시보드_만들기.bat  로 html  생성 시 데이터가 html 에 포함되지 않아,  html 만 복사해서 다른 컴에서 보면 데이터가 보이지 않습니다. 데이터 포함해서 html 생성되도록 보완해주세요.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-18T09-39-29_claude_wb2.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

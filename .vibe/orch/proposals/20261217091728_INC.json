@@ -1,0 +1,25 @@
+{
+  "id": "20261217091728_INC",
+  "at": "2026-12-17T09:17:28+09:00",
+  "ms": 1797466648251,
+  "source": "incident",
+  "status": "pending",
+  "sig": "자가 보완 반영 게이트 시험 선택에 vm popup 호출 파일을 고치면 t_vm_popup 을 넣음",
+  "title": "자가 보완 반영 게이트 시험 선택에 vm-popup 호출 파일을 고치면 t_vm_popup 을 넣음",
+  "evidence": "CHANGELOG.md:5 09:11 반영 게이트 시험 = t_quick_common, t_quick_tpl, t_tiptheme, t_vm_settings_env, t_webview_theme_sel 5개이고 t_vm_popup 이 없음. 이 때문에 09:15 자가진단 S2 에서 처음 FAIL 이 나옴",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js"
+  ],
+  "before_after": "반영 게이트가 바뀐 파일 이름으로만 시험을 고름 → 바뀐 파일에 require('./vm-popup') 가 있거나 빠지면 t_vm_popup 도 고름. 시험 선택 함수 위치는 미확인",
+  "verify": "prompt-panel.js 만 바꾼 가짜 반영으로 시험 선택 목록을 뽑아 t_vm_popup 포함 확인. 반영 전 미측정",
+  "rollback": "orch-selfcheck.js 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261217_091543_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": "앞 차례 대기: 20261217011022_VISION"
+}

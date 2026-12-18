@@ -65,17 +65,30 @@ function display(L, o) {
 /** 읽는 쪽이 살아 있다는 표시. 수집 프로세스는 이 파일 수정 시각으로 끝낼지 정함 */
 function touchLease(vibeDir) { try { const f = files(vibeDir); fs.mkdirSync(f.dir, { recursive: true }); const t = new Date(); try { fs.utimesSync(f.lease, t, t); } catch { fs.writeFileSync(f.lease, String(process.pid)); } return true; } catch { return false; } }
 
-/** 수집 프로세스가 없으면 띄움(창 여러 개가 불러도 1개만). cpMod = proc-registry cp(원장 procs.jsonl 기록, keep) */
+// 2026-12-14 개선안 20261214061913_SELF: 기록이 STALL_SEC 넘게 멈추면 PID 가 살아 있어도 다시 띄움(typeperf 멈춤, PID 가 다른 프로그램에 재배정된 때).
+//   앞 프로세스는 여기서 끝내지 않음(재배정된 PID 면 다른 프로그램이 끝남). sampler.json 의 PID 가 자기 것이 아니면 스스로 끝남(replaced)
+//   FALLBACK_SEC 넘게 새 기록이 없으면 forAdmit 이 null 을 돌려주고 입장 판단은 os.cpus 값을 씀(job-runner.js admitCpu 의 ctr null 처리)
+const STALL_SEC = 30, FALLBACK_SEC = 60;
+function forAdmit(c) { return c && c.now != null && c.ageSec != null && c.ageSec <= FALLBACK_SEC ? c : null; }
+function replaced(pidFile, pid) { try { const cur = JSON.parse(fs.readFileSync(pidFile, 'utf8')); return !!cur.pid && Number(cur.pid) !== pid; } catch { return false; } }
+
+/** 수집 프로세스가 없거나 기록이 멈췄으면 띄움(창 여러 개가 불러도 1개만). cpMod = proc-registry cp(원장 procs.jsonl 기록, keep) */
 function ensure(vibeDir, cpMod, o) {
   o = o || {}; if (process.platform !== 'win32' || !vibeDir) return { started: false, why: 'win32 아님 또는 폴더 없음' };
   const f = files(vibeDir); touchLease(vibeDir);
   let cur = null; try { cur = JSON.parse(fs.readFileSync(f.pid, 'utf8')); } catch { cur = null; }
-  if (cur && pidAlive(Number(cur.pid))) return { started: false, pid: Number(cur.pid), why: '이미 실행 중' };
+  let stalled = false;
+  if (cur && pidAlive(Number(cur.pid))) {
+    const age = read(vibeDir).ageSec; const upMs = Date.now() - (Date.parse(cur.at) || 0);
+    stalled = (age == null || age > STALL_SEC) && upMs > STALL_SEC * 1000; // 띄운 지 30초 안이면 첫 기록을 기다림
+    if (!stalled) return { started: false, pid: Number(cur.pid), why: '이미 실행 중' };
+    try { fs.appendFileSync(path.join(f.dir, 'sampler_log.jsonl'), JSON.stringify({ at: new Date().toISOString(), pid: Number(cur.pid), ev: 'stall', ageSec: age, by: process.pid }) + '\n'); } catch { /* 기록 실패 무시 */ }
+  }
   const cpx = cpMod || require('./proc-registry').cp('cpu-sampler', { keep: true });
   const ch = cpx.spawn(process.execPath, [__filename, 'run', vibeDir, String(o.leaseSec || 120)], { detached: true, windowsHide: true, stdio: 'ignore', vmKeep: true });
   ch.unref && ch.unref();
   try { fs.writeFileSync(f.pid, JSON.stringify({ pid: ch.pid, by: process.pid, at: new Date().toISOString() })); } catch { /* 다음 ensure 가 다시 확인 */ }
-  return { started: true, pid: ch.pid };
+  return { started: true, pid: ch.pid, stalled };
 }
 
 /** 수집 프로세스 본체(node cpu-sampler.js run <vibeDir> [leaseSec]) */
@@ -117,7 +130,7 @@ function run(vibeDir, leaseSec) {
   };
   try { fs.appendFileSync(path.join(f.dir, 'sampler_log.jsonl'), JSON.stringify({ at: new Date().toISOString(), pid: process.pid, ev: 'start', leaseSec: leaseMs / 1000 }) + '\n'); } catch { /* 무시 */ }
   start();
-  setInterval(() => { if (leaseOld()) quit('lease ' + leaseMs / 1000 + '초 넘게 갱신 없음'); }, 10000);
+  setInterval(() => { if (replaced(f.pid, process.pid)) return quit('새 수집 프로세스로 바뀜'); if (leaseOld()) quit('lease ' + leaseMs / 1000 + '초 넘게 갱신 없음'); }, 10000);
   process.on('SIGTERM', () => quit('SIGTERM'));
 }
 
@@ -127,4 +140,4 @@ if (require.main === module) {
   else { console.log('사용: node cpu-sampler.js run <.vibe 폴더> [leaseSec] | read <.vibe 폴더> [avgSec]'); process.exit(2); }
 }
 
-module.exports = { COUNTER, parseLine, osPct, read, display, ensure, touchLease, files, run };
+module.exports = { COUNTER, parseLine, osPct, read, display, ensure, touchLease, files, run, forAdmit, replaced };

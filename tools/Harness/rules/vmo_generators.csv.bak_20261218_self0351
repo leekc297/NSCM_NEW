@@ -1,0 +1,4 @@
+﻿key,name,generator,steps,applied_at,baseline_sec,baseline_n,status,note
+G2|분석 내용 작성,UI 설계서 자료 찾기,tools/Docs/ui_design_lookup.py,UD.lookup,2026-12-01 18:58:23,717,37,active,20261201021045_SELF
+G1|조회+속도+개선,조회 속도 개선 측정,tools/Gen/pkg_perf_bench.py,,2026-12-16 05:11:47,1347,2,active,20261209232854_SELF 안내 경로 VMA 추가 뒤 측정 다시 시작(20261216043948_SELF)
+G1|BATCH+JOB+속도+개선,배치 속도 측정,tools/Gen/batch_perf_bench.py,,2026-12-12 08:42:40,2522,1,trial,20261211204341_SELF

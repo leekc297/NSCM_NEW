@@ -3,7 +3,7 @@
   "at": "2026-12-13T19:22:02+09:00",
   "ms": 1797157322482,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "tools_other.diff 에서 nscm 에 남는 파일 n개 패치 빼기",
   "title": "tools_other.diff 에서 NSCM 에 남는 파일 9개 패치 빼기",
   "evidence": "tools_other.diff 가 남김으로 바뀐 9파일을 고침: ssp_batch_vt/fetch_facts.py, fix6_gen.py, vt.py, ssp_flow.py, ssp_it_precheck/sqlplus_dryrun.py, ssp_master.py, ssp_ref.py, ssp_ref_extract.py, ssp_shipplan.py. VibeCore 로 복사되지 않으므로 그 사본에는 패치 대상 파일이 없음. harness.diff 는 다른 안이 반영 중이라 읽지 않음",
@@ -19,11 +19,90 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T18:21:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T18:21:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/340개 파일 통과(PASS 10095, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 18:20:53), 정의 정합 통과 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self1821"
+    },
+    {
+      "at": "2026-12-16T18:21:34+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T18:22:38+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 변경이 이미 대상 파일에 들어 있음. gen_patches.py:63 이 남김 파일을 diff 에서 빼고 index.csv 에 사유를 적음. 이 줄은 gen_patches.py.bak_20261213_self1958 부터 모든 백업에 있음. 지금 tools_other.diff(12-16 17:27), index.csv(12-16 18:16)는 2026121). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-16T18:22:38+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T18:22:38+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 18:21:49 tools_other.diff '+++ b/' 49개 중 move_list.csv 구분 남김 0개(반영 전 0 → 반영 뒤 0, 편집 없음). grep -c 'ssp_batch_vt|ssp_it_precheck' tools_other.diff = 0. index.csv 의 남김 제외 표시 '이동하지 않는 파일(move_list 구분 남김)이라 diff 에 넣지 않음' 61행 · 변경 0개 파일",
+      "log": ".vibe\\logs\\2026-12-16T18-21-34_20261213192202SELF_claude_orch.log",
+      "sec": 57,
+      "costUsd": 0.6984294,
+      "files": []
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209121350_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "waitNote": "앞 차례 대기: 20261213194612_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797412869123,
+  "autoFp": "cb58e4d926",
+  "applyStartMs": 1797412894278,
+  "aiEndMs": 1797412951619,
+  "verifyJudge": {
+    "at": "2026-12-16T18:22:38+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1821",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797412958834,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python v1_tools_other.py Doc/vm_multi_project/p9 (2026-12-16 18:21:49) 출력 'files 49 stay 0', Counter({'이동': 49}). 남김 파일 수 0, 기대 0 일치. 개선안의 '지금 9'는 앞선 생성에서 이미 0 이 됨. 편집이 없어 반영 전 0 → 반영 뒤 0"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-16 18:21:49 tools_other.diff '+++ b/' 49개 중 move_list.csv 구분 남김 0개(반영 전 0 → 반영 뒤 0, 편집 없음). grep -c 'ssp_batch_vt|ssp_it_precheck' tools_other.diff = 0. index.csv 의 남김 제외 표시 '이동하지 않는 파일(move_list 구분 남김)이라 diff 에 넣지 않음' 61행",
+    "obsolete": null,
+    "resolved_by": null,
+    "followups": [],
+    "note": "변경이 이미 대상 파일에 들어 있음. gen_patches.py:63 이 남김 파일을 diff 에서 빼고 index.csv 에 사유를 적음. 이 줄은 gen_patches.py.bak_20261213_self1958 부터 모든 백업에 있음. 지금 tools_other.diff(12-16 17:27), index.csv(12-16 18:16)는 20261216174317_SELF 가 다시 만든 결과임. before_after 의 'NSCM 쪽 패치로 따로 둠'은 대기 중인 20261213192206_SELF 가 다룸. 고친 파일이 없어 구문 검사와 시험은 실행하지 않음"
+  },
+  "snap": "prop_20261213192202_SELF",
+  "earlyClosed": "2026-12-16T18:22:38+09:00"
 }

@@ -1,11 +1,10 @@
-# 끝나지 않은 개선안 400건(2026-12-16 17:30:35)
+# 끝나지 않은 개선안 347건(2026-12-18 11:15:10)
 
 - 20261201155212_SELF | DMF0020 TO-BE 지난 월 칸 잠금 조건의 AS-IS 차이 확인 | 대상: nscm-fe/features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx, nscm-fe/features/master/src/pages/sales-future-price/SalesFuturePrice.tsx
 - 20261202092746_INC | 20261201155212_SELF(DMF0020 지난 월 칸 잠금 차이 확인)를 FE 반영 대기 대신 화면별 보완 판정 항목으로 옮김 | 대상: nscm-fe/features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx, nscm-fe/features/master/src/pages/sales-future-price/SalesFuturePrice.tsx
 - 20261203190022_SELF | SCP0005 팝업 크게 조절 뒤 오른쪽 아래 핸들을 가리는 클래스 없는 최상위 div 확인 | 대상: Doc/e2e/specs/eg_popup.spec.ts, nscm-fe/packages/shared/src/components/molecules/dialog/CustomDialog.tsx
 - 20261203201151_SELF | locks_one_col 이 LockColumn 4인자를 칸 c 잠금으로 인정함 | 대상: tools/Harness/verify/facts_lockrules.py
 - 20261203201152_SELF | LockColumn2 4인자 한 칸 잠금이 해석 대상에서 빠짐 | 대상: tools/Harness/verify/facts_lockrules.py
-- 20261203215442_SELF | 다시 읽기 미룸 판정을 HOT 모듈 사이로 이어 적용 | 대상: tools/VibeManager/orch-selfcheck.js
 - 20261204001506_SELF | SSP0015 EditButton:1795 Columns.Get(xCol1) 변수 형 행 상태 칸 검사 해석 | 대상: tools/Harness/verify/facts_lockrules.py
 - 20261204042035_SELF | 사용자 지적 학습이 BATCH JOB 양보로 17시간 멈춤: 학습 지연 상한을 넘으면 항목 사이 빈 자리에서 학습하고, 건너뛴 사유를 learn.json 과 S13 에 남김 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/orch-selfcheck.js
 - 20261204090331_SELF | 사건 에이전트 개선안 결과 형식에 재발 서명(recurSig) 칸을 넣고 INC 안 저장 때 남김 | 대상: tools/VibeManager/orch-agent.js, .claude/agents/vm-orchestra.md
@@ -13,10 +12,8 @@
 - 20261204091010_INC | S8 재발 판정: 사건 조치에서 나온 추가 항목 안은 원래 사건의 재발로 세지 않음 | 대상: tools/VibeManager/orch-batch.js, tools/VibeManager/orch-selfcheck.js
 - 20261204100526_INC | 준비 확인이 반영 세션 작업 폴더 밖 대상을 Claude 호출 전에 거름 | 대상: tools/VibeManager/orch-selfcheck.js
 - 20261204140253_SELF | orch-selfcheck.js loadOk, memOk 가 jobLoadMemFreeMinMB 만 봄 | 대상: tools/VibeManager/orch-selfcheck.js
-- 20261204160557_SELF | VMW 작업 카드, VMO 실행 카드 건수 줄에 결정·집계 건수와 늘어난 사유 표시 | 대상: tools/VibeManager/jobs.js, tools/VibeManager/orchestra.js
 - 20261204191632_INC | 창 로드 뒤 컨설팅 미기동 사건(U32) 되풀이 = 25분 고정 대기와 BATCH JOB 대기 미반영(대기 개선안과 같음) | 대상: tools/VibeManager/orch-consult.js, tools/VibeManager/orch-usercheck.js
 - 20261204192319_INC | 반영 루프와 U3 가 같은 진입 조건 함수를 쓰게 하고, 보류는 park 하나로만 표시 | 대상: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-batch.js, tools/VibeManager/orch-usercheck.js
-- 20261204193211_SELF | 사용자 지시 R407 같은 문제: tools/VibeManager/workbench.js:3319 결론의 남은 항목, 추가 조치 목록을 거르지 않고 '남은 항목 진행해 주세요.' 추천 글로 넣음. 클라우드 적용, 실행, 회신 준비처럼 사용자가 할 일도 AI 에 | 대상: tools/VibeManager/workbench.js
 - 20261204232323_SELF | srd.js 참조 테이블 추출 연결 | 대상: tools/packs/asis-lang/powerbuilder/parser/srd.js
 - 20261204233309_SELF | 구현 A 와 구현 B 결과 대조기 | 대상: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py (신규)
 - 20261204233310_SELF | pb_parse.py 에 PowerBuilder 확장 열 출력 추가 | 대상: tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py
@@ -142,15 +139,10 @@
 - 20261205181802_SELF | make_ui_test_sheet.py 가 '조치 필요' 시트 'AS-IS 근거' 칸을 이름으로 읽음, 신규 프로젝트 칸 이름 '요구 원천(문서, 위치)'도 읽게 | 대상: tools/Harness/verify/make_ui_test_sheet.py
 - 20261205182829_SELF | CheckList 미검증 시트 수치에서 프로젝트 종류 대상 아님 행 빼기 | 대상: tools/Harness/verify/make_verify_docs.py
 - 20261205184304_SELF | engine_selfcheck 전체 모드를 별도 도구 폴더(standalone) 신규 프로젝트에서 실행할 때 E2E 폴더, 생성기 시험 경로 | 대상: tools/Harness/verify/engine_selfcheck.py
-- 20261209070612_INC | 새 대기 안 자동 보류 규칙이 감시 오판 수정 안까지 보류해 같은 오판 사건이 되풀이됨 | 대상: tools/VibeManager/orch-batch.js
 - 20261209073902_INC | 보류(park)를 개선안 상태 판정에 넣어 반영 줄, U3, BATCH JOB 끝 판정이 같은 기준으로 보류 안을 뺌 | 대상: tools/VibeManager/orch-propstate.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/orch-batch.js
-- 20261209074719_SELF | 사용자 지시 R429 같은 문제: tools/VibeManager/workbench.js:3075 CC 방식이 아닌 실행에서 AI 응답 중이면 4244줄 `th.classList.toggle('on',!!m.claude&&!(RUN&&RUN.cc&&!RUN.d | 대상: tools/VibeManager/workbench.js
 - 20261209091437_INC | U32 감지기가 창 로드 뒤 25분 첫 실행 대기와 BATCH JOB 보류(consult.hold)를 미기동 fail 로 올림(20261204191632_INC 와 같음) | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/orch-consult.js
 - 20261209143625_INC | 열린 일 장부가 조치 상한에 걸린 서명 사건을 에이전트에 다시 넘기지 않고 진단 사다리 L3 묶음으로 넘김 | 대상: tools/VibeManager/orch-worklist.js, tools/VibeManager/orch-ladder.js, tools/VibeManager/orch-agent.js
-- 20261209194953_SELF | 사다리 재발(L3|usercheck|U21)을 L3 안이 고친 원인 부류 key 만 셈 | 대상: tools/VibeManager/orch-ladder.js
-- 20261209230924_SELF | VMO 감시 tick, 사전 진단 대상 찾기의 엔진 이전(개념 단계 3 나머지) | 대상: tools/VibeManager/orch-watch.js, tools/VibeManager/orch-agent.js, tools/VibeManager/vmo-engine.js
 - 20261209231239_INC | U49 게이트 소요 감지기가 개선안 id 없는 다른 개선안의 게이트를 한 게이트로 합쳐 300초 넘김 오판 | 대상: tools/VibeManager/orch-usercheck.js
-- 20261209235052_SELF | 사용자 지시 R448 같은 문제: tools/VibeManager/workbench.js:3458 결론에서 p, li, h 줄을 하나도 못 읽으면(결론이 표나 코드 블록뿐이거나 .fin 노드가 없음) 추천 글이 비어 남음. VMA, VMU 공통 | 대상: tools/VibeManager/workbench.js
 - 20261209235054_SELF | 사용자 지시 R449 같은 문제: tools/VibeManager/orch-decide.js:74 pending() 의 대상이 문구 생성, BATCH JOB 승인 안, 범위 확정 질문뿐임. 자동 승인이 건너뛴 사람 확인 사건(권장안 없음, 금지 목록 대상, 범 | 대상: tools/VibeManager/orch-decide.js
 - 20261209235057_SELF | 사용자 지시 R453 같은 문제: tools/VibeManager/orch-agent.js:469 조치 중 허용 범위 밖 파일을 바꾼 사건(446줄 outMine)이 autoDenyKeys 와 관계없이 권장안 없이 사람 확인으로 남음. autoNeedUser  | 대상: tools/VibeManager/orch-agent.js
 - 20261210001143_SELF | 대기·보류 사유 공용 기록(orch-waitreg.js)을 두고 생산 모듈은 적기만, 감지기 U3, U32, U43 은 읽기만 함 | 대상: tools/VibeManager/orch-waitreg.js, tools/VibeManager/orch-consult.js, tools/VibeManager/orch-batch.js, tools/VibeManager/orch-watch.js, tools/VibeManager/orch-usercheck.js
@@ -163,205 +155,41 @@
 - 20261210121419_INC | S8 재발 판정: 바뀐 파일이 0개인 조회 안은 재발 감시에서 뺌 | 대상: tools/VibeManager/orch-selfcheck.js
 - 20261210123421_INC | BATCH JOB 우선권 30분 시계에서 다른 일이 AI 자리를 잡은 시간과 창 다시 로드 시간을 뺌 | 대상: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-batch.js
 - 20261210123421_INC_2 | U43 감지 상세에 AI 자리 점유 주체와 BATCH JOB 우선권 해제 시각 표시 | 대상: tools/VibeManager/orch-usercheck.js
-- 20261210123832_INC | CPU 비교 기록을 같은 1초끼리 짝짓고 U51 감지기는 새 방식 기록만 판정(20261210123618_INC 와 같음) | 대상: tools/VibeManager/orch-state.js, tools/VibeManager/orch-usercheck.js
 - 20261210123951_INC | S8 재발 판정: 같은 원 사건의 다른 안이 대기 중이면 재발로 세지 않음 | 대상: tools/VibeManager/orch-selfcheck.js
-- 20261210174330_INC | CPU 비교 기록을 같은 1초끼리 짝짓고 U51 감지기는 짝이 맞는 기록만 판정(20261210123618_INC 와 같음) | 대상: tools/VibeManager/orch-state.js, tools/VibeManager/orch-usercheck.js
 - 20261210181246_SELF | 시험 대기 중 종료 뒤 CLI 가 스스로 0 이 아닌 코드로 끝나면 R7 이 아직 생김 | 대상: tools/VibeManager/orch-watch.js
-- 20261210182823_SELF | orch-state.js chain.unv 스냅샷에 decide, aggregate, added 보존 | 대상: tools/VibeManager/orch-state.js
 - 20261210203111_INC | U45 감지기가 반영 쪽 부하·메모리 동시 건수 상한(waveCap)을 상한으로 쓰고, 단독 반영 기록에 상한 사유를 남김 | 대상: tools/VibeManager/orch-batch.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/orch-selfcheck.js
 - 20261210203938_INC | U3 반영 정체 판정 기준 재정립(20261210125021_VISION 과 같음) | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-agent.js, tools/VibeManager/user_checks.json, tools/VibeManager/orch-dict.js
 - 20261211040252_SELF | orch-busy 호출부를 비동기 함수로 바꿔 확장 메인 스레드 세션 기록 스캔 없앰(R415) | 대상: tools/VibeManager/workbench.js, tools/VibeManager/orch-agent.js, tools/VibeManager/orch-batch.js
-- 20261211154921_INC | 자가진단 S8 이 재발 서명 hits 결과의 재발 판정(recur)과 넓은 조건을 써서 판정하고, 조건 없는 claude.end 이벤트 조건을 넓은 조건으로 거름 | 대상: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-recursig.js, .vibe/orch/proposals/20261205142606_INC.json
 - 20261211160456_SELF | 반영 차례 판단을 orch-selfcheck.js 에서 떼어 새 모듈 orch-applyq.js 로 옮기고, BATCH JOB 기준(끝 상태, 재시도 상한, 동시 건수 시작값, 선후)은 orch-batch.js 와 orch-propstate.js 함수만 부르게 함 | 대상: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-applyq.js, tools/VibeManager/orch-batch.js
 - 20261211160728_SELF | Claude 실행 끝 종류를 runClaude 가 outcome 칸 하나로 claude.end 에 쓰고, orch-watch R7 판정과 orch-improve 집계는 outcome 만 읽게 함 | 대상: tools/VibeManager/orch-agent.js, tools/VibeManager/orch-watch.js, tools/VibeManager/orch-improve.js
 - 20261211172335_INC | 확장 호스트(VM 확장 pid 32432)가 15~20분 간격으로 300초 안팎 멈춤. VMA 입력 닫기, 대기열, 사용자 입력이 그만큼 늦어짐 | 대상: tools/VibeManager/host-lag.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orchestra.js
 - 20261211183537_SELF | 실측 화면 방식이 capture 일 때 캡처가 검은 화면으로 남음 | 대상: tools/AsisLive/asis_view.py, tools/AsisLive/asis_live_run.py
-- 20261211184038_INC | CPU 비교 기록을 같은 1초끼리 짝짓고 U51 감지기는 짝이 맞는 기록만 판정 | 대상: tools/VibeManager/orch-state.js, tools/VibeManager/orch-usercheck.js
-- 20261211184040_INC | 사용자가 지운 U51 사건과 같은 구간이 24시간 안에 다시 사건으로 올라옴 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/orch-selfcheck.js
 - 20261211203418_SELF | DMF0044 이번 달 칸 비교, SSP0046 끝 칸 근사 범위를 칸 순서 근거로 예외 처리 | 대상: tools/Harness/rules/lockfacts_scan_ignore.csv, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
 - 20261211203420_SELF | DMF0021 EditButton:1075 조회 기간 시작월 비교를 같은 규칙 바깥 조건 근거로 예외 처리 | 대상: tools/Harness/rules/lockfacts_scan_ignore.csv, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
 - 20261211203422_SELF | SCP0007 신규 행 Division 칸 잠금 조건(Division 1개 선택)을 조회 요청 Division 값 길이로 평가 | 대상: tools/Harness/verify/facts_lockrules.py, tools/E2E/lib/condeval.ts, tools/E2E/lib/condeval.selftest.js, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
 - 20261211224116_SELF | 창을 끄면서 엔진이 멈췄을 때 자가진단 점검을 창 안에서 다시 돌리지 않고 건너뜀 | 대상: tools/VibeManager/orch-selfcheck.js
-- 20261211225900_SELF | 사용자 지적 감지기 추가 U81 batchItemRerun: BATCH JOB 이 끝난 항목을 다시 반복 수행함 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
 - 20261212033656_SELF | T6 결함 아님 6개 도구를 toolhealth_t6_ok.csv 에 등록(impl_engine, i18n_lang_check, lookup_check, keyset_guard, ledger_guard, llm_call) | 대상: tools/Harness/rules/toolhealth_t6_ok.csv
 - 20261212084132_INC | BATCH JOB 정체 감지기 U45, U46, U47 도 PC 멈춤 구간 빼기 점검 | 대상: tools/VibeManager/orch-usercheck.js
-- 20261212093025_SELF | 사용자 지적 감지기 추가 U103 batchDetailRegenLoop: BATCH JOB P9 VibeCore 분리에서 상세 완료 뒤 게이트가 상세 목록을 다시 만들어 작업을 반복함 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
 - 20261212102807_SELF | T6 결함 아님 3개 도구(measure_sweep, pattern_coverage, pending_recheck)를 toolhealth_t6_ok.csv 에 등록 | 대상: tools/Harness/rules/toolhealth_t6_ok.csv
-- 20261212120427_INC | 정기 컨설팅을 Role 이 맡는 동안에도 대기열에 넣은 직접 컨설팅 요청은 BATCH JOB 뒤 자동 시작 | 대상: tools/VibeManager/orch-consult.js, tools/VibeManager/orch-vision.js
-- 20261212120631_INC | 감지기를 고치는 개선안이 대기 중이면 같은 지적 번호의 새 key 를 새 사건으로 올리지 않고 기존 사건 횟수만 올림 | 대상: tools/VibeManager/orch-selfcheck.js
-- 20261212120854_INC | 먼저 반영된 안으로 해결됐다고 확인한 세션이 같은 파일의 대기 안도 함께 확인해 한 번에 닫게 함 | 대상: tools/VibeManager/orch-improve.js
-- 20261212130849_SELF | 사용자 지시 R550 같은 문제: tools/VibeManager/workbench.js:4625 화면 ID 를 바꿔 세션을 리셋하는 3곳(4625, 4792 newScreen, 5058 quick 실행)이 CONSOLE 을 지우지 않고 _cpHist 도 비우 | 대상: tools/VibeManager/workbench.js
-- 20261212130851_SELF | 사용자 지시 R553 같은 문제: tools/VibeManager/workbench.js:3033 VMA, VMU 상단 고정 프롬프트 상자는 배경 불투명도가 .05 인데 위 테두리 .38, 안쪽 그림자 .42 라 윤곽만 진함. 밝은 테마 3040 줄도 테두리  | 대상: tools/VibeManager/workbench.js
-- 20261212131316_INC | 사건 조치나 점검이 AI 자리를 쓰는 동안에도 부하 기준 안이면 BATCH JOB 반영이 자리를 따로 잡고 시작 | 대상: tools/VibeManager/orch-agent.js, tools/VibeManager/orch-improve.js, tools/VibeManager/orch-selfcheck.js
-- 20261212143510_SELF | BATCH JOB 카드에 깨어 있기 도우미 상태와 1시간 멈춤 횟수 상시 표시 | 대상: tools/VibeManager/workbench.js, tools/VibeManager/orchestra.js
-- 20261212145019_INC | cpuCheck 는 typeperf 종료 2초 뒤 samples.jsonl 을 다시 읽어 같은 초 행과 짝지음(20261210123618_INC 보충) | 대상: tools/VibeManager/orch-state.js
-- 20261212163027_SELF | 반영 실패 진단이 고쳐 올린 안에 작업 항목(work) 표시가 이어지지 않음 | 대상: tools/VibeManager/orch-selfcheck.js
-- 20261212172630_SELF | 창 다시 로드 때 반영 시작 전이던 안(recoverStale)도 holdBack 으로 대기로 돌려 사람 승인을 유지 | 대상: tools/VibeManager/orch-selfcheck.js
-- 20261212180205_SELF | 창 체인이 dropAsisSteps 에 api.findTask 를 넘기도록 변경 | 대상: tools/VibeManager/workbench.js
-- 20261212180656_SELF | VMU 재개 단추가 VMW 작업을 다시 시작할 때 시작 주체(by, why)를 넘기기 | 대상: tools/VibeManager/workbench.js
-- 20261212181548_SELF | glassCss 를 쓰지 않는 웹뷰 6개 파일의 초록 고정값 14줄을 파랑 회색으로 바꿈 | 대상: tools/VibeManager/jobs.js, tools/VibeManager/workbench.js, tools/VibeManager/orch-orbit.js, tools/VibeManager/flow-panel.js, tools/VibeManager/extension.js, tools/VibeManager/menu-view.js, tools/VibeManager/webview-kit.js
-- 20261212183010_SELF | 추천 프롬프트 요청(sugg:ask)에 결론의 산출물 링크 경로를 같이 보냄(R479 화면 쪽) | 대상: tools/VibeManager/workbench.js
-- 20261212184305_SELF | 이중 진자 그림과 운동 계산을 webview-kit.js 공용 함수로 옮겨 workbench.js, orchestra.js 복사본 제거 | 대상: tools/VibeManager/webview-kit.js, tools/VibeManager/workbench.js, tools/VibeManager/orchestra.js
-- 20261212190723_SELF | 같은 서명의 개선안이 이미 있을 때(add 의 dup 반환) 새 사건을 그 안에 잇지 않음 | 대상: tools/VibeManager/orch-improve.js
 - 20261212191427_SELF | improve_discover_ignore.csv 기간 지난 세션 예외 행 9건 정리(12-02, 12-04, 12-09 등록분), mapping_trace 행은 유지 | 대상: tools/Harness/rules/improve_discover_ignore.csv
 - 20261212191547_SELF | vmo_work_areas.csv 열이 모자란 26행의 끝 칸(since, kinds) 채우기 | 대상: tools/Harness/rules/vmo_work_areas.csv
-- 20261212193545_INC | 묶음 반영이 AI 자리를 못 잡아 되돌린 때 점유 주체를 이벤트와 BATCH JOB 대기 사유에 남김 | 대상: tools/VibeManager/orch-selfcheck.js
-- 20261212194053_SELF | 확장 멈춤 1건이 U62, U63, U64 로 3건 올라가는 중복 제거 | 대상: tools/VibeManager/user_checks.json
-- 20261212202800_SELF | 환경 대기로 분류된 안을 서버가 다시 켜진 뒤 반영할 수 있게 준비 확인에서 나눔 | 대상: tools/VibeManager/orch-selfcheck.js
-- 20261212203205_SELF | 권장 글 고르기와 Tab, → 입력 함수를 webview-kit.js 로 옮겨 VMA, VMU, VMO 가 같이 쓰기 | 대상: tools/VibeManager/webview-kit.js, tools/VibeManager/workbench.js, tools/VibeManager/orchestra.js
 - 20261212212940_VISION | 개념 재정립: 진단 사다리의 재발을 '지금 유효한 개념이 전환을 끝낸 뒤 다시 참' 으로 세고, 개념 문서의 단계를 원장이 읽게 함(U3 판정 기준은 유지) | 대상: tools/VibeManager/orch-ladder.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-propstate.js, .claude/skills/vmo-concept-review/SKILL.md
-- 20261212221408_SELF | t_orch_usercheck.js U62 표본이 console.jsonl 캐시 때문에 가끔 실패함 | 대상: 
-- 20261213002040_INC | 같은 점검 회차에서 난 설치본 차이 사건은 먼저 조치한 사건의 대기 개선안에 묶고 Claude 를 다시 부르지 않음 | 대상: tools/VibeManager/orch-agent.js
-- 20261213021353_SELF | 실행 끝 판정을 orch-evkind.js 공용 함수 userEnd 로 모아 orch-state, orch-improve, U13 감지기가 같이 쓰고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-evkind.js, tools/VibeManager/orch-state.js, tools/VibeManager/orch-improve.js, tools/VibeManager/orch-usercheck.js
-- 20261213022054_SELF | 사용자 지적 감지기 추가 U105 crashNeedUser: VMO 사람 확인 항목에 Claude 비정상 종료가 올라옴. 내부에서 조치할 자가 보완 대상임 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
-- 20261213022103_SELF | 사용자 지적 감지기 추가 U106 injectedPromptShown: CONSOLE 에 사용자가 입력하지 않은 프롬프트 글이 많이 보임 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
-- 20261213033753_SELF | 사건 조치 시작 판단을 orch-agent.js 함수 incGate 로 모으고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-agent.js
-- 20261213045604_SELF | ORBIT 팝업 긴 대화 '모두 나중에'(Esc)와 '새 대화로 옮기기'도 jvAskSeen 에 영구 기록되어 다시 알림 대상이 되어도 팝업이 안 뜸 | 대상: tools/VibeManager/orchestra.js
-- 20261213054331_SELF | 사용자 지시 R567 같은 문제: tools/VibeManager/workbench.js:3772 '/명령 글' 로 시작하는 프롬프트는 본문을 .ccut 없이 글자로 붙임. 3줄 제한과 Show more 단추가 붙지 않아 긴 글이 전부 보임(VMA, VMU 공 | 대상: tools/VibeManager/workbench.js
-- 20261213054336_SELF | 사용자 지시 R567 같은 문제: tools/VibeManager/orchestra.js:1061 VMO 대화의 사용자 프롬프트를 높이 제한과 펼침 단추 없이 전체 글로 붙임 | 대상: tools/VibeManager/orchestra.js
-- 20261213054349_SELF | 사용자 지시 R570 같은 문제: tools/VibeManager/orchestra.js:716 PULSE 승인 팝업에 일괄 확인, 일괄 보류, 일괄 제거가 없음. 사람 확인 건에서 '나중에', '모두 나중에' 를 누르면 721줄, 725줄 sv() 가 본  | 대상: tools/VibeManager/orchestra.js
-- 20261213054355_SELF | 사용자 지시 R571 같은 문제: tools/VibeManager/workbench.js:3463 보고의 남은 항목을 거르지 않고 추천 프롬프트로 만들어 '창 다시 로드 뒤 확인' 항목이 그대로 추천됨. addItems(3464줄), suggRec 의 미확인  | 대상: tools/VibeManager/workbench.js
-- 20261213054408_SELF | 사용자 지시 R572 같은 문제: tools/VibeManager/workbench.js:2885 VMA, VMU History 탭의 변경 파일 줄 '현재와' 단추(history.js 351줄)가 파일 이름 바로 뒤에 붙고, 이름이 길면 다음 줄로 내려감. 실 | 대상: tools/VibeManager/workbench.js
-- 20261213062735_SELF | PULSE 팝업 긴 대화 건의 선택지(새 대화로 옮기기, 보류, 지우기, 새 세션) 결과가 툴팁에만 있음 | 대상: tools/VibeManager/orchestra.js
-- 20261213072011_INC | t_orch_usercheck.js U62 표본이 쓸 때마다 console.jsonl 수정 시각을 다르게 정해 간헐 실패를 없앰(20261212221408_SELF 와 같음, 원인 재현 완료) | 대상: 
-- 20261213092014_SELF | 설정 화면에서 작업 이력 자동 수집을 바꾸면 열린 VMO 창의 이력 탭 체크 상자도 바로 맞춤 | 대상: tools/VibeManager/workbench.js, tools/VibeManager/vm-settings-panel.js
-- 20261213094917_SELF | 사용자 지적 감지기 추가 U107 needUserRepeat: 방금 조치한 것과 같거나 비슷한 건이 사람 확인 필요 알림으로 다시 올라옴 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
-- 20261213094924_SELF | 사용자 지적 감지기 추가 U108 nextPromptEcho: 방금 입력한 프롬프트가 추천 프롬프트로 다시 보임 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
-- 20261213094929_SELF | 사용자 지적 감지기 추가 U109 pendingWaitShown: 프롬프트를 보낸 뒤 응답이 없는데 CONSOLE 에 'VM 대기' 가 나오지 않음 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
-- 20261213094935_SELF | 사용자 지적 감지기 추가 U110 selfcheckTooOften: 창 다시 로드 뒤에도 자가진단이 계속 발생함 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
-- 20261213094940_SELF | 사용자 지적 감지기 추가 U111 batchItemLong: BATCH JOB 소요가 너무 긺 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
-- 20261213104817_SELF | 자가진단 회차 기록에 검사별 소요(msBy)를 남기고 U49 감지기가 그 값을 읽음 | 대상: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-usercheck.js
 - 20261213125530_SELF | orch-usercheck.js 의 procs, mem, cpu_check 원장 읽기를 날짜 파일까지 함께 읽기로 바꾸기 | 대상: tools/VibeManager/orch-usercheck.js
-- 20261213133422_SELF | procs, mem, cl_records, sync_log, delete_log, afterwork/history 원장 6개를 날짜 파일로 나눠 쓰고 읽는 쪽을 맞추며, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/proc-registry.js, tools/VibeManager/orch-mem.js, tools/VibeManager/orch-afterwork.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-usercheck.js, tools/Role/consultant/noop_apply.js
 - 20261213133424_SELF | selfcheck/history, gate_blocked, batch_history 원장의 읽는 쪽을 날짜 파일 묶음으로 바꾼 뒤 쓰는 쪽을 날짜 파일로 나누기 | 대상: tools/VibeManager/orch-postcheck.js, tools/VibeManager/orch-vision.js, tools/VibeManager/workbench.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/orch-roles.js, tools/VibeManager/orch-batch.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/log-retention.js
-- 20261213140145_SELF | 창 로드 기록 activations.jsonl 을 날짜 파일로 나눠 쓰고 보관 정리 때 창 로드 줄을 남기며, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/extension.js, tools/VibeManager/orch-ladder.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-watch.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/log-retention.js
-- 20261213145525_SELF | 개선안 목록(open_proposals.md)과 BATCH JOB 기록 쓰기를 writeFileAtomic 으로 바꾸고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-batch.js
-- 20261213154427_SELF | 나머지 설정 json 보류 37행 처리와 P9 패치 목록(index.csv, diff) 다시 만들기 | 대상: Doc/vm_multi_project/p9/patches/_gen/gen_patches.py, Doc/vm_multi_project/p9/patches/index.csv, Doc/vm_multi_project/p9/patches/vibemanager.diff, Doc/vm_multi_project/p9/patches/harness.diff, Doc/vm_multi_project/p9/patches/e2e.diff, Doc/vm_multi_project/p9/patches/packs.diff
-- 20261213161121_SELF | 반영 실패 때 반영 전 게이트 항목 문장을 개선안에 남기고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-improve.js, tools/VibeManager/orch-usercheck.js
-- 20261213163017_SELF | 먼저 종료 점검(earlyGate)의 구문 검사와 시험, 문장 규칙, 화면 게이트를 동시에 돌리고 검사별 소요를 남기며, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-improve.js
 - 20261213164132_SELF | U47 감지기가 재진단으로 대체된 안의 지난 실패를 다시 사건으로 올리지 않게 하고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-usercheck.js
-- 20261213170837_SELF | 사용자 지시 R573 같은 문제: tools/VibeManager/extension.js:1016 새 사건 VS Code 알림이 지난 조치 기록(need_handled.json)을 보지 않아, 사용자가 방금 확인, 제거, 보류한 건과 유사한 사건도 다시 알림. | 대상: tools/VibeManager/extension.js
-- 20261213170842_SELF | 사용자 지시 R576 같은 문제: tools/VibeManager/workbench.js:3478 기본 추천 글과 남은 항목, 추가 조치 추천은 보낸 글과 대조하지 않고 바로 보임. 대조는 AI 추천(next-prompt.js clean2)에만 있음. 기본 추 | 대상: tools/VibeManager/workbench.js
-- 20261213170844_SELF | 사용자 지시 R576 같은 문제: tools/VibeManager/orchestra.js:1114 VMO Agent 입력칸도 sgPick 이 고른 기본 추천, 남은 항목 글을 보낸 글(AH.list)과 대조하지 않고 보임 | 대상: tools/VibeManager/orchestra.js
-- 20261213170846_SELF | 사용자 지시 R577 같은 문제: tools/VibeManager/workbench.js:3485 대기 표시를 지우는 목록에 조작 응답이 아닌 종류가 있음. 앞 응답이나 체인이 도는 중에 보내면 진행 중 실행의 out(작업 출력), busy(상태 갱신), ch | 대상: tools/VibeManager/workbench.js
-- 20261213170850_SELF | 사용자 지시 R584 같은 문제: tools/VibeManager/orch-agent.js:98 사건 조치와 개선안 반영 앞뒤의 변경 파일 점검이 확장 프로세스에서 동기 git status(상한 120초)로 돎. 도는 동안 VM 창 조작이 막힘. 소요 미측정 | 대상: tools/VibeManager/orch-agent.js
-- 20261213170858_SELF | 사용자 지시 R587 같은 문제: tools/VibeManager/orch-batch.js:380 BATCH JOB 항목 소요가 시작부터 끝까지 1개 값뿐이라 AI 실행, 게이트, 대기, PC 절전 구간을 나눠 볼 수 없음. orch-improve.js:400 | 대상: tools/VibeManager/orch-batch.js
-- 20261213180801_SELF | CPU 비교 기록을 같은 1초끼리 짝짓고 U51 감지기는 새 방식 기록만 판정하며, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-state.js, tools/VibeManager/orch-usercheck.js
-- 20261213185645_SELF | BATCH JOB 카드 대기 줄에서 사람 보류 단계를 '만들 요청' 괄호 없이 보임 | 대상: tools/VibeManager/orchestra.js
 - 20261213190743_VISION | 개념 재정립: 진단 사다리의 재발 서명은 원인 사례를 잡고 정상 줄을 잡지 않는다고 표본으로 확인된 때만 세고, 그 밖은 재발 미측정으로 둠 | 대상: tools/VibeManager/orch-recursig.js, tools/VibeManager/orch-ladder.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-improve.js, .claude/skills/vmo-diagnosis-ladder/SKILL.md
-- 20261213192202_SELF | tools_other.diff 에서 NSCM 에 남는 파일 9개 패치 빼기 | 대상: Doc/vm_multi_project/p9/patches/tools_other.diff, Doc/vm_multi_project/p9/patches/index.csv
-- 20261213192206_SELF | 이동하는 도구가 NSCM 에 남는 파일을 읽는 자리 보완 패치 | 대상: Doc/vm_multi_project/p9/patches/tools_other.diff, Doc/vm_multi_project/p9/patches/docs.diff, Doc/vm_multi_project/p9/patches/packs.diff
-- 20261213194612_SELF | refs.csv 줄 원문을 지금 소스에 맞추고 P9 패치 다시 만들기 | 대상: Doc/vm_multi_project/p9/refs.csv, Doc/vm_multi_project/p9/patches/harness.diff, Doc/vm_multi_project/p9/patches/e2e.diff, Doc/vm_multi_project/p9/patches/docs.diff, Doc/vm_multi_project/p9/patches/packs.diff, Doc/vm_multi_project/p9/patches/tools_other.diff, Doc/vm_multi_project/p9/patches/index.csv
-- 20261213194615_SELF | README_refs_patches.md 판정 기준과 묶음 표를 지금 패치에 맞추기 | 대상: Doc/vm_multi_project/p9/patches/README_refs_patches.md
-- 20261213194701_SELF | ctx_core_root.diff 조각 4개를 지금 소스에 맞게 다시 만들기 | 대상: Doc/vm_multi_project/p9/patches/ctx_core_root.diff
-- 20261213200133_SELF | BATCH JOB 진행 없음 경고(60분)가 시작 대기 사유(getWaitWhy)를 읽지 않음 | 대상: tools/VibeManager/orch-usercheck.js
 - 20261213204751_SELF | p3/roundtrip.json, p3/gate6_assets.json 을 지금 분류표 기준으로 다시 씀 | 대상: Doc/vm_multi_project/p3/roundtrip.json, Doc/vm_multi_project/p3/gate6_assets.json
-- 20261213205458_SELF | vm_intro.py 가 tobe_rule_registry.csv 를 프로젝트 루트에서 읽게 하는 P9 패치 추가 | 대상: Doc/vm_multi_project/p9/patches/docs.diff, Doc/vm_multi_project/p9/patches/manual
-- 20261213205500_SELF | 팩 selftest 3개(react19-vite-tailwind, tanstack-table-v8, oracle19c)가 프로젝트 루트에서 CORE 파일을 찾는 경로 패치 | 대상: Doc/vm_multi_project/p9/patches/packs.diff, Doc/vm_multi_project/p9/patches/manual
-- 20261213213047_SELF | U37 완료 수 비교를 카드와 같은 셈(shownN)으로 맞추고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-batch.js, tools/VibeManager/orch-usercheck.js
-- 20261213214132_SELF | 완료로 기록된 요청에서 넘긴 추가 항목이 다음 BATCH JOB 에 남아 있으면 요청 진척에 함께 표시 | 대상: tools/VibeManager/orch-batch.js
-- 20261213214250_SELF | fail_cause.js 가 분리 배치에서 프로젝트 harness.json 을 읽게 하는 P9 패치 추가 | 대상: Doc/vm_multi_project/p9/patches/tools_other.diff
-- 20261213222255_SELF | 중지할 때 AI Agent 자손 프로세스를 procs.jsonl 에 남겨 U74 감지기가 외부 프로그램도 보게 함 | 대상: tools/VibeManager/workbench.js, tools/VibeManager/proc-registry.js
-- 20261213225320_SELF | t_orch_usercheck.js 에서 사라진 U59 batchPrematureDone 시험 표본 되살리기 | 대상: 
-- 20261213233153_SELF | 사용자 지적 감지기 U75 aiReplyLanguage(VM 답변이 영어로 나옴)를 추가하고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
-- 20261213234926_SELF | 사용자 지적 감지기 U77 routineOptionCoverage(정형 업무 팝업에 PKG 목록과 SSP 화면 목록이 빠짐)를 추가하고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
-- 20261213234928_SELF | U77 감지기에 팝업 표시 조건(거르기 단추, 그리는 건수) 판정 추가 | 대상: tools/VibeManager/orch-usercheck.js
-- 20261214000610_SELF | 사용자 지적 감지기 U79, U80 batchItemRepeat(BATCH JOB 에서 완료한 작업이 되풀이됨)를 추가하고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
-- 20261214005029_SELF | 사용자 지적 감지기 U83 fileOpenSpawnsVmu(VM 설정에서 JSON 파일을 열면 VMU 가 뜸)를 추가하고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
-- 20261214005031_SELF | VMU 창 생성 때 events.jsonl 에 vmu.open(출처 from 포함) 기록 추가 | 대상: tools/VibeManager/workbench.js, tools/VibeManager/extension.js, tools/VibeManager/vm-settings-panel.js
-- 20261214012206_SELF | 사용자 지적 감지기 U86 longSessNoticeShown(새 대화 옮기기 안내가 VMO 상단에 뜨지 않음)을 추가하고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
-- 20261214012208_SELF | VMO 웹뷰가 그린 긴 대화 안내 건수를 보고해 U86 판정을 송신에서 표시까지 넓힘 | 대상: tools/VibeManager/orchestra.js, tools/VibeManager/orch-usercheck.js
-- 20261214022255_SELF | 사용자 지적 감지기 U89 sessionMoveProject(새 대화 옮기기가 다른 프로젝트로 열림)를 추가하고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
-- 20261214025011_SELF | 사용자 지적 감지기 U91 longSessActionDone(새 세션을 눌러도 새 세션이 만들어지지 않음)을 추가하고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
-- 20261214034751_SELF | 사용자 지적 감지기 U94 ctxPctInitShown(다시 로드 직후 컨텍스트 사용률 0% 표시)을 웹뷰 보고 줄과 함께 추가하고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json, tools/VibeManager/workbench.js
-- 20261214035329_SELF | extension.js pathsLegacy 108행의 줄 중간 // 주석이 claudeModelSet, planModel, modelList, claudeModel, permissionMode 5개 키를 가림 | 대상: tools/VibeManager/extension.js
-- 20261214035619_SELF | 자가진단 카드 표시 상태를 웹뷰가 보고하고 U95 가 읽게 함 | 대상: tools/VibeManager/orchestra.js, tools/VibeManager/workbench.js, tools/VibeManager/orch-usercheck.js
-- 20261214041511_SELF | 사용자 지적 감지기 U96 pulseRotationStall(PULSE 회전이 보이지 않음)을 기존 pulse_diag 기록으로 추가하고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
-- 20261214041513_SELF | pulse_diag.jsonl 이 512000바이트를 넘으면 새 표본이 쌓이지 않아 U96 회전 판정이 멈춤 | 대상: tools/VibeManager/workbench.js
-- 20261214043935_SELF | 전환 흐름 대시보드(openDashboard)도 VMU 가 없으면 VMU 를 새로 띄움 | 대상: tools/VibeManager/extension.js
-- 20261214045538_SELF | VMO 실행 카드에 해소 원장 닫힘, 전체를 표시하고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-state.js, tools/VibeManager/orchestra.js
-- 20261214050327_SELF | slotLedger 가 다른 VM 창의 pid 이벤트를 창 다시 로드로 보고 열린 자리 구간을 끊음 | 대상: tools/VibeManager/orch-usercheck.js
-- 20261214053337_SELF | Claude 하위 프로세스가 없어지면 10초 유예 뒤 실행 중 목록에서 지우고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-state.js
-- 20261214055503_SELF | VM 다시 로드 뒤에도 대기 지연 사건에 마지막 대기 사유를 유지하고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-state.js, tools/VibeManager/orch-watch.js
-- 20261214061913_SELF | CPU 수집 기록이 30초 넘게 멈추면 수집 프로세스를 다시 띄우고 60초 넘으면 os.cpus 값으로 입장을 판단하며, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/cpu-sampler.js, tools/VibeManager/orch-state.js
-- 20261214065558_SELF | 자가진단 끝 기록에 실패한 점검 항목 id(failIds)를 남기고 집계에 항목별 실패 수(failTop)를 더하며, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-improve.js
-- 20261214070218_SELF | 큰 그림 점검 설정 visionEnabled, visionEveryDays 를 package.json 에서 빼고 t_vm_settings.js 표본 키를 orch.offthread 로 바꿈 | 대상: tools/VibeManager/package.json
-- 20261214071618_SELF | 긴 대화 '새 세션'이 원래 대화의 모델과 권한 모드를 이어받게 하고(R521), 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/workbench.js
-- 20261214071620_SELF | VMA 창이 2개 이상이고 모델이 다르면 마지막에 저장한 창의 모델이 쓰임 | 대상: tools/VibeManager/workbench.js
-- 20261214075705_SELF | 기본 추천 글과 BATCH JOB 대기 항목에서 사용자 제외 주제(R464)를 빼고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/orch-batch.js, tools/VibeManager/workbench.js
-- 20261214081532_SELF | VMU, VMA Console, 로그 칸, 파일 탭, VMO 로그, 이력 창에서 webview-kit kitZoom 을 부르고(R408), 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/workbench.js, tools/VibeManager/orchestra.js, tools/VibeManager/history.js
-- 20261214081534_SELF | VMW 로그 칸(jobs.js #log)에서 webview-kit kitZoom 호출(R408) | 대상: tools/VibeManager/jobs.js
-- 20261214082427_SELF | 이중 진자 계산과 그리기 중복을 webview-kit.js 공용 함수로 묶음 | 대상: tools/VibeManager/webview-kit.js, tools/VibeManager/orchestra.js, tools/VibeManager/workbench.js
-- 20261214090406_SELF | Console 의 'Thinking…' 글자 상자를 없애고 응답 대기 표시를 이중 진자 1곳으로 줄이며(R429), 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/workbench.js
-- 20261214092047_SELF | 응답 중 경고 2곳의 창 이름을 VMA 창에서 VMA 로 표시하고(R431), 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/workbench.js
-- 20261214093806_SELF | VM 의 git-merge, git-fetch 를 지정한 계정과 원격 URL 로 실행하고(R10), 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/workbench.js
-- 20261214093810_SELF | 사용자 지시 R10 같은 문제: prompt-panel.js gitAction 의 git-fetch, git-merge 가 원격 이름만으로 실행됨 | 대상: tools/VibeManager/prompt-panel.js
-- 20261214095603_SELF | 사용자 지시 R590 같은 문제: tools/VibeManager/orchestra.js:985 BATCH JOB 카드의 완료 수와 '그 밖 끝'에 보류, SKIP 건이 섞임. p.done 은 orch-batch.js:464 의 fin(ended 가 있는 행 | 대상: tools/VibeManager/orchestra.js
-- 20261214095605_SELF | 사용자 지시 R590 같은 문제: tools/VibeManager/orch-batch.js:562 마무리 이력(batch_history.jsonl)에 보류, SKIP 건수가 없어 '지난 BATCH JOB' 줄(orchestra.js:1006)이 '반영 n/N' | 대상: tools/VibeManager/orch-batch.js
-- 20261214095608_SELF | 사용자 지시 R590 같은 문제: tools/VibeManager/orch-state.js:67 VMO 상황판의 VMW 작업 카드(orchestra.js:1361)와 감시 표(orchestra.js:659)가 'n/N 완료'로 적는 수에 사람 확인 필요(ho | 대상: tools/VibeManager/orch-state.js
-- 20261214101431_SELF | batchMode 꺼짐일 때도 웹뷰에 started false 를 보내고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침 | 대상: tools/VibeManager/workbench.js
-- 20261214110718_SELF | VMU 창에서 Agent 전 화면 배치(S3.batch)를 시작하면 자기 실행 중 키에 막힘 | 대상: tools/VibeManager/workbench.js
-- 20261214110721_SELF | 작업 터미널이 -NoExit 로 남을 때 실행 중 키가 풀리지 않는지 확인하고 해제 경로 보완 | 대상: tools/VibeManager/extension.js
-- 20261214122329_SELF | 중지 뒤 정리: 중간 프로세스(python, node)가 먼저 끝난 외부 프로그램도 찾도록 실행 중 자손 PID 를 기록 | 대상: tools/VibeManager/proc-registry.js, tools/VibeManager/workbench.js
-- 20261214131133_SELF | VMO 탭이 활성이어도 입력창 작업이 끝나면 완료 표시(R419 '포커스와 관계없이') | 대상: tools/VibeManager/workbench.js
-- 20261214132701_SELF | orch-state.js 체인 상태와 상황(snapshot)에 창 종류(win) 저장, 전달 | 대상: tools/VibeManager/orch-state.js
-- 20261214141734_SELF | orch-state.js 체인 기록이 창 종류(win)와 창 이름(title)을 남기지 않아 VMA 창 체인이 VMO 카드와 표에 VMU#n 으로 표시됨 | 대상: tools/VibeManager/orch-state.js, tools/VibeManager/workbench.js, tools/VibeManager/orchestra.js
-- 20261214141735_SELF | VMA 창 이름을 지울 때 vma.title 사건을 내지 않아 실행 중인 VMO 카드에 지운 이름이 남음 | 대상: tools/VibeManager/workbench.js
-- 20261214155026_INC | 설정 분류표 settings_class.csv 의 vision 2행을 package.json 설정 삭제, t_vm_settings.js 표본 키 변경과 한 번에 반영(20261214070218_SELF 대체) | 대상: Doc/vm_multi_project/p6/settings_class.csv, tools/VibeManager/package.json
-- 20261214163106_SELF | orch-agent.js SKILL_NOTE 주석을 지금 쓰임에 맞게 고침 | 대상: tools/VibeManager/orch-agent.js
 - 20261214181911_SELF | quick.json 항목 번호(Q035 뒤)가 바뀐 분류표에 맞춰 P3, P5 문서의 옛 번호 갱신 | 대상: Doc/vm_multi_project/p3/confirmed_base.csv, Doc/vm_multi_project/p3/placeholders.csv, Doc/vm_multi_project/p3/questions.csv, Doc/vm_multi_project/p3/QUESTIONS.md, Doc/vm_multi_project/p3/spec_draft_index.csv, Doc/vm_multi_project/p3/spec_draft/line_map.csv, Doc/vm_multi_project/p3/spec_draft/spec_text.json, Doc/vm_multi_project/p3/spec_draft/tools/VibeManager/quick.json.spec.md, Doc/vm_multi_project/p3/tpl_draft/rows/quick.json, Doc/vm_multi_project/p5/pack_members.csv
 - 20261214184604_SELF | 왕복 검증에 남은 9건(hook 사본 2, 규칙 사본 1, 자리표시 초안 3, 계층 행 3)을 현재 원문으로 다시 만듦 | 대상: Doc/vm_multi_project/p3/manifest.json, Doc/vm_multi_project/p3/base/.claude/hooks/auto-improve-on-stop.js, Doc/vm_multi_project/p3/base/.claude/hooks/check-vm-doc-style.py, Doc/vm_multi_project/p3/base/tools/Harness/rules/vmo_generators.csv, Doc/vm_multi_project/p3/tpl_draft/, Doc/vm_multi_project/p3/layers/steps/, Doc/vm_multi_project/p3/layers/user_rules/, Doc/vm_multi_project/p3/layers/user_checks/
-- 20261214215803_SELF | events.jsonl 교체 뒤에도 U32 가 첫 자리 대기와 마지막 컨설팅 기록을 잃지 않음 | 대상: tools/VibeManager/orch-usercheck.js
-- 20261214231447_SELF | S2 시험과 반영 게이트를 고정 사본에서 돌리는 안을 끊긴 반영의 편집본으로 이어서 반영(전체 시험 비교는 1번만) | 대상: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/vm-freeze.js, tools/VibeManager/test/run_all.js
-- 20261215030339_SELF | BATCH JOB 카드 계산(view)의 반복 읽기가 확장 멈춤의 원인 경로임을 프로파일로 확인(20261214230646_VISION 근거 추가) | 대상: tools/VibeManager/orch-batch.js, tools/VibeManager/orch-selfcheck.js
-- 20261215230917_INC | workbench.js:266 vmBackupTarget 주석이 업로드(gyucheollee297) 사유를 그대로 옮겨 적음 | 대상: tools/VibeManager/workbench.js
-- 20261215235348_REVIEW | 실행 집계에서 자가진단 실패를 새 사건 기준으로 따로 세고, 알림을 사건 집계에서 뺌 | 대상: tools/VibeManager/orch-improve.js
-- 20261215235349_REVIEW | 측정 추가: 실행 집계의 AI 용도별 행에 비용(USD)을 기록 | 대상: tools/VibeManager/orch-improve.js
-- 20261216000441_INC | U45 감지기는 반영 중 항목이 1건 이상일 때만 판정하고, 0건 정체는 U43 에 맡김 | 대상: tools/VibeManager/orch-usercheck.js
-- 20261216001003_INC | VMA: 120초를 넘겨 자동으로 배경에 넘어간 작업(task_updated is_backgrounded true)도 배경 작업으로 등록 | 대상: tools/VibeManager/workbench.js
-- 20261216004025_INC | Claude 실행 로그의 prompt 칸에 실제로 보낸 머리글(작업 모드, 실행 룰, 다른 작업 파일)이 빠짐 | 대상: tools/VibeManager/workbench.js
-- 20261216005304_SELF | 사용자 지시 R595 같은 문제: tools/VibeManager/extension.js:765 WATCH_GLOBS 감시 이벤트마다 지연 모음 없이 refreshDashboard 가 webview.html 전체를 다시 만듦(897행). 파일 여러 개가 연달 | 대상: tools/VibeManager/extension.js
-- 20261216005306_SELF | 사용자 지시 R595 같은 문제: tools/VibeManager/workbench.js:4733 4725행 postBatch, 4733행 postRoles 가 5초마다 내용 비교 없이 보내고, 받는 쪽 orchestra.js 1473~1474행(paintRo | 대상: tools/VibeManager/workbench.js
-- 20261216021059_SELF | 사건 조치 스냅샷(snapshot, diffAfter)도 gitDirtyAsync 사용 | 대상: tools/VibeManager/orch-agent.js
-- 20261216042709_INC | 역할 스킬(role-*)을 .claude/skills 로 복사하지 않고 Role 실행에서만 tools/Role 경로로 읽게 함 | 대상: tools/VibeManager/orch-roles.js, .claude/skills/role-*(27개 폴더)
-- 20261216052536_SELF | 사용자 지적 감지기 추가 U112 sourceSyncFail: Source Download & Merge 실패 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
-- 20261216055117_SELF | gen_ssp_usage_save.py 결과 파일 이름을 배포본 V4 이름과 머리 문구에 맞춤 | 대상: tools/DbConn/_scratch/gen_ssp_usage_save.py
-- 20261216055207_SELF | SSP 배치 시험 클라우드 실행 파일(RUN 13개) 다시 생성 | 대상: Doc/verify/_common/SSP_BATCH_VT/RUN
-- 20261216055312_SELF | SSP 사전점검 일괄 실행 SPOOL 폴더 C:\TRANFILE\RECEIVE\SSP_VQ 가 클라우드 PC 에 있는지와 SQL*Plus SPOOL 열기 확인 | 대상: tools/Analysis/ssp_it_precheck/gen_sql_files.py
-- 20261216055610_SELF | TobeFacts crosscheck.py 대조에서도 시험 파일 빼기(R561) | 대상: tools/TobeFacts/verify/crosscheck.py
-- 20261216061647_SELF | p11 표본 grid_columns '라벨', '정렬 순서', rules '열', actions '내용', '호출 주소' 머리글 별칭 누락 | 대상: tools/packs/spec/doc-spec/gen/spec_xlsx.py
-- 20261216062659_SELF | 팝업 안 팝업(중첩)으로 여는 팝업의 버튼 실행 | 대상: tools/AsisLive/asis_live_scen_run.py
-- 20261216062701_SELF | SCP0050 ExcelPopup, ColumnSet_Popup 을 여는 곳 찾기 | 대상: tools/AsisLive/asis_live_scen_run.py
-- 20261216063143_SELF | judge.py 가 전환 프로젝트 안 신규 화면의 AS-IS 실측, 차등 검증 행을 대상 아님으로 처리 | 대상: tools/Harness/verify/judge.py
-- 20261216072202_SELF | 반영 세션이 스크립트로 고친 대상 밖 VM 파일도 AI 편집으로 보고 설치 폴더에 복사(검증 기대값을 상대값으로 고침) | 대상: tools/VibeManager/orch-improve.js, tools/VibeManager/vm-settings-env.js
-- 20261216072300_SELF_2 | 줄 번호 비교 스크립트 compare_v4.py 정의에 '근거: N/M', '표 N/M' 형태를 더함 | 대상: .vibe/orch/scratch_lineno/compare_v4.py
-- 20261216073354_SELF | BATCH JOB 병렬 묶음의 대상 겹침 판정이 폴더 대상과 그 폴더 안 파일 대상을 겹침으로 보도록 보완(검증 기대값 실측으로 다시 잡음) | 대상: tools/VibeManager/orch-batch.js, tools/VibeManager/orch-improve.js
-- 20261216075715_SELF | uncovered 로 남은 SPECGAP, SPECOPEN, SPECNOSRC 행을 SPEC 영역으로 정리 | 대상: tools/Harness/rules/vmo_work_areas.csv
 - 20261216080109_SELF | 교체 문장 재생성 때 quick.json Q057 행 키를 찾지 못해 교체 문장 1행이 빠짐 | 대상: Doc/vm_multi_project/p3/layers/quick/rows_BASE.json, Doc/vm_multi_project/p3/spec_draft_index.csv, Doc/vm_multi_project/p3/tpl_draft/rows/quick.json
 - 20261216080110_SELF | 판 파일(.spec.md)에 남은 '요구 원장 가/는/를/와' 다시 생성 | 대상: Doc/vm_multi_project/p3/spec_draft/Doc, Doc/vm_multi_project/p3/spec_draft/tools
-- 20261216080216_SELF | 부분표 asset_class_parts/tools.csv 의 V071, V096 행을 합본과 맞춤 | 대상: Doc/vm_multi_project/p0/asset_class_parts/tools.csv
 - 20261216080346_SELF | p0_paths.js agentModel 계산을 vibe-ctx.js 261줄 식(defaultModel, 빈 목록이면 opus)과 맞춤 | 대상: Doc/vm_multi_project/p0/p0_paths.js
-- 20261216080359_SELF | p9_refs_scan.py 가 ps1, ts 폴더 간 참조와 .claude/hooks 를 훑는지 확인 | 대상: Doc/vm_multi_project/p9/p9_refs_scan.py
-- 20261216080805_SELF | toolhealth_scan.py 다른 루트 영역 읽기가 kinds 를 거르지 않음 | 대상: tools/Harness/verify/toolhealth_scan.py
-- 20261216080945_SELF | asset_class_summary.md 부분표별 건수 표를 지금 합본 기준으로 다시 셈 | 대상: Doc/vm_multi_project/p0/asset_class_summary.md
 - 20261216083131_SELF | t_s1_undef.js 추적에 남은 tools/Docs/_once, __pycache__ 폴더 목록 읽기 출처 확인 | 대상: tools/VibeManager/orch-selfcheck.js
-- 20261216083640_SELF | P3, P5 문서의 quick.json 원문 줄 번호와 items 색인 키를 지금 quick.json 기준으로 갱신 | 대상: Doc/vm_multi_project/p3/confirmed_base.csv, Doc/vm_multi_project/p3/questions.csv, Doc/vm_multi_project/p3/spec_draft/line_map.csv, Doc/vm_multi_project/p3/tpl_draft/rows/quick.json, Doc/vm_multi_project/p5/pack_members.csv
-- 20261216084420_SELF | 게이트 6 기준선에 12-14~12-16 에 수정된 자산 파일 9개의 해시 반영 여부 판정(20261213214002_SELF 기대값 0 → 9 차이분) | 대상: Doc/vm_multi_project/p0/baseline.json
 - 20261216085351_SELF | 정기 무거운 점검 이력에 S2 재사용 못 한 이유와 다시 돌린 시험 기록 | 대상: tools/VibeManager/orch-selfcheck.js
-- 20261216085836_SELF | settings_draft.md 67줄 README 표 고침 문구에서 harness.json 은 프로젝트 경로로 따로 적기 | 대상: Doc/vm_multi_project/p9/settings_draft.md
-- 20261216085928_SELF | BASE-TPL 2건(role-security-secret-scan, secret-tracked SKILL.md)과 secret_scan.py 의 split_list.csv 분리 행 추가 | 대상: Doc/vm_multi_project/p9/split_list.csv
-- 20261216085930_SELF | 개선안 before_after '이동 행 5건 추가'와 실제 추가 4건, 갱신 1건 차이 기록 | 대상: Doc/vm_multi_project/p9/move_list.csv
 - 20261216090231_SELF | 분류표 asset_class.csv 에 팩 4개(react19-vite-tailwind, express-mssql, powerbuilder, sp-first) 낱말이 붙은 행 없음, 이 팩만 고르면 상속 PACK 행 0건 | 대상: Doc/vm_multi_project/p0/asset_class.csv
-- 20261216090244_SELF | 리허설 패치 적용 스크립트 2개에 core.autocrlf=false 넣기 | 대상: %TEMP%/p9_tools/p9_rehearsal_apply.py, %TEMP%/p9_tools/apply_1515.py
-- 20261216090245_SELF | vibemanager.diff 를 현재 소스에 맞게 다시 만들기 | 대상: Doc/vm_multi_project/p9/patches/vibemanager.diff
-- 20261216091011_SELF | harness.diff 의 나머지 25개 파일 절을 지금 원문 기준으로 다시 만듦(기대값 바로잡음 1건 포함) | 대상: Doc/vm_multi_project/p9/patches/harness.diff
-- 20261216091952_SELF | 종전 정규식에 버려진 사건 결과 3건의 규칙 조건이 저장 개선안에 빠졌는지 확인 | 대상: .vibe/orch/proposals
 - 20261216092022_SELF | VMW 실행기, 알림, 자가진단의 '사람 확인 필요' 문구를 '확인 필요' 로 맞춤(R573 나머지) | 대상: tools/VibeManager/job-runner.js, tools/VibeManager/orch-afterwork.js, tools/VibeManager/extension.js, tools/VibeManager/orch-batch.js, tools/VibeManager/orch-longrun.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orchestra.js
 - 20261216092108_SELF | U87 감지기가 부가 기록만 늘어난 옮긴 세션을 '긴 대화 알림에 다시 오름' 실패로 계속 셈(scan 은 이번 반영으로 뺌) | 대상: tools/VibeManager/orch-usercheck.js
 - 20261216092256_SELF | Role 보관(parkAdd)이 ids, origin 을 저장하지 않아 보관을 풀 때 컨설팅 개선안 범위가 사라짐 | 대상: tools/VibeManager/orch-batch.js
-- 20261216092312_SELF | VMW 작업 목록(jobs.js)이 시간 초과 보류 화면을 진행률 100%, '확인 필요'로 표시함 | 대상: tools/VibeManager/jobs.js
-- 20261216093158_SELF | t_orch_batch_yield.js 의 고정 0.3초 대기 2곳(125, 150줄)을 조치가 끝날 때까지 기다리는 조건 대기로 변경 | 대상: 
-- 20261216093801_INC | 묶음 끝 되돌림(waveFinal.revert)에서 대상 밖 AI 편집도 되돌림 | 대상: tools/VibeManager/orch-improve.js
 - 20261216095310_SELF | R573 '사람 확인 필요' 이름을 VMW 실행기, 작업 뒤 알림, BATCH JOB, 자가진단 문구에서도 '확인 필요'로 바꿈 | 대상: tools/VibeManager/job-runner.js, tools/VibeManager/orch-afterwork.js, tools/VibeManager/extension.js, tools/VibeManager/orch-batch.js, tools/VibeManager/orch-longrun.js, tools/VibeManager/orch-selfcheck.js
 - 20261216104951_SELF | P9 보고서와 게이트 자료의 이동, 남김 건수를 move_list 재판정 결과에 맞추기 | 대상: Doc/vm_multi_project/p9/REPORT.md, Doc/vm_multi_project/p9/gate6_assets.json
 - 20261216105005_SELF | p1_paths_diff.js 3경우 종료 코드 1 원인 확인(종전 계산 대비 claudeModel, claudeModelSet, planModel 차이 3) | 대상: Doc/vm_multi_project/p1/p1_paths_diff.js
@@ -369,34 +197,153 @@
 - 20261216105717_SELF | spec_text.json quick.json Q057 행 키 빈 값 채우기 | 대상: Doc/vm_multi_project/p3/spec_draft/spec_text.json
 - 20261216105718_SELF | 개선안 기대값 SWAP 87 → 72 차이 기록 | 대상: Doc/vm_multi_project/p3/manifest.json
 - 20261216111034_SELF | p9 남김 기대값 269 → 298 차이 기록 | 대상: Doc/vm_multi_project/p9/REPORT.md
-- 20261216111035_SELF | make_local_wsl.py split_list 대상 줄 7줄과 비고 8줄 차이 확인 | 대상: Doc/vm_multi_project/p9/split_list.csv
-- 20261216111811_SELF | 프로젝트를 바탕으로 만든 변형 후보도 4축 팩 폴더 확인 | 대상: tools/VibeManager/vm-tobe-propose.js
-- 20261216113800_SELF | 요구 원장 옛 패턴 값 조회저장, 팝업의 대응 패턴 결정과 별칭 추가 | 대상: tools/VibeManager/vm-tobe-propose.js
 - 20261216113934_SELF | Role 화면 칩에 시간 초과 보류 건수 표시 | 대상: tools/VibeManager/orchestra.js
-- 20261216113935_SELF | Role 분류 단계 시간 초과도 보류로 | 대상: tools/VibeManager/orch-roles.js
 - 20261216113948_SELF | VMU 창 대시보드 탭 FLOW 표(innerHtml)도 기준선 대조가 끝나면 다시 그림 | 대상: tools/VibeManager/workbench.js
-- 20261216114403_SELF | S8 재발 판정: 실패 항목 키가 없는 FAIL 0 구문 오류 사건은 종전 판정(null)으로 넘기는지 시험 1건 추가 | 대상: 
 - 20261216120429_SELF | P12 시험 폴더 vm_p12_mes_s 산출물을 지금 MES 팩, TO-BE 권장안 기준으로 다시 생성 | 대상: %TEMP%/vm_p12_mes_s
-- 20261216122404_SELF | Role 화면에 시간 초과 보류 목록(timeoutHold) 표시 | 대상: Role 패널 웹뷰 파일(미확인)
-- 20261216123319_SELF | 대기 안 20261211154921_INC 를 앞선 반영 안이 대체한 것으로 닫음 | 대상: .vibe/orch/proposals/20261211154921_INC.json, .vibe/orch/proposals/20261205142606_INC.json
 - 20261216123548_SELF | 진단 사다리의 재발 서명은 원인 사례를 잡고 정상 줄을 잡지 않는다고 표본으로 확인된 때만 세고, 그 밖은 재발 미측정으로 둠 · 단계 2 | 대상: tools/VibeManager/orch-recursig.js, tools/VibeManager/orch-ladder.js, tools/VibeManager/orch-selfcheck.js
-- 20261216124005_SELF | 실행 룰 5) 에 find -prune, timeout, 자동 백그라운드 명령 보고 전 종료 문구 추가(U67 원인, 검증 기대값 바로잡음) | 대상: tools/VibeManager/run-rule.js
 - 20261216125028_SELF | 진단 사다리의 재발을 '지금 유효한 개념이 전환을 끝낸 뒤 다시 참' 으로 세고, 개념 문서의 단계를 원장이 읽게 함(U3 판정 기준은 유지) · 단계 2 | 대상: tools/VibeManager/orch-ladder.js
-- 20261216130657_SELF | P9 수동 절 원본 출처 기록: 디스크 묶음 diff 에서 21개 절이 사라져 .bak_failed 사본에서 복원함 | 대상: Doc/vm_multi_project/p9/patches/manual
-- 20261216133710_SELF | 대기 중인 L4 안을 먼저 반영하고, 여러 안에 걸친 같은 반영 실패를 원인 1건으로 셈(검증 기대값을 지금 시험 기준으로 다시 잡은 판) | 대상: tools/VibeManager/orch-ladder.js, tools/VibeManager/orch-batch.js, tools/VibeManager/orch-usercheck.js, tools/Harness/harness.json, .claude/skills/vmo-diagnosis-ladder/SKILL.md
 - 20261216134906_SELF | v1 기대값 14 와 새 생성 결과 20 의 차이(저장소 index.csv 가 지금 refs.csv 보다 오래됨) | 대상: Doc/vm_multi_project/p9/patches/index.csv
-- 20261216135015_SELF | harness.diff 의 gen_param_map.py, judge.py, llm_review.py 절이 지금 원문에 적용되지 않음 | 대상: Doc/vm_multi_project/p9/patches/harness.diff
 - 20261216140806_SELF | 반영 게이트가 창 종료로 끊긴 점검 결과(closing)를 받으면 결과 칸이 없어 오류가 남 | 대상: tools/VibeManager/orch-selfcheck.js
 - 20261216142017_SELF | 12-14 반영(20261214234822_SELF) 뒤에도 창 종료 엔진 멈춤 오류 5건이 남은 원인 확인 | 대상: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-history.js, tools/VibeManager/vmo-engine.js
-- 20261216142413_SELF | 분석-팩 대응표 PACK_VIEW.grid 에 handsontable 추가 | 대상: tools/VibeManager/vm-tobe-analyze.js
-- 20261216143312_SELF | verify_patches.py 4단계가 diff 절 없는 변경 행 파일을 열다 멈춤 | 대상: Doc/vm_multi_project/p9/patches/_gen/verify_patches.py
 - 20261216143313_SELF | 삭제한 수동 절 2개 파일을 생성기가 refs.csv 옛 줄 번호로 다시 만드는지 확인 | 대상: Doc/vm_multi_project/p9/refs.csv, Doc/vm_multi_project/p9/patches/_gen/gen_patches.py
 - 20261216143314_SELF | vm-wizard-panel.js:73 projectOpts 예비 팩 경로 root/tools/packs 가 이동 뒤 기준과 다름 | 대상: Doc/vm_multi_project/p9/patches/vibemanager.diff
-- 20261216143832_SELF | check_excl.py 'stay_list 와 겹침' 검사가 move_list 이동·남김 행 357건을 함께 세어 제외 행 겹침을 따로 볼 수 없음 | 대상: C:/Users/LG/AppData/Local/Temp/p9mv/check_excl.py
 - 20261216145459_SELF | P9 리허설 사본을 저장소 지금 판으로 다시 만들고 패치 7개 재적용 | 대상: C:/Users/LG/AppData/Local/Temp/p9_rehearsal/NSCM, C:/Users/LG/AppData/Local/Temp/p9_rehearsal/VibeCore
 - 20261216145503_SELF | 이 안(20261213205456_SELF) 남은 부분 다시 반영: t_claim_proposal --root, t_orch_selfcheck vibe_ctx.py 복사, t_vibe_ctx REPO, K1 VIBE_CORE | 대상: Doc/vm_multi_project/p9/patches/manual/vibemanager, Doc/vm_multi_project/p9/patches/vibemanager.diff
-- 20261216160910_SELF | P9 index.csv 수동 절 기대값 14 → 12: vm-project-create.js 수동 절 파일이 지워져 refs 1529, 1530 이 '수동'으로 남음 | 대상: Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-project-create.js.diff
-- 20261216165413_SELF | CORE 로 옮긴 E2E selftest 5개(condplan, langlock, nscm.required, pagereg, popk3)를 대상 .ts 가 남는 NSCM 에 남김 | 대상: Doc/vm_multi_project/p9/move_list.csv, Doc/vm_multi_project/p9/stay_list.csv
-- 20261216165414_SELF | NSCM 에 남긴 condplan.selftest, popk3.selftest 가 CORE 로 옮기는 .ts 파일을 같은 폴더에서 읽음 | 대상: tools/E2E/lib/condplan.selftest.js, tools/E2E/lib/popk3.selftest.js
-- 20261216170404_SELF | v2 기대값을 절대값 대신 반영 시점 K 기준으로 적도록 안 작성 규칙 보완 | 대상: tools/VibeManager/orch-selfcheck.js
 - 20261216172952_SELF | 반려 알림 종류 값을 applied 대신 별도 종류로 | 대상: tools/VibeManager/orch-selfcheck.js
+- 20261216173747_SELF | refs.csv 에서 가리키던 코드가 지워진 5행 정리 | 대상: Doc/vm_multi_project/p9/refs.csv, Doc/vm_multi_project/p9/patches/index.csv, Doc/vm_multi_project/p9/patches/_gen/gen_patches.py
+- 20261216174319_SELF | P9 패치 빠진 절 기대값 정정: move_list 남김 변경으로 e2e 2절이 빠짐 | 대상: Doc/vm_multi_project/p9/REPORT.md
+- 20261216183928_SELF | P9 패치 원장 index.csv, refs.csv 에 이번에 더한 hunk 행 추가 | 대상: Doc/vm_multi_project/p9/patches/index.csv, Doc/vm_multi_project/p9/refs.csv
+- 20261216185040_SELF | refs.csv, index.csv 에 fail_cause.js 34행(harness.json 경로) 행 추가 | 대상: Doc/vm_multi_project/p9/refs.csv, Doc/vm_multi_project/p9/patches/index.csv
+- 20261216191112_SELF | verify 기대값 정정: 보류 0 → 12(읽는 쪽 수정 선행 행) | 대상: tools/AsisFacts/src/Program.cs, tools/E2E/lib/nscm.ts, tools/E2E/playwright.config.ts
+- 20261216191403_SELF | 팩 검증 절차에 vibe-ctx.js 복사와 -p2 적용 명시 | 대상: Doc/vm_multi_project/p9/rehearsal_env.md
+- 20261216192743_SELF | packs.diff 에서 빠진 pack.json 절 5개 필요 여부 확인 | 대상: Doc/vm_multi_project/p9/patches/_gen/gen_patches.py, Doc/vm_multi_project/p9/patches/packs.diff
+- 20261216194817_SELF | README '남은 일' 표와 대체값 행 수를 지금 index.csv 에 맞추기 | 대상: Doc/vm_multi_project/p9/patches/README_refs_patches.md
+- 20261216201339_SELF | 개선안 보류(1시간)를 VM 쪽 원장에 남겨 창 다시 로드와 다른 창에서도 유지 | 대상: tools/VibeManager/workbench.js, tools/VibeManager/orchestra.js
+- 20261216204755_SELF | U32 warn 상세의 기록 건수에 상태에서 이어받은 기록 표시 | 대상: tools/VibeManager/orch-usercheck.js
+- 20261216220536_SELF | 개선안 반영 before.json 의 git 상태 대체 호출도 gitDirtyAsync 로 바꿈 | 대상: tools/VibeManager/orch-improve.js
+- 20261216223546_SELF | 사전 진단 대상 찾기, 사건 시작 판단의 liveScreen 을 orch-state 가벼운 조회로 바꿈 | 대상: tools/VibeManager/orch-state.js, tools/VibeManager/orch-agent.js
+- 20261216223548_SELF | 개선안 20261209230924_SELF 기대값 바로잡음: 엔진 켠 날 두 이름 0건 → 파일 읽기만 0회 | 대상: tools/VibeManager/orch-watch.js
+- 20261216224926_SELF | cl_records 쓰는 쪽(orch-improve.js changelogSelf)을 날짜 파일 cl_records_<yyyymmdd>.jsonl 로 나눔 | 대상: tools/VibeManager/orch-improve.js
+- 20261216235558_INC | 개선안 목록 전송 1회에 개선안 파일 2,990개를 두 번 읽고 설정 파일을 2,305번 다시 읽어 확장이 1~3.6초씩 멈춤 | 대상: tools/VibeManager/orch-improve.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/workbench.js
+- 20261216235859_INC | 반영 실패 진단(repair)이 깨진 시험의 targets 포함 여부를 proposals json 으로 확인하게 보완 | 대상: tools/VibeManager/orch-selfcheck.js
+- 20261217001442_SELF | VMO 상황판 VMW 작업 카드, 감시 표 완료 수에서 보류, 건너뜀, 실패를 빼고 0이 아닌 건수를 뒤에 붙임(R590) | 대상: tools/VibeManager/orchestra.js
+- 20261217003536_SELF | 지난 BATCH JOB 줄(orchestra.js:1006)에 마무리 이력 held 보류 건수 표시 | 대상: tools/VibeManager/orchestra.js
+- 20261217011022_VISION | 컨설팅: 반영 게이트에서 읽기 표를 다시 만드는 시험 실행은 VM 밖 파일 변경으로 멈추지 않고, 끝난 뒤 새 표로 바뀐 파일을 읽은 시험만 다시 돌림 | 대상: tools/VibeManager/orch-selfcheck.js
+- 20261217011654_SELF | VMO 창 BATCH JOB 이름 줄에 넘긴 항목 진행 문구 표시 | 대상: tools/VibeManager/orchestra.js
+- 20261217012018_INC | 만든 뒤 다른 작업으로 이미 반영된 안(대상 시험 폴더, 12-13 반영본) 반영 세션 3개 원인 확인 | 대상: tools/VibeManager/orch-improve.js
+- 20261217012500_SELF | U81 감지기를 실제 events.jsonl 에 돌려 거짓 실패를 확인 | 대상: tools/VibeManager/orch-usercheck.js
+- 20261217021541_SELF | 사용자 지시 R598 같은 문제: tools/VibeManager/copilot-bridge.js:39 aiProvider copilot 일 때 VMA, VMU, VMW 호출이 지나는 중계 경로가 메모리 부족 멈춤(orch-mem hold)을 그대로 적용해 사용자  | 대상: tools/VibeManager/copilot-bridge.js
+- 20261217021542_SELF | 사용자 지시 R599 같은 문제: tools/VibeManager/server-service.js:273 BE 서버를 띄울 때 최대 힙(-Xmx, JAVA_TOOL_OPTIONS)을 정하지 않음. 정지(321~336줄)는 포트 점유 트리만 끊고 Gradle 데몬 종료 | 대상: tools/VibeManager/server-service.js
+- 20261217021545_SELF | 사용자 지시 R600 같은 문제: tools/VibeManager/workbench.js:5451 공통 작업 실패가 Task Log 에만 남고 알림, 실행 종료 기록(proc.end), 사건 등록이 없음. 해당 곳 = Source Upload(UI) 5451, | 대상: tools/VibeManager/workbench.js
+- 20261217022142_SELF | slotLedger reloads 가 다른 VM 창 pid 가 섞일 때 창 다시 로드 횟수를 부풀림 | 대상: tools/VibeManager/orch-usercheck.js
+- 20261217022145_SELF | slotLedger 반영 결과 판정이 다른 VM 창의 '에이전트 대화' 시작을 끊김으로 셈 | 대상: tools/VibeManager/orch-usercheck.js
+- 20261217022434_SELF | 20261212131316_INC 의 side 자리 slotEv 쌍이 orch-agent.js 작업본에 없음 | 대상: tools/VibeManager/orch-agent.js
+- 20261217030422_SELF | 작업 끝 알림의 종료 코드 없음 경고 문구에서 -NoExit 원인 설명 정리 | 대상: tools/VibeManager/extension.js
+- 20261217042938_SELF | 사용자 지적 감지기 추가 U113 artifactLinkMissing: VMA 가 완료 보고를 했는데 클라우드에 적용할 파일 링크가 보이지 않음 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
+- 20261217043958_INC | VMO 가 해결한 자가진단 사건과 key 가 같은 항목은 새 표본이 있을 때만 다시 올림(U93 표본 시각 lastMs 추가) | 대상: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-usercheck.js
+- 20261217052729_SELF | U111 대기 구간 출처 확인: 반영 대기 이벤트가 propId 와 소요를 남기는지 | 대상: tools/VibeManager/orch-improve.js, tools/VibeManager/orch-usercheck.js
+- 20261217054143_SELF | U109 실제 사용 판정용 대기 칩 기록 추가 | 대상: tools/VibeManager/workbench.js, tools/VibeManager/orch-usercheck.js
+- 20261217054926_SELF | 추천 프롬프트 송출 기록 추가(U108 실제 발생 판정용) | 대상: tools/VibeManager/workbench.js, tools/VibeManager/orch-usercheck.js
+- 20261217061718_SELF | Source Download & Merge 미리보기가 요약 파일을 쓰기 전에 죽은 회차도 U112 가 잡도록 실패 기록 남기기 | 대상: tools/VibeManager/workbench.js, tools/VibeManager/orch-usercheck.js
+- 20261217062745_SELF | extension.js 의 컨설팅 초기화 호출도 Role 여부를 noPeriodic 으로 넘겨 대기열 확인 타이머가 기본 설정에서 돌게 함 | 대상: tools/VibeManager/extension.js, tools/VibeManager/orch-vision.js
+- 20261217062747_SELF | extension.js 큰 그림 점검 미사용(viRetired) 경로도 컨설팅 init 에 noRegular 넘기기 | 대상: tools/VibeManager/extension.js
+- 20261217064625_SELF | 자손 조회 주기 15초보다 먼저 끝나는 중간 프로세스 대응 | 대상: tools/VibeManager/workbench.js
+- 20261217065502_INC | U49 게이트 소요 항목에 표본 시각 lastMs 를 넣어 VMO 가 해결한 같은 구간을 다시 올리지 않음 | 대상: tools/VibeManager/orch-usercheck.js
+- 20261217074601_SELF | 깨어 있기 걸음, 해제 알림(say auto text)이 VMO 화면에 나오지 않음 | 대상: tools/VibeManager/workbench.js
+- 20261217075335_SELF | workbench.js 에 남은 rgba(63,185,80) 초록 8줄과 밝은 테마 완료 번호 #1a7f37 을 var(--ok) 로 바꿈 | 대상: tools/VibeManager/workbench.js
+- 20261217090728_SELF | git-merge, git-fetch 의 계정 인자에 Windows 자격 증명 관리자(helper=manager) 지정을 더함 | 대상: tools/VibeManager/workbench.js
+- 20261217091728_INC | 자가 보완 반영 게이트 시험 선택에 vm-popup 호출 파일을 고치면 t_vm_popup 을 넣음 | 대상: tools/VibeManager/orch-selfcheck.js
+- 20261217111731_INC | 상태 없는 공용 모듈이 HOT_MODULES 밖에 있으면 자가진단이 알림(목록 한 줄씩 넣는 방식의 되풀이 차단) | 대상: tools/VibeManager/orch-selfcheck.js
+- 20261217112234_INC | selfcheck.autoapply 실패 이벤트에 반영 실패 원인 부류(cause) 칸을 남겨 재발 서명이 부류로 좁힐 수 있게 함 | 대상: tools/VibeManager/orch-selfcheck.js
+- 20261217120256_SELF | 셸 명령 글에 파일 이름 없이 저장소 밖 스크립트로 고친 대상 밖 파일을 AI 편집으로 판정 | 대상: tools/VibeManager/orch-improve.js
+- 20261217120812_SELF | where 없는 selfcheck.autoapply 재발 조건을 넓은 조건으로 볼지 결정하고 t_orch_selfcheck.js 표본을 맞춤 | 대상: tools/VibeManager/orch-recursig.js
+- 20261217131149_SELF | History 변경 파일 줄의 파일 이름을 span 으로 감싸고 전체 경로를 title 에 넣기 | 대상: tools/VibeManager/history.js, tools/VibeManager/workbench.js
+- 20261217170346_SELF | 사다리 U21 재발을 L3 안이 고친 부류만 셈(orch-ladder.js:200)과 t_orch_usercheck_u21_cause.js ② 기대값을 한 안으로 반영 | 대상: tools/VibeManager/orch-ladder.js
+- 20261217170947_SELF | 20261209194953_SELF 를 20261217170346_SELF 로 대체 | 대상: tools/VibeManager/orch-ladder.js
+- 20261217172147_SELF | procs, mem, sync_log, delete_log, afterwork/history 원장을 날짜 파일로 나눠 쓰고 읽는 쪽과 원장을 직접 읽는 시험 2개를 같이 맞춤(검증을 반영 직전 값 기준 상대값으로) | 대상: tools/VibeManager/proc-registry.js, tools/VibeManager/orch-mem.js, tools/VibeManager/orch-afterwork.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-usercheck.js, tools/Role/consultant/noop_apply.js
+- 20261217172148_SELF | cpu_check.jsonl 쓰는 쪽(orch-state.js cpuCheck)도 날짜 파일로 나누기 | 대상: tools/VibeManager/orch-state.js
+- 20261217175807_SELF | U75 기대값 확인 시점 분리(24시간 경과 뒤 재측정) | 대상: tools/VibeManager/orch-usercheck.js
+- 20261217180958_INC | VMA 자동 압축 중 보낸 프롬프트를 바로 CONSOLE 에 표시하고 U62 감지기를 '입력 받은 시각과 CONSOLE 표시 시각의 차이'로 판정 | 대상: tools/VibeManager/workbench.js, tools/VibeManager/orch-usercheck.js
+- 20261217191607_INC | U49 게이트 소요 감지기가 게이트 구간에 겹친 Claude 세션 수와 부하 없는 게이트의 평소 S2 소요를 적고, 3개 넘게 겹친 회차는 부하 겹침 경고로 따로 셈(24시간 3회부터 실패) | 대상: tools/VibeManager/orch-usercheck.js
+- 20261217192336_SELF | selfcheck/history.jsonl 줄과 result.json 에도 gapBy(holds 포함) 남기기 | 대상: tools/VibeManager/orch-selfcheck.js
+- 20261217200100_SELF | 예전 표시 방식(비 Claude Code 방식) 실행 중 답변도 enFolded 접힘 적용 | 대상: tools/VibeManager/workbench.js
+- 20261217200634_SELF | 대체된 안의 마지막 안이 목록 안에서 반려되면 ended() 가 끝으로 세지 않아 BATCH JOB 이 닫히지 않음 | 대상: tools/VibeManager/orch-batch.js
+- 20261217200635_SELF | 카드 표시용 판정(shownEnded)이 목록 밖 마지막 안을 따라가 판정해 184, 384 가 카드에서는 끝나지 않은 항목으로 남음 | 대상: tools/VibeManager/orch-batch.js
+- 20261217201053_INC | 개선안 효과 재발 셈을 문제가 생긴 시각 기준으로 하고 감지기 판정 요청 사건은 셈에서 뺌 | 대상: tools/VibeManager/orch-selfcheck.js
+- 20261217224940_SELF | 반영 실패 진단으로 다시 세운 안에 원래 안의 사건 번호(incident), 화면, 재발 서명(recurSig)을 넘김 | 대상: tools/VibeManager/orch-selfcheck.js
+- 20261217225051_SELF | BATCH JOB 끝 판정에서 다시 세운 줄의 마지막 안이 반려면 앞 안(superseded)도 반려로 끝냄(앞 차례 판정 depDone 과 맞춤) | 대상: tools/VibeManager/orch-batch.js
+- 20261217225626_SELF | U3 반영 줄 문구가 다음 BATCH JOB, 앞 차례 대기로 막힌 안을 '준비 확인 N건'으로 셈. applyQueue waits 사유별로 나눠 적음 | 대상: tools/VibeManager/orch-usercheck.js
+- 20261217231842_SELF | 같은 묶음이 다시 열리면 그 묶음의 보류된 L3 구조 안(시간 초과 보류, 앞 차례 연쇄 보류)을 새 진단 대신 보류를 풀어 BATCH JOB 맨 앞으로 올리고, 예외 판정을 한 곳에 모음(검증 기대값을 상대값으로 고친 안) | 대상: tools/VibeManager/orch-ladder.js, tools/VibeManager/orch-batch.js, tools/VibeManager/orch-slow.js
+- 20261217232352_SELF | BATCH JOB run 첫 tick 에서 endedN 이 바뀌면 lastEndMs 가 tick 시작 시각(x.now)으로 되돌아감 | 대상: tools/VibeManager/orch-batch.js
+- 20261218005221_SELF | closePostChecks 가 postcheck 에 outDir 를 넘김 | 대상: tools/VibeManager/orch-improve.js
+- 20261218011509_SELF | 팩 계약에 BE 로그 파일 이름(logFile) 값과 orch-dict pack.beLogFile 추가 | 대상: tools/VibeManager/orch-dict.js, tools/packs/tobe-be/springboot35-mybatis/contract.js, tools/packs/tobe-be/springboot35-mybatis/pack.json, tools/packs/tobe-be/express-mssql/contract.js
+- 20261218011950_SELF | orch-usercheck.js U29 AS-IS 실측 폴더 Doc/asislive 고정 | 대상: tools/VibeManager/orch-usercheck.js
+- 20261218012259_SELF | extension.js 빠른 실행 'open' 항목 경로의 ${root} 외 경로 변수 치환 | 대상: tools/VibeManager/extension.js
+- 20261218013004_SELF | server-service.js 에 현재 BE, FE 포트 내보내기 함수(ports()) 추가 | 대상: tools/VibeManager/server-service.js, tools/VibeManager/workbench.js
+- 20261218015504_SELF | legacy 가 아닌 프로젝트의 CORE 기본값 orch.autoApplyAll true 때문에 자동 범위 목록(projRoots 적용)을 거치지 않음 | 대상: tools/VibeManager/templates/project/harness.default.json
+- 20261218020506_SELF | orch-agent.js keepMineRe 의 FE, BE 폴더 읽기를 orch-proptarget.projDirs 로 합침 | 대상: tools/VibeManager/orch-agent.js
+- 20261218023905_SELF | 항목 4~24 소비 파일(orch-watch.js, orch-usercheck.js, log-retention.js, server-service.js, workbench.js 등)이 시험 프로젝트 값을 쓰는지 파일별 확인 사례 추가 | 대상: 
+- 20261218024830_SELF | 사용자 지적 감지기 추가 U115 reloadInRemaining: 추천 프롬프트에 'VS Code 창 다시 로드' 가 남은 항목으로 들어감 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
+- 20261218024831_SELF | 사용자 지적 감지기 추가 U116 changelogWriteFail: CHANGELOG.md 첫 쓰기가 Errno 22 로 실패함 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
+- 20261218024833_SELF | 사용자 지적 감지기 추가 U118 imeComposeLeak: 프롬프트 글에 한글 조합 중간 글자가 겹쳐 남음('ㅎ호화홤화며면…') | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
+- 20261218025036_INC | S5 실행 오류 점검이 창 로드 대기 기록(mod() 가 남긴 '창 로드 대기:' 메시지)을 사건으로 올리지 않음 | 대상: tools/VibeManager/orch-selfcheck.js
+- 20261218025902_SELF | orch-improve 가 반영 전 측정을 judge 에 직접 넘기고 기대값 반영 전부터 어긋남을 '찾은 결함'과 나눠 기록 | 대상: tools/VibeManager/orch-improve.js
+- 20261218040903_INC | VM 파일 변경 뒤 무거운 점검이 '정기'로 기록되어 U110 감지기가 오판하는 문제 수정 | 대상: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-usercheck.js
+- 20261218050557_REVIEW | 개선안 반영 게이트 시험(S2)을 시험별 읽은 파일 표로 바뀐 VM 파일을 읽는 시험만 돌리고, 표가 지금 VM 과 맞지 않으면 전체 실행 | 대상: tools/VibeManager/orch-selfcheck.js
+- 20261218050558_REVIEW | 다시 로드 팝업의 실행 중 건수에 VMO 의 개선안 반영, 진단 Claude 실행을 넣고 그 목록을 팝업에 적음 | 대상: tools/VibeManager/extension.js, tools/VibeManager/reload-ask.js
+- 20261218050559_REVIEW | 측정 추가: 서버 응답 없음(R6) 사건에 그 시각 PC 메모리, 서버 프로세스 메모리, 확장 멈춤, BE 로그 마지막 기록 시각을 남김 | 대상: tools/VibeManager/orch-watch.js
+- 20261218062110_SELF | 사용자 지적 감지기 추가 U121 vmoPanelDupOnReload: 창 다시 로드 때 VMO 창이 여러 개 생겼다 사라짐 | 대상: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
+- 20261218064017_SELF | 사용자 지시 R609 같은 문제: tools/VibeManager/orch-agent.js:918 에이전트 대화(ask)가 자리를 놓을 때 agent_queue.json 을 다시 쓰지 않음. 대화 중 enqueue 가 saveQueue 를 부르면 '대화' ru | 대상: tools/VibeManager/orch-agent.js
+- 20261218064019_SELF | 사용자 지시 R613 같은 문제: tools/VibeManager/workbench.js:3588 작업 고르기 POPUP 입력칸이 한글 조합 중 Enter 와 구분 글자 입력에도 tfEnter, tfInput → tfRender 로 .tpbody innerHT | 대상: tools/VibeManager/workbench.js
+- 20261218064024_SELF | 사용자 지시 R616 같은 문제: tools/VibeManager/extension.js:1145 1.5초 뒤 자동 열기가 panels(되살린 창)만 보고 판단함. 아직 되살리지 않은 저장 VMU 탭이 있어도 새 VMU 창을 만들어 다시 로드마다 탭이 늘어남. | 대상: tools/VibeManager/extension.js
+- 20261218065243_SELF | 같은 표본 건너뛰기를 S1~S12 에도 적용할지 판정(이번 반영은 S13 로 좁힘) | 대상: tools/VibeManager/orch-selfcheck.js
+- 20261218070316_VISION | 개념 재정립: 남은 항목을 주인(AI, 사용자, 반영 조건)별로 판정해 추천 프롬프트에는 AI 몫만 넣음 | 대상: tools/VibeManager/webview-kit.js, tools/VibeManager/workbench.js, tools/VibeManager/orchestra.js, tools/VibeManager/next-prompt.js, tools/VibeManager/run-rule.js
+- 20261218075225_INC | 재발 서명 셈에서 감지기 오판으로 판정된 사건(detectorVerdict false)을 뺌 | 대상: tools/VibeManager/orch-recursig.js
+- 20261218080920_SELF | Python 해석기 vibe_ctx.py 의 non-legacy tobeDir 기본값을 JS 와 같게(paths.fe 없음 = 빈 값) | 대상: tools/Harness/vibe_ctx.py
+- 20261218081139_SELF | R599 최대 힙 상한 결정 항목(1GB, be_memory 4GB) 결정 목록에 추가 | 대상: Doc/verify/_TWO_SCREENS_DECISIONS.md
+- 20261218082722_SELF | gen_param_map.py 가 결함 아님 표에 있는데도 T6 묶음에 남는 원인 확인 | 대상: tools/Harness/rules/toolhealth_t6_ok.csv
+- 20261218083500_SELF | 역할 원장 have 에 스킬 이름 뒤 덧붙인 글로 기록되는 것 정리 | 대상: tools/VibeManager/orch-skills.js
+- 20261218083501_SELF | 개선안 20261217071504_SELF 기대값 차이 기록 | 대상: tools/VibeManager/orch-skills.js
+- 20261218083514_SELF | U120 2) '다시 로드한 뒤 CPU 상위 함수 확인' 을 추천에 남길지 R571 과 맞춤 | 대상: tools/VibeManager/workbench.js, tools/VibeManager/orchestra.js
+- 20261218083609_SELF | p11 표본에서 남은 '요구 원장 열로 표현 못 함' 문장 40건 원인 확인 | 대상: tools/packs/spec/doc-spec/gen/spec_xlsx.py, tools/packs/spec/doc-spec/gen/spec_md.py
+- 20261218083944_SELF | _ENGINE_MASTER.md:2060 에 6개 도구 등록 기록이 있는데 toolhealth_t6_ok.csv 에는 그 행이 없음 | 대상: tools/Harness/rules/toolhealth_t6_ok.csv, Doc/verify/_ENGINE_MASTER.md
+- 20261218083945_SELF | T6 결함 아님 개선안을 만들 때 argv_line, write_line 원문을 t6_check 결과 줄에서 그대로 뽑기 | 대상: tools/Harness/verify/toolhealth_scan.py
+- 20261218083959_SELF | 남은 항목을 주인(AI, 사용자, 반영 조건)별로 판정해 추천 프롬프트에는 AI 몫만 넣음 · 단계 2 | 대상: tools/VibeManager/workbench.js, tools/VibeManager/orchestra.js
+- 20261218084052_SELF | U114 sendWaitChipLost 가 앞선 chat user 없는 claude start 를 전송 시각으로 보고 턴을 시작하도록 보완 + 12-15 실제 발췌 시험 | 대상: tools/VibeManager/orch-usercheck.js
+- 20261218084053_SELF | 개선안 20261218035123_SELF 기대값 바로잡음 기록: 12-15 발췌 그대로는 이전 칩 코드도 0 | 대상: tools/VibeManager/user_checks.json
+- 20261218084707_SELF | design_words.check 개정이력 행 검사가 ui_design.py 설계서 서식에서 0행으로 읽힘 | 대상: tools/Docs/design_words.py, tools/Docs/ui_design.py
+- 20261218084708_SELF | ui_design.py 설계서 용어 검사 실패(종료코드 5) 시험 추가 | 대상: tools/Docs/test_ui_design.py
+- 20261218084913_SELF | SSP_FLOW.html 에 엔진 흐름 탭 추가 | 대상: tools/Analysis/ssp_shell.py, tools/Analysis/ssp_flow.py
+- 20261218085054_SELF | ALL_IN_ONE 의 PROMPT, WHENEVER 줄이 DBeaver 전체 F5 에서 오류 없이 넘어가는지 확인 | 대상: tools/CloudPkg/cloud_pkg.py
+- 20261218085232_SELF | t_job_runner.js waitEnd 가 reload 뒤에도 옛 모듈 jr 로 작업을 읽음 | 대상: 
+- 20261218085501_SELF | cloud_pkg.py 가 patchgen 기준본 설명의 '클라우드 원문 미대조'를 보면 수정본 대신 덤프 쿼리(patchgen.dump_query)를 먼저 내도록 연결 | 대상: tools/CloudPkg/cloud_pkg.py
+- 20261218085713_SELF | test_ops_struct.py 에 모듈별 배치 그룹 시험 추가 | 대상: tools/Docs/test_ops_struct.py
+- 20261218090106_SELF | CORE 전환 때 VIBE_CORE 를 설정하지 않으면 NSCM 사본의 두 selftest 가 다시 ENOENT | 대상: tools/VibeManager/vibe-ctx.js
+- 20261218090119_SELF | SCP0050 btnExcelImport 가 화면을 여는 메뉴 DLL 사본에 있는지 확인 | 대상: tools/AsisLive/asis_live_scen_run.py
+- 20261218090157_SELF | p9_refs_scan.py 가 .ts 를 훑으면서 같은 폴더 안 가져오기 행이 늘어남(1772 → 2646, 같은 폴더 488 → 1189) | 대상: Doc/vm_multi_project/p9/p9_refs_scan.py, Doc/vm_multi_project/p9/p9_refs_count.py
+- 20261218090158_SELF | .claude/hooks 루트 계산 2행의 가리키는 것이 refs.csv 손 행과 다름 | 대상: Doc/vm_multi_project/p9/p9_refs_scan.py
+- 20261218090308_SELF | P9 수동 절 원본 orch-dict.js.diff, test__t_orbit_ask.js.diff 를 지금 소스 기준 절로 바꾸기 | 대상: Doc/vm_multi_project/p9/patches/manual/vibemanager/orch-dict.js.diff, Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_orbit_ask.js.diff
+- 20261218090325_SELF | refs.csv 줄 원문을 지금 소스에 맞춰 갱신(23행) | 대상: Doc/vm_multi_project/p9/refs.csv, Doc/vm_multi_project/p9/patches/index.csv, Doc/vm_multi_project/p9/patches/harness.diff
+- 20261218090326_SELF | gen_patches.py Ev.lines(149줄)도 같은 줄 경계로 맞춤 | 대상: Doc/vm_multi_project/p9/patches/_gen/gen_patches.py
+- 20261218090327_SELF | before_after 기대 방법과 반영 방법 차이 기록 | 대상: Doc/vm_multi_project/p9/patches/_gen/gen_patches.py
+- 20261218091135_SELF | 기대값 차이: SSP0015 analysis LockRange2 칸의 RAW(fps.ActiveSheet.Columns.Get(xCol1).Visible == true) 조건 빠짐 확인 | 대상: tools/Docs/make_docs.py
+- 20261218091509_SELF | packs.diff 적용 뒤 index.csv 변경 행 3건(1562, 1567, 1568)의 줄이 원문과 같음 | 대상: Doc/vm_multi_project/p9/patches/packs.diff, Doc/vm_multi_project/p9/patches/index.csv
+- 20261218091519_SELF | verify_patches.py 전체 pass false 원인 확인 | 대상: Doc/vm_multi_project/p9/patches/_gen/verify_patches.py
+- 20261218091844_SELF | 조회저장 화면에 피벗, 행 그룹 기능이 필수로 붙지 않게 '조회 저장' 패턴 분리 검토 | 대상: tools/VibeManager/vm-tobe-propose.js
+- 20261218092004_SELF | move_list.csv 의 BASE-TPL 3건 비고 'split_list 행 없음'을 split_list 순번 770~772 기준으로 고치기 | 대상: Doc/vm_multi_project/p9/move_list.csv
+- 20261218092007_SELF | 대기 안 20261216111035_SELF 의 기준 값(make_local_wsl.py 행 7)이 지금 split_list 와 다름 | 대상: Doc/vm_multi_project/p9/split_list.csv
+- 20261218092710_SELF | P9 docs 수동 절 uat_guide__annotate.py.diff 복원과 docs.diff 재생성 | 대상: Doc/vm_multi_project/p9/patches/manual/docs/uat_guide__annotate.py.diff, Doc/vm_multi_project/p9/patches/docs.diff, Doc/vm_multi_project/p9/patches/index.csv
+- 20261218094111_SELF | orch-agent.js 의 DONE_PROBE_NOTE 를 orch-ladder.js 상수로 바꿔 문구 사본을 1개로 줄임 | 대상: tools/VibeManager/orch-agent.js
+- 20261218094222_SELF | P9 리허설 사본 재생성 뒤 eol_diff 재측정(기대값 차이 정리) | 대상: %TEMP%/p9_rehearsal/NSCM, %TEMP%/p9_rehearsal/VibeCore
+- 20261218095918_SELF | 개선안 20261216143832_SELF 기대값 '겹침(이동·남김) 357'과 반영 직전 측정 303 차이 기록 | 대상: Doc/vm_multi_project/p9/move_list.csv
+- 20261218100244_SELF | docs 수동 절 uat_guide__annotate.py.diff 를 사본에서 복원하고 docs.diff 재생성 | 대상: Doc/vm_multi_project/p9/patches/manual/docs/uat_guide__annotate.py.diff, Doc/vm_multi_project/p9/patches/docs.diff
+- 20261218100357_SELF | eol_scoped.py ctx_core_root 패치가 지금 t_vibe_ctx.js 에 적용되지 않음(apply_rc 1) | 대상: Doc/vm_multi_project/p9/patches
+- 20261218103853_INC | 옛 솔루션 이름이 시험 폴더에 남으면 잡는 시험 추가 | 대상: 
+- 20261218104454_INC | t_orch_awake.js 12번 점검 문장의 형식 이름을 helperScript 에서 읽도록 변경 | 대상: 
+- 20261218104513_SELF | t_orch_roles R1 컨설턴트 시험 실패 원인 확인 | 대상: tools/VibeManager/orch-roles.js
+- 20261218104625_SELF_2 | 검증 기대값 0건에서 현재 분류표에 없는 quick 항목 6행 제외 | 대상: Doc/vm_multi_project/p3/questions.csv, Doc/vm_multi_project/p3/spec_draft/line_map.csv, Doc/vm_multi_project/p3/tpl_draft/rows/quick.json
+- 20261218105049_SELF | split_list 에 make_local_wsl.py NSCM 값 코드 줄 7행(15, 16, 45, 48, 49, 53, 70) 추가해 move_list 비고 8줄과 맞춤 | 대상: Doc/vm_multi_project/p9/split_list.csv
+- 20261218105237_SELF | Role 탭 시간 초과 보류 블록 그림 시험 추가 | 대상: 
+- 20261218105546_SELF | webview-kit.js 머리 주석에 '// vm-hot: plain' 표시를 붙여 orch-selfcheck.js 의 이름 목록(HOT_NAMED)을 없앰 | 대상: tools/VibeManager/webview-kit.js, tools/VibeManager/orch-selfcheck.js
+- 20261218105932_SELF | 게이트 6 기준선에 12-14~12-16 에 수정된 자산 파일 9개의 해시 반영(검증 기대값을 반영 직전 측정값 기준 상대값으로 바꿈) | 대상: Doc/vm_multi_project/p0/baseline.json
+- 20261218105933_SELF | 게이트 6 기준선에 12-17~12-18 에 수정된 자산 파일 4개의 해시 반영 여부 판정(20261216084420_SELF 기대값 0 → 4 차이분) | 대상: Doc/vm_multi_project/p0/baseline.json

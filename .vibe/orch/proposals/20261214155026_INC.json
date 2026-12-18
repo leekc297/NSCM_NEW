@@ -3,7 +3,7 @@
   "at": "2026-12-14T15:50:26+09:00",
   "ms": 1797231026788,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "설정 분류표 settings_class.csv 의 vision n행을 package.json 설정 삭제 t_vm_settings.js 표본 키 변경과 한 번에 반영 n_self 대체",
   "title": "설정 분류표 settings_class.csv 의 vision 2행을 package.json 설정 삭제, t_vm_settings.js 표본 키 변경과 한 번에 반영(20261214070218_SELF 대체)",
   "evidence": "20261214070218_SELF 는 2026-12-14 10:27:27 병렬 게이트에서 'FAIL C8 분류표 행 38 = package.json 설정 36 (남음 vibeManager.orch.visionEnabled,vibeManager.orch.visionEveryDays)' 로 되돌려짐. tools/VibeManager/test/t_vibe_ctx.js:179~184 가 Doc/vm_multi_project/p6/settings_class.csv 행과 package.json 설정 키를 비교함. CSV 37행, 39행에 두 키가 있으나 20261214070218_SELF 의 targets 에 CSV 가 없어 1건씩 다시 반영해도 같은 FAIL 이 남. 원인이 일부만 같아 dupOf 는 쓰지 않음",
@@ -20,8 +20,120 @@
   "levelWhy": "게이트가 함께 보는 파일 1개가 대상에서 빠진 결함 1건",
   "incident": "20261214_154824_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T07:15:22+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T07:15:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10620, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:14:56), 정의 정합 통과 · 백업 태그 20261217_self0715"
+    },
+    {
+      "at": "2026-12-17T07:15:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T07:21:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10620, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 1개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-17T07:21:55+09:00",
+      "by": "VMO",
+      "what": "이 안의 반영으로 해결된 같은 대상 파일 대기 안 1건 대체 처리: 20261214070218_SELF"
+    },
+    {
+      "at": "2026-12-17T07:21:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-17 07:15:51 반영 전: CSV vision 2행, package.json 2행, t_vibe_ctx C8 38=38 PASS, t_vm_settings ALL PASS. 07:16:25 반영 뒤: grep 0/0/0(t_vm_settings.js orch.visionEveryDays 0), json ok, node --check t_vm_settings.js ok, t_vibe_ctx 'PASS C8 분류표 행 36 = package.json 설정 36 (없음 0, 남음 0)' ALL PASS 71, t_vm · 변경 4개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-17T07-15-39_claude_orch.log",
+      "sec": 213,
+      "costUsd": 0.6769962,
+      "files": [
+        "Doc/vm_multi_project/p6/settings_class.csv",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/test/t_vm_settings.js"
+      ]
+    }
+  ],
   "kind": "fix",
   "changeKind": "defect",
-  "waitNote": "창 다시 로드 대기"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797459320114,
+  "autoFp": "77c8b86c70",
+  "testsChecked": true,
+  "applyStartMs": 1797459339517,
+  "aiEndMs": 1797459552849,
+  "verifyJudge": {
+    "at": "2026-12-17T07:19:19+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10620, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261217_self0715",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797459715472,
+  "synced": [
+    "package.json"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c 'vibeManager.orch.vision' Doc/vm_multi_project/p6/settings_class.csv: 반영 전 2(37, 39행, 07:15:51) → 반영 뒤 0(07:16:25)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "grep -c 'vibeManager.orch.vision' tools/VibeManager/package.json: 반영 전 2(650, 661행) → 반영 뒤 0. node JSON.parse 'json ok'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_vibe_ctx.js tools/VibeManager: 반영 전 'PASS C8 분류표 행 38 = package.json 설정 38' → 반영 뒤 'PASS C8 분류표 행 36 = package.json 설정 36 (없음 0, 남음 0)', ALL PASS 71, FAIL 0"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_vm_settings.js tools/VibeManager: 반영 전 ALL PASS → 반영 뒤 ALL PASS, FAIL 0. 'PASS 바뀜 알림 ... [\"orch.offthread\",true,true,false]', 'PASS 기본값으로 = 사용자 설정에서 뺌'"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p6/settings_class.csv",
+      "tools/VibeManager/package.json",
+      "tools/VibeManager/test/t_vm_settings.js"
+    ],
+    "verify_result": "2026-12-17 07:15:51 반영 전: CSV vision 2행, package.json 2행, t_vibe_ctx C8 38=38 PASS, t_vm_settings ALL PASS. 07:16:25 반영 뒤: grep 0/0/0(t_vm_settings.js orch.visionEveryDays 0), json ok, node --check t_vm_settings.js ok, t_vibe_ctx 'PASS C8 분류표 행 36 = package.json 설정 36 (없음 0, 남음 0)' ALL PASS 71, t_vm_settings ALL PASS. 07:16~07:18 run_all.js: 'ALL OK 파일 344/344 PASS 10620 FAIL 0 ... 138.8s'",
+    "obsolete": null,
+    "also_resolved": [
+      {
+        "id": "20261214070218_SELF",
+        "resolved_by": "20261214155026_INC",
+        "verify_result": "grep 'vibeManager.orch.vision' tools/VibeManager/package.json 2 → 0; grep 'orch.visionEveryDays' tools/VibeManager/test/t_vm_settings.js 2 → 0; node tools/VibeManager/test/t_vm_settings.js tools/VibeManager ALL PASS",
+        "note": "package.json 650~654행, 661~666행 블록 삭제, interruptedKeepHours 블록(651~655행)이 마지막 항목이고 쉼표 없음. t_vm_settings.js:45, 47 표본 키 orch.offthread"
+      }
+    ],
+    "followups": [],
+    "note": "앞선 반영 20261216100830_SELF(agentModel 기본값)는 package.json 의 다른 블록이라 겹침 없음. 기대값 바로잡음 없음(orch.offthread 기본 true 는 package.json:642 에서 반영 전 확인). 설치 폴더와 CHANGELOG.md 는 건드리지 않음."
+  },
+  "snap": "prop_20261214155026_INC"
 }

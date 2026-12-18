@@ -1,0 +1,124 @@
+{
+  "id": "20261218_040312_R12_ALL",
+  "at": "2026-12-18T04:03:12+09:00",
+  "ms": 1797534192814,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U110 새 감지기 selfcheckTooOften 판정 필요(시험 운영 3건)",
+  "screen": "",
+  "sig": "R12|S13|U110|trial",
+  "count": 1,
+  "repeat": null,
+  "detail": "표본이 사용자 지적과 같은 현상인지 원본 기록과 대조하고 결과 JSON 에 detectorVerdict 를 real 또는 false 로 적음. 지적 원문: 리로드 후에도 자가진단이 계속 발생하는 이유가 있나요? · 표본 1) 오류 없는데 정기 자가진단 2분 만에 다시 실행 2026-12-17 21:38: 앞 정기 점검 2026-12-17 21:36(pid 73840) → 2026-12-17 21:38(pid 73840) · 새 사건 0, 실패 수 늘지 않음, 앞 60분 안 사건 없음 · 기준 60분(orch.selfIdleMin) (S13|U110|1797511107671) / 2) 오류 없는데 정기 자가진단 41분 만에 다시 실행 2026-12-18 02:45: 앞 정기 점검 2026-12-18 02:05(pid 51900) → 2026-12-18 02:45(pid 51900) · 새 사건 0, 실패 수 늘지 않음, 앞 60분 안 사건 없음 · 기준 60분(orch.selfIdleMin) (S13|U110|1797529551457) / 3) 오류 없는데 정기 자가진단 2분 만에 다시 실행 2026-12-18 03:04: 앞 정기 점검 2026-12-18 0",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U110|trial",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-18T04:07:20+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-18T04:09:03+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U110 표본 3건(12-17 21:38, 12-18 02:45, 03:04)은 VM 파일 변경 뒤 tick(orch-selfcheck.js:2621 fp !== fpChecked)이 띄운 무거운 점검(S1, S4, S11, S12, S3 포함 16개)임. heavyRun 이 이름표를 result().fp 와 비교해 정하는데(orch-selfcheck.js:1568) 바로 앞 가벼운 점검이 result.fp 를 새 지문으로 써 두어(orch-selfcheck.js:1485) '정기'로 기록됨. 감지기 selfcheckTooOften · 감지기 판정 오판(detectorVerdict false) · 작업 이력 수집이 쓴 파일: tools/VibeManager/WORKLOG.md · 같이 도는 반영이 바꾼 파일 11개: tools/VibeManager/orch-consult.js, tools/VibeManager/orch-dict.js, tools/VibeManager/orch-ladder.js, tools/VibeManager/orch-ledger.js, tools/VibeManager/orch-roles.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/orch-userrule.js, tools/VibeManager/orch-vision.js · 개선안 등록 20261218040903_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-18T04-07-25_inc20261218040312R12ALL_claude_orch.log",
+      "sec": 94,
+      "turns": 15,
+      "costUsd": 0.8696416000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-18T04:15:37+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261218040903_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U110 표본 3건(12-17 21:38, 12-18 02:45, 03:04)은 VM 파일 변경 뒤 tick(orch-selfcheck.js:2621 fp !== fpChecked)이 띄운 무거운 점검(S1, S4, S11, S12, S3 포함 16개)임. heavyRun 이 이름표를 result().fp 와 비교해 정하는데(orch-selfcheck.js:1568) 바로 앞 가벼운 점검이 result.fp 를 새 지문으로 써 두어(orch-selfcheck.js:1485) '정기'로 기록됨. 감지기 selfcheckTooOften(orch-usercheck.js:2326)이 why '정기' 기록만 골라 이 무거운 점검을 60분 기준 정기 점검으로 셈.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 에서 12-17 21:20~21:45, 12-18 01:55~03:10 의 selfcheck 24줄 추출과 대조",
+        "result": "걸린 기록 3건 모두 ran 에 S1, S11 이 있는 무거운 점검. 바로 앞에 개선안 반영 게이트와 S3 를 뺀 가벼운 정기 점검(fp 변경 표시)이 있음"
+      },
+      {
+        "grade": "A",
+        "what": "orch-selfcheck.js heavyRun(1556~1570), tick(2618~2624), run 결과 기록(1485), 감지기(orch-usercheck.js 2318~2343) 읽기, why '정기' 사용처 grep",
+        "result": "why '정기'를 판정에 쓰는 곳은 감지기 1곳. 이름표 오기가 원인임을 확인"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 코드 수정 없음(C 등급 개선안). 근거는 2026-12-18 04:1x 에 events.jsonl 추출, grep 으로 확인",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "false",
+    "proposal": {
+      "title": "VM 파일 변경 뒤 무거운 점검이 '정기'로 기록되어 U110 감지기가 오판하는 문제 수정",
+      "level": "L2",
+      "levelWhy": "감지기 시험 운영 첫 사건(같은 서명 과거 사건 0건). 원인은 heavyRun 이름표 1곳과 감지기 대상 고르기 1곳의 결함이고, 해결 뒤 재발 기록 없음",
+      "evidence": "events.jsonl 12-17 21:38:53, 12-18 02:46:48, 03:04:30 selfcheck why '정기' ran [S1,S4,S11,S12,S3,...]. orch-selfcheck.js:1568 why = fp !== (result().fp || '') 비교. orch-selfcheck.js:1485 res.fp = fp. orch-selfcheck.js:2621 무거운 점검 시작 조건 fp !== fpChecked. orch-usercheck.js:2326 why === '정기' 만 거름",
+      "targets": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "전: heavyRun 이 result().fp 와 비교해 VM 파일 변경 뒤 무거운 점검도 '정기'로 기록함. 감지기는 무거운 점검까지 60분 간격으로 잼. 후: heavyRun 이 fpChecked 를 덮기 전 값으로 이름표를 정함(const vmChanged = fp !== fpChecked; why = vmChanged ? 'VM 파일 변경' : '정기'). 감지기는 ran 에 'S1' 이 있는 무거운 점검을 판정 대상(cur)에서 빼고 앞 점검(prev)으로만 씀. 이미 잘못 기록된 24시간 안 기록도 무거운 점검이면 걸리지 않음",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js: 무거운 점검(ran S1 포함, why '정기')이 가벼운 정기 점검 2분 뒤에 있는 표본은 fail 0건, 가벼운 정기 점검끼리 2분 간격은 fail 1건. node tools/VibeManager/test/t_orch_selfcheck.js: fp 가 바뀐 뒤 가벼운 점검 → heavyRun 순서에서 heavyRun why = 'VM 파일 변경'. 지금 값 = U110 시험 운영 표본 3건 fail. 기대값 = 같은 events.jsonl 로 감지기를 돌렸을 때 fail 0건",
+      "rollback": "orch-selfcheck.js heavyRun 의 why 줄과 orch-usercheck.js selfcheckTooOften 의 무거운 점검 빼기 줄을 반영 전 백업으로 되돌림",
+      "impact": "fix",
+      "note": "두 대상 파일은 반영 중인 20261218040529_SELF(모듈 불러오기)의 대상이기도 함. 고치기 직전에 다시 읽고 heavyRun why 줄과 selfcheckTooOften runs 거르기 줄만 Edit 로 고침",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U110"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-selfcheck.js:heavyRun",
+          "tools/VibeManager/orch-usercheck.js:selfcheckTooOften"
+        ],
+        "events": []
+      },
+      "doneProbe": [
+        {
+          "file": "tools/VibeManager/orch-selfcheck.js",
+          "has": "const why = vmChanged ? 'VM 파일 변경' : '정기';"
+        },
+        {
+          "file": "tools/VibeManager/orch-usercheck.js",
+          "has": "heavy: Array.isArray(e.ran) && e.ran.includes('S1')"
+        },
+        {
+          "file": "tools/VibeManager/test/t_orch_usercheck.js",
+          "has": "U110 무거운 점검은 정기 간격 판정에서 뺌"
+        },
+        {
+          "file": "tools/VibeManager/test/t_orch_selfcheck.js",
+          "has": "heavyRun VM 파일 변경 뒤 이름표"
+        }
+      ]
+    },
+    "followups": []
+  },
+  "proposal": "20261218040903_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261218040903_INC",
+    "at": "2026-12-18T04:09:03+09:00"
+  },
+  "progressAt": "2026-12-18T04:09:03+09:00",
+  "gone": true
+}

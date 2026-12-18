@@ -3,7 +3,7 @@
   "at": "2026-12-14T07:57:05+09:00",
   "ms": 1797202625432,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "rn 기본 추천 글 batch job 대기 항목 제외 주제 적용 linkincidents acting 담당 t_orch_agent rn",
   "title": "기본 추천 글과 BATCH JOB 대기 항목에서 사용자 제외 주제(R464)를 빼고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침",
   "evidence": "level L2. levelWhy: R464 미반영 2곳과 원인이 확인된 기존 시험 실패 1건. 규칙 R464 '추천 프롬프트, BATCH JOB 대기 항목, 다음 작업 안내에서 뺌'. 앞선 반영 20261210001449_SELF 는 next-prompt.js(AI 추천)만 고침. 2026-12-14 07:55 소스 확인: workbench.js 의 remainItems, addItems, suggRec 과 orch-batch.js 의 대기 안 고르기에 제외 낱말 판정이 없음. 쓸 함수는 next-prompt.js:31 excluded, :38 hitExcluded 이고 :117 에서 내보냄. 원장 .vibe/orch/user_excluded.json 에 파워빌더, PowerBuilder 가 있음. 앞 반영은 verified true 였고 t_orch_agent.js 때문에 07:50:58 에 되돌려짐. 앞 반영의 편집 결과는 되돌리기 전 사본에 있음: tools/VibeManager/orch-batch.js.bak_prerestore_20261214_075057, tools/VibeManager/workbench.js.bak_prerestore_20261214_075057, tools/VibeManager/test/t_orch_batch_park.js.bak_prerestore_20261214_075057, tools/VibeManager/test/t_wb_vma_style.js.bak_prerestore_20261214_075058. 앞 반영은 임시 폴더 스크립트로 고쳐 AI 실행 기록에 대상 파일 Edit 이 없음. 시험 실패 원인은 orch-improve.js:190~194 임. 조건 1줄을 바꾸면 t_orch_agent.js FAIL 3 → 0 이라는 값이 20261212210900_SELF 이력에 있음(20261214071618_SELF 근거에서 인용). 게이트 비교에서 개선안 번호를 빼는 일은 20261212210900_SELF, 20261212215625_SELF 에 있어 넣지 않음. VS Code 실제 창 표시는 미확인 (반영 실패한 20261210045513_SELF 를 고친 안 · 원인 이 안의 편집과 무관한 기존 시험 실패를 게이트가 새 실패로 셈. (1) 반영 전 게이트(2026-12-14 07:37:27 기록)와 반영 뒤 게이트(07:50:58 기록)가 둘 다 시험 304/306, FAIL 5 임. PASS 는 8887 → 8894 로 7건 늘었고 이 안이 더한 시험 7건(t_orch_batch_park.js 5건, t_wb_vma_style.js 2건)과 같음. 반영 결과는 verified true 임. (2) t_orch_agent.js FAIL 3 은 tools/VibeManager/orch-improve.js:190~194 linkIncidents 가 조치 중(acting) 사건에도 pr.incident 일치만으로 담당(handler)을 붙여서 남. t_orch_agent.js:79, :99, :112~",
@@ -171,6 +171,47 @@
           "tools/vibemanager/test/t_orch_improve.js"
         ]
       }
+    },
+    {
+      "at": "2026-12-17T01:52:48+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T01:53:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10357, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 01:52:27), 정의 정합 통과, 문장 규칙 위반 4 · 백업 태그 20261217_self0152"
+    },
+    {
+      "at": "2026-12-17T01:53:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T02:02:11+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10364, FAIL 0), 정의 정합 통과, 문장 규칙 위반 4 → 4 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js, workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T02:02:11+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-17 01:54~02:01. 반영 전 → 반영 뒤: t_orch_agent PASS 75/FAIL 0 → 75/0, t_orch_batch_park 36/0(R464 0건) → 41/0(R464 5건 PASS), t_wb_vma_style 47/0(⑱ 0건) → 49/0(⑱ 2건 PASS), t_orch_improve 136/0 → 136/0, t_wb_free 65/0 → 65/0. 중간 1회 t_orch_batch_park FAIL 1('R464 미룬 항목 ... [\"EX1,EX2,EX3\",\"EX1,EX3\"]'), · 변경 6개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-batch.js.style.csv, Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T01-53-37_20261214075705SELF_claude_orch.log",
+      "sec": 333,
+      "costUsd": 2.1360590000000004,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch_park.js",
+        "tools/VibeManager/test/t_wb_vma_style.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
     }
   ],
   "self": true,
@@ -324,5 +365,70 @@
   "waitNote": "",
   "trimmed": [
     "20261212192641_INC"
-  ]
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797439966536,
+  "autoFp": "2a5e068437",
+  "applyStartMs": 1797440017060,
+  "aiEndMs": 1797440349856,
+  "verifyJudge": {
+    "at": "2026-12-17T01:59:17+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10364, FAIL 0), 정의 정합 통과, 문장 규칙 위반 4 → 4"
+  },
+  "selfTag": "20261217_self0152",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-batch.js",
+    "workbench.js"
+  ],
+  "appliedMs": 1797440528524,
+  "synced": [
+    "orch-batch.js",
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "1) node tools/VibeManager/test/t_orch_agent.js tools/VibeManager: 반영 전 PASS 75 FAIL 0(이미 PASS, 다른 안이 먼저 고침) → 반영 뒤 PASS 75 FAIL 0. 2) t_orch_batch_park.js: 반영 전 PASS 36 FAIL 0, R464 시험 0건 → 반영 뒤 PASS 41 FAIL 0, R464 시험 5건 PASS('R464 자동 묶음 = ... EX3' 포함). 4) t_orch_improve.js: 반영 전 PASS 136 FAIL 0('incident 로 가리킨 사건: acting = handler 없음, open = handler.ref' 와 'selfKey S8|X' 2건 PASS) → 반영 뒤 PASS 136 FAIL 0. 5) t_wb_free.js: 반영 전 PASS 65 FAIL 0 → 반영 뒤 PASS 65 FAIL 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "t_wb_vma_style.js 반영 전 PASS 47, ⑱ 시험 0건 → 반영 뒤 PASS 49 FAIL 0"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "⑱ 2건 PASS: '⑱ 제외 주제 줄은 추천 글에서 빠짐, 제외 목록이 비면 종전 글', '⑱ 제외 목록을 창 글에 넣음(VMA, VMU 공통)'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_orch_batch_park.js",
+      "tools/VibeManager/test/t_wb_vma_style.js"
+    ],
+    "verify_result": "2026-12-17 01:54~02:01. 반영 전 → 반영 뒤: t_orch_agent PASS 75/FAIL 0 → 75/0, t_orch_batch_park 36/0(R464 0건) → 41/0(R464 5건 PASS), t_wb_vma_style 47/0(⑱ 0건) → 49/0(⑱ 2건 PASS), t_orch_improve 136/0 → 136/0, t_wb_free 65/0 → 65/0. 중간 1회 t_orch_batch_park FAIL 1('R464 미룬 항목 ... [\"EX1,EX2,EX3\",\"EX1,EX3\"]'), 미룬 목록 거름 줄을 넣은 뒤 PASS. 추가 확인: node --check 대상 4개 SYNTAX_OK, t_webview_syntax PASS 153 FAIL 0, t_orch_batch 181/0, t_batch_slow 38/0, t_orch_batch_proj 8/0, t_orch_batch_stuck 18/0, t_wave_early_close 29/0. doc_style.py --quiet: 'orch-batch.js | 위반 2', 'workbench.js | 위반 2'(반영 전 2, 2와 같음). 전체 run_all.js 는 VMO 게이트에 맡겨 미실행",
+    "obsolete": null,
+    "note": "before_after (1)(2)는 이미 반영됨이라 고치지 않음. t_orch_agent.js FAIL 3 은 반영 전 측정에서 이미 0건이라 orch-improve.js 는 건드리지 않음(대상 파일도 아님). orch-batch.js: waiting 뒤(170줄 다음)에 exWords, exText, exOut, pickable 추가, focusPark, intakePrompt 대기 목록, 요청 범위 intake(asked, '사용자 제외 주제' 사유), 범위 확정 include, tickOnce free, scope now2, run 단계 미룬 항목 거름과 추가를 pickable 로 바꿈, module.exports 에 pickable, exOut 추가. workbench.js: suggEx 함수, 창 글 SUGG_EX 상수(CUR_ID 뒤), exHit, remainItems, addItems, suggRec 거름. bak_prerestore 사본의 차이 부분만 Edit 로 옮겼고 사본으로 덮어쓰지 않음. 대기 안 10건은 이번 반영으로 해결된 것을 확인하지 못해 also_resolved 에 적지 않음. VS Code 창 다시 로드 뒤 추천 글 표시는 미확인",
+    "followups": []
+  },
+  "snap": "prop_20261214075705_SELF",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

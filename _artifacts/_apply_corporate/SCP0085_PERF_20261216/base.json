@@ -1,0 +1,210 @@
+[
+ {
+  "args": [
+   "202610",
+   "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+   "ALL",
+   "",
+   "",
+   "",
+   "F"
+  ],
+  "rows": 132159,
+  "hash": "d42d8cc59401a536d579721da1c63297",
+  "shash": "d605dfdc29b6a393378474420539c64c",
+  "res": [
+   [
+    "0",
+    "SUCCESS"
+   ]
+  ],
+  "proc": 8.1,
+  "fetch": 19.89,
+  "sql": [
+   {
+    "sec": 8.09,
+    "execs": 1,
+    "gets": 61959,
+    "sql_id": "19v8gwtz3md3z",
+    "phv": 0,
+    "where": "-:0 begin PKG_SCP0085.P_SCP0085_GET_ENDING_INVENTORY(:1,:2,:3,:4,:5,:6,:7,:8,:9); en"
+   },
+   {
+    "sec": 6.76,
+    "execs": 1,
+    "gets": 8296,
+    "sql_id": "bm0kycn4hmb2t",
+    "phv": 453204075,
+    "where": "PKG_SCP0085:103 INSERT INTO GT_SCP0085_CELL_CF ( TARGET_CELL , ITEM_ID , CELL_CF , RANK_NO) SELE"
+   },
+   {
+    "sec": 3.08,
+    "execs": 1,
+    "gets": 76650,
+    "sql_id": "3477jqv36v5u3",
+    "phv": 456269280,
+    "where": "PKG_SCP0085:410 SELECT SA.YYYYMM , SA.DIVISION_ID , SA.COMPANY_ID , SA.PLANT_ID , SA.PLANT_NAME "
+   },
+   {
+    "sec": 2.57,
+    "execs": 1,
+    "gets": 103372,
+    "sql_id": "0j2fphjkbnhdm",
+    "phv": 0,
+    "where": "-:0 DECLARE     T0 NUMBER; P NUMBER; N NUMBER;     R1 SYS_REFCURSOR;     V_CODE VARC"
+   },
+   {
+    "sec": 0.96,
+    "execs": 0,
+    "gets": 9607,
+    "sql_id": "63zjhxk7rdk6s",
+    "phv": 424406928,
+    "where": "-:46 SELECT * FROM (SELECT Q.SQL_ID, Q.CHILD_NUMBER CH, Q.PLAN_HASH_VALUE PHV, Q.EXEC"
+   },
+   {
+    "sec": 0.45,
+    "execs": 1,
+    "gets": 8466,
+    "sql_id": "ad81gj3n1dj23",
+    "phv": 2095322925,
+    "where": "PKG_SCP0085:145 INSERT INTO GT_SCP0085_CF_BOM ( COMPANY_ID , DIVISION_ID , SITE_ID , MODEL_ID , "
+   },
+   {
+    "sec": 0.34,
+    "execs": 1,
+    "gets": 42241,
+    "sql_id": "b9w06vpb99n5w",
+    "phv": 3922934610,
+    "where": "PKG_SCP0085:214 INSERT INTO GT_SCP0085_SI ( ITEM_ID , ITEM_TYPE , PROCESS_GROUP , PROCESS_DETAIL"
+   },
+   {
+    "sec": 0.33,
+    "execs": 1,
+    "gets": 17245,
+    "sql_id": "286akzywvw7fz",
+    "phv": 0,
+    "where": "-:29 DECLARE     N NUMBER := 0;     V_SRC CLOB; BEGIN     DBMS_OUTPUT.PUT_LINE('VQ|HE"
+   }
+  ]
+ },
+ {
+  "args": [
+   "202610",
+   "",
+   "ALL",
+   "",
+   "",
+   "",
+   "F"
+  ],
+  "rows": 133302,
+  "hash": "2817407e1076e872ce87d88ee3b7ed75",
+  "shash": "b8ecdab1f6e5793ff1c2eaf718e5af13",
+  "res": [
+   [
+    "0",
+    "SUCCESS"
+   ]
+  ],
+  "proc": 0.97,
+  "fetch": 15.65,
+  "sql": [
+   {
+    "sec": 3.18,
+    "execs": 1,
+    "gets": 76604,
+    "sql_id": "3477jqv36v5u3",
+    "phv": 456269280,
+    "where": "PKG_SCP0085:410 SELECT SA.YYYYMM , SA.DIVISION_ID , SA.COMPANY_ID , SA.PLANT_ID , SA.PLANT_NAME "
+   },
+   {
+    "sec": 0.96,
+    "execs": 1,
+    "gets": 58555,
+    "sql_id": "19v8gwtz3md3z",
+    "phv": 0,
+    "where": "-:0 begin PKG_SCP0085.P_SCP0085_GET_ENDING_INVENTORY(:1,:2,:3,:4,:5,:6,:7,:8,:9); en"
+   },
+   {
+    "sec": 0.31,
+    "execs": 1,
+    "gets": 40095,
+    "sql_id": "b9w06vpb99n5w",
+    "phv": 3922934610,
+    "where": "PKG_SCP0085:214 INSERT INTO GT_SCP0085_SI ( ITEM_ID , ITEM_TYPE , PROCESS_GROUP , PROCESS_DETAIL"
+   },
+   {
+    "sec": 0.28,
+    "execs": 1,
+    "gets": 7956,
+    "sql_id": "bm0kycn4hmb2t",
+    "phv": 453204075,
+    "where": "PKG_SCP0085:103 INSERT INTO GT_SCP0085_CELL_CF ( TARGET_CELL , ITEM_ID , CELL_CF , RANK_NO) SELE"
+   }
+  ]
+ },
+ {
+  "args": [
+   "202609",
+   "40",
+   "ALL",
+   "",
+   "",
+   "",
+   "F"
+  ],
+  "rows": 20738,
+  "hash": "b2b76b944f9c3f2df786760177eefb6a",
+  "shash": "2db27452b79932d0ef76f43a1c3f3bf7",
+  "res": [
+   [
+    "0",
+    "SUCCESS"
+   ]
+  ],
+  "proc": 7.39,
+  "fetch": 2.63,
+  "sql": [
+   {
+    "sec": 7.38,
+    "execs": 1,
+    "gets": 60168,
+    "sql_id": "19v8gwtz3md3z",
+    "phv": 0,
+    "where": "-:0 begin PKG_SCP0085.P_SCP0085_GET_ENDING_INVENTORY(:1,:2,:3,:4,:5,:6,:7,:8,:9); en"
+   },
+   {
+    "sec": 6.99,
+    "execs": 1,
+    "gets": 8998,
+    "sql_id": "bm0kycn4hmb2t",
+    "phv": 453204075,
+    "where": "PKG_SCP0085:103 INSERT INTO GT_SCP0085_CELL_CF ( TARGET_CELL , ITEM_ID , CELL_CF , RANK_NO) SELE"
+   },
+   {
+    "sec": 0.64,
+    "execs": 1,
+    "gets": 42687,
+    "sql_id": "3477jqv36v5u3",
+    "phv": 456269280,
+    "where": "PKG_SCP0085:410 SELECT SA.YYYYMM , SA.DIVISION_ID , SA.COMPANY_ID , SA.PLANT_ID , SA.PLANT_NAME "
+   },
+   {
+    "sec": 0.31,
+    "execs": 1,
+    "gets": 40932,
+    "sql_id": "b9w06vpb99n5w",
+    "phv": 3922934610,
+    "where": "PKG_SCP0085:214 INSERT INTO GT_SCP0085_SI ( ITEM_ID , ITEM_TYPE , PROCESS_GROUP , PROCESS_DETAIL"
+   },
+   {
+    "sec": 0.06,
+    "execs": 1,
+    "gets": 9108,
+    "sql_id": "ad81gj3n1dj23",
+    "phv": 2095322925,
+    "where": "PKG_SCP0085:145 INSERT INTO GT_SCP0085_CF_BOM ( COMPANY_ID , DIVISION_ID , SITE_ID , MODEL_ID , "
+   }
+  ]
+ }
+]

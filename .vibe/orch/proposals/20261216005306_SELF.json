@@ -3,7 +3,7 @@
   "at": "2026-12-16T00:53:06+09:00",
   "ms": 1797349986381,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/workbench.js|n행postbatchn행postroles가n초마다내용비교없이보",
   "title": "사용자 지시 R595 같은 문제: tools/VibeManager/workbench.js:4733 4725행 postBatch, 4733행 postRoles 가 5초마다 내용 비교 없이 보내고, 받는 쪽 orchestra.js 1473~1474행(paintRo",
   "evidence": "규칙 R595 \"VM 상태 파일은 내용이 바뀐 때만 저장하고 웹뷰는 저장 알림을 모아 목록을 1번만 다시 그림\" (원래 지시 2026-12-14 11:33 \"VM 창 멈춤(반영할 때마다 4~14분)의 원인을 orch-improve.js 반영 절차에서 확인해 주세요.\") · tools/VibeManager/workbench.js:4733 const rlT = setInterval(() => { try { if (panel.visible) wb.postRoles(); } catch { } }, 5000);",
@@ -124,7 +124,45 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T07:53:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T07:54:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10626, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:53:27), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self0753"
+    },
+    {
+      "at": "2026-12-17T07:54:15+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T08:00:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10626, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T08:00:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-17 반영 전 → 반영 뒤. node --check tools/VibeManager/workbench.js: CHECK_OK → CHECK_OK. python tools/Docs/doc_style.py tools/VibeManager/workbench.js --quiet: '위반 2 | 수식어 1 기호 1' → '위반 2 | 수식어 1 기호 1'(늘지 않음). 시험 113개 node tools/VibeManager/test/run_all.js tools/VibeManager --only t_ai_gate,...,t_w · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T07-54-15_20261216005306SELF_claude_orch.log",
+      "sec": 190,
+      "costUsd": 0.9525623999999999,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T08:10:15+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T08:09:24+09:00"
+    }
+  ],
   "plain": {
     "what": "VM 상태 파일은 내용이 바뀐 때만 저장하고 웹뷰는 저장 알림을 모아 목록을 1번만 다시 그림 규칙을 tools/VibeManager/workbench.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -243,5 +281,56 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797461628417,
+  "autoFp": "a4ac8e977f",
+  "applyStartMs": 1797461655172,
+  "aiEndMs": 1797461845597,
+  "verifyJudge": {
+    "at": "2026-12-17T07:57:32+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10626, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261217_self0753",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1797462004494,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/workbench.js"
+    ],
+    "verify_result": "2026-12-17 반영 전 → 반영 뒤. node --check tools/VibeManager/workbench.js: CHECK_OK → CHECK_OK. python tools/Docs/doc_style.py tools/VibeManager/workbench.js --quiet: '위반 2 | 수식어 1 기호 1' → '위반 2 | 수식어 1 기호 1'(늘지 않음). 시험 113개 node tools/VibeManager/test/run_all.js tools/VibeManager --only t_ai_gate,...,t_wizard_panel: 반영 뒤 'ALL OK  파일 113/113  PASS 5035  FAIL 0  재실행 0  삭제 0  동시 8  동시실패 단독통과 0  74.8s'(t_webview_syntax 포함). 반영 전 시험은 남은 시간 때문에 미실행. 전체 run_all 과 정의 정합(S4)은 VMO 게이트가 실행.",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check workbench.js CHECK_OK. 시험 113개(t_webview_syntax 포함) 113/113 PASS 5035 FAIL 0. 인자 없는 전체 run_all.js 는 지시대로 VMO 게이트가 실행"
+      }
+    ],
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [],
+    "note": "workbench.js:4778 postBatch = 주기 호출(extra 없음)이면 자료 JSON 이 _bjLast 와 같을 때 post 하지 않음. extra 가 있는 호출(sessions, started)은 늘 보내고 _bjLast 를 지움. workbench.js:4782 postRoles = view JSON 이 _rlLast 와 같으면 post 하지 않음. 스킬 승인 팝업 루프는 그대로. workbench.js:5106 orch:ready 에서 _bjLast, _rlLast 를 지움. 5117 에 postRoles 호출을 더해 웹뷰 준비 전에 간 첫 역할 자료를 다시 보냄. 패널을 다시 열면 wb 가 새로 생겨 직전 값이 빔. 대기 안 10건은 이 변경과 대상 내용이 달라 해결 확인 대상 아님. verification-before-completion 스킬은 불러오지 않았고, 검증 출력을 받은 뒤 결과를 적음. 걸린 시간 약 6분, 가장 오래 걸린 단계 = 시험 113개 실행 74.8초."
+  },
+  "snap": "prop_20261216005306_SELF",
+  "effectiveMs": 1797462564105,
+  "effectiveAt": "2026-12-17T08:09:24+09:00"
 }

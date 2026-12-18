@@ -55,10 +55,11 @@ export const ConstraintMgmtMasterGrid = ({
   };
 
   /**
-   * 더블클릭 -> Sub 컬럼 재구성 + Sub 조회(drill-down) 또는 재조회, LOOKUP_TYPE 컬럼 한정
-   * (2026-11-09, 단일 클릭 선택도 LOOKUP_TYPE 더블클릭으로 좁히라는 추가 지시로 click 핸들러를
-   * 여기로 합쳤다). 다른 컬럼(설명·사용여부 등) 더블클릭은 편집 동작과 섞이지 않도록 아무
-   * 것도 하지 않는다 — AS-IS spdMain.CellDoubleClick(cs:849~864)과 다시 같은 트리거다.
+   * 더블클릭 -> Sub 컬럼 재구성 + Sub 조회(drill-down) 또는 재조회. **상단 행의 아무 컬럼이나**
+   * 더블클릭하면 동작한다(사용자 지시 2026-12-15 — 종전 LOOKUP_TYPE 컬럼 한정 2026-11-09 를 해제).
+   * 트리거는 클릭한 셀의 컬럼이 아니라 **그 행의 LOOKUP_TYPE 값**으로 돌아가므로 컬럼 제한만 풀면 된다.
+   * 단, 편집 가능한 컬럼(설명·사용여부 등)은 더블클릭이 먼저 셀 편집을 여는데, 아래 finishEditing 으로
+   * 커밋한 뒤 drill-down 을 이어간다(편집과 로딩이 함께 일어남 — 2026-12-15 사용자 선택).
    *
    * 더블클릭한 행이 이미 선택된 LOOKUP_TYPE 이면 "같은 걸 또 더블클릭" = 재조회 의도로 보고
    * onRefresh(상/하단 재조회, 2026-11-09)를 부른다. 다른 LOOKUP_TYPE 이면 drill-down이다 —
@@ -79,7 +80,7 @@ export const ConstraintMgmtMasterGrid = ({
     if (!grid) return;
     const hitTest = grid.hitTest(mouseEvent);
     if (hitTest.cellType !== CellType.Cell) return;
-    if (GridUtils.getBinding(grid, hitTest.col) !== 'LOOKUP_TYPE') return;
+    // 컬럼 제한 없음 — 상단 행의 아무 셀이나 더블클릭하면 하단 로딩(사용자 지시 2026-12-15).
     if (grid.activeEditor) grid.finishEditing(true);
 
     const dataItem = GridUtils.getRow(grid, hitTest.row);

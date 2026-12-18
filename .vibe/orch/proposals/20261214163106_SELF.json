@@ -3,7 +3,7 @@
   "at": "2026-12-14T16:31:06+09:00",
   "ms": 1797233466530,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "orch agent.js skill_note 주석을 지금 쓰임에 맞게 고침",
   "title": "orch-agent.js SKILL_NOTE 주석을 지금 쓰임에 맞게 고침",
   "evidence": "tools/VibeManager/orch-agent.js:248 주석 '자가진단 지시문이 씀'. 이번 반영으로 자가진단 지시문은 skillNote 를 부르고, SKILL_NOTE 는 시험의 비교 기준으로 쓰임",
@@ -93,7 +93,44 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T22:06:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T22:06:13+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 342/342개 파일 통과(PASS 10181, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 21:57:57), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self2206"
+    },
+    {
+      "at": "2026-12-16T22:06:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T22:09:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 342/342개 파일 통과(PASS 10181, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-agent.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T22:09:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 22:0x 실행. grep -c '자가진단 지시문이 씀' 1 → 0. node --check orch-agent.js 종료 0 → 종료 0. python tools/Docs/doc_style.py tools/VibeManager/orch-agent.js --quiet 출력 'orch-agent.js | 문장 187 | 위반 0 |'(반영 전 0 → 반영 뒤 0) · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-16T22-06-32_20261214163106SELF_claude_orch.log",
+      "sec": 29,
+      "costUsd": 0.557314,
+      "files": [
+        "tools/VibeManager/orch-agent.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T22:46:54+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T22:46:03+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204202519_SELF",
@@ -176,5 +213,55 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797426358271,
+  "autoFp": "f83644b3db",
+  "applyStartMs": 1797426392108,
+  "aiEndMs": 1797426421132,
+  "verifyJudge": {
+    "at": "2026-12-16T22:07:07+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 342/342개 파일 통과(PASS 10181, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261216_self2206",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-agent.js"
+  ],
+  "appliedMs": 1797426593702,
+  "synced": [
+    "orch-agent.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c '자가진단 지시문이 씀' tools/VibeManager/orch-agent.js: 반영 전 1 → 반영 뒤 0. node --check tools/VibeManager/orch-agent.js: 반영 전 종료 0(check_exit0) → 반영 뒤 종료 0(check_exit0)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-agent.js"
+    ],
+    "verify_result": "2026-12-16 22:0x 실행. grep -c '자가진단 지시문이 씀' 1 → 0. node --check orch-agent.js 종료 0 → 종료 0. python tools/Docs/doc_style.py tools/VibeManager/orch-agent.js --quiet 출력 'orch-agent.js | 문장 187 | 위반 0 |'(반영 전 0 → 반영 뒤 0)",
+    "obsolete": null,
+    "note": "orch-agent.js:304 주석 1줄만 고침. targets 의 test/t_*.js 75개는 before_after 에 바꿀 내용이 없어 고치지 않음. 같은 파일 대기 안 10건은 이번에 verify 를 실행하지 않아 also_resolved 에 적지 않음. S2 전체 시험(run_all.js)은 VMO 게이트가 실행하므로 이번에 실행하지 않음.",
+    "followups": []
+  },
+  "snap": "prop_20261214163106_SELF",
+  "effectiveMs": 1797428763383,
+  "effectiveAt": "2026-12-16T22:46:03+09:00"
 }

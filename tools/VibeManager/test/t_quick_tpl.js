@@ -66,7 +66,11 @@ const wbP = (async () => { const ppf = path.join(dir, 'prompt-panel.js'); const 
       await pp.gitAction({ root }, up);
       chk('④-3 git-upload = runQuick 1번, 터미널 명령 0', calls.length === 1 && calls[0][0] === 'vibeManager.runQuick' && calls[0][1] === up && sent.length === 0, JSON.stringify([calls, sent]));
       await pp.gitAction({ root }, { kind: 'git-status', cwd: '${root}' });
-      chk('④-3 git-status = 터미널 실행', calls.length === 1 && sent.some(s => /^git status -s/.test(s)), JSON.stringify(sent)); }
+      chk('④-3 git-status = 터미널 실행', calls.length === 1 && sent.some(s => /^git status -s/.test(s)), JSON.stringify(sent));
+      // ④-3b 개선안 20261214093810_SELF(R10): git-fetch, git-merge 도 runQuick 으로 넘김(터미널에 원격 이름만으로 fetch, merge 보내지 않음)
+      const fe = { kind: 'git-fetch', label: 'f', cwd: '${root}', remote: 'origin' }, me = { kind: 'git-merge', label: 'm', cwd: '${root}', remote: 'origin', branch: 'main' };
+      const n0 = sent.length; await pp.gitAction({ root }, fe); await pp.gitAction({ root }, me);
+      chk('④-3b git-fetch, git-merge = runQuick, 터미널 명령 0', calls.length === 3 && calls[1][0] === 'vibeManager.runQuick' && calls[1][1] === fe && calls[2][0] === 'vibeManager.runQuick' && calls[2][1] === me && sent.length === n0 && !sent.some(s => /git (fetch|merge)/.test(s)), JSON.stringify([calls.map(c => c[0]), sent])); }
     // ④-4 개선안 20261212061648_SELF(R524): 새 Claude 터미널 = Plan 이면 최상위 Fable + 되돌림 단추, 그 밖은 최상위 Opus
     { let sent = [], notes = [], press = false; rec.window.terminals = []; rec.window.showInformationMessage = async (t, b) => { notes.push(t); return press ? b : undefined; };
       rec.window.createTerminal = () => { const t = { show: () => { }, dispose: () => { }, sendText: s => sent.push(s) }; rec.window.terminals.push(t); return t; };

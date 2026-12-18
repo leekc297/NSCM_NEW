@@ -3,9 +3,9 @@
  "status": "초안(사람 확정 전, 판정 기준으로 쓰지 않음)",
  "use": "vibe-merge.js opts.spec: file, key, text, status. key '*' = 파일 전체. text 없는 행 = 신규 대상 아님",
  "count": {
-  "rows": 105,
+  "rows": 104,
   "text": 86,
-  "noText": 19
+  "noText": 18
  },
  "rows": [
   {
@@ -873,14 +873,6 @@
    "status": "초안",
    "specPath": "Doc/vm_multi_project/p3/spec_draft/tools/VibeManager/quick.json.spec.md",
    "text": "{\r\n          \"requiresAsis\": true,\r\n          \"label\": \"🧾 요구 원장 검증 커버리지 (전 화면)\",\r\n          \"kind\": \"open\",\r\n          \"path\": \"${root}\\\\Doc\\\\verify\\\\_trace_all.md\",\r\n          \"hint\": \"v2: 요구 원장 전 행(FE __asis-mapping__ + 요구 원장 액션 진입점·전 문장)이 검증 대상. 검증완료·FAIL·미구현·미검증(NOT_RUN 미실행, NOPATH 실행 경로 없음, TODO 검사기 미구현), 검사별 TODO/NOPATH = 검증 엔진 구현 우선순위, FE 요구 원장 없음, 시노님/권한. 화면별 = Doc/verify/<ID>/mapping_trace.md, work_ledger.md(작업 원장, PASS 외 전부 할 일 W1~W9). 갱신: python tools/Harness/verify/trace_all.py (UI CheckList은 화면 단위 자동, @trace 포함)\",\r\n          \"label_en\": \"🧾 Reconciliation Verification Coverage (all screens)\"\r\n        }"
-  },
-  {
-   "file": "tools/VibeManager/quick.json",
-   "item": "Q057",
-   "key": "",
-   "layer": "BASE-TPL",
-   "status": "초안",
-   "specPath": "Doc/vm_multi_project/p3/spec_draft/tools/VibeManager/quick.json.spec.md"
   },
   {
    "file": "tools/VibeManager/quick.json",

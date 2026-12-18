@@ -109,7 +109,7 @@ const fb = W('.vibe/fake_bg.js', `(${fakeBg.toString()})();\n`); const pc = Obje
   let b = stopWb(3); reset('slow'); b.stopAll({ sync: true }); await sleep(200);
   chk('(라) VS Code 종료(sync) 중지 = 조회 0번, 단계와 AI Agent 를 바로 종료', asked.length === 0 && syncQ === 0 && kills.filter(k => k.sync).map(k => k.pid).sort().join() === '888883,999993', JSON.stringify([asked, kills]));
   b = stopWb(4); reset('slow'); sg = gapMeter(); const t0 = Date.now(); b.stopAll(); const t1 = Date.now() - t0; const marked = !!b.stopReq && b.procs.get('t').stopped === true; const kNow = kills.map(k => k.pid).join();
-  chk('(마) 중지 표시와 단계 프로세스 종료는 기다리지 않음', t1 < 500 && marked && kNow === '888884', JSON.stringify([t1, kNow]));
+  chk('(마) 중지 표시와 단계 프로세스 종료는 기다리지 않음', t1 < LIM && marked && kNow === '888884', JSON.stringify([t1, kNow])); // 개선안 20261217124020_INC: 전체 실행 부하에서 프로세스 생성 지연 654ms(2026-12-17 11:17), 기다림 판정은 조회 시한으로
   b.stopAll(); await until(() => kills.some(k => k.pid === 999994), 6000); gap = sg(); const ka = kills.filter(k => k.pid === 999994);
   await sleep(300); chk('(마) 조회가 늦어도 중지 뒤 2초대에 AI Agent 종료 1번(두 번 눌러도 1번), 틈 1초 미만', ka.length === 1 && kills.filter(k => k.pid === 999994).length === 1 && ka[0].at - t0 >= 1900 && ka[0].at - t0 < 3000 && gap < 1000 && syncQ === 0, JSON.stringify([ka.map(k => k.at - t0), gap]));
   b = stopWb(5); reset('41|python.exe|python measure.py'); b.stopAll(); await until(() => b.posts.some(m => /함께 종료되는 후속 작업/.test(m.text || '')), 2500);

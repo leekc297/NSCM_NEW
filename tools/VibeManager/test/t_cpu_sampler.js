@@ -55,4 +55,42 @@ const st2 = require(path.join(dir, 'orch-state')); st2.init({ root: root2, noUsa
 const L2 = st2.snapshot().load; st2.dispose();
 chk('④ load() cpuShow 칸 = counter 이고 %TEMP% 사본이라 미측정, cpu 칸 그대로', L2.cpuSource === 'counter' && L2.cpuShow && L2.cpuShow.stale === true && 'cpu' in L2, JSON.stringify(L2.cpuShow));
 
+// ⑤ 2026-12-13 개선안 20261210123618_INC(20261213180801_SELF 로 다시 반영): cpu_check.jsonl 짝짓기 = typeperf 시각과 같은 초의 samples.jsonl 행
+const W0 = Date.parse('12/13/2026 17:54:05.500'); const sr = (t, ctr, ms) => ({ t, ctr, ms });
+const sm = [sr('12/13/2026 17:54:03.862', 70, W0 - 600), sr('12/13/2026 17:54:04.876', 50, W0 + 400), sr('12/13/2026 17:54:05.890', 12.3, W0 + 1400)];
+const cpuPair = require(path.join(dir, 'orch-state')).cpuPair;
+chk('⑤ 시각 차이가 가장 작은 행(390ms)을 고름, 받은 시각 ms 로 고르지 않음', (cpuPair(sm, W0) || {}).ctr === 12.3);
+chk('⑤ 1초 넘게 떨어진 행만 있으면 null', cpuPair(sm.slice(0, 1), W0) === null);
+chk('⑤ t 를 읽지 못하면 ms 차이 1초 이하 행', (cpuPair([sr('x', 33, W0 + 900), sr('x', 44, W0 + 1900)], W0) || {}).ctr === 33);
+chk('⑤ 행 없음, typeperf 시각 없음 = null', cpuPair([], W0) === null && cpuPair(sm, NaN) === null);
+
+// ⑤ 2026-12-14 개선안 20261214061913_SELF: 기록 멈춤 30초 초과 = 다시 띄움, 60초 초과 = 입장 판단에 os.cpus 값
+const v5 = fs.mkdtempSync(path.join(os.tmpdir(), 'cpus5-')); const f5 = S.files(v5); fs.mkdirSync(f5.dir, { recursive: true });
+const put = (ageSec, atSec, pid) => {
+  fs.writeFileSync(f5.samples, JSON.stringify({ ms: Date.now() - ageSec * 1000, ctr: 20, os: 20 }) + '\n');
+  fs.writeFileSync(f5.pid, JSON.stringify({ pid, at: new Date(Date.now() - atSec * 1000).toISOString() }));
+};
+let spawned = 0; const fake = { spawn: () => { spawned++; return { pid: 999999, unref() {} }; } };
+if (process.platform === 'win32') {
+  put(5, 600, process.pid); const e1 = S.ensure(v5, fake);
+  chk('⑤ PID 살아 있고 기록 5초 전 = 안 띄움', e1.started === false && spawned === 0, JSON.stringify(e1));
+  put(1277, 10, process.pid); const e2 = S.ensure(v5, fake);
+  chk('⑤ 띄운 지 10초 = 첫 기록을 기다림', e2.started === false && spawned === 0, JSON.stringify(e2));
+  put(1277, 600, process.pid); const e3 = S.ensure(v5, fake);
+  chk('⑤ PID 살아 있어도 기록 1277초 멈춤 = 다시 띄움', e3.started === true && spawned === 1, JSON.stringify(e3));
+  chk('⑤ 다시 띄운 PID 를 sampler.json 에 적음', JSON.parse(fs.readFileSync(f5.pid, 'utf8')).pid === 999999);
+}
+const has = typeof S.forAdmit === 'function' && typeof S.replaced === 'function'; chk('⑤ forAdmit, replaced 있음', has);
+if (has) {
+  fs.writeFileSync(f5.pid, JSON.stringify({ pid: 999999 }));
+  chk('⑤ sampler.json PID 가 자기 것이 아니면 교체됨', S.replaced(f5.pid, process.pid) === true && S.replaced(f5.pid, 999999) === false);
+  chk('⑤ sampler.json 없음 = 교체 아님', S.replaced(path.join(v5, 'none.json'), process.pid) === false);
+  const at = sec => S.forAdmit({ now: 20, avg: 20, ageSec: sec, stale: sec > 30 });
+  chk('⑤ 60초까지 카운터 칸 그대로, 61초 = null', !!at(0) && !!at(60) && at(61) === null);
+  chk('⑤ 기록 없음 = null', S.forAdmit(null) === null && S.forAdmit(r3) === null);
+  const J = require(path.join(dir, 'job-runner')); const adm = sec => J.admitCpu({ cpu: 41, cpuSource: 'counter', ctr: at(sec) });
+  chk('⑤ 입장 판단: 45초 = 미측정, 1277초 = os.cpus 값과 출처', adm(45).cpu === null && adm(1277).cpu === 41 && /os\.cpus/.test(adm(1277).src), JSON.stringify(adm(1277)));
+}
+chk('⑤ load() 의 ctr 칸 = cpuCtrAdmit', /L\.ctr = cpuCtrAdmit\(L\.ctr\)/.test(fs.readFileSync(path.join(dir, 'orch-state.js'), 'utf8')));
+
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

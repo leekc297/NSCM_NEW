@@ -3,7 +3,7 @@
   "at": "2026-12-13T19:46:15+09:00",
   "ms": 1797158775696,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "readme_refs_patches.md 판정 기준과 묶음 표를 지금 패치에 맞추기",
   "title": "README_refs_patches.md 판정 기준과 묶음 표를 지금 패치에 맞추기",
   "evidence": "README_refs_patches.md 의 'move_list 에 없는 파일 = 상위 폴더에 이동 파일이 있으면 이동으로 봄' 은 diff 생성 기준과 다름. 생성기는 이제 이동 행만 diff 를 만듦. 묶음 표의 tools_other.diff 파일 수 57 은 지금 40",
@@ -18,11 +18,136 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T19:36:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T19:39:36+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 342/342개 파일 통과(PASS 10137, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1936"
+    },
+    {
+      "at": "2026-12-16T19:39:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 19:41:05",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T19:41:05+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 2026-12-16 19:40:43 실행. 반영 전 README tools_other 57, grep -c '^diff --git' tools_other.diff 49 → 반영 뒤 README 49 = diff 49. vibemanager 21/21, harness 347/347, e2e 18/18, docs 10/10, packs 20/20 일치. tools/Docs/doc_style.py README_refs_patches.md: 문장 35, 위반 0 · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-16T19-39-48_20261213194615SELF_claude_orch.log",
+      "sec": 74,
+      "costUsd": 0.7719516000000001,
+      "files": [
+        "Doc/vm_multi_project/p9/patches/README_refs_patches.md"
+      ]
+    },
+    {
+      "at": "2026-12-16T19:48:16+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261216194816_SELF 로 다시 올림(자동 반영). 원인 반영 편집은 맞았고 안의 검증 기대값이 틀림. 실패 항목 v2 기대 '57 과 40' 의 40 은 index.csv 파일 수이고 tools_other.diff 의 'diff --git' 줄은 49임(repair_20261213194615_SELF.json result.verify_items n=2, 2026-12-16 19:40:43 실행). 반영 뒤 README 49 = diff 49 였지만 기대값 40 과 달라 실패 판정, 편집은 되돌려짐(README_refs_patches.md:19 지금 57). 반영 전 게이트 통과(19:39:36, 시험 342/342), 게이트 실패 없음"
+    },
+    {
+      "at": "2026-12-16 19:48:16",
+      "by": "VMO",
+      "what": "보관한 추가 항목 1건은 고친 안 20261216194816_SELF 에 포함됨(등록 안 함): 개선안 20261213194615_SELF 기대값 정정 기록(40 → 49)"
+    },
+    {
+      "at": "2026-12-16 19:48:17",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216194817_SELF"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209131027_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "waitNote": "앞 차례 대기: 20261213194612_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797417384394,
+  "autoFp": "a05b1ba548",
+  "applyStartMs": 1797417588341,
+  "aiEndMs": 1797417662804,
+  "verifyJudge": {
+    "at": "2026-12-16T19:41:05+09:00",
+    "verified": false,
+    "text": "실행 통과 1건, 실패 1건",
+    "why": "실행한 항목 실패 1건(v2)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python 으로 README 표 파일 수와 각 diff 의 '^diff --git' 줄 수 비교. tools_other README 49, diff 49 OK. 6묶음 전부 OK(반영 전 README 57, diff 49)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "expect": "지금 57 과 49, 기대 같은 값(49)",
+        "note": "기대값 바로잡음 인정 안 됨. 반영 전 57 대 49, 반영 뒤 49 대 49. 기존 기대 '57 과 40' 의 40 은 index.csv 파일 수이고, diff 에는 manual/tools_other 수동 절 9개가 더해져 49줄임"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/patches/README_refs_patches.md"
+    ],
+    "verify_result": "2026-12-16 19:40:43 실행. 반영 전 README tools_other 57, grep -c '^diff --git' tools_other.diff 49 → 반영 뒤 README 49 = diff 49. vibemanager 21/21, harness 347/347, e2e 18/18, docs 10/10, packs 20/20 일치. tools/Docs/doc_style.py README_refs_patches.md: 문장 35, 위반 0",
+    "obsolete": null,
+    "note": "표 값 출처 = index.csv 1613행(처리 칸 건수)과 diff 헤더 수. 기준 문구 근거 = gen_patches.py:19-20, 56-64. 백업 README_refs_patches.md.bak_20261216_self1936 있음",
+    "followups": [
+      {
+        "title": "개선안 20261213194615_SELF 기대값 정정 기록(40 → 49)",
+        "evidence": "tools_other.diff 'diff --git' 49줄 = index.csv 파일 40 + manual/tools_other 수동 절 9",
+        "targets": [
+          ".vibe/orch/proposals/20261213194615_SELF.json"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "verify 문구 '지금 57 과 40' → '지금 57 과 49'",
+        "verify": "grep -c '^diff --git' tools_other.diff = 49(2026-12-16 19:40 측정)",
+        "rollback": "문구 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "README '남은 일' 표와 대체값 행 수를 지금 index.csv 에 맞추기",
+        "evidence": "README F4 26행인데 지금 index.csv 처리 '변경'이면서 사유에 '수동 남음' 있는 행 18건. F3 104행, 판정 기준 30줄 '181행'은 지금 값과 대조하지 않음(미확인)",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/README_refs_patches.md"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "F3, F4, F5, 대체값 행 수 → index.csv 2026-12-16 19:26 판 건수",
+        "verify": "python 으로 index.csv 조건별 건수 세기. F4 지금 18(README 26), 나머지 반영 전 미측정",
+        "rollback": "README 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-16T19:48:15+09:00",
+    "decision": "revise",
+    "cause": "반영 편집은 맞았고 안의 검증 기대값이 틀림. 실패 항목 v2 기대 '57 과 40' 의 40 은 index.csv 파일 수이고 tools_other.diff 의 'diff --git' 줄은 49임(repair_20261213194615_SELF.json result.verify_items n=2, 2026-12-16 19:40:43 실행). 반영 뒤 README 49 = diff 49 였지만 기대값 40 과 달라 실패 판정, 편집은 되돌려짐(README_refs_patches.md:19 지금 57). 반영 전 게이트 통과(19:39:36, 시험 342/342), 게이트 실패 없음",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-16T19-47-24_claude_orch.log",
+    "costUsd": 0.6286026000000001,
+    "sec": 51
+  },
+  "supersededBy": "20261216194816_SELF"
 }

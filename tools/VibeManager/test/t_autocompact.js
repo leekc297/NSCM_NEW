@@ -38,7 +38,7 @@ const mk = (sid, extra) => Object.assign({ ctxLimits: WB.prototype.ctxLimits, ct
   await WB.prototype.askClaudeCore.call(w2, p, '원래 글', false, {});
   chk('③ 압축 실패여도 원래 글은 보냄, 실패 안내', calls2.join('|') === '/compact|원래 글' && w2.posts.some(m => /압축 없이 글을 보냅니다/.test(m.text || '')), calls2);
   // ④ 명령 글은 머리글 없이 보냄(12-08 결함: 작업 모드 문단이 앞에 붙어 /compact 가 일반 글로 감)
-  { const src = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8'); const a = src.indexOf('  askClaudeCore(p, prompt, harness, hmeta = {}) {'); const b = src.indexOf('writeUser(slashCmd ? String(prompt).trim() : workModePrefix(', a); const re = /^\/[a-z][\w-]*(?:[ \t][^\n]*)?$/i;
+  { const src = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8'); const a = src.indexOf('  askClaudeCore(p, prompt, harness, hmeta = {}) {'); const h = src.indexOf("const sendHead = slashCmd ? '' : workModePrefix(", a); const b = h > a ? src.indexOf('writeUser(slashCmd ? String(prompt).trim() : sendHead + full)', h) : -1; /* 개선안 20261216004025_INC: 머리글을 sendHead 로 뽑아 로그에도 길이, sha8 을 적음 */ const re = /^\/[a-z][\w-]*(?:[ \t][^\n]*)?$/i;
     chk('④ askClaudeCore 안에서 명령 글은 머리글 없이 보냄', a > 0 && b > a && src.indexOf('const slashCmd = /^\\/[a-z][\\w-]*(?:[ \\t][^\\n]*)?$/i.test(String(prompt || \'\').trim()) && !atPrefix;', a) > a);
     chk('④ 명령 판정: /compact, /clear = 명령, 여러 줄 글, 경로로 시작하는 글 = 아님', re.test('/compact') && re.test('/clear') && !re.test('/compact\n다음 줄') && !re.test('/c/Projects 파일 봐줘'.replace('/c/', '/C:/')) && !re.test('일반 글')); }
   try { fs.rmSync(sd, { recursive: true, force: true }); fs.rmSync(root, { recursive: true, force: true }); } catch { }

@@ -1,0 +1,378 @@
+[
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_PLANT",
+  "log_seq": 7560000,
+  "time": "2026-12-16 13:55:24",
+  "elapsed_ms": 40,
+  "args": [
+   "81",
+   "Taiga_CA_QUE",
+   "A25TI1001-000",
+   "ACEH1081I-A1-400"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_BOM",
+  "log_seq": 7559988,
+  "time": "2026-12-16 13:55:19",
+  "elapsed_ms": 167,
+  "args": [
+   "81",
+   "Taiga_CA_QUE",
+   "ACEH1081I-A1-400",
+   "A25TI1001-000"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_SITE",
+  "log_seq": 7559976,
+  "time": "2026-12-16 13:55:16",
+  "elapsed_ms": 1898,
+  "args": [
+   "81",
+   "ALL",
+   "",
+   "",
+   "202612",
+   "202711",
+   "ALL",
+   null
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_PLANT",
+  "log_seq": 7558710,
+  "time": "2026-12-16 13:50:44",
+  "elapsed_ms": 38,
+  "args": [
+   "81",
+   "TY_US_VDH",
+   "A20TY4001",
+   "ACEH1079I-B1-210"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_PLANT",
+  "log_seq": 7558702,
+  "time": "2026-12-16 13:50:39",
+  "elapsed_ms": 32,
+  "args": [
+   "81",
+   "TY_US_VDH",
+   "A20TY4001",
+   "ACEH1079I-B1-200"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_PLANT",
+  "log_seq": 7558688,
+  "time": "2026-12-16 13:50:35",
+  "elapsed_ms": 38,
+  "args": [
+   "81",
+   "TY_US_VDH",
+   "A20TY4001",
+   "AMTYTTNGA-A1-070"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_BOM",
+  "log_seq": 7558656,
+  "time": "2026-12-16 13:50:29",
+  "elapsed_ms": 40,
+  "args": [
+   "81",
+   "TY_US_VDH",
+   "AMTYTTNGA-A1-070",
+   "A20TY4001"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_PLANT",
+  "log_seq": 7548170,
+  "time": "2026-12-16 11:38:15",
+  "elapsed_ms": 71,
+  "args": [
+   "81",
+   "Renault AS_FR_FNS",
+   "A21RT7003",
+   "AMRSAB100-A4"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_PLANT",
+  "log_seq": 7548163,
+  "time": "2026-12-16 11:38:14",
+  "elapsed_ms": 41,
+  "args": [
+   "81",
+   "Renault AS_FR_FNS",
+   "A21RT7003",
+   "ACEN1063I-A1"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_PLANT",
+  "log_seq": 7548145,
+  "time": "2026-12-16 11:38:12",
+  "elapsed_ms": 39,
+  "args": [
+   "81",
+   "Renault AS_FR_FNS",
+   "A21RT7003",
+   "AAEN1063I-A3"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_PLANT",
+  "log_seq": 7548135,
+  "time": "2026-12-16 11:38:11",
+  "elapsed_ms": 55,
+  "args": [
+   "81",
+   "Renault AS_FR_FNS",
+   "A21RT7003",
+   "AAEN1063I-A2"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_PLANT",
+  "log_seq": 7548129,
+  "time": "2026-12-16 11:38:11",
+  "elapsed_ms": 43,
+  "args": [
+   "81",
+   "Renault AS_FR_FNS",
+   "A21RT7003",
+   "AAEN1063I-A3-D01"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_PLANT",
+  "log_seq": 7548122,
+  "time": "2026-12-16 11:38:10",
+  "elapsed_ms": 49,
+  "args": [
+   "81",
+   "Renault AS_FR_FNS",
+   "A21RT7003",
+   "ACEN1063I-A3-D01"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_PLANT",
+  "log_seq": 7548113,
+  "time": "2026-12-16 11:38:09",
+  "elapsed_ms": 58,
+  "args": [
+   "81",
+   "Renault AS_FR_FNS",
+   "A21RT7003",
+   "ACEN1063I-A1-D02"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_PLANT",
+  "log_seq": 7548104,
+  "time": "2026-12-16 11:38:08",
+  "elapsed_ms": 53,
+  "args": [
+   "81",
+   "Renault AS_FR_FNS",
+   "A21RT7003",
+   "ACEN1063I-A2"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_BOM",
+  "log_seq": 7548098,
+  "time": "2026-12-16 11:38:06",
+  "elapsed_ms": 158,
+  "args": [
+   "81",
+   "Renault AS_FR_FNS",
+   "AMRSAB100-A4",
+   "A21RT7003"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_PLANT",
+  "log_seq": 7548090,
+  "time": "2026-12-16 11:38:05",
+  "elapsed_ms": 64,
+  "args": [
+   "81",
+   "Renault AS_KR_HAN",
+   "A20RT2003",
+   "APRSAL38L-A2"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_PLANT",
+  "log_seq": 7548082,
+  "time": "2026-12-16 11:38:04",
+  "elapsed_ms": 52,
+  "args": [
+   "81",
+   "Renault AS_KR_HAN",
+   "A20RT2003",
+   "AAEN1057I-A1"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_PLANT",
+  "log_seq": 7548074,
+  "time": "2026-12-16 11:38:03",
+  "elapsed_ms": 57,
+  "args": [
+   "81",
+   "Renault AS_KR_HAN",
+   "A20RT2003",
+   "AAEN1057I-A0"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_PLANT",
+  "log_seq": 7548066,
+  "time": "2026-12-16 11:38:01",
+  "elapsed_ms": 44,
+  "args": [
+   "81",
+   "Renault AS_KR_HAN",
+   "A20RT2003",
+   "ACEN1057I-A1"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_BOM",
+  "log_seq": 7548051,
+  "time": "2026-12-16 11:37:58",
+  "elapsed_ms": 419,
+  "args": [
+   "81",
+   "Renault AS_KR_HAN",
+   "APRSAL38L-A2",
+   "A20RT2003"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_PLANT",
+  "log_seq": 7548044,
+  "time": "2026-12-16 11:37:56",
+  "elapsed_ms": 52,
+  "args": [
+   "81",
+   "ESS_US_HLM",
+   "A25PS1001-M02",
+   "ECE1592F1-01-E04"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_BOM",
+  "log_seq": 7548036,
+  "time": "2026-12-16 11:37:54",
+  "elapsed_ms": 362,
+  "args": [
+   "81",
+   "ESS_US_HLM",
+   "ECE1592F1-01-E04",
+   "A25PS1001-M02"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_PLANT",
+  "log_seq": 7546722,
+  "time": "2026-12-16 11:19:34",
+  "elapsed_ms": 47,
+  "args": [
+   "81",
+   "VW_DE_KAS",
+   "A15AI7001",
+   "ACLN1010U-A1-000"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_BOM",
+  "log_seq": 7546715,
+  "time": "2026-12-16 11:19:34",
+  "elapsed_ms": 413,
+  "args": [
+   "81",
+   "VW_DE_KAS",
+   "APAAGIHEV-B3-020",
+   "A15AI7001"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_BOM",
+  "log_seq": 7546711,
+  "time": "2026-12-16 11:19:33",
+  "elapsed_ms": 232,
+  "args": [
+   "81",
+   "BMW_DE_BKB",
+   "APBMW12VH-A1-0M0",
+   "A15BW7001"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_BOM",
+  "log_seq": 7546707,
+  "time": "2026-12-16 11:19:31",
+  "elapsed_ms": 360,
+  "args": [
+   "81",
+   "ESS_US_HLM",
+   "ECE1592F1-01-E00",
+   "A25PS1001-M02"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_PLANT",
+  "log_seq": 7546699,
+  "time": "2026-12-16 11:19:27",
+  "elapsed_ms": 32,
+  "args": [
+   "81",
+   "ESS_US_HLM",
+   "A25PS1001-M02",
+   "EAE1592F1-01-E04"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_PLANT",
+  "log_seq": 7546529,
+  "time": "2026-12-16 11:14:29",
+  "elapsed_ms": 113,
+  "args": [
+   "81",
+   "Ford AS_DE_QKL",
+   "A19FD2004",
+   "AALN1010I-C1-000"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_BOM",
+  "log_seq": 7546522,
+  "time": "2026-12-16 11:14:27",
+  "elapsed_ms": 318,
+  "args": [
+   "81",
+   "Ford AS_DE_QKL",
+   "APFMCV36X-A1",
+   "A19FD2004"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0006.P_SCP0006_GET_PROJECT_ROUTE_BOM",
+  "log_seq": 7546518,
+  "time": "2026-12-16 11:14:26",
+  "elapsed_ms": 331,
+  "args": [
+   "81",
+   "Ford_HU_BUD",
+   "ACEP2072I-B1",
+   "A26FD4002-000"
+  ]
+ }
+]

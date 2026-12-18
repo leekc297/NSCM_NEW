@@ -3,7 +3,7 @@
   "at": "2026-12-12T18:43:05+09:00",
   "ms": 1797068585326,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "이중 진자 그림과 운동 계산을 webview kit.js 공용 함수로 옮겨 workbench.js orchestra.js 복사본 제거",
   "title": "이중 진자 그림과 운동 계산을 webview-kit.js 공용 함수로 옮겨 workbench.js, orchestra.js 복사본 제거",
   "evidence": "개선안 20261210001446_SELF 의 before_after 에 적혀 있으나 webview-kit.js, workbench.js 가 targets 에 없어 반영하지 않음. 운동식(dpAcc, dpStep, dpKeep, dpDraw)이 workbench.js 3206~3223줄과 orchestra.js agAdd 앞에 1벌씩 있음",
@@ -139,7 +139,50 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T09:57:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T09:57:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10666, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:57:21), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self0957"
+    },
+    {
+      "at": "2026-12-17T09:58:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T10:02:11+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 검증 실패: 실행한 항목 실패 1건(v1). 2026-12-17 10:01. grep -c 'function dpAcc': 1,0,0 → 1,0,0. node --check 3개 CHECK_OK. 시험 4개 반영 전 'ALL OK 파일 4/4 PASS 375 FAIL 0'. 반영 뒤 첫 실행 'FAIL t_webview_kit.js 진자: 크기…(dpCss 1벌)', 원인은 새 시험의 비교식이 묶음  · 대상 파일 122개 복원(webview-kit.js AI 편집 2건만 되돌림(반영 전과 같음) / workbench.js AI 편집 1건만 되돌림(반영 전과 같음) / orchestra.js AI 편집 2건만 되돌림(반영 전과 같음) / t_webview_kit.js AI 편집 2건만 되돌림(반영 전과 같음) / t_wb_vma_style.js AI 편집 2건만 되돌림(반영 전과 같음)) · 대상 밖 변경 Doc/_doc_style/orchestra.js.style.csv, Doc/_doc_style/workbench.js.style.csv, Doc/화면설계서/_popup/popups.json, tools/Docs/popup_capture.js, tools/Docs/popup_doc.py 는 AI 가 고치지 않아 그대로 남음",
+      "kind": "fail",
+      "cause": "검증",
+      "log": ".vibe\\logs\\2026-12-17T09-58-07_20261212184305SELF_claude_orch.log",
+      "sec": 237,
+      "costUsd": 1.2300516000000001,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_wb_vma_style.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "tools/VibeManager/webview-kit.js",
+        "tools/VibeManager/workbench.js",
+        "Doc/화면설계서/_popup/popups.json",
+        "tools/Docs/popup_capture.js",
+        "tools/Docs/popup_doc.py"
+      ]
+    },
+    {
+      "at": "2026-12-17T10:03:09+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261217100309_SELF 로 다시 올림(자동 반영). 원인 기대값 문제. 안의 verify 는 'function dpAcc 지금 0, 1, 1'로 적었지만, 앞선 반영 20261214082427_SELF 가 운동식을 이미 webview-kit.js:105~128(dpAcc, kitDp)로 옮겨 두었다. 지금 grep -c 값은 webview-kit.js 1, workbench.js 0, orchestra.js 0 임. 반영 세션은 남은 CSS 만 옮겼고 시험 134개 파일이 통과했다(PASS 5919, FAIL 0, 2026-12-17 10:01). verify_items v1 에는 expect '1, 0, 0' 을 적었지만 편집 전 [기대값 확인] 기록이 없었다. 그래서 orch-verify.js:152~155 judge 가 pass 를 fail('기대값 바로잡음 인정 안 됨')로 바꿨고 orch-verify.js:168 에서 실행한 항목 실패 1건이 되었다. 10:02:11 대상 파일 5개 편집은 되돌려졌다. CSS 복사본은 지금 workbench.js:2790~2791(.dpwait/.ccsp .dpend)과 orchestra.js:178~179(.agdp .dpend)에 남아 있다."
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261210001446_SELF",
@@ -262,5 +305,56 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": "앞 차례 대기: 20261214082427_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797469064603,
+  "autoFp": "018a1417b7",
+  "applyStartMs": 1797469087331,
+  "aiEndMs": 1797469324832,
+  "verifyJudge": {
+    "at": "2026-12-17T10:02:09+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "expect": "1, 0, 0",
+        "note": "기대값 바로잡음 인정 안 됨. grep -c 'function dpAcc' 결과: 반영 전 1, 0, 0(20261214082427_SELF 반영분) → 반영 뒤 webview-kit.js:1, workbench.js:0, orchestra.js:0. run_all --only t_webview_kit,t_wb_vma_style,t_wb_ccview,t_webview_syntax: 반영 전 'ALL OK 파일 4/4 PASS 375 FAIL 0'. 반영 뒤 고친 모듈 시험 134개 'ALL OK 파일 134/134 PASS 5919 FAIL 0'(4개 포함)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/webview-kit.js",
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_webview_kit.js",
+      "tools/VibeManager/test/t_wb_vma_style.js"
+    ],
+    "verify_result": "2026-12-17 10:01. grep -c 'function dpAcc': 1,0,0 → 1,0,0. node --check 3개 CHECK_OK. 시험 4개 반영 전 'ALL OK 파일 4/4 PASS 375 FAIL 0'. 반영 뒤 첫 실행 'FAIL t_webview_kit.js 진자: 크기…(dpCss 1벌)', 원인은 새 시험의 비교식이 묶음 선택자 '.dpwait .dpend,' 를 찾지 못함. 시험 식을 고친 뒤 run_all --only 134개 'ALL OK 파일 134/134 PASS 5919 FAIL 0 75.3s'. doc_style --quiet: webview-kit.js 위반 0, workbench.js 위반 2, orchestra.js 위반 0(반영 전과 같음). orchestra.html() 출력 '.agdp .dpend line{stroke:currentColor;stroke-width:.7' true, '.agdp .dpend{display:inline-block;width:27px' true",
+    "obsolete": null,
+    "resolved_by": null,
+    "also_resolved": [],
+    "followups": [],
+    "note": "운동식(dpAcc, kitDp)은 앞선 반영 20261214082427_SELF 가 webview-kit.js:105~128 로 옮겨 두었고, 개선안 verify 의 '지금 0, 1, 1' 은 반영 전 실측 1, 0, 0 과 달랐음. 남은 부분인 CSS 1벌만 반영함: webview-kit.js dpCss 추가, workbench.js .dpwait/.ccsp 와 orchestra.js .agdp 복사본 2줄씩을 dpCss 호출로 바꿈. .ccsp .dpend .dpv{opacity:1} 는 진행 줄 전용이라 workbench.js 에 남김. 시험은 t_webview_kit.js(dpCss 기준 비교, 복사본 없음 확인), t_wb_vma_style.js ⑯⑰(화면 CSS 기준)만 바꿈. ⑪⑮ 와 t_wb_ccview.js 는 바꾸지 않아도 통과함."
+  },
+  "restored": true,
+  "repair": {
+    "at": "2026-12-17T10:03:08+09:00",
+    "decision": "revise",
+    "cause": "기대값 문제. 안의 verify 는 'function dpAcc 지금 0, 1, 1'로 적었지만, 앞선 반영 20261214082427_SELF 가 운동식을 이미 webview-kit.js:105~128(dpAcc, kitDp)로 옮겨 두었다. 지금 grep -c 값은 webview-kit.js 1, workbench.js 0, orchestra.js 0 임. 반영 세션은 남은 CSS 만 옮겼고 시험 134개 파일이 통과했다(PASS 5919, FAIL 0, 2026-12-17 10:01). verify_items v1 에는 expect '1, 0, 0' 을 적었지만 편집 전 [기대값 확인] 기록이 없었다. 그래서 orch-verify.js:152~155 judge 가 pass 를 fail('기대값 바로잡음 인정 안 됨')로 바꿨고 orch-verify.js:168 에서 실행한 항목 실패 1건이 되었다. 10:02:11 대상 파일 5개 편집은 되돌려졌다. CSS 복사본은 지금 workbench.js:2790~2791(.dpwait/.ccsp .dpend)과 orchestra.js:178~179(.agdp .dpend)에 남아 있다.",
+    "reason": "운동식 이동은 이미 끝났다. 남은 일은 진자 CSS 1벌 공용화이고 검증 기대값을 지금 값 기준으로 다시 잡아야 한다.",
+    "log": ".vibe\\logs\\2026-12-17T10-02-19_claude_orch.log",
+    "costUsd": 0.8076084,
+    "sec": 49
+  },
+  "supersededBy": "20261217100309_SELF"
 }

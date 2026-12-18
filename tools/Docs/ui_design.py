@@ -1302,13 +1302,30 @@ def cmd_build(sid, part):
     prefix = f'{sid}_{safe_name(D.plan["name"])}_{kind}'
     v = doc_archive.next_version(folder, prefix)
     wb = build_analysis(D) if part == 'analysis' else build_design(D)
-    old = prev_revisions(folder, prefix); rev_sheet(wb, D, old + [[f'{v}.0', D.plan['date'], '화면 소스, 메타 변경 반영' if old else '최초 작성', D.plan['author'], '']])
+    old = prev_revisions(folder, prefix)
+    if part == 'design':  # 사용자 지시 R615(2026-12-16): 화면설계서 개정이력은 최초 작성 1행만 둠. 다시 만들어도 행을 더하지 않고 앞 판 작성일, 작성자 유지
+        first = [r for r in old if r[2] == '최초 작성'][:1] or old[:1]
+        rev_sheet(wb, D, first or [[f'{v}.0', D.plan['date'], '최초 작성', D.plan['author'], '']])
+    else:
+        rev_sheet(wb, D, old + [[f'{v}.0', D.plan['date'], '화면 소스, 메타 변경 반영' if old else '최초 작성', D.plan['author'], '']])
+    if part == 'design':  # 2026-12-16 사용자 지시 화면설계서 용어(R624, 10_RULES_KEEP.md H26): 저장 직전 design_doc_words.json 용어로 바꿈
+        import design_words
+        design_words.apply(wb)
     f = os.path.join(folder, f'{prefix}_v{v}.0.xlsx'); wb.save(f)
     bad = verify_book(f, part, D)
     if bad:
         for x in bad[:50]:
             out('[FAIL] 결과 검사: ' + x)
         os.replace(f, os.path.join(D.d, f'_검사실패_{part}.xlsx')); return 5
+    if part == 'design':  # 저장 뒤 용어 검사. 개정이력 행 수는 R615 대기 안(20261218064022_SELF)에서 다루므로 경고만 냄
+        ww = design_words.check(f)
+        for x in [x for x in ww if x[0] == '개정이력']:
+            out(f'[경고] 용어 검사: {x[0]} {x[1]} {x[2]} | {x[3]}')
+        ww = [x for x in ww if x[0] != '개정이력']
+        if ww:
+            for x in ww[:50]:
+                out(f'[FAIL] 용어 검사: {x[0]} {x[1]} {x[2]} | {x[3]}')
+            os.replace(f, os.path.join(D.d, f'_검사실패_{part}.xlsx')); return 5
     if part == 'design':  # 2026-12-16 사용자 지시 '화면 설계서는 TO-BE 기준'(10_RULES_KEEP.md H25): 본문에 AS-IS 컨트롤 이름, 소스 경로가 나오면 실패
         import doc_basis_check
         bb, _n = doc_basis_check.check_design(sid, [f])

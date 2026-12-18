@@ -3,7 +3,7 @@
   "at": "2026-12-16T12:04:29+09:00",
   "ms": 1797390269064,
   "source": "self",
-  "status": "pending",
+  "status": "apply-failed",
   "sig": "pn 시험 폴더 vm_pn_mes_s 산출물을 지금 mes 팩 to be 권장안 기준으로 다시 생성",
   "title": "P12 시험 폴더 vm_p12_mes_s 산출물을 지금 MES 팩, TO-BE 권장안 기준으로 다시 생성",
   "evidence": "2026-12-16 11:57 scale_compare.json disk_compare.S.diffs 2건: vibe/gen/db/db_design.json gen_only [SYS_CODE, TB_COMPANY], vibe/gen/tobe_proposal.json recommended 생성 SAMWON+react-hook-form+sheetjs, 디스크 SAMWON+wijmo-flexgrid+react-hook-form(파일 시각 2026-12-14 16:48). 기존 안 20261213172915_SELF 의 기대값 '전체 0' 과 실제 L 범위 차이도 이 건으로 메움",
@@ -18,13 +18,156 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-18T09:58:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T09:59:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 118개 파일 통과, 시험 353/354개 파일 통과(PASS 11041, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 09:56:14), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261218_self0959"
+    },
+    {
+      "at": "2026-12-18T10:00:46+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 10:04:30",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T10:04:30+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-18 10:01 반영 전 scale_compare.py = 산출물 대조 차이 2건(S 2, L 0). 10:01 node tools/Harness/generative/flow.js %TEMP%/vm_p12_mes_s --from G2 --test-confirm --until G8 (cwd·VIBE_PROJECT = 시험 폴더) 종료 코드 1, G1~G6 done, 'G7 생성: failed 종료 코드 1', '막힘: G7 종료 코드 1', 2.1초. 반영 뒤 scale_com · AI 편집만 되돌림(대상 파일 0개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-18T10-00-46_20261216120429SELF_claude_orch.log",
+      "sec": 170,
+      "costUsd": 1.3541084000000005,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/vm_multi_project/p0/p0_paths.js",
+        "Doc/vm_multi_project/p12/scale_compare.json",
+        "Doc/vm_multi_project/p4/B1/gate3.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/summary.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/workbench.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "Doc/vm_multi_project/p9/patches/manual/SOURCE.md",
+        "_artifacts/_diagnostics/be_gc.log.1"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261213172915_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797391477629,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797555515907,
+  "autoFp": "a51edbc4ca",
+  "applyStartMs": 1797555646801,
+  "aiEndMs": 1797555817039,
+  "heldFollowups": [
+    {
+      "title": "생성 흐름을 프로젝트 폴더에서 실행할 때 도메인 팩 폴더를 저장소 tools/packs 로 잡기",
+      "evidence": "tools/VibeManager/vm-tobe-propose.js:104-110 packsDomainDir → vm-wizard-model basePaths().packsDir. VIBE_PROJECT = %TEMP%/vm_p12_mes_s 일 때 '%TEMP%/vm_p12_mes_s/tools/packs'(없음). needsFor('MES', S, 모듈 7개) 저장소 경로 = grid.basic,form,excel.io, 시험 폴더 경로 = terminal,realtime,chart,label,gantt(constNeeds)",
+      "targets": [
+        "tools/VibeManager/vm-wizard-model.js",
+        "tools/VibeManager/vm-tobe-propose.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "프로젝트 폴더 아래 tools/packs 가 없으면 constNeeds 로 떨어짐 → 프로젝트 폴더에 팩이 없으면 저장소 tools/packs 를 씀",
+      "verify": "flow.js %TEMP%/vm_p12_mes_s --from G3B --test-confirm --until G6 뒤 python Doc/vm_multi_project/p12/scale_compare.py 산출물 대조 차이: 지금 2(S 2, L 0) → 기대 0",
+      "rollback": "두 파일을 .bak 로 되돌림",
+      "impact": "fix"
+    },
+    {
+      "title": "G7 생성 gen.js 가 생성형 프로젝트에서 cfg.feRoot 없음으로 멈춤",
+      "evidence": "%TEMP%/vm_p12_mes_s/vibe/gen/build.json 화면 6개 gen code 1. node tools/Harness/gen.js WO_LIST(cwd·VIBE_PROJECT = 시험 폴더) 'TypeError [ERR_INVALID_ARG_TYPE]: The \"path\" argument must be of type string. Received undefined at gen.js:252:58'",
+      "targets": [
+        "tools/Harness/gen.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "cfg.feRoot 없으면 path.join 에서 예외 → 생성형 프로젝트의 fe 폴더를 feRoot 로 쓰거나 대조표 병합을 건너뜀",
+      "verify": "flow.js %TEMP%/vm_p12_mes_s --from G7 --test-confirm --until G8 종료 코드: 지금 1(G7 genOk 0/6) → 기대 0, genOk 6/6",
+      "rollback": "gen.js 를 .bak 로 되돌림",
+      "impact": "fix"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-18T10:04:30+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "fail",
+        "note": "python Doc/vm_multi_project/p12/scale_compare.py. 반영 전 10:01 '산출물 대조 차이 2건(S 대조 6개, L 대조 6개)', S = db_design.json gen_only [SYS_CODE, TB_COMPANY], tobe_proposal.json 권장안 생성 SAMWON+react-hook-form+sheetjs, 디스크 SAMWON+wijmo-flexgrid+react-hook-form. 반영 뒤 '산출물 대조 차이 2건', S = tobe_proposal.json 권장안 생성 SAMWON+react-hook-form+sheetjs, 디스크 SAMWON+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt, 필요 기능 gen_only [excel.io, form, grid.basic], disk_only [chart, gantt, label, realtime, terminal]. L 0건. 기대 0과 다름"
+      }
+    ],
+    "changed_files": [
+      "%TEMP%/vm_p12_mes_s/vibe/gen (G2~G6 산출물 다시 생성, G7 build.json blocked, state.json blocked, approvals.jsonl 자동 확정 5건 추가)"
+    ],
+    "verify_result": "2026-12-18 10:01 반영 전 scale_compare.py = 산출물 대조 차이 2건(S 2, L 0). 10:01 node tools/Harness/generative/flow.js %TEMP%/vm_p12_mes_s --from G2 --test-confirm --until G8 (cwd·VIBE_PROJECT = 시험 폴더) 종료 코드 1, G1~G6 done, 'G7 생성: failed 종료 코드 1', '막힘: G7 종료 코드 1', 2.1초. 반영 뒤 scale_compare.py = 산출물 대조 차이 2건(S 2, L 0). db_design.json 차이는 없어짐. tobe_proposal.json 권장안, 필요 기능 차이 2건 남음. 2 → 2, 기대 0 못 채움",
+    "obsolete": null,
+    "note": "before_after 의 다시 생성 명령만으로는 기대 0이 나오지 않음. 원인 = vm-tobe-propose.js:105 packsDomainDir() 가 vm-wizard-model basePaths().packsDir 를 씀. VIBE_PROJECT = 시험 폴더일 때 C:\\Users\\LG\\AppData\\Local\\Temp\\vm_p12_mes_s\\tools\\packs(폴더 없음)를 돌려줌. readPackNeeds 가 null 을 돌려주고 constNeeds(MES 고정 목록 terminal, realtime, chart, label, gantt)로 떨어짐. 저장소 위치에서 실행하는 scale_compare.py:113(cwd=REPO)는 tools/packs/domain/mes/needs.json 을 읽어 grid.basic, form, excel.io 가 나옴. 두 경로를 needsFor 에 넣어 위 두 목록이 나오는 것을 확인함. G7 실패 = tools/Harness/gen.js:252 cfg.feRoot undefined(ERR_INVALID_ARG_TYPE), 화면 6개 같은 오류. 기대값에 닿지 못한다는 사실은 생성 명령을 실행한 뒤에 확인해서 편집 전 [기대값 확인] 줄을 쓰지 못함. 소스 파일은 고치지 않음",
+    "followups": [
+      {
+        "title": "생성 흐름을 프로젝트 폴더에서 실행할 때 도메인 팩 폴더를 저장소 tools/packs 로 잡기",
+        "evidence": "tools/VibeManager/vm-tobe-propose.js:104-110 packsDomainDir → vm-wizard-model basePaths().packsDir. VIBE_PROJECT = %TEMP%/vm_p12_mes_s 일 때 '%TEMP%/vm_p12_mes_s/tools/packs'(없음). needsFor('MES', S, 모듈 7개) 저장소 경로 = grid.basic,form,excel.io, 시험 폴더 경로 = terminal,realtime,chart,label,gantt(constNeeds)",
+        "targets": [
+          "tools/VibeManager/vm-wizard-model.js",
+          "tools/VibeManager/vm-tobe-propose.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "프로젝트 폴더 아래 tools/packs 가 없으면 constNeeds 로 떨어짐 → 프로젝트 폴더에 팩이 없으면 저장소 tools/packs 를 씀",
+        "verify": "flow.js %TEMP%/vm_p12_mes_s --from G3B --test-confirm --until G6 뒤 python Doc/vm_multi_project/p12/scale_compare.py 산출물 대조 차이: 지금 2(S 2, L 0) → 기대 0",
+        "rollback": "두 파일을 .bak 로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "G7 생성 gen.js 가 생성형 프로젝트에서 cfg.feRoot 없음으로 멈춤",
+        "evidence": "%TEMP%/vm_p12_mes_s/vibe/gen/build.json 화면 6개 gen code 1. node tools/Harness/gen.js WO_LIST(cwd·VIBE_PROJECT = 시험 폴더) 'TypeError [ERR_INVALID_ARG_TYPE]: The \"path\" argument must be of type string. Received undefined at gen.js:252:58'",
+        "targets": [
+          "tools/Harness/gen.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "cfg.feRoot 없으면 path.join 에서 예외 → 생성형 프로젝트의 fe 폴더를 feRoot 로 쓰거나 대조표 병합을 건너뜀",
+        "verify": "flow.js %TEMP%/vm_p12_mes_s --from G7 --test-confirm --until G8 종료 코드: 지금 1(G7 genOk 0/6) → 기대 0, genOk 6/6",
+        "rollback": "gen.js 를 .bak 로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true
 }

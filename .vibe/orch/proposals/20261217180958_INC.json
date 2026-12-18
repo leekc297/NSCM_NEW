@@ -1,0 +1,66 @@
+{
+  "id": "20261217180958_INC",
+  "at": "2026-12-17T18:09:58+09:00",
+  "ms": 1797498598081,
+  "source": "incident",
+  "status": "pending",
+  "sig": "vma 자동 압축 중 보낸 프롬프트를 바로 console 에 표시하고 un 감지기를 입력 받은 시각과 console 표시 시각의 차이 로 판정",
+  "title": "VMA 자동 압축 중 보낸 프롬프트를 바로 CONSOLE 에 표시하고 U62 감지기를 '입력 받은 시각과 CONSOLE 표시 시각의 차이'로 판정",
+  "evidence": "events.jsonl 16118줄 claude.autocompact(09:50:43.892) · console.jsonl 7줄 chat user t=1797468708664(09:51:48.664) · workbench.js:1601~1605(/compact 먼저, next 에서 표시) · workbench.js:1622(chat user post) · history.js:194(t = 확장 Date.now) · orch-usercheck.js:2642~2662 extHostBlock(멈춤 구간 안의 user 줄 = 실패)",
+  "targets": [
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "전: 자동 압축 중에는 meta '맥락 N 토큰 … 먼저 압축합니다'만 나오고 사용자 글은 압축이 끝난 뒤(이번 64.8초) 나옴. 감지기는 확장 멈춤 구간 안에 CONSOLE 기록이 있으면 실패로 봄. 후: askClaudeCore 의 자동 압축 분기에서 /compact 전에 chat user(첨부 접두 포함 full)를 먼저 post 하고, next 호출 hmeta 에 userShown:true 를 넘겨 1622줄은 userShown 이면 다시 post 하지 않음. 감지기 extHostBlock 은 claude.autocompact 이벤트 시각(입력 받은 시각)과 다음 user 줄 t 의 차이가 lagSec(기본 10초) 이상이면 실패. 멈춤 구간만으로는 실패로 보지 않고 멈춤은 detail 근거로만 적음",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 표본 2건 추가: (1) autocompact 09:50:43.892 + user 줄 09:51:48.664 = fail (2) autocompact 직후 1초 안 user 줄 = pass. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager, node tools/VibeManager/test/run_all.js. 지금 값: 압축 중 표시 지연 64.8초(1건). 기대값: 0~1초. 반영 전 시험 미측정",
+  "rollback": "workbench.js, orch-usercheck.js, t_orch_usercheck.js 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "U62 첫 감지(ladder.json L2|usercheck-first|U62, 같은 서명 과거 사건 0건). 재현 1건: 자동 압축 2026-12-17 09:50:43 → 표시 09:51:48(64.8초)",
+  "incident": "20261217_105706_R12_ALL",
+  "screen": "",
+  "history": [],
+  "doneProbe": [
+    {
+      "file": "tools/VibeManager/workbench.js",
+      "has": "userShown: true"
+    },
+    {
+      "file": "tools/VibeManager/orch-usercheck.js",
+      "has": "claude.autocompact"
+    },
+    {
+      "file": "tools/VibeManager/test/t_orch_usercheck.js",
+      "has": "U62 자동 압축 표시 지연"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U62"
+    ],
+    "funcs": [
+      {
+        "file": "workbench.js",
+        "fn": "askClaudeCore"
+      },
+      {
+        "file": "orch-usercheck.js",
+        "fn": "extHostBlock"
+      }
+    ],
+    "events": [
+      {
+        "type": "claude.autocompact",
+        "noRunId": false,
+        "running": false,
+        "where": {
+          "win": "vma"
+        }
+      }
+    ]
+  },
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": "앞 차례 대기: 20261218062110_SELF"
+}

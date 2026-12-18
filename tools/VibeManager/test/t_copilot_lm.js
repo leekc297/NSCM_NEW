@@ -46,7 +46,7 @@ const cl = require(path.join(dir, 'copilot-lm')); const vset = require(path.join
   const w = cl.withFiles('질문', [{ path: f1 }, { path: f2 }, { path: path.join(tmp, '없음.txt') }]);
   chk('① 첨부 = 내용 붙임, 100KB 자름, 없는 파일 표시', w.n === 2 && w.text.includes('SELECT 1 FROM DUAL;') && w.text.includes('앞 100KB') && w.text.includes('[첨부 읽기 실패]') && w.text.endsWith('질문'));
   const pieces = []; const r = await cl.ask(vs, { prompt: 'Q', hist: [{ role: 'user', text: 'q0' }, { role: 'assistant', text: 'a0' }], onText: c => pieces.push(c) });
-  chk('① 질의 = 조각 받아 합침, 앞 대화 + 이번 글', r.text === '안녕하세요' && pieces.join('|') === '안녕|하세요' && sent[0].msgs.map(m => m.role + ':' + m.t).join(',') === 'user:q0,assistant:a0,user:Q' && /VIMAESTRO/.test(sent[0].opt.justification));
+  chk('① 질의 = 조각 받아 합침, 앞 대화 + 이번 글', r.text === '안녕하세요' && pieces.join('|') === '안녕|하세요' && sent[0].msgs.map(m => m.role + ':' + m.t).join(',') === 'user:q0,assistant:a0,user:Q' && /VibeManager/.test(sent[0].opt.justification));
   chk('① 오류 글 우리말', /사용 동의/.test(cl.errText({ code: 'NoPermissions', message: 'x' })) && /차단/.test(cl.errText({ code: 'Blocked', message: 'x' })));
 
   // ③ VMU, VMA 채팅 경로

@@ -1,0 +1,31 @@
+{
+ "name": "MaterialByDivisionModal",
+ "screen": "SSP0015",
+ "trigger": "조회조건 Model/Nickname 찾기 버튼",
+ "components": [
+  "MaterialByDivisionModal"
+ ],
+ "title": "Material by Division",
+ "labels": [
+  "Div",
+  "Operation Group",
+  "Material"
+ ],
+ "buttons": [
+  "Search",
+  "Close",
+  "OK"
+ ],
+ "grids": [
+  [
+   "No",
+   "Div.",
+   "Material Code",
+   "Description",
+   "Nickname",
+   "Class Name"
+  ]
+ ],
+ "text": "Material by DivisionDiv​Operation Group​Material​Search총23,437건 NoDiv.Material CodeDescriptionNicknameClass Name140AMDAU0348AISUZU EV-LD Type A 52.6KG 65Ah 200V IsuzISUZU EV-LD[AMDAU]Module Automotive Assembly240AMDMO0001AISUZU EV-LD Type A 55KG 63.1Ah 176V IsuzISUZU MOTORS[AMDMO]Module Mobility & I",
+ "at": "2026-12-17T01:06:36.777Z"
+}

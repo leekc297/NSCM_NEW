@@ -3,7 +3,7 @@
   "at": "2026-12-14T00:50:31+09:00",
   "ms": 1797177031640,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "vmu 창 생성 때 events.jsonl 에 vmu.open 출처 from 포함 기록 추가",
   "title": "VMU 창 생성 때 events.jsonl 에 vmu.open(출처 from 포함) 기록 추가",
   "evidence": "events.jsonl 이벤트 종류 집계에 VMU 창 생성 기록 없음(2026-12-14 측정). .vibe/orch/vma/mxcul68cfbd31b.json 필드는 session, title, by, id, key, at 뿐임. orch-usercheck.js 의 fileOpenSpawnsVmu(U83)가 이 기록을 읽음",
@@ -124,7 +124,115 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T03:57:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T04:00:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10451, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self0357"
+    },
+    {
+      "at": "2026-12-17T04:01:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17 04:04:19",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-17T04:05:54+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 111개 파일 통과, 시험 104개 통과(84.4초), 문장 규칙 위반 2 · 87.9초(검사별 ms 구문 3557, 시험 84361, 문장 규칙 834, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 3개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js, vm-settings-panel.js, workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17 04:05:55",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261217040555_SELF"
+    },
+    {
+      "at": "2026-12-17T04:05:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-17 04:03 · node --check workbench.js, extension.js, vm-settings-panel.js, test/t_vma_restore.js 통과(CHECK_OK) · t_vma_restore.js ALL PASS(반영 전 ALL PASS → 반영 뒤 ALL PASS, vmu.open 시험 7건 PASS) · t_orch_usercheck.js ALL PASS → ALL PASS · t_webview_syntax.js ALL PASS · doc_style: workbench.js 위반 2 · 변경 11개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/extension.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, Doc/_doc_style/t_orch_batch.js.style.csv, Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T04-01-24_20261214005031SELF_claude_orch.log",
+      "sec": 169,
+      "costUsd": 1.2697224000000003,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/_doc_style/t_orch_batch.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_batch.js",
+        "tools/VibeManager/test/t_orch_bjrun.js",
+        "tools/VibeManager/test/t_vma_restore.js",
+        "tools/VibeManager/vm-settings-panel.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T04:08:55+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 107개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-17T04:08:56+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_orbit_runidle.js 실패: exit 1 · PASS 12 · FAIL 6 · FAIL ④ 다 끝났지만 진행 항목 있음(curs) = 칸 보임, 카드 1개 {\"err\":\"bjShow is not defined\",\"sent\":{}} / FAIL ④ 다 끝났지만 진행 항목 있음(cur) = 칸 보임, 카드 1개 {\"err\":\"bjShow is not defined\",\"sent\":{}} / FAIL ④ 항목 남음(대기 구간) = 칸 보임, 카드 1개 {\"err\":\"bjShow is not defined\",\"sent\":{ · AI 편집 되돌림(대상 파일 107개) · 설치 폴더 다시 복사 3개 · 1건씩 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_orbit_runidle.js 실패 줄 3개만 남음(FAIL 6)"
+    },
+    {
+      "at": "2026-12-17T04:09:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T04:12:15+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10451, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self0409"
+    },
+    {
+      "at": "2026-12-17T04:12:46+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T04:12:48+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 쓰지 않음: 다시 쓰기 실패: tools/VibeManager/workbench.js (UNKNOWN)"
+    },
+    {
+      "at": "2026-12-17T04:17:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10456, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 3개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js, vm-settings-panel.js, workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17T04:17:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-17 04:14 실행. node --check workbench.js, extension.js, vm-settings-panel.js = SYNTAX_OK. t_wb_vmu_twin.js ALL PASS(⑤ 5개 추가). t_orch_usercheck.js ALL PASS → ALL PASS. t_webview_syntax.js ALL PASS. doc_style.py: 'workbench.js | 위반 2', 'extension.js | 위반 0', 'vm-settings-panel.js | 위반 0'(반영 전 2, · 변경 6개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/extension.js.style.csv, Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T04-12-48_claude_orch.log",
+      "sec": 119,
+      "costUsd": 1.0337660000000002,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/test/t_wb_vmu_twin.js",
+        "tools/VibeManager/vm-settings-panel.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261212010051_SELF",
@@ -236,5 +344,74 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797448149498,
+  "autoFp": "0eea7cdd13",
+  "applyStartMs": 1797448366688,
+  "aiEndMs": 1797448486983,
+  "verifyJudge": {
+    "at": "2026-12-17T04:14:51+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10456, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261217_self0409",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js",
+    "vm-settings-panel.js",
+    "workbench.js"
+  ],
+  "synced": [
+    "extension.js",
+    "vm-settings-panel.js",
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e 로 C:/Projects/NSCM/.vibe/orch/events.jsonl 의 vmu.open 줄 셈: 반영 전 0 → 반영 뒤 0. 설치 폴더 복사와 창 다시 로드 전이라 실제 기록 없음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node test/t_wb_vmu_twin.js: 'PASS ⑤ vmu.open = 새 VMU 창 1개만 1줄(되살린 창, VMA, VMO 0줄)', 'PASS ⑤ openPath 뒤 2초 안 VMU 창 = from menu.file', 'PASS ⑤ 2초 지난 파일 열기 = from 빈 값', 'PASS ⑤ opts.from 우선', 'PASS ⑤ 열기 3곳이 출처를 남기고 open() 이 기록', ALL PASS"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager: 반영 전 ALL PASS → 반영 뒤 ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/extension.js",
+      "tools/VibeManager/vm-settings-panel.js",
+      "tools/VibeManager/test/t_wb_vmu_twin.js"
+    ],
+    "verify_result": "2026-12-17 04:14 실행. node --check workbench.js, extension.js, vm-settings-panel.js = SYNTAX_OK. t_wb_vmu_twin.js ALL PASS(⑤ 5개 추가). t_orch_usercheck.js ALL PASS → ALL PASS. t_webview_syntax.js ALL PASS. doc_style.py: 'workbench.js | 위반 2', 'extension.js | 위반 0', 'vm-settings-panel.js | 위반 0'(반영 전 2, 0, 0 → 반영 뒤 2, 0, 0). events.jsonl vmu.open 0 → 0(설치 폴더 복사와 다시 로드 전)",
+    "obsolete": null,
+    "note": "workbench.js open() 이 VMU 창 목록에 넣은 직후 orchEv.emit('vmu.open', { wb, key, id, from, file }). VMO, VMA, 되살린 창(opts.panel)은 기록 안 함. extension.js openPath 는 menu.file, vm-settings-panel.js openFile, envOpen 은 settings.file 을 global.__vmLastFileOpen 에 남김. open() 은 opts.from, 없으면 2초 안의 출처를 씀. 판단 함수 vmuOpenEvent 를 _vmuOpenEvent 로 내보내 시험함. 대기 안 10건은 앞선 반영으로 해결된 것을 확인하지 못해 also_resolved 에 넣지 않음. run_all.js 전체 시험은 반영 뒤 게이트에서 VMO 가 돌리므로 실행하지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261214005031_SELF",
+  "earlyClosed": "2026-12-17T04:05:54+09:00",
+  "noWave": true,
+  "appliedMs": 1797448667560,
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

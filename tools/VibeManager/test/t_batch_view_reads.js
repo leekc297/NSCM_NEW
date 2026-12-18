@@ -58,6 +58,11 @@ try {
   chk('propList 결과가 반영 전 함수와 같음', strip(sBefore._propList()) === strip(sAfter._propList()));
   // 지운 파일은 목록에서 빠짐
   fs.unlinkSync(path.join(pd, `${ids[2]}.json`)); chk('지운 파일은 다음 propList 에서 빠짐', !sAfter._propList().some(q => q.id === ids[2]));
+  // 개선안 20261215030339_SELF: view 1번에 대기 줄(batch_requests.json)을 1번만 읽음. 반영 전 대기 줄 8건에 14번
+  const rqF = path.join(vibeDir, 'orch', 'batch_requests.json'); const RQ = []; for (let i = 0; i < 8; i++) RQ.push({ id: `BQ20991201_00000${i}`, title: `요청 ${i}`, at: 'x', after: i % 2 ? 'Doc/x/p4/GATE' : '', gate: i === 2 ? 'Doc/y/GATE' : '', ids: [ids[i]] }); W(rqF, JSON.stringify(RQ));
+  let rqN = 0; const r1 = fs.readFileSync; fs.readFileSync = function (f, ...a) { if (String(f) === rqF) rqN++; return r1.call(fs, f, ...a); };
+  let vq; try { vq = bAfter.view(xOf(sAfter._propList)); } finally { fs.readFileSync = r1; }
+  chk(`view 1번의 대기 줄 파일 읽기 1번(대기 줄 8건, 이번 ${rqN}번)`, rqN === 1 && vq && vq.reqs.length === 8 && vq.reqs.filter(r => r.orphan).length === 4, [rqN, vq && vq.reqs.map(r => r.orphan)]);
 } catch (e) { chk('예외 없음', false, String(e && e.stack || e)); }
 fs.readFileSync = r0;
 try { sAfter.dispose && sAfter.dispose(); sBefore.dispose && sBefore.dispose(); } catch { /* 무시 */ }

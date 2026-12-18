@@ -1,0 +1,116 @@
+{
+  "id": "20261217210011_SELF",
+  "at": "2026-12-17T21:00:11+09:00",
+  "ms": 1797508811300,
+  "source": "self",
+  "status": "applied",
+  "sig": "verify_if_stale.py checklist 최신 여부 판정 자가 시험 추가 db 는 가짜 모듈",
+  "title": "verify_if_stale.py CheckList 최신 여부 판정 자가 시험 추가(DB 는 가짜 모듈)",
+  "evidence": "입력 key S1|tools/Harness/verify/verify_if_stale.py(prio 2, 180줄). 순수 판정 = ts :35, checklist_dir :39-47, asis_of :50-68, file_changes :71-104(사용자 판정 차이, 정적 판정 시각, Excel 저장 시각 +120초 여유, AS-IS 파싱 시각), staleness :107-142(fixlist 없음, 봉투 없음, state 미완료, 문서 단계 미완료, DB 시각 비교, DB 실패면 최신 단정 안 함), running :145-158. DB 접속은 staleness 안 `from dbconn import connect`(:132)라 sys.modules 의 가짜 모듈로 막을 수 있음. page_dir(prereq.py:186-202)는 FE pages 전체를 glob 으로 읽어 모듈 전역에서 막아야 함. engine_selfcheck.py:259-261 은 selftest 본문에 'connect(' 글자가 있으면 시험을 건너뜀. 지금 --selftest 를 넣으면 StopIteration(verify_if_stale.py:163)",
+  "targets": [
+    "tools/Harness/verify/verify_if_stale.py",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: --selftest 분기 없음, 넣으면 StopIteration rc 1. 후: selftest() 를 더함. tempfile 폴더로 global ROOT 를 바꾸고 global page_dir 를 lambda m: '' 로 바꿈. sys.modules['dbconn'] 에 types.SimpleNamespace(**{'connect': _fake}) 를 넣음('connect(' 글자 안 씀). _fake 는 with 문, cursor, execute, fetchone 을 가진 가짜 객체로 (None,), (시작 뒤 datetime,), 예외 3가지를 냄. 끝나면 ROOT, page_dir, sys.modules 를 되돌림. 표본과 기대: ts(0)=='-'. harness.json 이 없으면 checklist_dir()==td/Doc/UI_CHECKLIST, paths.checklistDir 'X/CL' 이면 td/X/CL. ui_design_split.csv(id ZZTEST, asis_id A1)면 asis_of('ZZTEST')=='A1'. map_screen.csv(tobe_id ZZ2, asis_id A2)면 asis_of('ZZ2')=='A2'. 없는 ID 는 그대로. file_changes: 모든 파일이 done_at 이전이면 []. _user_verdicts_direct.csv V-1 FAIL 대 원장 PASS 면 '사용자 판정 1건'. static_verdicts.csv 를 os.utime 으로 done_at+10 이면 '정적 판정 변경'. ZZTEST_x_CheckList_v1.xlsx 가 done_at+60 이면 해당 없음, +200 이면 'CheckList Excel 저장'. Doc/asisfacts/screens/A1/f.txt 가 나중이면 'AS-IS 파싱 결과 변경'. staleness: fixlist 없으면 (False,['CheckList 결과 없음(fixlist.csv)']). 봉투 없으면 '결과 봉투 없음'. state running 이면 '끝나지 않음'. completed 이고 fixlist 가 started 뒤이며 가짜 DB 가 (None,) 이면 (True,[]). DB 가 started 뒤 시각을 주면 4건('PKG DDL 변경' 등). DB 가 예외를 내면 'DB 변경 시각 확인 실패'. running: 잠금 파일이 없으면 None, args 'verify OTHER' 면 None(tasklist 는 부르지 않음). __main__ 에서 main() 앞에 `if '--selftest' in sys.argv: sys.exit(selftest())`. ALL PASS rc 0 또는 SOME FAIL rc 1. 판정, 출력, 종료 코드는 그대로 둠",
+  "verify": "1) python tools/Harness/verify/verify_if_stale.py --selftest: 반영 전 StopIteration rc 1(verify_if_stale.py:163 소스 확인, 실행은 미측정) → 반영 뒤 기대 ALL PASS rc 0. python -m py_compile tools/Harness/verify/verify_if_stale.py rc 0. 표본 뒤집기 확인: Excel 표본 시각을 done_at+200 에서 +60 으로 바꾸면 'CheckList Excel 저장' 사유가 빠져 SOME FAIL rc 1. 2) python tools/Harness/verify/selftest_scan.py --selftest ALL PASS, 실행 결과에서 S1|tools/Harness/verify/verify_if_stale.py 묶음 없어짐(S1 1 감소). 3) python tools/Harness/verify/engine_selfcheck.py SELFTEST_PY 에 verify_if_stale.py 실패 추가 0, 건너뜀 목록(selftest_py_skipped_db)에 verify_if_stale.py 없음(반영 전 미측정)",
+  "rollback": "verify_if_stale.py 에서 selftest() 와 __main__ 의 --selftest 분기를 지움. _ENGINE_MASTER.md 의 해당 한 줄을 지움",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-17T21:18:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T21:19:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10834, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 21:17:39), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261217_self2118"
+    },
+    {
+      "at": "2026-12-17T21:19:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17T21:25:54+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10834, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-17T21:25:54+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-17 21:2x~21:35. verify_if_stale --selftest StopIteration rc 1 → 32/32 ALL PASS rc 0, 뒤집기 사본 31/32 SOME FAIL rc 1. selftest_scan 묶음 47 → 46(verify_if_stale.py 빠짐), --selftest ALL PASS. engine_selfcheck PASS 신규 0, SELFTEST_PY 실행 118, DB 건너뜀 4개에 verify_if_stale.py 없음 · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-17T21-19-36_claude_orch.log",
+      "sec": 170,
+      "costUsd": 1.1975526,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/verify_if_stale.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S1|tools/Harness/verify/verify_if_stale.py",
+  "kind": "fix",
+  "changeKind": "defect",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797509915022,
+  "autoFp": "4bb068057c",
+  "applyStartMs": 1797509976298,
+  "aiEndMs": 1797510146179,
+  "verifyJudge": {
+    "at": "2026-12-17T21:22:32+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 347/347개 파일 통과(PASS 10834, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261217_self2118",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797510354634,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/verify_if_stale.py --selftest: 반영 전 StopIteration rc 1 → 반영 뒤 'PASS 32/32 · ALL PASS' rc 0. py_compile rc 0. Excel 표본 touch(xl, B + 200) → B + 60 임시 사본: 'FAIL Excel 저장 +200: 기대 True · 결과 False', 'PASS 31/32 · SOME FAIL' rc 1(사본 삭제)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/selftest_scan.py: 반영 전 묶음 47개(46번 줄 verify_if_stale.py 180줄 우선순위 3) → 반영 뒤 묶음 46개, verify_if_stale 줄 없음. selftest_scan.py --selftest ALL PASS"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py 21:33: full 44.0초 PASS, SELFTEST_PY 0(신규 0), selftest PY 118개 실행(DB 필요 4개 미실행). Doc/verify/_engine_selfcheck.json meta.selftest_py_skipped_db = gen_param_map.py, orch_event.py, safe_io.py, toolhealth_scan.py 로 verify_if_stale.py 없음, 결과 파일 안 verify_if_stale 언급 0건. 반영 전 값 미측정"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/verify_if_stale.py",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-17 21:2x~21:35. verify_if_stale --selftest StopIteration rc 1 → 32/32 ALL PASS rc 0, 뒤집기 사본 31/32 SOME FAIL rc 1. selftest_scan 묶음 47 → 46(verify_if_stale.py 빠짐), --selftest ALL PASS. engine_selfcheck PASS 신규 0, SELFTEST_PY 실행 118, DB 건너뜀 4개에 verify_if_stale.py 없음",
+    "obsolete": null,
+    "note": "selftest() 는 ROOT 를 임시 폴더로, page_dir 를 lambda m: '' 로, sys.modules['dbconn'] 을 가짜 모듈로 바꾸고 finally 에서 되돌림. 본문에 'connect(' 글자 없음. 가짜 DB 는 (None,), 시작 뒤·앞 시각, 접속·실행·fetch 예외 3가지를 냄. 판정, 출력, 종료 코드 그대로. _ENGINE_MASTER.md 에 12-17 21:35 기록 1줄 추가. 설치 폴더와 CHANGELOG 는 건드리지 않음"
+  },
+  "snap": "prop_20261217210011_SELF"
+}

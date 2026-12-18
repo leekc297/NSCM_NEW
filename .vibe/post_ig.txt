@@ -1,0 +1,48 @@
+PASS 12-10 16:07 BATCH JOB 중 R5 사건: incImmediate true = claude, 세 방식 같음 
+PASS 12-10 16:07 판정은 사건을 바꾸지 않음(incImmediate true) 
+PASS 12-11 11:46 중지(cancel)한 화면의 사람 확인 사건: incImmediate true = skip, 세 방식 같음 
+PASS 12-11 11:46 판정은 사건을 바꾸지 않음(incImmediate true) 
+PASS 12-11 12:05 같은 서명 개선안이 대기 중(묶기는 claudeAction 안 bindPending): incImmediate true = claude, 세 방식 같음 
+PASS 12-11 12:05 판정은 사건을 바꾸지 않음(incImmediate true) 
+PASS 12-11 12:21 R6 서버 응답 없음 = 코드 조치: incImmediate true = code, 세 방식 같음 
+PASS 12-11 12:21 판정은 사건을 바꾸지 않음(incImmediate true) 
+PASS 12-11 13:18 기다리는 사유가 적힌 사건: incImmediate true = claude, 세 방식 같음 
+PASS 12-11 13:18 판정은 사건을 바꾸지 않음(incImmediate true) 
+PASS 12-11 13:50 BATCH JOB 자신의 막힘 사건(R4 BATCH orphan): incImmediate true = claude, 세 방식 같음 
+PASS 12-11 13:50 판정은 사건을 바꾸지 않음(incImmediate true) 
+PASS 12-11 14:26 첫 양보 61분 뒤 R12: incImmediate true = claude, 세 방식 같음 
+PASS 12-11 14:26 판정은 사건을 바꾸지 않음(incImmediate true) 
+PASS 12-10 16:07 BATCH JOB 중 R5 사건: incImmediate false = yield, 세 방식 같음 
+PASS 12-10 16:07 양보 사유 = BATCH JOB 
+PASS 12-10 16:07 판정은 사건을 바꾸지 않음(incImmediate false) 
+PASS 12-11 11:46 중지(cancel)한 화면의 사람 확인 사건: incImmediate false = skip, 세 방식 같음 
+PASS 12-11 11:46 판정은 사건을 바꾸지 않음(incImmediate false) 
+PASS 12-11 12:05 같은 서명 개선안이 대기 중(묶기는 claudeAction 안 bindPending): incImmediate false = yield, 세 방식 같음 
+PASS 12-11 12:05 양보 사유 = BATCH JOB 
+PASS 12-11 12:05 판정은 사건을 바꾸지 않음(incImmediate false) 
+PASS 12-11 12:21 R6 서버 응답 없음 = 코드 조치: incImmediate false = code, 세 방식 같음 
+PASS 12-11 12:21 판정은 사건을 바꾸지 않음(incImmediate false) 
+PASS 12-11 13:18 기다리는 사유가 적힌 사건: incImmediate false = yield, 세 방식 같음 
+PASS 12-11 13:18 양보 사유 = BATCH JOB 
+PASS 12-11 13:18 판정은 사건을 바꾸지 않음(incImmediate false) 
+PASS 12-11 13:50 BATCH JOB 자신의 막힘 사건(R4 BATCH orphan): incImmediate false = claude, 세 방식 같음 
+PASS 12-11 13:50 판정은 사건을 바꾸지 않음(incImmediate false) 
+PASS 12-11 14:26 첫 양보 61분 뒤 R12: incImmediate false = claude, 세 방식 같음 
+PASS 12-11 14:26 판정은 사건을 바꾸지 않음(incImmediate false) 
+PASS 지시가 붙은 R7 자동 조치(코드 조치 다시 안 함) = claude auto 
+PASS 사람이 누른 R6 = code manual 
+PASS 사람이 누른 R7 = claude manual 
+PASS 풀린 사건, 자동 = skip status 
+PASS 풀린 사건, 사람이 누름 = skip ended 
+PASS 없는 사건 = skip none 
+PASS agentAllIncidents false, R12 = outside rule 
+PASS agentAllIncidents false, 사람이 누른 R12 = claude manual 
+PASS agentEnabled false, R12 = skip agentOff 
+PASS agentEnabled false, R6 = code quick 
+PASS VMO 꺼짐, R6 = skip off 
+PASS VMO 꺼짐, R12 = skip off 
+PASS AI 자리 대기 = yield slot, 사유 그대로 
+PASS drain = pickJob('drain') 결과만 따름(규칙, 코드 조치, 양보 판단 없음) 
+PASS parIncTry = pickJob('par') 결과만 따름(규칙, 코드 조치, 양보 판단 없음) 
+PASS prediagTarget = pickJob('prediag') 결과만 따름(규칙, 코드 조치, 양보 판단 없음) 
+ALL PASS

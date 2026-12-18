@@ -102,4 +102,16 @@ try {
     chk('12b 이미 slow-dep 인 S11|L1 = 보류 풂, 다른 안 slow-dep 와 S11|L1 slow 는 그대로', (r12.freed || []).join() === 'J' && !J.park && J.autoWaitMs === 0 && imp.get('N').park.group === 'slow-dep' && imp.get('Q').park.group === 'slow' && !S.list().some(x => x.id === 'J') && S.list().some(x => x.id === 'N'), JSON.stringify(r12) + JSON.stringify(J.park)); }
 } catch (e) { chk('예외', false, e.stack); }
 finally { S.dispose(); try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { } }
+// 개선안 20261213170858_SELF(R587): 항목 소요를 반영 전 점검, AI, 게이트와 대기, PC 절전으로 나눔. 시각 없는 구간 = null(미측정), 다시 세운 안은 시도별로 더함
+try {
+  const B = require(path.join(dir, 'orch-batch')); const t = 1800000000000;
+  const p = { id: 'P', autoMs: t, applyStartMs: t + 10000, aiEndMs: t + 70000, appliedMs: t + 100000 };
+  const r1 = B.phasesOf(p, p, [[t + 20000, t + 50000]]);
+  chk('ph1 점검 10초, AI 60초 중 절전 30초 뺌, 게이트 30초, 가장 긴 구간', r1.check === 10 && r1.ai === 30 && r1.sleep === 30 && r1.gate === 30 && r1.tries === 1 && ['ai', 'gate', 'sleep'].includes(r1.longest), JSON.stringify(r1));
+  const r2 = B.phasesOf({ id: 'Q', autoMs: t }, null, []);
+  chk('ph2 시각 없는 구간 = 미측정(null), 0 으로 적지 않음', r2.check === null && r2.ai === null && r2.gate === null && r2.sleep === null && r2.longest === '', JSON.stringify(r2));
+  const q = { id: 'P2', autoMs: t + 200000, applyStartMs: t + 205000, aiEndMs: t + 225000, appliedMs: t + 230000 };
+  const r3 = B.phasesOf(p, q, []);
+  chk('ph3 다시 세운 안 = 시도별로 더함', r3.tries === 2 && r3.check === 15 && r3.ai === 80 && r3.gate === 35 && r3.longest === 'ai', JSON.stringify(r3));
+} catch (e) { chk('phasesOf 예외', false, e.stack); }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

@@ -1,0 +1,205 @@
+{
+  "id": "20261218025417_INC",
+  "at": "2026-12-18T02:54:17+09:00",
+  "ms": 1797530057745,
+  "source": "incident",
+  "status": "applied",
+  "sig": "반영 세션이 편집 전에 반영할 때 실행 항목마다 반영 전 값을 재어 적게 하고 반영 전부터 어긋난다고 적은 항목은 실패 대신 기대값 바로잡음 대상으로 받음. 끝 보고 글의 객체를 바로잡음 주장으로 읽지 않음",
+  "title": "반영 세션이 편집 전에 반영할 때 실행 항목마다 반영 전 값을 재어 적게 하고, 반영 전부터 어긋난다고 적은 항목은 실패 대신 기대값 바로잡음 대상으로 받음. 끝 보고 글의 객체를 바로잡음 주장으로 읽지 않음",
+  "evidence": ".vibe/orch/proposals/20261216224924_SELF.json history 17:21:00, 17:21:48 진단(기대 30, 1139 / 반영 직전 36, 1377). .vibe/orch/proposals/20261217230712_SELF_2.json verify_items n3 note(SAMWON 17줄, 2026-12-02 수정분, 02:44:16 편집 뒤 측정). readOps 결과 로그 3개 편집 전 주장 0건. orch-verify.js:131 조건부 지시. orch-verify.js:190~201 fixClaims 가 n 없는 객체도 넣음 → history 02:45:41 'vNaN 반영할 때 실행 항목 아님'",
+  "targets": [
+    "tools/VibeManager/orch-verify.js",
+    "tools/VibeManager/test/t_orch_verify_expect.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_verify.js"
+  ],
+  "before_after": "전: 반영 지시는 '나올 수 없으면 [기대값 확인]을 적는다' 조건부(orch-verify.js:131). 반영 세션이 편집 뒤에 어긋남을 알면 fail, 대상 복원. fixClaims 는 '[기대값 확인]' 뒤 첫 객체를 n 확인 없이 넣음. 후: (1) promptLines 의 fixOn 줄 앞에 '대상 파일을 고치기 전에 반영할 때 실행 항목마다 [반영 전 측정] {\"n\":번호,\"pre\":\"측정값\",\"reach\":true|false} 한 줄을 적는다. reach false 면 바로 [기대값 확인]도 적는다'를 넣음. (2) preMeasures(info, list) 를 새로 두어 첫 편집 전 [반영 전 측정] 줄만 n 별로 모음. (3) judge 에서 fail 항목에 첫 편집 전 reach false 측정이 있고 다른 반영할 때 실행 항목 pass 가 1건 이상이면 blocked('기대값이 반영 전부터 어긋남, 반영 전 측정 <pre>')로 받고 post 와 followups 에 남김. 측정이 없거나 reach true 인 fail 은 종전대로 fail. (4) fixClaims 는 o.n 이 숫자이고 was 또는 now 칸이 있는 객체만 넣음. 20261217231132_INC 반영이 끝난 뒤 파일을 다시 읽고 이 부분만 Edit",
+  "verify": "1) node tools/VibeManager/test/t_orch_verify_expect.js: 반영 전 PASS 수 미측정 → 반영 뒤 반영 전 수 + 4, FAIL 0. 추가 시험 = 20261217230712_SELF_2 사례(v1,v2 pass, v3 fail, 편집 전 reach false 측정 있음) → verified true, blocked v3. 같은 사례에서 측정 줄을 편집 뒤 시각으로 옮기면 → verified false, fails v3. 20261216224924_SELF 사례(측정 없음) → verified false(v3, v5) 그대로. fixClaims 에 n 없는 followups 객체 글 → 0건. 2) node -e 로 readOps + fixClaims 를 .vibe/logs/2026-12-18T02-39-37_20261217230712SELF2_claude_orch.log 에 실행: 반영 전 1건(n undefined) → 반영 뒤 0건. 3) node tools/VibeManager/test/run_all.js tools/VibeManager: FAIL 0. 4) node --check tools/VibeManager/orch-verify.js 통과",
+  "rollback": "tools/VibeManager/orch-verify.js, tools/VibeManager/test/t_orch_verify_expect.js 를 반영 전 사본으로 되돌림",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "U21 검증 부류 3건(24시간) 중 같은 원인(반영 전 측정 없음, 편집 전 바로잡음 주장 0건) 반영 실패 2건: 20261216224924_SELF v3,v5, 20261217230712_SELF_2 v3. 사다리 조건 '같은 원인 반영 실패 2건 이상' 참",
+  "incident": "20261218_024647_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T02:55:08+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T02:55:08+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 3개 더함: tools/VibeManager/test/t_orch_hotreload.js, tools/VibeManager/test/t_orch_plans.js, tools/VibeManager/test/t_orch_verify.js"
+    },
+    {
+      "at": "2026-12-18T02:55:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10916, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 02:53:18), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0255"
+    },
+    {
+      "at": "2026-12-18T02:55:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 02:58:54",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T02:58:54+09:00",
+      "by": "VMO",
+      "what": "기대값 바로잡음 인정 안 함: vNaN 반영할 때 실행 항목 아님 / vNaN 반영할 때 실행 항목 아님 / vNaN 반영할 때 실행 항목 아님"
+    },
+    {
+      "at": "2026-12-18T02:59:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 7개 파일 통과, 시험 4개 통과(6.6초), 문장 규칙 위반 0 · 6.8초(검사별 ms 구문 211, 시험 6628, 문장 규칙 175, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-verify.js"
+    },
+    {
+      "at": "2026-12-18 02:59:02",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261218025902_SELF"
+    },
+    {
+      "at": "2026-12-18T02:59:02+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건, 게이트 판정 1건. 2026-12-18 02:58. (1) t_orch_verify_expect.js PASS 34 · FAIL 0 → PASS 38 · FAIL 0. (2) SELF2 로그 fixClaims 1건(n undefined) → 0건. (4) node --check OK. 고친 모듈 시험: run_all.js --only t_orch_hotreload,t_orch_plans,t_orch_verify,t_orch_verify_expect → 'ALL OK  파일 4/4  PASS 191  FAIL 0'(t_orch_verify_expect  · 변경 6개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/REPORT.md.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T02-55-32_20261218025417INC_claude_orch.log",
+      "sec": 198,
+      "costUsd": 1.5294544000000003,
+      "files": [
+        "Doc/_doc_style/REPORT.md.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-verify.js",
+        "tools/VibeManager/test/t_orch_verify_expect.js",
+        "Doc/vm_multi_project/proj_cfg/GATE_PASS",
+        "Doc/vm_multi_project/proj_cfg/REPORT.md"
+      ]
+    },
+    {
+      "at": "2026-12-18T03:01:43+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 116개 파일 통과, 시험 350/350개 파일 통과(PASS 10920, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "doneProbe": [
+    {
+      "file": "tools/VibeManager/orch-verify.js",
+      "has": "const PRE_TAG = '[반영 전 측정]';"
+    },
+    {
+      "file": "tools/VibeManager/test/t_orch_verify_expect.js",
+      "has": "반영 전 측정 reach false → blocked"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U21|검증"
+    ],
+    "funcs": [
+      {
+        "file": "orch-verify.js",
+        "fn": "promptLines"
+      },
+      {
+        "file": "orch-verify.js",
+        "fn": "judge"
+      },
+      {
+        "file": "orch-verify.js",
+        "fn": "fixClaims"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "changeKind": "defect",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797530106473,
+  "autoFp": "4e6aad42c2",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_verify.js"
+  ],
+  "applyStartMs": 1797530132897,
+  "aiEndMs": 1797530330555,
+  "verifyJudge": {
+    "at": "2026-12-18T02:58:54+09:00",
+    "verified": true,
+    "text": "실행 통과 3건, 게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 7개 파일 통과, 시험 4개 통과(6.6초), 문장 규칙 위반 0 · 6.8초(검사별 ms 구문 211, 시험 6628, 문장 규칙 175, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0255",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-verify.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797530341564,
+  "synced": [
+    "orch-verify.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_verify_expect.js tools/VibeManager: 반영 전 02:55 'PASS 34 · FAIL 0' → 반영 뒤 02:58 'PASS 38 · FAIL 0'(+4). 추가 시험 4건 PASS: '20261217230712_SELF_2 편집 전 reach false 측정 = verified true, blocked v3, post, 기대값 바로잡기 추가 항목', '같은 사례 측정 줄 편집 뒤(190 > 182) 또는 reach true = verified false, fails v3', '20261216224924_SELF 측정 없음 = 종전대로 verified false, fails v3, v5', 'fixClaims 에 n 없는 followups 객체 글 = 0건 ...'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node -e readOps + fixClaims, 대상 .vibe/logs/2026-12-18T02-39-37_20261217230712SELF2_claude_orch.log: 반영 전 02:55 '1 [{at:205, keys:title,evidence,targets,...}]'(n undefined) → 반영 뒤 02:58 'readOps ok true fixClaims 0'"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orch-verify.js → 'node --check OK'(02:58:19)"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "전체 시험 run_all.js(인자 없음)는 다른 안 편집이 섞여 실행하지 않음. 묶음 끝에 VMO 게이트가 판정함"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-verify.js",
+      "tools/VibeManager/test/t_orch_verify_expect.js"
+    ],
+    "verify_result": "2026-12-18 02:58. (1) t_orch_verify_expect.js PASS 34 · FAIL 0 → PASS 38 · FAIL 0. (2) SELF2 로그 fixClaims 1건(n undefined) → 0건. (4) node --check OK. 고친 모듈 시험: run_all.js --only t_orch_hotreload,t_orch_plans,t_orch_verify,t_orch_verify_expect → 'ALL OK  파일 4/4  PASS 191  FAIL 0'(t_orch_verify_expect PASS 39 는 끝 합계 줄까지 센 값). 문장 규칙: python tools/Docs/doc_style.py tools/VibeManager/orch-verify.js --quiet → 'orch-verify.js | 문장 61 | 위반 0 |'(반영 전 0 → 0).",
+    "obsolete": null,
+    "note": "호출처 orch-improve.js:1725~1726 은 targets 밖이라 고치지 않음. 반영 전 측정은 expectFixes 반환 fixes Map 의 .pre 속성으로 judge 에 넘김(judge 는 opt.pre 도 받음). 기대값 반영 전부터 어긋난 항목은 findings 에 preMismatch 표시로 넣어 기존 findingFollowups 경로로 '기대값 바로잡기 vN' 추가 항목이 됨. summary 는 이 건을 '찾은 결함'에서 빼고 '기대값 반영 전부터 어긋남 N건'으로 셈. orch-verify.js 는 이 안 자체의 대상이라 다른 작업 충돌 해당 없음.",
+    "followups": [
+      {
+        "title": "orch-improve 가 반영 전 측정을 judge 에 직접 넘기고 기대값 반영 전부터 어긋남을 '찾은 결함'과 나눠 기록",
+        "evidence": "tools/VibeManager/orch-improve.js:1726 judge 호출은 fixes 만 넘김(이번 반영은 fixes.pre 속성으로 우회). orch-improve.js:1731~1732 는 vj.findings 전체를 '작업 결과: 찾은 결함 N건'으로 기록해 preMismatch 항목도 결함으로 셈",
+        "targets": [
+          "tools/VibeManager/orch-improve.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: judge(vItems, out, { gated, fixes }) 이고 findings 전체를 '찾은 결함'으로 기록. 후: judge 에 opt.pre = fx.pre 를 넘기고 findings 중 preMismatch 는 '기대값 반영 전부터 어긋남 N건'으로 따로 기록",
+        "verify": "node tools/VibeManager/test/run_all.js tools/VibeManager --only t_orch_verify_expect,t_orch_verify FAIL 0. 반영 전 미측정",
+        "rollback": "orch-improve.js 를 반영 전 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261218025417_INC",
+  "earlyClosed": "2026-12-18T02:59:01+09:00"
+}

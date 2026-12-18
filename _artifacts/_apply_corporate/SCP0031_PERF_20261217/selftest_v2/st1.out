@@ -1,0 +1,173 @@
+== mkT 공백 차이 rc 0
+세션이 변경되었습니다.
+패키지가 생성되었습니다.
+패키지 본문이 생성되었습니다.
+PACKAGE VALID
+PACKAGE BODY VALID
+      1826
+== mark rc 0
+세션이 변경되었습니다.
+mark 0
+lines 1826
+== 00_PRECHECK rc 0
+세션이 변경되었습니다.
+입력한 문자는 14999 문자에서 잘렸습니다.
+SP2-0027: 입력이 너무 깁니다 (> 4999 문자) - 줄 무시
+도움말: https://docs.oracle.com/error-help/db/sp2-0027/
+SP2-0027: 입력이 너무 깁니다 (> 4999 문자) - 줄 무시
+도움말: https://docs.oracle.com/error-help/db/sp2-0027/
+SP2-0027: 입력이 너무 깁니다 (> 4999 문자) - 줄 무시
+도움말: https://docs.oracle.com/error-help/db/sp2-0027/
+VQ|HEAD|SCP0031|PERF_V2_00|ZIOUI1|SYSTEM|스키마 SCM_MGR|2026-12-17 18:37:00
+VQ|P1|PACKAGE|VALID|LAST_DDL 2026-12-17 18:36:59
+VQ|P1|PACKAGE BODY|VALID|LAST_DDL 2026-12-17 18:36:59
+VQ|P2|이번 변경 표시 줄|0줄|0줄 = 적용 전, 4줄 = 적용됨
+VQ|P2|BODY 줄|1826줄|사내 적용 전 1822줄, 적용 뒤 1826줄
+VQ|P3|사내 원문과 비교|다름|첫 차이 클라우드 1줄|사내 원문 본문 끝|비교 줄 클라우드 1748, 사내 0
+VQ|P3|클라우드 1줄|PACKAGE BODY PKG_SCP0031_T
+VQ|P3|클라우드 2줄|IS
+VQ|P3|클라우드 3줄|/*
+VQ|P3|클라우드 4줄| * Program ID   : PKG_SCP0031_T
+VQ|P3|클라우드 5줄| * Description  : SCP0031 Global PSI
+VQ|END|2026-12-17 18:37:01
+== 10_PATCH rc 0
+세션이 변경되었습니다.
+입력한 문자는 14999 문자에서 잘렸습니다.
+SP2-0027: 입력이 너무 깁니다 (> 4999 문자) - 줄 무시
+도움말: https://docs.oracle.com/error-help/db/sp2-0027/
+SP2-0027: 입력이 너무 깁니다 (> 4999 문자) - 줄 무시
+도움말: https://docs.oracle.com/error-help/db/sp2-0027/
+SP2-0027: 입력이 너무 깁니다 (> 4999 문자) - 줄 무시
+도움말: https://docs.oracle.com/error-help/db/sp2-0027/
+    V_BODY CLOB;
+    *
+47행에 오류:
+ORA-06550: 줄 47, 열5:PLS-00103: 심볼 "V_BODY"를 만났습니다 다음 중 하나가 기대될 때:    begin function
+pragma procedure
+도움말: https://docs.oracle.com/error-help/db/ora-06550/
+== mark rc 0
+세션이 변경되었습니다.
+mark 0
+lines 1826
+== diff rc 0
+세션이 변경되었습니다.
+155
+177
+190             -- 실적 보여줌
+196		V_FROM_RESULT := TO_CHAR(ADD_MONTHS(TO_DATE(P_PLAN_START_YYYYMMDD, 'YYYYMMDD'), 6), 'YYYYMMDD');
+237		 , RANK() OVER (ORDER BY CELL_ITEM_ID ASC) AS RANK_NO
+256	     WHERE A.RANK_NO IN (SELECT B.RANK_NO
+274		 , SORT_ORDER_NO
+308	       AND S.COLUMN_NAME(+) = 'SHIP_REQ'
+313	    /********************************************************************************
+316         --생산/출하 실적 Temp Table
+325		     , ITEM_ID
+327		     , TO_SITE2
+362		       --SET @mEXEC = @mEXEC + '			, ISNULL(U.sort_order_no, M.SORT_ORDER_NO) SORT_ORDER_NO'+CHAR(10);
+365		     , A.BOD_ID
+384		   AND (TRIM(P_FROM_SITE) IS NULL
+390			OR NVL(NULLIF(A.TO_SITE, ''), '-') IN (SELECT TOKEN
+399		     , OPERATION_GROUP
+412		     , YYYYMM
+417		     , BOD_ID
+429		     , A.FROM_BOH_QTY
+439		       --SET @mEXEC = @mEXEC + '			, ISNULL(U.sort_order_no, M.SORT_ORDER_NO) SORT_ORDER_NO'+CHAR(10);
+440		     , M.SORT_ORDER_NO
+444		     , A.ATTRIBUTE10 -- P:1, A:2
+456		     , SCP_ANL_PSI_GLOBAL A
+463		   AND A.PLAN_START_YYYYMMDD = P_PLAN_START_YYYYMMDD
+470			OR UPPER(TRIM(P_FROM_SITE)) = 'ALL'
+474			OR UPPER(TRIM(P_TO_SITE)) = 'ALL'
+476								 FROM TABLE(UF_FX_STRING_SPLIT(P_TO_SITE, ','))));
+480	    -----------------------------------------------------------
+485	     * 1. Line Load(%) Temp
+486	     ********************************************************************************/
+491		 , FROM_SITE
+499		 , ISO_WEEK
+500		 , WEEK_YYYYMMDD
+512		 , O.ISO_WEEK
+516		 , SCM_SYS_CALENDAR_M O
+529	       AND A.ATTRIBUTE9 	 = E.OPERATION_ID
+540		   --AND (@v_cnt_usr_measure = 0 OR ISNULL(U.sort_order_no,0)>0)
+546		    , A.ATTRIBUTE9
+547		    , A.TRANSPORT_MODE_LINE
+557
+559		  INTO GT_SCP0031_RESULT
+574		     , BOD_ID
+575		     , ATTRIBUTE9
+577		     , ATTRIBUTE3)
+578		SELECT DISTINCT A.DIVISION_ID
+579		     , A.OPERATION_GROUP
+582		     , A.TO_SITE
+594		     , A.ATTRIBUTE10
+599
+602	    -- Line Load(%) Insert
+607		 , CELL_ITEM_ID
+610		 , TO_SITE2
+620		 , QTY
+623		 , COLUMN_LABEL_NAME
+636		 , A.TO_SITE
+643		 , 'LINE_TOTAL_LOAD_ENGINE' AS MEASURE
+658		 , B.WEEK_YYYYMMDD
+659		 , B.MONTH_YYYYMMDD
+665	       AND A.OPERATION_GROUP	 = B.OPERATION_GROUP
+668	       AND A.TRANSPORT_MODE_LINE = B.TRANSPORT_MODE_LINE
+673 	INSERT INTO #TblDynamicPivot_SCP0031
+677 		   , A.ITEM_ID
+680 		   , A.FROM_BOH_QTY
+683 		   , A.TRANSPORT_MODE_LINE
+689 		   , A.iso_week
+690 		   --, ISNULL(U.sort_order_no, M.SORT_ORDER_NO) SORT_ORDER_NO -- 수정
+692 		   , M.COLUMN_LABEL_NAME
+697 	FROM #TblDynamicPivot_SCP0031 A WITH(NOLOCK)
+704 		AND A.B_yyyymmdd = B.B_yyyymmdd
+710	    INSERT
+725		 , B_YYYYMMDD
+734		 , ATTRIBUTE10
+740		 , A.TO_SITE
+755		 , A.BOD_ID
+757		 , A.ATTRIBUTE10
+763 --	      INTO GT_SCP0031_MAIN  --	2026.11.27 AJS
+768		 , ITEM_ID
+786		 , ATTRIBUTE10
+796		 , INCOTERMS
+799		 , MEASURE
+804		 , '-' AS ISO_WEEK
+805		 , SORT_ORDER_NO
+820		    , INCOTERMS
+823		    , MEASURE
+830		    , WEEK_YYYYMMDD
+834	    INSERT
+838		 , OPERATION_GROUP
+870		 , TRANSPORT_MODE_LINE
+886		    , CELL_ITEM_ID
+900		    , ATTRIBUTE10
+906
+914		     , ITEM_ID
+916		     , TO_SITE2
+919		     , INCOTERMS
+921		     , TRANSPORT_MODE_LINE
+931		     , ATTRIBUTE9
+942		     , A.INCOTERMS
+945		     , A.MEASURE
+948		     , C.BASIS_YYYYMM AS YYYYMM
+959		     , SCM_SYS_CALENDAR_M C
+964		   AND R.ITEM_ID	     = B.ITEM_ID(+)
+970		   AND A.ITEM_ID	     = R.ITEM_ID
+983                     OR R.OPERATION_ID IN (--외주PACKER의 업체코드
+1002		      , TO_BOH_QTY
+1015		      , BOD_ID
+1016		      , ATTRIBUTE9
+1017		      , ATTRIBUTE10
+1035		      , SUBSTR(C.BASIS_YYYYMM, -4)||C.ISO_WEEK AS ISO_WEEK
+1040		      , A.ATTRIBUTE10
+1042		   FROM SCM_DNM_EXFACTORY_RESULT R
+1047		    AND B.SCM_SITE_ID(+)      = R.TO_SCM_SITE_ID
+1056		    AND R.EXFACTORY_DATE      < V_TO_RESULT
+1071		      , TO_BOH_QTY
+1077		      , B_YYYYMMDD
+1082		      , SORT_ORDER_NO
+1109		      , A.ATTRIBUTE10
+1113			--JOIN SCM_MST_SITE b on b.scm_site_id = r.PLANT_SITE_ID and b.site_type='PLANT'
+1123		    AND R.DIVISION_ID = P_DIVISION_ID
+1135	       IN

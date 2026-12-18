@@ -3,7 +3,7 @@
   "at": "2026-12-13T09:20:14+09:00",
   "ms": 1797121214436,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "설정 화면에서 작업 이력 자동 수집을 바꾸면 열린 vmo 창의 이력 탭 체크 상자도 바로 맞춤",
   "title": "설정 화면에서 작업 이력 자동 수집을 바꾸면 열린 VMO 창의 이력 탭 체크 상자도 바로 맞춤",
   "evidence": "tools/VibeManager/workbench.js:4947 이력 탭에서 바꿀 때만 postHist 를 부름. tools/VibeManager/vm-settings-panel.js:243 설정 저장 뒤 열린 창에 알리는 것은 작업 모드(broadcastWorkMode)뿐임. 이력 탭은 다음 이력 갱신 때 값이 맞춰짐",
@@ -119,7 +119,54 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T07:32:10+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T07:32:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10623, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:31:54), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261217_self0732"
+    },
+    {
+      "at": "2026-12-17T07:32:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17 07:35:39",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-17T07:35:41+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 검증 실패: 실행한 항목 실패 1건(v3). 2026-12-17 07:4x 실행. t_vm_settings_env.js: PASS 80 FAIL 0 → PASS 81 FAIL 0, ALL PASS. node --check workbench.js, vm-settings-panel.js: CHECK_OK. run_all.js --only 112개: 'ALL OK  파일 112/112  PASS 4852  · 대상 파일 102개 복원(workbench.js AI 편집 1건만 되돌림(반영 전과 같음) / vm-settings-panel.js AI 편집 1건만 되돌림(반영 전과 같음) / t_vm_settings_env.js AI 편집 1건만 되돌림(반영 전과 같음)) · 대상 밖 변경 Doc/_doc_style/workbench.js.style.csv 는 AI 가 고치지 않아 그대로 남음",
+      "kind": "fail",
+      "cause": "검증",
+      "log": ".vibe\\logs\\2026-12-17T07-32-36_20261213092014SELF_claude_orch.log",
+      "sec": 179,
+      "costUsd": 0.9566232,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/test/t_vm_settings_env.js",
+        "tools/VibeManager/vm-settings-panel.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T07:36:53+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261217073653_SELF 로 다시 올림(자동 반영). 원인 검증 기대값을 고정 숫자로 적은 것이 원인임. 개선안 verify 는 'PASS 61 → 기대 PASS 62' 로 적혀 있었음. 2026-12-17 07:4x 반영 직전 t_vm_settings_env.js 출력은 PASS 80, FAIL 0, 반영 뒤 PASS 81, FAIL 0, ALL PASS 였음. 개선안 작성 뒤 다른 작업이 시험 19개를 더함(result.verify_items n=3 '기대값 바로잡음 인정 안 됨'). 구문 검사와 run_all.js 112/112(PASS 4852, FAIL 0)는 통과했고 gate null 이라 새로 어긋난 항목 없음. history 07:35:41 에 대상 3개 파일 반영 전으로 복원됨. tools/VibeManager/vm-settings-panel.js:250 에는 지금도 broadcastWorkMode 호출만 있어 개선안 내용은 미해소임"
+    },
+    {
+      "at": "2026-12-17 07:36:53",
+      "by": "VMO",
+      "what": "보관한 추가 항목 1건은 고친 안 20261217073653_SELF 에 포함됨(등록 안 함): 개선안 20261213092014_SELF verify 기대값 바로잡음(PASS 62 → 81)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261212020217_SELF",
@@ -225,5 +272,75 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797460328771,
+  "autoFp": "a36d696b4f",
+  "applyStartMs": 1797460356696,
+  "aiEndMs": 1797460536118,
+  "verifyJudge": {
+    "at": "2026-12-17T07:35:40+09:00",
+    "verified": false,
+    "text": "실행 통과 2건, 실패 1건",
+    "why": "실행한 항목 실패 1건(v3)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_vm_settings_env.js tools/VibeManager 실행. 출력 끝 'ALL PASS'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 같은 명령 출력 PASS 줄 80, FAIL 줄 0, ALL PASS. 적힌 61 은 지금 시험 수와 다름. 열린 창 알림 시험 없음 확인"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "expect": "PASS 81, FAIL 0",
+        "note": "기대값 바로잡음 인정 안 됨. 반영 뒤 PASS 줄 81, FAIL 줄 0. 새 줄 'PASS 작업 이력 자동 수집 바꾸면 열린 VMO 창 이력 탭 맞춤(broadcastHistory → postHist)'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/vm-settings-panel.js",
+      "tools/VibeManager/test/t_vm_settings_env.js"
+    ],
+    "verify_result": "2026-12-17 07:4x 실행. t_vm_settings_env.js: PASS 80 FAIL 0 → PASS 81 FAIL 0, ALL PASS. node --check workbench.js, vm-settings-panel.js: CHECK_OK. run_all.js --only 112개: 'ALL OK  파일 112/112  PASS 4852  FAIL 0  재실행 0 ... 74.3s'. doc_style.py --quiet: 'workbench.js | 문장 839 | 위반 2', 'vm-settings-panel.js | 문장 21 | 위반 0' (반영 전 2, 0 → 반영 뒤 2, 0)",
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [
+      {
+        "title": "개선안 20261213092014_SELF verify 기대값 바로잡음(PASS 62 → 81)",
+        "evidence": "반영 전 t_vm_settings_env.js 출력 PASS 80. 개선안 작성 뒤 시험이 19개 늘어 적힌 지금 값 61 과 다름",
+        "targets": [],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "기대값 PASS 62, FAIL 0 → PASS 81, FAIL 0",
+        "verify": "node tools/VibeManager/test/t_vm_settings_env.js tools/VibeManager. 지금 PASS 81, FAIL 0",
+        "rollback": "기록만 바꿈. 되돌릴 파일 없음",
+        "impact": "fix"
+      }
+    ],
+    "note": "extension.js 는 targets 밖이라 api 에 broadcastHistory 를 넣지 않음. vm-settings-panel.js 가 api.broadcastHistory 가 없으면 require('./workbench').broadcastHistory 를 씀. 확장 안에서는 모듈 캐시라 열린 orchWB 와 같은 인스턴스임. 저장 실패(r.ok false)면 부르지 않음. 대기 안 10건 중 5건은 grep 결과 미해결(jrm.start(rec.job) 1건, dropAsisSteps(item.steps) 1건, orch-awake 0건, Thinking… 2건, orch-busy note 동기 호출 2건). 나머지 5건(R407 추천 글 거르기, R448 빈 결론 추천 글, R550 새 세션 CONSOLE 지우기, R553 고정 프롬프트 상자 윤곽, 초록 고정값)은 확인하지 않아 also_resolved 에 넣지 않음. 창 다시 로드 뒤 실제 창 동작은 확인하지 않음."
+  },
+  "restored": true,
+  "repair": {
+    "at": "2026-12-17T07:36:52+09:00",
+    "decision": "revise",
+    "cause": "검증 기대값을 고정 숫자로 적은 것이 원인임. 개선안 verify 는 'PASS 61 → 기대 PASS 62' 로 적혀 있었음. 2026-12-17 07:4x 반영 직전 t_vm_settings_env.js 출력은 PASS 80, FAIL 0, 반영 뒤 PASS 81, FAIL 0, ALL PASS 였음. 개선안 작성 뒤 다른 작업이 시험 19개를 더함(result.verify_items n=3 '기대값 바로잡음 인정 안 됨'). 구문 검사와 run_all.js 112/112(PASS 4852, FAIL 0)는 통과했고 gate null 이라 새로 어긋난 항목 없음. history 07:35:41 에 대상 3개 파일 반영 전으로 복원됨. tools/VibeManager/vm-settings-panel.js:250 에는 지금도 broadcastWorkMode 호출만 있어 개선안 내용은 미해소임",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-17T07-35-52_claude_orch.log",
+    "costUsd": 0.7689577999999999,
+    "sec": 60
+  },
+  "supersededBy": "20261217073653_SELF"
 }

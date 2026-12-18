@@ -1,0 +1,25 @@
+{
+  "id": "20261217012018_INC",
+  "at": "2026-12-17T01:20:18+09:00",
+  "ms": 1797438018229,
+  "source": "incident",
+  "status": "pending",
+  "sig": "만든 뒤 다른 작업으로 이미 반영된 안 대상 시험 폴더 n n 반영본 반영 세션 n개 원인 확인",
+  "title": "만든 뒤 다른 작업으로 이미 반영된 안(대상 시험 폴더, 12-13 반영본) 반영 세션 3개 원인 확인",
+  "evidence": "S17|T3 중 20261213192202_SELF(12-13 self1958 백업부터 변경 있음), 20261213172912_SELF(%TEMP%/vm_p12_mes_s 12-14 16:48 재생성), 20261214163429_SELF(12-16 09:16 다른 반영이 flow_test.py 변경). 3개 2.4M 토큰",
+  "targets": [
+    "tools/VibeManager/orch-improve.js"
+  ],
+  "before_after": "미정. 반영 전 대상 파일이 안 작성 뒤 바뀌었는지(파일 시각, CHANGELOG 절) 코드로 먼저 가르는 방법 확인",
+  "verify": "반영 전 미측정",
+  "rollback": "추가 항목 반려",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261216_234918_R12_ALL_2",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": "앞 차례 대기: 20261217052729_SELF"
+}

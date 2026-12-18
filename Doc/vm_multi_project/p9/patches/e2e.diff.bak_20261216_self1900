@@ -1,0 +1,228 @@
+diff --git a/tools/E2E/extract-role-users.py b/tools/E2E/extract-role-users.py
+--- a/tools/E2E/extract-role-users.py
++++ b/tools/E2E/extract-role-users.py
+@@ -24,7 +24,7 @@
+ try:
+     sys.path.insert(0, os.path.join(HERE, '..', 'Harness')); import vibe_ctx; ROOT = vibe_ctx.project_root()
+ except Exception:
+-    ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
++    ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness'))
+ ROLES = {'SCP': ['SCP Planner', 'SCP Tester', 'SCM Viewer', 'ADMIN', 'SCM PI Admin'], 'SSP': ['SSP ADMIN', 'SSP Planner', 'SSP Viewer']}
+ FAMILIES = ['40', '81', '82']
+ TODAY = datetime.date.today().strftime('%Y%m%d')
+diff --git a/tools/E2E/fixtures/test.ts b/tools/E2E/fixtures/test.ts
+--- a/tools/E2E/fixtures/test.ts
++++ b/tools/E2E/fixtures/test.ts
+@@ -14,7 +14,7 @@
+   try {
+     // eslint-disable-next-line @typescript-eslint/no-require-imports
+     return (require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')) as { projectRoot: () => string }).projectRoot();
+-  } catch { return path.join(__dirname, '..', '..', '..'); }
++  } catch { return require(require('path').join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot(); }
+ })();
+ 
+ // 2026-11-06(속도 개선 ① 계측): 테스트 1건의 시간을 구간별로 잰다 — 로그인 · 화면 열기 · 조회 · 고정 대기(page.waitForTimeout) · 나머지(본문).
+diff --git a/tools/E2E/lib/asisdelete.selftest.js b/tools/E2E/lib/asisdelete.selftest.js
+--- a/tools/E2E/lib/asisdelete.selftest.js
++++ b/tools/E2E/lib/asisdelete.selftest.js
+@@ -1,6 +1,6 @@
+ // asisDeleteNewOnly(newrow.ts) ↔ asis_delete.py 전 화면 일치 + 변이 입증(2026-11-09 T173) · 불일치·실패 1건이라도 있으면 exit 1
+ const fs = require('fs'), path = require('path'), cp = require('child_process');
+-const ROOT = path.join(__dirname, '..', '..', '..');
++const ROOT = require(require('path').join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const ts = require(path.join((() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')), r = c.projectRoot(), fe = ((((c.loadProject(r) || {}).data || {}).paths) || {}).fe || 'nscm-fe'; const d = path.isAbsolute(fe) ? fe : path.join(r, fe); return require('fs').existsSync(path.join(d, 'node_modules', 'typescript')) ? d : path.join(__dirname, '..', '..', '..', 'nscm-fe'); } catch { return path.join(ROOT, 'nscm-fe'); } })(), 'node_modules', 'typescript')); // VMO 20261202234727_SELF: FE 폴더 = vibe-ctx.js projectRoot + project.json paths.fe(NSCM = 종전 nscm-fe 폴더), 모듈 읽기 실패면 종전 경로. VMO 20261205185346_SELF: 그 폴더에 typescript 없으면 도구 저장소 nscm-fe
+ const src = fs.readFileSync(path.join(__dirname, 'newrow.ts'), 'utf8');
+ const m = { exports: {} }; new Function('module', 'exports', 'require', ts.transpileModule(src, { compilerOptions: { module: 'commonjs', target: 'es2020' } }).outputText)(m, m.exports, require);
+diff --git a/tools/E2E/lib/authprobe.ts b/tools/E2E/lib/authprobe.ts
+--- a/tools/E2E/lib/authprobe.ts
++++ b/tools/E2E/lib/authprobe.ts
+@@ -7,7 +7,7 @@
+ import { pickOnly } from './multisel';
+ import type { Nscm } from './nscm';
+ 
+-const ROOT = path.resolve(__dirname, '..', '..', '..');
++const ROOT = require(require('path').join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ export type Verdict = 'PASS' | 'FAIL' | 'NA' | 'ERROR' | '판정필요';
+ export type EgRes = { eg: string; screen: string; target: string; ctx: string; result: Verdict; expected: string; actual: string; asis: string; note?: string };
+ export type AsisState = { ctl: string; prop: 'enabled' | 'visible'; val: boolean; cond: string; phase: 'load' | 'change' | 'other'; method: string; stmt: number; ref: string; labels: string[]; isButton: boolean };
+diff --git a/tools/E2E/lib/condeval.ts b/tools/E2E/lib/condeval.ts
+--- a/tools/E2E/lib/condeval.ts
++++ b/tools/E2E/lib/condeval.ts
+@@ -33,7 +33,7 @@
+ export function factsCtx(): { dir: string; na: string } {
+   if (FACTS) return FACTS;
+   const tools = path.resolve(__dirname, '..', '..');
+-  let f = { dir: path.join(tools, '..', 'Doc/asisfacts'), na: '' };
++  let f = { dir: require('path').join(require(require('path').join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot(), 'Doc', 'asisfacts'), na: '' };
+   try {
+     const c = require(path.join(tools, 'VibeManager', 'vibe-ctx.js')); const r = c.resolve({ cwd: process.cwd() }); const st = c.stageApplies(r, 2);
+     const isNew = (c.NEW_KINDS || []).includes(r.project.kind);
+@@ -263,7 +263,7 @@
+ /** 로그인 계정의 그룹 컨텍스트(화면 리터럴 없음 · 2026-10-30) — plan.accounts → tools/E2E/accounts.json 풀 → TO-BE 메타 Doc/tobefacts/db/user_group_user.csv 순.
+  *  어디서도 못 찾으면 unknown=true: GROUP 조건 평가는 ERROR(PASS/FAIL 오판 금지). SCP0111 v12 에서 기본 계정이 plan.accounts(표본 1계정) 에 없어 admin=false 로 D1 PASS 오판한 결함(T16) */
+ export function loadAccountCtx(id: string, account?: string): { group: string[]; admin: boolean; unknown?: boolean; src: string; account: string } {
+-  const ROOT = path.resolve(__dirname, '..', '..', '..');
++  const ROOT = require(require('path').join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+   const rd = (f: string) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
+   const cfg = rd(path.join(ROOT, 'tools', 'E2E', 'e2e.config.json')) || {};
+   const acct = String(account || process.env.E2E_ACCOUNT || cfg.defaultAccount || '').toLowerCase();
+diff --git a/tools/E2E/lib/condmemo.selftest.js b/tools/E2E/lib/condmemo.selftest.js
+--- a/tools/E2E/lib/condmemo.selftest.js
++++ b/tools/E2E/lib/condmemo.selftest.js
+@@ -1,6 +1,6 @@
+ // condmemo(2026-12-01 행이 나온 조회조건 재사용) 자체 시험. 실패 1건이라도 있으면 exit 1
+ const fs = require('fs'), path = require('path'), os = require('os');
+-const ROOT = path.join(__dirname, '..', '..', '..');
++const ROOT = require(require('path').join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const ts = require(path.join((() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')), r = c.projectRoot(), fe = ((((c.loadProject(r) || {}).data || {}).paths) || {}).fe || 'nscm-fe'; const d = path.isAbsolute(fe) ? fe : path.join(r, fe); return require('fs').existsSync(path.join(d, 'node_modules', 'typescript')) ? d : path.join(__dirname, '..', '..', '..', 'nscm-fe'); } catch { return path.join(ROOT, 'nscm-fe'); } })(), 'node_modules', 'typescript')); // VMO 20261202234727_SELF: FE 폴더 = vibe-ctx.js projectRoot + project.json paths.fe(NSCM = 종전 nscm-fe 폴더), 모듈 읽기 실패면 종전 경로. VMO 20261205185346_SELF: 그 폴더에 typescript 없으면 도구 저장소 nscm-fe
+ const load = () => { const m = { exports: {} }; new Function('module', 'exports', 'require', '__dirname', ts.transpileModule(fs.readFileSync(path.join(__dirname, 'condmemo.ts'), 'utf8'), { compilerOptions: { module: 'commonjs', target: 'es2020', esModuleInterop: true } }).outputText)(m, m.exports, require, __dirname); return m.exports; };
+ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cmemo-')); const F = path.join(dir, 'a', '_cond_memo.jsonl'); process.env.COND_MEMO_FILE = F; delete process.env.CL_MUTATE; delete process.env.COND_RUN_ID;
+diff --git a/tools/E2E/lib/insertpre.selftest.js b/tools/E2E/lib/insertpre.selftest.js
+--- a/tools/E2E/lib/insertpre.selftest.js
++++ b/tools/E2E/lib/insertpre.selftest.js
+@@ -1,6 +1,6 @@
+ // insertpre 분기 시트 추출(2026-11-13 T303) 변이 입증. 실패 1건이라도 있으면 exit 1
+ const fs = require('fs'), path = require('path');
+-const ROOT = path.join(__dirname, '..', '..', '..');
++const ROOT = require(require('path').join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const ts = require(path.join((() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')), r = c.projectRoot(), fe = ((((c.loadProject(r) || {}).data || {}).paths) || {}).fe || 'nscm-fe'; const d = path.isAbsolute(fe) ? fe : path.join(r, fe); return require('fs').existsSync(path.join(d, 'node_modules', 'typescript')) ? d : path.join(__dirname, '..', '..', '..', 'nscm-fe'); } catch { return path.join(ROOT, 'nscm-fe'); } })(), 'node_modules', 'typescript')); // VMO 20261203021531_SELF: FE 폴더 = vibe-ctx.js projectRoot + project.json paths.fe(NSCM = 종전 nscm-fe 폴더), 모듈 읽기 실패면 종전 경로. VMO 20261205185346_SELF: 그 폴더에 typescript 없으면 도구 저장소 nscm-fe
+ const src = fs.readFileSync(path.join(__dirname, 'insertpre.ts'), 'utf8');
+ const m = { exports: {} };
+diff --git a/tools/E2E/lib/insertpre.ts b/tools/E2E/lib/insertpre.ts
+--- a/tools/E2E/lib/insertpre.ts
++++ b/tools/E2E/lib/insertpre.ts
+@@ -9,7 +9,7 @@
+ import { factsCtx, screenFact } from './condeval';  // VMO 20261205185345_SELF: 사실 폴더 = 맥락 해석기 expectDir. AS-IS 단계 대상 아님(신규 프로젝트) = AS-IS Insert, Save 원문 대조를 하지 않고 ref 에 사유
+ import { asisDeleteStmts, asisInsertRowConds } from './newrow';
+ 
+-const ROOT = path.join(__dirname, '..', '..', '..');
++const ROOT = require(require('path').join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const INS_RX = /\.(Insert|AddRow|AddNew|AddNewRow|InsertRow)$/;
+ 
+ /** AS-IS Insert 가 요구하는 활성 시트 이름(원문 상수값) — 없거나 못 풀면 sheet='' */
+diff --git a/tools/E2E/lib/labeltrans.ts b/tools/E2E/lib/labeltrans.ts
+--- a/tools/E2E/lib/labeltrans.ts
++++ b/tools/E2E/lib/labeltrans.ts
+@@ -6,7 +6,7 @@
+ 
+ import { parseCsv } from './probe';
+ 
+-const ROOT = path.resolve(__dirname, '..', '..', '..');
++const ROOT = require(require('path').join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const CSV = path.join(ROOT, 'Doc', 'tobefacts', 'db', 'msg_master.csv');
+ const canon = (s: unknown) => String(s || '').toLowerCase().replace(/[^a-z0-9가-힣一-鿿]/g, '');
+ let BY_TEXT: Map<string, Set<string>> | null = null;
+diff --git a/tools/E2E/lib/m1upload.selftest.js b/tools/E2E/lib/m1upload.selftest.js
+--- a/tools/E2E/lib/m1upload.selftest.js
++++ b/tools/E2E/lib/m1upload.selftest.js
+@@ -4,7 +4,7 @@
+ const src = fs.readFileSync(path.join(__dirname, 'm1upload.ts'), 'utf8');
+ const m = { exports: {} }; new Function('module', 'exports', ts.transpileModule(src, { compilerOptions: { module: 'commonjs', target: 'es2020' } }).outputText)(m, m.exports);
+ const { parseUploadKinds, buildM1Rows, statusesOf, judgeM1, mapFormToGrid, uploadStatuses, overwriteChain } = m.exports;
+-const cs = fs.readFileSync(path.join(__dirname, '..', '..', '..', 'GSCM', '01.Framework', 'GSCM.Windows.Forms', 'UI', 'ExcelUploadForm2.cs'), 'utf8');
++const cs = fs.readFileSync(require('path').join(require(require('path').join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot(), 'GSCM', '01.Framework', 'GSCM.Windows.Forms', 'UI', 'ExcelUploadForm2.cs'), 'utf8');
+ const ps = parseUploadKinds(cs, 'SCP0005');
+ const st = ps.kinds.map(k => `${k.status}:${k.kind}`);
+ const base = Array.from({ length: 35 }, (_, i) => `v${i}`);
+diff --git a/tools/E2E/lib/rowlink.selftest.js b/tools/E2E/lib/rowlink.selftest.js
+--- a/tools/E2E/lib/rowlink.selftest.js
++++ b/tools/E2E/lib/rowlink.selftest.js
+@@ -1,6 +1,6 @@
+ // linkedCols(rowlink.ts) 변이 입증(2026-11-25 T534) · 실패 1건이라도 있으면 exit 1
+ const fs = require('fs'), path = require('path');
+-const ROOT = path.join(__dirname, '..', '..', '..');
++const ROOT = require(require('path').join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const ts = require(path.join((() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')), r = c.projectRoot(), fe = ((((c.loadProject(r) || {}).data || {}).paths) || {}).fe || 'nscm-fe'; const d = path.isAbsolute(fe) ? fe : path.join(r, fe); return require('fs').existsSync(path.join(d, 'node_modules', 'typescript')) ? d : path.join(__dirname, '..', '..', '..', 'nscm-fe'); } catch { return path.join(ROOT, 'nscm-fe'); } })(), 'node_modules', 'typescript')); // VMO 20261202234727_SELF: FE 폴더 = vibe-ctx.js projectRoot + project.json paths.fe(NSCM = 종전 nscm-fe 폴더), 모듈 읽기 실패면 종전 경로. VMO 20261205185346_SELF: 그 폴더에 typescript 없으면 도구 저장소 nscm-fe
+ const src = fs.readFileSync(path.join(__dirname, 'rowlink.ts'), 'utf8');
+ const m = { exports: {} }; new Function('module', 'exports', 'require', ts.transpileModule(src, { compilerOptions: { module: 'commonjs', target: 'es2020' } }).outputText)(m, m.exports, require);
+diff --git a/tools/E2E/lib/rowlink.u4.selftest.js b/tools/E2E/lib/rowlink.u4.selftest.js
+--- a/tools/E2E/lib/rowlink.u4.selftest.js
++++ b/tools/E2E/lib/rowlink.u4.selftest.js
+@@ -1,6 +1,6 @@
+ // rowlink.ts T555·T557·T558 순수 함수 변이 입증(2026-11-25 SCP0005 U4a) · 실패 1건이라도 있으면 exit 1
+ const fs = require('fs'), path = require('path');
+-const ROOT = path.join(__dirname, '..', '..', '..');
++const ROOT = require(require('path').join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const ts = require(path.join((() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')), r = c.projectRoot(), fe = ((((c.loadProject(r) || {}).data || {}).paths) || {}).fe || 'nscm-fe'; const d = path.isAbsolute(fe) ? fe : path.join(r, fe); return require('fs').existsSync(path.join(d, 'node_modules', 'typescript')) ? d : path.join(__dirname, '..', '..', '..', 'nscm-fe'); } catch { return path.join(ROOT, 'nscm-fe'); } })(), 'node_modules', 'typescript')); // VMO 20261203021531_SELF: FE 폴더 = vibe-ctx.js projectRoot + project.json paths.fe(NSCM = 종전 nscm-fe 폴더), 모듈 읽기 실패면 종전 경로. VMO 20261205185346_SELF: 그 폴더에 typescript 없으면 도구 저장소 nscm-fe
+ const src = fs.readFileSync(path.join(__dirname, 'rowlink.ts'), 'utf8');
+ const m = { exports: {} }; new Function('module', 'exports', 'require', ts.transpileModule(src, { compilerOptions: { module: 'commonjs', target: 'es2020' } }).outputText)(m, m.exports, require);
+diff --git a/tools/E2E/lib/rowlink.u5.selftest.js b/tools/E2E/lib/rowlink.u5.selftest.js
+--- a/tools/E2E/lib/rowlink.u5.selftest.js
++++ b/tools/E2E/lib/rowlink.u5.selftest.js
+@@ -1,6 +1,6 @@
+ // rowlink.ts T595~T599 순수 함수 변이 입증(2026-11-25 SCP0005 U5) · 실패 1건이라도 있으면 exit 1
+ const fs = require('fs'), path = require('path');
+-const ROOT = path.join(__dirname, '..', '..', '..');
++const ROOT = require(require('path').join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const ts = require(path.join((() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')), r = c.projectRoot(), fe = ((((c.loadProject(r) || {}).data || {}).paths) || {}).fe || 'nscm-fe'; const d = path.isAbsolute(fe) ? fe : path.join(r, fe); return require('fs').existsSync(path.join(d, 'node_modules', 'typescript')) ? d : path.join(__dirname, '..', '..', '..', 'nscm-fe'); } catch { return path.join(ROOT, 'nscm-fe'); } })(), 'node_modules', 'typescript')); // VMO 20261203021531_SELF: FE 폴더 = vibe-ctx.js projectRoot + project.json paths.fe(NSCM = 종전 nscm-fe 폴더), 모듈 읽기 실패면 종전 경로. VMO 20261205185346_SELF: 그 폴더에 typescript 없으면 도구 저장소 nscm-fe
+ const src = fs.readFileSync(path.join(__dirname, 'rowlink.ts'), 'utf8');
+ const m = { exports: {} }; new Function('module', 'exports', 'require', ts.transpileModule(src, { compilerOptions: { module: 'commonjs', target: 'es2020' } }).outputText)(m, m.exports, require);
+diff --git a/tools/E2E/lib/saveerr.selftest.js b/tools/E2E/lib/saveerr.selftest.js
+--- a/tools/E2E/lib/saveerr.selftest.js
++++ b/tools/E2E/lib/saveerr.selftest.js
+@@ -71,7 +71,7 @@
+ eq('결과 배열 없으면 null', S.fakeErrBody({ a: 1 }, '1', {}, 'm'), null);
+ 
+ // 실제 AS-IS 원문(있을 때만) — SCP0005 화면 원문으로 같은 결과인지
+-const cs = path.join(__dirname, '..', '..', '..', 'GSCM', '06.UIL', 'GSCM.SCP.Forms.UIL', 'Master', 'SCP0005_DistributionRoute', 'SCP0005_DistributionRoute.cs');
++const cs = require('path').join(require(require('path').join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot(), 'GSCM', '06.UIL', 'GSCM.SCP.Forms.UIL', 'Master', 'SCP0005_DistributionRoute', 'SCP0005_DistributionRoute.cs');
+ if (fs.existsSync(cs)) {
+   const L = fs.readFileSync(cs, 'utf8').split(/\r?\n/);
+   const rb = S.bindLocalNum(L, 'CheckValid', 'intPRIORITY'); eq('[원문] intPRIORITY 칸', rb && [rb.col, rb.emptyAs], ['PRIORITY', '0']);
+diff --git a/tools/E2E/lib/snap.selftest.js b/tools/E2E/lib/snap.selftest.js
+--- a/tools/E2E/lib/snap.selftest.js
++++ b/tools/E2E/lib/snap.selftest.js
+@@ -17,7 +17,7 @@
+   ['이름 있는 img 는 유지', eq('- img "logo"\n- grid', '- grid'), false],
+ ];
+ // 실제 SCP0111 골든·수신(있을 때만)
+-const SN = path.join(__dirname, '..', '..', '..', 'Doc', 'verify', 'SCP0111', 'snap');
++const SN = require('path').join(require(require('path').join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot(), 'Doc', 'verify', 'SCP0111', 'snap');
+ const rd = (d, f) => { try { return fs.readFileSync(path.join(SN, d, f), 'utf8'); } catch { return null; } };
+ for (const [f, k] of [['조회조건_Div_40.aria.yml', '조회조건'], ['팝업_Model_Nickname.aria.yml', '팝업']]) {
+   const g = rd('golden', f), r = rd('received', f); if (g && r) cases.push([`SCP0111 실물 ${f}`, S(k, g).split('\n').map(x => x.trimEnd()).filter(Boolean).join('\n') === S(k, r).split('\n').map(x => x.trimEnd()).filter(Boolean).join('\n'), true]);
+diff --git a/tools/E2E/lib/snap.ts b/tools/E2E/lib/snap.ts
+--- a/tools/E2E/lib/snap.ts
++++ b/tools/E2E/lib/snap.ts
+@@ -8,7 +8,7 @@
+ export type SnapKind = '조회조건' | '버튼' | '헤더' | '팝업' | '화면샷';
+ export type SnapResult = { key: string; kind: SnapKind; scope: string; status: 'NEW' | 'MATCH' | 'DIFF' | 'ERROR'; golden: string; received: string; diff: string; lines: number; detail: string; at: string };
+ 
+-export const ROOT = path.resolve(__dirname, '..', '..', '..');
++export const ROOT = require(require('path').join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ export function snapDir(id: string) { return path.join(ROOT, 'Doc', 'verify', id.toUpperCase(), 'snap'); }
+ export function ensureDirs(id: string) { for (const d of ['golden', 'received', 'diff']) fs.mkdirSync(path.join(snapDir(id), d), { recursive: true }); }
+ export function safeKey(s: string) { return s.replace(/[^A-Za-z0-9가-힣._-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 80); }
+diff --git a/tools/E2E/playwright.config.ts b/tools/E2E/playwright.config.ts
+--- a/tools/E2E/playwright.config.ts
++++ b/tools/E2E/playwright.config.ts
+@@ -48,7 +48,7 @@
+ // 2026-11-20 사용자 지시: TO-BE 실측 화면 방식(창 없이 실행·창 띄우기·녹화) — tools/Harness/harness.json e2eView = hidden|window|record (실행 한 번만 = 환경변수 E2E_VIEW)
+ //   window = Chrome 창을 띄우고 동작 사이 e2eSlowMoMs(기본 300ms) 지연 · 작업자 1개 / record = 창 없이 실행하고 시험마다 동영상(<results>/video/<시각>_<pid>/*.webm) / hidden = 종전
+ //   2026-12-03 VMO 20261202234726_SELF: harness.json = vibe-ctx.js loadHarness(NSCM = 종전 tools/Harness/harness.json 과 같은 파일) · 모듈 읽기 실패면 종전 경로
+-const harnessCfg = (() => { try { return (require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx.js')) as { loadHarness: () => Record<string, unknown> }).loadHarness(); } catch { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'Harness', 'harness.json'), 'utf8').replace(/^﻿/, '')); } catch { return {}; } } })() as Record<string, unknown>;
++const harnessCfg = (() => { try { return (require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx.js')) as { loadHarness: () => Record<string, unknown> }).loadHarness(); } catch { try { return JSON.parse(fs.readFileSync(require('path').join(require(require('path').join(__dirname, '..', 'VibeManager', 'vibe-ctx.js')).projectRoot(), 'tools', 'Harness', 'harness.json'), 'utf8').replace(/^﻿/, '')); } catch { return {}; } } })() as Record<string, unknown>;
+ const VIEW = ['hidden', 'window', 'record'].includes(String(process.env.E2E_VIEW || harnessCfg.e2eView || '').toLowerCase()) ? String(process.env.E2E_VIEW || harnessCfg.e2eView).toLowerCase() : 'hidden';
+ const SLOWMO = Number(harnessCfg.e2eSlowMoMs ?? 300) || 0;
+ // 2026-12-03 VMO 20261202174937_SELF(규칙 R346): 작업자 수 = (여유 메모리 - max(입장 기준 verifyLoadMemFreeMinMB, 사용자 몫 예약 orch.memReserveMB)) / 작업자 1개 몫 e2eWorkerMemMB, 최소 1, 최대 2.
+@@ -69,7 +69,7 @@
+ // 2026-10-21: 경로 대소문자 통일 — VS Code(Vibe_Manager)가 'c:\…' 로 실행하면 설정의 'C:\…' 스펙 폴더와 드라이브 문자가 달라
+ //   @playwright/test 가 두 경로로 두 번 로드돼 "Requiring @playwright/test second time" 로 시작조차 못 했다(SCP0100 체인).
+ //   testDir 은 이 파일(__dirname) 기준 상대경로로 다시 만들어 같은 표기를 쓴다.
+-const sameCase = (abs: string) => { const repo = path.resolve(__dirname, '..', '..'); const rel = path.relative(repo, abs); return rel && !rel.startsWith('..') && !path.isAbsolute(rel) ? path.join(repo, rel) : abs; };
++const sameCase = (abs: string) => { const repo = require(require('path').join(__dirname, '..', 'VibeManager', 'vibe-ctx.js')).projectRoot(); const rel = path.relative(repo, abs); return rel && !rel.startsWith('..') && !path.isAbsolute(rel) ? path.join(repo, rel) : abs; };
+ export default defineConfig({
+   testDir: process.env.E2E_SPECS || sameCase(cfg.specsDir),
+   timeout: 180_000,
+diff --git a/tools/E2E/runlock.js b/tools/E2E/runlock.js
+--- a/tools/E2E/runlock.js
++++ b/tools/E2E/runlock.js
+@@ -50,7 +50,7 @@
+     return '';
+   };
+   // 2026-11-19 오케스트라 P1: 잠금 대기 사건 기록(.vibe/orch/events.jsonl — VM orch-events.js 와 같은 줄 형식). 기록 실패는 잠금 처리에 영향 없음
+-  const oev = (type, d) => { try { const od = process.env.VIBE_ORCH_DIR || path.join(__dirname, '..', '..', '.vibe', 'orch'); fs.mkdirSync(od, { recursive: true }); const n = new Date(); const off = -n.getTimezoneOffset(); const at = `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}T${pad(n.getHours())}:${pad(n.getMinutes())}:${pad(n.getSeconds())}${off >= 0 ? '+' : '-'}${pad(Math.floor(Math.abs(off) / 60))}:${pad(Math.abs(off) % 60)}`; fs.appendFileSync(path.join(od, 'events.jsonl'), JSON.stringify(Object.assign({ at, ms: n.getTime(), type, src: 'node', pid: process.pid, script: 'runlock.js' }, d)) + '\n', 'utf8'); } catch { } };
++  const oev = (type, d) => { try { const od = process.env.VIBE_ORCH_DIR || path.join(require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx.js')).projectRoot(), '.vibe', 'orch'); fs.mkdirSync(od, { recursive: true }); const n = new Date(); const off = -n.getTimezoneOffset(); const at = `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}T${pad(n.getHours())}:${pad(n.getMinutes())}:${pad(n.getSeconds())}${off >= 0 ? '+' : '-'}${pad(Math.floor(Math.abs(off) / 60))}:${pad(Math.abs(off) % 60)}`; fs.appendFileSync(path.join(od, 'events.jsonl'), JSON.stringify(Object.assign({ at, ms: n.getTime(), type, src: 'node', pid: process.pid, script: 'runlock.js' }, d)) + '\n', 'utf8'); } catch { } };
+   const evScreen = myKey.replace(/^(e2e|verify|slot)\./, '');
+   const t0 = Date.now(); let told = false; let runId = '';
+   for (;;) {

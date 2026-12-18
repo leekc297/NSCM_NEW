@@ -525,6 +525,65 @@
         "Doc/_doc_style/SSP0201_ShipmentChangeRequestPacker_UI분석서_v1.0.xlsx.style.csv",
         "Doc/_doc_style/SSP0201_ShipmentChangeRequestPacker_화면설계서_v1.0.xlsx.style.csv"
       ]
+    },
+    {
+      "at": "2026-12-16T19:48:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T19:51:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 342/342개 파일 통과(PASS 10139, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1948"
+    },
+    {
+      "at": "2026-12-16T19:51:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T19:51:44+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 쓰지 않음: 대상 파일이 보관 뒤 바뀜(tools/VibeManager/orch-usercheck.js)"
+    },
+    {
+      "at": "2026-12-16 19:53:18",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T19:54:39+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 시험 실패: S2 t_orch_propstate.js 실패: exit 1 · PASS 15 · FAIL 1 · FAIL 3파일에 따로 둔 대체 안 따라가기 식 0곳 orch-usercheck.js / SOME FAIL. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-16T19:57:15+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_propstate.js 1초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-16T19:57:16+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 37개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T19:57:16+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_orch_propstate.js 실패: exit 1 · PASS 15 · FAIL 1 · FAIL 3파일에 따로 둔 대체 안 따라가기 식 0곳 orch-usercheck.js / SOME FAIL · AI 편집만 되돌림(대상 파일 37개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-16T19-51-44_20261213164132SELF_claude_orch.log",
+      "sec": 90,
+      "costUsd": 0.6135748,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_improve.js"
+      ]
+    },
+    {
+      "at": "2026-12-16 19:57:16",
+      "by": "VMO",
+      "what": "반영 시도 시간 합 31분 53초 이 기준 30분을 넘어 시간 초과 보류(반영 중 기준 넘어 끊음). BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
     }
   ],
   "self": true,
@@ -572,7 +631,7 @@
   "repairOf": "20261211090657_INC",
   "repairRoot": "20261211090657_INC",
   "repairDepth": 1,
-  "waitNote": "",
+  "waitNote": "시간 초과 보류(반영 시도 31분 53초, 따로 보완)",
   "trimmed": [
     "20261212192641_INC"
   ],
@@ -580,16 +639,40 @@
   "auto": true,
   "gated": true,
   "autoTries": 0,
-  "autoMs": 1797398740200,
-  "autoFp": "d977a45763",
-  "applyStartMs": 1797398967570,
-  "aiEndMs": 1797399155890,
+  "autoMs": 1797418114160,
+  "autoFp": "30f080cfb3",
+  "applyStartMs": 1797418304005,
+  "aiEndMs": 1797418394330,
   "verifyJudge": {
-    "at": "2026-12-16T14:32:39+09:00",
+    "at": "2026-12-16T19:53:18+09:00",
     "verified": true,
-    "text": "실행 통과 5건",
+    "text": "실행 통과 1건, 실행 못 함 4건",
     "why": ""
   },
   "waveMax": 2,
-  "interrupted": true
+  "interrupted": true,
+  "heldFollowups": [
+    {
+      "title": "U47 대체·재진단 건너뜀 표본 (가)~(마) 추가",
+      "evidence": "20261213164132_SELF 반영이 19:55:23 에 끊겨 표본을 넣지 못함",
+      "targets": [
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "전 = U47 표본에 superseded, revise 경우 없음. 후 = (가) superseded+대체 안 pending 0건, (나) apply-failed 대체 없음 1건, (다) 대체 안 실패 2건 대체 안 id 1건, (라) 실패 뒤 revise 0건, (마) 대체 안 기록 없음 1건",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager : 지금 PASS 1114 FAIL 0 → 표본 5건 PASS 추가, FAIL 0",
+      "rollback": "추가한 표본 줄 삭제",
+      "impact": "fix"
+    }
+  ],
+  "noWave": true,
+  "park": {
+    "group": "slow",
+    "at": "2026-12-16 19:57:16",
+    "by": "VMO(시간 초과 보류)",
+    "from": "반영 중 기준 넘어 끊음",
+    "sec": 1913
+  },
+  "autoWaitMs": 1802602636318
 }

@@ -3,7 +3,7 @@
   "at": "2026-12-16T08:03:46+09:00",
   "ms": 1797375826035,
   "source": "self",
-  "status": "pending",
+  "status": "apply-failed",
   "sig": "pn_paths.js agentmodel 계산을 vibe ctx.js n줄 식 defaultmodel 빈 목록이면 opus 과 맞춤",
   "title": "p0_paths.js agentModel 계산을 vibe-ctx.js 261줄 식(defaultModel, 빈 목록이면 opus)과 맞춤",
   "evidence": "p0_paths.js 146줄 agentModel = c.get('agentModel') || 'claude-opus-5-5'. vibe-ctx.js 261줄은 model-list defaultModel({claudeModelSet, modelList}) 사용. 2026-12-16 08:03:17 gate3 에서 agentModel 값은 같아 차이 0",
@@ -18,13 +18,137 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-18T09:58:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T10:00:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 118개 파일 통과, 시험 353/354개 파일 통과(PASS 11041, FAIL 1)(반영 전 시험 결과 재사용, 잰 시각 09:56:14), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261218_self0959"
+    },
+    {
+      "at": "2026-12-18T10:01:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 10:04:14",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T10:04:15+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) node --check Doc/vm_multi_project/p0/p0_paths.js 결과 check_ok. p4_bundle.py gates B1 --gates 3 --check 결과: 반영 전(2026-12-18 10:01:46) diff_total 12, 경우 3개 diff_keys [verifyDir, beDir] → 반영 뒤(10:02:13) diff_total 12, 같은 diff_keys, agentModel 은 비교 1(p0 종전 계산), 비교 2(baseline) 모두 같 · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-18T10-01-10_20261216080346SELF_claude_orch.log",
+      "sec": 84,
+      "costUsd": 0.7712171999999998,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/vm_multi_project/p0/p0_paths.js",
+        "Doc/vm_multi_project/p12/scale_compare.json",
+        "Doc/vm_multi_project/p4/B1/gate3.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/summary.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "Doc/vm_multi_project/p9/patches/manual/SOURCE.md"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261213224222_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797377293103,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797555515892,
+  "autoFp": "a51edbc4ca",
+  "applyStartMs": 1797555670456,
+  "aiEndMs": 1797555754872,
+  "heldFollowups": [
+    {
+      "title": "p0_paths.js 에 verifyDir, beDir 키를 vibe-ctx.js 와 같은 식으로 더함(gate3 diff_total 12 → 0)",
+      "evidence": "Doc/vm_multi_project/p4/B1/gate3/{a_no_list,b_list_last,c_env}/paths_diff.json compare1 diff_keys [verifyDir, beDir]. vibe-ctx.js 에 개선안 20261217230651_SELF 로 더한 키가 p0_paths.js 에 없음. 이번 안의 기대값 diff_total 0 을 diff_total 12 그대로로 바로잡은 차이도 이 건임",
+      "targets": [
+        "Doc/vm_multi_project/p0/p0_paths.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "전: p0_paths.js 반환 키에 verifyDir, beDir 없음. 후: vibe-ctx.js 와 같은 식(legacy = harness.json verifyDir 또는 Doc/verify, VS Code beDir 또는 nscm-be)으로 두 키를 더함",
+      "verify": "python -u Doc/vm_multi_project/p4/p4_bundle.py gates B1 --gates 3 --check: 지금 diff_total 12(10:02:13) → 반영 뒤 diff_total 0",
+      "rollback": "p0_paths.js 에 더한 두 키 줄 삭제",
+      "impact": "fix",
+      "doneProbe": [
+        {
+          "file": "Doc/vm_multi_project/p0/p0_paths.js",
+          "has": "verifyDir:"
+        }
+      ]
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-18T10:04:15+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "expect": "반영 뒤 diff_total 12 그대로(verifyDir, beDir 만 차이), agentModel 은 diff_keys 에 없음",
+        "note": "기대값 바로잡음 인정 안 됨. python -u Doc/vm_multi_project/p4/p4_bundle.py gates B1 --gates 3 --check. 반영 전 10:01:46 '[gate3] paths() 값 전후 비교 실패', 경우 3개 diff_keys [verifyDir, beDir], diff_total 12. 반영 뒤 10:02:13 같은 출력, 경우 3개 keys 37, diff_keys [verifyDir, beDir], agentModel 차이 없음. gate3 실패는 반영 전부터 있었고 이번 변경과 상관없음"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/p0_paths.js"
+    ],
+    "verify_result": "node --check Doc/vm_multi_project/p0/p0_paths.js 결과 check_ok. p4_bundle.py gates B1 --gates 3 --check 결과: 반영 전(2026-12-18 10:01:46) diff_total 12, 경우 3개 diff_keys [verifyDir, beDir] → 반영 뒤(10:02:13) diff_total 12, 같은 diff_keys, agentModel 은 비교 1(p0 종전 계산), 비교 2(baseline) 모두 같음",
+    "obsolete": null,
+    "note": "적힌 기대값 diff_total 0 은 반영 전부터 verifyDir, beDir 차이 12건이 있어 이번 변경만으로 나올 수 없음. 근거: Doc/vm_multi_project/p4/B1/gate3/*/paths_diff.json summary",
+    "followups": [
+      {
+        "title": "p0_paths.js 에 verifyDir, beDir 키를 vibe-ctx.js 와 같은 식으로 더함(gate3 diff_total 12 → 0)",
+        "evidence": "Doc/vm_multi_project/p4/B1/gate3/{a_no_list,b_list_last,c_env}/paths_diff.json compare1 diff_keys [verifyDir, beDir]. vibe-ctx.js 에 개선안 20261217230651_SELF 로 더한 키가 p0_paths.js 에 없음. 이번 안의 기대값 diff_total 0 을 diff_total 12 그대로로 바로잡은 차이도 이 건임",
+        "targets": [
+          "Doc/vm_multi_project/p0/p0_paths.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: p0_paths.js 반환 키에 verifyDir, beDir 없음. 후: vibe-ctx.js 와 같은 식(legacy = harness.json verifyDir 또는 Doc/verify, VS Code beDir 또는 nscm-be)으로 두 키를 더함",
+        "verify": "python -u Doc/vm_multi_project/p4/p4_bundle.py gates B1 --gates 3 --check: 지금 diff_total 12(10:02:13) → 반영 뒤 diff_total 0",
+        "rollback": "p0_paths.js 에 더한 두 키 줄 삭제",
+        "impact": "fix",
+        "doneProbe": [
+          {
+            "file": "Doc/vm_multi_project/p0/p0_paths.js",
+            "has": "verifyDir:"
+          }
+        ]
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true
 }

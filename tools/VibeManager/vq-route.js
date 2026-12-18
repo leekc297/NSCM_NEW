@@ -39,7 +39,7 @@ function prepare(wb, p, id, text, opt = {}) {
   const py = path.join(p.root, 'tools', 'Analysis', 'verify_query', 'verify_query.py');
   if (!fs.existsSync(py)) return Promise.resolve(null);
   const ts = stamp(); const sid = /^[A-Z]{2,4}\d{4}(_\d{2})?[A-Z]?$/.test(id || '') ? id : '';
-  const inF = path.join(p.vibeDir, 'tmp', `vq_${ts}_${wb.inst || 0}.txt`); const outF = path.join(p.root, 'Doc', 'verify', '_vq', 'last', `${sid || 'COMMON'}_${ts}.md`);
+  const inF = path.join(p.vibeDir, 'tmp', `vq_${ts}_${wb.inst || 0}.txt`); const outF = path.join(p.verifyDir, '_vq', 'last', `${sid || 'COMMON'}_${ts}.md`);
   fs.mkdirSync(path.dirname(inF), { recursive: true }); fs.mkdirSync(path.dirname(outF), { recursive: true });
   try { fs.unlinkSync(outF); } catch { /* 앞 결과 없음 */ }
   fs.writeFileSync(inF, String(text), 'utf8');

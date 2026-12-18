@@ -74,6 +74,9 @@ const vm = n => [`tools/VibeManager/${n}.js`]; const held = q => q.status === 'p
     fs.appendFileSync(path.join(vibeDir, 'orch', 'activations.jsonl'), JSON.stringify({ ms: t0, pid: process.pid, extDir: inst, at: new Date(t0).toISOString() }) + NL);
     const i9 = im.add({ title: 'a.log.bak_20261123_self1121 파일 삭제', evidence: 'S10', targets: ['nscm-be/logs/a.log.bak_20261123_self1121'], before_after: 'b', sig: 'pw-del' }, 'review').id; let r9 = null; for (let k = 0; k < 2; k++) r9 = await im.approve(i9, '사용자'); const q9 = im.get(i9);
     chk('창 다시 로드 대기 = 승인 이력 1줄, 대기 이력 1줄', r9.reload === true && held(q9) && okN(q9) === 1 && q9.history.filter(h => /^창 다시 로드 대기/.test(h.what)).length === 1, [r9, brief(q9)]);
+    // ⑨-2 반영 시작 전 창 다시 로드(recoverStale, 개선안 20261212172630_SELF): 사람 승인 applyBy 가 approvedWait 로 남음
+    { const i10 = add(vm('a'), { title: '창로드 끊김 표본', before_after: '창로드 끊김', sig: 'pw stale reload' }); const q = im.get(i10); q.status = 'approved'; q.applyBy = { by: '사용자', ms: 456 }; q.history.push({ at: 'x', by: '사용자', what: '승인' }); im.save(q); sc.recoverStale(); const r = im.get(i10);
+      chk('반영 시작 전 창 다시 로드 = 대기, 사람 승인 남음, 승인 시각 유지', r.status === 'pending' && !!r.approvedWait && r.approvedWait.by === '사용자' && r.approvedWait.ms === 456 && r.autoTried === false && /^반영 시작 전에 VMO 가 다시 시작됨/.test(r.history.slice(-1)[0].what), brief(r)); r.status = 'rejected'; im.save(r); }
     // ⑩ holdBack 단위: 자동 승인은 승인을 만들지 않음, 반영 실패 유지, 시도 되돌림, 반영을 시작하지 않은 안의 옛 applyBy 는 쓰지 않음
     if (typeof im.holdBack !== 'function') chk('holdBack 내보냄', false); else {
       const mk = o => Object.assign({ id: 'PWUNIT', status: 'applying', history: [], autoTried: true, autoTries: 2 }, o); const U = (o, by, x) => { const q = mk(o); im.holdBack(q, by, x); return q; };

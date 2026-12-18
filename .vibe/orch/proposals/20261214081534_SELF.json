@@ -3,7 +3,7 @@
   "at": "2026-12-14T08:15:34+09:00",
   "ms": 1797203734529,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "vmw 로그 칸 jobs.js log 에서 webview kit kitzoom 호출 rn",
   "title": "VMW 로그 칸(jobs.js #log)에서 webview-kit kitZoom 호출(R408)",
   "evidence": "jobs.js:422 로그 칸 #log 가 있고 jobs.js:619 script(['md','sel','cl','drag']) 에 zoom 이 없음. jobs.js 에서 wheel, --cz, cztip 검색 0건",
@@ -49,7 +49,58 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T10:18:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T10:21:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10674, FAIL 0)(시험 다시 잼: 앞 S2 도중 변경(VM 밖 파일 변경: tools/Docs/design_doc_words.json, tools/Docs/design_words.py, tools/Docs/make_docs.py, tools/Docs/popup_capture.js, tools/Docs/popup_doc.py)), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self1018"
+    },
+    {
+      "at": "2026-12-17T10:22:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17 10:25:08",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-17T10:28:16+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10675, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 jobs.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17 10:28:17",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261217102817_SELF"
+    },
+    {
+      "at": "2026-12-17T10:28:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-17 반영 전: t_webview_syntax ALL PASS, t_webview_kit ALL PASS, jobs.js kitZoom 호출 0건 → 반영 뒤: node --check jobs.js 통과, t_webview_syntax ALL PASS, t_webview_kit ALL PASS('PASS jobs.js: kitZoom 호출 1건 이상, 배율 CSS 1'), kitZoom 호출 1건, run_all.js --only 33개 'ALL OK  파일 33/33  PASS 2337  FAIL 0  재실행 0 . · 변경 5개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/jobs.js.style.csv, Doc/화면설계서/_popup/_popup_capture_log.csv, tools/Docs/popup_capture.js",
+      "log": ".vibe\\logs\\2026-12-17T10-22-01_20261214081534SELF_claude_orch.log",
+      "sec": 177,
+      "costUsd": 0.9059373999999999,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "Doc/화면설계서/_popup/_popup_capture_log.csv",
+        "tools/Docs/popup_capture.js"
+      ]
+    },
+    {
+      "at": "2026-12-17T11:31:38+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T11:30:44+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261210045803_SELF",
@@ -87,5 +138,81 @@
     "tools/VibeManager/test/t_vma_restore.js",
     "tools/VibeManager/test/t_webview_syntax.js"
   ],
-  "waitNote": "앞 차례 대기: 20261214081532_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797470314750,
+  "autoFp": "53fbf23419",
+  "applyStartMs": 1797470521055,
+  "aiEndMs": 1797470698155,
+  "verifyJudge": {
+    "at": "2026-12-17T10:25:08+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 344/344개 파일 통과(PASS 10675, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261217_self1018",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "jobs.js"
+  ],
+  "appliedMs": 1797470895452,
+  "synced": [
+    "jobs.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager → ALL PASS(FAIL 0줄) · node tools/VibeManager/test/t_webview_kit.js tools/VibeManager → ALL PASS, 'PASS jobs.js: kitZoom 호출 1건 이상, 배율 CSS 1'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "grep -c 'kitZoom(' tools/VibeManager/jobs.js 반영 전 0 → 반영 뒤 1"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "kitZoom 호출 1건, 두 시험 ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/jobs.js",
+      "tools/VibeManager/test/t_webview_kit.js"
+    ],
+    "verify_result": "2026-12-17 반영 전: t_webview_syntax ALL PASS, t_webview_kit ALL PASS, jobs.js kitZoom 호출 0건 → 반영 뒤: node --check jobs.js 통과, t_webview_syntax ALL PASS, t_webview_kit ALL PASS('PASS jobs.js: kitZoom 호출 1건 이상, 배율 CSS 1'), kitZoom 호출 1건, run_all.js --only 33개 'ALL OK  파일 33/33  PASS 2337  FAIL 0  재실행 0 ... 68.9s', doc_style.py jobs.js --quiet 'jobs.js | 문장 90 | 위반 0' (반영 전 0 → 0)",
+    "obsolete": null,
+    "note": "jobs.js:621 script 목록에 'zoom' 추가, jobs.js:675 kitZoom(vscode,'#log','jobLog',{before: 맨 아래 60px 이내 여부, after: 맨 아래 유지}), jobs.js:361-362 #log>*{zoom:var(--cz,1)} 와 .cztip 규칙, t_webview_kit.js:117 R408 목록에 ['jobs.js','#log>*'] 추가. 대기 안 20261216092312_SELF 는 해결 안 됨(jobs.js 에 slowhold, s.slow, '시간 초과 보류' 0건).",
+    "followups": [
+      {
+        "title": "VMW 로그 칸 글자 줄(텍스트 노드)에도 Ctrl+휠 배율 적용",
+        "evidence": "jobs.js:632 addLog 가 스크립트 로그를 document.createTextNode 로 #log 에 바로 붙임. 승인된 CSS #log>*{zoom:var(--cz,1)} 는 요소 자식(mdEl 마크다운 줄)에만 걸리고 텍스트 노드에는 걸리지 않음",
+        "targets": [
+          "tools/VibeManager/jobs.js",
+          "tools/VibeManager/test/t_webview_kit.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: Ctrl+휠이 마크다운 줄만 확대함 · 후: #log 글자 크기를 calc(11.5px*var(--cz,1)) 로 두고 자식 zoom 을 빼거나, addLog 의 글 줄을 span 으로 감싸 글 줄도 같은 배율이 되게 함",
+        "verify": "node tools/VibeManager/test/t_webview_kit.js tools/VibeManager ALL PASS. 지금 값: 텍스트 노드 배율 미적용(CSS 규칙상), 화면 실측 미측정. 기대값: 글 줄과 마크다운 줄이 같은 배율로 커짐",
+        "rollback": "jobs.js, t_webview_kit.js .bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261214081534_SELF",
+  "effectiveMs": 1797474644382,
+  "effectiveAt": "2026-12-17T11:30:44+09:00"
 }

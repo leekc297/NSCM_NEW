@@ -34,5 +34,12 @@ chk('⑤ 삭제 안 한 작업 = 남김', ids.includes('R_LIVE'));
   const agent = require(path.join(dir, 'orch-agent')); agent.paths = () => p; const im = require(path.join(dir, 'orch-improve'));
   const d = im.digest(1); chk('⑥ digest 끝 기록 없는 체인 = 재개(R_RESUME), 삭제 안 함(R_LIVE) 2건만', d.chainsNoEnd === 2, d.chainsNoEnd);
 }
+// 개선안 20261214095608_SELF(R590): 작업 카드 완료 수에 보류, 건너뜀, 실패를 섞지 않도록 따로 셈. done 은 끝난 화면 수(진행률) 유지, 뺀 화면(out)은 어디에도 더하지 않음
+{
+  const ie = (scr, status, out) => ({ type: 'job.item.end', job: 'J_CNT', screen: scr, status, out: !!out, pid: own, src: 'vm', ms: t + 2000 });
+  for (const e of [{ type: 'job.start', job: 'J_CNT', label: 'CheckList', total: 7, pid: own, src: 'vm', ms: t }, ie('A1', 'done'), ie('A2', 'warn'), ie('A3', 'hold'), ie('A4', 'skip'), ie('A5', 'fail'), ie('A6', 'cancel'), ie('A7', 'skip', true)]) st.apply(e, true);
+  const j = (st.snapshot().jobs || []).find(x => x.job === 'J_CNT') || {};
+  chk('⑦ 작업 집계 done 6, hold 1, skip 1, fail 2(fail, cancel), 뺀 화면 제외', j.done === 6 && j.hold === 1 && j.skip === 1 && j.fail === 2, JSON.stringify({ done: j.done, hold: j.hold, skip: j.skip, fail: j.fail }));
+}
 child.kill();
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

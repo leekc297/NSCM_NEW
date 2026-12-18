@@ -1,46 +1,46 @@
-# VMO 컨설팅 검토 2026-12-14 23:06:43
+# VMO 컨설팅 검토 2026-12-17 01:10:21
 
-VM 확장은 2026-12-14 20:00~23:01 에 2초 이상 멈춤이 831건, 합계 3,035초이고 최근 8건 중 6건은 멈춘 작업 이름이 기록되지 않음. 끝나지 않은 개선안 505건 중 33건은 10:50 에 이미 반영된 orch-improve.js 고침을 함께 담고 있어 대상 파일이 겹치고 묶음에 1건씩만 들어감. 마지막 CheckList 성공은 2026-12-02 04:20 작업이라 UI/DB MODE 전환 전에 화면 1개 실행이 필요함.
+VM 은 시험 343개 파일 PASS 10299, FAIL 0(2026-12-17 01:04)으로 코드 회귀는 막고 있습니다. 다만 반영 게이트가 VM 밖 파일 변경 때마다 시험 전체를 다시 돌려 12-16 하루에 300초 초과가 8번 났고, 실행 중인 VM 의 옛 공용 모듈 때문에 작업 재개 감지기가 23:48, 01:05 두 번 오류를 냈습니다. 차주 UI/DB MODE 전에 화면 완료 게이트가 빈 화면 폴더 값으로 저장소 루트를 검사하는 빈틈을 막아야 합니다.
 
 ## 현황 진단
 | 영역 | 판단 | 근거 |
 |---|---|---|
-| 운영 | 위험 | .vibe/orch/host_block.jsonl 끝 831건(2026-12-14 20:00~23:01) 합계 3,035,034ms, 최대 44,271ms. 최근 8건(22:59~23:01) 중 6건은 tasks 빈 배열, 나머지 2건은 'VMO 감시 tick' 20ms, 24ms 만 적힘. 8건 모두 profiles 빈 배열 |
-| 운영 | 강점 | 60초 이상 멈춤은 2026-12-14 12:30 까지 15~30분 간격으로 240~860초씩 났고 그 뒤 23:01 까지 1건(17:40, 67.7초)임. workbench.js:4703 에 저장 알림을 1초 동안 모아 개선안 목록을 1번만 보내는 2026-12-14 변경이 있음. 두 사실의 인과는 미확인 |
-| VMO | 위험 | open_proposals.md 505건 중 33건의 제목에 't_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침'이 있고 33건 모두 대상에 orch-improve.js 가 있음. 이 고침은 20261212192641_INC 가 2026-12-14 10:50 에 반영함(orch-improve.js:218). orch-improve.js 는 묶음에 1건만 들어감(orch-batch.js:831, 852) |
-| VMO | 약점 | 동시 수 10으로 골랐으나 events.jsonl selfcheck.solo 가 2026-12-14 08:14~15:25 에만 60건이고 사유는 '같이 할 수 있는 안 없음'. BATCH JOB B20261212_102540 은 417/513, 실행 단계 3,616분째(result.json U3). 24시간 반영 실패는 게이트 시험 21건, 실행 끊김 3건, 반영 안 됨 3건, 검증 3건(U21) |
-| VMO | 약점 | 지난 컨설팅 안 5건(20261212192216, 192218, 192221, 192224, 192226 _VISION)이 모두 pending. 멈춤 원인을 줄이는 안도 BATCH JOB 마무리 뒤로 미뤄짐 |
-| VMO | 약점 | result.json S13 U17 'VMW 작업 목록 판정 못 함': .vibe/jobs 폴더 17개인데 목록 0건. S13 은 엔진 프로세스에서 돌고(orch-selfcheck.js:781, 799) 엔진은 job-runner 를 초기화하지 않음(vmo-engine.js:83~85). 사용자 지적 감지기 1개가 fail 판정을 내지 못함 |
-| UI/UX | 약점 | result.json S7: 미해결 사건 24시간 넘음 65건, 사람 확인 0건. 화면에 나온 10건은 24~37시간째 acting 임. orchestra.js:782, 818 은 acting 을 모두 '조치 중'으로 표시해, 조치 중인 사건과 개선안 반영을 기다리는 사건을 나눌 수 없음 |
-| 시험 | 약점 | result.json S2(22:54): 시험 파일 309/310 통과, PASS 9139, FAIL 2. 실패는 t_packs.js 1개로 SCM 팩 약어 미등록이 원인이며 사건 20261213_172713 은 29시간째임. 고침 안 20261213164846_SELF 는 대기 중. 동시 실행에서 흔들린 시험은 t_orch_usercheck.js 5회, t_orch_batch_yield.js 3회(7일) |
-| 시험 | 강점 | 시험 310개 파일을 163.9초에 끝냄(result.json S2). 개입 장부 7일 781건 중 맞음 695, 효과 없음 86, 오판 0(S14) |
-| CheckList | 위험 | events_20261214_080455.jsonl job.end: 마지막 성공 포함 작업 J20261201_200901(2026-12-02 04:20, done 1, fail 1, warn 1). 마지막 작업 J20261204_163913 은 2026-12-04 16:39 에 cancel 1. 그 뒤 작업 시작 기록 없음 |
-| UI 개발 | 위험 | harness.json:15 repairScope DB_ONLY. FE 변경 게이트 탐색(S16 FE)의 마지막 실행은 2026-12-03 15:01 이고 바뀐 화면 0, 측정 0건. 화면 생성부터 CheckList 까지 이어진 최근 실행 기록은 확인하지 못함 |
-| 보완 | 약점 | 승인 뒤 기다리는 안 3건(20261201155212_SELF, 20261202092746_INC, 20261203190022_SELF)은 DB MODE 라 FE, BE 파일을 고치지 못함(result.json U3). UI/DB MODE 로 바꾼 뒤 반영 대상임 |
-| 파싱 | 약점 | result.json S16 FACTS(2026-12-11 18:34): 해석 못 한 항목 55건, 업무 클래스 못 찾음 120건, 콤보 해석 못 함 61건, 오래된 입력 1건. AS-IS 실측은 화면 열기 실패 39건(2026-12-13 08:02) |
+| 시험 | 강점 | .vibe/orch/selfcheck/result.json S2(2026-12-17 01:04:50): 시험 파일 343/343 통과, PASS 10299, FAIL 0, 160.3초. 오래 걸린 시험은 t_orch_wave.js 86.3초, t_agent_after_result.js 78.6초 |
+| 시험 | 약점 | result.json S2 flaky: t_orch_batch_yield.js 7일 15회 흔들림(마지막 2026-12-16 18:39), t_project_roundtrip.js 2회. 첫 실패 글은 'BATCH JOB 없음 + kick = R12 대기열에서 꺼냄'이라 사건 에이전트 상태(busy true)를 시험이 공유함 |
+| 보완 | 위험 | result.json S13 U49: 2026-12-16 01:13~17:50 반영 게이트 8회가 300초 기준을 넘음(302~514초). 회차 상세마다 'VM 밖 파일 변경: tools/Harness/plan_state.json, tools/Docs/make_docs.py' 등으로 다시 잼 1~2회. orch-selfcheck.js:299 는 읽기 표 지문(deps.fp)이 VM 지문과 다르면 전체 재실행이고, :199 는 반영으로 VM 지문이 바뀐 실행에서 표를 다시 만들지만 :201 은 멈춘 실행(r.stopped)의 표를 버림 |
+| VMO | 약점 | .vibe/orch/vm_errors.jsonl:970, 974(2026-12-16 23:48, 2026-12-17 01:05): orch-usercheck.reloadResumeMissing 'EK.userEnd is not a function', 설치 폴더 orch-usercheck.js:531. 설치본 orch-evkind.js:41, 48 에는 userEnd 가 있어 실행 중 프로세스가 옛 orch-evkind 를 쥐고 있음. orch-selfcheck.js:34, 38 HOT_MODULES, HOT_REINIT 에 orch-evkind.js 가 없음. orch-evkind.js 1~48줄에는 모듈 상태가 없음. missingLive(orch-selfcheck.js:112) 검사가 이 경우를 왜 놓쳤는지는 미확인 |
+| VMO | 약점 | result.json S13 U3(01:04): 자동 반영 대기 173건, 줄 맨 앞 20261209194953_SELF 66분째, BATCH JOB B20261216_051801 run 1168분째. U43: 290/385, 시간당 14.9건, 남은 95건. open_proposals.md(01:05) 끝나지 않은 개선안 357건 |
+| VMO | 약점 | result.json S9: 7일 변경 기록 orch-selfcheck.js 37건, orch-improve.js 33건, orch-usercheck.js 32건, orch-batch.js 20건. CHANGELOG.md:62~80 에서 chains win 저장을 23:43(20261214132701_SELF)과 00:01(20261214141734_SELF) 두 안이 같은 줄(orch-state.js:42, 245)에 반영함. 기능을 나눌 안 20261211160456_SELF(orch-applyq.js)는 대기 중 |
+| 운영 | 위험 | result.json S7 hostBlock: 최근 60분 확장 멈춤 480초(13.3%), 57건, 최대 41000ms. 작업 이름별로 화면 전송 개선안 40건, 상황판 25건, BATCH JOB 25건, 역할 23건. 같은 원인 안 20261216235558_INC, 20261216005306_SELF, 20261214230646_VISION 이 대기 중 |
+| 운영 | 약점 | result.json S13 U3 slotUse: 24시간 개선안 반영 376번 중 끊김 130, 창 다시 로드 88번. 이 셈은 orch-usercheck.js:62 가 프로세스 번호가 바뀔 때마다 다시 로드로 세는 방식이라 다른 VM 창 기록이 섞임. 대기 안 20261214050327_SELF 와 원인이 같음. 실제 끊김 건수는 미확인 |
+| UI 개발 | 강점 | quick.json:1733~1742 새 화면 체인에 S8.feGate(optional false)와 S8.uiGate(ui_gate_runner.py G1~G11, 실패면 체인 멈춤)가 연결됨. steps.json:2573~2596. 2026-12-05 큰 그림 점검(vision/meta.json)의 'ui_gate_runner 참조 0건' 지적은 풀림 |
+| UI 개발 | 위험 | steps.json:2591~2592 S8.uiGate 입력 dir 기본값 ''. workbench.js:2340 은 dir 에 api.pageDirOf(id) 를 넣고, workbench.js:716 은 register.json 이 없으면 경로를 만들지 못함. ui_gate_runner.py:642~645 는 Path('') 를 ROOT/'.' 로 바꾸고 is_dir() 가 참이라 저장소 루트를 화면 폴더로 검사함. 빈 인자가 실제로 넘어가는지는 미확인 |
+| UI 개발 | 약점 | harness.json:15 repairScope DB_ONLY. result.json U35: 승인한 FE 안 3건(20261201155212_SELF, 20261202092746_INC, 20261203190022_SELF)이 '반영 대기(작업 모드)'로 17496~20879분째 대기 |
+| CheckList | 위험 | .vibe/jobs 아래 2026-12 작업은 J20261201_200901, J20261202_135855 2개뿐. 그 뒤 VMW 업무 작업 기록 없음. VMU 체인으로 돌린 CheckList 실행 수는 이번에 세지 않아 미확인 |
+| 파싱 | 미확인 | 이번에 AS-IS 파싱 산출물의 실행 기록을 읽지 않음. 지난 보고(consult/last.md:20)의 FACTS 해석 못 함 55건 이후 값은 미측정 |
 | 분석 | 미확인 | 이번에 분석 산출물 생성 경로의 실행 기록을 읽지 않음 |
-| DB 개발 | 미확인 | 이번에 DB 객체 생성, 이관 도구의 실행 기록을 읽지 않음 |
-| 운영 | 약점 | result.json S17 24시간: AI 세션 233개, 맥락 5.48억 토큰. 이 중 반영 세션 136개가 1.35억 토큰. orch-usercheck.js 를 크게 읽는 일이 7번이고 경고가 16번 연속임 |
+| DB 개발 | 미확인 | 이번에 DB 객체 생성, 클라우드 이관 도구의 실행 기록을 읽지 않음 |
+| UI/UX | 약점 | result.json S13 U93: 2026-12-16 VMA 대화 3개(_공통 155114, 164639, 174351)에서 답변 4건이 한글 0자 영문. 예 'Now the rebuild. I'll check the build command options first.' 감지기 추가 안 20261213233153_SELF 는 대기 중이고 원인은 미확인 |
 
 ## 개선 로드맵
 | 시점 | 항목 | 이유 | 효과 측정 |
 |---|---|---|---|
-| 지금 | 대기 안 33건에서 이미 반영된 고침과 그 대상 파일을 빼서 병렬 반영을 늘림 | orch-improve.js 가 겹쳐 33건이 한 줄로 섬 | open_proposals.md 에서 제목에 't_orch_agent.js 실패 원인'이 있고 대상에 orch-improve.js 가 있는 안 수(지금 33건), events.jsonl selfcheck.solo 하루 건수 |
-| 지금 | VMO 화면이 5초마다 하는 BATCH JOB 계산의 파일 읽기를 줄이고, 화면 전송 작업 이름을 멈춤 기록에 남김 | VMA, VMU 입력과 Claude Code 창이 같은 스레드를 써서 같이 멈춤 | host_block.jsonl 3시간 합계 초(지금 3,035초), tasks 빈 배열 비율 |
-| 지금 | 지난 컨설팅 안 4건(20261212192216, 192218, 192221, 192224 _VISION)을 VMO 창에서 직접 승인 | 사람이 승인한 안은 BATCH JOB 순서 앞에 섬(orch-batch.js:43 approvedWait). 지금은 마무리 뒤로 미뤄져 있음. 승인은 사용자가 함 | 4건의 status 와 반영 시각, 반영 전후 host_block.jsonl 3시간 합계 초 |
-| 지금 | CheckList 화면 1개 실행 | 2026-12-04 16:39 뒤 작업 기록이 없어 그동안 바뀐 하네스와 E2E 경로가 화면 실행으로 확인되지 않음. 실행은 사용자가 함 | job.end 의 counts 에 done 1 이고 fail, cancel 이 없는지, 실패하면 그 단계 이름 |
-| 다음 | UI/DB MODE 로 바꾼 직후 화면 1개로 생성, 게이트, 시험, CheckList 를 끝까지 실행 | DB MODE 기간에 FE 변경 게이트 측정이 0건이라 전환 첫 주에 결함이 몰리는지 알 수 없음 | chain.end 의 ok 값, 단계별 실패 건수, S16 FE 의 측정 화면 수(지금 0) |
-| 다음 | DB MODE 때문에 기다리는 승인 안 3건 반영 | 작업 모드가 바뀌면 막는 조건이 없어짐 | result.json U3 'approvedQueue' 건수(지금 3건) |
-| 다음 | BATCH JOB 앞자리 조건을 한 기준으로 정리 | orch-batch.js:43 urgent 는 조건 7개를 이어 붙인 식이고, 2026-12-14 하루에 조건을 더하는 안이 5건 반영됨. 급한 안 종류가 생길 때마다 조건이 늘어남 | urgent 조건 수(지금 7개), 조건을 더하는 안의 주간 반영 건수 |
-| 나중 | VMO 화면 자료 계산을 엔진 프로세스로 이전 | 파일 읽기를 줄인 뒤에도 남는 멈춤의 작업 이름을 보고 범위를 정함 | host_block.jsonl 의 작업 이름별 멈춤 합계 초 |
+| 지금 | 반영 게이트에서 읽기 표를 다시 만드는 실행은 VM 밖 파일 변경으로 멈추지 않게 하고, 끝난 뒤 바뀐 파일을 읽은 시험만 다시 돌림(개선안 1) | 12-16 하루 게이트 300초 초과 8회가 모두 'VM 밖 파일 변경' 재측정을 거침(result.json U49) | result.json S13 U49 fail 건수(지금 8건/일), events.jsonl selfcheck 의 staleWhy 'VM 밖 파일 변경' 건수, S2 info.extRerun.tests 수 |
+| 지금 | 상태 없는 공용 모듈 orch-evkind.js 를 바로 다시 읽기 목록에 넣음(개선안 2) | 작업 재개 감지기 오류 2회(vm_errors.jsonl:970, 974). 감지기가 판정을 못 해 사용자 지적 U13 이 감시되지 않음 | vm_errors.jsonl 서명 'orch-usercheck.reloadResumeMissing / EK.userEnd is not a function' 건수(지금 2건), result.json S13/U13/err 유무 |
+| 지금 | BATCH JOB B20261216_051801 남은 95건 마무리 | U43 시간당 14.9건, run 1168분째. 끝나야 이번 컨설팅 안이 반영 차례에 들어감 | .vibe/orch/batch.json endedN/385, batch_history.jsonl 마무리 줄 |
+| 지금 | 다중 창 다시 로드 오집계 안(20261214050327_SELF) 반영 뒤 끊긴 반영 실제 건수 다시 셈 | 24시간 반영 376번 중 끊김 130, 다시 로드 88번은 다른 창 pid 가 섞인 값이라 반영 끊김 원인 판단 근거로 쓸 수 없음 | result.json S13 U3 slotUse 의 끊긴 반영 수와 창 다시 로드 수, 반영 전후 비교 |
+| 다음 | UI/DB MODE 전환 직후 화면 1개로 새 화면 체인(생성 → FE 게이트 → 화면 완료 게이트 → CheckList)을 끝까지 실행 | S8.uiGate 가 체인에 연결된 뒤 실행 기록이 없음. 화면 폴더 값 전달(workbench.js:2340)은 실측으로만 확인할 수 있음 | events.jsonl chain.end ok, _artifacts/_gate_reports 보고서의 G1~G11 상태, 단계별 실패 건수 |
+| 다음 | 작업 모드 때문에 기다리는 FE 승인 안 3건 반영 | UI/DB MODE 전환으로 막는 조건이 없어짐(result.json U35 3건) | U3 approvedQueue 건수(지금 3건) |
+| 다음 | t_orch_batch_yield.js 흔들림 원인 확인 | 7일 15회. 실패 글에 사건 에이전트 busy true 가 찍혀 시험이 실제 상태를 공유함 | result.json S2 flaky 의 이 파일 횟수(지금 15회/7일) |
+| 나중 | orch-selfcheck.js, orch-improve.js, orch-usercheck.js 역할 나누기 | 7일 변경 37, 33, 32건이고 같은 줄을 연속 두 안이 고친 사례가 있음(CHANGELOG.md:62~80) | S9 파일별 7일 변경 건수, 묶음 반영 단독 처리(selfcheck.solo) 건수 |
 
 ## 이번에 올린 개선안
-1. 대기 안에 함께 담긴 고침이 이미 소스에 있으면 그 부분과 대상 파일을 빼서 같은 파일 겹침을 없앰 (20261214230644_VISION) · fix · 대상 tools/VibeManager/orch-cofix.js, tools/VibeManager/orch-batch.js, tools/VibeManager/test/t_orch_cofix.js
-2. 반영 실패 진단이 다른 안에서 고치는 공통 실패를 새 안에 함께 담지 않고, 그 안이 반영된 뒤 다시 시도하게 함 (20261214230645_VISION) · fix · 대상 tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_repair_blocker.js
-3. BATCH JOB 카드 계산이 개선안 파일을 안마다 다시 읽지 않게 하고, 바뀌지 않은 개선안 파일은 읽은 값을 씀 (20261214230646_VISION) · fix · 대상 tools/VibeManager/orch-batch.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_batch_view_reads.js
-4. VMO 화면 전송 작업 5종의 이름을 확장 멈춤 기록에 남김 (20261214230647_VISION) · fix · 대상 tools/VibeManager/workbench.js, tools/VibeManager/test/t_host_lag_post.js
-5. VMW 작업 목록 감지기(U17)가 엔진 프로세스에서도 목록을 읽어 판정하게 함 (20261214230648_VISION) · fix · 대상 tools/VibeManager/job-runner.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_joblist_engine.js
-6. VMO 사건 목록에서 '조치 중'과 '개선안 반영 대기'를 나눠 표시하고 기다리는 개선안으로 바로 이동 (20261214230649_VISION) · fix · 대상 tools/VibeManager/workbench.js, tools/VibeManager/orchestra.js, tools/VibeManager/test/t_inc_wait_label.js
+1. 반영 게이트에서 읽기 표를 다시 만드는 시험 실행은 VM 밖 파일 변경으로 멈추지 않고, 끝난 뒤 새 표로 바뀐 파일을 읽은 시험만 다시 돌림 (20261217011022_VISION) · fix · 대상 tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_gate_reuse.js
+2. 상태 없는 공용 모듈 orch-evkind.js 를 바로 다시 읽기 목록(HOT_MODULES)에 넣어 작업 재개 감지기 오류를 없앰 (20261217011026_VISION) · fix · 대상 tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_orch_hotreload.js
+3. 화면 완료 게이트(ui_gate_runner.py)가 빈 화면 폴더 값이나 nscm-fe 페이지 밖 경로를 받으면 저장소 루트를 검사하지 않고 오류로 끝남 (20261217011027_VISION) · fix · 대상 _artifacts/_diagnostics/ui_gate_runner.py, tools/Harness/verify/test_ui_gate_page_arg.py
+
+## 역할 담당자 과제
+- 2건을 역할 큐에 넣음(VMO 역할 탭)
 
 ## BATCH JOB 연결
-- 요청 BQ20261214_230649: 이번에 올린 개선안 6건. 지금 BATCH JOB 이 끝난 뒤 시작
+- 요청 BQ20261217_011027: 이번에 올린 개선안 3건

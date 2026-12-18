@@ -3,7 +3,7 @@
   "at": "2026-12-13T09:49:24+09:00",
   "ms": 1797122964481,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn|newdet|nextpromptecho",
   "title": "사용자 지적 감지기 추가 U108 nextPromptEcho: 방금 입력한 프롬프트가 추천 프롬프트로 다시 보임",
   "evidence": "사용자 지적(2026-12-10T14:28:00+09:00) \"방금 입력했던 프롬프트가 추천 프롬프트로 보이고 있습니다. 보완해주세요.\"",
@@ -44,7 +44,57 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-17T05:42:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-17T05:43:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10553, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 05:41:38), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261217_self0543"
+    },
+    {
+      "at": "2026-12-17T05:43:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-17 05:46:46",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-17T05:49:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10561, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-usercheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-17 05:49:27",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261217054926_SELF"
+    },
+    {
+      "at": "2026-12-17T05:49:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: t_orch_usercheck.js ALL PASS(1331) → ALL PASS(1339, 2026-12-17 05:46:16). node --check orch-usercheck.js, test/t_orch_usercheck.js 통과. python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet → '문장 634 | 위반 0' (반영 전 0). user_checks.json JSON 읽기 통과 · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-17T05-43-42_20261213094924SELF_claude_orch.log",
+      "sec": 178,
+      "costUsd": 1.1930554000000002,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    },
+    {
+      "at": "2026-12-17T07:02:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-17T07:01:55+09:00"
+    }
+  ],
   "self": true,
   "check": "S13",
   "selfKey": "S13|U108",
@@ -75,5 +125,73 @@
     "tools/VibeManager/test/t_usercheck_u17_u28.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797453770395,
+  "autoFp": "846b7cae54",
+  "applyStartMs": 1797453822525,
+  "aiEndMs": 1797454000675,
+  "verifyJudge": {
+    "at": "2026-12-17T05:46:46+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 116개 파일 통과, 시험 343/343개 파일 통과(PASS 10561, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261217_self0543",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-usercheck.js"
+  ],
+  "appliedMs": 1797454165219,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 반영 전 ALL PASS(PASS 1331줄, 05:4x) → 반영 뒤 ALL PASS(PASS 1339줄, 05:46:16). 새 U108 표본 8건 PASS: 원장 active, 통과 표본 0, 실패 filter, 실패 similar, 실패 recent, 실패 code, workbench.js 없음 0, next-prompt.js 없음 0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: t_orch_usercheck.js ALL PASS(1331) → ALL PASS(1339, 2026-12-17 05:46:16). node --check orch-usercheck.js, test/t_orch_usercheck.js 통과. python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet → '문장 634 | 위반 0' (반영 전 0). user_checks.json JSON 읽기 통과",
+    "obsolete": null,
+    "note": "추천 글 송출 기록이 console.jsonl, meta.json 에 없음(workbench.js:5012 sugg:rec 는 웹뷰로만 보냄). 기록 추가는 workbench.js 또는 next-prompt.js 수정이라 targets 밖이라 하지 않았고, 감지기는 걸러내기 코드(next-prompt.js similar, ECHO_MIN, make 의 recent 비교, workbench.js recent 전달)를 판정함. 시험 표본 중 'bare() 제거 = 실패' 는 similar() 포함 규칙이 1을 돌려줘 실패 표본이 될 수 없어 뺌(개선안 기대값과 무관). 대기 안 also_resolved 해당 없음",
+    "followups": [
+      {
+        "title": "추천 프롬프트 송출 기록 추가(U108 실제 발생 판정용)",
+        "evidence": "workbench.js:5012 case 'sugg:ask' 가 next-prompt.make 결과를 wb.post({type:'sugg:rec'}) 로만 보냄. workbench.js:3665~3667 suggSet 기본 추천 글도 기록 없음. .vibe/history/*/console.jsonl 에 추천 글 줄 없음",
+        "targets": [
+          "tools/VibeManager/workbench.js",
+          "tools/VibeManager/orch-usercheck.js",
+          "tools/VibeManager/test/t_orch_usercheck.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: 추천 글이 기록에 남지 않아 nextPromptEcho 는 코드만 판정함. 후: sugg:rec 송출 때 console.jsonl 에 {type:'sugg', text, at} 줄을 남기고, nextPromptEcho 가 같은 실행의 최근 user 글과 similar() >= ECHO_MIN 인 추천 줄을 실패로 셈",
+        "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(기록 기반 통과/실패 표본 포함). 반영 전 미측정",
+        "rollback": "세 파일을 반영 전 스냅샷으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261213094924_SELF",
+  "effectiveMs": 1797458515813,
+  "effectiveAt": "2026-12-17T07:01:55+09:00"
 }

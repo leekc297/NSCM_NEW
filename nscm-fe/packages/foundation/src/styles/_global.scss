@@ -10,7 +10,7 @@
 @use './variables/colors-lges' as *;
 
 // 좌상단 브랜드 영역(사이드바 토글 사각형, 로고 좌측 띠) 색을 한 겹 변수로 뺀다.
-// 환경별 3색 구분: 운영/기본=청록(기존), 개발=초록, 품질=파랑.
+// 환경별 3색 구분: 운영/기본=청록(기존), 개발=초록, 품질=빨강.
 // 환경값(VITE_ENV)은 index.tsx 가 <html data-env="..."> 로 새긴다.
 :root {
   // 운영(prod)·기본(default) = 기존 청록(teal) 그대로
@@ -21,18 +21,18 @@
   --nav-header-bg: #{$navTopBgBasic};
 }
 :root[data-env='dev'] {
-  // 개발서버 = 연두(yellow-green)
-  --nav-brand-bg: #7cb342;
-  --nav-brand-bg-hover: #8bc34a;
-  --nav-brand-text: #33691e;
-  --nav-header-bg: #eef6e4;
+  // 개발서버 = 진한 초록(green). 헤더 바탕도 진하게 깔아 운영과 한눈에 구분.
+  --nav-brand-bg: #2e7d32;
+  --nav-brand-bg-hover: #388e3c;
+  --nav-brand-text: #1b5e20;
+  --nav-header-bg: #b5d8b4;
 }
 :root[data-env='stg'] {
-  // 품질서버 = 파랑(blue)
-  --nav-brand-bg: #2d6fb2;
-  --nav-brand-bg-hover: #3a7ecc;
-  --nav-brand-text: #13457d;
-  --nav-header-bg: #e5eef8;
+  // 품질서버 = 빨강(red). 헤더 바탕도 진하게 깔아 운영과 한눈에 구분.
+  --nav-brand-bg: #c62828;
+  --nav-brand-bg-hover: #d84343;
+  --nav-brand-text: #8e1b1b;
+  --nav-header-bg: #f4c7c3;
 }
 
 html,

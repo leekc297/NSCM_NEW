@@ -3,7 +3,7 @@
   "at": "2026-12-16T08:59:28+09:00",
   "ms": 1797379168499,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "base tpl n건 role security secret scan secret tracked skill.md 과 secret_scan.py 의 split_list.csv 분리 행 추가",
   "title": "BASE-TPL 2건(role-security-secret-scan, secret-tracked SKILL.md)과 secret_scan.py 의 split_list.csv 분리 행 추가",
   "evidence": "split_list.csv 에서 5개 경로 검색 결과 0건(python -I 확인). move_list 는 BASE-TPL 3건을 'NSCM 값 분리 뒤 이동'으로 두었으나 나누는 방법 행이 없음",
@@ -18,13 +18,175 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-18T09:16:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T09:17:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:06:14), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0917"
+    },
+    {
+      "at": "2026-12-18T09:18:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 09:20:01",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T09:20:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18 09:20:07",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261218092004_SELF, 20261218092007_SELF"
+    },
+    {
+      "at": "2026-12-18T09:20:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. python -I 집계, 2026-12-18 09:19:31. 3개 경로 행 수 0 → 3. 그 밖의 출력: 'rows 727', 'ncol bad []', 'CRLF 728 bareLF 0 BOM True'. 대기 안 20261216111035_SELF 확인값: make_local_wsl.py 행 1(그 안의 기준 7과 다름, 해결 안 됨) · 변경 39개 파일 · 대상 목록 밖 변경 37개: Doc/SSP_USAGE/대시보드_만들기.bat, Doc/_doc_style/jobs.js.style.csv, tools/VibeManager/CHANGELOG.md, tools/DbConn/_scratch/shot_ssp_embed.py, tools/DbConn/_scratch/shot_ssp_embed2.py, tools/DbConn/_scratch/ssp_embed_test/SSP_USAGE_ZIOUI1_20261110_20261210_20261218093000.html",
+      "log": ".vibe\\logs\\2026-12-18T09-18-27_20261216085928SELF_claude_orch.log",
+      "sec": 83,
+      "costUsd": 0.7229133999999999,
+      "files": [
+        "Doc/SSP_USAGE/대시보드_만들기.bat",
+        "Doc/_doc_style/jobs.js.style.csv",
+        "Doc/vm_multi_project/p9/settings_draft.md",
+        "Doc/vm_multi_project/p9/split_list.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/DbConn/_scratch/shot_ssp_embed.py",
+        "tools/DbConn/_scratch/shot_ssp_embed2.py",
+        "tools/DbConn/_scratch/ssp_embed_test/SSP_USAGE_ZIOUI1_20261110_20261210_20261218093000.html",
+        "tools/DbConn/_scratch/ssp_embed_test/SSP_사용현황_DASHBOARD.html",
+        "tools/DbConn/_scratch/ssp_embed_test/alone/SSP_USAGE_ZIOUI1_20261110_20261210_20261218093000.html",
+        "tools/DbConn/_scratch/ssp_embed_test/alone_light.png",
+        "tools/DbConn/_scratch/ssp_embed_test/data/SSP_USAGE_U0.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/data/SSP_USAGE_U1.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/data/SSP_USAGE_U2.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/data/SSP_USAGE_U3.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/data/SSP_USAGE_U4.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/data/SSP_USAGE_U5.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/euckr.html",
+        "tools/DbConn/_scratch/ssp_embed_test/history/ZIOUI1_20261110_20261210_20261218093000/SSP_USAGE_U0.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/history/ZIOUI1_20261110_20261210_20261218093000/SSP_USAGE_U1.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/history/ZIOUI1_20261110_20261210_20261218093000/SSP_USAGE_U2.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/history/ZIOUI1_20261110_20261210_20261218093000/SSP_USAGE_U3.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/history/ZIOUI1_20261110_20261210_20261218093000/SSP_USAGE_U4.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/history/ZIOUI1_20261110_20261210_20261218093000/SSP_USAGE_U5.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/history/ZIOUI1_20261110_20261210_20261218093000/data.b64",
+        "tools/DbConn/_scratch/ssp_embed_test/history/ZIOUI1_20261110_20261210_20261218093000/data.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/history/ZIOUI1_20261110_20261210_20261218093000/set.js",
+        "tools/DbConn/_scratch/ssp_embed_test/history/list.js",
+        "tools/DbConn/_scratch/ssp_embed_test/run.bat",
+        "tools/DbConn/_scratch/ssp_embed_test/saved/SSP_USAGE_ZIOUI1_20261110_20261210_20261218093000.html",
+        "tools/DbConn/_scratch/ssp_embed_test/shot.out",
+        "tools/DbConn/_scratch/ssp_embed_test/src/SSP_USAGE_U0.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/src/SSP_USAGE_U1.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/src/SSP_USAGE_U2.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/src/SSP_USAGE_U3.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/src/SSP_USAGE_U4.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/src/SSP_USAGE_U5.csv",
+        "tools/DbConn/_scratch/ssp_embed_test/t.sql",
+        "tools/DbConn/_scratch/ssp_embed_test/대시보드_만들기.bat"
+      ]
+    },
+    {
+      "at": "2026-12-18T09:24:18+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11033, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261213190951_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797380892572,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797553008909,
+  "autoFp": "2914d9c535",
+  "applyStartMs": 1797553107564,
+  "aiEndMs": 1797553190168,
+  "verifyJudge": {
+    "at": "2026-12-18T09:20:01+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0917",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797553201901,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -I csv.reader 로 split_list.csv 파일 열에서 3개 경로 행 수 집계, 출력 '3paths 3'(2026-12-18 09:19:31)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 'pre 0' → 반영 뒤 '3paths 3', 기대 3과 일치"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/split_list.csv"
+    ],
+    "verify_result": "python -I 집계, 2026-12-18 09:19:31. 3개 경로 행 수 0 → 3. 그 밖의 출력: 'rows 727', 'ncol bad []', 'CRLF 728 bareLF 0 BOM True'. 대기 안 20261216111035_SELF 확인값: make_local_wsl.py 행 1(그 안의 기준 7과 다름, 해결 안 됨)",
+    "obsolete": null,
+    "resolved_by": null,
+    "also_resolved": [],
+    "followups": [
+      {
+        "title": "move_list.csv 의 BASE-TPL 3건 비고 'split_list 행 없음'을 split_list 순번 770~772 기준으로 고치기",
+        "evidence": "move_list.csv 4517, 4518, 16489줄 비고 'NSCM 값 분리 뒤 이동(split_list 행 없음)'. 20261216085928_SELF 반영 뒤 split_list.csv 순번 770, 771, 772 에 같은 경로 행이 있음",
+        "targets": [
+          "Doc/vm_multi_project/p9/move_list.csv"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "비고 'split_list 행 없음' 3건 → 'split_list 순번 770'(771, 772) 3건",
+        "verify": "python -I 로 move_list.csv 에서 비고에 'split_list 행 없음'이 있는 행 중 3개 경로 수 집계. 지금 3, 기대 0",
+        "rollback": "비고 3건을 원래 문구로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "대기 안 20261216111035_SELF 의 기준 값(make_local_wsl.py 행 7)이 지금 split_list 와 다름",
+        "evidence": "2026-12-18 09:19 split_list.csv 의 tools/AsisLocal/make_local_wsl.py 행 수 1. 그 안은 지금 값을 7, 기대값을 8로 적음",
+        "targets": [
+          "Doc/vm_multi_project/p9/split_list.csv"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "대기 안의 기대값을 지금 값(1행) 기준 상대값으로 다시 적음",
+        "verify": "python -I 로 split_list.csv 의 make_local_wsl.py 행 수 집계. 지금 1. 대기 안 기대값 재설정 전이라 기대값 미측정",
+        "rollback": "대기 안 문구를 원래대로 되돌림",
+        "impact": "fix"
+      }
+    ],
+    "note": "Edit 로 파일 끝에 3행을 붙임(순번 770~772, 종전 최대 769). 고치기 직전에 앞선 반영 20261216111033_SELF 뒤의 split_list.csv 를 다시 읽었고, 3개 경로 행은 0건이었음. 팩은 react18-nscm 으로 적음. move_list 의 해당 3행은 팩 칸이 비어 있고, 세 파일의 NSCM 낱말은 nscm-fe, nscm-be 폴더 이름과 저장소 이름임. 전체 시험은 묶음 끝 VMO 게이트에서 돌림. csv 원장 수정이라 구문 검사 대상 .js 는 없음."
+  },
+  "snap": "prop_20261216085928_SELF",
+  "earlyClosed": "2026-12-18T09:20:01+09:00"
 }

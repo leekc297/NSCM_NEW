@@ -3,7 +3,7 @@
   "at": "2026-12-16T11:18:11+09:00",
   "ms": 1797387491014,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "프로젝트를 바탕으로 만든 변형 후보도 n축 팩 폴더 확인",
   "title": "프로젝트를 바탕으로 만든 변형 후보도 4축 팩 폴더 확인",
   "evidence": "반영 뒤 v_pre.js: fe=no-such-fe 인 프로젝트 PX 를 바탕으로 만든 변형 후보 PX+tanstack-table-v8 가 pack=true '팩 있음'. 변형 후보 hasPack 은 카탈로그 pack 값만 봄(vm-tobe-propose.js packMissing = cat.filter 줄)",
@@ -21,7 +21,47 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-18T09:42:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T09:43:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11036, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:41:05), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self0942"
+    },
+    {
+      "at": "2026-12-18T09:45:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T09:50:54+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(13.6초), 문장 규칙 위반 0 · 15.2초(검사별 ms 구문 1561, 시험 13618, 문장 규칙 2836, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-tobe-propose.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-18T09:50:54+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-18 반영 전 → 반영 뒤 v_pre.js no-such-fe: PX+tanstack-table-v8 pack true, packMissing [] → pack false, packMissing [\"no-such-fe\"]. node --check tools/VibeManager/vm-tobe-propose.js: SYNTAX_OK. node tools/VibeManager/test/run_all.js tools/VibeManager --only t_tobe_propose,t_tobe_propose_spec,t_wiza · 변경 파일 감지 미실행",
+      "log": ".vibe\\logs\\2026-12-18T09-45-28_20261216111811SELF_claude_orch.log",
+      "sec": 248,
+      "costUsd": 0.7971024000000002,
+      "files": []
+    },
+    {
+      "at": "2026-12-18T09:56:25+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 118개 파일 통과, 시험 353/354개 파일 통과(PASS 11041, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 8.1초(다시 실패 0)"
+    },
+    {
+      "at": "2026-12-18T10:29:50+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-18T10:28:25+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261213150919_SELF",
@@ -31,7 +71,63 @@
     "tools/VibeManager/test/t_tobe_propose_spec.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "autoWaitMs": 1797388696083,
-  "batchWait": "B20261216_051801",
-  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797554515494,
+  "autoFp": "21c1ecf4e9",
+  "applyStartMs": 1797554728264,
+  "aiEndMs": 1797554976653,
+  "verifyJudge": {
+    "at": "2026-12-18T09:50:38+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(13.6초), 문장 규칙 위반 0 · 15.2초(검사별 ms 구문 1561, 시험 13618, 문장 규칙 2836, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0942",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-tobe-propose.js"
+  ],
+  "appliedMs": 1797555054783,
+  "synced": [
+    "vm-tobe-propose.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node C:/Users/LG/AppData/Local/Temp/v_pre.js 의 no-such-fe 경우 PX+tanstack-table-v8 출력: 반영 전 {\"source\":\"variant\",\"pack\":true,\"packMissing\":[],\"r\":\"팩 있음\"} → 반영 뒤 {\"source\":\"variant\",\"pack\":false,\"packMissing\":[\"no-such-fe\"],\"r\":\"팩 없음(no-such-fe), 팩 만들기 BATCH JOB 필요\"}"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 출력으로 확인. pack true → false, packMissing [] → ['no-such-fe']. react18-nscm 경우는 반영 뒤에도 pack true 유지"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-tobe-propose.js",
+      "tools/VibeManager/test/t_tobe_propose.js"
+    ],
+    "verify_result": "2026-12-18 반영 전 → 반영 뒤 v_pre.js no-such-fe: PX+tanstack-table-v8 pack true, packMissing [] → pack false, packMissing [\"no-such-fe\"]. node --check tools/VibeManager/vm-tobe-propose.js: SYNTAX_OK. node tools/VibeManager/test/run_all.js tools/VibeManager --only t_tobe_propose,t_tobe_propose_spec,t_wizard_panel: 'OK t_tobe_propose_spec.js PASS 27', 'OK t_tobe_propose.js PASS 249', 'OK t_wizard_panel.js PASS 115', 'ALL OK 파일 3/3 PASS 391 FAIL 0'. python tools/Docs/doc_style.py tools/VibeManager/vm-tobe-propose.js --quiet: 'vm-tobe-propose.js | 문장 107 | 위반 0 |' (반영 전 0 → 반영 뒤 0). 전체 시험 run_all.js 는 묶음 마지막에 VMO 게이트가 실행하므로 미실행",
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [],
+    "note": "variants() 의 변형 후보 2곳(vm-tobe-propose.js:212, :225)에 baseSource: b.source 를 추가하고, 팩 확인 조건(vm-tobe-propose.js:288)을 source project 또는 (variant 이면서 baseSource project)로 넓힘. 시험 t_tobe_propose.js 에 변형 후보 팩 있음/없음 2건 추가. 대기 안 20261205125802_SELF 는 미해결(vm-tobe-propose.js:75 logic 'app', dataAccess 'sql' 그대로). 대기 안 20261218091844_SELF 는 미해결(needsFromSpec 조회저장 = grid.bulkEdit,grid.group,pivot)."
+  },
+  "snap": "prop_20261216111811_SELF",
+  "earlyClosed": "2026-12-18T09:50:54+09:00",
+  "effectiveMs": 1797557305630,
+  "effectiveAt": "2026-12-18T10:28:25+09:00"
 }

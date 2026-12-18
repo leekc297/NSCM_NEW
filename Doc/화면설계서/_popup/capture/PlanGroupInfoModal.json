@@ -1,0 +1,29 @@
+{
+ "name": "PlanGroupInfoModal",
+ "screen": "SCP0121",
+ "trigger": "Plan Group Reg. 버튼",
+ "components": [
+  "PlanGroupInfoModal"
+ ],
+ "title": "Plan Group Info",
+ "labels": [],
+ "buttons": [
+  "Insert",
+  "Save",
+  "Close"
+ ],
+ "grids": [
+  [
+   "Plan Group ID",
+   "Plan Group Name",
+   "Type",
+   "Desc.",
+   "Owner Name",
+   "Owner",
+   "Create User",
+   "Active"
+  ]
+ ],
+ "text": "Plan Group Info81 Automotive Battery총15건 Plan Group IDPlan Group NameTypeDesc.Owner NameOwnerCreate UserActivePG0001E129A_E128ACell/PackCHAEYOUNG KANG,JAEBYUNG KIM,CHANG WAN YOOcykang71,bottle,ycw9419jaeuk.shinYPG0002E161ACellJUN HO KO,CHANG WAN YOOkoko.jh,ycw9419jaeuk.shinYPG0003E62B_E63FCellCHANG ",
+ "at": "2026-12-17T02:10:48.818Z"
+}

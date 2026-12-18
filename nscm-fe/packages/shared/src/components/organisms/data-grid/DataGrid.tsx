@@ -2,7 +2,11 @@ import {
   type Control,
   type EventArgs,
   type ObservableArray,
+  PopupPosition,
+  Rect,
+  setCss,
   type SortDescription,
+  _updatePopupPosition,
 } from '@mescius/wijmo';
 import {
   AllowDragging,
@@ -14,12 +18,13 @@ import {
   Column,
   DataMap,
   _EditHandler,
+  _ImeHandler,
   SelectionMode,
   CellRangeEventArgs,
   type CellEditEndingEventArgs,
   type FlexGrid as TFlexGrid,
 } from '@mescius/wijmo.grid';
-import type { ColumnFilter} from '@mescius/wijmo.grid.filter';
+import type { ColumnFilter } from '@mescius/wijmo.grid.filter';
 import { FlexGridFilter } from '@mescius/wijmo.grid.filter';
 import { FlexGrid, type FlexGridProps } from '@mescius/wijmo.react.grid';
 import { UndoStack, type UndoActionEventArgs } from '@mescius/wijmo.undo';
@@ -155,6 +160,92 @@ const installGridListBoxWheelStep = () => {
 };
 
 /**
+ * imeEnabled 그리드의 wijmo 기본 동작 보정 3건.
+ *
+ * 0) 포커스 이동 - wijmo 는 셀 선택이 바뀌면 IME 입력칸으로 포커스를 100ms 뒤에(_updateImeFocusAsync) 옮긴다.
+ *    그 사이(클릭·Enter 직후)에는 포커스가 셀에 있어 빠르게 친 첫 글자가 IME 를 못 타 영문으로 들어간다.
+ *    즉시 한 번 옮기고, 원래의 지연 호출도 그대로 둔다(마우스 기본 동작이 포커스를 뺏는 경우의 안전망).
+ *
+ * 1) 편집 종료 - _cellEditEnded 는 편집이 끝나면 포커스를 그리드로 잠깐 옮겼다가 돌려놓는다. 셀 편집
+ *    중에 그리드 밖 입력칸(조회조건 등)을 눌러 편집이 끝난 경우에도 그래서, 그 입력칸에 focus/blur 가
+ *    여러 번 발생한다. 포커스가 이미 그리드 밖이면 IME 입력칸만 비우고 숨긴다.
+ *
+ * 2) 편집 시작 - 셀 선택 상태에서 한글로 편집을 시작하면 wijmo 가 활성 편집기를 셀 편집기에서 IME
+ *    입력칸(_tbx)으로 바꾼다. 화면이 prepareCellForEdit 에서 셀 편집기에 건 input/compositionend
+ *    리스너(숫자만 남기기, 자유입력 콤보 등)가 돌지 않으므로, 같은 값으로 셀 편집기에 이벤트를 이어 준다.
+ *    커스텀 편집기(InputNumber/InputDate) 컬럼은 컨트롤이 스스로 처리하므로 제외한다.
+ *
+ * 필수: 생성자가 메서드 참조를 이벤트에 등록하므로 imeEnabled 를 켜기 **전에** 설치한다.
+ */
+let imeHandlerPatchInstalled = false;
+const installImeHandlerPatch = () => {
+  if (imeHandlerPatchInstalled) return;
+  imeHandlerPatchInstalled = true;
+
+  // eslint-disable-next-line @typescript-eslint/unbound-method -- 호출은 항상 .call(this) 로 한다
+  const originalUpdateImeFocusAsync = _ImeHandler.prototype._updateImeFocusAsync;
+  _ImeHandler.prototype._updateImeFocusAsync = function (this: _ImeHandler) {
+    this._updateImeFocus();
+    originalUpdateImeFocusAsync.call(this);
+  };
+
+  // eslint-disable-next-line @typescript-eslint/unbound-method -- 위와 같은 이유
+  const originalCellEditEnded = _ImeHandler.prototype._cellEditEnded;
+  _ImeHandler.prototype._cellEditEnded = function (this: _ImeHandler) {
+    if (this._g.hostElement.contains(document.activeElement)) {
+      originalCellEditEnded.call(this);
+      return;
+    }
+    this._tbx.value = '';
+    setCss(this._tbx, _ImeHandler._cssHidden);
+  };
+
+  // IME 입력칸 -> 이번 편집의 셀 편집기. 리스너는 IME 입력칸마다 한 번만 건다.
+  const cellEditors = new WeakMap<HTMLInputElement, HTMLInputElement | null>();
+  const bridgeToCellEditor = (grid: TFlexGrid, imeInput: HTMLInputElement) => {
+    const forward = (event: Event) => {
+      const cellEditor = cellEditors.get(imeInput);
+      if (!cellEditor || (grid.activeEditor as HTMLElement | null) !== imeInput) return;
+      const typed = imeInput.value;
+      cellEditor.value = typed;
+      cellEditor.dispatchEvent(
+        event instanceof CompositionEvent
+          ? new CompositionEvent(event.type, { data: event.data })
+          : new InputEvent(event.type, { isComposing: (event as InputEvent).isComposing })
+      );
+      const cleaned = cellEditor.value;
+      cellEditor.value = ''; // IME 입력칸 아래에 같은 글자가 겹쳐 보이지 않게 비워 둔다
+      // 조합 중에 값을 바꾸면 조합이 취소된다 - 화면이 정리한 값은 조합이 끝난 뒤에만 반영한다.
+      const isComposing = event instanceof InputEvent && event.isComposing;
+      if (!isComposing && cleaned !== typed) imeInput.value = cleaned;
+    };
+    imeInput.addEventListener('input', forward);
+    imeInput.addEventListener('compositionend', forward);
+  };
+
+  // eslint-disable-next-line @typescript-eslint/unbound-method -- 위와 같은 이유
+  const originalCompositionStart = _ImeHandler.prototype._compositionstart;
+  _ImeHandler.prototype._compositionstart = function (this: _ImeHandler, event: unknown) {
+    const grid = this._g;
+    if (grid.activeEditor) {
+      originalCompositionStart.call(this, event);
+      return;
+    }
+    if (!cellEditors.has(this._tbx)) bridgeToCellEditor(grid, this._tbx);
+    cellEditors.set(this._tbx, null);
+    const captureCellEditor = (sender: TFlexGrid, e: CellRangeEventArgs) => {
+      if (!sender.columns[e.col]?.editor) cellEditors.set(this._tbx, sender.activeEditor);
+    };
+    grid.prepareCellForEdit.addHandler(captureCellEditor);
+    try {
+      originalCompositionStart.call(this, event);
+    } finally {
+      grid.prepareCellForEdit.removeHandler(captureCellEditor);
+    }
+  };
+};
+
+/**
  * 콤보 편집기 글자를 다 지우고 편집을 끝내면 셀을 빈 값으로 커밋한다.
  *
  * wijmo finishEditing 은 드롭다운이 열려 있으면 편집기 값이 선택 항목의 앞부분이면(indexOf == 0)
@@ -284,7 +375,8 @@ const showComposingPreview = (editor: HTMLInputElement, typed: string, candidate
   composingPreviewEl.className = 'wj-composing-preview';
   // 폭 측정용 - 편집기와 같은 글꼴로 친 글자의 실제 폭을 잰다.
   composingMeasureEl ??= document.body.appendChild(document.createElement('span'));
-  composingMeasureEl.style.cssText = 'position:fixed;visibility:hidden;white-space:pre;top:-9999px;left:0';
+  composingMeasureEl.style.cssText =
+    'position:fixed;visibility:hidden;white-space:pre;top:-9999px;left:0';
 
   const style = globalThis.getComputedStyle(editor);
   composingMeasureEl.style.font = style.font;
@@ -298,7 +390,9 @@ const showComposingPreview = (editor: HTMLInputElement, typed: string, candidate
   composingPreviewEl.style.top = `${box.top + parseFloat(style.paddingTop || '0')}px`;
   composingPreviewEl.style.lineHeight = `${box.height - parseFloat(style.paddingTop || '0') - parseFloat(style.paddingBottom || '0')}px`;
   // 배경은 안쪽 span 이 갖는다 - 바깥 div 에 주면 line-height 만큼(셀 높이) 블록이 커진다.
-  const restEl = composingPreviewEl.firstElementChild ?? composingPreviewEl.appendChild(document.createElement('span'));
+  const restEl =
+    composingPreviewEl.firstElementChild ??
+    composingPreviewEl.appendChild(document.createElement('span'));
   restEl.textContent = rest;
   // 편집기 오른쪽 경계를 넘어가면 그 부분은 감춘다(셀 밖으로 삐져나오지 않게).
   composingPreviewEl.style.maxWidth = `${Math.max(0, box.right - left - 2)}px`;
@@ -541,6 +635,7 @@ const installComboCaseInsensitiveSearch = () => {
       selectedIndex: number;
       itemsSource?: unknown[];
       maxHeight?: number | null;
+      hostElement?: HTMLElement;
     };
     // 드롭다운에 보이는 항목 수를 기본 4줄에서 GRID_COMBO_DROPDOWN_ROWS 줄로 늘린다.
     //   wijmo 가 maxHeight = renderHeight * 4 로 잡아 두므로, 한 줄 높이(현재 maxHeight / 4)를
@@ -549,6 +644,29 @@ const installComboCaseInsensitiveSearch = () => {
     if (listBox && typeof listBox.maxHeight === 'number' && listBox.maxHeight > 0) {
       const rowHeight = listBox.maxHeight / WIJMO_DEFAULT_DROPDOWN_ROWS;
       listBox.maxHeight = rowHeight * GRID_COMBO_DROPDOWN_ROWS;
+    }
+    // 세로 병합 셀은 드롭다운을 병합 블록 맨 아래가 아니라 콤보 버튼 바로 밑에 붙인다.
+    //   wijmo 는 셀 요소(병합 블록 전체) 아래로 띄워, 블록이 길면 버튼과 목록이 멀리 떨어진다.
+    //   폭·왼쪽은 셀 기준 그대로 두고 세로 기준만 버튼으로 바꾼다. 병합이 아닌 셀은 종전과 같다.
+    //   기준 = 버튼 안 삼각형(.wj-glyph-down)의 세로 중심 ± 행 높이 반. 버튼 상자 자체는 셀(flex)에서 병합 블록
+    //   높이 전체로 늘어날 수 있어 그 아래 = 블록 맨 아래가 된다 (앱에서 수정 후에도 블록 아래로 뜬 원인, 2026-12-17).
+    const editRange = this._rng as CellRange | null;
+    if (listBox?.hostElement && editRange && editRange.rowSpan > 1) {
+      const cell = this._g.cells.getCellElement(editRange.row, editRange.col);
+      const glyph =
+        cell?.querySelector('.wj-elem-dropdown .wj-glyph-down') ??
+        cell?.querySelector('.wj-elem-dropdown');
+      if (cell && glyph) {
+        const cellRect = cell.getBoundingClientRect();
+        const glyphRect = glyph.getBoundingClientRect();
+        const rowHeight = this._g.rows.defaultSize;
+        const top = glyphRect.top + glyphRect.height / 2 - rowHeight / 2;
+        _updatePopupPosition(
+          listBox.hostElement,
+          new Rect(cellRect.left, top, cellRect.width, rowHeight),
+          PopupPosition.BelowLeft
+        );
+      }
     }
     if (listBox && listBox.selectedIndex < 0 && Array.isArray(listBox.itemsSource)) {
       const typed = this._edt?.value;
@@ -601,7 +719,8 @@ const installComboCaseInsensitiveSearch = () => {
  *   드롭다운 버튼 자체 클릭(wijmo 가 직접 연다), 이미 목록이 열린 상태(토글이라 다시 부르면 닫힌다).
  */
 const openComboDropDownOnClick = (grid: TFlexGrid, event: MouseEvent) => {
-  if (event.button !== 0 || event.shiftKey || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.button !== 0 || event.shiftKey || event.ctrlKey || event.metaKey || event.altKey)
+    return;
   if (grid.isReadOnly) return;
   const target = event.target instanceof Element ? event.target : null;
   if (target?.closest('.wj-elem-dropdown')) return;
@@ -1332,9 +1451,7 @@ const DataGridComp = <T extends WijmoRowItem = WijmoRowItem>({
   layoutAppliedColumns
     .filter(
       column =>
-        column.display &&
-        column.cellCtrlObjTpCd === CELL_CONTROL_TYPE.COMBO &&
-        column.cellCboDataTp
+        column.display && column.cellCtrlObjTpCd === CELL_CONTROL_TYPE.COMBO && column.cellCboDataTp
     )
     .forEach(column => {
       const comboId = String(column.cellCboDataTp).trim();
@@ -1642,6 +1759,10 @@ const DataGridComp = <T extends WijmoRowItem = WijmoRowItem>({
 
     installGridListBoxWheelStep();
     installComboCaseInsensitiveSearch();
+    // 셀을 선택만 한 상태에서 바로 한글을 쳐도 첫 글자부터 조합되게 한다. 끄면(wijmo 기본) 첫 타건이
+    //   IME 를 못 타 영문으로 들어간다. 끄려는 화면은 initialized 에서 grid.imeEnabled = false.
+    installImeHandlerPatch();
+    grid.imeEnabled = true;
 
     /**
      * 재조회로 데이터가 다시 실려도 사용자가 건 컬럼 필터를 유지한다.
@@ -1845,7 +1966,10 @@ const DataGridComp = <T extends WijmoRowItem = WijmoRowItem>({
     grid.pastedCell.addHandler(emptyCellAsZeroHandler as never);
 
     // 음수 '0' 보정 — emptyCellAsZero 와 같은 규약(EditTracker 직후, 등록 순서 보장).
-    const negativeCellAsZeroHandler = (sender: TFlexGrid<T>, event: { row: number; col: number }) => {
+    const negativeCellAsZeroHandler = (
+      sender: TFlexGrid<T>,
+      event: { row: number; col: number }
+    ) => {
       const binding = sender.columns[event.col]?.binding ?? '';
       if (!negativeCellAsZeroRef.current?.(binding)) return;
       const row = sender.rows[event.row]?.dataItem as T | undefined;
@@ -1858,7 +1982,10 @@ const DataGridComp = <T extends WijmoRowItem = WijmoRowItem>({
     // 숫자 입력 제한(positiveOnly/integerOnly/decimalPlaces). 정적 컬럼은 numberRules prop, 동적 컬럼은
     //   Wijmo Column 에 그대로 실린 같은 이름의 속성에서 읽는다. 규칙이 없는 컬럼은 아무것도 하지 않는다.
     //   경고창은 띄우지 않는다: 타이핑은 입력 자체를 막고, 붙여넣기/확정은 값을 반영하지 않는 것으로 처리한다.
-    const resolveNumberRule = (sender: TFlexGrid<T>, colIndex: number): NumberInputRule | undefined => {
+    const resolveNumberRule = (
+      sender: TFlexGrid<T>,
+      colIndex: number
+    ): NumberInputRule | undefined => {
       const column = sender.columns[colIndex];
       if (!column) return undefined;
       const fromProp = column.binding ? numberRulesRef.current?.[column.binding] : undefined;
@@ -1975,7 +2102,10 @@ const DataGridComp = <T extends WijmoRowItem = WijmoRowItem>({
     //   아래 clearStaleCombo·registerRowParam·queueRowParamReval 보다 먼저 걸어야 그 cascade 들이
     //   바로잡힌 코드를 본다. EditTracker 직후라 최초 원본(편집 전)이 이미 기록돼 storeChange 가 M 상태를
     //   정확히 유지한다(동명 교정이 원본과 같아지면 자동으로 수정표시가 풀린다).
-    const correctComboCommitHandler = (sender: TFlexGrid<T>, event: { row: number; col: number }) => {
+    const correctComboCommitHandler = (
+      sender: TFlexGrid<T>,
+      event: { row: number; col: number }
+    ) => {
       const binding = sender.columns[event.col]?.binding ?? '';
       if (!binding) return;
       const config = layoutAppliedRef.current.find(column => column.colNm === binding);

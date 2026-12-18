@@ -1,0 +1,116 @@
+{
+  "id": "20261217_010538_R12_ALL_2",
+  "at": "2026-12-17T01:05:38+09:00",
+  "ms": 1797437138873,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S8 개선안 효과: 개선안 반영 뒤 같은 사건 7건: 게이트 VM 밖 지문에서 tools/Harness/plan_state.json 제외(다른 세션 계획 기록으로",
+  "screen": "",
+  "sig": "R12|S8|20261216020317_INC",
+  "count": 1,
+  "repeat": null,
+  "detail": "개선안 20261216020317_INC 반영 2026-12-16 08:18 · 효력 뒤 7건, 기준 4건 · 재발 20261216_234915_R12_ALL_2, 20261216_234915_R12_ALL, 20261216_234914_R12_ALL_3, 20261216_234914_R12_ALL_2 · 서명 R12|S13|U49, selfcheck",
+  "evidence": {
+    "check": "S8",
+    "key": "S8|20261216020317_INC",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-17T01:13:29+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-17T01:16:17+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 개선안 20261216020317_INC 의 재발 서명 rules 'R12|S13|U49' 는 게이트 300초 초과 사건 전부를 잡는다. orch-recursig.js:14 ruleHit 는 sig 앞부분만 비교하고, :140 count 는 사건 규칙과 이벤트 조건 중 하나만 맞아도 1건으로 센다. 효력 뒤 U49 사건 7건(2026-12-16 23:49:13~15)의 다시 잰 사유는 tools/Docs 파일 변경이고 plan_state.json 은 0건이다. 이벤트 조건만으로 세면 0건, 기준 2건으로 재발이 아니다. 같은 시각  · 개선안 등록 20261217011611_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-17T01-13-38_inc20261217010538R12ALL2_claude_orch.log",
+      "sec": 142,
+      "turns": 24,
+      "costUsd": 1.174242,
+      "files": []
+    },
+    {
+      "at": "2026-12-17T10:57:08+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S8 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "개선안 20261216020317_INC 의 재발 서명 rules 'R12|S13|U49' 는 게이트 300초 초과 사건 전부를 잡는다. orch-recursig.js:14 ruleHit 는 sig 앞부분만 비교하고, :140 count 는 사건 규칙과 이벤트 조건 중 하나만 맞아도 1건으로 센다. 효력 뒤 U49 사건 7건(2026-12-16 23:49:13~15)의 다시 잰 사유는 tools/Docs 파일 변경이고 plan_state.json 은 0건이다. 이벤트 조건만으로 세면 0건, 기준 2건으로 재발이 아니다. 같은 시각 S8 사건 20261217_010538_R12_ALL(20261216020630_INC)도 같은 7건을 세어 올라온 같은 오판이다.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "proposals/20261216020317_INC.json, 20261216020630_INC.json 의 recurSig, effectiveMs 와 재발 사건 7건 detail 확인",
+        "result": "7건 detail 에 plan_state.json 0건. staleWhy = tools/Docs/make_docs.py, design_doc_words.json, doc_style_rules.csv, _tmp_scan/scan.py"
+      },
+      {
+        "grade": "A",
+        "what": "orch-recursig.js hits 를 개선안 2건에 전체, 사건 규칙만, 이벤트 조건만으로 나눠 다시 셈(임시 스크립트 %TEMP%/s8chk.js)",
+        "result": "020317: 전체 n7 재발, 사건 규칙만 n7 기준 2, 이벤트만 n0 기준 2 재발 아님. 020630: 전체 n8, 사건 규칙만 n7, 이벤트만 n1 기준 2 재발 아님. 효력 뒤 staleWhy plan_state.json selfcheck 줄 0건"
+      },
+      {
+        "grade": "A",
+        "what": "S13|U## 사건 규칙을 쓴 개선안과 그 개선안의 S8 사건 집계(%TEMP%/s8chk2.js)",
+        "result": "서명에 R12|S13|U## 사건 규칙만 있는 개선안 24건(U49 3건). S8 사건 29건 중 이런 개선안 대상 4건, 이 가운데 지금 올라온 2건이 같은 U49 사건 7건을 셈"
+      },
+      {
+        "grade": "A",
+        "what": "node tools/VibeManager/test/t_orch_recursig.js 기준 실행",
+        "result": "PASS 47, ALL PASS(2026-12-17 01:15:27)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미반영이라 수정 검증은 미실행. 지금 잰 값: 20261216020317_INC hits n7 base2 recur true, 20261216020630_INC n8 recur true, t_orch_recursig.js ALL PASS 47건(2026-12-17 01:15:27).",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "재발 서명에 원인 이벤트 조건이 있으면 감지기 단위 사건 규칙(R12|S13|U숫자)은 증상 규칙으로 보고 재발 셈에서 뺌",
+      "evidence": "S8 사건 20261217_010538_R12_ALL_2(20261216020317_INC)와 20261217_010538_R12_ALL(20261216020630_INC)이 같은 U49 사건 7건(20261216_234913_R12_ALL_2 ~ 20261216_234915_R12_ALL_2)을 재발로 셈. 7건 detail 에 plan_state.json 0건. 이벤트 조건만으로 세면 020317 n0, 020630 n1(기준 2)로 둘 다 재발 아님. orch-recursig.js:14 ruleHit(sig 앞부분 비교), :140 count(사건 규칙 또는 이벤트 조건), :84 isBroadRule(R12, R12|S숫자만 넓은 조건). 대기 안 20261216123548_SELF 는 표본 없는 이벤트 조건만 다루고 좁은 사건 규칙 셈은 그대로 둠(원인 일부만 같아 dupOf 안 씀)",
+      "targets": [
+        "tools/VibeManager/orch-recursig.js",
+        "tools/VibeManager/test/t_orch_recursig.js"
+      ],
+      "before_after": "변경 전: hits 가 rules 'R12|S13|U49' 와 events selfcheck staleWhy 조건을 함께 셈. U49 감지기 사건은 원인과 상관없이 재발 1건이 됨. 변경 후: norm 또는 hits 에서 넓지 않은 이벤트 조건(isBroadEvent 아님)이 1개 이상이면, /^R12\\|S13\\|U\\d+$/ 사건 규칙을 s.rules 에서 빼고 res.symptom 에 'rule:R12|S13|U49' 로 남김. 이벤트 조건이 없는 서명과 넷째 칸이 있는 규칙(R12|S13|U49|<id>)의 셈은 그대로 둠. selfcheck.js sigCountable 은 변경 없음(남은 이벤트 조건으로 셈)",
+      "verify": "1) node tools/VibeManager/test/t_orch_recursig.js: 서명 {rules:['R12|S13|U49'], events:[{type:'selfcheck',where:{stale:true,staleWhy:'plan_state.json'}}]} 과 U49 사건 7건, staleWhy 'tools/Docs/make_docs.py' selfcheck 줄을 넣으면 n0 recur false, symptom 표시. 같은 서명에 plan_state.json 줄이 효력 뒤 3건이고 기준 0건이면 recur true. 이벤트 없이 rules 'R12|S13|U49' 만 있는 서명은 종전처럼 U49 사건을 셈. 지금 값 ALL PASS 47건. 2) 실제 기록 재셈(%TEMP%/s8chk.js 와 같은 방법): 지금 020317 n7 recur true, 020630 n8 recur true. 이 안만으로 기대값 020317 n0 recur false, 020630 n1 base2 recur false(반영 전 미측정). 3) node tools/VibeManager/test/run_all.js 통과",
+      "rollback": "orch-recursig.js 의 증상 규칙 제외 줄과 symptom 표시를 지우고, t_orch_recursig.js 에 더한 시험 사례를 지움",
+      "level": "L3",
+      "levelWhy": "같은 규칙 오판 2건(S8|20261216020317_INC, S8|20261216020630_INC)이 같은 U49 사건 7건을 셈. 서명에 R12|S13|U## 사건 규칙만 있는 개선안 24건이 같은 셈 경로(orch-recursig.js count)를 씀",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12|S8|20261216020317_INC",
+          "R12|S8|20261216020630_INC"
+        ],
+        "funcs": [
+          {
+            "file": "orch-recursig.js",
+            "fn": "hits"
+          },
+          {
+            "file": "orch-recursig.js",
+            "fn": "count"
+          }
+        ],
+        "events": []
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261217011611_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261217011611_INC",
+    "at": "2026-12-17T01:16:17+09:00"
+  },
+  "progressAt": "2026-12-17T01:16:17+09:00"
+}

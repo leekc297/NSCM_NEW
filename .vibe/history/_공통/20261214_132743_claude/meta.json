@@ -16,5 +16,7 @@
   "win": "vma",
   "logs": [
     "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-14T13-27-43_claude_wb2.log"
-  ]
+  ],
+  "afterMode": "end",
+  "changed": []
 }

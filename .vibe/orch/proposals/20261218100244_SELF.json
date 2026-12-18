@@ -1,0 +1,41 @@
+{
+  "id": "20261218100244_SELF",
+  "at": "2026-12-18T10:02:44+09:00",
+  "ms": 1797555764434,
+  "source": "self",
+  "status": "pending",
+  "sig": "docs 수동 절 uat_guide__annotate.py.diff 를 사본에서 복원하고 docs.diff 재생성",
+  "title": "docs 수동 절 uat_guide__annotate.py.diff 를 사본에서 복원하고 docs.diff 재생성",
+  "evidence": "manual/docs 에 uat_guide__annotate.py.diff.bak_failed_20261213191859_SELF 만 있고 .diff 없음(Glob). docs.diff 에 '^diff --git a/tools/Docs/uat_guide/annotate.py' 0건(Grep 2026-12-18)",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/manual/docs/uat_guide__annotate.py.diff",
+    "Doc/vm_multi_project/p9/patches/docs.diff"
+  ],
+  "before_after": "반영 전: docs.diff 에 annotate.py 절 0건. 반영 후: 사본을 .diff 로 복사하고 SOURCE.md 재생성 순서대로 gen_patches.py, verify_patches.py 실행해 1건",
+  "verify": "grep -c '^diff --git a/tools/Docs/uat_guide/annotate.py' docs.diff 지금 0 → 1",
+  "rollback": "manual/docs/uat_guide__annotate.py.diff 삭제 후 묶음 재생성",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "Doc/vm_multi_project/p9/patches/manual/docs/uat_guide__annotate.py.diff"
+  ],
+  "deletes": [],
+  "doneProbe": [
+    {
+      "file": "Doc/vm_multi_project/p9/patches/docs.diff",
+      "has": "diff --git a/tools/Docs/uat_guide/annotate.py b/tools/Docs/uat_guide/annotate.py"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261218092706_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797558591248,
+  "batchWait": "B20261218_073953",
+  "waitNote": "BATCH JOB B20261218_073953 마무리 뒤 일괄 진행"
+}

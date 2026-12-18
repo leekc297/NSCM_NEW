@@ -75,7 +75,8 @@ try {
     const im = fs.readFileSync(path.join(dir, 'orch-improve.js'), 'utf8'); chk('지문 모양이 orch-improve fileSig 와 같음', im.includes('return `${st.size}|${Math.round(st.mtimeMs)}`; } catch { return \'\'; }')); }
   // orch-improve 연결
   const src = fs.readFileSync(path.join(dir, 'orch-improve.js'), 'utf8');
-  chk('orch-improve: 되돌림 3곳(묶음 끝, 묶음 게이트, 다른 작업 겹침)에서 restoreTargets 앞 보관', /keepReplay\(c, c\.result[^\n]*\n\s*const rs = restoreTargets\(c, e\.rsOpt\)/.test(src) && /keepReplay\(cur, out, r && r\.log, set\.aiNew, snap\.skipped\); const rsW = restoreTargets/.test(src) && /keepReplay\(cur, out, r && r\.log, set\.aiNew, snap\.skipped\); const rs0 = restoreTargets/.test(src));
+  // 개선안 20261217111245_SELF: 되돌림 = undoApply(restoreTargets + revertOutside)
+  chk('orch-improve: 되돌림 3곳(묶음 끝, 묶음 게이트, 다른 작업 겹침)에서 undoApply 앞 보관', /keepReplay\(c, c\.result[^\n]*\n(?:\s*\/\/[^\n]*\n)?\s*const rs = undoApply\(c, e\.files, \{ rsOpt: e\.rsOpt/.test(src) && /keepReplay\(cur, out, r && r\.log, set\.aiNew, snap\.skipped\); const rsW = undoApply/.test(src) && /keepReplay\(cur, out, r && r\.log, set\.aiNew, snap\.skipped\); const rs0 = undoApply/.test(src));
   chk('orch-improve: 반영 시작 뒤 runClaude 앞에서 take', /orch-replay'\)\.take\([\s\S]{0,700}return agent\.runClaude\(/.test(src));
   chk('orch-improve: 안 자체 실패(waveBack 검증 실패) 경로는 보관 안 함', !/keepReplay\([^)]*\);\s*return waveBack/.test(src));
 } catch (err) { chk('예외 없음', false, err && err.stack); }

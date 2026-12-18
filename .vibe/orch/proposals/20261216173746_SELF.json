@@ -1,0 +1,196 @@
+{
+  "id": "20261216173746_SELF",
+  "at": "2026-12-16T17:37:46+09:00",
+  "ms": 1797410266241,
+  "source": "self",
+  "status": "applied",
+  "sig": "gen_patches.py 가 cr 하나로 끝나는 줄을 줄 경계로 잘라 harness.diff n파일 절이 git apply 에 실패",
+  "title": "gen_patches.py 가 CR 하나로 끝나는 줄을 줄 경계로 잘라 harness.diff 3파일 절이 git apply 에 실패",
+  "evidence": "tools/Harness/verify/judge.py 28줄이 CR 하나로 끝남(바이트 확인). gen_patches.py:587 text.splitlines(keepends=True) 가 이 CR 을 줄 경계로 봄. git apply --check 실패: gen_param_map.py:20, judge.py:23, llm_review.py:36. 반영 전 harness.diff 도 같은 실패",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+    "Doc/vm_multi_project/p9/patches/harness.diff",
+    "Doc/vm_multi_project/p9/patches/index.csv"
+  ],
+  "before_after": "lines = text.splitlines(keepends=True) → LF 기준으로 나눔(text.split('\\n') 에 '\\n' 을 붙여 keepends 로 만듦). 그 뒤 다시 생성",
+  "verify": "python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 의 apply_check.harness.rc: 지금 1, 기대 0",
+  "rollback": "gen_patches.py, harness.diff, index.csv 를 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T08:57:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T08:58:36+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11011, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:38:47), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261218_self0858"
+    },
+    {
+      "at": "2026-12-18T08:59:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18 09:03:24",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-18T09:03:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18 09:03:27",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 등록(BATCH JOB 마무리 뒤 일괄): 20261218090325_SELF, 20261218090326_SELF, 20261218090327_SELF"
+    },
+    {
+      "at": "2026-12-18T09:03:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-18 09:0x~09:2x. 반영 전 → 반영 뒤 비교. verify_patches.py 의 apply_check.harness.rc 1 → 0. 반영 전 python 으로 실행한 git apply --check harness.diff 결과는 'error: patch failed: tools/Harness/verify/gen_param_map.py:20', 'judge.py:23', 'llm_review.py:36'. 다시 생성한 harness.diff 의 git apply --check rc 0, error 0줄.  · 변경 11개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-18T08-59-49_20261216173746SELF_claude_orch.log",
+      "sec": 208,
+      "costUsd": 1.4011932,
+      "files": [
+        "Doc/vm_multi_project/p9/p9_refs_scan.py",
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "Doc/vm_multi_project/p9/patches/_gen/verify_patches.py",
+        "Doc/vm_multi_project/p9/patches/harness.diff",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+        "tools/E2E/lib/condplan.selftest.js",
+        "tools/E2E/lib/popk3.selftest.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-tobe-analyze.js"
+      ]
+    },
+    {
+      "at": "2026-12-18T09:07:47+09:00",
+      "by": "VMO",
+      "what": "이 안의 반영으로 해결된 같은 대상 파일 대기 안 2건 대체 처리: 20261216135015_SELF, 20261216091011_SELF"
+    },
+    {
+      "at": "2026-12-18T09:07:47+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 117개 파일 통과, 시험 354/354개 파일 통과(PASS 11018, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213194612_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797551831341,
+  "autoFp": "db532fabb5",
+  "applyStartMs": 1797551989661,
+  "aiEndMs": 1797552197478,
+  "verifyJudge": {
+    "at": "2026-12-18T09:03:24+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self0858",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797552204895,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 실행. apply_check.harness 반영 전 rc 1(checked 347, 실패 gen_param_map.py:20, judge.py:23, llm_review.py:36) → 반영 뒤 rc 0(checked 346). 나머지 묶음 vibemanager, e2e, docs, packs, tools_other 모두 rc 0. unlinked [], change_rows_without_diff [], syntax_new_errors []. 전체 pass 값은 False(change_rows_line_same 3건)이며 이 항목 판정에는 넣지 않음"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+      "Doc/vm_multi_project/p9/patches/harness.diff",
+      "Doc/vm_multi_project/p9/patches/index.csv"
+    ],
+    "verify_result": "2026-12-18 09:0x~09:2x. 반영 전 → 반영 뒤 비교. verify_patches.py 의 apply_check.harness.rc 1 → 0. 반영 전 python 으로 실행한 git apply --check harness.diff 결과는 'error: patch failed: tools/Harness/verify/gen_param_map.py:20', 'judge.py:23', 'llm_review.py:36'. 다시 생성한 harness.diff 의 git apply --check rc 0, error 0줄. python -m py_compile gen_patches.py 결과 compile_ok. 생성기 출력 refs 1613, index 1613, by_act 그대로 805, 변경 583, 수동 212, 보류 13, harness 346절. 저장소 대비 harness 묶음 외 diff 5개는 절 차이 0. chk.py 결과 harness.diff rc 0 failfiles 0. ctx_core_root.diff 는 rc 1(t_vibe_ctx.js)로 이 안의 범위 밖",
+    "obsolete": null,
+    "resolved_by": null,
+    "also_resolved": [
+      {
+        "id": "20261216135015_SELF",
+        "resolved_by": "20261216173746_SELF",
+        "verify_result": "python C:/Users/LG/AppData/Local/Temp/p9chk/chk.py 결과 'harness.diff rc 0 failfiles 0'(반영 전 실패 파일 3개)",
+        "note": "gen_patches.py 의 lf_lines 와 667~670줄 diff 생성 부분 수정 뒤 다시 생성. harness.diff 의 gen_param_map.py, llm_review.py 절은 @@ -20,7 / @@ -36,7 로 git apply 에 성공"
+      },
+      {
+        "id": "20261216091011_SELF",
+        "resolved_by": "20261216173746_SELF",
+        "verify_result": "python C:/Users/LG/AppData/Local/Temp/p9chk/chk.py 결과 'harness.diff rc 0 failfiles 0'",
+        "note": "25파일 중 22파일은 앞선 반영 20261216191111_SELF, 20261216174317_SELF 로 이미 적용되는 상태였음(반영 전 실패 3파일). 남은 3파일 절은 이번 다시 생성으로 해결됨"
+      }
+    ],
+    "followups": [
+      {
+        "title": "refs.csv 줄 원문을 지금 소스에 맞춰 갱신(23행)",
+        "evidence": "다시 생성 뒤 index.csv 23행이 '줄 원문이 refs.csv 와 다름'으로 '수동'이 됨. 종전 '변경'이었던 6행은 judge.py 38, 2582, checker_regress.py 15, orch-dict.js 16, t_orbit_ask.js 42, 54. harness.diff 에서 checker_regress.py 절이 빠짐",
+        "targets": [
+          "Doc/vm_multi_project/p9/refs.csv",
+          "Doc/vm_multi_project/p9/patches/index.csv",
+          "Doc/vm_multi_project/p9/patches/harness.diff"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "refs.csv 의 해당 23행 줄 번호와 원문을 지금 소스 기준으로 갱신 → gen_patches.py 다시 실행",
+        "verify": "index.csv 에서 사유가 '줄 원문이 refs.csv 와 다름'인 행 수를 셈. 반영 전 미측정(이번 생성으로 23행 늘어남). 기대값은 이 23행이 0",
+        "rollback": "refs.csv, index.csv, harness.diff 를 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "gen_patches.py Ev.lines(149줄)도 같은 줄 경계로 맞춤",
+        "evidence": "gen_patches.py:149 self.lines = text.splitlines() 는 \\x0b, \\x0c, \\x85, \\u2028 도 줄 경계로 봄. main 의 lines 는 이번에 CRLF, LF, 단독 CR 경계로 바꿈. ev.virtual 줄 번호(660줄 부근)가 이 두 목록 사이에서 어긋날 수 있는지는 미확인",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "Ev.__init__ 의 splitlines() 를 re.findall CR/LF 경계 분할로 바꿈",
+        "verify": "gen_patches.py 다시 실행 뒤 virtual_miss 값을 잼. 지금 12, 기대 12 이하. 반영 전 미측정",
+        "rollback": "gen_patches.py 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "before_after 기대 방법과 반영 방법 차이 기록",
+        "evidence": "before_after 원문은 'text.split(\"\\n\") 에 \"\\n\" 을 붙여 keepends 로 만듦'. 그대로 적용하면 refs.csv 가 단독 CR 도 한 줄로 세기 때문에 refs 1073(gen_param_map.py 35), 1128(llm_review.py 42)이 '수동'으로 바뀜(Temp 1차 생성에서 확인). 줄 판정은 CR/LF 경계, diff 는 LF 기준으로 반영함. 기대값 v1 은 바꾸지 않음",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "기록만 함",
+        "verify": "없음",
+        "rollback": "없음",
+        "impact": "fix"
+      }
+    ],
+    "note": "작업 모드와 hook 이 막은 수정 없음. 백업은 VMO 가 만들었으므로 따로 만들지 않음. 생성기는 Temp(C:/Users/LG/AppData/Local/Temp/vmo_p9_173746)로 출력한 뒤 targets 2파일만 복사함. 다른 묶음 diff 와 virtual_miss.txt 는 건드리지 않음. VM .js 를 고치지 않아 node 시험은 대상 없음. 대기 안 20261216173747_SELF, 20261217032906_INC, 20261216105618_SELF, 20261216134906_SELF, 20261216143313_SELF, 20261216183928_SELF, 20261216185040_SELF, 20261216192743_SELF 는 해결 여부를 확인하지 못해 also_resolved 에 넣지 않음. 남은 시간 안에서 이 8건의 verify 는 실행하지 않음"
+  },
+  "snap": "prop_20261216173746_SELF",
+  "earlyClosed": "2026-12-18T09:03:24+09:00"
+}

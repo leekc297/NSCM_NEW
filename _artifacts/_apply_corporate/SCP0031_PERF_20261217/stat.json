@@ -1,0 +1,198 @@
+[
+ {
+  "args": [
+   "20261116",
+   "20271114",
+   "81",
+   "",
+   "",
+   "",
+   "",
+   "20261116",
+   "FN",
+   "3",
+   "SCP0031",
+   "Global PSI",
+   "minyonglee1",
+   "DAILY",
+   "Y",
+   "F"
+  ],
+  "rows": 1697,
+  "hash": "5483e8cbd5c5f6704fd94e0a7b8e2781",
+  "shash": "a03b1cc61a51e227df772063ed1dcce3",
+  "res": [
+   [
+    "0",
+    "SUCCESS",
+    "0"
+   ]
+  ],
+  "proc": 3.36,
+  "fetch": 7.47,
+  "sql": [
+   {
+    "sec": 8.54,
+    "execs": 1,
+    "gets": 29530,
+    "sql_id": "6bpdkujcbh11u",
+    "phv": 341226781,
+    "where": "-:0 select count(*) from SCM_MODEL_COMP_TEMP_SN"
+   },
+   {
+    "sec": 7.81,
+    "execs": 1,
+    "gets": 180458,
+    "sql_id": "3xm6y5ba74w73",
+    "phv": 1886642351,
+    "where": "PKG_SCP0031:1801 SELECT CASE WHEN A.BOD_ID = '-' THEN '-' ELSE TO_CHAR(B.LT_TOTAL) END AS LT_DAY "
+   },
+   {
+    "sec": 3.34,
+    "execs": 1,
+    "gets": 160762,
+    "sql_id": "cycy622zjhv7u",
+    "phv": 0,
+    "where": "-:0 begin PKG_SCP0031.P_SCP0031_GET_GLOBAL_PSI(:1,:2,:3,:4,:5,:6,:7,:8,:9,:10,:11,:1"
+   },
+   {
+    "sec": 2.85,
+    "execs": 0,
+    "gets": 8855,
+    "sql_id": "0gp2zwjpvvtua",
+    "phv": 409510836,
+    "where": "-:0 select division_id,count(*) from SCM_DNM_DAILY_PRODUCT_RESULT_SN group by divisi"
+   },
+   {
+    "sec": 2.77,
+    "execs": 1,
+    "gets": 758820,
+    "sql_id": "60xm7rx4hhgr3",
+    "phv": 687257852,
+    "where": "-:0 MERGE /*+ LEADING(IA) USE_HASH(A) */          INTO VRFQ1217_SCP_RPT_GLOBAL_PSI_M"
+   },
+   {
+    "sec": 2.21,
+    "execs": 1,
+    "gets": 117286,
+    "sql_id": "306618b224drz",
+    "phv": 1118090906,
+    "where": "PKG_SCP0031:394 INSERT INTO GT_SCP0031_FNL ( DIVISION_ID , OPERATION_GROUP , CELL_ITEM_ID , ITEM"
+   },
+   {
+    "sec": 0.61,
+    "execs": 1,
+    "gets": 0,
+    "sql_id": "00fuzvgw3hyvp",
+    "phv": 903671040,
+    "where": "-:0 SELECT PLAN_HASH_VALUE,SUBSTR(SQL_ID,1,13),BUFFER_GETS FROM V$SQL WHERE SQL_TEXT"
+   },
+   {
+    "sec": 0.29,
+    "execs": 1,
+    "gets": 12893,
+    "sql_id": "8xzr2c2jufqf6",
+    "phv": 1590143078,
+    "where": "PKG_SCP0031:229 INSERT INTO GT_SCP0031_RANK ( CELL_ITEM_ID , ITEM_ID , RANK_NO) SELECT CELL_ITEM"
+   }
+  ]
+ },
+ {
+  "args": [
+   "20261116",
+   "20271114",
+   "82",
+   "",
+   "",
+   "",
+   "",
+   "20261116",
+   "FN",
+   "1",
+   "SCP0031",
+   "Global PSI",
+   "gsong",
+   "DAILY",
+   "Y",
+   "F"
+  ],
+  "rows": 4618,
+  "hash": "d5d6a440b26270740aaddbf8a419c9bc",
+  "shash": "89a21003818061802bd09a16eb30dd41",
+  "res": [
+   [
+    "0",
+    "SUCCESS",
+    "0"
+   ]
+  ],
+  "proc": 7.99,
+  "fetch": 16.02,
+  "sql": [
+   {
+    "sec": 23.55,
+    "execs": 0,
+    "gets": 19362,
+    "sql_id": "59q27542tx5b5",
+    "phv": 2121831920,
+    "where": "-:0 select division_id,count(*) from SCM_MODEL_COMP_TEMP_SN group by division_id ord"
+   },
+   {
+    "sec": 15.99,
+    "execs": 1,
+    "gets": 339909,
+    "sql_id": "asfva42f8zjz4",
+    "phv": 115652695,
+    "where": "PKG_SCP0031:1801 SELECT CASE WHEN A.BOD_ID = '-' THEN '-' ELSE TO_CHAR(B.LT_TOTAL) END AS LT_DAY "
+   },
+   {
+    "sec": 7.97,
+    "execs": 1,
+    "gets": 625533,
+    "sql_id": "cycy622zjhv7u",
+    "phv": 0,
+    "where": "-:0 begin PKG_SCP0031.P_SCP0031_GET_GLOBAL_PSI(:1,:2,:3,:4,:5,:6,:7,:8,:9,:10,:11,:1"
+   },
+   {
+    "sec": 5.33,
+    "execs": 1,
+    "gets": 307631,
+    "sql_id": "306618b224drz",
+    "phv": 1118090906,
+    "where": "PKG_SCP0031:394 INSERT INTO GT_SCP0031_FNL ( DIVISION_ID , OPERATION_GROUP , CELL_ITEM_ID , ITEM"
+   },
+   {
+    "sec": 0.84,
+    "execs": 1,
+    "gets": 54330,
+    "sql_id": "3jtr7r35cj9r3",
+    "phv": 0,
+    "where": "-:0 -- 01_APPLY_LOCAL_ORA.sql  (로컬 Oracle 전용. 품질 · 운영에서는 실행하지 않음)\r -- 기준: 품질 Oracle "
+   },
+   {
+    "sec": 0.82,
+    "execs": 1,
+    "gets": 34272,
+    "sql_id": "8xzr2c2jufqf6",
+    "phv": 1590143078,
+    "where": "PKG_SCP0031:229 INSERT INTO GT_SCP0031_RANK ( CELL_ITEM_ID , ITEM_ID , RANK_NO) SELECT CELL_ITEM"
+   },
+   {
+    "sec": 0.53,
+    "execs": 1,
+    "gets": 47316,
+    "sql_id": "1jwa95phvrdas",
+    "phv": 585995686,
+    "where": "PKG_SCP0031:602 INSERT INTO GT_SCP0031_LOAD ( DIVISION_ID , OPERATION_GROUP , CELL_ITEM_ID , ITE"
+   },
+   {
+    "sec": 0.44,
+    "execs": 1,
+    "gets": 165846,
+    "sql_id": "ada184zucp060",
+    "phv": 2169447840,
+    "where": "PKG_SCP0031:486 INSERT INTO GT_SCP0031_LOADBASE ( DIVISION_ID , OPERATION_GROUP , FROM_SITE , AT"
+   }
+  ]
+ }
+]

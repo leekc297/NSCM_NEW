@@ -1,0 +1,136 @@
+{
+  "id": "20261218104625_SELF",
+  "at": "2026-12-18T10:46:25+09:00",
+  "ms": 1797558385500,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn pn 문서의 quick.json 원문 줄 번호와 items 색인 키를 지금 quick.json 기준으로 갱신 분류표에 있는 항목만 rn",
+  "title": "P3, P5 문서의 quick.json 원문 줄 번호와 items 색인 키를 지금 quick.json 기준으로 갱신(분류표에 있는 항목만)",
+  "evidence": "%TEMP%/v83640.py 2026-12-18 실행: questions.csv 줄 번호 있는 행 33 중 어긋남 27, 분류표에 없는 항목 6(Q050, Q057, Q092, Q093, Q095, Q099), pack_members.csv 22 중 어긋남 22, confirmed_base.csv 줄 번호 있는 행 0, tpl rows 13 중 키와 제목 어긋남 6. 직전 반영(09:20 %TEMP%/fix83640.py --apply)이 line_map 원문 줄 68행, tpl 키 5행, questions 27행, pack_members 22행을 바꿔 어긋남 0 이 됨 (반영 실패한 20261216083640_SELF 를 고친 안 · 원인 원래 안 verify 가 '어긋난 행 기대값 0건'인데, questions.csv quick 항목 중 6행(Q050, Q057, Q092, Q093, Q095, Q099)은 제목이 p0/asset_class.csv 에 없어 대조 대상이 아님(%TEMP%/v83640.py 24~27줄 분류표에 없는 항목). 반영 세션이 2026-12-18 09:20 이 6행을 빼고 기대값을 고쳐 적었고(result.verify_items n1, n2 비고 '기대값 바로잡음 인정 안 됨') 09:21:22 VMO 가 검증 실패로 판정함. 편집 되돌린 뒤 지금 값 questions 어긋남 27, 분류표에 없는 항목 6, pack_members 어긋남 22, confirmed_base 줄 번호 행 0, tpl 키 어긋남 6.)",
+  "targets": [
+    "Doc/vm_multi_project/p3/questions.csv",
+    "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+    "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+    "Doc/vm_multi_project/p5/pack_members.csv"
+  ],
+  "before_after": "분류표(p0/asset_class.csv)에 제목이 있는 quick 항목 행의 옛 'quick.json N줄' 숫자, line_map 원문 줄, tpl 행 키 groups[0].items[N] → asset_class.csv 근거 열의 지금 줄 번호와 tools/VibeManager/quick.json 지금 색인. 분류표에 없는 6행과 quick.json 에 메뉴 없는 Q057 line_map 2행, tpl Q099 1행은 바꾸지 않음(대기 안 20261214181911_SELF, 20261216080109_SELF 범위). BOM, CRLF, 줄 수 유지",
+  "verify": "python %TEMP%/v83640.py. 반영 직전 questions 어긋남 N1(지금 27), pack_members 어긋남 N2(지금 22) → 반영 뒤 둘 다 0. '분류표에 없는 항목 행'은 반영 직전 값과 같음(지금 6). tpl rows '키와 제목 어긋남' 반영 직전 M(지금 6) → 반영 뒤 M-5(Q099 1행 남음). 대상 4개 파일 줄 수는 반영 직전 값과 같음",
+  "rollback": "반영 전 VMO 백업 태그로 대상 4개 파일 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-18T10:50:25+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-18T10:50:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 118개 파일 통과, 시험 354/354개 파일 통과(PASS 11043, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 10:49:50), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261218_self1050"
+    },
+    {
+      "at": "2026-12-18T10:50:43+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-18T10:51:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-18T10:51:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-18 10:51:29 python %TEMP%/v83640.py: questions 어긋남 27→0, pack_members 22→0, 분류표에 없는 항목 행 6→6, tpl 키와 제목 어긋남 6→1. wc -l 4개 파일 줄 수 489/557/254/1189 반영 전후 같음. git diff --numstat 대상 파일 27/27, 68/68, 5/5, 22/22 행 변경(%TEMP%/fix83640b.py 출력 'line_map': (70, 68, 0, 2), 'tpl': (13, 5, 1), 'p3/questio · 변경 7개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/orchestra.js",
+      "log": ".vibe\\logs\\2026-12-18T10-50-44_20261218104625SELF_claude_orch.log",
+      "sec": 67,
+      "costUsd": 0.6973998,
+      "files": [
+        "Doc/vm_multi_project/p3/questions.csv",
+        "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+        "Doc/vm_multi_project/p5/pack_members.csv",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_hotreload.js"
+      ]
+    }
+  ],
+  "deletes": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261214181911_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "repairOf": "20261216083640_SELF",
+  "repairRoot": "20261216083640_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797558621567,
+  "autoFp": "429f5864fc",
+  "applyStartMs": 1797558643999,
+  "aiEndMs": 1797558710887,
+  "verifyJudge": {
+    "at": "2026-12-18T10:51:55+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초(검사별 ms 구문 0, 시험 0, 문장 규칙 0, 화면 게이트 0, 엔진 0) · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261218_self1050",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797558715204,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python %TEMP%/v83640.py 반영 전(10:47 무렵) 합계 어긋남 49, 분류표에 없는 항목 행 6, tpl 어긋남 6 → 반영 뒤(10:51:29) '합계 어긋남 0 분류표에 없는 항목 행 6', 'tpl rows 13 키와 제목 어긋남 1'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "questions 어긋남 27 → 0, pack_members 어긋남 22 → 0, 분류표에 없는 항목 6 → 6 (v83640.py 출력 'p3/questions.csv 줄 번호 있는 행 33 어긋남 0 분류표에 없는 항목 6', 'p5/pack_members.csv 줄 번호 있는 행 22 어긋남 0')"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "tpl rows 키와 제목 어긋남 6 → 1 (M-5, 남은 1행 = Q099 ⬆️ Source Backup, fix 출력 '미해결 tpl Q099')"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "wc -l 반영 전 questions 489, line_map 557, tpl quick.json 254, pack_members 1189 → 반영 뒤 489, 557, 254, 1189 같음. BOM, CRLF 유지(CRLF 489/557/1189, tpl LF 254)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/questions.csv",
+      "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+      "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+      "Doc/vm_multi_project/p5/pack_members.csv"
+    ],
+    "verify_result": "2026-12-18 10:51:29 python %TEMP%/v83640.py: questions 어긋남 27→0, pack_members 22→0, 분류표에 없는 항목 행 6→6, tpl 키와 제목 어긋남 6→1. wc -l 4개 파일 줄 수 489/557/254/1189 반영 전후 같음. git diff --numstat 대상 파일 27/27, 68/68, 5/5, 22/22 행 변경(%TEMP%/fix83640b.py 출력 'line_map': (70, 68, 0, 2), 'tpl': (13, 5, 1), 'p3/questions.csv': (33, 27, 6), 'p5/pack_members.csv': (22, 22, 0) 와 같음). confirmed_base.csv md5 3fc57eb4dac90b93e4489861b480bea7 반영 전후 같음",
+    "obsolete": null,
+    "also_resolved": [],
+    "followups": [],
+    "note": "%TEMP%/fix83640.py 에서 대상 밖 confirmed_base.csv 처리를 뺀 %TEMP%/fix83640b.py 를 바꾸지 않고 한 번 돌린 뒤 --apply 로 반영함. 분류표에 없는 questions 6행(Q050, Q057, Q092, Q093, Q095, Q099), line_map Q057 2행, tpl Q099 1행은 그대로 둠(대기 안 20261214181911_SELF, 20261216080109_SELF 범위). 대기 안 20261214181911_SELF 는 placeholders.csv, spec_draft_index.csv 갱신과 없어진 항목 표시가 남아 해결로 적지 않음. 20261218104625_SELF_2 는 6행 표시가 남아 해결로 적지 않음."
+  },
+  "snap": "prop_20261218104625_SELF",
+  "earlyClosed": "2026-12-18T10:51:55+09:00"
+}

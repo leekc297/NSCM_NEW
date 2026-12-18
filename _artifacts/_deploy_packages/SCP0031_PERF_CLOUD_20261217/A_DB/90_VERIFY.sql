@@ -1,0 +1,80 @@
+-- SCP0031_PERF_CLOUD_20261217 90_VERIFY v1 (조회만 함, DB 에 쓰지 않음. 화면과 같이 임시 표만 채움)
+-- 10_PATCH 전에 1번, 뒤에 1번 실행. 메인 조회를 사업부 81, 82 로 2번씩 실행해 시간, 행 수, 결과 해시를 보이고 결과 문장 실행 통계를 보임
+-- 조회 조건 = 사내 화면 조회 기록과 같음(기간 20261116~20271114, 계획 시작 20261116, 계획 유형 FN, 81 차수 3, 82 차수 1, DAILY)
+-- 클라우드에 해당 계획이 없으면 V2 행 수가 0행으로 나옴. 이때 V0 줄의 최근 계획으로 아래 V_PLAN, V_SEQ81, V_SEQ82 값을 바꿔 다시 실행
+SET DEFINE OFF
+SET ECHO OFF
+SET FEEDBACK OFF
+SET SERVEROUTPUT ON SIZE UNLIMITED
+SET LINESIZE 32767
+SET TRIMSPOOL ON
+WHENEVER SQLERROR CONTINUE
+SPOOL SCP0031_PERF_90_VERIFY_20261217.log APPEND
+DECLARE
+    V_FROM   VARCHAR2(8) := '20261116';
+    V_TO     VARCHAR2(8) := '20271114';
+    V_PLAN   VARCHAR2(8) := '20261116';
+    V_TYPE   VARCHAR2(10) := 'FN';
+    V_SEQ81  VARCHAR2(5) := '3';
+    V_SEQ82  VARCHAR2(5) := '1';
+    T0 NUMBER; P NUMBER; N NUMBER;
+    R1 SYS_REFCURSOR; R2 SYS_REFCURSOR;
+    TYPE T_ARG IS TABLE OF VARCHAR2(20);
+    V_ARG T_ARG := T_ARG('81', '82');
+    PROCEDURE W(P_TXT VARCHAR2) IS BEGIN DBMS_OUTPUT.PUT_LINE(P_TXT); END;
+    PROCEDURE F(P_RC IN OUT SYS_REFCURSOR, P_ROWS OUT NUMBER, P_HASH OUT NUMBER, P_SEC OUT NUMBER) IS
+        C INTEGER; CNT INTEGER; D DBMS_SQL.DESC_TAB; V VARCHAR2(4000); S VARCHAR2(32767); X NUMBER := DBMS_UTILITY.GET_TIME;
+    BEGIN
+        C := DBMS_SQL.TO_CURSOR_NUMBER(P_RC);
+        DBMS_SQL.DESCRIBE_COLUMNS(C, CNT, D);
+        FOR I IN 1 .. CNT LOOP DBMS_SQL.DEFINE_COLUMN(C, I, V, 4000); END LOOP;
+        P_ROWS := 0; P_HASH := 0;
+        WHILE DBMS_SQL.FETCH_ROWS(C) > 0 LOOP
+            S := NULL;
+            FOR I IN 1 .. CNT LOOP DBMS_SQL.COLUMN_VALUE(C, I, V); S := SUBSTR(S || '|' || V, 1, 32000); END LOOP;
+            P_ROWS := P_ROWS + 1;
+            P_HASH := MOD(P_HASH + P_ROWS * DBMS_UTILITY.GET_HASH_VALUE(S, 0, 1073741824), 1000000000000);
+        END LOOP;
+        DBMS_SQL.CLOSE_CURSOR(C);
+        P_SEC := (DBMS_UTILITY.GET_TIME - X) / 100;
+    END;
+BEGIN
+    W('VQ|HEAD|SCP0031|PERF_90|' || SYS_CONTEXT('USERENV','DB_NAME') || '|' || USER || '|' || TO_CHAR(SYSDATE,'YYYY-MM-DD HH24:MI:SS'));
+    FOR R IN (SELECT STATUS, TO_CHAR(LAST_DDL_TIME,'YYYY-MM-DD HH24:MI:SS') DDL FROM ALL_OBJECTS WHERE OWNER = 'SCM_MGR' AND OBJECT_NAME = 'PKG_SCP0031' AND OBJECT_TYPE = 'PACKAGE BODY') LOOP
+        W('VQ|V1|PACKAGE BODY|' || R.STATUS || '|LAST_DDL ' || R.DDL);
+    END LOOP;
+    SELECT COUNT(*) INTO N FROM ALL_SOURCE WHERE OWNER = 'SCM_MGR' AND NAME = 'PKG_SCP0031' AND TYPE = 'PACKAGE BODY' AND INSTR(TEXT, '[E20261217-SCP0031PIVOT]') > 0;
+    W('VQ|V1|이번 변경 표시 줄|' || N || '줄|0줄 = 적용 전 측정, 4줄 = 적용 뒤 측정');
+    FOR I IN 1 .. V_ARG.COUNT LOOP
+        FOR K IN 1 .. 2 LOOP
+            BEGIN
+                T0 := DBMS_UTILITY.GET_TIME;
+                SCM_MGR.PKG_SCP0031.P_SCP0031_GET_GLOBAL_PSI(V_FROM, V_TO, V_ARG(I), NULL, NULL, NULL, NULL, V_PLAN, V_TYPE,
+                    CASE V_ARG(I) WHEN '81' THEN V_SEQ81 ELSE V_SEQ82 END, 'SCP0031', 'Global PSI', 'VQ_CHECK', 'DAILY', 'Y', 'F', R1, R2);
+                P := (DBMS_UTILITY.GET_TIME - T0) / 100;
+                CLOSE R2;
+                DECLARE NR NUMBER; HS NUMBER; FS NUMBER;
+                BEGIN
+                    F(R1, NR, HS, FS);
+                    W('VQ|V2|사업부 ' || V_ARG(I) || '|' || K || '회차|프로시저 ' || TO_CHAR(P, 'FM9990.00') || '초|결과 받기 ' || TO_CHAR(FS, 'FM9990.00') || '초|' || NR || '행|해시 ' || HS);
+                END;
+            EXCEPTION WHEN OTHERS THEN W('VQ|V2|사업부 ' || V_ARG(I) || '|' || K || '회차|오류|' || SQLERRM);
+            END;
+        END LOOP;
+    END LOOP;
+    FOR R IN (SELECT * FROM (SELECT Q.SQL_ID, Q.CHILD_NUMBER CH, Q.PLAN_HASH_VALUE PHV, Q.EXECUTIONS EX,
+                                    ROUND(Q.ELAPSED_TIME / GREATEST(Q.EXECUTIONS, 1) / 1E6, 2) SEC, ROUND(Q.USER_IO_WAIT_TIME / GREATEST(Q.EXECUTIONS, 1) / 1E6, 2) IO,
+                                    ROUND(Q.DISK_READS / GREATEST(Q.EXECUTIONS, 1)) RD, ROUND(Q.BUFFER_GETS / GREATEST(Q.EXECUTIONS, 1)) BUF,
+                                    CASE WHEN Q.SQL_TEXT LIKE 'WITH XGID%' THEN '변경 후' ELSE '변경 전' END KND
+                               FROM V$SQL Q, ALL_OBJECTS O
+                              WHERE O.OWNER = 'SCM_MGR' AND O.OBJECT_NAME = 'PKG_SCP0031' AND O.OBJECT_TYPE = 'PACKAGE BODY'
+                                AND Q.PROGRAM_ID = O.OBJECT_ID AND Q.EXECUTIONS > 0
+                                AND (Q.SQL_TEXT LIKE 'WITH XGID%' OR Q.SQL_TEXT LIKE 'SELECT CASE WHEN A.BOD_ID%')
+                              ORDER BY Q.LAST_ACTIVE_TIME DESC) WHERE ROWNUM <= 6) LOOP
+        W('VQ|V3|결과 문장|' || R.KND || '|' || R.SQL_ID || ' #' || R.CH || '|PHV ' || R.PHV || '|실행 ' || R.EX || '|1번 ' || R.SEC || '초|디스크 대기 ' || R.IO || '초|디스크 블록 ' || R.RD || '|버퍼 ' || R.BUF);
+    END LOOP;
+    ROLLBACK;
+    W('VQ|END|' || TO_CHAR(SYSDATE,'YYYY-MM-DD HH24:MI:SS'));
+END;
+/
+SPOOL OFF

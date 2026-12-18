@@ -1,3 +1,4 @@
+import { apiClient } from '@foundation/apis';
 import type { RawFlexGridColumnConfig } from '@foundation/models';
 import { safeString } from '@foundation/utils';
 import { useMessageStore } from '@shared/stores';
@@ -8,12 +9,14 @@ import {
   EDIT_FLAG,
   EDIT_YN,
   MATCH_VALUE,
+  MENU_ID,
   NUMBER_INPUTS,
   PRICE_COMPARE_SCALE,
   REASON_BINDING,
   SALES_EXTRA_PARTS,
   SAVE_INPUT_COLUMNS,
   SAVE_KEY_COLUMNS,
+  SHEETS,
   TARIFF_BINDING_SET,
 } from '../sales-price-scheme.constants';
 import type { SalesPriceSchemeRow, SavePayload, TariffColumn } from '../sales-price-scheme.types';
@@ -144,3 +147,27 @@ export const toSavePayload = (
 
 export const showAlert = (content: string): void =>
   void useMessageStore.getState().setAlert({ type: 'alert', content });
+
+export type ProcResult = { ok: true } | { ok: false; message: string };
+
+// main 시트 실행 버튼(SAVE · CALC_PRICE) 직접 호출 — 결과 커서 CODE 0 = 성공, 그 밖은 실패(설계서 [개요] 처리 결과 판정).
+//   프로시저 검사(-1)는 responseInterceptor 가 MSG 로 Error 를 던지고, HTTP 500/403 은 status 로 잡는다.
+//   실패 문구는 응답 MSG, 비어 있으면 fallbackMessage(MSG00003).
+export const postMainProc = async (
+  button: string,
+  payload: object,
+  fallbackMessage: string
+): Promise<ProcResult> => {
+  try {
+    const res = await apiClient.post<Record<string, unknown>, object>(
+      `/${MENU_ID}/${SHEETS.MAIN}/${button}/call-proc`,
+      payload
+    );
+    if (res.status >= 400 || Number(res.data?.code)) {
+      return { ok: false, message: safeString(res.data?.message).trim() || fallbackMessage };
+    }
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, message: e instanceof Error && e.message ? e.message : fallbackMessage };
+  }
+};

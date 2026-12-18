@@ -56,6 +56,10 @@ const two = n => String(n).padStart(2, '0');
 const stamp = (ms) => { const d = new Date(ms || Date.now()); return `${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}_${two(d.getHours())}${two(d.getMinutes())}${two(d.getSeconds())}`; };
 const readJson = (f, dflt) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return dflt; } };
 const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); const fr = require('./fs-retry'); (fr.writeFileAtomic || fr.writeFileSyncRetry)(f, JSON.stringify(v, null, 2), 'utf8'); /* 2026-11-26 쓰기 일시 실패 재시도(fs-retry.js) */ return true; } catch (e) { errlog.note('orch-watch', 'writeJson', e); return false; } };
+// 2026-12-18 개선안 20261217230658_SELF: 검증, e2e, FE 폴더 = 선택한 프로젝트 해석값(vibe-ctx resolve verifyDir, e2eOutDir, tobeDir). 해석 실패면 NSCM 종전 폴더
+const ctxDirs = {}; const projDir = (r, k) => { const rt = r || root; const c = ctxDirs[rt] || (ctxDirs[rt] = (() => { try { return require('./vibe-ctx').resolve({ cwd: rt }) || {}; } catch (e) { errlog.note('orch-watch', 'projDir', e); return {}; } })()); const v = c[k] || ''; if (!v) return k === 'tobeDir' ? '' : path.join(rt, k === 'verifyDir' ? 'Doc/verify' : 'Doc/e2e'); // FE 폴더를 못 정하면 '' = 화면 폴더 찾기 생략
+  const cr = c.root ? path.resolve(c.root) : ''; return cr && cr.toLowerCase() !== path.resolve(rt).toLowerCase() ? path.join(rt, path.relative(cr, v)) : v; }; // resolve 가 등록부 root 로 넘어가면(임시 폴더 시험 등) 같은 상대 위치를 감시 root 아래로 옮김
+const verifyDir = r => projDir(r, 'verifyDir'); const e2eOutDir = r => projDir(r, 'e2eOutDir'); const tobeDir = r => projDir(r, 'tobeDir');
 function loadCfg() { const h = require('./vibe-ctx').readHarnessOf(root); cfg = Object.assign({}, DEF, (h && h.orch) || {}); return cfg; }
 
 // ── 사건 저장·조회 ──
@@ -150,7 +154,7 @@ function noteLock(l) {
 // ── 중지 직후 남은 잠금(개선안 20261120094531_REVIEW · 사용자 승인 2026-11-20) ──
 //   실측: 11-20 06:06:42~44 R9 9건은 06:06:04~05 user.stop 4건(by 'VS Code 종료') 뒤 38~40초, 05:15:30 R9_ALL 은 05:14:14 job.end interrupted 뒤 76초.
 //   잠금의 화면(파일 이름, 없으면 인자 화면 ID)에 STOP_CLEAN_MS(10분) 안 user.stop 이나 job.end interrupted/stopped 가 있으면 사건 없이 지우고
-//   errlog 와 activations.jsonl 에 '중지 뒤 잠금 정리' 1줄을 남긴다. activations 줄에는 ms, pid 를 넣지 않는다(창 로드 판정 reloadCause, 자가진단 S6 이 ms, pid 로 창 로드를 센다)
+//   errlog 와 activations_<yyyymmdd>.jsonl(개선안 20261213140145_SELF) 에 '중지 뒤 잠금 정리' 1줄을 남긴다. activations 줄에는 ms, pid 를 넣지 않는다(창 로드 판정 reloadCause, 자가진단 S6 이 ms, pid 로 창 로드를 센다)
 const STOP_CLEAN_MS = 10 * 60000;
 const SCREEN_RE = /\b([A-Z]{2,4}\d{4}[A-Z]?)\b/;
 function jobScreens(job) {
@@ -177,14 +181,14 @@ function recentStopFor(lockScreen, evs) {
 function stopCleanLock(l, fileScreen, evs) {
   const scr = String(fileScreen || (SCREEN_RE.exec(String(l.args || '')) || [])[1] || '').toUpperCase(); if (!scr) return false;
   const st = recentStopFor(scr, evs); if (!st) return false;
-  const f = path.join(root, 'Doc', 'e2e', l.file);
+  const f = path.join(e2eOutDir(), l.file);
   try { const j = readJson(f, null); if (!j || Number(j.pid) !== Number(l.pid) || state.pidAlive(Number(j.pid))) return false; fs.unlinkSync(f); LG().note({ kind: 'lockdel', rule: 'lock', screen: scr, target: `Doc/e2e/${l.file}`, premise: { key: 'lockOwnerDead', lockPid: Number(l.pid) } }); } catch (e) { errlog.note('orch-watch', 'stopCleanLock', e); return false; }
   const stopKo = st.type === 'user.stop' ? `중지 ${st.by || ''}`.trim() : `VMW 작업 ${st.job || ''} ${st.status}`;
-  const msg = `중지 뒤 잠금 정리: Doc/e2e/${l.file} (PID ${l.pid} 없음 · 화면 ${scr} · ${stopKo} ${orchEv ? orchEv.nowLocal(st.ms).slice(11, 19) : st.ms})`;
+  const msg = `중지 뒤 잠금 정리: ${path.relative(root, f).replace(/\\/g, '/')} (PID ${l.pid} 없음 · 화면 ${scr} · ${stopKo} ${orchEv ? orchEv.nowLocal(st.ms).slice(11, 19) : st.ms})`;
   // 개선안 20261120143326_SELF_2: info: true = 정상 처리 기록. vm_errors.jsonl 에는 남기고 errlog.stats()(S5) 집계에서 뺀다
-  const rec = { kind: 'lock.stopclean', info: true, what: '중지 뒤 잠금 정리', file: `Doc/e2e/${l.file}`, lockPid: l.pid, screen: scr, started: l.started || '', args: String(l.args || '').slice(0, 200), stopType: st.type, stopBy: st.by || '', stopJob: st.job || '', stopStatus: st.status || '', stopAt: st.at || '' };
+  const rec = { kind: 'lock.stopclean', info: true, what: '중지 뒤 잠금 정리', file: path.relative(root, f).replace(/\\/g, '/'), lockPid: l.pid, screen: scr, started: l.started || '', args: String(l.args || '').slice(0, 200), stopType: st.type, stopBy: st.by || '', stopJob: st.job || '', stopStatus: st.status || '', stopAt: st.at || '' };
   errlog.note('orch-watch', 'lockStopClean', msg, rec);
-  try { fs.appendFileSync(path.join(orchDir, 'activations.jsonl'), JSON.stringify(Object.assign({ at: orchEv ? orchEv.nowLocal() : new Date().toISOString() }, rec)) + '\n', 'utf8'); } catch (e) { errlog.note('orch-watch', 'stopCleanLock.act', e); }
+  try { fs.appendFileSync(path.join(orchDir, `activations_${require('./runs-log').ymd()}.jsonl`), JSON.stringify(Object.assign({ at: orchEv ? orchEv.nowLocal() : new Date().toISOString() }, rec)) + '\n', 'utf8'); } catch (e) { errlog.note('orch-watch', 'stopCleanLock.act', e); }
   return true;
 }
 // ── 입장 잠금 유효 시각 경과(개선안 20261121100244_REVIEW_2 · 사용자 승인 2026-11-21) ──
@@ -195,7 +199,7 @@ const ADMIT_LOCK = '_run.admit.lock';
 /** 반환 = true(지움 · 사건 안 만듦) | false(종전대로 R9, R2 판정) */
 function admitCleanLock(l) {
   if (!l || l.file !== ADMIT_LOCK) return false;
-  const f = path.join(root, 'Doc', 'e2e', l.file);
+  const f = path.join(e2eOutDir(), l.file);
   try {
     const j = readJson(f, null); if (!j || Number(j.pid) !== Number(l.pid) || state.pidAlive(Number(j.pid))) return false;
     const until = Number(j.until) || 0; if (!until || Date.now() / 1000 <= until) return false;
@@ -227,8 +231,8 @@ function noteStep(ev) {
 
 // ── R10 · R11: CheckList 결과 비교 ──
 function checklistSnap(id) {
-  const j = readJson(path.join(root, 'Doc', 'verify', id, 'run_verify.result.json'), null); if (!j) return null;
-  const tri = readJson(path.join(root, 'Doc', 'verify', id, 'unverified_triage.json'), {});
+  const j = readJson(path.join(verifyDir(), id, 'run_verify.result.json'), null); if (!j) return null;
+  const tri = readJson(path.join(verifyDir(), id, 'unverified_triage.json'), {});
   const s = j.summary || {};
   return { started: j.started || '', ts: j.ts || '', fail: s.FAIL || 0, review: s['판정필요'] || 0, unverified: s['미검증'] || 0, actionable: tri.actionable != null ? tri.actionable : null, issues: (j.issues || []).map(x => `${x.id}|${x.class || ''}`).sort() };
 }
@@ -246,7 +250,7 @@ function resultAfterChainStart(cur, ev) {
 //   (실측: 사건 20261130_231403_R11_SCP0005 · open 0, open_ai 5, total 9). 원장 없음, 체인 시작 시각 모름, 지난 원장, ok false 는 종전대로 R11
 function aiSkipByWorklist(id, ev) {
   if (ev.ok !== true || !ev.ms || !ev.ms_run) return false;
-  const w = readJson(path.join(root, 'Doc', 'verify', id, 'unverified_worklist.json'), null); if (!w || w.open !== 0) return false;
+  const w = readJson(path.join(verifyDir(), id, 'unverified_worklist.json'), null); if (!w || w.open !== 0) return false;
   const t = Date.parse(String(w.at || '').trim().replace(' ', 'T'));
   return Number.isFinite(t) && t >= ev.ms - ev.ms_run - 1000; // 원장 시각은 초 단위라 1초 여유
 }
@@ -422,9 +426,9 @@ function serverUp(ev) {
 }
 
 // Doc/verify/<ID>/e2e/artifacts/.playwright-artifacts-<n>/traces 안 파일의 최신 수정 시각(ms). 화면 ID, 폴더, 파일이 없으면 0
-function e2eTraceMs(screen) {
+function e2eTraceMs(screen, r) {
   const id = String(screen || '').toUpperCase(); if (!/^[A-Z0-9_]+$/.test(id)) return 0;
-  const base = path.join(root, 'Doc', 'verify', id, 'e2e', 'artifacts'); let dirs = []; try { dirs = fs.readdirSync(base).filter(n => n.startsWith('.playwright-artifacts-')); } catch { return 0; }
+  const base = path.join(verifyDir(r), id, 'e2e', 'artifacts'); let dirs = []; try { dirs = fs.readdirSync(base).filter(n => n.startsWith('.playwright-artifacts-')); } catch { return 0; }
   let max = 0;
   for (const d of dirs) { const td = path.join(base, d, 'traces'); let names = []; try { names = fs.readdirSync(td); } catch { continue; } for (const n of names) { try { const m = fs.statSync(path.join(td, n)).mtimeMs; if (m > max) max = m; } catch { } } }
   return max;
@@ -455,7 +459,8 @@ const BURST_NEXT = ['계속 진행', '화면 중지 후 보완'];
 const locOf = line => {
   const m = /\bat\s+(?:.*\()?([^()\s][^()]*?\.[cm]?[jt]sx?):(\d+)(?::\d+)?\)?\s*$/.exec(line); if (!m) return '';
   const p = m[1].replace(/\\/g, '/'); if (/node_modules\//.test(p)) return '';
-  const k = /(?:^|\/)((?:tools\/E2E|Doc\/e2e|nscm-fe)\/.*)$/i.exec(p); return `${k ? k[1] : p.replace(/^(?:\.\.?\/)+/, '')}:${m[2]}`;
+  let fa = '(?!)'; try { fa = require('./orch-proptarget').feBeAlt(undefined, 'fe'); } catch { fa = '(?!)'; } // 개선안 20261217230707_SELF: FE 폴더 = 선택한 프로젝트 paths.fe
+  const k = new RegExp(`(?:^|/)((?:tools/E2E|Doc/e2e|${fa})/.*)$`, 'i').exec(p); return `${k ? k[1] : p.replace(/^(?:\.\.?\/)+/, '')}:${m[2]}`;
 };
 /** 로그 글 → { tests: [{ name, locs }], capSec, top: { loc, names }, load }. 시험 이름을 모르는 시간 초과 줄은 세지 않음 */
 function timeoutBurst(text) {
@@ -517,7 +522,7 @@ async function feCompileError(screen) {
 const pageDirMemo = new Map();
 function pageDirOf(root, screen) {
   if (pageDirMemo.has(screen)) return pageDirMemo.get(screen);
-  let found = ''; const base = path.join(root, 'nscm-fe', 'features'); const re = new RegExp(`MENU_ID\\b[^;]{0,40}['"]${screen}['"]`);
+  let found = ''; const base = path.join(tobeDir(root), 'features'); const re = new RegExp(`MENU_ID\\b[^;]{0,40}['"]${screen}['"]`);
   try { for (const ft of fs.readdirSync(base)) { const pg = path.join(base, ft, 'src', 'pages'); let ds = []; try { ds = fs.readdirSync(pg, { withFileTypes: true }); } catch { continue; } for (const d of ds) { if (!d.isDirectory()) continue; for (const fn of fs.readdirSync(path.join(pg, d.name))) { if (!/constants\.ts$/.test(fn)) continue; if (re.test(fs.readFileSync(path.join(pg, d.name, fn), 'utf8'))) { found = path.join(pg, d.name); break; } } if (found) break; } if (found) break; } } catch (e) { errlog.note('orch-watch', 'pageDirOf', e); }
   pageDirMemo.set(screen, found); return found;
 }
@@ -568,11 +573,35 @@ async function feCpuCheck(snap, nowMs) {
 }
 let hostLag = null; try { hostLag = require('./host-lag'); } catch { hostLag = null; } // 2026-12-03 멈춤 기록(host-lag.js): 이 작업 이름을 멈춘 구간 기록에 남김
 const lag = (n, fn) => (hostLag ? hostLag.wrap(n, fn) : fn());
+// 개선안 20261209230924_SELF: tick 의 로그 끝 읽기(R13), 로그, E2E 추적 파일 수정 시각(R5)을 VMO 엔진(vmo-engine.js)에서 읽음
+//   엔진이 켜져 있으면 tick 은 지난 엔진 응답(fileFacts)만 쓰고, tick 끝에 이번 실행 목록으로 엔진에 다시 요청함. 응답이 없는 로그는 그 tick 에서 판정하지 않고 다음 tick 에 판정
+//   엔진이 꺼져 있거나 거절하면 종전처럼 확장에서 읽음. orch-state snapshot, sweep 은 확장 메모리를 읽어 엔진으로 옮기지 않음(orch-state.js:241)
+/** 엔진 쪽. inp = { root, logs: [상대 경로], screens: [화면ID] }. 반환 = { open: {log: 횟수}, mtime: {log: ms}, trace: {screen: ms}, at } */
+function fileFacts(inp) {
+  const r = String((inp && inp.root) || root); const out = { open: {}, mtime: {}, trace: {}, at: Date.now() };
+  for (const lg of (inp && inp.logs) || []) { const f = path.join(r, lg); out.open[lg] = openFailCount(f); try { out.mtime[lg] = fs.statSync(f).mtimeMs; } catch { out.mtime[lg] = null; } }
+  for (const s of (inp && inp.screens) || []) out.trace[s] = e2eTraceMs(s, r);
+  return out;
+}
+let facts = null; let factsBusy = false;
+const engOn = () => { try { return require('./vmo-engine').enabled(); } catch { return false; } };
+function askFacts(procs) {
+  if (factsBusy || !engOn()) return; const logs = [...new Set(procs.filter(p => p.log).map(p => p.log))]; const screens = [...new Set(procs.filter(p => p.log && p.screen).map(p => p.screen))];
+  if (!logs.length) { facts = { open: {}, mtime: {}, trace: {}, at: Date.now() }; return; }
+  factsBusy = true;
+  require('./vmo-engine').call({ module: 'orch-watch.js', fn: 'fileFacts', args: [{ root, logs, screens }] }, { timeoutMs: 60000 })
+    .then(v => { facts = v; }, e => { facts = null; if (!(e && e.code === 'ENGINE_STOPPED')) errlog.note('orch-watch', 'fileFacts', e); })
+    .finally(() => { factsBusy = false; });
+}
+// 반환 undefined = 엔진 응답에 아직 없음(이번 tick 판정 건너뜀)
+function factOpen(log) { if (!engOn() || !facts) return engOn() ? undefined : openFailCount(path.join(root, log)); return Object.prototype.hasOwnProperty.call(facts.open, log) ? facts.open[log] : undefined; }
+function factMtime(log) { if (!engOn() || !facts) { if (engOn()) return undefined; try { return fs.statSync(path.join(root, log)).mtimeMs; } catch { return null; } } return Object.prototype.hasOwnProperty.call(facts.mtime, log) ? facts.mtime[log] : undefined; }
+function factTrace(scr) { if (!engOn() || !facts) return e2eTraceMs(scr); return Object.prototype.hasOwnProperty.call(facts.trace, scr) ? facts.trace[scr] : 0; }
 // 개선안 20261201220608_INC: 검사기 보완 순서 대기(kind enginefix)는 잠금 주인 화면이 진행 중이고 잠금이 60분 이내면 대기 지연이 아님.
 //   주인은 wait.start 의 blocker 대신 Doc/verify/_engine_fix.lock 에서 읽음(기다리는 동안 주인이 바뀌어도 맞음). 60분 = engine_gate.py:10 설명의 Claude 단계 상한(측정 최대 57.2분)
 const ENGINEFIX_OWNER_MIN = 60;
 function engineFixHold(w, snap) {
-  const f = path.join(root, 'Doc', 'verify', '_engine_fix.lock'); const info = { lock: 'Doc/verify/_engine_fix.lock', owner: '', lock_at: '', lock_min: null, owner_chain: false, why: '' };
+  const f = path.join(verifyDir(), '_engine_fix.lock'); const info = { lock: path.relative(root, f).replace(/\\/g, '/'), owner: '', lock_at: '', lock_min: null, owner_chain: false, why: '' };
   if (!fs.existsSync(f)) { info.why = '잠금 파일 없음'; return { hold: false, info }; }
   const lk = readJson(f, null); if (!lk || typeof lk !== 'object') { info.why = '잠금 파일 읽기 실패'; return { hold: false, info }; }
   info.owner = String(lk.screen || '').toUpperCase(); info.lock_at = lk.at || ''; const ts = Number(lk.ts) || 0;
@@ -598,22 +627,22 @@ function tick() {
     const snap = state.snapshot();
     stopRecordCheck(snap);
     feCpuCheck(snap);
-    for (const w of snap.waits) { const k = `R4|${w.kind}|${w.screen}`; const wSec = awakeSec(Date.now() - w.sec * 1000, Date.now()); if (wSec > cfg.waitMaxSec) { if (!seenOnce.has(k)) { const ef = w.kind === 'enginefix' ? engineFixHold(w, snap) : null; if (ef && ef.hold) continue; seenOnce.add(k); raise('R4', { screen: w.screen, sig: k, title: `대기 지연. ${w.screen} ${w.kind} ${Math.round(wSec / 60)}분째${wSec < w.sec ? `(멈춘 구간 ${Math.round((w.sec - wSec) / 60)}분 뺌)` : ''}`, detail: (waitWhy.get(k.slice(3)) || {}).last || w.why || '', evidence: Object.assign({ kind: w.kind, sec: w.sec, why_first: w.why || '', why_last: (waitWhy.get(k.slice(3)) || {}).last || w.why || '', why_changes: (waitWhy.get(k.slice(3)) || {}).n || 0, max_sec: w.max_sec, blocker_pid: w.blocker_pid, locks: snap.locks.filter(l => !w.screen || l.file.includes(w.screen)) }, ef ? { enginefix: ef.info } : {}) }); } } else seenOnce.delete(k); }
+    for (const w of snap.waits) { const k = `R4|${w.kind}|${w.screen}`; const wSec = awakeSec(Date.now() - w.sec * 1000, Date.now()); if (wSec > cfg.waitMaxSec) { if (!seenOnce.has(k)) { const ef = w.kind === 'enginefix' ? engineFixHold(w, snap) : null; if (ef && ef.hold) continue; seenOnce.add(k); raise('R4', { screen: w.screen, sig: k, title: `대기 지연. ${w.screen} ${w.kind} ${Math.round(wSec / 60)}분째${wSec < w.sec ? `(멈춘 구간 ${Math.round((w.sec - wSec) / 60)}분 뺌)` : ''}`, detail: w.why_last || (waitWhy.get(k.slice(3)) || {}).last || w.why || '', evidence: Object.assign({ kind: w.kind, sec: w.sec, why_first: w.why || '', why_last: w.why_last || (waitWhy.get(k.slice(3)) || {}).last || w.why || '', why_changes: typeof w.why_changes === 'number' ? w.why_changes : ((waitWhy.get(k.slice(3)) || {}).n || 0), max_sec: w.max_sec, blocker_pid: w.blocker_pid, locks: snap.locks.filter(l => !w.screen || l.file.includes(w.screen)) }, ef ? { enginefix: ef.info } : {}) }); } } else seenOnce.delete(k); }
     // R13(2026-11-20 사용자 지적 'VMO 가 이를 확인해서 오류를 조치했어야'): SCP0028, SSP0014 CheckList 가 화면을 열지 못한 채 시험 80개와 AI 판정 검토까지 2시간 반 돌았는데 사건이 없었다.
     //   실행 중 로그 끝에서 화면 진입 실패 줄을 세어 openFailRepeat(5)회 이상이면 사건으로 올린다. FE 개발 서버가 내는 변환 오류(없는 import 등)를 같이 확인해 원인을 사건에 담는다
     for (const pr of snap.procs) {
       if (!pr.log || !pr.screen) continue; const k13 = `R13|${pr.log}`; if (seenOnce.has(k13)) continue;
-      const n = openFailCount(path.join(root, pr.log)); if (n < cfg.openFailRepeat) continue;
+      const n = factOpen(pr.log); if (n === undefined || n < cfg.openFailRepeat) continue;
       seenOnce.add(k13); raiseOpenFail(pr.screen, pr.log, n, { pid: pr.pid });
     }
     try { timeoutBurstCheck(snap); } catch (ex) { errlog.note('orch-watch', 'R17', ex); }
     for (const pr of snap.procs) {
       if (pr.sec < cfg.stallSec || !pr.log || pr.dead) continue; // 개선안 20261203082747_INC: 하위 PID 없는 실행은 진행 없음 대상 아님(sweep 의 gone 경로가 정리)
-      let quiet = null; try { quiet = awakeSec(fs.statSync(path.join(root, pr.log)).mtimeMs, Date.now()); } catch { quiet = null; }
+      const mt = factMtime(pr.log); let quiet = mt == null ? null : awakeSec(mt, Date.now());
       const k = `R5|${pr.log}`;
       if (quiet == null || quiet <= cfg.stallSec || seenOnce.has(k)) continue;
       // 개선안 20261119205920_INC: 화면 ID 가 있는 실행은 E2E 추적 파일 수정 시각도 본다. list 리포터는 테스트 종료 때만 로그를 써서 상한 20~30분 테스트 중에는 로그가 멈춘다
-      const logQuiet = quiet; const tr = e2eTraceMs(pr.screen); const traceQuiet = tr ? awakeSec(tr, Date.now()) : null;
+      const logQuiet = quiet; const tr = factTrace(pr.screen); const traceQuiet = tr ? awakeSec(tr, Date.now()) : null;
       if (traceQuiet != null && traceQuiet < quiet) quiet = traceQuiet;
       if (quiet <= cfg.stallSec) continue;
       seenOnce.add(k); raise('R5', { screen: pr.screen, sig: `R5|${pr.label}`, title: `진행 없음. ${pr.label} 로그 ${Math.round(logQuiet / 60)}분 무출력`, detail: `PID ${pr.pid} · 실행 ${Math.round(pr.sec / 60)}분째${traceQuiet != null ? ` · E2E 추적 파일 ${Math.round(traceQuiet / 60)}분 무변경` : ''}`, evidence: { log: pr.log, pid: pr.pid, quiet_sec: Math.round(quiet), log_quiet_sec: Math.round(logQuiet), trace_quiet_sec: traceQuiet != null ? Math.round(traceQuiet) : null, waits: snap.waits.filter(w => w.screen === pr.screen) } });
@@ -656,6 +685,7 @@ function tick() {
         raise('R2', { screen, sig: `R2|R9|${l.file}`, title: `같은 죽은 잠금 반복 ${occ.length}회(${cfg.repeatLockMin || 60}분 안). ${l.file}`, detail: lines.join(String.fromCharCode(10)), evidence: Object.assign({ deadLock: ev, occurrences: occ }, ev), repeat: { same: occ.length, all: occ.length, screens: screen ? [screen] : [] } });
       } else raise('R9', { screen, sig: `R9|${l.file}`, title: `죽은 잠금. ${l.file} (PID ${l.pid} 없음)`, detail: `시작 ${l.started} · 인자 ${l.args}${l.parent ? ` · 부모 ${l.parent}(${l.ppid || ''})` : ''}`, evidence: ev });
     }
+    askFacts(snap.procs); // 개선안 20261209230924_SELF: 다음 tick 이 쓸 로그 사실을 엔진에 요청(엔진 꺼짐 = 아무것도 안 함)
   } catch (ex) { errlog.note('orch-watch', 'tick', ex); }
 }
 
@@ -700,7 +730,7 @@ function reloadSweep() {
     const lastAct = x => { const a = (x.actions || []).slice(-1)[0]; const t = a ? Date.parse(a.at) : NaN; return Number.isFinite(t) ? t : (x.lastMs || x.ms || 0); };
     const cand = list(400).filter(x => !x.reload && !x.notice && (x.status === 'open' || x.status === 'need-user' || (x.status === 'acting' && Date.now() - lastAct(x) > 30 * 60000)));
     if (!cand.length) return marked;
-    const ctx = { selfPid: process.pid, alive: state.pidAlive, reused: state.ownerReused, events: orchEv ? orchEv.tail(8 * 1024 * 1024) : [], activations: readLines(path.join(orchDir, 'activations.jsonl')) };
+    const ctx = { selfPid: process.pid, alive: state.pidAlive, reused: state.ownerReused, events: orchEv ? orchEv.tail(8 * 1024 * 1024) : [], activations: require('./proc-registry').ledgerFiles(orchDir, 'activations').flatMap(readLines) };
     for (const inc of cand) { const c = reloadCause(inc, ctx); if (!c) continue; update(inc.id, { status: 'resolved', notice: true, reload: c, prevStatus: inc.status }, { by: 'VMO', what: `창 다시 로드로 생긴 사건(${RELOAD_KO[c]}). 사용자 확인 대상에서 뺌` }); LG().note({ kind: 'resolve', rule: 'reload', inc: inc.id, screen: inc.screen, premise: { key: 'causedByReload', sig: inc.sig, why: `창 다시 로드(${RELOAD_KO[c]})` }, undo: { how: 'reopen', status: inc.status === 'acting' ? 'open' : inc.status } }); marked.push(inc.id); }
   } catch (ex) { errlog.note('orch-watch', 'reloadSweep', ex); }
   return marked;
@@ -770,10 +800,17 @@ function init(p, opts) {
   timer = setInterval(() => lag('VMO 감시 tick', tick), Math.max(5, cfg.tickSec) * 1000);
   if (!(opts && opts.noReloadSweep)) for (const d of [5000, 60000]) { const h = setTimeout(reloadSweep, d); if (h.unref) h.unref(); } // 이전 창이 닫히며 남긴 사건 정리
 }
+/* 개선안 20261217192806_INC: VMO 엔진 프로세스는 init 을 부르지 않아 incDir 이 빈 값이고 listAll() 이 0건이었음(S13 시험 운영 판정이 사건을 못 읽음).
+   경로(root, orchDir, incDir)만 정함. 타이머, 상태 구독, started 는 바꾸지 않음. init 이 이미 돌았으면 아무것도 하지 않음 */
+function setPaths(p) {
+  if (started || !p || !p.root) return false;
+  root = p.root; orchDir = path.join(p.vibeDir || path.join(p.root, '.vibe'), 'orch'); incDir = path.join(orchDir, 'incidents');
+  return true;
+}
 function dispose() { if (timer) { clearInterval(timer); timer = null; } started = false; }
 
 function health() { return { started, lastTickMs, initMs, tickSec: Math.max(5, cfg.tickSec) }; }
 
 /** 2026-12-10 사용자 지시 '보류 시 1시간 이후에 다시 알림': 보류 시각이 지난 사람 확인 건의 snoozeUntil 을 지우고 기록을 남김 = 목록 갱신(listeners)으로 상단 줄에 다시 보임. 반환 = 깨운 건수 */
 function wakeSnoozed(nowMs) { const t = nowMs || Date.now(); let n = 0; for (const x of list(200)) { if (x.status !== 'need-user' || !x.snoozeUntil || Number(x.snoozeUntil) > t) continue; try { const f = handledF(); if (f) writeJson(f, handledList(t).filter(h => !(h.kind === 'snooze' && h.id === x.id))); } catch (ex) { errlog.note('orch-watch', 'wakeSnoozed handled', ex); } /* 보류 처리 기록도 같이 지움 = 유사 건도 다시 보임 */ update(x.id, { snoozeUntil: 0, shownAt: '' }, { by: 'VMO', what: '보류 1시간 지남. 확인 필요 줄에 다시 알림' }); n++; } return n; }
-module.exports = { simKey, noteHandled, handledList, handledOf, wakeSnoozed, _fe: fe, _feCpuCheck: feCpuCheck, _feStormArgs: feStormArgs, _noteSuspend: noteSuspend, _awakeSec: awakeSec, _stopWatch: stopWatch, _stoppedRuns: stoppedRuns, runStopped,reloadCause, reloadSweep, RELOAD_KO, STALE_EVENT_MS, markUserStop, userStopped, feCompileError, openFailCount, timeoutBurst, pushCause, pushInfoOf, needUserTop, markShown, init, dispose, on, list, listAll, get, update, raise, tick, onEvent, health, TITLE, DEF };
+module.exports = { simKey, noteHandled, handledList, handledOf, wakeSnoozed, _fe: fe, _feCpuCheck: feCpuCheck, _feStormArgs: feStormArgs, _noteSuspend: noteSuspend, _awakeSec: awakeSec, _stopWatch: stopWatch, _stoppedRuns: stoppedRuns, runStopped,reloadCause, reloadSweep, RELOAD_KO, STALE_EVENT_MS, markUserStop, userStopped, feCompileError, openFailCount, fileFacts, timeoutBurst, pushCause, pushInfoOf, needUserTop, markShown, init, setPaths, dispose, on, list, listAll, get, update, raise, tick, onEvent, health, TITLE, DEF };

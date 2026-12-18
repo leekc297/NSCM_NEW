@@ -1,0 +1,16 @@
+  [0.01s] 1행
+  [0.04s] 18행
+세션 설정: ALTER SESSION SET statistics_level=ALL
+1 20261116,20271114,81,,,,,20261116,FN,3,SCP0031,Global PSI,minyonglee1,DAILY,Y,F proc 3.36s fetch 7.47s rows 1697 ord 5483e8cbd5 set a03b1cc61a [['0', 'SUCCESS', '0']]
+   8.54s ex=1 gets=29530 6bpdkujcbh11u phv=341226781 -:0 select count(*) from SCM_MODEL_COMP_TEMP_SN
+   7.81s ex=1 gets=180458 3xm6y5ba74w73 phv=1886642351 PKG_SCP0031:1801 SELECT CASE WHEN A.BOD_ID = '-' THEN '-' ELSE TO_CHAR(B.LT_TOTAL) END AS LT_DAY 
+   3.34s ex=1 gets=160762 cycy622zjhv7u phv=0 -:0 begin PKG_SCP0031.P_SCP0031_GET_GLOBAL_PSI(:1,:2,:3,:4,:5,:6,:7,:8,:9,:10,:11,:1
+   2.85s ex=0 gets=8855 0gp2zwjpvvtua phv=409510836 -:0 select division_id,count(*) from SCM_DNM_DAILY_PRODUCT_RESULT_SN group by divisi
+   2.77s ex=1 gets=758820 60xm7rx4hhgr3 phv=687257852 -:0 MERGE /*+ LEADING(IA) USE_HASH(A) */          INTO VRFQ1217_SCP_RPT_GLOBAL_PSI_M
+2 20261116,20271114,82,,,,,20261116,FN,1,SCP0031,Global PSI,gsong,DAILY,Y,F proc 7.99s fetch 16.02s rows 4618 ord d5d6a440b2 set 89a2100381 [['0', 'SUCCESS', '0']]
+   23.55s ex=0 gets=19362 59q27542tx5b5 phv=2121831920 -:0 select division_id,count(*) from SCM_MODEL_COMP_TEMP_SN group by division_id ord
+   15.99s ex=1 gets=339909 asfva42f8zjz4 phv=115652695 PKG_SCP0031:1801 SELECT CASE WHEN A.BOD_ID = '-' THEN '-' ELSE TO_CHAR(B.LT_TOTAL) END AS LT_DAY 
+   7.97s ex=1 gets=625533 cycy622zjhv7u phv=0 -:0 begin PKG_SCP0031.P_SCP0031_GET_GLOBAL_PSI(:1,:2,:3,:4,:5,:6,:7,:8,:9,:10,:11,:1
+   5.33s ex=1 gets=307631 306618b224drz phv=1118090906 PKG_SCP0031:394 INSERT INTO GT_SCP0031_FNL ( DIVISION_ID , OPERATION_GROUP , CELL_ITEM_ID , ITEM
+   0.84s ex=1 gets=54330 3jtr7r35cj9r3 phv=0 -:0 -- 01_APPLY_LOCAL_ORA.sql  (로컬 Oracle 전용. 품질 · 운영에서는 실행하지 않음) -- 기준: 품질 Oracle 
+조건 2건 · 전체 39.82초 → _artifacts/_apply_corporate/SCP0031_PERF_20261217/stat.json
